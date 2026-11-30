@@ -134,9 +134,9 @@ export default function CariPilih() {
     const jalan = () => {
       if (batal) return;
       pindai();
-      mo = new MutationObserver(() => pindai());
+      let tm = 0; mo = new MutationObserver(() => { window.clearTimeout(tm); tm = window.setTimeout(pindai, 200); });
       mo.observe(document.body, { childList: true, subtree: true });
-      t = window.setInterval(() => aktif.forEach((_, sel) => sinkron(sel)), 500);
+      t = window.setInterval(() => { if (!document.hidden) aktif.forEach((_, sel) => sinkron(sel)); }, 1500);
     };
     const tunda = () => { mulai = window.setTimeout(jalan, 1200); };
     if (document.readyState === "complete") tunda(); else window.addEventListener("load", tunda, { once: true });

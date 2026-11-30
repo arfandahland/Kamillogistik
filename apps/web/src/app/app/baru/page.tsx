@@ -21,9 +21,12 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
   const { e, jemput } = await searchParams;
   const me = (await getMe()).data;
   if (!me || !CAN_CREATE_ORDER.includes(me.role)) redirect("/app");
-  const tujuan = (await staffRpc<{ id: string; name: string; city: string }[]>("staff_dest_hubs")).data ?? [];
-  const pj = jemput && /^[0-9a-f-]{36}$/i.test(jemput) ? (await staffRpc<{ id: string; code: string; name: string; phone: string; address: string; itemDesc: string; status: string; shipmentId: string | null }>("staff_pickup_get", { p_id: jemput })).data : null;
-  const perusahaan = (await staffRpc<{ id: string; name: string; top: number }[]>("staff_list_customers")).data ?? [];
+  const [tujuanR, pjR, perR] = await Promise.all([
+    staffRpc<{ id: string; name: string; city: string }[]>("staff_dest_hubs"),
+    jemput && /^[0-9a-f-]{36}$/i.test(jemput) ? staffRpc<{ id: string; code: string; name: string; phone: string; address: string; itemDesc: string; status: string; shipmentId: string | null }>("staff_pickup_get", { p_id: jemput }) : Promise.resolve({ data: null }),
+    staffRpc<{ id: string; name: string; top: number }[]>("staff_list_customers"),
+  ]);
+  const tujuan = tujuanR.data ?? [], pj = pjR.data, perusahaan = perR.data ?? [];
 
   return (
     <main className="wrap section stack rbpage">
