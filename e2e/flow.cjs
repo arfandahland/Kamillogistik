@@ -2013,27 +2013,11 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
   } catch (e) { ok("AS pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
 
-  console.log("\n[AT] Daftar harga publik di halaman Hitung ongkir");
+  console.log("\n[AT] Halaman Hitung ongkir fokus pada kalkulator");
   try {
     const { ctx: cx, page: g } = await ctxFor(browser, { width: 390, height: 844 });
     await g.goto(`${BASE}/ongkir`, { waitUntil: "networkidle" });
-    ok("AT1 Daftar harga tampil dengan empat kota asal (Jakarta, Makassar, Surabaya, Bandung)", (await g.locator(".hg-pill").count()) === 4, String(await g.locator(".hg-pill").count()));
-    const jumlah = (await g.locator(".hg-pill small").allInnerTexts()).map((t) => Number((t.match(/\d+/) || [0])[0])).reduce((a, b) => a + b, 0);
-    ok("AT1b Seluruh 1.469 baris dari berkas harga tampil (tidak ada yang tersembunyi karena nama kota kembar)", jumlah === 1469, String(jumlah));
-    ok("AT2 Daftar dikelompokkan per wilayah dan tidak melebar di HP", (await g.locator(".hg-wh").count()) >= 20 && (await g.evaluate(() => document.documentElement.scrollWidth)) <= 391);
-    await g.locator(".hg-wh").first().click();
-    const bar = await g.locator(".hg-tr:not(.hg-th)").count();
-    ok("AT3 Membuka wilayah menampilkan baris kota dengan tarif, minimal, dan estimasi", bar >= 5 && /Rp[\d.]+/.test(await g.locator(".hg-tr:not(.hg-th)").first().innerText()) && /kg/.test(await g.locator(".hg-tr:not(.hg-th)").first().innerText()), String(bar));
-    await g.fill(".hg-cari input", "kendari");
-    ok("AT4 Cari kota tujuan menyaring daftar", (await g.locator(".hg-tr:not(.hg-th)").count()) === 1 && /Kendari/.test(await g.locator(".hg-tr:not(.hg-th)").first().innerText()));
-    await g.locator(".hg-hit").first().click();
-    await g.waitForTimeout(2500);
-    ok("AT5 Tombol Hitung mengisi kalkulator dengan asal dan tujuan yang dipilih", (await g.locator("#asal").inputValue()) === "JKT" && /Kendari/.test(await g.locator("#tujuan option:checked").innerText()));
-    await g.fill(".hg-cari input", "zzzqqq");
-    ok("AT6 Kota yang tidak ada menampilkan pesan dan tombol tanya WhatsApp", (await g.locator(".hg-kosong").count()) === 1 && (await g.locator(".hg-kosong a[href*='wa.me']").count()) === 1);
-    await g.fill(".hg-cari input", "");
-    await g.locator(".hg-pill", { hasText: "Makassar" }).click();
-    ok("AT7 Pindah kota asal menampilkan daftar Makassar beserta catatan layanannya", /Makassar/.test(await g.locator(".hg-info").innerText()) && (await g.locator(".hg-catatan li").count()) >= 3);
+    ok("AT1 Halaman Hitung ongkir hanya memuat kalkulator, tanpa daftar harga per kota di bawahnya", (await g.locator(".hg-pill, .hg-wh, .hg-cari").count()) === 0 && (await g.locator("#asal").count()) === 1);
     await cx.close();
   } catch (e) { ok("AT pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
@@ -2052,9 +2036,8 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("AU3 Simpan harga berhasil dengan pesan", /langsung tampil/.test(await sa.page.locator(".ok").first().innerText()));
     const pb = await ctxFor(browser, { width: 390, height: 844 });
     await pb.page.goto(`${BASE}/ongkir`, { waitUntil: "networkidle" });
-    await pb.page.locator(".hg-wh").first().click();
-    await pb.page.fill(".hg-cari input", "kendari");
-    ok("AU4 Halaman Hitung ongkir pelanggan menampilkan harga baru Rp6.600", /Rp\s?6\.600/.test(await pb.page.locator(".hg-tr:not(.hg-th)").first().innerText().catch(() => "")), await pb.page.locator(".hg-tr:not(.hg-th)").first().innerText().catch(() => "-"));
+    const html = await pb.page.content();
+    ok("AU4 Kalkulator pelanggan memakai harga baru Rp6.600 untuk Kendari", /Kendari[^]{0,400}?unitPrice[^]{0,10}6600/.test(html));
     await pb.ctx.close();
     await sa.page.goto(`${BASE}/app/harga-publik?asal=JKT`, { waitUntil: "networkidle" });
     await sa.page.fill(".dp-cari input", "kendari");

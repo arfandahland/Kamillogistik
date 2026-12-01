@@ -108,9 +108,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/(publik)/ongkir/page.tsx": {
-    "mtime": 1796126609.9010565,
-    "seen": 1796127238.1274896,
-    "ast_hash": "2a25403104e76c6be83923be593aa699",
+    "mtime": 1796128278.6021788,
+    "seen": 1796128394.6550846,
+    "ast_hash": "a8c8c5218580a95d6641bc939f410b86",
     "semantic_hash": ""
   },
   "apps/web/src/app/(publik)/page.tsx": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "e2e/flow.cjs": {
-    "mtime": 1796127072.836226,
-    "seen": 1796127238.1381898,
-    "ast_hash": "2245c9366acdb41d99d13204c5daad2e",
+    "mtime": 1796128288.7410865,
+    "seen": 1796128394.6678357,
+    "ast_hash": "043f6da5d86eeb7932a32e61ec428672",
     "semantic_hash": ""
   },
   "e2e/kamera.cjs": {
@@ -9825,12 +9825,6 @@
     "mtime": 1796074580.642099,
     "seen": 1796084633.3409812,
     "ast_hash": "022c48245ad92533895a44392944248e",
-    "semantic_hash": ""
-  },
-  "apps/web/src/components/DaftarHargaPublik.tsx": {
-    "mtime": 1796126609.901527,
-    "seen": 1796127238.1318247,
-    "ast_hash": "0c8888fdf9f9fc01654cae1a33668fb5",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/harga-publik/actions.ts": {

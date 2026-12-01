@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Calculator from "@/components/Calculator";
-import DaftarHargaPublik, { type HargaAsal } from "@/components/DaftarHargaPublik";
 import { muatDaftarHarga } from "@/lib/daftarHargaDb";
 import { getPublicRoutes } from "@/lib/routes";
 import { ASAL_HARGA, DAFTAR_HARGA, etaTengah, infoLayanan, kodeHarga } from "@kamil/core";
 
-export const metadata: Metadata = { title: "Hitung Ongkir Kirim Barang", description: "Hitung perkiraan ongkos kirim dari Jakarta, Makassar, Bandung, dan Surabaya ke seluruh Indonesia, lengkap dengan daftar harga per kota. Isi berat dan ukuran barang, harga langsung muncul tanpa daftar.", alternates: { canonical: "/ongkir" } };
+export const metadata: Metadata = { title: "Hitung Ongkir Kirim Barang", description: "Hitung perkiraan ongkos kirim dari Jakarta, Makassar, Bandung, dan Surabaya ke seluruh Indonesia. Isi berat dan ukuran barang, harga langsung muncul.", alternates: { canonical: "/ongkir" } };
 
 export default async function Ongkir({ searchParams }: { searchParams: Promise<{ dari?: string; ke?: string }> }) {
   const sp = await searchParams;
@@ -33,26 +32,13 @@ export default async function Ongkir({ searchParams }: { searchParams: Promise<{
   }));
   const routes = [...master, ...tambahan, ...balik];
 
-  // Data untuk daftar harga: per kota asal, dikelompokkan per wilayah (urutan sesuai berkas).
-  const tampil: HargaAsal[] = (Object.keys(ASAL_HARGA) as (keyof typeof ASAL_HARGA)[]).map((kode) => {
-    const wil = new Map<string, { baris: HargaAsal["wilayah"][number]["baris"]; info: { layanan: string; catatan: string[] } }>();
-    for (const h of unik.filter((x) => x.asal === kode)) {
-      if (!wil.has(h.wilayah)) wil.set(h.wilayah, { baris: [], info: infoLayanan(h) });
-      wil.get(h.wilayah)!.baris.push([h.kota, h.rate, h.minKg, h.eta, kodeHarga(h)]);
-    }
-    return { kode, kota: ASAL_HARGA[kode].kota, wilayah: [...wil.entries()].map(([nama, v]) => ({ nama, baris: v.baris, layanan: v.info.layanan, catatan: v.info.catatan })) };
-  }).filter((a) => a.wilayah.length > 0);
-  const urut = ["JKT", "MKS", "SUB", "BDG"];
-  tampil.sort((a, b) => urut.indexOf(a.kode) - urut.indexOf(b.kode));
-
   return (
     <main className="wrap section">
       <div className="card" id="hitung">
         <h1>Hitung ongkir</h1>
-        <p className="muted">Pilih kota, isi berat barang, lalu lihat perkiraan biayanya. Daftar harga lengkap ada di bagian bawah.</p>
+        <p className="muted">Pilih kota, isi berat barang, lalu lihat perkiraan biayanya.</p>
         <Calculator routes={routes} initialOrigin={sp.dari?.toUpperCase()} initialDest={sp.ke?.toUpperCase()} />
       </div>
-      <DaftarHargaPublik data={tampil} awal={sp.dari?.toUpperCase()} />
     </main>
   );
 }
