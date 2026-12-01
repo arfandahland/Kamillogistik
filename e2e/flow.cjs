@@ -2018,6 +2018,8 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const { ctx: cx, page: g } = await ctxFor(browser, { width: 390, height: 844 });
     await g.goto(`${BASE}/ongkir`, { waitUntil: "networkidle" });
     ok("AT1 Daftar harga tampil dengan empat kota asal (Jakarta, Makassar, Surabaya, Bandung)", (await g.locator(".hg-pill").count()) === 4, String(await g.locator(".hg-pill").count()));
+    const jumlah = (await g.locator(".hg-pill small").allInnerTexts()).map((t) => Number((t.match(/\d+/) || [0])[0])).reduce((a, b) => a + b, 0);
+    ok("AT1b Seluruh 1.478 baris dari berkas harga tampil (tidak ada yang tersembunyi karena nama kota kembar)", jumlah === 1478, String(jumlah));
     ok("AT2 Daftar dikelompokkan per wilayah dan tidak melebar di HP", (await g.locator(".hg-wh").count()) >= 20 && (await g.evaluate(() => document.documentElement.scrollWidth)) <= 391);
     await g.locator(".hg-wh").first().click();
     const bar = await g.locator(".hg-tr:not(.hg-th)").count();

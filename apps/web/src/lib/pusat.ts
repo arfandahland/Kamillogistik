@@ -60,7 +60,7 @@ const KELOLA: Record<string, PusatItem> = Object.fromEntries([
   { href: "/app/lamaran", icon: "copy", t: "Lamaran kerja", d: "Pelamar dari halaman karir: baca CV, hubungi lewat WhatsApp, dan catat statusnya." },
   { href: "/app/rute-hub", icon: "ship", t: "Hub transit", d: "Atur cabang mana yang wajib singgah di hub (misalnya Makassar) dan mana yang langsung." },
   { href: "/app/tarif", icon: "calc", t: "Tarif dan rute", d: "Ubah harga, minimal berat, dan jadwal. Website langsung memakai harga baru." },
-  { href: "/app/harga-publik", icon: "list", t: "Harga publik", d: "Daftar harga per kota yang tampil ke pelanggan di halaman Hitung ongkir. Ubah tarif, minimal, estimasi, atau tambah kota." },
+  { href: "/app/harga-publik", icon: "tag", t: "Harga publik", d: "Daftar harga per kota yang tampil ke pelanggan di halaman Hitung ongkir. Ubah tarif, minimal, estimasi, atau tambah kota." },
   { href: "/app/tarif/riwayat", icon: "clock", t: "Riwayat harga", d: "Siapa mengubah harga, kapan, dari berapa ke berapa." },
   { href: "/app/konten", icon: "image", t: "Konten website", d: "Unggah dan atur foto dokumentasi dan testimoni yang tampil di beranda." },
   { href: "/app/pengaturan", icon: "sliders", t: "Pengaturan dan rekening", d: "Data perusahaan dan rekening bank yang tampil di invoice." },
