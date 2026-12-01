@@ -77,7 +77,7 @@ export default async function Arus({ searchParams }: { searchParams: Promise<Par
   const Kapsul = ({ k, v, ikon, t, n }: { k: keyof Param; v: string; ikon?: string; t: string; n: number }) => {
     const on = F[k] === v;
     const isi = (<>{ikon && <Icon name={ikon} size={14} />}<span>{t}</span><b>{n}</b></>);
-    return on || n > 0 ? <Link href={toggle(k, v)} className={`arus-cap ${on ? "on" : ""}`} aria-pressed={on}>{isi}</Link> : <span className="arus-cap off" aria-disabled="true">{isi}</span>;
+    return on || n > 0 ? <Link prefetch={false} href={toggle(k, v)} className={`arus-cap ${on ? "on" : ""}`} aria-pressed={on}>{isi}</Link> : <span className="arus-cap off" aria-disabled="true">{isi}</span>;
   };
 
   const kartu = (m: (typeof milik)[number]) => {
@@ -85,7 +85,7 @@ export default async function Arus({ searchParams }: { searchParams: Promise<Par
     const tahap = stagesFor(x.pickupType === "DROPOFF" ? "DROPOFF" : "PICKUP");
     const idx = (tahap as string[]).indexOf(x.status);
     return (
-      <Link key={x.id} href={`/app/resi/${x.id}`} className={`arus-kartu lift ${g.milikAnda ? "giliran" : ""}`}>
+      <Link prefetch={false} key={x.id} href={`/app/resi/${x.id}`} className={`arus-kartu lift ${g.milikAnda ? "giliran" : ""}`}>
         <span className="arus-atas"><b className="no">{x.resiNo}</b>{g.milikAnda && <span className="arus-tag">Giliran Anda</span>}</span>
         <span className="arus-rute"><b>{x.origin}</b><Icon name="arrow" size={14} /><b>{x.dest}</b>{x.mode && <em>{MODA[x.mode] ?? x.mode}</em>}</span>
         <small className="arus-sub">Untuk {x.receiverName} · {tanggalWaktu(x.createdAt)}{x.mine ? " · di tangan Anda" : ""}</small>
@@ -109,10 +109,10 @@ export default async function Arus({ searchParams }: { searchParams: Promise<Par
       </p>
 
       <nav className="arus-sw" aria-label="Arah barang">
-        <Link href={`/app/arus?a=keluar`} className={`arus-sw-i keluar ${a === "KELUAR" ? "on" : ""}`} aria-current={a === "KELUAR" ? "page" : undefined}>
+        <Link prefetch={false} href={`/app/arus?a=keluar`} className={`arus-sw-i keluar ${a === "KELUAR" ? "on" : ""}`} aria-current={a === "KELUAR" ? "page" : undefined}>
           <span className="ai"><Icon name="up" size={20} /></span><b>{keluar.total}</b><span className="at">Keluar</span><small>Dari {kota} ke tujuan</small>
         </Link>
-        <Link href={`/app/arus?a=masuk`} className={`arus-sw-i masuk ${a === "MASUK" ? "on" : ""}`} aria-current={a === "MASUK" ? "page" : undefined}>
+        <Link prefetch={false} href={`/app/arus?a=masuk`} className={`arus-sw-i masuk ${a === "MASUK" ? "on" : ""}`} aria-current={a === "MASUK" ? "page" : undefined}>
           <span className="ai"><Icon name="down" size={20} /></span><b>{masuk.total}</b><span className="at">Masuk</span><small>Dari mana pun ke {kota}</small>
         </Link>
       </nav>
@@ -130,7 +130,7 @@ export default async function Arus({ searchParams }: { searchParams: Promise<Par
           </form>
 
           <div className="arus-baris" role="group" aria-label="Fase perjalanan">
-            <Link href={href({ f: "" })} className={`arus-cap fase ${!F.f ? "on" : ""}`} aria-pressed={!F.f}><span>Semua</span><b>{hitung("f", () => true)}</b></Link>
+            <Link prefetch={false} href={href({ f: "" })} className={`arus-cap fase ${!F.f ? "on" : ""}`} aria-pressed={!F.f}><span>Semua</span><b>{hitung("f", () => true)}</b></Link>
             {faseList.map((x) => { const n = hitung("f", (m) => faseKey(m.x.status) === x.k); return x.k === "kendala" && n === 0 && F.f !== "kendala" ? null : <Kapsul key={x.k} k="f" v={x.k} ikon={IKON_FASE[x.k]} t={x.t} n={n} />; })}
           </div>
 
@@ -151,7 +151,7 @@ export default async function Arus({ searchParams }: { searchParams: Promise<Par
 
           <p className="arus-hasil" role="status">
             <span>Menampilkan <b>{tampil.length}</b> dari {ringkas.total} resi</span>
-            {aktif > 0 && <Link href={`/app/arus?a=${a.toLowerCase()}`} className="arus-reset">Hapus semua saringan</Link>}
+            {aktif > 0 && <Link prefetch={false} href={`/app/arus?a=${a.toLowerCase()}`} className="arus-reset">Hapus semua saringan</Link>}
           </p>
         </section>
       )}
