@@ -108,9 +108,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/(publik)/ongkir/page.tsx": {
-    "mtime": 1795444677.9379945,
-    "seen": 1795444804.5061717,
-    "ast_hash": "d070fc9ed54a5c9fa91234bf8b5afea4",
+    "mtime": 1796120082.2543864,
+    "seen": 1796120471.7063506,
+    "ast_hash": "9f385cbe1e256d122a57f59136489e0d",
     "semantic_hash": ""
   },
   "apps/web/src/app/(publik)/page.tsx": {
@@ -528,9 +528,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/Calculator.tsx": {
-    "mtime": 1795435231.3667784,
-    "seen": 1795435593.1446645,
-    "ast_hash": "c617fc1dd5564fb309519b4ad3351e33",
+    "mtime": 1796120061.5202444,
+    "seen": 1796120471.7065449,
+    "ast_hash": "1f25b7cf1b94c827f4a3dc55e78ccdf9",
     "semantic_hash": ""
   },
   "apps/web/src/components/CaraMasukField.tsx": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "e2e/flow.cjs": {
-    "mtime": 1796104527.5929968,
-    "seen": 1796104639.6908517,
-    "ast_hash": "99a8a3c2fe61114ea652db15bb694f38",
+    "mtime": 1796120330.844032,
+    "seen": 1796120471.7068925,
+    "ast_hash": "2f9cd3e8914c46bd6a592953b37af59f",
     "semantic_hash": ""
   },
   "e2e/kamera.cjs": {
@@ -9198,9 +9198,9 @@
     "semantic_hash": ""
   },
   "packages/core/src/service/daftarHarga.ts": {
-    "mtime": 1795444677.936032,
-    "seen": 1795444804.5067313,
-    "ast_hash": "7698f1b71237ddb4650b4ad7db7aad5e",
+    "mtime": 1796119935.9572353,
+    "seen": 1796120471.70691,
+    "ast_hash": "f6a4fe825fd176d53bd42fb95d667b2b",
     "semantic_hash": ""
   },
   "packages/core/test/daftarHarga.test.ts": {
@@ -9825,6 +9825,12 @@
     "mtime": 1796074580.642099,
     "seen": 1796084633.3409812,
     "ast_hash": "022c48245ad92533895a44392944248e",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/DaftarHargaPublik.tsx": {
+    "mtime": 1796120293.9912298,
+    "seen": 1796120471.7065551,
+    "ast_hash": "bcb593117f6c43d0792b3dc3f5a65ae4",
     "semantic_hash": ""
   },
   "package-lock.json": {
