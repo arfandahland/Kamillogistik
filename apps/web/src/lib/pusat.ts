@@ -60,6 +60,7 @@ const KELOLA: Record<string, PusatItem> = Object.fromEntries([
   { href: "/app/lamaran", icon: "copy", t: "Lamaran kerja", d: "Pelamar dari halaman karir: baca CV, hubungi lewat WhatsApp, dan catat statusnya." },
   { href: "/app/rute-hub", icon: "ship", t: "Hub transit", d: "Atur cabang mana yang wajib singgah di hub (misalnya Makassar) dan mana yang langsung." },
   { href: "/app/tarif", icon: "calc", t: "Tarif dan rute", d: "Ubah harga, minimal berat, dan jadwal. Website langsung memakai harga baru." },
+  { href: "/app/harga-publik", icon: "list", t: "Harga publik", d: "Daftar harga per kota yang tampil ke pelanggan di halaman Hitung ongkir. Ubah tarif, minimal, estimasi, atau tambah kota." },
   { href: "/app/tarif/riwayat", icon: "clock", t: "Riwayat harga", d: "Siapa mengubah harga, kapan, dari berapa ke berapa." },
   { href: "/app/konten", icon: "image", t: "Konten website", d: "Unggah dan atur foto dokumentasi dan testimoni yang tampil di beranda." },
   { href: "/app/pengaturan", icon: "sliders", t: "Pengaturan dan rekening", d: "Data perusahaan dan rekening bank yang tampil di invoice." },
@@ -77,7 +78,7 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
         G("operasional", "Operasi", "Operasional harian", "Pantau muatan, pelanggan, dan masalah.", "truck", K("/app/ringkasan", "/app/peta", "/app/manifest", "/app/mv", "/app/tindak-lanjut", "/app/kendala", "/app/jemput", "/app/klaim", "/app/cari", "/app/hapus-resi")),
         G("uang", "Uang", "Uang dan laporan", "Pemasukan, piutang, margin, dan komisi.", "cash", K("/app/keuangan", "/app/keuangan/belum-ditagih", "/app/tagihan", "/app/margin", "/app/laba-rugi", "/app/keuangan/komisi", "/app/keuangan/input-absen", "/app/keuangan/kehadiran", "/app/laporan")),
         G("orang", "Orang", "Orang dan mitra", "Petugas, pegawai, mitra, pelanggan, dan rekrutmen.", "users", K("/app/petugas", "/app/karyawan", "/app/pegawai", "/app/absen/qr", "/app/mitra", "/app/korporat", "/app/calon-mitra", "/app/rekrutmen", "/app/lamaran")),
-        G("sistem", "Sistem", "Harga, website, dan sistem", "Tarif, konten, pengaturan, dan catatan aktivitas.", "sliders", K("/app/tarif", "/app/rute-hub", "/app/tarif/riwayat", "/app/konten", "/app/pengaturan", "/app/catatan")),
+        G("sistem", "Sistem", "Harga, website, dan sistem", "Tarif, konten, pengaturan, dan catatan aktivitas.", "sliders", K("/app/tarif", "/app/harga-publik", "/app/rute-hub", "/app/tarif/riwayat", "/app/konten", "/app/pengaturan", "/app/catatan")),
         AKUN,
       ].map((g) => (role === "OWNER" ? { ...g, items: g.items.filter((i) => !HANYA_ADMIN.includes(i.href)) } : g)).filter((g) => g.items.length > 0);
       return { judul: "Kelola bisnis", sapa: "Semua pengaturan dikelompokkan menurut pekerjaannya. Setiap perubahan tercatat permanen.", grup };

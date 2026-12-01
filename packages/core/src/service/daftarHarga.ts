@@ -6,7 +6,7 @@
  * Nomor kode tujuan (PL-001 dst.) mengikuti urutan baris; tambahkan data baru di akhir supaya kode lama tetap.
  */
 export type AsalHarga = "JKT" | "MKS" | "BDG" | "SUB";
-export type HargaBaris = { asal: AsalHarga; kota: string; wilayah: string; rate: number; minKg: number; eta: string };
+export type HargaBaris = { asal: AsalHarga; kota: string; wilayah: string; rate: number; minKg: number; eta: string; no?: number };
 
 type Baris = [kota: string, rate: number, minKg: number, eta: string];
 const G = (asal: AsalHarga, wilayah: string, baris: Baris[]): HargaBaris[] => baris.map(([kota, rate, minKg, eta]) => ({ asal, kota, wilayah, rate, minKg, eta }));
@@ -115,7 +115,15 @@ export const ASAL_HARGA: Record<AsalHarga, { kota: string; layanan: string; cata
 };
 
 /** Kode tujuan untuk daftar ini: "PL-" + nomor urut baris (data baru ditambahkan di akhir supaya nomor lama tetap). Tidak pernah bentrok dengan kode cabang. */
-export const kodeHarga = (h: HargaBaris) => "PL-" + String(DAFTAR_HARGA.indexOf(h) + 1).padStart(3, "0");
+export const kodeHarga = (h: HargaBaris) => "PL-" + String(h.no ?? DAFTAR_HARGA.indexOf(h) + 1).padStart(3, "0");
+
+/**
+ * Mengganti isi daftar dengan data dari database (diatur Super Admin). Bila database kosong atau tidak terjangkau, isi bawaan di atas tetap dipakai.
+ * Nomor `no` dari database menjaga kode tujuan (PL-001 dst.) tetap sama walau ada baris yang dinonaktifkan.
+ */
+export function gantiDaftarHarga(baris: HargaBaris[]): void {
+  if (baris.length > 0) DAFTAR_HARGA.splice(0, DAFTAR_HARGA.length, ...baris);
+}
 
 export function cariHarga(asal: string, kodeTujuan: string): HargaBaris | undefined {
   return DAFTAR_HARGA.find((h) => h.asal === asal.toUpperCase() && kodeHarga(h) === kodeTujuan.toUpperCase());

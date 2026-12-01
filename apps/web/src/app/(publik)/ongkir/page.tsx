@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Calculator from "@/components/Calculator";
 import DaftarHargaPublik, { type HargaAsal } from "@/components/DaftarHargaPublik";
+import { muatDaftarHarga } from "@/lib/daftarHargaDb";
 import { getPublicRoutes } from "@/lib/routes";
 import { ASAL_HARGA, DAFTAR_HARGA, etaTengah, kodeHarga } from "@kamil/core";
 
@@ -8,6 +9,7 @@ export const metadata: Metadata = { title: "Hitung Ongkir Kirim Barang", descrip
 
 export default async function Ongkir({ searchParams }: { searchParams: Promise<{ dari?: string; ke?: string }> }) {
   const sp = await searchParams;
+  await muatDaftarHarga();
   const dariMaster = (await getPublicRoutes()) as any[];
   const kunci = (asal: string, kota: string) => `${asal}|${kota.toLowerCase()}`;
   // Daftar harga resmi (berkas PRICE LIST) menjadi acuan harga per kg yang tampil ke pelanggan. Tarif master per kg untuk kota yang sama digantikan;

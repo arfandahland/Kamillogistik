@@ -2035,6 +2035,39 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await cx.close();
   } catch (e) { ok("AT pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
+
+  console.log("\n[AU] Harga publik di database: Super Admin mengubah, halaman pelanggan ikut berubah");
+  try {
+    const sa = await login(browser, "owner@uji.id", "Pemilik2026x", { width: 390, height: 844 });
+    await sa.page.goto(`${BASE}/app/harga-publik?asal=JKT`, { waitUntil: "networkidle" });
+    ok("AU1 Super Admin membuka halaman Harga publik dengan daftar kota dan kolom cari pintar", (await sa.page.locator(".hp-row").count()) >= 20 && (await sa.page.locator(".dp-cari input").count()) === 1, String(await sa.page.locator(".hp-row").count()));
+    await sa.page.fill(".dp-cari input", "kendari");
+    await sa.page.waitForTimeout(400);
+    const baris = sa.page.locator(".hp-row:visible").first();
+    ok("AU2 Cari Kendari menampilkan barisnya dengan tarif Rp6.500", (await sa.page.locator(".hp-row:visible").count()) === 1 && (await baris.locator("input[name=rate]").inputValue()) === "6500");
+    await baris.locator("input[name=rate]").fill("6600");
+    await Promise.all([sa.page.waitForURL(/ok=/, { timeout: 60000 }), baris.locator("button:not([type=button])").click()]);
+    ok("AU3 Simpan harga berhasil dengan pesan", /langsung tampil/.test(await sa.page.locator(".ok").first().innerText()));
+    const pb = await ctxFor(browser, { width: 390, height: 844 });
+    await pb.page.goto(`${BASE}/ongkir`, { waitUntil: "networkidle" });
+    await pb.page.locator(".hg-wh").first().click();
+    await pb.page.fill(".hg-cari input", "kendari");
+    ok("AU4 Halaman Hitung ongkir pelanggan menampilkan harga baru Rp6.600", /Rp\s?6\.600/.test(await pb.page.locator(".hg-tr:not(.hg-th)").first().innerText().catch(() => "")), await pb.page.locator(".hg-tr:not(.hg-th)").first().innerText().catch(() => "-"));
+    await pb.ctx.close();
+    await sa.page.goto(`${BASE}/app/harga-publik?asal=JKT`, { waitUntil: "networkidle" });
+    await sa.page.fill(".dp-cari input", "kendari");
+    await sa.page.waitForTimeout(400);
+    const b2 = sa.page.locator(".hp-row:visible").first();
+    await b2.locator("input[name=rate]").fill("6500");
+    await Promise.all([sa.page.waitForURL(/ok=/, { timeout: 60000 }), b2.locator("button:not([type=button])").click()]);
+    ok("AU5 Harga dikembalikan ke Rp6.500", /langsung tampil/.test(await sa.page.locator(".ok").first().innerText()));
+    await sa.ctx.close();
+    const kg = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
+    await kg.page.goto(`${BASE}/app/harga-publik`, { waitUntil: "networkidle" });
+    ok("AU6 Kasir tidak bisa membuka halaman Harga publik", !/Harga publik/.test(await kg.page.locator("h1").first().innerText().catch(() => "")));
+    await kg.ctx.close();
+  } catch (e) { ok("AU pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
+
   await browser.close();
   const fail = results.filter((r) => !r.ok);
   console.log(`\n==== HASIL: ${results.length - fail.length}/${results.length} lolos ====`);
