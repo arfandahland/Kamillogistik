@@ -1920,7 +1920,8 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("AR5 Finance membuka halaman Setoran COD", /Setoran COD/.test(await fn.page.locator("body").innerText()));
     await fn.page.goto(`${BASE}/app/keuangan`, { waitUntil: "networkidle" });
     const lebar = await fn.page.evaluate(() => { const t = document.querySelector(".tabbar .tab"); return { scroll: !!document.querySelector(".tabbar.scroll"), w: t ? t.getBoundingClientRect().width : 0 }; });
-    ok("AR6 Tab bawah Finance digeser mendatar dan tiap tombol cukup lebar", lebar.scroll && lebar.w >= 60, JSON.stringify(lebar));
+    const fit = await fn.page.evaluate(() => { const t = document.querySelector(".tabbar"); return { n: t.querySelectorAll(".tab").length, sw: t.scrollWidth, cw: t.clientWidth }; });
+    ok("AR6 Tab bawah Finance maksimal 7 tombol dan muat tanpa digeser", fit.n <= 7 && fit.sw <= fit.cw + 1, JSON.stringify(fit));
     await fn.ctx.close();
     const kr = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
     await kr.page.goto(`${BASE}/app`, { waitUntil: "networkidle" });
@@ -1946,6 +1947,50 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("AR9 PWA: service worker aktif di halaman publik", reg);
     await ctxp.close();
   } catch (e) { ok("AR pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
+
+
+  console.log("\n[AS] Menu bawah muat, cari dan saringan pintar, hapus resi");
+  try {
+    const ks = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
+    await ks.page.goto(`${BASE}/app`, { waitUntil: "networkidle" });
+    const fitK = await ks.page.evaluate(() => { const t = document.querySelector(".tabbar"); return { n: t.querySelectorAll(".tab").length, sw: t.scrollWidth, cw: t.clientWidth }; });
+    ok("AS1 Menu bawah Kasir maksimal 7 tombol dan muat tanpa digeser", fitK.n <= 7 && fitK.sw <= fitK.cw + 1, JSON.stringify(fitK));
+    await ks.page.goto(`${BASE}/app/hapus-resi`, { waitUntil: "networkidle" });
+    const jml = await ks.page.locator(".hps-row").count();
+    ok("AS2 Halaman Hapus resi menampilkan daftar resi cabang Kasir", jml >= 1, String(jml));
+    const adaCari = (await ks.page.locator(".dp-cari input").count()) >= 1;
+    ok("AS3 Kolom cari pintar muncul pada daftar panjang", jml < 6 || adaCari, `${jml} baris`);
+    if (adaCari) {
+      await ks.page.fill(".dp-cari input", "zzzqqq-tidak-ada");
+      await ks.page.waitForTimeout(400);
+      ok("AS4 Cari tanpa hasil menampilkan pesan Tidak ada yang cocok dan menyembunyikan baris", (await ks.page.locator(".dp-kosong").count()) === 1 && (await ks.page.locator(".hps-row:visible").count()) === 0);
+      await ks.page.click(".dp-kosong button");
+      await ks.page.waitForTimeout(400);
+      ok("AS5 Hapus saringan mengembalikan daftar", (await ks.page.locator(".hps-row:visible").count()) >= 1 && (await ks.page.locator(".dp-kosong").count()) === 0);
+      const nomor = (await ks.page.locator(".hps-row:visible b").first().innerText()).trim();
+      await ks.page.fill(".dp-cari input", nomor.slice(-8));
+      await ks.page.waitForTimeout(400);
+      const sisa = await ks.page.locator(".hps-row:visible").count();
+      ok("AS6 Cari sebagian nomor resi menemukan resi tersebut", sisa >= 1 && sisa < jml + 1, `${sisa} dari ${jml}`);
+      await ks.page.fill(".dp-cari input", "");
+    }
+    const target = ks.page.locator(".hps-row:not(.off)").first();
+    if ((await target.count()) === 0) { ok("AS7 Ada resi yang boleh dihapus Kasir", false, "tidak ada"); }
+    else {
+      const noHapus = (await target.locator("b").first().innerText()).trim();
+      await target.locator("input[name=id]").check();
+      await ks.page.fill("#hp-al", "uji e2e hapus resi");
+      await ks.page.check("input[name=yakin]");
+      await Promise.all([ks.page.waitForURL(/ok=/, { timeout: 60000 }), ks.page.click("form.hapus-form button.btn.ghost[type=submit], form.hapus-form button[type=submit]")]);
+      ok("AS7 Kasir menghapus resi dan melihat pesan berhasil", /dihapus permanen/.test(await ks.page.locator(".ok").first().innerText()));
+      ok("AS8 Resi yang dihapus hilang dari daftar", !(await ks.page.locator("body").innerText()).includes(noHapus));
+    }
+    await ks.ctx.close();
+    const kh = await login(browser, "gudang@uji.id", PASS, { width: 390, height: 844 });
+    await kh.page.goto(`${BASE}/app/hapus-resi`, { waitUntil: "networkidle" });
+    ok("AS9 Staf gudang tidak bisa membuka Hapus resi", !/Hapus resi/.test(await kh.page.locator("h1").first().innerText().catch(() => "")));
+    await kh.ctx.close();
+  } catch (e) { ok("AS pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
   await browser.close();
   const fail = results.filter((r) => !r.ok);
