@@ -77,7 +77,7 @@ export default async function Arus({ searchParams }: { searchParams: Promise<Par
   const Kapsul = ({ k, v, ikon, t, n }: { k: keyof Param; v: string; ikon?: string; t: string; n: number }) => {
     const on = F[k] === v;
     const isi = (<>{ikon && <Icon name={ikon} size={14} />}<span>{t}</span><b>{n}</b></>);
-    return on || n > 0 ? <Link prefetch={false} href={toggle(k, v)} className={`arus-cap ${on ? "on" : ""}`} aria-pressed={on}>{isi}</Link> : <span className="arus-cap off" aria-disabled="true">{isi}</span>;
+    return on || n > 0 ? <a href={toggle(k, v)} className={`arus-cap ${on ? "on" : ""}`} aria-pressed={on}>{isi}</a> : <span className="arus-cap off" aria-disabled="true">{isi}</span>;
   };
 
   const kartu = (m: (typeof milik)[number]) => {
@@ -130,7 +130,7 @@ export default async function Arus({ searchParams }: { searchParams: Promise<Par
           </form>
 
           <div className="arus-baris" role="group" aria-label="Fase perjalanan">
-            <Link prefetch={false} href={href({ f: "" })} className={`arus-cap fase ${!F.f ? "on" : ""}`} aria-pressed={!F.f}><span>Semua</span><b>{hitung("f", () => true)}</b></Link>
+            <a href={href({ f: "" })} className={`arus-cap fase ${!F.f ? "on" : ""}`} aria-pressed={!F.f}><span>Semua</span><b>{hitung("f", () => true)}</b></a>
             {faseList.map((x) => { const n = hitung("f", (m) => faseKey(m.x.status) === x.k); return x.k === "kendala" && n === 0 && F.f !== "kendala" ? null : <Kapsul key={x.k} k="f" v={x.k} ikon={IKON_FASE[x.k]} t={x.t} n={n} />; })}
           </div>
 
@@ -151,7 +151,7 @@ export default async function Arus({ searchParams }: { searchParams: Promise<Par
 
           <p className="arus-hasil" role="status">
             <span>Menampilkan <b>{tampil.length}</b> dari {ringkas.total} resi</span>
-            {aktif > 0 && <Link prefetch={false} href={`/app/arus?a=${a.toLowerCase()}`} className="arus-reset">Hapus semua saringan</Link>}
+            {aktif > 0 && <a href={`/app/arus?a=${a.toLowerCase()}`} className="arus-reset">Hapus semua saringan</a>}
           </p>
         </section>
       )}

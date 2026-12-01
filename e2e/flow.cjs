@@ -186,7 +186,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       await pg2.keyboard.press("Escape");
       ok("AQ3c laci kaca tertutup dengan tombol Esc", (await pg2.locator("[role=dialog]").count()) === 0);
       const tb = await pg2.locator(".tabbar").innerText();
-      ok("AQ4 menu bawah Kasir: Beranda, Resi baru, Manifest, Pindai, Tagihan, Kontak, Muatan", ["Beranda", "Resi baru", "Manifest", "Pindai", "Tagihan", "Kontak", "Muatan"].every((x) => tb.includes(x)));
+      ok("AQ4 menu bawah Kasir: Beranda, Resi baru, Manifest, Pindai, Tagihan, Pusat", ["Beranda", "Resi baru", "Manifest", "Pindai", "Tagihan", "Pusat"].every((x) => tb.includes(x)));
       await pg2.goto(`${BASE}/app`, { waitUntil: "networkidle" });
       ok("AQ5 beranda Kasir tanpa dropdown: semua kartu ringkasan terbuka, grafik pelanggan langganan tersedia", (await pg2.locator("details.ringkas:not([open])").count()) === 0 && (await pg2.locator("details.ringkas.statis").count()) >= 2);
       await pg2.close(); }
@@ -1307,7 +1307,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const fn = await login(browser, "finance@uji.id", PASS, { width: 390, height: 844 });
     ok("AE17 Finance masuk dan diarahkan ke Keuangan", fn.loggedIn && /\/app\/keuangan/.test((await (async () => { await fn.page.goto(`${BASE}/app`, { waitUntil: "networkidle" }); return fn.page.url(); })())));
     const tabF = await fn.page.locator(".tabbar").innerText();
-    ok("AE18 menu bawah Finance: Keuangan, Tagihan, Laporan, Dokumen", /Keuangan/.test(tabF) && /Tagihan/.test(tabF) && /Laporan/.test(tabF) && /Dokumen/.test(tabF) && !/Pindai/.test(tabF), tabF.replace(/\n/g, " "));
+    ok("AE18 menu bawah Finance: ada tombol Pusat (kelompok dilipat)", /Pusat/.test(tabF) && !/Pindai/.test(tabF), tabF.replace(/\n/g, " "));
     await fn.page.goto(`${BASE}/app/tagihan`, { waitUntil: "networkidle" });
     ok("AE19 Finance melihat daftar tagihan", /Tagihan/.test(await fn.page.locator("h1").first().innerText()) && (await fn.page.locator("main .err").count()) === 0);
     const mid = sqlq(`SELECT id FROM manifests WHERE status <> 'OPEN' ORDER BY created_at LIMIT 1;`);
