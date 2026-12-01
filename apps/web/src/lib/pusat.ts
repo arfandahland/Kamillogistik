@@ -20,7 +20,7 @@ const AKUN = G("akun", "", "Akun saya", "Data diri, kata sandi, dan bantuan.", "
 const CARI: PusatItem = { href: "/app/cari", icon: "search", t: "Cari resi", d: "Ketik nomor resi atau nama pengirim dan penerima." };
 const SERAH: PusatItem = { href: "/app/serah", icon: "swap", t: "Serah terima", d: "Terima atau serahkan barang ke petugas lain dengan tombol konfirmasi." };
 const CODM: PusatItem = { href: "/app/cod", icon: "cash", t: "Setoran COD", d: "Uang COD yang dicatat kurir. Finance mencocokkan uangnya sebelum tagihan lunas." };
-const HAPUS: PusatItem = { href: "/app/hapus-resi", icon: "trash", t: "Hapus resi", d: "Bersihkan data contoh atau data lama. Bisa banyak sekaligus, alasan wajib." };
+const HAPUS: PusatItem = { href: "/app/hapus-resi", icon: "trash", t: "Hapus resi", d: "Khusus Super Admin: bersihkan data contoh. Kasir cukup membatalkan resi." };
 const DIHUBUNGI: PusatItem = { href: "/app/tindak-lanjut", icon: "chat", t: "Perlu dihubungi", d: "Pelanggan yang menunggu kabar: belum dijemput, belum diantar, atau tagihan jatuh tempo." };
 const JEMPUT: PusatItem = { href: "/app/jemput", icon: "box", t: "Pesanan jemput", d: "Pesanan penjemputan dari website: hubungi pelanggan dan atur jadwalnya." };
 const KLAIM: PusatItem = { href: "/app/klaim", icon: "shield", t: "Klaim dan keluhan", d: "Laporan barang rusak, hilang, atau keluhan layanan beserta usulan penyelesaiannya." };
@@ -35,6 +35,7 @@ export const PERAN_PUSAT = ["MITRA_POS", "DEPO", "HUB_MANAGER", "WAREHOUSE", "DR
 /** Daftar halaman Pemilik dan Super Admin. */
 const KELOLA: Record<string, PusatItem> = Object.fromEntries([
   { href: "/app/ringkasan", icon: "sparkle", t: "Ringkasan harian", d: "Resi baru, terkirim, uang masuk, masalah, dan kinerja tiap mitra. Bisa dibagikan ke WhatsApp." },
+  { href: "/app/semua", icon: "list", t: "Semua resi", d: "Daftar seluruh resi dengan pencarian dan saringan status." },
   { href: "/app/peta", icon: "pin", t: "Peta pantauan", d: "Posisi muatan antar kota, muatan yang terlambat, dan kota yang tertahan." },
   MANIFEST,
   { href: "/app/mv", icon: "truck", t: "Divisi MV", d: "Alokasi pengiriman keluar, HPP, pemantauan, dan dokumen tiap divisi." },
@@ -60,7 +61,7 @@ const KELOLA: Record<string, PusatItem> = Object.fromEntries([
   { href: "/app/lamaran", icon: "copy", t: "Lamaran kerja", d: "Pelamar dari halaman karir: baca CV, hubungi lewat WhatsApp, dan catat statusnya." },
   { href: "/app/rute-hub", icon: "ship", t: "Hub transit", d: "Atur cabang mana yang wajib singgah di hub (misalnya Makassar) dan mana yang langsung." },
   { href: "/app/tarif", icon: "calc", t: "Tarif dan rute", d: "Ubah harga, minimal berat, dan jadwal. Website langsung memakai harga baru." },
-  { href: "/app/harga-publik", icon: "tag", t: "Harga publik", d: "Daftar harga per kota yang tampil ke pelanggan di halaman Hitung ongkir. Ubah tarif, minimal, estimasi, atau tambah kota." },
+  { href: "/app/harga-publik", icon: "tag", t: "Harga publik", d: "Daftar harga per kota sebagai acuan estimasi di kalkulator ongkir pelanggan (harga resi tetap ditentukan Kasir). Ubah tarif, minimal, estimasi, atau tambah kota." },
   { href: "/app/tarif/riwayat", icon: "clock", t: "Riwayat harga", d: "Siapa mengubah harga, kapan, dari berapa ke berapa." },
   { href: "/app/konten", icon: "image", t: "Konten website", d: "Unggah dan atur foto dokumentasi dan testimoni yang tampil di beranda." },
   { href: "/app/pengaturan", icon: "sliders", t: "Pengaturan dan rekening", d: "Data perusahaan dan rekening bank yang tampil di invoice." },
@@ -75,16 +76,18 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
   switch (role) {
     case "SUPER_ADMIN": case "OWNER": {
       const grup = [
-        G("operasional", "Operasi", "Operasional harian", "Pantau muatan, pelanggan, dan masalah.", "truck", K("/app/ringkasan", "/app/peta", "/app/manifest", "/app/mv", "/app/tindak-lanjut", "/app/kendala", "/app/jemput", "/app/klaim", "/app/cari", "/app/hapus-resi")),
-        G("uang", "Uang", "Uang dan laporan", "Pemasukan, piutang, margin, dan komisi.", "cash", K("/app/keuangan", "/app/keuangan/belum-ditagih", "/app/tagihan", "/app/margin", "/app/laba-rugi", "/app/keuangan/komisi", "/app/keuangan/input-absen", "/app/keuangan/kehadiran", "/app/laporan")),
-        G("orang", "Orang", "Orang dan mitra", "Petugas, pegawai, mitra, pelanggan, dan rekrutmen.", "users", K("/app/petugas", "/app/karyawan", "/app/pegawai", "/app/absen/qr", "/app/mitra", "/app/korporat", "/app/calon-mitra", "/app/rekrutmen", "/app/lamaran")),
-        G("sistem", "Sistem", "Harga, website, dan sistem", "Tarif, konten, pengaturan, dan catatan aktivitas.", "sliders", K("/app/tarif", "/app/harga-publik", "/app/rute-hub", "/app/tarif/riwayat", "/app/konten", "/app/pengaturan", "/app/catatan")),
+        G("operasional", "Operasi", "Operasional harian", "Pantau muatan, pelanggan, dan masalah.", "truck", K("/app/ringkasan", "/app/peta", "/app/semua", "/app/manifest", "/app/mv", "/app/tindak-lanjut", "/app/kendala", "/app/jemput", "/app/klaim", "/app/cari")),
+        G("uang", "Uang", "Uang dan laporan", "Pemasukan, piutang, margin, dan komisi.", "cash", K("/app/keuangan", "/app/keuangan/belum-ditagih", "/app/tagihan", "/app/laba-rugi", "/app/margin", "/app/keuangan/komisi", "/app/laporan")),
+        G("orang", "Orang", "Petugas dan pegawai", "Akun petugas, karyawan, absensi, dan kepegawaian.", "users", K("/app/petugas", "/app/karyawan", "/app/pegawai", "/app/keuangan/input-absen", "/app/keuangan/kehadiran", "/app/absen/qr")),
+        G("mitra", "Mitra", "Mitra, pelanggan, dan rekrutmen", "Gerai mitra, pelanggan korporat, calon mitra, dan lamaran kerja.", "store", K("/app/mitra", "/app/korporat", "/app/calon-mitra", "/app/rekrutmen", "/app/lamaran")),
+        G("harga", "Harga", "Harga dan rute", "Tarif master Kasir, harga publik, riwayat perubahan, dan hub transit.", "tag", K("/app/tarif", "/app/harga-publik", "/app/tarif/riwayat", "/app/rute-hub")),
+        G("sistem", "Sistem", "Website dan sistem", "Konten website, pengaturan, catatan aktivitas, dan pembersihan data.", "sliders", K("/app/konten", "/app/pengaturan", "/app/catatan", "/app/hapus-resi")),
         AKUN,
       ].map((g) => (role === "OWNER" ? { ...g, items: g.items.filter((i) => !HANYA_ADMIN.includes(i.href)) } : g)).filter((g) => g.items.length > 0);
       return { judul: "Kelola bisnis", sapa: "Semua pengaturan dikelompokkan menurut pekerjaannya. Setiap perubahan tercatat permanen.", grup };
     }
     case "MITRA_POS": return { judul: "Pusat Kasir", sapa: "Semua alat Kasir, dikelompokkan menurut pekerjaannya.", grup: [
-      G("kontak", "Kontak", "Pelanggan", "Jaga hubungan dan jawab pertanyaan.", "users", [DIHUBUNGI, JEMPUT, CARI, HAPUS]),
+      G("kontak", "Kontak", "Pelanggan", "Jaga hubungan dan jawab pertanyaan.", "users", [DIHUBUNGI, JEMPUT, CARI]),
       G("muatan", "Muatan", "Manifest dan arus barang", "Susun manifest dan pantau barang masuk dan keluar.", "layers", [MANIFEST, ARUS]), AKUN] };
     case "DEPO": return { judul: "Pusat Depo", sapa: "Terima barang, buat resi cepat, dan susun manifest di depo Anda.", grup: [
       G("muatan", "Muatan", "Manifest dan arus barang", "Susun manifest dan pantau barang masuk dan keluar.", "layers", [TIMBANG, MANIFEST, ARUS, CARI]), AKUN] };
@@ -126,4 +129,10 @@ export function tabsGrup(role: string, klaim: string[] = []) {
     also.forEach((h) => dipakai.add(h));
     return { href: `/app/pusat?g=${g.slug}`, label: g.tab, icon: g.icon, grup: g.slug, also };
   });
+}
+
+/** Strip tab dalam halaman: tiap topik Pemilik/Super Admin punya satu menu utama dan tab untuk halaman di dalamnya. */
+export function topikTab(role: string): { slug: string; judul: string; tabs: { href: string; label: string }[] }[] {
+  if (role !== "SUPER_ADMIN" && role !== "OWNER") return [];
+  return grupPusat(role).grup.filter((g) => g.tab).map((g) => ({ slug: g.slug, judul: g.tab, tabs: g.items.filter((i) => i.href !== "/app/cari").map((i) => ({ href: i.href.split("?")[0]!, label: i.t })) }));
 }

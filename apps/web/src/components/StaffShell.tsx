@@ -9,7 +9,8 @@ import { keluar } from "@/app/app/actions";
 import { initials, sapaan, rapikanNama } from "@/lib/ui";
 import { NavIndukProvider } from "./NavInduk";
 import PanduanAwal from "./PanduanAwal";
-import { grupPusat, PERAN_PUSAT, tabsGrup } from "@/lib/pusat";
+import { grupPusat, PERAN_PUSAT, tabsGrup, topikTab } from "@/lib/pusat";
+import TabTopik from "./TabTopik";
 
 type Tab = { href: string; label: string; icon: string; badge?: number; featured?: boolean; also?: string[]; grup?: string; sec?: string };
 
@@ -29,7 +30,7 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
     : me.role === "MV" || me.role === "MV_MASTER"
     ? [{ href: "/app/mv", label: "Beranda", icon: "home" }, { href: "/app/mv/alokasi", label: "Alokasi", icon: "truck", also: ["/app/mv/vendor"] }, { href: "/app/mv/tracking", label: "Kiriman", icon: "pin" }, { href: "/app/mv/sj", label: "SJ", icon: "file", also: ["/app/mv/tanda-terima"] }]
     : owner
-    ? [{ href: "/app", label: "Pantauan", icon: "chart" }, { href: "/app/semua", label: "Resi", icon: "list" }]
+    ? [{ href: "/app", label: "Pantauan", icon: "chart" }]
     : me.role === "KONTEN"
     ? [{ href: "/app/konten", label: "Konten", icon: "grid" }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : [
@@ -55,6 +56,8 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
     ...lurus.map((t) => ({ ...t, featured: false })),
     ...(PERAN_PUSAT.includes(me.role) ? grupPusat(me.role).grup.flatMap((g) => g.items.filter((i) => !klaim.includes(i.href)).map((i) => ({ href: i.href, label: i.t, icon: i.icon, sec: g.judul }))) : []),
   ].filter((t, i, a) => a.findIndex((x) => x.href === t.href) === i);
+  const navPemilik: Tab[] = [...lurus.map((t) => ({ ...t, featured: false })), ...grupTab.map((g) => ({ href: g.href, label: g.label, icon: g.icon, also: g.also })), { href: "/app/cari", label: "Cari resi", icon: "search" }, { href: "/app/akun", label: "Akun", icon: "user" }];
+  const navSamping = owner ? navPemilik : navAll;
   const role = ROLE_LABEL[me.role] ?? me.role;
   const tanggal = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Makassar" }).format(new Date());
   const tabHrefs = tabsBawah.map((t) => t.href);
@@ -62,7 +65,7 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
   return (
     <NavIndukProvider tabs={tabHrefs} induk={induk}>
     <div className="appshell has-tabbar">
-      <Sidebar tabs={navAll} footer={
+      <Sidebar tabs={navSamping} footer={
         <div className="who">
           <div className="whorow"><span className="avatar">{initials(me.name)}</span><div><b>{rapikanNama(me.name)}</b><small>{role}{me.branchName ? ` · ${me.branchName}` : ""}</small></div></div>
           <form action={keluar}><button className="sout"><Icon name="out" size={18} /> Keluar</button></form>
@@ -74,6 +77,7 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
           <div><b>{sapaan()}, {rapikanNama(me.name)}</b><small>{tanggal}</small></div>
           <span className="rolechip dk"><Icon name="shield" size={14} /> {role}{me.branchName ? ` · ${me.branchName}` : " · Semua cabang"}</span>
         </div>
+        {owner && <TabTopik topik={topikTab(me.role)} />}
         {children}
         <Gerak />
         <AutoLabel />

@@ -13,7 +13,7 @@ type Baris = { id: string; resi_no: string; status: string; pengirim: string; pe
 const STATUS: Record<string, string> = { CREATED: "Baru dibuat", PICKED_UP: "Sudah dijemput", AT_ORIGIN_HUB: "Di gudang asal", SORTED_INVOICED: "Siap muat", LOADED: "Dimuat", IN_TRANSIT_SEA: "Di perjalanan", ARRIVED_DEST_PORT: "Tiba di pelabuhan", AT_DEST_HUB: "Di gudang tujuan", OUT_FOR_DELIVERY: "Diantar", DELIVERED: "Terkirim", CANCELLED: "Dibatalkan", EXCEPTION: "Ada kendala" };
 
 export default async function HapusResiPage({ searchParams }: { searchParams: Promise<{ hal?: string; e?: string; ok?: string }> }) {
-  const me = await requireRole(["SUPER_ADMIN", "MITRA_POS"]); const role = me.role;
+  const me = await requireRole(["SUPER_ADMIN"]); const role = me.role;
   const sp = await searchParams;
   const r = await staffRpc<Baris[]>("shipment_delete_list");
   const rows = r.data ?? [];
@@ -32,7 +32,7 @@ export default async function HapusResiPage({ searchParams }: { searchParams: Pr
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <BackLink />
       <div className="pghead"><div><h1>Hapus resi</h1>
-        <p className="muted">Untuk membersihkan data contoh atau data lama. {role === "MITRA_POS" ? "Kasir bisa menghapus resi cabang sendiri yang belum masuk manifest atau berangkat." : "Super Admin bisa menghapus resi apa pun."} Penghapusan permanen dan tercatat di catatan aktivitas. Resi yang invoicenya sudah dibayar tidak bisa dihapus (batalkan saja).</p></div></div>
+        <p className="muted">Untuk membersihkan data contoh atau data lama. Super Admin bisa menghapus resi apa pun. Kasir cukup membatalkan resi. Penghapusan permanen dan tercatat di catatan aktivitas. Resi yang invoicenya sudah dibayar tidak bisa dihapus (batalkan saja).</p></div></div>
       {sp.e && <div className="err" role="alert">{sp.e}</div>}
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {r.error && <div className="err">{r.error}</div>}

@@ -1524,7 +1524,8 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     };
     ok("AO1 Super Admin membuat akun MV cabang Jakarta", /dibuat/.test(await buatMv("MV Jakarta Uji", "mv.jkt@uji.id", "MV", "Jakarta")));
     ok("AO2 Super Admin membuat akun MV Master tanpa cabang", /dibuat/.test(await buatMv("MV Master Uji", "mv.master@uji.id", "MV_MASTER", "")));
-    ok("AO3 menu samping Super Admin memuat Divisi MV", (await sa.page.locator("a[href='/app/mv']").count()) >= 1);
+    await sa.page.goto(`${BASE}/app/mv`, { waitUntil: "networkidle" });
+    ok("AO3 Divisi MV muncul sebagai tab di topik Operasi untuk Super Admin", (await sa.page.locator(".tab-topik a[href='/app/mv']").count()) === 1);
     {
       await sa.page.goto(`${BASE}/app/pusat?g=operasional`, { waitUntil: "networkidle" });
       ok("AS1 tab Operasi: dua menu utama berdampingan (Bento) dan Cari resi menjadi kolom cari", (await sa.page.locator(".gl-bentos > *").count()) === 2 && (await sa.page.locator("form[action='/app/cari']").count()) === 1 && (await sa.page.locator(".gl-daftar .gl-baris").filter({ hasText: "Cari resi" }).count()) === 0);
@@ -1537,7 +1538,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       await sa.page.locator("[role=dialog] a[href='/app/manifest?s=SEALED']").click();
       await sa.page.waitForURL(/manifest\?s=SEALED/, { timeout: 45000 }).catch(() => {});
       ok("AS4 pilihan cepat di laci membuka halaman asli dengan filter yang sama", /manifest\?s=SEALED/.test(sa.page.url()));
-      for (const g of ["uang", "orang", "sistem"]) { await sa.page.goto(`${BASE}/app/pusat?g=${g}`, { waitUntil: "networkidle" }); ok(`AS5 tab ${g}: daftar berkelompok dalam satu kontainer kaca tanpa galat`, (await sa.page.locator(".gl-daftar").count()) >= 1 && !/Terjadi kesalahan|Application error/.test(await sa.page.locator("main").innerText())); }
+      for (const g of ["uang", "orang", "mitra", "harga", "sistem"]) { await sa.page.goto(`${BASE}/app/pusat?g=${g}`, { waitUntil: "networkidle" }); ok(`AS5 tab ${g}: daftar berkelompok dalam satu kontainer kaca tanpa galat`, (await sa.page.locator(".gl-daftar").count()) >= 1 && !/Terjadi kesalahan|Application error/.test(await sa.page.locator("main").innerText())); }
       const ikon = await sa.page.evaluate(() => [...document.querySelectorAll("main .gl-ik svg")].map((s) => s.innerHTML));
       ok("AS6 ikon menu pada satu tab tidak ada yang kembar", new Set(ikon).size === ikon.length, String(ikon.length));
     }
@@ -1959,36 +1960,42 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const fitK = await ks.page.evaluate(() => { const t = document.querySelector(".tabbar"); return { n: t.querySelectorAll(".tab").length, sw: t.scrollWidth, cw: t.clientWidth }; });
     ok("AS1 Menu bawah Kasir maksimal 7 tombol dan muat tanpa digeser", fitK.n <= 7 && fitK.sw <= fitK.cw + 1, JSON.stringify(fitK));
     await ks.page.goto(`${BASE}/app/hapus-resi`, { waitUntil: "networkidle" });
-    const jml = await ks.page.locator(".hps-row").count();
-    ok("AS2 Halaman Hapus resi menampilkan daftar resi cabang Kasir", jml >= 1, String(jml));
-    const adaCari = (await ks.page.locator(".dp-cari input").count()) >= 1;
+    ok("AS1b Kasir tidak bisa membuka Hapus resi (hanya membatalkan resi)", (await ks.page.locator(".hps-row").count()) === 0 && !/Hapus resi/.test(await ks.page.locator("h1").first().innerText().catch(() => "")));
+    await ks.page.goto(`${BASE}/app/pusat?g=kontak`, { waitUntil: "networkidle" });
+    ok("AS1c Menu Pusat Kasir tidak lagi memuat Hapus resi", (await ks.page.locator("a[href='/app/hapus-resi'], button:has-text('Hapus resi')").count()) === 0);
+    await ks.ctx.close();
+    const sa3 = await login(browser, "owner@uji.id", "Pemilik2026x", { width: 390, height: 844 });
+    await sa3.page.goto(`${BASE}/app/hapus-resi`, { waitUntil: "networkidle" });
+    const jml = await sa3.page.locator(".hps-row").count();
+    ok("AS2 Halaman Hapus resi menampilkan daftar resi untuk Super Admin", jml >= 1, String(jml));
+    const adaCari = (await sa3.page.locator(".dp-cari input").count()) >= 1;
     ok("AS3 Kolom cari pintar muncul pada daftar panjang", jml < 6 || adaCari, `${jml} baris`);
     if (adaCari) {
-      await ks.page.fill(".dp-cari input", "zzzqqq-tidak-ada");
-      await ks.page.waitForTimeout(400);
-      ok("AS4 Cari tanpa hasil menampilkan pesan Tidak ada yang cocok dan menyembunyikan baris", (await ks.page.locator(".dp-kosong").count()) === 1 && (await ks.page.locator(".hps-row:visible").count()) === 0);
-      await ks.page.click(".dp-kosong button");
-      await ks.page.waitForTimeout(400);
-      ok("AS5 Hapus saringan mengembalikan daftar", (await ks.page.locator(".hps-row:visible").count()) >= 1 && (await ks.page.locator(".dp-kosong").count()) === 0);
-      const nomor = (await ks.page.locator(".hps-row:visible b").first().innerText()).trim();
-      await ks.page.fill(".dp-cari input", nomor.slice(-8));
-      await ks.page.waitForTimeout(400);
-      const sisa = await ks.page.locator(".hps-row:visible").count();
+      await sa3.page.fill(".dp-cari input", "zzzqqq-tidak-ada");
+      await sa3.page.waitForTimeout(400);
+      ok("AS4 Cari tanpa hasil menampilkan pesan Tidak ada yang cocok dan menyembunyikan baris", (await sa3.page.locator(".dp-kosong").count()) === 1 && (await sa3.page.locator(".hps-row:visible").count()) === 0);
+      await sa3.page.click(".dp-kosong button");
+      await sa3.page.waitForTimeout(400);
+      ok("AS5 Hapus saringan mengembalikan daftar", (await sa3.page.locator(".hps-row:visible").count()) >= 1 && (await sa3.page.locator(".dp-kosong").count()) === 0);
+      const nomor = (await sa3.page.locator(".hps-row:visible b").first().innerText()).trim();
+      await sa3.page.fill(".dp-cari input", nomor.slice(-8));
+      await sa3.page.waitForTimeout(400);
+      const sisa = await sa3.page.locator(".hps-row:visible").count();
       ok("AS6 Cari sebagian nomor resi menemukan resi tersebut", sisa >= 1 && sisa < jml + 1, `${sisa} dari ${jml}`);
-      await ks.page.fill(".dp-cari input", "");
+      await sa3.page.fill(".dp-cari input", "");
     }
-    const target = ks.page.locator(".hps-row:not(.off)").first();
-    if ((await target.count()) === 0) { ok("AS7 Ada resi yang boleh dihapus Kasir", false, "tidak ada"); }
+    const target = sa3.page.locator(".hps-row:not(.off)").first();
+    if ((await target.count()) === 0) { ok("AS7 Ada resi yang boleh dihapus", false, "tidak ada"); }
     else {
       const noHapus = (await target.locator("b").first().innerText()).trim();
       await target.locator("input[name=id]").check();
-      await ks.page.fill("#hp-al", "uji e2e hapus resi");
-      await ks.page.check("input[name=yakin]");
-      await Promise.all([ks.page.waitForURL(/ok=/, { timeout: 60000 }), ks.page.click("form.hapus-form button:not([type=button])")]);
-      ok("AS7 Kasir menghapus resi dan melihat pesan berhasil", /dihapus permanen/.test(await ks.page.locator(".ok").first().innerText()));
-      ok("AS8 Resi yang dihapus hilang dari daftar", !(await ks.page.locator("body").innerText()).includes(noHapus));
+      await sa3.page.fill("#hp-al", "uji e2e hapus resi");
+      await sa3.page.check("input[name=yakin]");
+      await Promise.all([sa3.page.waitForURL(/ok=/, { timeout: 60000 }), sa3.page.click("form.hapus-form button:not([type=button])")]);
+      ok("AS7 Super Admin menghapus resi dan melihat pesan berhasil", /dihapus permanen/.test(await sa3.page.locator(".ok").first().innerText()));
+      ok("AS8 Resi yang dihapus hilang dari daftar", !(await sa3.page.locator("body").innerText()).includes(noHapus));
     }
-    await ks.ctx.close();
+    await sa3.ctx.close();
     const ow2 = await login(browser, "owner@uji.id", "Pemilik2026x", { width: 390, height: 844 });
     await ow2.page.goto(`${BASE}/app/catatan`, { waitUntil: "networkidle" });
     const cari = ow2.page.locator(".dp-cari input");
@@ -2012,6 +2019,26 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await kh.ctx.close();
   } catch (e) { ok("AS pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
+
+  console.log("\n[AV] Menu Pemilik per topik dengan tab di dalamnya");
+  try {
+    const sv = await login(browser, "owner@uji.id", "Pemilik2026x", { width: 1280, height: 800 });
+    await sv.page.goto(`${BASE}/app/tagihan`, { waitUntil: "networkidle" });
+    const n = await sv.page.locator("aside.sidebar nav a.sn").count();
+    ok("AV1 Menu samping Super Admin ringkas (tidak lebih dari 10 item)", n >= 6 && n <= 10, String(n));
+    ok("AV2 Halaman Tagihan menampilkan tab topik Uang dengan tab Semua tagihan aktif", (await sv.page.locator(".tab-topik .dp-chip.on").innerText()).includes("Semua tagihan") && (await sv.page.locator(".tab-topik .dp-chip").count()) >= 6);
+    await sv.page.locator(".tab-topik .dp-chip", { hasText: "Laba rugi" }).click();
+    await sv.page.waitForURL(/laba-rugi/, { timeout: 45000 });
+    ok("AV3 Pindah tab dalam topik Uang membuka Laba rugi tanpa kembali ke menu", /laba-rugi/.test(sv.page.url()) && (await sv.page.locator(".tab-topik .dp-chip.on").innerText()).includes("Laba rugi"));
+    await sv.page.goto(`${BASE}/app/tarif`, { waitUntil: "networkidle" });
+    ok("AV4 Topik Harga memuat Tarif dan rute, Harga publik, Riwayat harga, Hub transit", (await sv.page.locator(".tab-topik .dp-chip").count()) === 4);
+    await sv.ctx.close();
+    const hp = await login(browser, "owner@uji.id", "Pemilik2026x", { width: 390, height: 844 });
+    await hp.page.goto(`${BASE}/app`, { waitUntil: "networkidle" });
+    const fit = await hp.page.evaluate(() => { const t = document.querySelector(".tabbar"); return { n: t.querySelectorAll(".tab").length, sw: t.scrollWidth, cw: t.clientWidth }; });
+    ok("AV5 Menu bawah Super Admin di HP: Pantauan dan enam topik (7 tombol)", fit.n === 7, JSON.stringify(fit));
+    await hp.ctx.close();
+  } catch (e) { ok("AV pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
   console.log("\n[AT] Halaman Hitung ongkir fokus pada kalkulator");
   try {
