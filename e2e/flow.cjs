@@ -1933,6 +1933,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const optMks = await kb.page.locator("#tujuan option", { hasText: "Makassar" }).first().getAttribute("value");
     if (optMks) await kb.page.selectOption("#tujuan", optMks);
     await kb.page.waitForFunction(() => /Tersedia untuk rute ini|Belum ada tarif resmi/.test(document.getElementById("moda-info")?.textContent || ""), null, { timeout: 30000 }).catch(() => {});
+    await kb.page.waitForTimeout(3000);
     const infoModa = await kb.page.locator("#moda-info").innerText().catch(() => "");
     ok("AR10 Form resi baru menampilkan moda yang tersedia untuk rute yang dipilih", /Tersedia untuk rute ini|Belum ada tarif resmi/.test(infoModa), infoModa);
     const nonaktif = await kb.page.locator("#moda option[disabled]").count();
@@ -1986,6 +1987,23 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       ok("AS8 Resi yang dihapus hilang dari daftar", !(await ks.page.locator("body").innerText()).includes(noHapus));
     }
     await ks.ctx.close();
+    const ow2 = await login(browser, "owner@uji.id", "Pemilik2026x", { width: 390, height: 844 });
+    await ow2.page.goto(`${BASE}/app/catatan`, { waitUntil: "networkidle" });
+    const cari = ow2.page.locator(".dp-cari input");
+    ok("AS10 Catatan aktivitas (daftar panjang) menampilkan kolom cari pintar", (await cari.count()) === 1);
+    if ((await cari.count()) === 1) {
+      await cari.fill("zzzqqq-tidak-ada");
+      await ow2.page.waitForTimeout(500);
+      ok("AS11 Cari tanpa hasil menampilkan pesan Tidak ada yang cocok", (await ow2.page.locator(".dp-kosong").count()) === 1);
+      await ow2.page.click(".dp-kosong button");
+      await ow2.page.waitForTimeout(500);
+      ok("AS12 Hapus saringan mengembalikan daftar dan pesan kosong hilang", (await ow2.page.locator(".dp-kosong").count()) === 0 && /\d+/.test(await ow2.page.locator(".dp-info").innerText()));
+      await cari.fill("resi");
+      await ow2.page.waitForTimeout(500);
+      ok("AS13 Cari kata menyaring daftar dan menampilkan hitungan hasil", /Menampilkan\s+\d+\s+dari\s+\d+/.test(await ow2.page.locator(".dp-info").innerText()), await ow2.page.locator(".dp-info").innerText());
+      ok("AS14 Cari tersimpan di alamat halaman", /cari=resi/.test(ow2.page.url()), ow2.page.url());
+    }
+    await ow2.ctx.close();
     const kh = await login(browser, "gudang@uji.id", PASS, { width: 390, height: 844 });
     await kh.page.goto(`${BASE}/app/hapus-resi`, { waitUntil: "networkidle" });
     ok("AS9 Staf gudang tidak bisa membuka Hapus resi", !/Hapus resi/.test(await kh.page.locator("h1").first().innerText().catch(() => "")));
