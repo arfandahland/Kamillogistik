@@ -9216,9 +9216,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/arus/page.tsx": {
-    "mtime": 1795555356.483515,
-    "seen": 1795555400.1962023,
-    "ast_hash": "8192cb4abc3a42cd32cd8b5d66fdd109",
+    "mtime": 1796084572.3786957,
+    "seen": 1796084633.3404257,
+    "ast_hash": "2e1064e6df4a289c5b4dbd30f3d63386",
     "semantic_hash": ""
   },
   "packages/core/src/service/arus.ts": {
@@ -9819,6 +9819,12 @@
     "mtime": 1795696321.2045553,
     "seen": 1795701829.4831674,
     "ast_hash": "8adab8966f492144782cdbc64d9d5f1a",
+    "semantic_hash": ""
+  },
+  "db/migrations/092_indeks_kunci_asing.sql": {
+    "mtime": 1796074580.642099,
+    "seen": 1796084633.3409812,
+    "ast_hash": "022c48245ad92533895a44392944248e",
     "semantic_hash": ""
   },
   "package-lock.json": {
