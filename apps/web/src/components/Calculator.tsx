@@ -33,6 +33,12 @@ export default function Calculator({ routes, initialOrigin, initialDest }: { rou
   const [res, setRes] = useState<Result | null>(null);
   const resRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (res) resRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, [res]);
+  // Dari daftar harga: klik "Hitung" pada satu baris mengisi asal dan tujuan di sini.
+  useEffect(() => {
+    const h = (e: Event) => { const d = (e as CustomEvent<{ origin: string; dest: string }>).detail; if (d) { setOrigin(d.origin); setDest(d.dest); setSlug(""); setRes(null); } };
+    window.addEventListener("kamil:pilih-rute", h);
+    return () => window.removeEventListener("kamil:pilih-rute", h);
+  }, []);
 
   const needSize = chosen?.basis === "PER_M3";
   const upd = (i: number, k: keyof Item, v: string) => {
