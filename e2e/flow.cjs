@@ -1981,7 +1981,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       await target.locator("input[name=id]").check();
       await ks.page.fill("#hp-al", "uji e2e hapus resi");
       await ks.page.check("input[name=yakin]");
-      await Promise.all([ks.page.waitForURL(/ok=/, { timeout: 60000 }), ks.page.click("form.hapus-form button.btn.ghost[type=submit], form.hapus-form button[type=submit]")]);
+      await Promise.all([ks.page.waitForURL(/ok=/, { timeout: 60000 }), ks.page.click("form.hapus-form button:not([type=button])")]);
       ok("AS7 Kasir menghapus resi dan melihat pesan berhasil", /dihapus permanen/.test(await ks.page.locator(".ok").first().innerText()));
       ok("AS8 Resi yang dihapus hilang dari daftar", !(await ks.page.locator("body").innerText()).includes(noHapus));
     }

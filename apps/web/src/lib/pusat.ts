@@ -70,7 +70,7 @@ const K = (...h: string[]) => h.map((x) => KELOLA[x]!).filter(Boolean);
 /** Halaman yang hanya boleh diubah Super Admin; Pemilik hanya memantau. */
 const HANYA_ADMIN = ["/app/mitra", "/app/petugas", "/app/pengaturan", "/app/korporat", "/app/calon-mitra", "/app/rekrutmen", "/app/lamaran", "/app/konten", "/app/jemput", "/app/klaim", "/app/hapus-resi"];
 
-export function grupPusat(role: string): { judul: string; sapa: string; grup: PusatGrup[] } {
+function grupPusatAsli(role: string): { judul: string; sapa: string; grup: PusatGrup[] } {
   switch (role) {
     case "SUPER_ADMIN": case "OWNER": {
       const grup = [
@@ -110,6 +110,14 @@ export function grupPusat(role: string): { judul: string; sapa: string; grup: Pu
 }
 
 /** Tombol bawah dari kelompok: satu tombol per kelompok yang punya label. `klaim` = halaman yang sudah punya tombol sendiri. */
+/** MV Master hanya memantau: halaman yang mengubah data (kiriman vendor) tidak ditawarkan di menunya. */
+const TERTUTUP_MASTER = ["/app/mv/kiriman"];
+export function grupPusat(role: string): { judul: string; sapa: string; grup: PusatGrup[] } {
+  const r = grupPusatAsli(role);
+  if (role !== "MV_MASTER") return r;
+  return { ...r, grup: r.grup.map((g) => ({ ...g, items: g.items.filter((i) => !TERTUTUP_MASTER.includes(i.href)) })).filter((g) => g.items.length > 0) };
+}
+
 export function tabsGrup(role: string, klaim: string[] = []) {
   const dipakai = new Set(klaim);
   return grupPusat(role).grup.filter((g) => g.tab).map((g) => {
