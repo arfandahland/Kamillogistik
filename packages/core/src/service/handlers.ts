@@ -3,7 +3,7 @@ import { calculateTariff } from "../tariff";
 import { isValidResi, splitItem } from "../resi";
 import type { Repo, RouteService } from "./repo";
 import { toPublicTrack } from "./publicView";
-import { ASAL_HARGA, CATATAN_BALIK, cariHarga, cariHargaBalik, etaTengah, type HargaBaris } from "./daftarHarga";
+import { ASAL_HARGA, CATATAN_BALIK, cariHarga, cariHargaBalik, etaTengah, infoLayanan, type HargaBaris } from "./daftarHarga";
 
 export type Reply<T = unknown> = { status: number; body: T };
 
@@ -135,6 +135,7 @@ async function quote(repo: Repo, input: unknown): Promise<Reply> {
 function quoteDaftarHarga(h: HargaBaris, pieces: z.infer<typeof QuoteBody>["pieces"], balik: boolean): Reply {
   const r = calculateTariff({ pieces, service: { basis: "PER_KG", unitPrice: h.rate, volumetricDivisor: 4000, minChargeable: h.minKg } });
   const a = ASAL_HARGA[h.asal];
+  const info = infoLayanan(h);
   const explain: string[] = [];
   if (r.volumetricKg > r.actualKg) explain.push(`Barang Anda berat aslinya ${nf(r.actualKg)} kg, tapi ukurannya besar sehingga dihitung setara ${nf(r.volumetricKg)} kg.`);
   else explain.push(`Barang Anda dihitung dari berat aslinya, ${nf(r.actualKg)} kg.`);
@@ -143,9 +144,9 @@ function quoteDaftarHarga(h: HargaBaris, pieces: z.infer<typeof QuoteBody>["piec
   return { status: 200, body: {
     total: r.total, unitPrice: r.unitPrice, unit: r.chargeableUnit, chargeable: r.chargeable, explain,
     etaDays: etaTengah(h.eta), etaText: `${h.eta.replace("-", " sampai ")} hari`,
-    service: { code: "DAFTAR_HARGA", title: a.layanan, hint: "" },
+    service: { code: "DAFTAR_HARGA", title: info.layanan, hint: "" },
     route: balik ? { origin: h.kota, dest: a.kota } : { origin: a.kota, dest: h.kota },
-    catatan: balik ? [CATATAN_BALIK, ...a.catatan] : a.catatan,
+    catatan: balik ? [CATATAN_BALIK, ...info.catatan] : info.catatan,
     note: "Ini perkiraan. Biaya pasti dihitung setelah barang ditimbang di gudang kami.",
   } };
 }

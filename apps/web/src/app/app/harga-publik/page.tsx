@@ -5,7 +5,7 @@ import { rupiah } from "@/lib/brand";
 import Daftar from "@/components/Daftar";
 import BackLink from "@/components/BackLink";
 import SubmitButton from "@/components/SubmitButton";
-import { simpanHarga, tambahHarga } from "./actions";
+import { simpanCatatan, simpanHarga, tambahHarga } from "./actions";
 
 export const metadata: Metadata = { title: "Harga publik" };
 type Baris = { id: string; no: number; origin: string; region: string; city: string; rate: number; minKg: number; eta: string; active: boolean };
@@ -18,6 +18,7 @@ export default async function HargaPublik({ searchParams }: { searchParams: Prom
   const bisaUbah = me.role === "SUPER_ADMIN";
   const r = await staffRpc<Baris[]>("price_list_admin", { p_origin: asal });
   const rows = r.data ?? [];
+  const cat = (await staffRpc<{ sheet: string; layanan: string; lines: string[] }[]>("price_list_notes_admin", { p_origin: asal })).data ?? [];
   const wilayah = [...new Set(rows.map((x) => x.region))];
   const items = rows.map((x) => (
     <form key={x.id} action={simpanHarga} className="card hp-row" style={{ display: "grid", gap: 8, padding: "12px 14px", opacity: x.active ? 1 : 0.6 }}>
@@ -64,6 +65,22 @@ export default async function HargaPublik({ searchParams }: { searchParams: Prom
             </div>
             <SubmitButton steps={["Menambahkan…", "Memperbarui halaman ongkir…"]}>Tambah</SubmitButton>
           </form>
+        </details>
+      )}
+      {cat.length > 0 && (
+        <details className="card">
+          <summary><b>Catatan layanan per kelompok tabel ({cat.length})</b></summary>
+          <div className="stack" style={{ marginTop: 10 }}>
+            {cat.map((c) => (
+              <form key={c.sheet} action={simpanCatatan} className="stack" style={{ borderTop: "1px solid var(--line)", paddingTop: 10 }}>
+                <input type="hidden" name="asal" value={asal} /><input type="hidden" name="sheet" value={c.sheet} />
+                <b>{c.sheet}</b>
+                <label className="f">Layanan<input name="layanan" defaultValue={c.layanan} maxLength={120} required disabled={!bisaUbah} /></label>
+                <label className="f">Catatan (satu baris satu butir)<textarea name="lines" rows={Math.min(8, c.lines.length + 1)} defaultValue={c.lines.join("\n")} disabled={!bisaUbah} /></label>
+                {bisaUbah && <SubmitButton className="btn sm" steps={["Menyimpan…", "Memperbarui halaman ongkir…"]}>Simpan catatan</SubmitButton>}
+              </form>
+            ))}
+          </div>
         </details>
       )}
       {rows.length === 0 ? <div className="card"><b>Belum ada data harga untuk kota ini.</b></div> : <Daftar items={items} p={sp.hal} path="/app/harga-publik" params={{ asal }} satuan="kota" kelas="stack" />}

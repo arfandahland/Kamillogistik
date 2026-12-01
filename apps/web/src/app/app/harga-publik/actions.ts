@@ -25,3 +25,13 @@ export async function tambahHarga(fd: FormData) {
   if (r.error) back(asal, "e", r.error);
   back(asal, "ok", `${str(fd, "kota")} ditambahkan ke daftar harga.`);
 }
+
+/** Ubah nama layanan dan catatan (satu baris per butir) untuk satu kelompok tabel. */
+export async function simpanCatatan(fd: FormData) {
+  const asal = str(fd, "asal") || "JKT";
+  const baris = String(fd.get("lines") ?? "").split(/\r?\n/).map((x) => x.trim().replace(/^[*\-•]\s*/, "")).filter(Boolean);
+  const r = await staffRpc("price_list_notes_save", { p_origin: asal, p_sheet: str(fd, "sheet"), p_layanan: str(fd, "layanan"), p_lines: baris });
+  segarkan();
+  if (r.error) back(asal, "e", r.error);
+  back(asal, "ok", `Catatan layanan ${str(fd, "sheet")} disimpan dan langsung tampil di halaman Hitung ongkir.`);
+}

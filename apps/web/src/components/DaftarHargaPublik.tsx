@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { rupiah, waLink } from "@/lib/brand";
 
-export type HargaAsal = { kode: string; kota: string; layanan: string; catatan: string[]; wilayah: { nama: string; baris: [kota: string, rate: number, minKg: number, eta: string, kodeTujuan: string][] }[] };
+export type HargaAsal = { kode: string; kota: string; wilayah: { nama: string; layanan: string; catatan: string[]; baris: [kota: string, rate: number, minKg: number, eta: string, kodeTujuan: string][] }[] };
 
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 const etaTeks = (e: string) => (e ? `${e.replace("-", " sampai ")} hari` : "-");
@@ -70,6 +70,7 @@ export default function DaftarHargaPublik({ data, awal }: { data: HargaAsal[]; a
                       <span role="cell"><button type="button" className="hg-hit" onClick={() => hitung(kd)} aria-label={`Hitung ongkir ${cur.kota} ke ${kota}`}>Hitung</button></span>
                     </div>
                   ))}
+                  <div className="hg-ket"><b>{w.layanan}</b><ul>{w.catatan.map((c) => <li key={c}>{c}</li>)}</ul></div>
                 </div>
               )}
             </div>
@@ -77,8 +78,8 @@ export default function DaftarHargaPublik({ data, awal }: { data: HargaAsal[]; a
         })}
       </div>
       <div className="card hg-catatan">
-        <b>{cur.layanan}</b>
-        <ul>{cur.catatan.map((c) => <li key={c}>{c}</li>)}</ul>
+        <b>Harga pasti dan negosiasi</b>
+        <p className="muted" style={{ margin: 0 }}>Catatan layanan tiap tujuan ada di bagian bawah daftar wilayahnya. Untuk volume besar atau pengiriman rutin, hubungi kami.</p>
         <a className="btn ghost" href={waLink(`Halo Kamil Logistik, saya ingin menanyakan tarif pengiriman dari ${cur.kota}.`)} target="_blank" rel="noopener noreferrer">Tanya harga pasti lewat WhatsApp</a>
       </div>
     </section>
