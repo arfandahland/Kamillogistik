@@ -1200,9 +1200,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795437495.467693,
-    "seen": 1795437506.4638295,
-    "ast_hash": "f15800eb61d5afa6bc5b8077654012b9",
+    "mtime": 1796186410.571712,
+    "seen": 1796186438.9969327,
+    "ast_hash": "470acab3730f7c8d0d71c476329a046a",
     "semantic_hash": ""
   },
   "README.md": {
@@ -1962,9 +1962,9 @@
     "semantic_hash": ""
   },
   "docs/FITUR-PER-PERAN.md": {
-    "mtime": 1795334273.9521403,
-    "seen": 1795334301.219497,
-    "ast_hash": "4ce7847982d3b4db6668ba5f08d7c627",
+    "mtime": 1796186418.8085277,
+    "seen": 1796186438.9970574,
+    "ast_hash": "746505afde4cb5a5b1f3adf85f6abf15",
     "semantic_hash": ""
   },
   "apps/web/vercel.json": {
@@ -9873,6 +9873,36 @@
     "mtime": 1796142123.2868168,
     "seen": 1796142512.695928,
     "ast_hash": "310f987e87fcbfc208be52a8ee79282c",
+    "semantic_hash": ""
+  },
+  "tools/matriks-peran.py": {
+    "mtime": 1796186365.4734037,
+    "seen": 1796186438.9967825,
+    "ast_hash": "1889b97eadab7bb4f938ea312875e9f7",
+    "semantic_hash": ""
+  },
+  "docs/KEPUTUSAN-DAN-UTANG.md": {
+    "mtime": 1796186410.5573955,
+    "seen": 1796186438.9970593,
+    "ast_hash": "1efbe79d281c350d685cebf08796f810",
+    "semantic_hash": ""
+  },
+  "docs/MATRIKS-PERAN.md": {
+    "mtime": 1796186365.4968755,
+    "seen": 1796186438.9971,
+    "ast_hash": "ca6a5d3149d9b4def49f85201b2eeee2",
+    "semantic_hash": ""
+  },
+  "docs/PETA-ARSITEKTUR.md": {
+    "mtime": 1796186393.0076046,
+    "seen": 1796186438.9971201,
+    "ast_hash": "52b8eccb88e12df29a97a9f1d1d8084d",
+    "semantic_hash": ""
+  },
+  "docs/RUNBOOK.md": {
+    "mtime": 1796186393.0099618,
+    "seen": 1796186438.9971223,
+    "ast_hash": "3e644f0ba82d3386a88a1379026e0dd2",
     "semantic_hash": ""
   },
   "package-lock.json": {

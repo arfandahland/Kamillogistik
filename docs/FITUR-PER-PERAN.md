@@ -1,5 +1,7 @@
 # Peta 25 fitur untuk tiap akun
 
+> **Usang (22 Nov 2026).** Ditulis sebelum menu per topik dan perubahan hapus/batal resi. Rujukan terkini: `docs/MATRIKS-PERAN.md` (dibuat dari kode) dan `docs/KEPUTUSAN-DAN-UTANG.md`.
+
 > Aturan terbaru: resi dibuat dan label dicetak HANYA oleh Kasir (satu pintu di tiap gudang atau gerai). Kepala gudang dan CS tidak lagi membuat resi.
 
 Dibuat dari analisis kebutuhan harian tiap peran. Tanda: ✅ sudah ada sebelumnya · 🆕 dibangun di putaran ini · 📋 rencana (belum dibangun). Aturan tetap: dashboard Pemilik hanya memantau, pembayaran transfer/tunai, WhatsApp manual, tanpa mode offline, 2FA ditunda.

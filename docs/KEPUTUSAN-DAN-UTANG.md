@@ -1,0 +1,38 @@
+# Keputusan bisnis dan utang teknis
+
+Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah yang belum selesai tidak hilang. Tambahkan baris baru di bagian atas tiap tabel.
+
+## Keputusan yang berlaku
+
+| Topik | Keputusan | Sejak |
+|---|---|---|
+| Harga resi | Kasir bebas menentukan harga tiap resi karena kondisi lapangan tiap cabang berbeda. Master tarif hanya usulan awal. | Des 2026 (ditegaskan) |
+| Daftar harga publik | Hanya estimasi di kalkulator ongkir pelanggan, bukan janji harga. Disimpan di database, diatur Super Admin. Daftar harga per kota tidak lagi ditampilkan di halaman Hitung ongkir (agar fokus pada kalkulator). | Des 2026 |
+| Dua sumber harga | Master Kasir (`routes_services`) dan harga publik (`price_list`) sengaja terpisah dan boleh berbeda. Disamakan sekali pada 1 Des 2026; setelah itu tidak otomatis. | Des 2026 |
+| Hapus vs batal resi | Kasir tidak bisa menghapus resi, hanya membatalkan (invoice di-void, resi berhenti diproses, riwayat tetap). Hapus permanen hanya Super Admin untuk data contoh. Dijaga di database (migrasi 095). | Des 2026 |
+| Menu Pemilik dan Super Admin | Satu halaman induk per topik dengan tab di dalamnya: Operasi, Uang, Orang, Mitra, Harga, Sistem. | Des 2026 |
+| Pemilik vs Super Admin | Pemilik (OWNER) hanya memantau. Pengelolaan (akun, mitra, korporat, pengaturan, konten, hapus resi) hanya Super Admin. | sebelum Des 2026 |
+| Pembuatan resi | Hanya Kasir (satu pintu per gudang atau gerai). Berat tagih minimal 50 kg. | sebelum Des 2026 |
+| WhatsApp | Dikirim manual oleh orangnya; aplikasi hanya menyiapkan pesan. | sebelum Des 2026 |
+| Tampilan | Tema Malam Kamil untuk aplikasi petugas; tanpa warna baru di luar token tema; oranye hanya untuk peringatan. Situs publik belum memakai tema ini. | 23 Nov 2026 |
+| Data harga v2 | 86 baris tanpa provinsi di berkas diisi "Jawa Tengah". Baris Kerinci yang kembar diberi label "Kerinci (Riau)". Kota yang memang muncul dua kali dengan tarif berbeda dibiarkan seperti di berkas. | Des 2026 |
+
+## Utang teknis dan hal yang belum selesai
+
+| Prioritas | Masalah | Catatan |
+|---|---|---|
+| Tinggi | Tes absensi bergantung jam | `hr_kepegawaian`, `absensi`, `absen_finance_cuti` gagal antara 00:00 dan 08:00 WITA. Dugaan: absen masuk dibaca sebagai hari yang salah di sekitar pergantian hari. Bila benar, memengaruhi shift malam. Belum diselidiki. |
+| Tinggi | Aksi pemilik akun | Perlindungan kata sandi bocor (Supabase Auth), nonaktifkan akun uji `@kamil-uji.test`, ganti kata sandi sementara. |
+| Sedang | Pencarian dan paginasi sisi database | Daftar panjang masih disaring di klien. Perlu dipindah ke database begitu resi menumpuk. |
+| Sedang | Galat hidrasi #418 di Ringkasan harian | Penyebab belum ditemukan. |
+| Sedang | E2E sangat lambat (±80 menit) | Pecah jadi tes cepat untuk tiap push dan tes penuh untuk rilis. |
+| Sedang | Nama rute master Kasir salah eja | Contoh: Monokwari, Bolaemo, Pare-Pare, Pangkajene, Toli Toli, Bau Bau, "Mangondow …", "Kabupaten Gorontalo". Harganya sudah disamakan lewat alias, namanya belum diperbaiki. Rute Makassar → Jakarta belum cocok dengan Excel (Excel membedakan lima wilayah Jakarta). |
+| Rendah | Gaya `.hg-*` di `globals.css` | Sisa daftar harga publik yang sudah dicabut dari tampilan; aman dihapus. |
+| Rendah | `docs/FITUR-PER-PERAN.md` usang | Ditulis 22 Nov 2026, sebelum menu per topik. Rujukan terkini: `MATRIKS-PERAN.md` (dibuat dari kode). |
+| Rendah | Tidak ada data pemakaian halaman | Tanpa itu sulit memutuskan fitur mana yang dibuang (kandidat: Peta pantauan, skor mitra, dashboard rekrutmen terpisah dari lamaran). |
+
+## Gagasan yang disetujui untuk dipertimbangkan (belum dikerjakan)
+- Penghitung pemakaian halaman per peran selama 2 sampai 4 minggu.
+- Unggah bukti bayar oleh pelanggan dari halaman invoice.
+- Peringatan keterlambatan untuk Pemilik: muatan lewat ETA, piutang lewat tempo, kendala belum ditangani 24 jam.
+- Daftar tugas kurir berurutan dengan tombol peta, serta mode kerja saat sinyal buruk. (Catatan: keputusan lama "tanpa mode offline" perlu ditinjau ulang lebih dulu.)

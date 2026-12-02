@@ -18,3 +18,10 @@ Skill `ui-ux-pro-max` (MIT, dari github.com/nextlevelbuilder/ui-ux-pro-max-skill
 
 ## Tema Malam Kamil (arahan pemilik, 23 Nov 2026)
 Aplikasi petugas (`/app`) memakai tema gelap bergradien teal dari warna logo, kartu kaca, menu bawah melayang dengan tombol tengah (Pindai) menonjol, tombol utama aqua; oranye hanya untuk peringatan. Ini menggantikan aturan lama "tema warna tidak boleh diubah". Gaya ada di akhir `apps/web/src/app/globals.css` (bagian TEMA MALAM KAMIL, berlaku lewat `body:has(.appshell)`). Website publik belum memakai tema ini. Jangan menambah warna baru di luar token tema.
+
+## Dokumen proyek (baca sebelum mengubah)
+- `docs/PETA-ARSITEKTUR.md`: struktur folder, alur data, tabel penting, variabel lingkungan.
+- `docs/MATRIKS-PERAN.md`: peran × halaman, dibuat dari kode (`python3 tools/matriks-peran.py`; jalankan ulang setelah mengubah `requireRole`).
+- `docs/RUNBOOK.md`: cara menguji, memasang migrasi, deploy, dan memulihkan. Aturan emas: migrasi produksi dipasang SEBELUM push kode yang bergantung padanya; migrasi baru didaftarkan di `db/test/run.sh` dan `e2e/setup.sh`.
+- `docs/KEPUTUSAN-DAN-UTANG.md`: keputusan bisnis yang berlaku dan utang teknis. Perbarui bila ada keputusan baru.
+- Aturan penting: Kasir menentukan harga resi sendiri dan hanya membatalkan resi (tidak menghapus); hapus permanen hanya Super Admin; daftar harga publik hanya estimasi di kalkulator.

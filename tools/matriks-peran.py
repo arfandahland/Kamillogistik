@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Membuat docs/MATRIKS-PERAN.md dari kode: peran yang boleh membuka tiap halaman petugas (/app/...).
+Pemakaian dari akar repositori: python3 tools/matriks-peran.py
+Hak akses sebenarnya tetap dijaga di database (require_role pada fungsi RPC); tabel ini hanya pagar di halaman."""
+import glob, re, datetime
+
+LABEL = {"SUPER_ADMIN": "Super Admin", "OWNER": "Pemilik (pantau)", "HRD": "HRD", "FINANCE": "Finance", "CS_SALES": "CS/Sales", "KONTEN": "Konten",
+         "HUB_MANAGER": "Kepala gudang", "MITRA_POS": "Kasir", "DEPO": "Admin depo", "DRIVER": "Kurir", "WAREHOUSE": "Staf gudang",
+         "CONTAINER_DRIVER": "Sopir kontainer", "MV": "MV", "MV_MASTER": "MV Master"}
+ORDER = list(LABEL)
+baris = []
+for p in sorted(glob.glob("apps/web/src/app/app/**/page.tsx", recursive=True)):
+    s = open(p).read()
+    d = "/app/" + p.split("/app/app/", 1)[1].replace("/page.tsx", "").replace("page.tsx", "")
+    d = d.rstrip("/") or "/app"
+    m = re.search(r"requireRole\(\[([^\]]*)\]", s)
+    if m: r = re.findall(r'"([A-Z_]+)"', m.group(1)); ket = ""
+    elif "requireOwnerView" in s: r = ["SUPER_ADMIN", "OWNER"]; ket = ""
+    elif "requireOwner(" in s: r = ["SUPER_ADMIN"]; ket = ""
+    else: r = []; ket = "tanpa pagar di halaman (dijaga database / menu)"
+    baris.append((d, r, ket))
+
+out = ["# Matriks peran × halaman", "",
+       f"Dibuat otomatis dari kode pada {datetime.date.today().isoformat()} oleh `tools/matriks-peran.py`. Jangan diedit tangan; jalankan ulang skripnya setelah mengubah `requireRole`.", "",
+       "Ini pagar di tingkat halaman. Izin sebenarnya dijaga lagi di database: tiap fungsi RPC memanggil `require_role(...)` dan tabel dilindungi RLS. Pemilik (OWNER) hanya memantau; pengelolaan ada di Super Admin.", "",
+       "Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir) terbuka untuk semua petugas yang masuk, lalu data dan aksinya dibatasi database.", "",
+       "| Halaman | " + " | ".join(LABEL[x] for x in ORDER) + " | Catatan |", "|---|" + "---|" * (len(ORDER) + 1)]
+for d, r, ket in baris:
+    sel = ["✔" if x in r else "" for x in ORDER]
+    if not r: sel = ["·"] * len(ORDER)
+    out.append(f"| `{d}` | " + " | ".join(sel) + f" | {ket} |")
+out += ["", "`·` = tidak ada pagar di halaman.", ""]
+open("docs/MATRIKS-PERAN.md", "w").write("\n".join(out))
+print(len(baris), "halaman")
