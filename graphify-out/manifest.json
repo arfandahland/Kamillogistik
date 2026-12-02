@@ -9816,9 +9816,9 @@
     "semantic_hash": ""
   },
   "db/test/hapus_resi.sql": {
-    "mtime": 1795696321.2045553,
-    "seen": 1795701829.4831674,
-    "ast_hash": "",
+    "mtime": 1796142211.8922465,
+    "seen": 1796186442.4935083,
+    "ast_hash": "1e2141bbde7ebe3fe5582ac6079e0697",
     "semantic_hash": ""
   },
   "db/migrations/092_indeks_kunci_asing.sql": {
@@ -9903,6 +9903,12 @@
     "mtime": 1796186393.0099618,
     "seen": 1796186438.9971223,
     "ast_hash": "3e644f0ba82d3386a88a1379026e0dd2",
+    "semantic_hash": ""
+  },
+  "db/migrations/095_hapus_resi_super_admin.sql": {
+    "mtime": 1796142140.6826277,
+    "seen": 1796186442.4934778,
+    "ast_hash": "c382470bec4d9fabf57cb488188d2cb1",
     "semantic_hash": ""
   },
   "package-lock.json": {
