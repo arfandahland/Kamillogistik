@@ -29,7 +29,7 @@ export default async function SJDariMV({ searchParams }: { searchParams: Promise
       {list.length === 0 && !r.error ? (
         <div className="card kosong"><span className="kic"><Icon name="file" size={28} /></span><b>Belum ada SJ</b><p className="muted">SJ yang diserahkan MV akan tampil di sini.</p></div>
       ) : (
-        <Daftar p={sp.hal} path="/app/keuangan/sj" params={{ q }} kelas="mvlist" satuan="SJ" items={list.map((s) => (
+        <Daftar tanpaCari p={sp.hal} path="/app/keuangan/sj" params={{ q }} kelas="mvlist" satuan="SJ" items={list.map((s) => (
           <div key={s.id} className="card mvsj">
             <div className="mvsj-a"><b className="mvno">{s.resiNo}</b><span className="pill done">Diserahkan</span></div>
             <small className="muted">{s.origin} → {s.dest}{s.cabang ? ` · cabang ${s.cabang}` : ""}</small>

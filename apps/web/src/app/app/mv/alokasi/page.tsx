@@ -222,7 +222,7 @@ export default async function Alokasi({ searchParams }: { searchParams: Promise<
       </form>
       {items.length === 0 && !list.error ? (
         <div className="card kosong"><span className="kic"><Icon name="truck" size={28} /></span><b>Tidak ada resi</b><p className="muted">Tidak ada resi yang cocok dengan saringan ini.</p></div>
-      ) : <Daftar p={sp.hal} path="/app/mv/alokasi" params={{ m: sp.m, st: sp.st, c: sp.c, w: sp.w, q: sp.q }} kelas="mvlist" satuan="resi" items={items.map(kartu)} />}
+      ) : <Daftar tanpaCari p={sp.hal} path="/app/mv/alokasi" params={{ m: sp.m, st: sp.st, c: sp.c, w: sp.w, q: sp.q }} kelas="mvlist" satuan="resi" items={items.map(kartu)} />}
     </main>
   );
 }

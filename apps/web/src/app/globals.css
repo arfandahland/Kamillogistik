@@ -2429,3 +2429,50 @@ body:has(.appshell) .stats:not(.dash) { margin-top: 0; }
 .tagbaris { display: grid; gap: 8px; } .tagbaris + .tagbaris { margin-top: 10px; }
 .tagbaris .resi + .resi { margin-top: 0; }
 .btn.kecil { min-height: 44px; font-size: 14px; padding: 0 14px; }
+
+/* ================= RAPIKAN KOMPONEN (audit tampilan per halaman) ================= */
+/* 1. Kolom pencarian: satu bentuk saja (ikon, kolom tanpa bingkai ganda, tombol Cari di dalam). */
+body:has(.appshell) :is(.searchcard, .dp-cari) input,
+body:has(.appshell) :is(.searchcard, .dp-cari) input[type=search] { border: 0 !important; box-shadow: none !important; background: transparent !important; min-height: 44px; padding-left: 46px; }
+body:has(.appshell) :is(.searchcard, .dp-cari) input:focus { box-shadow: none !important; }
+body:has(.appshell) :is(.searchcard, .dp-bar .dp-cari):focus-within { border-color: #36d1b0; box-shadow: 0 0 0 3px rgba(54, 209, 176, .22); }
+.dp-cari { position: relative; display: flex; align-items: center; } .dp-cari > svg { position: absolute; left: 16px; color: var(--muted); pointer-events: none; z-index: 1; }
+.dp-cari input { flex: 1; min-width: 0; margin: 0; }
+.dp-bar .dp-cari { border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+/* 2. Tombol kirim pada formulir saringan = tombol utama (satu per formulir). */
+body:has(.appshell) form:is(.rbsek, .mvfilter) > .btn.ghost:last-child { background: var(--grad-teal, linear-gradient(135deg, #1d8a76, #4fbfa8)); color: #042a24; border-color: transparent; font-weight: 800; box-shadow: 0 8px 18px rgba(29, 138, 118, .3); }
+/* 3. Kotak centang dan pilihan bulat seragam. */
+body:has(.appshell) input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 24px; height: 24px; min-height: 0; margin: 0; border: 1.5px solid rgba(190, 245, 232, .45); border-radius: 8px; background: rgba(255, 255, 255, .06); display: inline-grid; place-content: center; cursor: pointer; transition: background .15s, border-color .15s; }
+body:has(.appshell) input[type=checkbox]::after { content: ""; width: 12px; height: 7px; border-left: 3px solid #042a24; border-bottom: 3px solid #042a24; transform: translateY(-1px) rotate(-45deg) scale(0); transition: transform .15s; }
+body:has(.appshell) input[type=checkbox]:checked { background: var(--aqua, #4fe3c1); border-color: var(--aqua, #4fe3c1); }
+body:has(.appshell) input[type=checkbox]:checked::after { transform: translateY(-1px) rotate(-45deg) scale(1); }
+body:has(.appshell) input[type=checkbox]:focus-visible { outline: 3px solid rgba(54, 209, 176, .45); outline-offset: 2px; }
+body:has(.appshell) .choice input[type=checkbox] { position: absolute; left: 14px; top: 14px; }
+/* 4. Pilih berkas: tombol bergaya, teks tidak mentah. */
+body:has(.appshell) input[type=file] { padding: 8px; min-height: 52px; color: var(--muted); }
+body:has(.appshell) input[type=file]::file-selector-button { margin-right: 12px; min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--grad-teal, linear-gradient(135deg, #1d8a76, #4fbfa8)); color: #042a24; font: 800 14px/1 inherit; cursor: pointer; }
+/* 5. Kolom pilihan (select): bingkai penuh, bukan putus-putus. */
+body:has(.appshell) select { border-style: solid !important; }
+/* 6. Kartu angka ganjil: yang terakhir melebar penuh. Kolom angka di HP tetap dua. */
+body:has(.appshell) .stats > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 420px) { .infogrid:not(.panjang):not(.tiga) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .infogrid.panjang { grid-template-columns: 1fr; } }
+.infogrid dt { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
+/* 7. Huruf: nama orang tidak monospace; satuan kecil di samping angka juga tidak. */
+.resi b.no.nama, .rows .num small, .num small, .tim small { font-family: inherit; letter-spacing: 0; }
+/* 8. Baris isian bersebelahan: sejajar di bawah, label dua baris tidak menggeser kolom lain. */
+body:has(.appshell) .row { align-items: end; }
+body:has(.appshell) .row label.f { min-height: 2.6em; display: flex; align-items: flex-end; }
+/* 9. Rentang tanggal: dua kolom sama lebar, tombol di bawahnya. */
+.rbrow.dua input[type=date] { min-width: 0; font-size: 15px; padding-inline: 12px; }
+@media (max-width: 560px) { body:has(.appshell) .stats.dash > :last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; } }
+/* Pemilih kustom (gudang, kota, provinsi) dan kartu pilihan: terbaca di tema malam. */
+body:has(.appshell) .cp-btn { border-style: solid; background: rgba(255, 255, 255, .07); border-color: rgba(190, 245, 232, .22); }
+body:has(.appshell) .cp-btn.kosong span { color: rgba(190, 245, 232, .62); }
+body:has(.appshell) .masukopt { background: rgba(255, 255, 255, .06); border-color: rgba(190, 245, 232, .22); }
+body:has(.appshell) .masukopt.on, body:has(.appshell) .masukopt:has(input:checked) { background: rgba(79, 227, 193, .16); border-color: var(--aqua, #4fe3c1); box-shadow: 0 10px 26px rgba(0, 0, 0, .25); color: #fff; }
+body:has(.appshell) .masukopt.on small, body:has(.appshell) .masukopt:has(input:checked) small { color: rgba(230, 255, 248, .85); }
+
+/* Kartu ajakan (CTA) di publik: latar gradien tetap, teks tetap terang */
+body:not(:has(.appshell)) .card.ctaband { background: var(--grad-hero); color: #fff; border: 0; }
+body:not(:has(.appshell)) .card.ctaband h2 { color: #fff; }
+body:not(:has(.appshell)) .card.ctaband p { color: #e3f6f1; }

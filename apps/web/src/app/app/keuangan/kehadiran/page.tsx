@@ -72,9 +72,11 @@ export default async function Kehadiran({ searchParams }: { searchParams: Promis
       <div className="arus-baris" role="group" aria-label="Periode">
         {paket.map(([t, a, b]) => <Link key={t} href={href({ dari: a, sampai: b, tgl: "" })} className={`arus-cap ${d1 === a && d2 === b ? "on" : ""}`}><span>{t}</span></Link>)}
       </div>
-      <form action="/app/keuangan/kehadiran" className="card row" style={{ gap: 8, alignItems: "end", flexWrap: "wrap" }}>
-        <div><label className="f" htmlFor="kh-dari">Dari</label><input id="kh-dari" type="date" name="dari" defaultValue={d1} /></div>
-        <div><label className="f" htmlFor="kh-sampai">Sampai</label><input id="kh-sampai" type="date" name="sampai" defaultValue={d2} /></div>
+      <form action="/app/keuangan/kehadiran" className="card rbsek">
+        <div className="rbrow dua">
+          <div className="rbf"><label className="f" htmlFor="kh-dari">Dari</label><input id="kh-dari" type="date" name="dari" defaultValue={d1} /></div>
+          <div className="rbf"><label className="f" htmlFor="kh-sampai">Sampai</label><input id="kh-sampai" type="date" name="sampai" defaultValue={d2} /></div>
+        </div>
         {c && <input type="hidden" name="c" value={c} />}
         <button className="btn ghost">Tampilkan</button>
       </form>

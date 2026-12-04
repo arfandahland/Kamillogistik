@@ -45,7 +45,7 @@ export default async function Akun({ searchParams }: { searchParams: Promise<{ e
           <div className="akungrid">
             <section className="card" aria-labelledby="h-data">
               <h2 className="cardh" id="h-data">Data akun</h2>
-              <dl className="infogrid">
+              <dl className="infogrid panjang">
                 <div><dt>Email</dt><dd>{me.email ?? "-"}{me.email && <small>Ganti email lewat Admin pusat.</small>}</dd></div>
                 <div><dt>WhatsApp</dt><dd>{me.phone ? hpTampil(me.phone) : "Belum diisi"}</dd></div>
                 <div><dt>Peran</dt><dd>{ROLE_LABEL[me.role] ?? me.role}{PERAN_KETERANGAN[me.role] && <small>{PERAN_KETERANGAN[me.role]}</small>}</dd></div>

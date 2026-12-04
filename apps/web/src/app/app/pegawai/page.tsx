@@ -63,7 +63,7 @@ export default async function Pegawai({ searchParams }: { searchParams: Promise<
           {pgStaf.tampil.map((s) => (
             <div key={s.id} className="card resi">
               <span className="ic"><Icon name="user" size={24} /></span>
-              <span className="meta"><span className="toprow"><b className="no">{s.nama}</b>{!s.aktif && <span className="pill">Nonaktif</span>}</span>
+              <span className="meta"><span className="toprow"><b className="no nama">{s.nama}</b>{!s.aktif && <span className="pill">Nonaktif</span>}</span>
                 <small>{ROLE_LABEL[s.peran] ?? s.peran}{s.cabang ? ` · ${s.cabang}` : ""}</small>
                 <small>{s.cutiHariIni ? "Cuti atau izin hari ini" : s.masuk ? `Masuk ${jam(s.masuk)}${s.pulang ? ` · pulang ${jam(s.pulang)}` : ""}` : "Belum absen hari ini"}{s.shift ? ` · shift ${s.shift.toLowerCase()}` : ""}</small>
                 {(s.dokumenHabis > 0 || s.dokumenHampir > 0) && <small className="down">{s.dokumenHabis > 0 ? `${s.dokumenHabis} dokumen habis` : ""}{s.dokumenHabis > 0 && s.dokumenHampir > 0 ? " · " : ""}{s.dokumenHampir > 0 ? `${s.dokumenHampir} dokumen hampir habis` : ""}</small>}
@@ -90,7 +90,7 @@ export default async function Pegawai({ searchParams }: { searchParams: Promise<
           <h2 style={{ margin: "6px 2px -4px" }}>Masa berlaku</h2>
           {pgDok.tampil.map((d) => (
             <div key={d.id} className={`card resi ${d.sisaHari != null && d.sisaHari <= 30 ? "flag" : ""}`}>
-              <span className="meta"><span className="toprow"><b className="no">{d.nama}</b>
+              <span className="meta"><span className="toprow"><b className="no nama">{d.nama}</b>
                 {d.sisaHari != null && <span className={`pill ${d.sisaHari < 0 ? "new" : ""}`}>{d.sisaHari < 0 ? `habis ${-d.sisaHari} hari lalu` : d.sisaHari === 0 ? "habis hari ini" : `${d.sisaHari} hari lagi`}</span>}</span>
                 <small>{d.kind}{d.nomor ? ` · ${d.nomor}` : ""}{d.berlaku ? ` · berlaku sampai ${tanggalWita(d.berlaku)}` : ""}</small>{d.catatan && <small>{d.catatan}</small>}</span>
               <form action={hapusDokumen}><input type="hidden" name="id" value={d.id} /><button className="btn ghost sm" aria-label={`Hapus dokumen ${d.kind} ${d.nama}`}>Hapus</button></form>

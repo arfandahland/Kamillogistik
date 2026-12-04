@@ -64,7 +64,7 @@ export default async function KaryawanHalaman({ searchParams }: { searchParams: 
       {rows.length === 0 ? (
         <div className="card kosong-kartu"><span className="kosong-ik"><Icon name="users" size={28} /></span><b>{q ? "Tidak ada karyawan yang cocok" : "Belum ada karyawan"}</b><p className="muted" style={{ margin: "4px 0 0" }}>{bisaUbah ? "Tambahkan karyawan di atas. Kode dan PIN dibuat otomatis." : "HRD akan menambahkan data karyawan."}</p></div>
       ) : (
-        <Daftar p={sp.hal} path="/app/karyawan" params={{ c, q, st: st === "aktif" ? "" : st }} kelas="stagger fstack" satuan="karyawan"
+        <Daftar tanpaCari p={sp.hal} path="/app/karyawan" params={{ c, q, st: st === "aktif" ? "" : st }} kelas="stagger fstack" satuan="karyawan"
           items={rows.map((e) => <KaryawanKartu key={e.id} e={e} cabang={cabang.map((x) => ({ id: x.id, nama: x.nama }))} bisaUbah={bisaUbah} hariIni={hariIni} zona={zonaDari(e.cabangId)} back={back} />)} />
       )}
     </main>

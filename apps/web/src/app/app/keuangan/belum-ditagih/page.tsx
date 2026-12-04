@@ -40,7 +40,7 @@ export default async function BelumDitagih({ searchParams }: { searchParams: Pro
       {list.length === 0 && !r.error ? (
         <div className="card kosong"><span className="kic"><Icon name="check" size={28} /></span><b>Semua resi sudah ditagih</b><p className="muted">Resi baru dari Kasir akan muncul di sini sampai invoicenya dibuat.</p></div>
       ) : (
-        <Daftar p={sp.hal} path="/app/keuangan/belum-ditagih" params={{ q, s }} kelas="mvlist" satuan="resi" items={list.map((x) => (
+        <Daftar tanpaCari p={sp.hal} path="/app/keuangan/belum-ditagih" params={{ q, s }} kelas="mvlist" satuan="resi" items={list.map((x) => (
           <div key={x.shipmentId} className="card mvsj">
             <div className="mvsj-a"><b className="mvno">{x.resiNo}</b><span className={`pill ${x.siap ? "done" : "warn"}`}>{x.siap ? "Siap ditagih" : "Belum ditimbang"}</span></div>
             <small className="muted">{x.origin} → {x.dest} · {x.sender} → {x.receiver}</small>
