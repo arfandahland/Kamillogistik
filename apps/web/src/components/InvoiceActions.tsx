@@ -3,7 +3,7 @@ import { useState } from "react";
 import Icon from "./Icon";
 
 /** Cetak / simpan PDF, salin tautan, dan kirim lewat WhatsApp. */
-export default function InvoiceActions({ url, waHref }: { url: string; waHref?: string | null }) {
+export default function InvoiceActions({ url, waHref, ingatHref }: { url: string; waHref?: string | null; ingatHref?: string | null }) {
   const [copied, setCopied] = useState(false);
   const full = () => (url.startsWith("http") ? url : location.origin + url);
   return (
@@ -13,6 +13,7 @@ export default function InvoiceActions({ url, waHref }: { url: string; waHref?: 
         <Icon name={copied ? "check" : "copy"} size={20} /> {copied ? "Tautan tersalin" : "Salin tautan invoice"}
       </button>
       {waHref && <a className="btn wa" href={waHref} target="_blank" rel="noopener"><Icon name="chat" size={20} /> Kirim ke pelanggan (WhatsApp)</a>}
+      {ingatHref && <a className="btn ghost" href={ingatHref} target="_blank" rel="noopener"><Icon name="clock" size={20} /> Ingatkan pembayaran (WhatsApp)</a>}
     </div>
   );
 }

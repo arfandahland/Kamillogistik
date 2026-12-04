@@ -10,7 +10,7 @@ import StatRow from "@/components/StatRow";
 import { rupiah, tanggal } from "@/lib/brand";
 import { aturTempo, batalkanBayar, catatBayar, hardcopyDiterima } from "../../admin-actions";
 import { requireRole } from "@/lib/auth";
-import { SKEMA_NAMA, teksJatuhTempo } from "@/lib/tagih";
+import { SKEMA_NAMA, teksJatuhTempo, teksPengingat } from "@/lib/tagih";
 import BackLink from "@/components/BackLink";
 
 export const metadata: Metadata = { title: "Detail Tagihan" };
@@ -27,6 +27,9 @@ export default async function TagihanDetail({ params, searchParams }: { params: 
   const phone = waNumber(inv.senderPhone);
   const text = `Halo ${inv.sender}, berikut invoice ${inv.invoiceNo} untuk resi ${inv.resiNo} sebesar ${rupiah(inv.total)}. Lihat dan cetak invoice di: ${process.env.SITE_URL ?? ""}${link}`;
   const wa = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}` : null;
+
+  const belumLunas = inv.status !== "PAID" && inv.outstanding > 0;
+  const ingat = phone && belumLunas ? `https://wa.me/${phone}?text=${encodeURIComponent(teksPengingat(inv, rupiah, `${process.env.SITE_URL ?? ""}${link}`))}` : null;
 
   const st = STATUS[inv.status] ?? STATUS.UNPAID!;
   return (
@@ -114,7 +117,7 @@ export default async function TagihanDetail({ params, searchParams }: { params: 
           <Link href={`/app/resi/${inv.shipmentId}`} className="btn ghost no-print"><Icon name="box" size={20} /> Buka resi {inv.resiNo}</Link>
         </div>
         <div className="dkol">
-          <InvoiceActions url={link} waHref={wa} />
+          <InvoiceActions url={link} waHref={wa} ingatHref={ingat} />
           <InvoiceDocument inv={inv} judul="h2" />
         </div>
       </div>

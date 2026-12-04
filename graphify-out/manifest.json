@@ -408,9 +408,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/tagihan/[id]/page.tsx": {
-    "mtime": 1795510040.7320411,
-    "seen": 1795510310.4590278,
-    "ast_hash": "013ae1faa4b318d288011e9119ea2f5e",
+    "mtime": 1796390868.3142292,
+    "seen": 1796390897.5905724,
+    "ast_hash": "1cff08288e5d624af907c64b6427b77e",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/tagihan/page.tsx": {
@@ -576,9 +576,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/InvoiceActions.tsx": {
-    "mtime": 1796386106.0445354,
-    "seen": 1796386580.2170901,
-    "ast_hash": "993793039f11029a63213a9dbc1257d9",
+    "mtime": 1796390868.3138084,
+    "seen": 1796390897.5906644,
+    "ast_hash": "e9ea26bb101dac0c493fea584a09887e",
     "semantic_hash": ""
   },
   "apps/web/src/components/InvoiceDocument.tsx": {
@@ -9414,9 +9414,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/lib/tagih.ts": {
-    "mtime": 1795499798.3297606,
-    "seen": 1795499871.749756,
-    "ast_hash": "c531c7f6dbcce281560437c9df5275b4",
+    "mtime": 1796390868.3135056,
+    "seen": 1796390897.5908432,
+    "ast_hash": "66498d059c909a4426663e4eac1bd76a",
     "semantic_hash": ""
   },
   "db/migrations/065_tagihan_vendor.sql": {
