@@ -2042,6 +2042,23 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await hp.ctx.close();
   } catch (e) { ok("AV pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
+  console.log("\n[AW] Kasir memisahkan barang umum, kendaraan, dan alat berat sejak pendataan");
+  try {
+    const kw = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 }); const k = kw.page;
+    await k.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
+    ok("AW1 Awalnya barang umum: ada isi barang dan rincian, belum ada data kendaraan", (await k.locator("#isi").count()) === 1 && (await k.locator("#rincian-barang").count()) === 1 && (await k.locator("#kd-jenis").count()) === 0);
+    await k.locator("label.jk-opsi", { hasText: "Alat berat" }).click();
+    ok("AW2 Pilih Alat berat: isian kendaraan muncul berlabel alat berat, isi barang dan rincian koli hilang", (await k.locator("label[for=kd-jenis]").innerText()).includes("alat berat") && (await k.locator("#isi").count()) === 0 && (await k.locator("#rincian-barang").count()) === 0);
+    await k.locator("label.jk-opsi", { hasText: "Kendaraan" }).click();
+    await pilihTujuan(k); await k.getByText("Diantar sendiri").click();
+    await k.fill("#kd-jenis", "Motor"); await k.fill("#kd-merek", "Honda Vario 125"); await k.fill("#pengirim", "A"); await k.fill("#hp_pengirim", "081234567890"); await k.fill("#penerima", "B"); await k.fill("#hp_penerima", "081299887766"); await k.fill("#alamat", "Jl. Contoh No. 1");
+    await isiWilayah(k);
+    const r = await act(k, k.getByRole("button", { name: "Buat resi" }));
+    const teks = await k.locator("main").innerText();
+    ok("AW3 Resi kendaraan terbit, isi barang otomatis dari jenis dan merek, tercatat sebagai Kendaraan", !!r.ok && /Motor Honda Vario 125/.test(teks) && /Kendaraan/.test(teks), JSON.stringify(r).slice(0, 160));
+    await kw.ctx.close();
+  } catch (e) { ok("AW pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
+
   console.log("\n[AT] Halaman Hitung ongkir fokus pada kalkulator");
   try {
     const { ctx: cx, page: g } = await ctxFor(browser, { width: 390, height: 844 });

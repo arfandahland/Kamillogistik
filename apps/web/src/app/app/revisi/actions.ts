@@ -17,7 +17,7 @@ export async function ubahResi(fd: FormData) {
     try { const a = JSON.parse(areaBaru); if (a && typeof a === "object") perubahan.area = a; } catch { /* wilayah belum lengkap */ }
     if (!perubahan.area) back(id, "e", "Alamat tujuan harus dipilih lengkap sampai kelurahan atau desa.");
   }
-  const kd = Object.fromEntries(["jenis", "merek", "nopol", "rangka", "mesin", "stnk", "bpkb", "catatan"].map((k) => [k, str(fd, `kd_${k}`)]).filter(([, v]) => v));
+  const kd = Object.fromEntries(["kategori", "jenis", "merek", "nopol", "rangka", "mesin", "stnk", "bpkb", "catatan"].map((k) => [k, str(fd, `kd_${k}`)]).filter(([, v]) => v));
   if (fd.has("kd_jenis") && JSON.stringify(kd) !== str(fd, "awal_kd")) perubahan.vehicle = kd;
   const r = await staffRpc("shipment_revise", { p_id: id, p_changes: perubahan, p_reason: str(fd, "alasan") || null });
   revalidatePath(`/app/resi/${id}`); revalidatePath("/app");

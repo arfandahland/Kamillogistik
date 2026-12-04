@@ -7,7 +7,7 @@ import CaraMasukField from "@/components/CaraMasukField";
 import ModaField from "@/components/ModaField";
 import PelangganField from "@/components/PelangganField";
 import WilayahField from "@/components/WilayahField";
-import DataKendaraan from "@/components/DataKendaraan";
+import JenisKiriman from "@/components/JenisKiriman";
 import MetodeBayar from "@/components/MetodeBayar";
 import RincianBarang from "@/components/RincianBarang";
 import SuratJalanField from "@/components/SuratJalanField";
@@ -101,6 +101,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
 
             <section className="card rbsek" id="b4">
               <h2 className="tbjudul"><span className="tbno">4</span> Barang</h2>
+              <JenisKiriman umum={<>
               <div className="rbf">
                 <label className="f" htmlFor="isi">Isi barang</label>
                 <input id="isi" name="isi" required minLength={2} maxLength={200} placeholder="Contoh: pakaian, spare part motor, sepeda motor" autoComplete="off" />
@@ -118,6 +119,8 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
                 </div>
               </div>
               <RincianBarang />
+              <label className="rbcek"><input type="checkbox" name="rapuh" /> Barang mudah pecah atau rapuh</label>
+              </>} />
               <div className="rbf">
                 <label className="f" htmlFor="nilai">Nilai barang, Rp (boleh kosong)</label>
                 <input id="nilai" name="nilai" inputMode="numeric" placeholder="Contoh: 1500000" />
@@ -127,12 +130,11 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
                 <label className="kchip"><input type="radio" name="asuransi" value="" defaultChecked /> Tanpa asuransi</label>
                 <label className="kchip"><input type="radio" name="asuransi" value="ya" /> Pakai asuransi</label>
               </fieldset>
-              <label className="rbcek"><input type="checkbox" name="rapuh" /> Barang mudah pecah atau rapuh</label>
               <div className="rbf">
                 <label className="f" htmlFor="catatan">Catatan kondisi barang (boleh kosong)</label>
                 <input id="catatan" name="catatan" placeholder="Contoh: dus sedikit penyok" />
               </div>
-              <p className="hint">Berat dan ukuran bukan tugas Kasir: petugas gudang mencatatnya dengan memindai barcode tiap barang. Harga diisi Kasir saat membuat invoice. Data ini ikut terbaca semua petugas yang memproses resi.</p>
+              <p className="hint">Berat dan ukuran bukan tugas Kasir: untuk barang umum, petugas gudang mencatatnya dengan memindai barcode tiap barang. Harga diisi Kasir saat membuat invoice. Data ini ikut terbaca semua petugas yang memproses resi.</p>
             </section>
 
             <section className="card rbsek" id="b5">
@@ -158,8 +160,6 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
               </div>
               <p className="hint">Semua isian di atas ikut terbaca petugas gudang, kurir, dan Finance pada resi ini.</p>
             </section>
-
-            <DataKendaraan nomor={6} />
           </div>
 
           <div className="tbaksi rbaksi">

@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/actions.ts": {
-    "mtime": 1795691511.6803834,
-    "seen": 1795691711.667597,
-    "ast_hash": "a26abb4ce85750d883f0bfac8835ff4c",
+    "mtime": 1796374256.1490233,
+    "seen": 1796375105.5724661,
+    "ast_hash": "692d3f0c387c47dd9fa894aead9ef047",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/admin-actions.ts": {
@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/baru/page.tsx": {
-    "mtime": 1796074559.108412,
-    "seen": 1796082574.4026198,
-    "ast_hash": "9e83fe356780894b087fa8c4a945a813",
+    "mtime": 1796374256.1480553,
+    "seen": 1796375105.5726628,
+    "ast_hash": "cdfcb381ec83bf9aed677defeee77aa2",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/cari/page.tsx": {
@@ -378,9 +378,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/resi/[id]/page.tsx": {
-    "mtime": 1795595303.58477,
-    "seen": 1795595652.3087368,
-    "ast_hash": "d6b434ebef54f4b89b43002157ff7add",
+    "mtime": 1796374256.1495528,
+    "seen": 1796375105.575523,
+    "ast_hash": "f7b0df912c511fe470c129086da80d1a",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/ringkasan/page.tsx": {
@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1796351779.7048728,
-    "seen": 1796351875.046695,
-    "ast_hash": "e2fb00dd22de156a35ce8a71e12f1091",
+    "mtime": 1796374224.5643506,
+    "seen": 1796375105.581649,
+    "ast_hash": "63c497538e3dafb47cc794bdf84604c4",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "e2e/flow.cjs": {
-    "mtime": 1796351801.1592698,
-    "seen": 1796351875.0468976,
-    "ast_hash": "4a221ac2813158b45d8a18f56c1b7194",
+    "mtime": 1796374543.9575653,
+    "seen": 1796375105.5818765,
+    "ast_hash": "24d4941128a2564f1b2daf918568fcff",
     "semantic_hash": ""
   },
   "e2e/kamera.cjs": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1796351779.7070293,
-    "seen": 1796351875.046961,
-    "ast_hash": "8e636357b6c00329982154a97f179a0a",
+    "mtime": 1796374216.9078612,
+    "seen": 1796375105.581944,
+    "ast_hash": "2f3dc678596551738c9f31ff3b9dd46e",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
@@ -2166,9 +2166,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/revisi/actions.ts": {
-    "mtime": 1795244029.313209,
-    "seen": 1795245335.0388436,
-    "ast_hash": "4701a176f9847bcd951b85906684bce9",
+    "mtime": 1796374256.1491933,
+    "seen": 1796375105.5755255,
+    "ast_hash": "8cf9f491d9af0f14e6c685ebfdd9533c",
     "semantic_hash": ""
   },
   "apps/web/src/components/RevisiPanel.tsx": {
@@ -8592,9 +8592,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/DataKendaraan.tsx": {
-    "mtime": 1795268634.3176026,
-    "seen": 1795269667.6012008,
-    "ast_hash": "0d5a23750850f2b996f0c4a38cf50d90",
+    "mtime": 1796374256.1341836,
+    "seen": 1796375105.5766904,
+    "ast_hash": "6b5dc81d780ffc501fb096e1cc943fc2",
     "semantic_hash": ""
   },
   "apps/web/src/components/WilayahField.tsx": {
@@ -9888,8 +9888,8 @@
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
-    "mtime": 1796373532.8520637,
-    "seen": 1796373537.020539,
+    "mtime": 1796375026.8172762,
+    "seen": 1796375105.583047,
     "ast_hash": "1cb24165f5d1e244e1d13e9f3a8b4310",
     "semantic_hash": ""
   },
@@ -9933,6 +9933,12 @@
     "mtime": 1796351779.7011743,
     "seen": 1796355109.6515965,
     "ast_hash": "29c62528dd20b0dbca71c770722d513c",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/JenisKiriman.tsx": {
+    "mtime": 1796374256.1350706,
+    "seen": 1796375105.5770645,
+    "ast_hash": "38fdaac3a525b40fd9e734f40c77877c",
     "semantic_hash": ""
   },
   "package-lock.json": {

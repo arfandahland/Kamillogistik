@@ -2284,3 +2284,17 @@ body:has(.appshell) .shead { padding-bottom: 44px; }
 
 /* Banner tindak lanjut naik secukupnya ke kepala beranda yang kini lebih pendek (44px) */
 @media (max-width: 1023px) { body:has(.appshell) .home > .homebadge:first-child { margin-top: -18px; } body:has(.appshell) .home.dashhome > .homebadge:first-child { margin-top: 0; } }
+
+/* ===== GULIR LEBIH LANCAR DI HP =====
+   Menu bawah melayang di atas isi yang bergulir: blur-nya dihitung ulang tiap bingkai dan paling memberatkan GPU HP kelas menengah.
+   Di layar kecil dipakai latar hampir solid (tampilan nyaris sama). Bagian form dan kartu panjang di luar layar tidak ikut digambar. */
+@media (max-width: 820px) {
+  body:has(.appshell) .tabbar { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: color-mix(in srgb, var(--card) 96%, transparent); }
+  body:has(.appshell) .rbsek, body:has(.appshell) .dgrid > section { content-visibility: auto; contain-intrinsic-size: auto 320px; }
+}
+body:has(.appshell) a, body:has(.appshell) button, body:has(.appshell) summary, body:has(.appshell) label.kchip { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* Pilihan jenis kiriman (barang umum, kendaraan, alat berat): tiga tombol sejajar */
+.jk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.jk legend { grid-column: 1 / -1; font-weight: 800; }
+.jk .jk-opsi { justify-content: center; text-align: center; padding: 12px 4px; font-size: 14px; line-height: 1.2; }

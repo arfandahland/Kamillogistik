@@ -25,7 +25,10 @@ export async function buatResi(fd: FormData) {
   try { area = JSON.parse(String(fd.get("area") ?? "")); } catch { area = null; }
   if (!area || typeof area !== "object") redirect(`/app/baru?e=${encodeURIComponent("Pilih alamat tujuan sampai kelurahan atau desa (provinsi, kabupaten atau kota, kecamatan, kelurahan atau desa).")}`);
   const kd = (k: string) => String(fd.get(`kd_${k}`) ?? "").trim().slice(0, 80);
-  const kendaraan = Object.fromEntries(["jenis", "merek", "nopol", "rangka", "mesin", "stnk", "bpkb", "catatan"].map((k) => [k, kd(k)]).filter(([, v]) => v));
+  const kategori = ["KENDARAAN", "ALAT_BERAT"].includes(String(fd.get("kategori"))) ? String(fd.get("kategori")) : "UMUM";
+  const kendaraan = kategori === "UMUM" ? {} : { kategori, ...Object.fromEntries(["jenis", "merek", "nopol", "rangka", "mesin", "stnk", "bpkb", "catatan"].map((k) => [k, kd(k)]).filter(([, v]) => v)) };
+  if (kategori !== "UMUM" && !kd("jenis")) redirect(`/app/baru?e=${encodeURIComponent(kategori === "ALAT_BERAT" ? "Isi jenis alat berat, misalnya excavator." : "Isi jenis kendaraan, misalnya motor.")}`);
+  const isiBarang = kategori === "UMUM" ? String(fd.get("isi") ?? "").trim() : [kd("jenis"), kd("merek")].filter(Boolean).join(" ");
   const jemput = /^[0-9a-f-]{36}$/i.test(String(fd.get("jemput") ?? "")) ? String(fd.get("jemput")) : null;
   const { data, error } = await staffRpc<{ id: string }>(jemput ? "create_shipment_from_pickup" : "create_shipment_full", {
     ...(jemput ? { p_request: jemput } : {}),
@@ -42,17 +45,17 @@ export async function buatResi(fd: FormData) {
     p_client_ref: /^[0-9a-f-]{36}$/i.test(String(fd.get("ref") ?? "")) ? String(fd.get("ref")) : null,
     ...(jemput ? {} : { p_pickup_type: fd.get("masuk") === "DROPOFF" ? "DROPOFF" : "PICKUP", p_pickup_address: String(fd.get("alamat_jemput") ?? "").trim() || null }),
     p_company_id: fd.get("jenis") === "B2B" && /^[0-9a-f-]{36}$/i.test(String(fd.get("company") ?? "")) ? String(fd.get("company")) : null,
-    p_vehicle: Object.keys(kendaraan).length ? kendaraan : null,
+    p_vehicle: kategori !== "UMUM" ? kendaraan : null,
     p_details: {
-      contents: String(fd.get("isi") ?? "").trim(),
+      contents: isiBarang,
       declaredValue: String(fd.get("nilai") ?? "").replace(/\D/g, ""),
-      packaging: String(fd.get("kemasan") ?? "").trim(),
+      packaging: kategori === "UMUM" ? String(fd.get("kemasan") ?? "").trim() : "",
       fragile: fd.get("rapuh") === "on",
       extra: {
         jadwalJemput: String(fd.get("jadwal") ?? "").trim(), waktuJemput: String(fd.get("waktu") ?? ""), asuransi: fd.get("asuransi") === "ya",
         caraBayar: String(fd.get("bayar") ?? ""), refPelanggan: String(fd.get("refpel") ?? "").trim(),
         ...(fd.get("sj") === "ya" ? { suratJalanKembali: true } : fd.get("sj") === "tidak" ? { suratJalanKembali: false } : {}),
-        rincian: fd.getAll("rin_nama").map((n, i) => ({ nama: String(n ?? "").trim(), qty: Number(fd.getAll("rin_qty")[i] ?? 0) || 0 })).filter((r) => r.nama || r.qty),
+        rincian: kategori !== "UMUM" ? [] : fd.getAll("rin_nama").map((n, i) => ({ nama: String(n ?? "").trim(), qty: Number(fd.getAll("rin_qty")[i] ?? 0) || 0 })).filter((r) => r.nama || r.qty),
       },
     },
   });
