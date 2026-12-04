@@ -2273,3 +2273,11 @@ footer a, footer nav a, .foot a, .mfoot a { min-height: var(--tap) !important; d
 /* Strip tab topik Pemilik: chip tanpa garis bawah, dan tombol Kembali disembunyikan di halaman tab itu sendiri (halaman rincian tetap punya Kembali). */
 .tab-topik .dp-chip, .tab-topik .tt-judul { text-decoration: none; }
 body:has(.tab-topik.induk) main > .backnav:first-child { display: none; }
+
+/* Kepala beranda lebih ringkas: ruang kosong di bawah label peran dikurangi supaya kartu angka naik ke layar pertama. */
+body:has(.appshell) .shead { padding-bottom: 44px; }
+/* Label peran di kepala: satu baris, dipotong dengan titik tiga bila terlalu panjang, tidak terbelah dua. */
+.shead .wrap > div:first-child { min-width: 0; flex: 1 1 auto; }
+.shead .rolechip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
+.shead .rolechip svg { flex: none; }
+.shead .rc-teks { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -13,7 +13,7 @@ export default function StaffHeader({ name, role, branch, greet, initials, force
           {full ? <small>{greet},</small> : null}
           <b className="nm" style={full ? undefined : { fontSize: 18 }}>{name}</b>
           <span className="rolechip" style={full ? undefined : { marginTop: 6, fontSize: 12 }}>
-            <Icon name="shield" size={14} /> {role}{branch ? ` · ${branch}` : " · Semua cabang"}
+            <Icon name="shield" size={14} /> <span className="rc-teks">{role}{branch ? ` · ${branch}` : " · Semua cabang"}</span>
           </span>
         </div>
         <div className="hdract"><Link href="/app/cari" className="hdrsearch" aria-label="Cari resi, nama, atau nomor HP"><Icon name="search" size={22} /></Link>

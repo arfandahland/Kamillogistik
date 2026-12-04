@@ -149,7 +149,7 @@ export function KurirDash({ d }: { d: KurirData }) {
                 {w && <a className="mini" href={`https://wa.me/${w}?text=${encodeURIComponent(`Halo ${r.penerima.split(" ")[0]}, kurir Kamil Logistik membawa kiriman resi ${r.resiNo}. Boleh dipastikan alamat dan waktu Anda ada di lokasi?`)}`} target="_blank" rel="noopener noreferrer" aria-label={`Chat penerima ${r.resiNo}`}><Icon name="chat" size={16} /></a>}</li>); })} />)}
         </Kartu>
         <Kartu ikon="chart" judul="7 hari terakhir" lipat>
-          <dl className="infogrid tiga"><div><dt>Diantar</dt><dd>{d.minggu.diantar}</dd></div><div><dt>Dijemput</dt><dd>{d.minggu.dijemput}</dd></div><div><dt>Langkah hari ini</dt><dd>{d.hariIni.langkah}</dd></div></dl>
+          <dl className="infogrid tiga"><div><dt>Diantar</dt><dd>{d.minggu.diantar}</dd></div><div><dt>Dijemput</dt><dd>{d.minggu.dijemput}</dd></div><div><dt>Langkah</dt><dd>{d.hariIni.langkah}<small>hari ini</small></dd></div></dl>
           <div className="sparkbox"><Spark values={d.tren.map((t) => t.n)} color="var(--teal)" /></div>
         </Kartu>
         <Kartu ikon="clock" judul="Aktivitas terakhir" lipat>{d.terakhir.length === 0 ? <Kosong t="Belum ada aktivitas." /> : <Potong tag="ul" kelas="rows" batas={5} items={d.terakhir.map((t, i) => <li key={i}><span><b>{t.resiNo}</b><small>{STATUS_LABEL[t.status] ?? t.status}</small></span><span className="age" style={{ color: "var(--muted)", background: "var(--card)" }}>{wkt(t.waktu)}</span></li>)} />}</Kartu>
