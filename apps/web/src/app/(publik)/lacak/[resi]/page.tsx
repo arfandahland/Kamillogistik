@@ -8,6 +8,7 @@ import NilaiForm from "@/components/NilaiForm";
 import { publicRpc } from "@/lib/publicRpc";
 import KodeResi from "@/components/KodeResi";
 import Icon from "@/components/Icon";
+import JalurKiriman from "@/components/JalurKiriman";
 
 export const dynamic = "force-dynamic";
 type P = { params: Promise<{ resi: string }> };
@@ -61,7 +62,7 @@ export default async function Track({ params }: P) {
           <span className="tag"><Icon name={t.pickupType === "PICKUP" ? "truck" : "home"} size={14} /> {t.pickupType === "PICKUP" ? "Dijemput kurir" : "Diantar sendiri"}</span>
         </p>
         <KodeResi kode={t.resi} kota={((pr) => (pr ? { [pr.origin]: t.route.origin, [pr.dest]: t.route.dest } : undefined))(parseResi(t.resi))} />
-        <div className="bar"><i style={{ width: `${pct}%` }} /></div>
+        <JalurKiriman asal={t.route.origin} tujuan={t.route.dest} pct={pct} mode={t.mode} selesai={t.status === "DELIVERED"} />
         <small className="muted">Tahap {stage} dari {stageTotal}</small>
         {t.eta && <p style={{ marginTop: 12 }}><Icon name="clock" size={18} /> Perkiraan tiba: <b>{tanggal(t.eta)}</b></p>}
         {t.pod && (

@@ -1194,8 +1194,8 @@ a.card:active, .tile:active { transform: scale(.985); }
 .abmap .kota { cursor: pointer; } .abmap .kota circle.t { fill: #ffb347; stroke: #fff; stroke-width: 2; transition: r .25s var(--ease); } .abmap .kota.on circle.t, .abmap .kota:hover circle.t { r: 9; } .abmap .kota text { fill: #fff; font: 800 13px system-ui, sans-serif; paint-order: stroke; stroke: #06231e; stroke-width: 3px; }
 .abtabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 0; } .abtabs button { font: inherit; font-weight: 800; border: 1px solid rgba(127, 240, 208, .35); background: rgba(255, 255, 255, .08); color: #d6f4ec; border-radius: 99px; padding: 10px 16px; cursor: pointer; min-height: 44px; transition: background .25s, transform .2s var(--ease); } .abtabs button[aria-pressed="true"] { background: var(--grad-cta); color: #2b1600; border-color: transparent; transform: translateY(-2px); }
 .abinfo { margin-top: 10px; padding: 14px 16px; border-radius: 18px; background: rgba(255, 255, 255, .08); color: #e8f8f4; display: grid; gap: 4px; animation: pop .35s var(--ease) both; } .abinfo b { font-size: 18px; color: #fff; } .abinfo a { color: #ffd27a; font-weight: 800; }
-.tl { position: relative; display: grid; gap: 16px; padding-left: 26px; } .tl::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: linear-gradient(180deg, var(--amber), var(--teal)); }
-.tl > div { position: relative; padding: 14px 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm); } .tl > div::before { content: ""; position: absolute; left: -26px; top: 18px; width: 15px; height: 15px; border-radius: 50%; background: var(--amber); border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--teal); } .tl b { color: var(--teal-dark, #0f6a5b); } .tl p { margin: 2px 0 0; }
+div.tl { position: relative; display: grid; gap: 16px; padding-left: 26px; } div.tl::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: linear-gradient(180deg, var(--amber), var(--teal)); }
+div.tl > div { position: relative; padding: 14px 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm); } div.tl > div::before { content: ""; position: absolute; left: -26px; top: 18px; width: 15px; height: 15px; border-radius: 50%; background: var(--amber); border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--teal); } div.tl b { color: var(--teal-dark, #0f6a5b); } div.tl p { margin: 2px 0 0; }
 .strip { overflow: hidden; border-radius: 18px; padding: 10px 0; background: var(--teal-soft); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); } .strip .belt { display: flex; gap: 10px; width: max-content; animation: marquee 32s linear infinite; } .strip:hover .belt { animation-play-state: paused; } .strip .tag { white-space: nowrap; }
 .hitung { font-variant-numeric: tabular-nums; }
 .vmgrid { display: grid; gap: 12px; } @media (min-width: 820px) { .vmgrid { grid-template-columns: 1fr 1.4fr; } }
@@ -2409,3 +2409,18 @@ body:not(:has(.appshell)) table.tkartu td, body:not(:has(.appshell)) table.tkart
 body:has(.appshell) .rbrow > .rbf, body:has(.appshell) .rbrow > .rbf + .rbf { margin-top: 0; }
 /* Kartu angka biasa (bukan beranda) tidak naik menimpa kepala atau tab di atasnya */
 body:has(.appshell) .stats:not(.dash) { margin-top: 0; }
+
+/* ---------- JALUR KIRIMAN (halaman lacak): satu momen gerak, selebihnya tenang ---------- */
+.jalur { margin: 18px 0 8px; }
+.jalur-rel { position: relative; height: 12px; margin: 22px 14px 10px; border-radius: 99px; background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px); }
+.jalur-rel::before, .jalur-rel::after { content: ""; position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translateY(-50%); background: var(--card); border: 3px solid var(--teal-400); }
+.jalur-rel::before { left: -14px; } .jalur-rel::after { right: -14px; border-color: var(--line); }
+.jalur.tiba .jalur-rel::after { border-color: var(--teal-400); background: var(--teal-600); }
+.jalur-isi { position: absolute; left: 0; top: 3px; bottom: 3px; width: var(--p); border-radius: 99px; background: linear-gradient(90deg, var(--teal-600), var(--teal-400)); transform-origin: left; animation: growx 1.4s var(--ease) both; box-shadow: 0 0 12px rgba(79, 191, 168, .55); }
+.jalur-armada { position: absolute; top: 50%; left: var(--p); width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 13px; display: grid; place-items: center; color: #fff; background: var(--grad-teal, linear-gradient(135deg, var(--teal-600), var(--teal-400))); box-shadow: 0 8px 18px rgba(29, 138, 118, .4); animation: jalurjalan 1.4s var(--ease) both; }
+.jalur:not(.tiba) .jalur-armada::after { content: ""; position: absolute; inset: 0; border-radius: inherit; animation: ping 2.2s ease-out 1.4s infinite; }
+@keyframes jalurjalan { from { left: 0; } to { left: var(--p); } }
+.jalur-kota { display: flex; justify-content: space-between; gap: 12px; }
+.jalur-kota span { min-width: 0; } .jalur-kota span:last-child { text-align: right; }
+.jalur-kota small { display: block; color: var(--muted); font-size: 12px; }
+.jalur-kota b { display: block; font-size: 15px; overflow-wrap: anywhere; }

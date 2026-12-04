@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/(publik)/lacak/[resi]/page.tsx": {
-    "mtime": 1795559196.2807484,
-    "seen": 1795559246.641203,
-    "ast_hash": "32700ffa88d854464c2ee7f10e49d97c",
+    "mtime": 1796387582.102916,
+    "seen": 1796387902.445816,
+    "ast_hash": "e9c2b3f064e5e6bc202d09bdd5e85bc9",
     "semantic_hash": ""
   },
   "apps/web/src/app/(publik)/lacak/aksi.ts": {
@@ -9957,6 +9957,12 @@
     "mtime": 1796374224.562802,
     "seen": 1796386584.5026855,
     "ast_hash": "cfd3577ae2f657eed5548ffd05afcc1e",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/JalurKiriman.tsx": {
+    "mtime": 1796387582.0865266,
+    "seen": 1796387902.446025,
+    "ast_hash": "7ccbab50c6e8a17273cffc02f9d4b4ac",
     "semantic_hash": ""
   },
   "package-lock.json": {
