@@ -2424,3 +2424,8 @@ body:has(.appshell) .stats:not(.dash) { margin-top: 0; }
 .jalur-kota span { min-width: 0; } .jalur-kota span:last-child { text-align: right; }
 .jalur-kota small { display: block; color: var(--muted); font-size: 12px; }
 .jalur-kota b { display: block; font-size: 15px; overflow-wrap: anywhere; }
+
+/* Tombol ingatkan di daftar tagihan */
+.tagbaris { display: grid; gap: 8px; } .tagbaris + .tagbaris { margin-top: 10px; }
+.tagbaris .resi + .resi { margin-top: 0; }
+.btn.kecil { min-height: 44px; font-size: 14px; padding: 0 14px; }

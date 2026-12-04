@@ -1,4 +1,5 @@
-import { teksJatuhTempo } from "@/lib/tagih";
+import { teksJatuhTempo, teksPengingat } from "@/lib/tagih";
+import { waNumber } from "@/lib/publicRpc";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "@/components/Icon";
@@ -12,7 +13,7 @@ import BackLink from "@/components/BackLink";
 
 export const metadata: Metadata = { title: "Daftar Tagihan" };
 
-type Row = { id: string; invoiceNo: string; resiNo: string; customer: string; total: number; paid: number; outstanding: number; dueDate: string | null; billingRule?: string | null; tempoDays?: number | null; hardcopyAt?: string | null; status: string };
+type Row = { senderPhone?: string | null; token?: string; id: string; invoiceNo: string; resiNo: string; customer: string; total: number; paid: number; outstanding: number; dueDate: string | null; billingRule?: string | null; tempoDays?: number | null; hardcopyAt?: string | null; status: string };
 const TABS = [
   { k: "belum", t: "Belum dibayar" }, { k: "telat", t: "Lewat tempo" }, { k: "lunas", t: "Lunas" }, { k: "semua", t: "Semua" },
 ] as const;
@@ -33,6 +34,11 @@ export default async function Tagihan({ searchParams }: { searchParams: Promise<
   const belumN = all.filter((x) => x.status !== "PAID").length;
   const lunasN = all.filter((x) => x.status === "PAID").length;
   const totalBelum = all.filter((x) => x.status !== "PAID").reduce((x, r2) => x + r2.outstanding, 0);
+  const ingat = (x: Row) => {
+    const hp = waNumber(x.senderPhone ?? null);
+    if (!hp || x.status === "PAID" || x.outstanding <= 0 || !x.token) return null;
+    return `https://wa.me/${hp}?text=${encodeURIComponent(teksPengingat({ ...x, sender: x.customer }, rupiah, `${process.env.SITE_URL ?? ""}/invoice/${x.token}`))}`;
+  };
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <BackLink />
@@ -52,7 +58,8 @@ export default async function Tagihan({ searchParams }: { searchParams: Promise<
       <div className="rlist stagger">{pg.tampil.map((x) => {
           const l = LABEL[x.status] ?? LABEL.UNPAID!;
           return (
-            <Link key={x.id} href={`/app/tagihan/${x.id}`} className="card resi lift">
+            <div key={x.id} className="tagbaris">
+            <Link href={`/app/tagihan/${x.id}`} className="card resi lift">
               <span className="ic"><Icon name="file" size={24} /></span>
               <span className="meta">
                 <span className="toprow"><b className="no">{x.invoiceNo}</b><span className={`pill ${l.cls}`}>{l.t}</span></span>
@@ -61,6 +68,8 @@ export default async function Tagihan({ searchParams }: { searchParams: Promise<
                 <small><b>{rupiah(x.outstanding)}</b>{x.paid > 0 ? ` sisa dari ${rupiah(x.total)}` : " belum dibayar"}</small>
               </span>
             </Link>
+            {ingat(x) && <a className="btn ghost kecil" href={ingat(x)!} target="_blank" rel="noopener"><Icon name="clock" size={18} /> Ingatkan lewat WhatsApp</a>}
+            </div>
           );
         })}</div>
       <Pager h={pg} path="/app/tagihan" params={{ s: tab, q }} satuan="tagihan" />
