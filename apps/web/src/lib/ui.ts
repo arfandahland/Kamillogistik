@@ -5,7 +5,8 @@ export function statusMeta(s: AnyStatus): { icon: string; tone: "" | "warm" | "b
   const idx = Math.max(0, (SHIPMENT_STATUSES as readonly string[]).indexOf(s));
   const pct = s === "DELIVERED" ? 100 : s === "CANCELLED" ? 0 : Math.round(((idx + 1) / SHIPMENT_STATUSES.length) * 100);
   if (s === "CREATED") return { icon: "plus", tone: "warm", pill: "new", pct };
-  if (s === "IN_TRANSIT_SEA" || s === "LOADED" || s === "ARRIVED_DEST_PORT") return { icon: "ship", tone: "blue", pill: "sea", pct };
+  if (s === "ARRIVED_DEST_PORT") return { icon: "ship", tone: "warm", pill: "tiba", pct };
+  if (s === "IN_TRANSIT_SEA" || s === "LOADED") return { icon: "ship", tone: "blue", pill: "sea", pct };
   if (s === "OUT_FOR_DELIVERY" || s === "PICKED_UP") return { icon: "truck", tone: "", pill: "", pct };
   if (s === "DELIVERED") return { icon: "check", tone: "", pill: "done", pct };
   return { icon: "box", tone: "", pill: "", pct };

@@ -16,6 +16,9 @@ Untuk merapikan tampilan (tata letak HP dan komputer, form, kartu angka, pembagi
 ## Skill UI/UX Pro Max
 Skill `ui-ux-pro-max` (MIT, dari github.com/nextlevelbuilder/ui-ux-pro-max-skill) terpasang di `.claude/skills/ui-ux-pro-max`. Pakai untuk panduan susunan, UX, grafik, dan aksesibilitas (`python3 -I .claude/skills/ui-ux-pro-max/scripts/search.py "<kata kunci>" --domain ux`). Palet dan font dari rekomendasi skill TIDAK dipakai; warna proyek mengikuti Tema Malam Kamil. Prinsip menu bawah: tiap tombol punya satu fungsi; jumlah tombol bebas (6 sampai 8 boleh) asal jelas di HP dan rapi di komputer; statistik tampil sebagai kartu atau grafik (bukan dropdown).
 
+## Poles tampilan lebih terang (arahan pemilik, Des 2026)
+Tema Malam Kamil dibuat lebih terang (gradien teal `#0d5246` ke `#062c26`) dan lebih segar. Token status semantik: `--st-ok` zamrud (selesai/lunas), `--st-go` cyan (perjalanan), `--st-wait` kuning (tiba/menunggu), `--st-bad` mawar (tertahan/belum lunas); `.pill` memakai titik. Angka (resi, kg, rupiah) memakai `--mono` tabular. `PolesUI.tsx` mengubah tabel jadi kartu di <768px lewat `data-label`/class `tkartu`; tabel yang tidak boleh diubah diberi `data-noresp`. Publik ikut segar lewat `body:not(:has(.appshell))`. Tetap tanpa warna baru di luar token.
+
 ## Tema Malam Kamil (arahan pemilik, 23 Nov 2026)
 Aplikasi petugas (`/app`) memakai tema gelap bergradien teal dari warna logo, kartu kaca, menu bawah melayang dengan tombol tengah (Pindai) menonjol, tombol utama aqua; oranye hanya untuk peringatan. Ini menggantikan aturan lama "tema warna tidak boleh diubah". Gaya ada di akhir `apps/web/src/app/globals.css` (bagian TEMA MALAM KAMIL, berlaku lewat `body:has(.appshell)`). Website publik belum memakai tema ini. Jangan menambah warna baru di luar token tema.
 

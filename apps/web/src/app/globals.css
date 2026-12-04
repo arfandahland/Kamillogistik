@@ -2298,3 +2298,114 @@ body:has(.appshell) a, body:has(.appshell) button, body:has(.appshell) summary, 
 .jk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .jk legend { grid-column: 1 / -1; font-weight: 800; }
 .jk .jk-opsi { justify-content: center; text-align: center; padding: 12px 4px; font-size: 14px; line-height: 1.2; }
+
+/* =====================================================================================================
+   POLES UI/UX (Des 2026): lapisan terakhir, hanya menata ulang tampilan. Tidak ada fitur atau elemen yang dihapus.
+   Token status semantik: hijau zamrud = selesai/lunas, cyan = dalam perjalanan, kuning = tiba/menunggu, mawar = tertahan/belum lunas.
+   ===================================================================================================== */
+:root { --st-ok: #34d399; --st-go: #22d3ee; --st-wait: #fbbf24; --st-bad: #fb7185;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+
+/* ---- Angka presisi: nomor resi, berat, jumlah, jam, rupiah ---- */
+.num, b.no, .resicode, .stat b, td.num, th.num { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+b.no, .resicode { letter-spacing: .02em; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+
+/* ---- Badge status seragam, dengan titik indikator ---- */
+.pill { gap: 7px; font-weight: 700; letter-spacing: .01em; border: 1px solid transparent; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent); }
+.pill.done { background: #d9f7ea; color: #0a6b48; border-color: #a8e8cd; }
+.pill.sea, .pill.part { background: #d6f4fb; color: #0b6b82; border-color: #a5e3f2; }
+.pill.new, .pill.tiba, .pill.warn { background: #fff1cf; color: #8a5a00; border-color: #f4d58a; }
+.pill.late { background: #ffe1e6; color: #b3203a; border-color: #f7b4c0; }
+body:has(.appshell) .pill { background: rgba(255, 255, 255, .08); color: var(--ink); border-color: var(--line); }
+body:has(.appshell) .pill.done { background: rgba(52, 211, 153, .16); color: var(--st-ok); border-color: rgba(52, 211, 153, .38); }
+body:has(.appshell) .pill.sea, body:has(.appshell) .pill.part { background: rgba(34, 211, 238, .15); color: var(--st-go); border-color: rgba(34, 211, 238, .38); }
+body:has(.appshell) .pill.new, body:has(.appshell) .pill.tiba, body:has(.appshell) .pill.warn { background: rgba(251, 191, 36, .16); color: var(--st-wait); border-color: rgba(251, 191, 36, .4); }
+body:has(.appshell) .pill.late { background: rgba(251, 113, 133, .16); color: var(--st-bad); border-color: rgba(251, 113, 133, .4); }
+
+/* ---- Tema Malam Kamil, versi lebih terang: gradien teal dari warna logo, nyaman di mata ---- */
+body:has(.appshell) {
+  --bg: #0a3a32; --card: #0f4a40; --ink: #effcf8; --muted: #b0d8cf; --line: rgba(200, 250, 238, .18);
+  --teal: #43e0bf; --teal-dark: #c6f6ea; --teal-soft: rgba(67, 224, 191, .16);
+  --aqua: linear-gradient(135deg, #5af0cd 0%, #1fbb9c 100%); --aqua-glow: 0 10px 26px rgba(67, 224, 191, .38);
+  --glass: linear-gradient(165deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04)), rgba(17, 82, 71, .6);
+  background:
+    radial-gradient(90% 48% at 100% -6%, rgba(90, 240, 205, .42), transparent 62%),
+    radial-gradient(70% 46% at -12% 30%, rgba(40, 170, 146, .5), transparent 64%),
+    linear-gradient(180deg, #0d5246 0%, #093f36 52%, #062c26 100%);
+  background-attachment: fixed;
+}
+body:has(.appshell) .shead { background: radial-gradient(120% 95% at 88% -12%, rgba(120, 245, 220, .5), transparent 58%), linear-gradient(135deg, #0e6a5b 0%, #0f8a76 55%, #19a88d 100%); }
+body:has(.appshell) .tabbar { background: color-mix(in srgb, #0b4137 96%, transparent); }
+
+/* ---- Kartu presisi: garis tipis 1px, cahaya tipis di sisi atas, bayangan tenang ---- */
+body:has(.appshell) .card, body:has(.appshell) .hubcard, body:has(.appshell) .stat {
+  border: 1px solid var(--line); border-top-color: rgba(255, 255, 255, .22);
+  box-shadow: 0 8px 22px rgba(0, 24, 19, .26), inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+}
+
+/* ---- Hierarki huruf ---- */
+body:has(.appshell) main h1 { font-size: clamp(20px, 5.4vw, 22px); font-weight: 650; letter-spacing: -.02em; line-height: 1.2; }
+body:has(.appshell) main h2 { font-size: 16px; font-weight: 650; letter-spacing: -.01em; }
+body:has(.appshell) main h3 { font-size: 14.5px; font-weight: 650; }
+body:has(.appshell) .muted, body:has(.appshell) .hint, body:has(.appshell) small { font-size: 12.5px; }
+
+/* ---- Isian dan tombol: area sentuh 44px, jarak seragam ---- */
+body:has(.appshell) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]), body:has(.appshell) select { min-height: 44px; }
+body:has(.appshell) .btn, body:has(.appshell) button.tab, body:has(.appshell) summary { min-height: 44px; }
+body:has(.appshell) .rbf, body:has(.appshell) form .stack > * + * { margin-top: 0; }
+body:has(.appshell) .rbf { display: grid; gap: 6px; }
+body:has(.appshell) .rbf + .rbf, body:has(.appshell) .rbrow + .rbf, body:has(.appshell) .rbf + .rbrow { margin-top: 16px; }
+body:has(.appshell) label.f, body:has(.appshell) legend.f { font-size: 13px; font-weight: 650; color: var(--ink); }
+body:has(.appshell) .btn, body:has(.appshell) .kchip, body:has(.appshell) .tab, body:has(.appshell) .card { transition: transform .16s var(--ease), box-shadow .2s, background-color .2s, border-color .2s; }
+@media (hover: hover) { body:has(.appshell) .btn:hover { transform: translateY(-1px); } body:has(.appshell) a.card:hover, body:has(.appshell) a.resi:hover { border-color: rgba(90, 240, 205, .45); transform: translateY(-1px); } }
+
+/* ---- Keadaan kosong yang jelas ---- */
+body:has(.appshell) .empty, body:has(.appshell) .kosong { text-align: center; padding: 28px 16px; border: 1px dashed var(--line); border-radius: 18px; color: var(--muted); background: rgba(255, 255, 255, .03); }
+
+/* ---- Ruang bawah supaya isi tidak tertutup menu bawah (HP) ---- */
+@media (max-width: 820px) { body:has(.appshell) main { padding-bottom: calc(100px + env(safe-area-inset-bottom)); } }
+
+/* ---- Laci: di komputer berupa panel geser dari kanan, di HP tetap bottom sheet dengan pegangan ---- */
+body:has(.appshell) .mdlbox, body:has(.appshell) .mdlbox { background: linear-gradient(180deg, #0f4d43, #0a3a32); border: 1px solid var(--line); border-bottom: 0; }
+body:has(.appshell) .mdlgrip { background: rgba(200, 250, 238, .38); }
+body:has(.appshell) .mdlx { background: rgba(255, 255, 255, .1); color: var(--ink); }
+@media (min-width: 768px) {
+  .mdl { align-items: stretch; justify-content: flex-end; }
+  .mdlbox { max-width: 520px; width: 100%; height: 100%; max-height: none; border-radius: 28px 0 0 28px; animation: slideover .3s var(--ease) both; padding-bottom: 0; }
+  .mdlgrip { display: none; }
+}
+@keyframes slideover { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---- Tabel: di komputer rapi dengan kepala menempel; di HP berubah jadi kartu ringkas ---- */
+table.tkartu { border-collapse: separate; border-spacing: 0; width: 100%; }
+table.tkartu thead th { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--card) 96%, #fff 0%); font-size: 12px; font-weight: 650; text-transform: none; color: var(--muted); }
+body:has(.appshell) table.tkartu thead th { background: #0d4a40; }
+@media (max-width: 767px) {
+  table.tkartu, table.tkartu tbody, table.tkartu tr, table.tkartu td { display: block; width: 100%; min-width: 0 !important; }
+  table.tkartu thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table.tkartu tr { margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--line); border-top-color: rgba(255, 255, 255, .2); border-radius: 16px; background: var(--glass, var(--card)); }
+  table.tkartu td { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 4px 0; border: 0 !important; text-align: right; overflow-wrap: anywhere; }
+  table.tkartu td::before { content: attr(data-label); flex: none; max-width: 46%; color: var(--muted); font-size: 12px; text-align: left; }
+  table.tkartu td:first-child { justify-content: flex-start; text-align: left; font-weight: 700; font-size: 15px; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line) !important; }
+  table.tkartu td:first-child::before { display: none; }
+  .tbl-scroll { overflow-x: visible; margin: 0; padding: 0; } .tbl-scroll table.tkartu { min-width: 0; }
+}
+
+/* ---- Tombol salin: umpan balik langsung ---- */
+.tersalin { background: rgba(52, 211, 153, .2) !important; color: var(--st-ok) !important; border-color: rgba(52, 211, 153, .45) !important; }
+
+/* ===================== WEBSITE PUBLIK: lebih segar dan rapi ===================== */
+body:not(:has(.appshell)) { background: radial-gradient(90% 40% at 100% 0%, rgba(110, 231, 205, .28), transparent 60%), radial-gradient(70% 36% at 0% 22%, rgba(186, 240, 226, .5), transparent 62%), linear-gradient(180deg, #f3fbf8 0%, #eaf7f2 100%); background-attachment: fixed; }
+body:not(:has(.appshell)) .card { border: 1px solid rgba(15, 23, 42, .08); border-top-color: rgba(255, 255, 255, .9); box-shadow: 0 1px 2px rgba(7, 47, 41, .05), 0 10px 26px rgba(7, 47, 41, .07); background: rgba(255, 255, 255, .86); }
+body:not(:has(.appshell)) h1, body:not(:has(.appshell)) h2 { letter-spacing: -.025em; }
+body:not(:has(.appshell)) .btn:not(.ghost):not(.green) { background: linear-gradient(135deg, #3fd9b6 0%, #14a58a 100%); color: #04251f; border-color: transparent; box-shadow: 0 8px 22px rgba(20, 165, 138, .32); }
+body:not(:has(.appshell)) .btn.ghost { background: rgba(255, 255, 255, .7); border: 1.5px solid rgba(15, 106, 91, .22); }
+body:not(:has(.appshell)) .hero { background: radial-gradient(120% 90% at 88% -10%, rgba(120, 245, 220, .55), transparent 58%), linear-gradient(135deg, #0e6a5b 0%, #12907c 55%, #25b79b 100%); }
+body:not(:has(.appshell)) table.tkartu thead th { background: #e8f6f1; color: #355d55; }
+body:not(:has(.appshell)) table.tkartu td, body:not(:has(.appshell)) table.tkartu th { border-bottom: 1px solid rgba(15, 23, 42, .07); }
+@media (max-width: 767px) { body:not(:has(.appshell)) table.tkartu tr { background: rgba(255, 255, 255, .9); border-color: rgba(15, 23, 42, .08); } }
+body:has(.appshell) .rbrow > .rbf, body:has(.appshell) .rbrow > .rbf + .rbf { margin-top: 0; }
+/* Kartu angka biasa (bukan beranda) tidak naik menimpa kepala atau tab di atasnya */
+body:has(.appshell) .stats:not(.dash) { margin-top: 0; }

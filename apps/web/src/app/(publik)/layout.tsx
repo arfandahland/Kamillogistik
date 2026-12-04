@@ -1,3 +1,4 @@
+import PolesUI from "@/components/PolesUI";
 import Gerak from "@/components/Gerak";
 import AutoLabel from "@/components/AutoLabel";
 import Sosmed from "@/components/Sosmed";
@@ -29,6 +30,7 @@ export default async function PublikLayout({ children }: { children: React.React
     <ToastProvider>
       <SiteNav wilayah={wil.map((k) => ({ slug: k.wilayah.slug, nama: k.wilayah.nama, n: k.pairs.length }))} />
       {children}
+      <PolesUI />
       <footer className="pub">
         <div className="wrap">
           <img src="/logo-sm.webp" width="220" height="175" alt="Kamil Logistik" />

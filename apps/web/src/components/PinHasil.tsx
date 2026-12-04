@@ -15,7 +15,7 @@ export default function PinHasil({ nama, kode, pin, telepon }: { nama?: string; 
       <p style={{ margin: "6px 0 0" }}>{nama} · <b>{kode}</b></p>
       <p className="pin-angka" aria-label={`PIN ${pin.split("").join(" ")}`}>{pin}</p>
       <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
-        <button type="button" className="btn ghost sm" onClick={async () => { try { await navigator.clipboard.writeText(teks); setSalin(true); } catch { /* tidak apa-apa */ } }}><Icon name="copy" size={16} /> {salin ? "Tersalin" : "Salin pesan"}</button>
+        <button type="button" className={`btn ghost sm ${salin ? "tersalin" : ""}`} onClick={async () => { try { await navigator.clipboard.writeText(teks); setSalin(true); } catch { /* tidak apa-apa */ } }}><Icon name="copy" size={16} /> {salin ? "Tersalin" : "Salin pesan"}</button>
         {nomor && <a className="btn sm" href={`https://wa.me/${nomor}?text=${encodeURIComponent(teks)}`} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={16} /> Kirim lewat WhatsApp</a>}
       </div>
     </div>

@@ -11,6 +11,7 @@ import { NavIndukProvider } from "./NavInduk";
 import PanduanAwal from "./PanduanAwal";
 import { grupPusat, PERAN_PUSAT, tabsGrup, topikTab } from "@/lib/pusat";
 import TabTopik from "./TabTopik";
+import PolesUI from "./PolesUI";
 
 type Tab = { href: string; label: string; icon: string; badge?: number; featured?: boolean; also?: string[]; grup?: string; sec?: string };
 
@@ -80,6 +81,7 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
         {owner && <TabTopik topik={topikTab(me.role)} />}
         {children}
         <Gerak />
+        <PolesUI />
         <AutoLabel />
         {me.userId && <PanduanAwal userId={me.userId} role={me.role} />}
       </div>
