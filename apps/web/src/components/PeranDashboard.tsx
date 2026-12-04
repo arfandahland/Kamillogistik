@@ -116,7 +116,7 @@ export function KasirDash({ d }: { d: KasirData }) {
           {d.pelangganLangganan.length === 0 ? null : <Potong tag="ul" kelas="rows" batas={5} items={d.pelangganLangganan.map((p) => { const w = waNumber(p.hp); return <li key={p.nama}><span><b>{p.nama}</b><small>{p.resi} resi · {hpTampil(p.hp)}</small></span>{w && <a className="mini" href={`https://wa.me/${w}?text=${encodeURIComponent(`Halo ${p.nama.split(" ")[0]}, terima kasih sudah langganan kirim barang di Kamil Logistik. Ada kiriman baru yang bisa kami bantu?`)}`} target="_blank" rel="noopener noreferrer" aria-label={`Chat ${p.nama}`}><Icon name="chat" size={16} /></a>}</li>; })} />}
         </Kartu>
         <Kartu ikon="chart" judul="Bulan ini" lipat>
-          <dl className="infogrid"><div><dt>Resi dibuat</dt><dd>{d.bulanIni.resi}</dd></div><div><dt>Tagihan</dt><dd>{rupiah(d.bulanIni.omzet)}</dd></div><div><dt>Komisi terhitung</dt><dd>{rupiah(d.bulanIni.komisi)}</dd></div><div><dt>Kepuasan pelanggan</dt><dd>{d.rating.jumlah && d.rating.rata ? `${String(d.rating.rata).replace(".", ",")}/5` : "belum ada"}<small>{d.rating.jumlah} penilaian</small></dd></div></dl>
+          <dl className="infogrid ringkas"><div><dt>Resi dibuat</dt><dd>{d.bulanIni.resi}</dd></div><div><dt>Tagihan</dt><dd>{rupiah(d.bulanIni.omzet)}</dd></div><div><dt>Komisi terhitung</dt><dd>{rupiah(d.bulanIni.komisi)}</dd></div><div><dt>Kepuasan pelanggan</dt><dd>{d.rating.jumlah && d.rating.rata ? `${String(d.rating.rata).replace(".", ",")}/5` : "belum ada"}<small>{d.rating.jumlah} penilaian</small></dd></div></dl>
           <div className="sparkbox"><Spark values={d.tren.map((t) => t.n)} color="var(--teal)" /></div>
         </Kartu>
       </div>

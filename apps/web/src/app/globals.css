@@ -2259,3 +2259,17 @@ footer a, footer nav a, .foot a, .mfoot a { min-height: var(--tap) !important; d
 .tab-topik { display: flex; align-items: center; gap: 10px; padding-top: 10px; padding-bottom: 2px; min-width: 0; }
 .tab-topik .dp-chips { flex: 1 1 auto; min-width: 0; }
 .tab-topik .tt-judul { flex: none; font-weight: 800; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: inherit; opacity: .75; text-decoration: none; }
+
+/* Rasa aplikasi asli di HP: label menu bawah lega, kartu angka tetap dua kolom, respons sentuh, keadaan kosong grafik. Hanya memakai token tema. */
+.infogrid.ringkas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
+.infogrid.ringkas dd { font-size: 19px; line-height: 1.2; }
+.infogrid.ringkas dt { font-size: 11px; }
+@media (max-width: 420px) { .infogrid.ringkas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.grafik-kosong { margin: 6px 0 2px; padding: 14px 0; text-align: center; }
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  body:has(.appshell) :is(.card.lift, .tab, .chip, .dp-chip, .fchip, button.shine, .mini):active { transform: scale(.97); transition: transform .08s ease-out; }
+  body:has(.appshell) .tab.featured:active .ti { transform: scale(.92); }
+}
+/* Strip tab topik Pemilik: chip tanpa garis bawah, dan tombol Kembali disembunyikan di halaman tab itu sendiri (halaman rincian tetap punya Kembali). */
+.tab-topik .dp-chip, .tab-topik .tt-judul { text-decoration: none; }
+body:has(.tab-topik.induk) main > .backnav:first-child { display: none; }

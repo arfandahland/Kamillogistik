@@ -83,6 +83,7 @@ export function BarChart({ data, k, color, fmt = (n: number) => String(n), axis 
   const [hi, setHi] = useState<number | null>(null);
   const n = data.length;
   const max = niceMax(Math.max(0, ...data.map((r) => Number(r[k]) || 0)));
+  if (data.every((r) => !(Number(r[k]) > 0))) return <p className="muted grafik-kosong">Belum ada data pada periode ini.</p>;
   const step = (W - PL - PR) / n, bw = Math.max(2, step * 0.66);
   const y = (v: number) => PT + (H - PT - PB) * (1 - v / max);
   const labels = Array.from(new Set([0, Math.round((n - 1) * 0.5), n - 1]));

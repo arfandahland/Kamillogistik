@@ -1,7 +1,7 @@
 # Graph Report - Kamillogistik  (2026-12-04)
 
 ## Corpus Check
-- 1628 files · ~540,842 words
+- 1628 files · ~540,865 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 41 file(s) not represented in the graph (top: .csv 35, (none) 3, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `eaa16983`
+- Built from commit: `1d611286`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -156,12 +156,12 @@
 ## Surprising Connections (you probably didn't know these)
 - `Dokumen proyek (baca sebelum mengubah)` --references--> `requireRole()`  [INFERRED]
   CLAUDE.md → apps/web/src/lib/auth.ts
-- `Matriks peran × halaman` --references--> `requireRole()`  [INFERRED]
-  docs/MATRIKS-PERAN.md → apps/web/src/lib/auth.ts
 - `Alur data` --references--> `publicRpc()`  [INFERRED]
   docs/PETA-ARSITEKTUR.md → apps/web/src/lib/publicRpc.ts
 - `1. Dua jalur masuk dan dua arah` --references--> `nextStatus()`  [INFERRED]
   docs/AUDIT-SPESIFIKASI.md → packages/core/src/status.ts
+- `Matriks peran × halaman` --references--> `requireRole()`  [INFERRED]
+  docs/MATRIKS-PERAN.md → apps/web/src/lib/auth.ts
 - `Alur data` --references--> `requireRole()`  [INFERRED]
   docs/PETA-ARSITEKTUR.md → apps/web/src/lib/auth.ts
 
@@ -643,7 +643,7 @@ Cohesion: 0.05
 Nodes (37): metadata, NAMA, Row, catatJemput(), ST, metadata, C, dynamic (+29 more)
 
 ## Knowledge Gaps
-- **10 isolated node(s):** `PGTZ`, `../../tsconfig.base.json`, `NODE_PATH`, `SITE_URL`, `SUPABASE_PUBLISHABLE_KEY` (+5 more)
+- **10 isolated node(s):** `../../tsconfig.base.json`, `NODE_PATH`, `SITE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL` (+5 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1000 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -651,16 +651,16 @@ Nodes (37): metadata, NAMA, Row, catatJemput(), ST, metadata, C, dynamic (+29 mo
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `next` connect `next` to `harga-publik/actions.ts`, `FollowupCard.tsx`, `mv.ts`, `pusat.ts`, `SubmitButton.tsx`, `(publik)/[slug]/page.tsx`, `laporan/page.tsx`, `PeranDashboard.tsx`, `lib/seo.ts`, `karir/page.tsx`, `konten/actions.ts`, `timbang/page.tsx`, `ringkasan/page.tsx`, `manifest/[id]/page.tsx`, `karyawan/actions.ts`, `[resi]/page.tsx`, `kehadiran/page.tsx`, `admin-actions.ts`, `masuk/page.tsx`, `publicView.ts`, `ongkir/page.tsx`, `input-absen/page.tsx`, `OwnerDashboard.tsx`, `fake-supabase.mjs`, `publicRpc.ts`, `StaffHome.tsx`, `getRoutePairs`, `rekrutmen/page.tsx`, `brand.ts`, `(publik)/page.tsx`, `layanan/[slug]/page.tsx`, `resi/[id]/page.tsx`, `panduan-lanjutan.tsx`, `StaffShell.tsx`, `kehadiran/[id]/page.tsx`, `web/package.json`, `AbsenForm.tsx`, `laba-rugi/page.tsx`, `cod/page.tsx`, `Icon`, `KlaimKartu.tsx`, `pegawai/page.tsx`, `PanduanAwal.tsx`, `server.ts`, `TabBar.tsx`, `resi/[id]/cetak/page.tsx`, `hapus-resi/page.tsx`, `KendalaPanel.tsx`, `koreksi/page.tsx`, `BiayaManifest.tsx`, `app/baru/page.tsx`, `HubDashboard.tsx`, `react`, `src/app/layout.tsx`, `arus/page.tsx`, `lacak/aksi.ts`, `qr/page.tsx`?**
-  _High betweenness centrality (0.137) - this node is a cross-community bridge._
+  _High betweenness centrality (0.134) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `requireRole()` (e.g. with `Dokumen proyek (baca sebelum mengubah)` and `Matriks peran × halaman`) actually correct?**
   _`requireRole()` has 3 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `PGTZ`, `../../tsconfig.base.json`, `NODE_PATH` to the rest of the system?**
+- **What connects `../../tsconfig.base.json`, `NODE_PATH`, `SITE_URL` to the rest of the system?**
   _10 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `mv.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.051274362818590706 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `react` to `FollowupCard.tsx`, `mv.ts`, `pusat.ts`, `SubmitButton.tsx`, `laporan/page.tsx`, `next`, `lib/seo.ts`, `karir/page.tsx`, `konten/actions.ts`, `timbang/page.tsx`, `manifest/[id]/page.tsx`, `karyawan/actions.ts`, `[resi]/page.tsx`, `masuk/page.tsx`, `publicView.ts`, `OwnerDashboard.tsx`, `fake-supabase.mjs`, `publicRpc.ts`, `StaffHome.tsx`, `getRoutePairs`, `LamarForm.tsx`, `rekrutmen/page.tsx`, `brand.ts`, `(publik)/page.tsx`, `layanan/[slug]/page.tsx`, `resi/[id]/page.tsx`, `Icon`, `Toast.tsx`, `StaffShell.tsx`, `tanggalWaktu`, `web/package.json`, `AbsenForm.tsx`, `klaim/aksi.ts`, `mitra/aksi.ts`, `Calculator.tsx`, `Icon`, `KlaimKartu.tsx`, `PanduanAwal.tsx`, `server.ts`, `TabBar.tsx`, `inspection.ts`, `resi/[id]/cetak/page.tsx`, `KendalaPanel.tsx`, `jemput/aksi.ts`, `app/baru/page.tsx`, `Scene3D.tsx`, `HubDashboard.tsx`, `src/app/layout.tsx`, `lacak/aksi.ts`, `NavInduk.tsx`?**
-  _High betweenness centrality (0.076) - this node is a cross-community bridge._
+- **Why does `staffRpc()` connect `admin-actions.ts` to `harga-publik/actions.ts`, `FollowupCard.tsx`, `mv.ts`, `SubmitButton.tsx`, `laporan/page.tsx`, `next`, `PeranDashboard.tsx`, `konten/actions.ts`, `timbang/page.tsx`, `ringkasan/page.tsx`, `manifest/[id]/page.tsx`, `karyawan/actions.ts`, `kehadiran/page.tsx`, `input-absen/page.tsx`, `OwnerDashboard.tsx`, `fake-supabase.mjs`, `rekrutmen/page.tsx`, `resi/[id]/page.tsx`, `Icon`, `tanggalWaktu`, `kehadiran/[id]/page.tsx`, `laba-rugi/page.tsx`, `cod/page.tsx`, `Icon`, `ekspor/[jenis]/route.ts`, `KlaimKartu.tsx`, `pegawai/page.tsx`, `server.ts`, `resi/[id]/cetak/page.tsx`, `hapus-resi/page.tsx`, `KendalaPanel.tsx`, `koreksi/page.tsx`, `BiayaManifest.tsx`, `app/baru/page.tsx`, `kehadiran/route.ts`, `arus/page.tsx`, `qr/page.tsx`?**
+  _High betweenness centrality (0.088) - this node is a cross-community bridge._
 - **Should `pusat.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.07936507936507936 - nodes in this community are weakly interconnected._
-- **Why does `staffRpc()` connect `admin-actions.ts` to `harga-publik/actions.ts`, `FollowupCard.tsx`, `mv.ts`, `SubmitButton.tsx`, `laporan/page.tsx`, `next`, `PeranDashboard.tsx`, `konten/actions.ts`, `timbang/page.tsx`, `ringkasan/page.tsx`, `manifest/[id]/page.tsx`, `karyawan/actions.ts`, `kehadiran/page.tsx`, `input-absen/page.tsx`, `OwnerDashboard.tsx`, `fake-supabase.mjs`, `rekrutmen/page.tsx`, `resi/[id]/page.tsx`, `Icon`, `tanggalWaktu`, `kehadiran/[id]/page.tsx`, `laba-rugi/page.tsx`, `cod/page.tsx`, `Icon`, `ekspor/[jenis]/route.ts`, `KlaimKartu.tsx`, `pegawai/page.tsx`, `server.ts`, `resi/[id]/cetak/page.tsx`, `hapus-resi/page.tsx`, `KendalaPanel.tsx`, `koreksi/page.tsx`, `BiayaManifest.tsx`, `app/baru/page.tsx`, `kehadiran/route.ts`, `arus/page.tsx`, `qr/page.tsx`?**
-  _High betweenness centrality (0.052) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `FollowupCard.tsx`, `mv.ts`, `pusat.ts`, `SubmitButton.tsx`, `laporan/page.tsx`, `next`, `lib/seo.ts`, `karir/page.tsx`, `konten/actions.ts`, `timbang/page.tsx`, `manifest/[id]/page.tsx`, `karyawan/actions.ts`, `[resi]/page.tsx`, `masuk/page.tsx`, `publicView.ts`, `OwnerDashboard.tsx`, `fake-supabase.mjs`, `publicRpc.ts`, `StaffHome.tsx`, `getRoutePairs`, `LamarForm.tsx`, `rekrutmen/page.tsx`, `brand.ts`, `(publik)/page.tsx`, `layanan/[slug]/page.tsx`, `resi/[id]/page.tsx`, `Icon`, `Toast.tsx`, `StaffShell.tsx`, `tanggalWaktu`, `web/package.json`, `AbsenForm.tsx`, `klaim/aksi.ts`, `mitra/aksi.ts`, `Calculator.tsx`, `Icon`, `KlaimKartu.tsx`, `PanduanAwal.tsx`, `server.ts`, `TabBar.tsx`, `inspection.ts`, `resi/[id]/cetak/page.tsx`, `KendalaPanel.tsx`, `jemput/aksi.ts`, `app/baru/page.tsx`, `Scene3D.tsx`, `HubDashboard.tsx`, `src/app/layout.tsx`, `lacak/aksi.ts`, `NavInduk.tsx`?**
+  _High betweenness centrality (0.059) - this node is a cross-community bridge._

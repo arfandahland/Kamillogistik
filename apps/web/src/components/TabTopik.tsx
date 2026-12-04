@@ -14,7 +14,7 @@ export default function TabTopik({ topik }: { topik: Topik[] }) {
   if (!cocok) return null;
   const t = cocok.t;
   return (
-    <nav className="wrap tab-topik" aria-label={`Halaman ${t.judul}`}>
+    <nav className={`wrap tab-topik ${path === cocok.href ? "induk" : ""}`} aria-label={`Halaman ${t.judul}`}>
       <Link href={`/app/pusat?g=${t.slug}`} className="tt-judul">{t.judul}</Link>
       <div className="dp-chips">
         {t.tabs.map((x) => <Link key={x.href} href={x.href} className={`dp-chip ${x.href === cocok!.href ? "on" : ""}`} aria-current={x.href === cocok!.href ? "page" : undefined}>{x.label}</Link>)}
