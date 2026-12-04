@@ -744,9 +744,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/StaffHeader.tsx": {
-    "mtime": 1794991763.0545106,
-    "seen": 1795104170.440455,
-    "ast_hash": "cb1b38715ad8d1c51a3f2130849ed172",
+    "mtime": 1796356840.7283957,
+    "seen": 1796357291.6452947,
+    "ast_hash": "1ee28b61ff0598e5baadb1c846a5eb33",
     "semantic_hash": ""
   },
   "apps/web/src/components/StaffHome.tsx": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/StaffShell.tsx": {
-    "mtime": 1796142211.8922465,
-    "seen": 1796142512.6958208,
-    "ast_hash": "5d90a706ccdda84b1e2e68eb3a1c70aa",
+    "mtime": 1796357256.896164,
+    "seen": 1796357291.6452966,
+    "ast_hash": "c6ca57041a5b331db91d56697bfaf749",
     "semantic_hash": ""
   },
   "apps/web/src/components/SubmitButton.tsx": {
@@ -1200,9 +1200,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796186410.571712,
-    "seen": 1796186438.9969327,
-    "ast_hash": "470acab3730f7c8d0d71c476329a046a",
+    "mtime": 1796360547.9106648,
+    "seen": 1796360563.4426239,
+    "ast_hash": "cded32df97eda83f295bb74b428f537d",
     "semantic_hash": ""
   },
   "README.md": {
@@ -1926,9 +1926,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/PeranDashboard.tsx": {
-    "mtime": 1796354651.610858,
-    "seen": 1796355106.7932463,
-    "ast_hash": "b66425d49d95830983710e53190dfc36",
+    "mtime": 1796356739.7469716,
+    "seen": 1796357291.6452703,
+    "ast_hash": "3ab043c96a59437e96bc2babf2107990",
     "semantic_hash": ""
   },
   "apps/web/src/components/TargetForm.tsx": {
@@ -9933,6 +9933,24 @@
     "mtime": 1796351779.7011743,
     "seen": 1796355109.6515965,
     "ast_hash": "29c62528dd20b0dbca71c770722d513c",
+    "semantic_hash": ""
+  },
+  "apps/web/src/services/manifestService.ts": {
+    "mtime": 1796360547.8976324,
+    "seen": 1796360563.4423535,
+    "ast_hash": "ecf1f8d63fb9f4a117313bd4213f0698",
+    "semantic_hash": ""
+  },
+  "apps/web/src/types/logistics.ts": {
+    "mtime": 1796360547.8963382,
+    "seen": 1796360563.4423556,
+    "ast_hash": "8f182a9afe08ca652702fbd8cdd184d1",
+    "semantic_hash": ""
+  },
+  "apps/web/src/services/README.md": {
+    "mtime": 1796360547.8990998,
+    "seen": 1796360563.4426267,
+    "ast_hash": "2d8103304e1a0fec9eb7a292ec3d7428",
     "semantic_hash": ""
   },
   "package-lock.json": {
