@@ -2476,3 +2476,23 @@ body:has(.appshell) .masukopt.on small, body:has(.appshell) .masukopt:has(input:
 body:not(:has(.appshell)) .card.ctaband { background: var(--grad-hero); color: #fff; border: 0; }
 body:not(:has(.appshell)) .card.ctaband h2 { color: #fff; }
 body:not(:has(.appshell)) .card.ctaband p { color: #e3f6f1; }
+
+/* ===== PEMILIH KOMPAK (PWA): segmen sebaris, tombol ringkas, panel melayang ===== */
+.cp-chips { display: flex; flex-wrap: nowrap; gap: 4px; padding: 4px; border-radius: 16px; background: color-mix(in srgb, var(--ink) 7%, transparent); border: 1px solid var(--line); }
+.cp-chips .cp-chip { flex: 1 1 0; min-width: 0; min-height: 42px; padding: 0 8px; border: 0; border-radius: 12px; background: transparent; font-size: 14.5px; line-height: 1.15; white-space: normal; text-align: center; box-shadow: none; }
+.cp-chips .cp-chip.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .18), inset 0 0 0 1.5px var(--teal-500, #2f9e8a); }
+body:has(.appshell) .cp-chips { background: rgba(0, 0, 0, .22); }
+body:has(.appshell) .cp-chips .cp-chip { background: transparent; border: 0; box-shadow: none; color: var(--muted); }
+body:has(.appshell) .cp-chips .cp-chip.on { background: var(--aqua); color: #03211b; box-shadow: var(--aqua-glow); }
+.cp-btn { min-height: 48px; border-radius: 14px; padding: 8px 14px; }
+.cp-sheet { gap: 8px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); max-height: 70dvh; }
+.cp-head b { font-size: 15px; }
+.cp-x { width: 34px; height: 34px; font-size: 20px; border-radius: 10px; }
+.cp-q { min-height: 44px !important; }
+.cp-n[hidden] { display: none; }
+.cp-o { padding: 11px 14px; font-size: 15px; }
+.cp-ov.pop { background: transparent; display: block; }
+.cp-ov.pop .cp-sheet { position: fixed; max-width: none; border-radius: 14px; padding: 8px; border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(0, 0, 0, .35); animation: none; }
+.cp-ov.pop .cp-head { display: none; }
+.cp-ov.pop .cp-list { border: 0; }
+.cp-ov.pop .cp-o { padding: 9px 12px; border-radius: 10px; border-bottom: 0; }

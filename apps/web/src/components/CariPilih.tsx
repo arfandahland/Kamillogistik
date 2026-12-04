@@ -7,7 +7,8 @@ import { useEffect } from "react";
  * Dipasang sekali di layout: setiap <select> dengan banyak pilihan (atau berpenanda data-cari) mendapat tombol pencari.
  * Matikan untuk satu pilihan dengan data-nocari.
  */
-const MAKS_CHIP = 8;
+const MAKS_CHIP = 4; // sampai 4 pilihan: tombol segmen sebaris; lebih dari itu: tombol ringkas + panel
+const MIN_CARI = 9; // kolom cari hanya muncul bila pilihan lebih dari 8
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
 
 type Item = { i: number; text: string; key: string; group: string; disabled: boolean };
@@ -38,10 +39,11 @@ export default function CariPilih() {
     function buka(sel: HTMLSelectElement) {
       tutupPanel?.();
       const items = ambil(sel).filter((x) => !(sel.options[x.i]!.value === "" && sel.options[x.i]!.disabled));
-      const ov = document.createElement("div"); ov.className = "cp-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", judul(sel));
-      ov.innerHTML = `<div class="cp-sheet"><div class="cp-head"><b></b><button type="button" class="cp-x" aria-label="Tutup">×</button></div><input class="cp-q" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik kata kunci, misalnya nama kota" aria-label="Cari"><div class="cp-n"></div><ul class="cp-list" role="listbox"></ul></div>`;
+      const cari = items.length >= MIN_CARI || (sel.hasAttribute("data-cari") && items.length > 5);
+      const ov = document.createElement("div"); ov.className = "cp-ov" + (cari ? " cari" : ""); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", judul(sel));
+      ov.innerHTML = `<div class="cp-sheet"><div class="cp-head"><b></b><button type="button" class="cp-x" aria-label="Tutup">×</button></div>${cari ? `<input class="cp-q" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cari…" aria-label="Cari">` : ""}<div class="cp-n"></div><ul class="cp-list" role="listbox"></ul></div>`;
       (ov.querySelector(".cp-head b") as HTMLElement).textContent = judul(sel);
-      const q = ov.querySelector(".cp-q") as HTMLInputElement, ul = ov.querySelector(".cp-list") as HTMLUListElement, n = ov.querySelector(".cp-n") as HTMLElement;
+      const q = (ov.querySelector(".cp-q") as HTMLInputElement | null) ?? ({ value: "", addEventListener() {}, focus() {} } as unknown as HTMLInputElement), ul = ov.querySelector(".cp-list") as HTMLUListElement, n = ov.querySelector(".cp-n") as HTMLElement;
       let hasil: Item[] = items, aktifIdx = Math.max(0, hasil.findIndex((x) => x.i === sel.selectedIndex));
       const pilih = (it: Item) => {
         if (it.disabled) return;
@@ -54,7 +56,7 @@ export default function CariPilih() {
         const kata = norm(q.value).split(" ").filter(Boolean);
         hasil = items.filter((x) => kata.every((k) => x.key.includes(k)));
         if (aktifIdx >= hasil.length) aktifIdx = 0;
-        n.textContent = kata.length ? (hasil.length ? `${hasil.length} hasil` : "") : `${items.length} pilihan. Ketik untuk mencari.`;
+        n.textContent = cari ? (kata.length ? (hasil.length ? `${hasil.length} hasil` : "") : `${items.length} pilihan`) : ""; n.hidden = !cari;
         ul.innerHTML = "";
         if (!hasil.length) { const li = document.createElement("li"); li.className = "cp-kosong"; li.textContent = "Tidak ditemukan. Coba kata kunci lain, misalnya sebagian nama saja."; ul.appendChild(li); return; }
         let g = "";
@@ -78,6 +80,14 @@ export default function CariPilih() {
       document.addEventListener("keydown", tombol, true);
       document.body.appendChild(ov); document.body.classList.add("cp-lock"); panel = ov; tutupPanel = tutup;
       gambar(); q.focus({ preventScroll: true });
+      const tombolPicu = aktif.get(sel)?.btn;
+      if (tombolPicu && window.matchMedia("(min-width: 700px)").matches) {
+        const r = tombolPicu.getBoundingClientRect(), sheet = ov.querySelector(".cp-sheet") as HTMLElement;
+        ov.classList.add("pop"); sheet.style.width = `${Math.max(r.width, 260)}px`; sheet.style.left = `${Math.min(r.left, innerWidth - Math.max(r.width, 260) - 12)}px`;
+        const bawah = innerHeight - r.bottom - 12, atas = r.top - 12, buka_atas = bawah < 240 && atas > bawah;
+        sheet.style.maxHeight = `${Math.max(200, Math.min(380, buka_atas ? atas : bawah))}px`;
+        if (buka_atas) sheet.style.bottom = `${innerHeight - r.top + 6}px`; else sheet.style.top = `${r.bottom + 6}px`;
+      }
     }
 
     function sinkron(sel: HTMLSelectElement) {
