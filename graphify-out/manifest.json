@@ -1200,9 +1200,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796360547.9106648,
-    "seen": 1796360563.4426239,
-    "ast_hash": "cded32df97eda83f295bb74b428f537d",
+    "mtime": 1796372794.4639554,
+    "seen": 1796372866.2321875,
+    "ast_hash": "470acab3730f7c8d0d71c476329a046a",
     "semantic_hash": ""
   },
   "README.md": {
@@ -9933,24 +9933,6 @@
     "mtime": 1796351779.7011743,
     "seen": 1796355109.6515965,
     "ast_hash": "29c62528dd20b0dbca71c770722d513c",
-    "semantic_hash": ""
-  },
-  "apps/web/src/services/manifestService.ts": {
-    "mtime": 1796360547.8976324,
-    "seen": 1796360563.4423535,
-    "ast_hash": "ecf1f8d63fb9f4a117313bd4213f0698",
-    "semantic_hash": ""
-  },
-  "apps/web/src/types/logistics.ts": {
-    "mtime": 1796360547.8963382,
-    "seen": 1796360563.4423556,
-    "ast_hash": "8f182a9afe08ca652702fbd8cdd184d1",
-    "semantic_hash": ""
-  },
-  "apps/web/src/services/README.md": {
-    "mtime": 1796360547.8990998,
-    "seen": 1796360563.4426267,
-    "ast_hash": "2d8103304e1a0fec9eb7a292ec3d7428",
     "semantic_hash": ""
   },
   "package-lock.json": {
