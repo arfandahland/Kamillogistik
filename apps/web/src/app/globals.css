@@ -2281,3 +2281,6 @@ body:has(.appshell) .shead { padding-bottom: 44px; }
 .shead .rolechip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
 .shead .rolechip svg { flex: none; }
 .shead .rc-teks { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Banner tindak lanjut naik secukupnya ke kepala beranda yang kini lebih pendek (44px) */
+@media (max-width: 1023px) { body:has(.appshell) .home > .homebadge:first-child { margin-top: -18px; } body:has(.appshell) .home.dashhome > .homebadge:first-child { margin-top: 0; } }

@@ -56,13 +56,14 @@ export default async function Rekrutmen() {
       <div className="dgrid">
         <section className="card" aria-labelledby="tren">
           <h2 id="tren" className="cardh">Pelamar masuk, 14 hari</h2>
+          {d.daily.every((x) => !x.n) ? <p className="muted grafik-kosong">Belum ada pelamar pada 14 hari terakhir.</p> : (
           <svg viewBox="0 0 280 120" role="img" aria-label="Grafik pelamar per hari" className="trend">
             {d.daily.map((x, i) => { const h = (x.n / maks) * 80; return (
               <g key={x.d}><rect x={i * 20 + 3} y={95 - h} width="14" height={Math.max(h, x.n ? 2 : 0)} rx="4" fill="url(#gr)" />
                 {x.n > 0 && <text x={i * 20 + 10} y={90 - h} textAnchor="middle" fontSize="9" fontWeight="800" fill="currentColor">{x.n}</text>}
                 <text x={i * 20 + 10} y="112" textAnchor="middle" fontSize="8" fill="currentColor" opacity=".6">{x.d.slice(8)}</text></g>); })}
             <defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3df5b4" /><stop offset="1" stopColor="#1d8a76" /></linearGradient></defs>
-          </svg>
+          </svg>)}
         </section>
         <section className="card" aria-labelledby="corong">
           <h2 id="corong" className="cardh">Alur seleksi</h2>
