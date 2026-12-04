@@ -2100,9 +2100,9 @@
     "semantic_hash": ""
   },
   "db/test/hr_kepegawaian.sql": {
-    "mtime": 1795240906.1045775,
-    "seen": 1795243923.3512821,
-    "ast_hash": "",
+    "mtime": 1796351584.478093,
+    "seen": 1796355109.651562,
+    "ast_hash": "b8700c60b984f86afd155926de856c92",
     "semantic_hash": ""
   },
   "db/test/peran_baru.sql": {
@@ -9915,6 +9915,24 @@
     "mtime": 1796351757.611102,
     "seen": 1796351875.0407112,
     "ast_hash": "463b16bf5caba51a4c0cd9118562d972",
+    "semantic_hash": ""
+  },
+  "db/migrations/096_status_absen_zona_cabang.sql": {
+    "mtime": 1796351538.4743805,
+    "seen": 1796355109.6515374,
+    "ast_hash": "28e3bd3f103c3c37fda84d2aa7765eed",
+    "semantic_hash": ""
+  },
+  "db/migrations/097_peringatan_terlambat.sql": {
+    "mtime": 1796351749.8664484,
+    "seen": 1796355109.65154,
+    "ast_hash": "c8faaa37bfc90513e25677eef552c618",
+    "semantic_hash": ""
+  },
+  "db/test/terlambat.sql": {
+    "mtime": 1796351779.7011743,
+    "seen": 1796355109.6515965,
+    "ast_hash": "29c62528dd20b0dbca71c770722d513c",
     "semantic_hash": ""
   },
   "package-lock.json": {
