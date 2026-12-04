@@ -9947,6 +9947,18 @@
     "ast_hash": "a88e63e7a36b70964c1aa0965cd123b7",
     "semantic_hash": ""
   },
+  "db/migrations/098_kategori_kiriman.sql": {
+    "mtime": 1796374216.9036863,
+    "seen": 1796386584.5026586,
+    "ast_hash": "a2fee6c16e04a49885ac44ec7e76858f",
+    "semantic_hash": ""
+  },
+  "db/test/kategori.sql": {
+    "mtime": 1796374224.562802,
+    "seen": 1796386584.5026855,
+    "ast_hash": "cfd3577ae2f657eed5548ffd05afcc1e",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
     "mtime": 1794983214.1951408,
     "seen": 1795104170.4405415,
