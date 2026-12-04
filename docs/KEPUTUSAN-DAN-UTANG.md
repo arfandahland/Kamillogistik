@@ -21,7 +21,6 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 
 | Prioritas | Masalah | Catatan |
 |---|---|---|
-| Tinggi | Tes absensi bergantung jam | `hr_kepegawaian`, `absensi`, `absen_finance_cuti` gagal antara 00:00 dan 08:00 WITA. Dugaan: absen masuk dibaca sebagai hari yang salah di sekitar pergantian hari. Bila benar, memengaruhi shift malam. Belum diselidiki. |
 | Tinggi | Aksi pemilik akun | Perlindungan kata sandi bocor (Supabase Auth), nonaktifkan akun uji `@kamil-uji.test`, ganti kata sandi sementara. |
 | Sedang | Pencarian dan paginasi sisi database | Daftar panjang masih disaring di klien. Perlu dipindah ke database begitu resi menumpuk. |
 | Sedang | Galat hidrasi #418 di Ringkasan harian | Penyebab belum ditemukan. |
@@ -34,5 +33,10 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 ## Gagasan yang disetujui untuk dipertimbangkan (belum dikerjakan)
 - Penghitung pemakaian halaman per peran selama 2 sampai 4 minggu.
 - Unggah bukti bayar oleh pelanggan dari halaman invoice.
-- Peringatan keterlambatan untuk Pemilik: muatan lewat ETA, piutang lewat tempo, kendala belum ditangani 24 jam.
+- Peringatan keterlambatan: **muatan lewat ETA sudah ada** (halaman Resi terlambat, migrasi 097). Belum ada: piutang lewat tempo dan kendala belum ditangani 24 jam dalam satu tempat.
 - Daftar tugas kurir berurutan dengan tombol peta, serta mode kerja saat sinyal buruk. (Catatan: keputusan lama "tanpa mode offline" perlu ditinjau ulang lebih dulu.)
+
+
+## Selesai (Des 2026)
+- Bug absensi zona waktu: `hr_my_status` memakai WITA tetap, `hr_attend` memakai zona cabang. Diperbaiki di migrasi 096; tes SQL kini berjalan dengan zona WITA (`TEST_TZ`).
+- Galat hidrasi #418 di Kepegawaian tab Shift tidak bisa direproduksi saat dijalankan sendiri; diduga sesekali muncul saat navigasi cepat. Dipantau lewat e2e.

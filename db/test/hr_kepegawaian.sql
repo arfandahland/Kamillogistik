@@ -18,6 +18,16 @@ END $$;
 SELECT t.fails($$select public.hr_attend('MASUK')$$, 'sudah absen masuk');
 DO $$ BEGIN PERFORM public.hr_attend('PULANG'); ASSERT (public.hr_my_status()->>'pulang') IS NOT NULL, 'absen pulang tercatat'; END $$;
 SELECT t.fails($$select public.hr_attend('PULANG')$$, 'sudah absen pulang');
+-- Hari kerja status pribadi mengikuti zona absen cabang (bukan selalu WITA), sama dengan hr_attend.
+CREATE TEMP TABLE IF NOT EXISTS t_tgl(x text);
+TRUNCATE t_tgl; GRANT ALL ON t_tgl TO PUBLIC;
+DO $$ BEGIN INSERT INTO t_tgl SELECT public.hr_my_status()->>'tanggal'; END $$;
+RESET ROLE;
+DO $$ DECLARE z text; BEGIN
+  SELECT b.absen_zona INTO z FROM public.hr_employees h JOIN public.branches_partners b ON b.id = h.branch_id WHERE h.user_id = '00000000-0000-0000-0000-000000000003';
+  ASSERT (SELECT x FROM t_tgl)::date = (now() AT TIME ZONE z)::date, 'tanggal status mengikuti zona cabang';
+END $$;
+SELECT t.as_user('00000000-0000-0000-0000-000000000003');
 -- Pengajuan cuti dan batasannya
 SELECT t.fails($$select public.hr_leave_request('CUTI', current_date - 2, current_date, 'liburan')$$, 'sebelum tanggalnya');
 SELECT t.fails($$select public.hr_leave_request('CUTI', current_date + 5, current_date + 3, 'liburan')$$, 'tidak boleh sebelum');

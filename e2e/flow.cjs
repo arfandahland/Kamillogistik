@@ -2032,6 +2032,8 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("AV3 Pindah tab dalam topik Uang membuka Laba rugi tanpa kembali ke menu", /laba-rugi/.test(sv.page.url()) && (await sv.page.locator(".tab-topik .dp-chip.on").innerText()).includes("Laba rugi"));
     await sv.page.goto(`${BASE}/app/tarif`, { waitUntil: "networkidle" });
     ok("AV4 Topik Harga memuat Tarif dan rute, Harga publik, Riwayat harga, Hub transit", (await sv.page.locator(".tab-topik .dp-chip").count()) === 4);
+    await sv.page.goto(`${BASE}/app/terlambat`, { waitUntil: "networkidle" });
+    ok("AV6 Halaman Resi terlambat terbuka dan berada di topik Operasi", (await sv.page.locator("h1").innerText()).includes("Resi terlambat") && (await sv.page.locator(".tab-topik .dp-chip.on").innerText()).includes("Resi terlambat"));
     await sv.ctx.close();
     const hp = await login(browser, "owner@uji.id", "Pemilik2026x", { width: 390, height: 844 });
     await hp.page.goto(`${BASE}/app`, { waitUntil: "networkidle" });
