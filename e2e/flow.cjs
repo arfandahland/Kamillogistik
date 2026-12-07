@@ -860,7 +860,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("S6 pemilik membuat Admin pusat (akses penuh)", /dibuat/.test(await buat("Admin Dua Uji", "admin2.uji@uji.id", "SUPER_ADMIN")));
     const hr = await login(browser, "hrd.uji@uji.id", "Sandi2026a");
     await hr.page.waitForURL(/\/app\/rekrutmen/, { timeout: 10000 }).catch(() => {});
-    ok("S7 HRD masuk dan langsung ke dashboard rekrutmen", hr.loggedIn && /\/app\/rekrutmen/.test(hr.page.url()), hr.page.url());
+    ok("S7 HRD masuk dan langsung ke daftar lamaran (Rekrutmen sudah digabung)", hr.loggedIn && /\/app\/lamaran/.test(hr.page.url()), hr.page.url());
     await hr.page.goto(`${BASE}/app/konten`, { waitUntil: "networkidle" });
     ok("S8 HRD tidak bisa membuka menu Konten", !/\/app\/konten/.test(hr.page.url()));
     await hr.page.goto(`${BASE}/app/petugas`, { waitUntil: "networkidle" });
