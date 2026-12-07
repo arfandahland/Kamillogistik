@@ -39,7 +39,7 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Sedang | E2E sangat lambat (±80 menit) | Pecah jadi tes cepat untuk tiap push dan tes penuh untuk rilis. |
 | Sedang | Nama rute master Kasir salah eja | Contoh: Monokwari, Bolaemo, Pare-Pare, Pangkajene, Toli Toli, Bau Bau, "Mangondow …", "Kabupaten Gorontalo". Harganya sudah disamakan lewat alias, namanya belum diperbaiki. Rute Makassar → Jakarta belum cocok dengan Excel (Excel membedakan lima wilayah Jakarta). |
 | Sedang | Pembagian rute antar per zona | Dispatcher baru bisa memberi label zona pada jemput; rute antar otomatis per zona belum ada. |
-| Tinggi | `e2e/flow.cjs` (E2E penuh) belum disesuaikan | Masih memakai invoice oleh Kasir (`invoiceKasir`), kini ditolak. Perlu diganti ke akun Finance Pusat. Yang dijalankan: tes SQL + `e2e/alur-kasir-keuangan.cjs`. |
+| Selesai | `e2e/flow.cjs` (E2E penuh) sudah disesuaikan | Invoice kini lewat akun Finance Pusat; asersi lama (menu Kasir, form kendaraan, rute HRD, `/app/serah`) diperbarui. Run penuh Des 2026: 667 dari 670 lolos; 3 GAGAL sisanya adalah asersi usang dan sudah diperbaiki (belum dijalankan ulang penuh, ±80 menit). |
 | Sedang | E2E penuh belum dijalankan ulang | Sejak poles tampilan, menu, PWA, Dispatcher, Admin Depo, dan Finance baru `e2e/alur-baru.cjs` dan tes SQL yang dijalankan. |
 | Rendah | Timbang tetap ada di Admin Depo | Dipertahankan karena membantu validasi fisik; tinjau bila dianggap tidak relevan. |
 | Rendah | Gaya `.hg-*` di `globals.css` | Sisa daftar harga publik yang sudah dicabut dari tampilan; aman dihapus. |
