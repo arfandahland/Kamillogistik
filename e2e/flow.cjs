@@ -37,7 +37,9 @@ async function isiWilayah(p, nama = "area") {
   await tunggu(`${b}-desa`); const v = await p.$eval(`${b}-desa option:nth-child(2)`, (o) => o.value); await p.selectOption(`${b}-desa`, v);
   if (nama === "area" && (await p.locator("input[name=sj]").count()) > 0) { await p.locator("label", { has: p.locator("input[name=sj][value=tidak]") }).click(); }
 }
-/** Kasir menerbitkan invoice dengan harga manual untuk satu resi (setelah gudang menimbang). */
+/** Akun Finance Pusat (satu-satunya peran yang boleh menerbitkan invoice). Dibuat sekali di awal uji. */
+const FIN = "finance.awal@uji.id";
+/** Finance Pusat menerbitkan invoice dengan harga manual untuk satu resi (data timbang dari gudang, transaksi dari Kasir cabang). */
 async function invoiceKasir(browser, email, resiId, qty, harga) {
   const k = await login(browser, email, PASS, { width: 390, height: 844 });
   await k.page.goto(`${BASE}/app/resi/${resiId}`, { waitUntil: "networkidle" });
@@ -74,6 +76,9 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
   const _newContext = browser.newContext.bind(browser);
   browser.newContext = async (...a) => { const c = await _newContext(...a); await c.route(/[?&]_rsc=/, (r) => (r.request().headers()["next-router-prefetch"] ? r.abort() : r.continue())); return c; };
   let resiNo = "", resiId = "", invoiceLink = "", manifestId = "", manifestCode = "";
+  { const db0 = require("fs").readFileSync(__dirname + "/.dbname", "utf8").trim();
+    require("child_process").spawnSync("su", ["postgres", "-c", `psql -q -X -d ${db0}`], { encoding: "utf8", input: `INSERT INTO staff_invites(email, full_name, role, branch_id) VALUES ('${FIN}','Finance Awal','FINANCE',NULL) ON CONFLICT (email) DO NOTHING;
+      INSERT INTO auth.users(id,email,encrypted_password,email_confirmed_at,aud,role,raw_app_meta_data,raw_user_meta_data) SELECT gen_random_uuid(), email, extensions.crypt('Test1234', extensions.gen_salt('bf')), now(),'authenticated','authenticated','{}','{}' FROM staff_invites WHERE email = '${FIN}' AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.email = '${FIN}');` }); }
 
   console.log("\n[A] Pengunjung (tanpa login)");
   {
@@ -188,9 +193,9 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       await pg2.keyboard.press("Escape");
       ok("AQ3c laci kaca tertutup dengan tombol Esc", (await pg2.locator("[role=dialog]").count()) === 0);
       const tb = await pg2.locator(".tabbar").innerText();
-      ok("AQ4 menu bawah Kasir: Beranda, Resi baru, Manifest, Pindai, Tagihan, Pusat", ["Beranda", "Resi baru", "Manifest", "Pindai", "Tagihan", "Pusat"].every((x) => tb.includes(x)));
+      ok("AQ4 menu bawah Kasir: Beranda, Resi baru, Manifest, Pindai, Pusat, Serah (tanpa Tagihan: invoice hanya Finance Pusat)", ["Beranda", "Resi baru", "Manifest", "Pindai", "Pusat", "Serah"].every((x) => tb.includes(x)) && !tb.includes("Tagihan"), tb.replace(/\n/g, " "));
       await pg2.goto(`${BASE}/app`, { waitUntil: "networkidle" });
-      ok("AQ5 beranda Kasir tanpa dropdown: semua kartu ringkasan terbuka, grafik pelanggan langganan tersedia", (await pg2.locator("details.ringkas:not([open])").count()) === 0 && (await pg2.locator("details.ringkas.statis").count()) >= 2);
+      ok("AQ5 beranda Kasir tanpa dropdown: semua kartu ringkasan terbuka; kartu Tutup kas ada, kartu Pelanggan langganan dibuang", (await pg2.locator("details.ringkas:not([open])").count()) === 0 && (await pg2.locator("details.ringkas.statis").count()) >= 2 && /Kas belum ditutup/.test(await pg2.locator("main").innerText()) && !/Pelanggan langganan/.test(await pg2.locator("main").innerText()));
       await pg2.close(); }
     await noOverflow(p, "detail resi (HP)");
     await p.screenshot({ path: `${OUT}/e2e-resi-baru.png` });
@@ -286,8 +291,8 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     r = await act(p, p.getByRole("button", { name: "Simpan dan timbang berikutnya" }));
     ok("gudang menyimpan data timbang dan diteruskan ke Kasir (otomatis Sudah ditimbang)", r.ok && /Semua 2 barang/.test(r.ok) && /22 kg/.test(r.ok), JSON.stringify(r));
     const ridE = resiId;
-    const invE = await invoiceKasir(browser, "kasir@uji.id", ridE, 22, 2800);
-    ok("kasir menerbitkan invoice dengan harga manual: 22 kg ditagih minimal 30 kg x Rp2.800 = Rp84.000", invE.ok && /Rp84\.000/.test(invE.ok) && /INV-\d{4}-000001/.test(invE.ok), JSON.stringify(invE));
+    const invE = await invoiceKasir(browser, FIN, ridE, 22, 2800);
+    ok("Finance Pusat menerbitkan invoice dengan harga manual: 22 kg ditagih minimal 30 kg x Rp2.800 = Rp84.000", invE.ok && /Rp84\.000/.test(invE.ok) && /INV-\d{4}-000001/.test(invE.ok), JSON.stringify(invE));
     await p.goto(`${BASE}/app/resi/${ridE}`, { waitUntil: "networkidle" });
     ok("gudang TIDAK melihat nominal tagihan (data keuangan)", !/Rp61\.600/.test(await text(p)));
     ok("Tahap 4 dari 10 setelah ditimbang", /Tahap 4 dari 10/.test(await text(p)));
@@ -428,9 +433,12 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await p.locator(".podview").screenshot({ path: `${OUT}/e2e-pod-selesai.png` });
   }
 
-  console.log("\n[H] Kasir: tagihan, pembayaran, invoice");
+  console.log("\n[H] Finance Pusat: tagihan, pembayaran, invoice (Kasir tidak punya halaman Tagihan)");
   {
-    const p = kasir.page;
+    const kt = await kasir.ctx.newPage(); await kt.goto(`${BASE}/app/tagihan`, { waitUntil: "networkidle" });
+    ok("H0 Kasir tidak bisa membuka daftar Tagihan (invoice hanya Finance Pusat)", !/\/app\/tagihan/.test(kt.url())); await kt.close();
+    const finH = await login(browser, FIN, PASS, { width: 390, height: 844 });
+    const p = finH.page;
     await p.goto(`${BASE}/app/tagihan`, { waitUntil: "networkidle" });
     ok("tagihan muncul di daftar (belum dibayar)", /INV-\d{4}-000001/.test(await text(p)) && /Rp84\.000/.test(await text(p)));
     { const hf = await p.locator("a.resi").first().getAttribute("href"); await p.goto(`${BASE}${hf}`, { waitUntil: "networkidle" }); }
@@ -454,6 +462,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const href = await p.locator("a.btn.wa").getAttribute("href");
     invoiceLink = decodeURIComponent(href.split("text=")[1] || "").match(/http\S*\/invoice\/\w+/)?.[0] || "";
     ok("tautan invoice untuk pelanggan tersedia (WhatsApp)", /\/invoice\/[0-9a-f]{20,}/.test(invoiceLink), href);
+    await finH.ctx.close();
   }
 
   console.log("\n[I] Pelanggan membuka invoice dan melacak resi");
@@ -575,15 +584,11 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await g.fill("#berat", "10");
     r = await act(g, g.getByRole("button", { name: "Simpan dan timbang berikutnya" }));
     ok("data timbang pelanggan korporat tersimpan", r.ok && /Semua 1 barang/.test(r.ok) && /10 kg/.test(r.ok), JSON.stringify(r));
-    { const db = require("fs").readFileSync(__dirname + "/.dbname", "utf8").trim();
-      const q0 = (x) => require("child_process").spawnSync("su", ["postgres", "-c", `psql -q -X -d ${db}`], { input: x, encoding: "utf8" });
-      q0(`INSERT INTO staff_invites(email, full_name, role, branch_id) VALUES ('finance.awal@uji.id','Finance Awal','FINANCE',NULL);
-        INSERT INTO auth.users(id,email,encrypted_password,email_confirmed_at,aud,role,raw_app_meta_data,raw_user_meta_data) SELECT gen_random_uuid(), email, extensions.crypt('Test1234', extensions.gen_salt('bf')), now(),'authenticated','authenticated','{}','{}' FROM staff_invites WHERE email = 'finance.awal@uji.id';`); }
     { const kx = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
       await kx.page.goto(`${BASE}/app/resi/${korId}`, { waitUntil: "networkidle" });
       ok("AQ0 Kasir tidak melihat form invoice untuk pelanggan korporat (hanya Finance)", (await kx.page.locator("#inv-harga").count()) === 0);
       await kx.ctx.close(); }
-    r = await invoiceKasir(browser, "finance.awal@uji.id", korId, 10, 2000);
+    r = await invoiceKasir(browser, FIN, korId, 10, 2000);
     ok("harga manual Finance (korporat): 10 kg ditagih minimal 30 kg x Rp2.000 = Rp60.000", r.ok && /Rp60\.000/.test(r.ok), JSON.stringify(r));
     await k.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
     await pilihTujuan(k);
@@ -1178,7 +1183,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       ok(`Z ${label}: satu judul utama dan tanpa geser samping`, (await a.page.locator("h1").count()) >= 1 && !(await a.page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)));
       return a;
     };
-    const kas = await cek("kasir@uji.id", PASS, "kasir", 4, ["Kas hari ini", "Pesanan jemput baru", "Kirim setoran ke Pemilik"]); if (kas) await kas.ctx.close();
+    const kas = await cek("kasir@uji.id", PASS, "kasir", 3, ["Pesanan jemput baru", "Kas belum ditutup", "Surat jalan menunggu"]); if (kas) await kas.ctx.close();
     const kur = await cek("kurir@uji.id", PASS, "kurir", 3, ["Barang yang saya bawa", "Menunggu diterima", "7 hari terakhir"]); if (kur) await kur.ctx.close();
     const gud = await cek("gudang@uji.id", PASS, "gudang", 4, ["Di gudang", "Antrean timbang", "Hasil kerja saya hari ini"]); if (gud) await gud.ctx.close();
     const sop = await cek("sopir@uji.id", PASS, "sopir", 2, ["Muatan saya", "Riwayat perjalanan"]); if (sop) await sop.ctx.close();
@@ -1374,7 +1379,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       await x.ctx.close();
     }
 
-    // Harga manual kasir: satuan per m3 + baris biaya bebas, terbit ulang selagi belum dibayar
+    // Harga manual Finance Pusat: satuan per m3 + baris biaya bebas, terbit ulang selagi belum dibayar
     const ridI = sqlq(`SELECT s.id FROM shipments s JOIN invoices i ON i.shipment_id = s.id AND i.status = 'UNPAID' WHERE s.origin_id = (SELECT id FROM branches_partners WHERE code='JKT') AND s.mode <> 'UDARA' AND s.status NOT IN ('CANCELLED','DELIVERED') AND NOT EXISTS (SELECT 1 FROM payment_allocations pa WHERE pa.invoice_id = i.id) ORDER BY s.created_at DESC LIMIT 1;`);
     sqlq(`UPDATE companies SET billing_basis = 'M3' WHERE id = (SELECT company_id FROM shipments WHERE id = '${ridI}')`); // akun korporat ditagih per m3 agar pilihan Per m³ tersedia
     sqlq(`UPDATE shipment_items SET l_cm = 100, w_cm = 100, h_cm = 100 WHERE shipment_id = '${ridI}' AND l_cm IS NULL`); // akun m3 butuh ukuran; resi korporat uji hanya punya berat
@@ -1385,7 +1390,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await ki.page.fill("input[aria-label='Jumlah biaya 1 (Rp)']", "50000");
     ok("AI1 pratinjau total invoice per m³ + biaya lain dihitung langsung dari volume timbangan gudang", (await ki.page.locator("#invoice-form").innerText()).includes(totM3) && (await ki.page.locator("#inv-jumlah").getAttribute("readonly")) !== null);
     await act(ki.page, ki.page.getByRole("button", { name: "Terbitkan ulang invoice" }));
-    ok("AI2 kasir menerbitkan ulang invoice dengan harga manual dan baris biaya bebas", (await pesan(ki.page)).includes(`sebesar ${totM3} diterbitkan`), await pesan(ki.page));
+    ok("AI2 Finance Pusat menerbitkan ulang invoice dengan harga manual dan baris biaya bebas", (await pesan(ki.page)).includes(`sebesar ${totM3} diterbitkan`), await pesan(ki.page));
     await noOverflow(ki.page, "Form invoice manual (HP)"); await ki.ctx.close();
 
     // Revisi dan pembatalan resi oleh Kasir
