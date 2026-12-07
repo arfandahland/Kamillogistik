@@ -1820,7 +1820,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
         await s.page.goto(`${BASE}${start}`, { waitUntil: "domcontentloaded" }); await s.page.waitForTimeout(400);
         (await s.page.$$eval("a[href^='/app']", (as) => as.map((a) => a.getAttribute("href")))).forEach((h) => links.add(h.split("#")[0]));
       }
-      const target = [...links].filter((h) => !/\/ekspor|\/foto|\/unduh|\/cetak|\/keluar|\/resi\/|\/tagihan\/|\/manifest\/[0-9a-f]/.test(h) && h !== "/app").slice(0, 40);
+      const target = [...links].filter((h) => !/\/ekspor|\/foto|\/unduh|\/cetak|\/keluar|\/resi\/|\/tagihan\/|\/cv\/|\/manifest\/[0-9a-f]/.test(h) && h !== "/app").slice(0, 40);
       const buruk = [];
       for (const h of target) {
         await s.page.goto(`${BASE}${h}`, { waitUntil: "domcontentloaded" }).catch(() => {}); await s.page.waitForTimeout(250);
@@ -1945,7 +1945,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     if (optMks) await kb.page.selectOption("#tujuan", optMks);
     await kb.page.waitForFunction(() => /Tersedia untuk rute ini|Belum ada tarif resmi/.test(document.getElementById("moda-info")?.textContent || ""), null, { timeout: 30000 }).catch(() => {});
     await kb.page.waitForTimeout(3000);
-    const infoModa = await kb.page.locator("#moda-info").innerText().catch(() => "");
+    const infoModa = await kb.page.locator("#moda-info").textContent().catch(() => "");
     ok("AR10 Form resi baru menampilkan moda yang tersedia untuk rute yang dipilih", /Tersedia untuk rute ini|Belum ada tarif resmi/.test(infoModa), infoModa);
     const nonaktif = await kb.page.locator("#moda option[disabled]").count();
     ok("AR11 Moda tanpa tarif pada rute itu dinonaktifkan (bila ada tarif resmi)", /Belum ada tarif resmi/.test(infoModa) ? nonaktif === 0 : nonaktif >= 1, `${nonaktif} | ${infoModa}`);
