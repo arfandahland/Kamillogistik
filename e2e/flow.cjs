@@ -1499,8 +1499,8 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("AK1 menu kasir memuat Pesanan jemput (untuk jemput opsi B)", (await kj.page.locator("a[href='/app/jemput']").count()) >= 1);
     for (const u of ["/app/serah", "/app/sortir", "/app/pindai", "/app/pegawai"]) {
       await kj.page.goto(`${BASE}${u}`, { waitUntil: "networkidle" });
-      const tutup = ["/app/pegawai", "/app/serah", "/app/sortir"].includes(u);
-      ok(`AK2 kasir ${u}: ${tutup ? "dialihkan ke beranda (bukan tugas kasir)" : "boleh dibuka"}`, tutup ? !new RegExp(u.replace("/", "\\/")).test(kj.page.url()) : /\/app\/pindai/.test(kj.page.url()));
+      const tutup = ["/app/pegawai", "/app/sortir"].includes(u);
+      ok(`AK2 kasir ${u}: ${tutup ? "dialihkan ke beranda (bukan tugas kasir)" : "boleh dibuka"}`, tutup ? !new RegExp(u.replace("/", "\\/")).test(kj.page.url()) : kj.page.url().includes(u));
     }
     await kj.ctx.close();
     const sa2 = await login(browser, "owner@uji.id", "Pemilik2026x");
