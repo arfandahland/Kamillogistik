@@ -195,7 +195,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       const tb = await pg2.locator(".tabbar").innerText();
       ok("AQ4 menu bawah Kasir: Beranda, Resi baru, Manifest, Pindai, Pusat, Serah (tanpa Tagihan: invoice hanya Finance Pusat)", ["Beranda", "Resi baru", "Manifest", "Pindai", "Pusat", "Serah"].every((x) => tb.includes(x)) && !tb.includes("Tagihan"), tb.replace(/\n/g, " "));
       await pg2.goto(`${BASE}/app`, { waitUntil: "networkidle" });
-      ok("AQ5 beranda Kasir tanpa dropdown: semua kartu ringkasan terbuka; kartu Tutup kas ada, kartu Pelanggan langganan dibuang", (await pg2.locator("details.ringkas:not([open])").count()) === 0 && (await pg2.locator("details.ringkas.statis").count()) >= 2 && /Kas belum ditutup/.test(await pg2.locator("main").innerText()) && !/Pelanggan langganan/.test(await pg2.locator("main").innerText()));
+      ok("AQ5 beranda Kasir tanpa dropdown: semua kartu terbuka; kartu Kas belum ditutup ada, kartu Pelanggan langganan dibuang", (await pg2.locator("details.ringkas:not([open])").count()) === 0 && (await pg2.locator(".hubcard").count()) >= 3 && /kas belum ditutup/i.test((await pg2.locator("h2").allInnerTexts()).join("|")) && !/pelanggan langganan/i.test(await pg2.locator("main").innerText()));
       await pg2.close(); }
     await noOverflow(p, "detail resi (HP)");
     await p.screenshot({ path: `${OUT}/e2e-resi-baru.png` });
