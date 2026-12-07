@@ -27,7 +27,7 @@ export default async function Serah({ searchParams }: { searchParams: Promise<{ 
       <StatRow items={[{ ikon: "swap", n: list.length, label: "Menunggu diterima", sub: list.length ? "Ketuk untuk memeriksa" : "Semua sudah diterima", warm: list.length > 0 }]} />
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}{sp.e && <div className="err" role="alert">{sp.e}</div>}
       {p.error && <div className="err">{p.error}</div>}
-      {list.length > 1 && <form action={terimaSemuaSerah}><SubmitButton className="btn green" steps={["Menerima semua…"]}>Terima semua ({list.length} barang)</SubmitButton></form>}
+      {list.length > 0 && <form action={terimaSemuaSerah}><SubmitButton className="btn green" steps={["Menerima…"]}>{list.length > 1 ? `Terima semua (${list.length} barang)` : "Terima barang"}</SubmitButton></form>}
       <Daftar p={sp.hal} path="/app/serah" params={{  }} kelas="rlist stagger" satuan="barang" items={list.map((h) => (
           <Link key={h.id} href={`/app/resi/${h.shipmentId}`} className="card resi lift">
             <span className="ic warm"><Icon name="swap" size={24} /></span>

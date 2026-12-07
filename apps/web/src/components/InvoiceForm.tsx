@@ -8,14 +8,14 @@ const rp = (n: number) => "Rp" + Math.round(n).toLocaleString("id-ID");
 const SARAN = ["Ongkos jemput", "Ongkir antar ke alamat", "Packing", "Asuransi", "Biaya lain"];
 
 /** Kasir menerbitkan invoice: harga satuan diisi manual (per kg, per m3, atau borongan) + baris biaya bebas. Tanpa tarif otomatis. */
-export default function InvoiceForm({ id, aktualKg, volumeKg, volumeM3, ada, judul, basisKunci = null, udara = false }: { id: string; aktualKg: number; volumeKg: number; volumeM3: number; ada: boolean; judul: string; basisKunci?: "KG" | "M3" | null; udara?: boolean }) {
+export default function InvoiceForm({ id, aktualKg, volumeKg, volumeM3, ada, judul, basisKunci = null, udara = false, biayaAwal = [] }: { biayaAwal?: { ket: string; jumlah: number }[]; id: string; aktualKg: number; volumeKg: number; volumeM3: number; ada: boolean; judul: string; basisKunci?: "KG" | "M3" | null; udara?: boolean }) {
   const MIN_KG = 30; // berat tagih minimal 30 kg, berapa pun ukuran dan timbangannya
   const kgSaran = Math.max(aktualKg, volumeKg, MIN_KG);
   const awal: "KG" | "M3" = udara ? "KG" : basisKunci ?? "KG";
   const [satuan, setSatuan] = useState<"KG" | "M3" | "BORONGAN">(awal);
   const [jumlah, setJumlah] = useState(awal === "M3" ? String(volumeM3 ? Math.max(0.01, volumeM3) : "") : String(Math.ceil(kgSaran)));
   const [harga, setHarga] = useState("");
-  const [baris, setBaris] = useState<Baris[]>([]);
+  const [baris, setBaris] = useState<Baris[]>(biayaAwal.map((b) => ({ label: b.ket, amount: String(b.jumlah) })));
   const ganti = (s: "KG" | "M3" | "BORONGAN") => { setSatuan(s); setJumlah(s === "KG" ? String(Math.ceil(kgSaran)) : s === "M3" ? String(volumeM3 ? Math.max(0.01, volumeM3) : "") : "1"); };
   const ongkos = useMemo(() => (satuan === "BORONGAN" ? 1 : Number(jumlah.replace(",", ".")) || 0) * (Number(harga.replace(/\D/g, "")) || 0), [satuan, jumlah, harga]);
   const tambahan = baris.reduce((a, b) => a + (Number(b.amount.replace(/\D/g, "")) || 0), 0);

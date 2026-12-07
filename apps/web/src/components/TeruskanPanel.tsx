@@ -1,6 +1,6 @@
 import SubmitButton from "./SubmitButton";
 import { tanggalWaktu } from "@/lib/brand";
-import { teruskanResi } from "@/app/app/actions";
+import { teruskanResi, teruskanResiBaru } from "@/app/app/actions";
 
 type Hub = { id: string; name: string; city: string };
 type Leg = { seq: number; from: string; to: string; mode: string; note: string | null; at: string };
@@ -38,6 +38,24 @@ export default function TeruskanPanel({ id, status, role, branchName, destName, 
             <label className="f" htmlFor="tr-cat">Catatan (boleh kosong)</label>
             <input id="tr-cat" name="catatan" maxLength={300} />
             <SubmitButton steps={["Meneruskan resi…"]}>Teruskan resi</SubmitButton>
+          </form>
+        </details>
+      )}
+      {bisa && (
+        <details className="card revisi">
+          <summary><b>Buat resi terusan (nomor baru)</b> <span className="muted">(diteruskan ke kota akhir lewat cabang mitra)</span></summary>
+          <form action={teruskanResiBaru} className="stack" style={{ marginTop: 10 }}>
+            <input type="hidden" name="id" value={id} />
+            <p className="hint" style={{ margin: 0 }}>Resi ini ditutup dan diganti resi baru dari cabang ini ke kota akhir. Resi baru tetap tertaut ke resi induk, jadi pelacakan dari asal sampai tujuan akhir menyatu.</p>
+            <label className="f" htmlFor="tb-ke">Kota atau cabang tujuan akhir</label>
+            <select id="tb-ke" name="ke" required defaultValue=""><option value="" disabled>Pilih tujuan…</option>{hubs.map((h) => <option key={h.id} value={h.id}>{h.city} · {h.name}</option>)}</select>
+            <label className="f" htmlFor="tb-moda">Lewat apa?</label>
+            <select id="tb-moda" name="moda" defaultValue="DARAT"><option value="DARAT">Darat (truk)</option><option value="LAUT">Laut (kapal)</option><option value="UDARA">Udara (pesawat)</option></select>
+            <label className="f" htmlFor="tb-biaya">Biaya penerusan (Rp, boleh kosong)</label>
+            <input id="tb-biaya" name="biaya" inputMode="numeric" placeholder="Contoh: 75000" />
+            <label className="f" htmlFor="tb-cat">Catatan (boleh kosong)</label>
+            <input id="tb-cat" name="catatan" maxLength={300} />
+            <SubmitButton steps={["Membuat resi terusan…"]}>Buat resi terusan</SubmitButton>
           </form>
         </details>
       )}

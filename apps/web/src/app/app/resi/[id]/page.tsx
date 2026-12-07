@@ -32,7 +32,7 @@ type Detail = {
   handovers: { id: string; state: string; fromName: string; toName: string; toMe: boolean; at: string }[];
   legs?: { seq: number; from: string; to: string; mode: string; note: string | null; at: string }[];
   at?: string | null;
-  details?: { contents: string | null; declaredValue: number | null; estWeightKg: number | null; packaging: string | null; fragile: boolean; extra?: { suratJalanKembali?: boolean; rincian?: { nama: string; qty: number }[]; jadwalJemput?: string; waktuJemput?: string; asuransi?: boolean; caraBayar?: string; refPelanggan?: string } } | null;
+  details?: { contents: string | null; declaredValue: number | null; estWeightKg: number | null; packaging: string | null; fragile: boolean; extra?: { suratJalanKembali?: boolean; rincian?: { nama: string; qty: number }[]; jadwalJemput?: string; waktuJemput?: string; asuransi?: boolean; caraBayar?: string; refPelanggan?: string; biayaLain?: { ket: string; jumlah: number }[] } } | null;
   closed?: { at: string; byName: string | null; note: string | null; proofUrl: string | null; senderPhone: string | null } | null;
   invoice: { invoiceNo: string; total: number; status: string; dueDate: string | null; billingRule?: string | null; tempoDays?: number | null; hardcopyAt?: string | null; calc: any } | null;
 };
@@ -158,7 +158,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
         {(role as string) === "FINANCE" && !["CREATED", "PICKED_UP", "AT_ORIGIN_HUB", "CANCELLED", "EXCEPTION"].includes(s.status) && (!s.invoice || s.invoice.status !== "PAID") && (() => {
           const aktual = s.items.reduce((a, x) => a + Number(x.weightKg ?? 0), 0), cm3 = s.items.reduce((a, x) => a + Number(x.lCm ?? 0) * Number(x.wCm ?? 0) * Number(x.hCm ?? 0), 0);
           const div = s.mode === "UDARA" ? 6000 : 4000;
-          return <InvoiceForm id={s.id} aktualKg={aktual} volumeKg={Math.round((cm3 / div) * 100) / 100} volumeM3={Math.round((cm3 / 1e6) * 10000) / 10000} ada={!!s.invoice} judul={s.invoice ? "Ubah invoice" : "Buat invoice"} basisKunci={s.companyBasis ?? null} udara={s.mode === "UDARA"} />;
+          return <InvoiceForm id={s.id} aktualKg={aktual} volumeKg={Math.round((cm3 / div) * 100) / 100} volumeM3={Math.round((cm3 / 1e6) * 10000) / 10000} ada={!!s.invoice} judul={s.invoice ? "Ubah invoice" : "Buat invoice"} basisKunci={s.companyBasis ?? null} udara={s.mode === "UDARA"} biayaAwal={Array.isArray(s.details?.extra?.biayaLain) ? s.details.extra.biayaLain : []} />;
         })()}
 
         {bayar && !["CANCELLED", "EXCEPTION"].includes(s.status) && (
@@ -252,6 +252,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
               {s.details.extra?.asuransi && (<><dt>Asuransi</dt><dd>Pakai asuransi</dd></>)}
               {s.details.extra?.jadwalJemput && (<><dt>Jadwal jemput</dt><dd>{new Date(s.details.extra.jadwalJemput + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}{s.details.extra.waktuJemput ? ` · ${({ PAGI: "pagi", SIANG: "siang", SORE: "sore" } as Record<string, string>)[s.details.extra.waktuJemput] ?? ""}` : ""}</dd></>)}
               {s.details.extra?.suratJalanKembali != null && (<><dt>Surat jalan kembali</dt><dd>{s.details.extra.suratJalanKembali ? <b>Ya, wajib kembali</b> : "Tidak perlu"}</dd></>)}
+              {Array.isArray(s.details.extra?.biayaLain) && s.details.extra.biayaLain.length > 0 && (<><dt>Biaya lain-lain</dt><dd>{s.details.extra.biayaLain.map((b: { ket: string; jumlah: number }) => `${b.ket} Rp${Number(b.jumlah).toLocaleString("id-ID")}`).join(" · ")}</dd></>)}
               {Array.isArray(s.details.extra?.rincian) && s.details.extra.rincian.length > 0 && (<><dt>Rincian barang</dt><dd>{s.details.extra.rincian.map((r: { nama: string; qty: number }) => `${r.nama} ×${r.qty}`).join(", ")}</dd></>)}
               {s.details.extra?.caraBayar && SEES_MONEY.includes(role) && (<><dt>Metode pembayaran</dt><dd>{({ TUNAI: "Tunai", TRANSFER: "Transfer", COD: "COD (bayar di tujuan)", TAGIH: "Ditagih ke pelanggan" } as Record<string, string>)[s.details.extra.caraBayar] ?? s.details.extra.caraBayar}</dd></>)}
               {s.details.extra?.refPelanggan && (<><dt>Referensi pelanggan</dt><dd>{s.details.extra.refPelanggan}</dd></>)}

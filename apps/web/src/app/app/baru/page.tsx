@@ -46,6 +46,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
           <input type="hidden" name="ref" value={randomUUID()} />
           {pj && <input type="hidden" name="jemput" value={pj.id} />}
           {dep && <input type="hidden" name="depo" value={dep.id} />}
+          {/* Dua kolom seimbang di komputer: kiri Rute + Penerima, kanan Pengirim + Barang + Pembayaran. Di HP urutan tetap 1 sampai 5 (CSS order). */}
           <div className="rbkol">
             <section className="card rbsek" id="b1">
               <h2 className="tbjudul"><span className="tbno">1</span> Rute dan cara masuk</h2>
@@ -66,15 +67,6 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
               {pj && <p className="hint">Barang masuk lewat pesanan jemput, jadi cara masuk tidak perlu dipilih.</p>}
             </section>
 
-            <section className="card rbsek" id="b2">
-              <h2 className="tbjudul"><span className="tbno">2</span> Pengirim</h2>
-              <PelangganField perusahaan={perusahaan} />
-              <PengirimLangganan nama={pj?.name ?? ""} hp={pj?.phone ?? ""} />
-              <p className="hint">Wajib diisi dan benar. Dipakai untuk kabar jemput dan tagihan lewat WhatsApp.</p>
-            </section>
-          </div>
-
-          <div className="rbkol">
             <section className="card rbsek" id="b3">
               <h2 className="tbjudul"><span className="tbno">3</span> Penerima dan alamat</h2>
               <div className="rbrow r23">
@@ -93,6 +85,15 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
                 <textarea id="alamat" name="alamat" required minLength={5} />
               </div>
               <WilayahField />
+            </section>
+          </div>
+
+          <div className="rbkol">
+            <section className="card rbsek" id="b2">
+              <h2 className="tbjudul"><span className="tbno">2</span> Pengirim</h2>
+              <PelangganField perusahaan={perusahaan} />
+              <PengirimLangganan nama={pj?.name ?? ""} hp={pj?.phone ?? ""} />
+              <p className="hint">Wajib diisi dan benar. Dipakai untuk kabar jemput dan tagihan lewat WhatsApp.</p>
             </section>
 
             <section className="card rbsek" id="b4">
@@ -125,6 +126,16 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
                 <legend className="f">Asuransi barang</legend>
                 <label className="kchip"><input type="radio" name="asuransi" value="" defaultChecked /> Tanpa asuransi</label>
                 <label className="kchip"><input type="radio" name="asuransi" value="ya" /> Pakai asuransi</label>
+              </fieldset>
+              <fieldset className="rbf rincian" aria-label="Biaya lain-lain">
+                <legend className="f">Biaya lain-lain (boleh kosong)</legend>
+                <p className="hint" style={{ margin: 0 }}>Misalnya packing kayu, buruh bongkar, asuransi, atau penerusan daerah. Terhitung ke tagihan pelanggan lewat invoice Finance Pusat.</p>
+                {[0, 1, 2].map((i) => (
+                  <div className="rbrow rincian-baris" key={i}>
+                    <input name="bl_ket" maxLength={80} placeholder={i === 0 ? "Keterangan, mis. Packing kayu" : "Keterangan"} aria-label={`Keterangan biaya lain ${i + 1}`} />
+                    <input name="bl_jml" inputMode="numeric" placeholder="Rp" aria-label={`Jumlah biaya lain ${i + 1} (Rp)`} />
+                  </div>
+                ))}
               </fieldset>
               <div className="rbf">
                 <label className="f" htmlFor="catatan">Catatan kondisi barang (boleh kosong)</label>

@@ -55,6 +55,7 @@ export async function buatResi(fd: FormData) {
         jadwalJemput: String(fd.get("jadwal") ?? "").trim(), waktuJemput: String(fd.get("waktu") ?? ""), asuransi: fd.get("asuransi") === "ya",
         caraBayar: String(fd.get("bayar") ?? ""), refPelanggan: String(fd.get("refpel") ?? "").trim(),
         ...(fd.get("sj") === "ya" ? { suratJalanKembali: true } : fd.get("sj") === "tidak" ? { suratJalanKembali: false } : {}),
+        biayaLain: fd.getAll("bl_ket").map((k, i) => ({ ket: String(k ?? "").trim().slice(0, 80), jumlah: Math.round(Number(String(fd.getAll("bl_jml")[i] ?? "").replace(/\D/g, "")) || 0) })).filter((b) => b.ket && b.jumlah > 0 && b.jumlah <= 1e9).slice(0, 8),
         rincian: kategori !== "UMUM" ? [] : fd.getAll("rin_nama").map((n, i) => ({ nama: String(n ?? "").trim(), qty: Number(fd.getAll("rin_qty")[i] ?? 0) || 0 })).filter((r) => r.nama || r.qty),
       },
     },
@@ -175,6 +176,16 @@ export async function teruskanResi(fd: FormData) {
   revalidatePath("/app"); revalidatePath("/app/sortir");
   if (error) back(id, "e", error);
   back(id, "ok", "Resi diteruskan ke gudang berikutnya. Nomor resi tetap sama dan siap dimuat ke manifest.");
+}
+
+/** Resi terusan: resi baru dari cabang transit ke kota akhir, tertaut ke resi induk. Resi induk ditutup. */
+export async function teruskanResiBaru(fd: FormData) {
+  const id = String(fd.get("id"));
+  const biaya = Math.round(num(String(fd.get("biaya") ?? "").replace(/\D/g, "")) ?? 0);
+  const { data, error } = await staffRpc<{ id: string; resiNo: string }>("shipment_forward_child", { p_id: id, p_next: String(fd.get("ke") ?? ""), p_mode: String(fd.get("moda") ?? ""), p_fee: biaya, p_note: String(fd.get("catatan") ?? "") || null });
+  revalidatePath("/app"); revalidatePath("/app/sortir");
+  if (error || !data) back(id, "e", error ?? "Resi terusan gagal dibuat.");
+  back(data!.id, "ok", `Resi terusan ${data!.resiNo} dibuat dan tertaut ke resi induk. Resi ini siap dimuat ke manifest.`);
 }
 
 /** Moda yang punya tarif resmi dari cabang saya ke tujuan itu. Kosong berarti belum ada tarif: semua moda tetap boleh dengan harga manual. */

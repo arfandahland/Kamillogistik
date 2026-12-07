@@ -69,7 +69,7 @@ export default function StaffHome({ rows, stats, pending, tab, q, canCreate, err
         {!hideList && <section className="listcol stack">
           {hideStats && !hubMode
             ? <div className="pghead"><div><h1>{title}</h1><p className="muted">Semua resi dari seluruh cabang. Ketuk satu resi untuk melihat rinciannya.</p></div></div>
-            : <h2 style={{ margin: "6px 2px -4px" }}>{title}</h2>}
+            : <h2>{title}</h2>}
           {arah && arah.semua.some((r) => r.posisi) && <ArahKartu rows={arah.semua} sel={arah.sel} href={arah.href} />}
           <form className="card searchcard">
             <Icon name="search" size={20} className="ico sicon" />
