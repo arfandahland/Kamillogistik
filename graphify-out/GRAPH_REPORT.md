@@ -1,7 +1,7 @@
 # Graph Report - Kamillogistik  (2026-12-07)
 
 ## Corpus Check
-- 1664 files · ~570,372 words
+- 1664 files · ~570,387 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 41 file(s) not represented in the graph (top: .csv 35, (none) 3, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `aa269fa1`
+- Built from commit: `ab5d4349`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
