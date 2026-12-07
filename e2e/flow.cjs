@@ -1423,7 +1423,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await kw.page.fill("#isi", "Barang uji"); await kw.page.fill("#pengirim", "Budi Motor"); await kw.page.fill("#hp_pengirim", "081377778888"); await kw.page.fill("#penerima", "Siti Penerima"); await kw.page.fill("#hp_penerima", "081355556666");
     await kw.page.fill("#alamat", "Jl. Perintis Kemerdekaan No. 10, depan apotek");
     await kw.page.fill("#jumlah", "1");
-    await kw.page.locator("details", { hasText: "Barang berupa kendaraan?" }).locator("summary").click();
+    await kw.page.locator("label.jk-opsi", { hasText: "Kendaraan" }).click();
     await kw.page.fill("#kd-jenis", "Motor"); await kw.page.fill("#kd-merek", "Honda Beat"); await kw.page.fill("#kd-nopol", "DD 1234 XY"); await kw.page.fill("#kd-stnk", "Ada");
     const sebelum = await act(kw.page, kw.page.getByRole("button", { name: "Buat resi" }));
     ok("AI7 alamat tujuan wajib lengkap: tanpa memilih kelurahan atau desa, resi tidak terbuat", !sebelum.ok && (/lengkap|Pilih|kelurahan/i.test(sebelum.err || "") || /\/app\/baru/.test(kw.page.url())), JSON.stringify(sebelum));
@@ -1432,7 +1432,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await kw.page.getByText("Diantar sendiri").click();
     await kw.page.fill("#isi", "Barang uji"); await kw.page.fill("#pengirim", "Budi Motor"); await kw.page.fill("#hp_pengirim", "081377778888"); await kw.page.fill("#penerima", "Siti Penerima"); await kw.page.fill("#hp_penerima", "081355556666");
     await kw.page.fill("#alamat", "Jl. Perintis Kemerdekaan No. 10, depan apotek"); await kw.page.fill("#jumlah", "1");
-    await kw.page.locator("details", { hasText: "Barang berupa kendaraan?" }).locator("summary").click();
+    await kw.page.locator("label.jk-opsi", { hasText: "Kendaraan" }).click();
     await kw.page.fill("#kd-jenis", "Motor"); await kw.page.fill("#kd-merek", "Honda Beat"); await kw.page.fill("#kd-nopol", "DD 1234 XY"); await kw.page.fill("#kd-stnk", "Ada");
     await isiWilayah(kw.page);
     const rw = await act(kw.page, kw.page.getByRole("button", { name: "Buat resi" }));
