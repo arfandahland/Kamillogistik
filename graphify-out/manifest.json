@@ -9888,9 +9888,9 @@
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
-    "mtime": 1796375026.8172762,
-    "seen": 1796375105.583047,
-    "ast_hash": "1cb24165f5d1e244e1d13e9f3a8b4310",
+    "mtime": 1796627207.968999,
+    "seen": 1796627440.2273462,
+    "ast_hash": "ac0d3d769ff48e71e76216a2dc5bd636",
     "semantic_hash": ""
   },
   "docs/PETA-ARSITEKTUR.md": {
@@ -9969,6 +9969,12 @@
     "mtime": 1796391290.679143,
     "seen": 1796392622.2957842,
     "ast_hash": "674951eaf65a2335c067aea89bc21bdd",
+    "semantic_hash": ""
+  },
+  "docs/AUDIT-PERAN.md": {
+    "mtime": 1796627414.3011541,
+    "seen": 1796627440.2273371,
+    "ast_hash": "62e3d3c51c3db56af1c285db5652bb16",
     "semantic_hash": ""
   },
   "package-lock.json": {
