@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 export default {
+  distDir: process.env.NEXT_DIST_DIR || ".next", // folder build terpisah untuk pratinjau (tanpa mengganggu build yang sedang dipakai uji)
   transpilePackages: ["@kamil/core"],
   poweredByHeader: false,
   experimental: { serverActions: { bodySizeLimit: "2mb" } },
