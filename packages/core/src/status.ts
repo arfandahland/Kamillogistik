@@ -27,7 +27,7 @@ export type Actor =
 
 /** Peran yang boleh memicu perpindahan ke status tertentu (RBAC alur). */
 const ALLOWED_ACTORS: Record<ShipmentStatus, Actor[]> = {
-  CREATED: ["RETAIL", "B2B", "PARTNER_API", "SUPER_ADMIN", "HUB_MANAGER", "MITRA_POS", "DEPO", "SYSTEM"],
+  CREATED: ["RETAIL", "B2B", "PARTNER_API", "SUPER_ADMIN", "HUB_MANAGER", "MITRA_POS", "SYSTEM"],
   PICKED_UP: ["DRIVER", "HUB_MANAGER", "SUPER_ADMIN"],
   AT_ORIGIN_HUB: ["WAREHOUSE", "DEPO", "HUB_MANAGER", "SUPER_ADMIN"],
   SORTED_INVOICED: ["WAREHOUSE", "HUB_MANAGER", "SUPER_ADMIN"],

@@ -5,6 +5,7 @@ import LamaranKartu, { type Lamaran } from "@/components/LamaranKartu";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
 import Daftar from "@/components/Daftar";
+import StatRow from "@/components/StatRow";
 import BackLink from "@/components/BackLink";
 
 export const metadata: Metadata = { title: "Lamaran Kerja" };
@@ -15,18 +16,25 @@ export default async function Lamaran({ searchParams }: { searchParams: Promise<
   const status = STATUS_LAMARAN.find((x) => x === sp.s), posisi = POSISI.find((x) => x.slug === sp.p)?.slug;
   const q = await staffRpc<{ counts: Record<string, number>; items: Lamaran[] }>("staff_applications", { p_status: status ?? null, p_position: posisi ?? null });
   const total = Object.values(q.data?.counts ?? {}).reduce((a, b) => a + b, 0);
+  const ringkas = (await staffRpc<{ counts: Record<string, number>; last7: number; hiredMonth: number; avgResponseHours: number | null; needsAction: unknown[] }>("hrd_dashboard")).data;
   const href = (s?: string, p?: string) => `/app/lamaran${s || p ? "?" : ""}${[s && `s=${s}`, p && `p=${p}`].filter(Boolean).join("&")}`;
   return (
     <main className="wrap narrow stack" style={{ paddingTop: 8 }}>
       <BackLink />
-      <h1>Lamaran kerja</h1>
+      <h1>Rekrutmen</h1>
+      {ringkas && <StatRow items={[
+        { ikon: "users", n: ringkas.counts.BARU ?? 0, label: "Lamaran baru", warm: (ringkas.counts.BARU ?? 0) > 0 },
+        { ikon: "clock", n: ringkas.needsAction.length, label: "Perlu dihubungi", warm: ringkas.needsAction.length > 0 },
+        { ikon: "chart", n: ringkas.last7, label: "Masuk 7 hari" },
+        { ikon: "check", n: ringkas.hiredMonth, label: "Diterima bulan ini", sub: ringkas.avgResponseHours != null ? `Respon rata-rata ${ringkas.avgResponseHours} jam` : undefined },
+      ]} />}
       <p className="muted" style={{ marginTop: -6 }}>Pelamar dari halaman <Link href="/karir">/karir</Link>. Ketuk Chat untuk menghubungi, pesan sudah terisi. CV hanya bisa dibuka di sini.</p>
       {q.error && <div className="err">{q.error}</div>}
       <div className="fchips" role="tablist" aria-label="Status">
         <Link href={href(undefined, posisi)} className={`fchip ${!status ? "on" : ""}`}>Semua <b>{total}</b></Link>
         {STATUS_LAMARAN.map((st) => <Link key={st} href={href(st, posisi)} className={`fchip ${status === st ? "on" : ""}`}>{LABEL_STATUS_LAMARAN[st]}{q.data?.counts?.[st] ? <b>{q.data.counts[st]}</b> : null}</Link>)}
       </div>
-      <p style={{ margin: 0 }}><Link href="/app/rekrutmen">Dashboard rekrutmen</Link> · <a href="/app/ekspor/lamaran">Unduh Excel (CSV)</a></p>
+      <p style={{ margin: 0 }}><Link href="/app/rekrutmen">Atur lowongan dan grafik</Link> · <a href="/app/ekspor/lamaran">Unduh Excel (CSV)</a></p>
       <form method="get" action="/app/lamaran" className="card" style={{ display: "flex", gap: 8 }}>
         {status && <input type="hidden" name="s" value={status} />}
         <select name="p" defaultValue={posisi ?? ""} aria-label="Posisi" style={{ flex: 1, minWidth: 0 }}>

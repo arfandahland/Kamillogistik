@@ -15,6 +15,11 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Pembuatan resi | Hanya Kasir (satu pintu per gudang atau gerai). Berat tagih minimal 50 kg. | sebelum Des 2026 |
 | WhatsApp | Dikirim manual oleh orangnya; aplikasi hanya menyiapkan pesan. | sebelum Des 2026 |
 | Tampilan | Tema Malam Kamil untuk aplikasi petugas; tanpa warna baru di luar token tema; oranye hanya untuk peringatan. Situs publik belum memakai tema ini. | 23 Nov 2026 |
+| Peran Dispatcher | Koordinator armada dan kurir: menugaskan jemput, memantau status armada (IDLE/ON_DUTY), memastikan tidak ada jemput terlewat. Tanpa akses transaksi, resi, dan tagihan. Kasir juga boleh menugaskan kurir. Penugasan tercatat di `pickup_events` dan audit (migrasi 101). | Des 2026 |
+| Admin Depo | Hanya validasi fisik: A (barang akan tiba, bongkar), B (muat kontainer dari barang yang dinyatakan siap oleh gudang), C (masuk langsung, dicatat lalu diteruskan ke Kasir yang membuat resi). Tidak lagi membuat resi atau menyusun manifest (migrasi 102). | Des 2026 |
+| Rekonsiliasi manifest | Barang kurang wajib catatan detail; barang fisik belum terdata masuk ke manifest aktif tanpa resi baru. Penutupan selisih oleh Kasir, Kepala gudang, atau Super Admin. | Des 2026 |
+| Klaim ganti rugi | Finance mengelola penuh (setujui dengan nilai, tandai dibayar); CS hanya mengusulkan; Pemilik hanya melihat. Setiap perubahan masuk `claim_events` (migrasi 100). | Des 2026 |
+| Menu Finance | Lima tombol: Ringkasan, Pemasukan, Pengeluaran, Klaim, Laporan. | Des 2026 |
 | Data harga v2 | 86 baris tanpa provinsi di berkas diisi "Jawa Tengah". Baris Kerinci yang kembar diberi label "Kerinci (Riau)". Kota yang memang muncul dua kali dengan tarif berbeda dibiarkan seperti di berkas. | Des 2026 |
 
 ## Utang teknis dan hal yang belum selesai
@@ -26,6 +31,9 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Sedang | Galat hidrasi #418 di Ringkasan harian | Penyebab belum ditemukan. |
 | Sedang | E2E sangat lambat (±80 menit) | Pecah jadi tes cepat untuk tiap push dan tes penuh untuk rilis. |
 | Sedang | Nama rute master Kasir salah eja | Contoh: Monokwari, Bolaemo, Pare-Pare, Pangkajene, Toli Toli, Bau Bau, "Mangondow …", "Kabupaten Gorontalo". Harganya sudah disamakan lewat alias, namanya belum diperbaiki. Rute Makassar → Jakarta belum cocok dengan Excel (Excel membedakan lima wilayah Jakarta). |
+| Sedang | Pembagian rute antar per zona | Dispatcher baru bisa memberi label zona pada jemput; rute antar otomatis per zona belum ada. |
+| Sedang | E2E penuh belum dijalankan ulang | Sejak poles tampilan, menu, PWA, Dispatcher, Admin Depo, dan Finance baru `e2e/alur-baru.cjs` dan tes SQL yang dijalankan. |
+| Rendah | Timbang tetap ada di Admin Depo | Dipertahankan karena membantu validasi fisik; tinjau bila dianggap tidak relevan. |
 | Rendah | Gaya `.hg-*` di `globals.css` | Sisa daftar harga publik yang sudah dicabut dari tampilan; aman dihapus. |
 | Rendah | `docs/FITUR-PER-PERAN.md` usang | Ditulis 22 Nov 2026, sebelum menu per topik. Rujukan terkini: `MATRIKS-PERAN.md` (dibuat dari kode). |
 | Rendah | Tidak ada data pemakaian halaman | Tanpa itu sulit memutuskan fitur mana yang dibuang (kandidat: Peta pantauan, skor mitra, dashboard rekrutmen terpisah dari lamaran). |

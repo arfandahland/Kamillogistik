@@ -1,5 +1,7 @@
 # Audit tugas dan fitur per akun (usulan, 7 Des 2026)
 
+> **Status 7 Des 2026:** temuan utama sudah dikerjakan (menu Finance 5 pilar, Cari untuk MV, Kendala untuk Depo/Kurir/Sopir, Hitung ongkir untuk CS, Rekrutmen digabung, halaman Keputusan, tugas jemput Kurir). Peran Dispatcher, perombakan Admin Depo, dan klaim penuh Finance ada di migrasi 100 sampai 102. Isi di bawah adalah catatan audit awal dan sebagian sudah usang; rujukan terkini: `MATRIKS-PERAN.md`.
+
 Dibuat dari kode: menu bawah (`StaffShell.tsx`), kelompok menu Pusat (`lib/pusat.ts`), pagar halaman (`MATRIKS-PERAN.md`), dan beranda tiap peran (`PeranDashboard.tsx`). Ini **usulan untuk diputuskan pemilik**, bukan perubahan yang sudah dibuat. Tanda: **[CELAH]** fitur yang tampaknya perlu ada tetapi belum ada, **[LEBIH]** fitur yang tampak berlebih atau menumpuk, **[TANYA]** butuh keputusan bisnis.
 
 Belum ada data pemakaian halaman, jadi penilaian "berlebih" memakai logika tugas, bukan angka. Lihat usulan penghitung pemakaian di bagian akhir.

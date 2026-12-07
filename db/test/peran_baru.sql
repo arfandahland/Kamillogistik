@@ -14,6 +14,8 @@ DO $$ BEGIN
   PERFORM set_config('t.sid', (SELECT shipment_id::text FROM invoices WHERE id = current_setting('t.inv')::uuid), false);
   PERFORM public.public_claim('', 'RUSAK','Siti Aminah','081200000399','Kardus basah dan isinya pecah saat tiba');
 END $$;
+SELECT set_config('t.claim2', (SELECT id::text FROM claims ORDER BY created_at DESC LIMIT 1), false);
+DO $$ BEGIN PERFORM public.public_claim('', 'HILANG','Budi Hartono','081200000398','Satu koli tidak sampai ke tujuan'); END $$;
 SELECT set_config('t.claim', (SELECT id::text FROM claims ORDER BY created_at DESC LIMIT 1), false);
 
 -- ===== Finance =====
@@ -30,7 +32,23 @@ END $$;
 SELECT t.fails($$select public.advance_shipment(current_setting('t.sid')::uuid, 'PICKED_UP')$$, 'izin');
 SELECT t.fails($$select public.create_shipment('jakarta-makassar-port-to-door-kg','A','0811','B','0822','Makassar',1,NULL,NULL,'DROPOFF')$$, 'izin');
 SELECT t.fails($$select public.issue_open(current_setting('t.sid')::uuid, 'HOLD', 'uji finance')$$, 'izin');
-SELECT t.fails($$select public.staff_claims()$$, 'izin');
+-- 100: Finance mengelola klaim ganti rugi (lihat, setujui, tandai dibayar); jejak tercatat
+DO $$ DECLARE l jsonb; cid uuid; BEGIN
+  ASSERT public.staff_claims() IS NOT NULL, 'finance melihat klaim';
+  cid := current_setting('t.claim2')::uuid;
+  PERFORM public.staff_claim_set(cid, 'DIPROSES', NULL, 'Finance memeriksa bukti');
+  BEGIN PERFORM public.staff_claim_set(cid, 'DISETUJUI', 'ok', NULL); RAISE EXCEPTION 'harus gagal'; EXCEPTION WHEN OTHERS THEN ASSERT SQLERRM LIKE '%nilai ganti rugi%', 'wajib isi nilai: ' || SQLERRM; END;
+  BEGIN PERFORM public.staff_claim_set(cid, 'DIBAYAR', NULL, NULL, 100000); RAISE EXCEPTION 'harus gagal'; EXCEPTION WHEN OTHERS THEN ASSERT SQLERRM LIKE '%disetujui dulu%', 'bayar sebelum setuju ditolak: ' || SQLERRM; END;
+  PERFORM public.staff_claim_set(cid, 'DISETUJUI', 'Ganti rugi sebagian', 'Foto diterima', 150000);
+  PERFORM public.staff_claim_set(cid, 'DIBAYAR', NULL, 'Transfer 2 Des');
+  l := public.staff_claims('DIBAYAR');
+  ASSERT (l->'items'->0->>'disetujui')::bigint = 150000, 'nilai disetujui tersimpan: ' || l::text;
+  ASSERT jsonb_array_length(l->'items'->0->'jejak') >= 3, 'jejak perubahan tercatat: ' || l::text;
+END $$;
+RESET ROLE;
+DO $$ BEGIN ASSERT EXISTS (SELECT 1 FROM public.audit_logs WHERE action = 'claim_set' AND entity_id = current_setting('t.claim2')::uuid), 'audit log klaim'; END $$;
+SELECT t.as_user(current_setting('t.fin')::uuid);
+SELECT t.fails($$select public.claim_propose(current_setting('t.claim')::uuid, 'DIPROSES', 1, 'x')$$, 'izin');
 SELECT t.fails($$select public.hr_staff_list()$$, 'izin');
 SELECT t.fails($$select public.owner_dashboard(30)$$, 'izin');
 

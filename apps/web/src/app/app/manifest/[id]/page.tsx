@@ -10,6 +10,7 @@ import { getMe, staffRpc } from "@/lib/supabase/server";
 import { isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, terimaSemuaManifest, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
 import Potong from "@/components/Potong";
 import BackLink from "@/components/BackLink";
+import ReconPanel, { type Recon } from "@/components/ReconPanel";
 
 export const metadata: Metadata = { title: "Manifest" };
 type Place = { code: string; city: string; name: string };
@@ -19,6 +20,7 @@ type M = {
   shipments: { id: string; resiNo: string; status: string; receiver: string; basis?: string | null; items: { barcode: string; kg: number | null; cbm?: number; scanned: boolean }[] }[];
   totals: { resi: number; items: number; scanned: number; kg: number; cbm?: number };
   cases: { id: string; expected: number; found: number; status: string; note: string | null }[];
+  recon?: Recon[];
 };
 type Cand = { id: string; resiNo: string; receiver: string; items: number; kg: number };
 type Dir = { id: string; name: string; role: string; branchName: string | null }[];
@@ -34,7 +36,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   const m = r.data, role = me.data.role, bn = me.data.branchName;
   const wh = role === "WAREHOUSE" || role === "HUB_MANAGER";
   const kepala = role === "HUB_MANAGER"; // serah ke sopir dan serah terima di tujuan adalah tugas Kepala gudang
-  const kasirAsal = (role === "MITRA_POS" || (role as string) === "DEPO") && bn === m.origin.name; // isi, data pengangkutan, dan segel manifest ditentukan Kasir cabang asal
+  const kasirAsal = role === "MITRA_POS" && bn === m.origin.name; // isi, data pengangkutan, dan segel manifest ditentukan Kasir cabang asal
   const atOrigin = wh && bn === m.origin.name, atDest = wh && bn === m.dest.name;
   const sopir = role === "CONTAINER_DRIVER" || role === "HUB_MANAGER";
   const mvRole = (role as string) === "MV"; // pengendali jadwal pengangkutan, boleh menekan Berangkat
@@ -175,6 +177,8 @@ export default async function ManifestDetail({ params, searchParams }: { params:
           </form>
         )}
 
+        {(["DEPO", "MITRA_POS", "SUPER_ADMIN"].includes(role) || (m.recon ?? []).length > 0) && ["DEPO", "MITRA_POS", "HUB_MANAGER", "SUPER_ADMIN", "OWNER"].includes(role) && (
+          <ReconPanel manifestId={m.id} recon={m.recon ?? []} resi={m.shipments.map((x) => ({ id: x.id, resiNo: x.resiNo }))} bisaCatat={["DEPO", "MITRA_POS", "SUPER_ADMIN"].includes(role)} bisaTutup={["MITRA_POS", "HUB_MANAGER", "SUPER_ADMIN"].includes(role)} terkunci={m.status === "UNLOADED"} />)}
         {((role === "HUB_MANAGER" && atOrigin) || kasirAsal || mvRole) && <BiayaManifest manifestId={m.id} kembali={`/app/manifest/${m.id}`} peran={role as string} />}
 
         {((kasirAsal && (m.status === "OPEN" || m.status === "SEALED")) || (role === "CONTAINER_DRIVER" && m.iAmHolder && (m.status === "SEALED" || m.status === "IN_TRANSIT"))) && (

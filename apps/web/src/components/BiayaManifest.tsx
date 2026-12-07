@@ -10,7 +10,7 @@ export const JENIS_BIAYA: Record<string, string> = { KAPAL: "Kapal atau pengangk
 /** Biaya operasional dan margin satu manifest. Dipakai di halaman manifest (Kepala gudang) dan halaman Margin (Finance dan Pemilik). */
 export default async function BiayaManifest({ manifestId, kembali, peran }: { manifestId: string; kembali: string; peran?: string }) {
   // Kasir dan Admin depo mencatat biaya armada internal; biaya kapal dan pelabuhan diisi Divisi MV
-  const jenis = Object.entries(JENIS_BIAYA).filter(([k]) => !(["MITRA_POS", "DEPO"].includes(peran ?? "") && ["KAPAL", "PELABUHAN"].includes(k)));
+  const jenis = Object.entries(JENIS_BIAYA).filter(([k]) => !(peran === "MITRA_POS" && ["KAPAL", "PELABUHAN"].includes(k)));
   const r = await staffRpc<Biaya>("manifest_costs_get", { p_id: manifestId });
   if (!r.data) return r.error ? <div className="err">{r.error}</div> : null;
   const b = r.data;

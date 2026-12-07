@@ -1309,7 +1309,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const fn = await login(browser, "finance@uji.id", PASS, { width: 390, height: 844 });
     ok("AE17 Finance masuk dan diarahkan ke Keuangan", fn.loggedIn && /\/app\/keuangan/.test((await (async () => { await fn.page.goto(`${BASE}/app`, { waitUntil: "networkidle" }); return fn.page.url(); })())));
     const tabF = await fn.page.locator(".tabbar").innerText();
-    ok("AE18 menu bawah Finance: ada tombol Pusat (kelompok dilipat)", /Pusat/.test(tabF) && !/Pindai/.test(tabF), tabF.replace(/\n/g, " "));
+    ok("AE18 menu bawah Finance: lima tombol (Ringkasan, Pemasukan, Pengeluaran, Klaim, Laporan)", ["Ringkasan", "Pemasukan", "Pengeluaran", "Klaim", "Laporan"].every((t) => tabF.includes(t)) && !/Pindai|Pusat/.test(tabF), tabF.replace(/\n/g, " "));
     await fn.page.goto(`${BASE}/app/tagihan`, { waitUntil: "networkidle" });
     ok("AE19 Finance melihat daftar tagihan", /Tagihan/.test(await fn.page.locator("h1").first().innerText()) && (await fn.page.locator("main .err").count()) === 0);
     const mid = sqlq(`SELECT id FROM manifests WHERE status <> 'OPEN' ORDER BY created_at LIMIT 1;`);
@@ -1323,7 +1323,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await fn.page.goto(`${BASE}/app/pegawai`, { waitUntil: "networkidle" });
     ok("AE20 Finance tidak bisa membuka data kepegawaian", !/\/app\/pegawai/.test(fn.page.url()));
     await fn.page.goto(`${BASE}/app/klaim`, { waitUntil: "networkidle" });
-    ok("AE21 Finance tidak bisa membuka klaim", !/\/app\/klaim/.test(fn.page.url()) || (await fn.page.locator(".err").count()) > 0);
+    ok("AE21 Finance membuka klaim (verifikasi dan persetujuan ganti rugi)", /\/app\/klaim/.test(fn.page.url()) && /Klaim dan keluhan/.test(await fn.page.locator("body").innerText()));
     await noOverflow(fn.page, "Finance (HP)");
     await fn.ctx.close();
 
@@ -1838,9 +1838,11 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("AQ1 Admin depo bisa masuk", d.loggedIn, d.page.url());
     if (d.loggedIn) {
       await d.page.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
-      ok("AQ2 Admin depo membuka form resi baru (resi cepat di depo)", /\/app\/baru/.test(d.page.url()) && (await d.page.locator("form").count()) > 0, d.page.url());
+      ok("AQ2 Admin depo tidak lagi bisa membuat resi (diarahkan keluar dari Resi baru)", !/\/app\/baru/.test(d.page.url()), d.page.url());
+      await d.page.goto(`${BASE}/app/depo/masuk`, { waitUntil: "networkidle" });
+      ok("AQ2b Admin depo melihat Barang akan tiba", /Barang akan tiba/.test(await d.page.locator("body").innerText()), d.page.url());
       await d.page.goto(`${BASE}/app/manifest`, { waitUntil: "networkidle" });
-      ok("AQ3 Admin depo melihat daftar manifest dan tombol buat manifest", /\/app\/manifest/.test(d.page.url()) && (await d.page.getByRole("link", { name: /Buat manifest|Manifest baru/ }).count()) > 0, d.page.url());
+      ok("AQ3 Admin depo melihat daftar manifest tanpa tombol buat manifest", /\/app\/manifest/.test(d.page.url()) && (await d.page.getByRole("link", { name: /Buat manifest|Manifest baru/ }).count()) === 0, d.page.url());
       for (const jalan of ["/app/tagihan", "/app/keuangan", "/app/laba-rugi", "/app/petugas"]) {
         await d.page.goto(`${BASE}${jalan}`, { waitUntil: "networkidle" }).catch(() => {});
         ok(`AQ4 Admin depo ditolak masuk ${jalan}`, !d.page.url().includes(jalan), d.page.url());

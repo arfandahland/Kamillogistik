@@ -17,8 +17,8 @@ import BackLink from "@/components/BackLink";
 
 export const metadata: Metadata = { title: "Buat Resi Baru" };
 
-export default async function Baru({ searchParams }: { searchParams: Promise<{ e?: string; jemput?: string }> }) {
-  const { e, jemput } = await searchParams;
+export default async function Baru({ searchParams }: { searchParams: Promise<{ e?: string; jemput?: string; depo?: string }> }) {
+  const { e, jemput, depo } = await searchParams;
   const me = (await getMe()).data;
   if (!me || !CAN_CREATE_ORDER.includes(me.role)) redirect("/app");
   const [tujuanR, pjR, perR] = await Promise.all([
@@ -27,6 +27,8 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
     staffRpc<{ id: string; name: string; top: number }[]>("staff_list_customers"),
   ]);
   const tujuan = tujuanR.data ?? [], pj = pjR.data, perusahaan = perR.data ?? [];
+  const depoId = depo && /^[0-9a-f-]{36}$/i.test(depo) ? depo : null;
+  const dep = depoId ? (await staffRpc<{ items: { id: string; code: string; pengirim: string; hpPengirim: string | null; penerima: string | null; hpPenerima: string | null; tujuan: string | null; barang: string; qty: number; beratKg: number | null; kontainer: string | null; catatan: string | null }[] }>("depo_intake_list")).data?.items.find((x) => x.id === depoId) : null;
 
   return (
     <main className="wrap section stack rbpage">
@@ -35,12 +37,14 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
         <div><h1>Buat resi baru</h1><p className="muted">Isi lima bagian di bawah dari atas ke bawah. Tombol Buat resi ada di paling bawah.</p></div>
       </header>
       {pj && <div className="banner"><b>Dari pesanan jemput {pj.code}</b><p style={{ margin: "4px 0 0" }}>Barang sudah dijemput dan tiba di gudang. Resi dibuat sekarang dan langsung tercatat Di gudang asal. Alamat jemput: {pj.address}</p></div>}
+      {dep && <div className="banner"><b>Dari catatan depo {dep.code}</b><p style={{ margin: "4px 0 0" }}>{dep.barang} · {dep.qty} koli{dep.beratKg != null ? ` · ± ${dep.beratKg} kg` : ""}. Pengirim: {dep.pengirim}{dep.hpPengirim ? ` (${dep.hpPengirim})` : ""}. Penerima: {dep.penerima ?? "belum diisi"}{dep.hpPenerima ? ` (${dep.hpPenerima})` : ""}{dep.tujuan ? `, tujuan ${dep.tujuan}` : ""}{dep.kontainer ? `, kontainer ${dep.kontainer}` : ""}.{dep.catatan ? ` Catatan: ${dep.catatan}` : ""} Setelah resi dibuat, catatan ini otomatis terhubung.</p></div>}
       {e && <div className="err" role="alert">{e}</div>}
       {tujuan.length === 0 ? <section className="card"><p className="muted" style={{ margin: 0 }}>Belum ada gudang tujuan yang aktif. Hubungi pemilik.</p></section> : (
         <form className="rbform" action={buatResi}>
           <nav className="rbnav" aria-label="Loncat ke bagian">{[["b1", "Rute"], ["b2", "Pengirim"], ["b3", "Penerima"], ["b4", "Barang"], ["b5", "Bayar"]].map(([h, t], i) => <a key={h} href={`#${h}`}><span>{i + 1}</span>{t}</a>)}</nav>
           <input type="hidden" name="ref" value={randomUUID()} />
           {pj && <input type="hidden" name="jemput" value={pj.id} />}
+          {dep && <input type="hidden" name="depo" value={dep.id} />}
           <div className="rbkol">
             <section className="card rbsek" id="b1">
               <h2 className="tbjudul"><span className="tbno">1</span> Rute dan cara masuk</h2>

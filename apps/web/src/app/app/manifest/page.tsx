@@ -20,7 +20,7 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
   const rows = r.data ?? [];
   const pg = halamanDari(rows, sp.hal);
   const role = me.data?.role;
-  const bisaBuat = role === "MITRA_POS" || role === "DEPO"; // hanya Kasir yang menentukan isi manifest; gudang dan sopir menerima serta membongkar muatan
+  const bisaBuat = role === "MITRA_POS"; // hanya Kasir yang menentukan isi manifest; gudang dan sopir menerima serta membongkar muatan
   const menunggu = rows.filter((x) => x.pendingToMe);
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>

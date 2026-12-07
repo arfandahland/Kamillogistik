@@ -188,6 +188,7 @@ export function GudangDash({ d }: { d: GudangData }) {
 /* ================= ADMIN DEPO ================= */
 export type DepoData = {
   cabang: string; menungguTerima: { id: string; resiNo: string; pengirim: string; jam: number }[]; menungguUkur: { id: string; resiNo: string; pengirim: string; jam: number }[];
+  akanTiba: number; siapBongkar: number; intakeBaru: number; selisihTerbuka: number;
   siapMuat: number; diDepo: number; manifestTerbuka: { id: string; code: string; status: string; kota: string }[];
   hariIni: { langkah: number; diterima: number; diukur: number }; tren: { d: string; n: number }[];
 };
@@ -196,10 +197,10 @@ export function DepoDash({ d }: { d: DepoData }) {
     <section className="hub stack wrap" aria-label="Dashboard admin depo">
       <h1 className="sr-only">Dashboard admin depo {d.cabang}</h1>
       <StatRow items={[
-        { ikon: "layers", n: d.diDepo, label: "Di depo" },
-        { ikon: "down", n: d.menungguTerima.length, label: "Menunggu diterima", warm: d.menungguTerima.length > 0 },
-        { ikon: "scale", n: d.menungguUkur.length, label: "Menunggu diukur", href: "/app/timbang", warm: d.menungguUkur.length > 0 },
-        { ikon: "box", n: d.siapMuat, label: "Siap dimuat" },
+        { ikon: "down", n: d.akanTiba, label: "Manifest akan tiba", sub: d.siapBongkar > 0 ? `${d.siapBongkar} siap dibongkar` : undefined, href: "/app/depo/masuk", warm: d.siapBongkar > 0 },
+        { ikon: "box", n: d.siapMuat, label: "Barang siap muat", href: "/app/depo/muat" },
+        { ikon: "plus", n: d.intakeBaru, label: "Catatan langsung, menunggu Kasir", href: "/app/depo/langsung", warm: d.intakeBaru > 0 },
+        { ikon: "alert", n: d.selisihTerbuka, label: "Selisih muatan terbuka", href: "/app/manifest", warm: d.selisihTerbuka > 0 },
       ]} />
       <div className="hubgrid">
         <Kartu ikon="down" judul="Barang menunggu diterima" flag={d.menungguTerima.length > 0} aksi={<span className="pill">{d.menungguTerima.length}</span>}>

@@ -61,6 +61,9 @@ export async function buatResi(fd: FormData) {
   });
   if (error || !data) redirect(`/app/baru?e=${encodeURIComponent(error ?? "Gagal membuat resi")}`);
   revalidatePath("/app");
+  // Barang dari depo: hubungkan catatan Admin depo dengan resi yang baru dibuat (jejaknya tercatat di catatan itu).
+  const depo = String(fd.get("depo") ?? "");
+  if (/^[0-9a-f-]{36}$/i.test(depo)) { await staffRpc("depo_intake_set", { p_id: depo, p_action: "RESI", p_shipment: data.id, p_note: null }); revalidatePath("/app/dari-depo"); }
   back(data.id, "ok", "Resi sudah dibuat. Berikan nomor resinya ke pengirim.");
 }
 

@@ -9,7 +9,7 @@ import { keluar } from "@/app/app/actions";
 import { initials, sapaan, rapikanNama } from "@/lib/ui";
 import { NavIndukProvider } from "./NavInduk";
 import PanduanAwal from "./PanduanAwal";
-import { grupPusat, PERAN_PUSAT, tabsGrup, topikTab } from "@/lib/pusat";
+import { grupPusat, PERAN_PUSAT, PILAR_FINANCE, tabsGrup, topikTab } from "@/lib/pusat";
 import TabTopik from "./TabTopik";
 import PolesUI from "./PolesUI";
 
@@ -23,9 +23,13 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
   const finance = owner || me.role === "MITRA_POS";
   // Menu bawah di HP: tombol kerja utama + satu tombol per kelompok fitur. Menu samping di komputer: bagian bertajuk per kelompok.
   const lurus: Tab[] = me.role === "HRD"
-    ? [{ href: "/app/rekrutmen", label: "Dashboard", icon: "chart" }, { href: "/app/lamaran", label: "Lamaran", icon: "users" }, { href: "/app/karyawan", label: "Absensi", icon: "clock", also: ["/app/absen/qr", "/app/karyawan/cabang"] }, { href: "/app/pegawai", label: "Pegawai", icon: "user" }]
+    ? [{ href: "/app/lamaran", label: "Rekrutmen", icon: "users", also: ["/app/rekrutmen"] }, { href: "/app/karyawan", label: "Absensi", icon: "clock", also: ["/app/absen/qr", "/app/karyawan/cabang"] }, { href: "/app/pegawai", label: "Pegawai", icon: "user" }]
     : me.role === "FINANCE"
-    ? [{ href: "/app/keuangan", label: "Keuangan", icon: "cash" }, { href: "/app/keuangan/belum-ditagih", label: "Invoice", icon: "plus" }, { href: "/app/tagihan", label: "Tagihan", icon: "file" }, { href: "/app/laporan", label: "Laporan", icon: "chart" }, { href: "/app/margin", label: "Margin", icon: "tag" }, { href: "/app/laba-rugi", label: "Laba rugi", icon: "chart" }, { href: "/app/keuangan/kehadiran", label: "Kehadiran", icon: "clock" }, { href: "/app/keuangan/input-absen", label: "Input absen", icon: "user" }]
+    ? PILAR_FINANCE.map((p) => ({ href: p.tabs[0]!.href, label: p.label, icon: p.icon, also: p.tabs.map((x) => x.href) }))
+    : me.role === "DISPATCHER"
+    ? [{ href: "/app/armada", label: "Armada", icon: "truck" }, { href: "/app/jemput", label: "Jemput", icon: "box" }]
+    : me.role === "DEPO"
+    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/depo/masuk", label: "Akan tiba", icon: "down" }, { href: "/app/depo/muat", label: "Muat", icon: "box" }, { href: "/app/depo/langsung", label: "Langsung", icon: "plus" }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }]
     : me.role === "CS_SALES"
     ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/jemput", label: "Jemput", icon: "truck" }, { href: "/app/klaim", label: "Klaim", icon: "shield" }]
     : me.role === "MV" || me.role === "MV_MASTER"
@@ -36,12 +40,13 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
     ? [{ href: "/app/konten", label: "Konten", icon: "grid" }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : [
         { href: "/app", label: "Beranda", icon: "home" },
-        ...(["MITRA_POS", "DEPO"].includes(me.role) ? [{ href: "/app/baru", label: "Resi baru", icon: "plus" }] : []),
-        ...(["WAREHOUSE", "DEPO"].includes(me.role) ? [{ href: "/app/timbang", label: "Timbang", icon: "scale" }] : []),
-        ...(["MITRA_POS", "DEPO", "HUB_MANAGER", "WAREHOUSE", "DRIVER"].includes(me.role) ? [{ href: "/app/arus", label: "Arus", icon: "ship" }] : []),
-        ...(["MITRA_POS", "DEPO", "HUB_MANAGER", "WAREHOUSE", "CONTAINER_DRIVER"].includes(me.role) ? [{ href: "/app/manifest", label: "Manifest", icon: "layers" }] : []),
+        ...(me.role === "MITRA_POS" ? [{ href: "/app/baru", label: "Resi baru", icon: "plus" }] : []),
+        ...(me.role === "WAREHOUSE" ? [{ href: "/app/timbang", label: "Timbang", icon: "scale" }] : []),
+        ...(me.role === "DRIVER" ? [{ href: "/app/tugas", label: "Tugas", icon: "box" }] : []),
+        ...(["MITRA_POS", "HUB_MANAGER", "WAREHOUSE", "DRIVER"].includes(me.role) ? [{ href: "/app/arus", label: "Arus", icon: "ship" }] : []),
+        ...(["MITRA_POS", "HUB_MANAGER", "WAREHOUSE", "CONTAINER_DRIVER"].includes(me.role) ? [{ href: "/app/manifest", label: "Manifest", icon: "layers" }] : []),
         { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true },
-        ...(me.role === "MITRA_POS" ? [{ href: "/app/tagihan", label: "Tagihan", icon: "file" }] : me.role === "DEPO" ? [] : [{ href: "/app/serah", label: "Serah", icon: "swap", badge: pending }]),
+        ...(me.role === "MITRA_POS" ? [{ href: "/app/tagihan", label: "Tagihan", icon: "file" }] : [{ href: "/app/serah", label: "Serah", icon: "swap", badge: pending }]),
       ];
   const klaim = lurus.flatMap((t) => [t.href, ...(t.also ?? [])]);
   // Menu bawah maksimal 7 tombol supaya muat di HP tanpa digeser. Bila lebih, tombol kerja dibatasi 6 dan sisanya dilipat jadi satu tombol "Pusat".
@@ -78,7 +83,7 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
           <div><b>{sapaan()}, {rapikanNama(me.name)}</b><small>{tanggal}</small></div>
           <span className="rolechip dk"><Icon name="shield" size={14} /> {role}{me.branchName ? ` · ${me.branchName}` : " · Semua cabang"}</span>
         </div>
-        {owner && <TabTopik topik={topikTab(me.role)} />}
+        {(owner || me.role === "FINANCE") && <TabTopik topik={topikTab(me.role)} pusat={owner} />}
         {children}
         <Gerak />
         <PolesUI />

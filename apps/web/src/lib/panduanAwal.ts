@@ -9,9 +9,15 @@ const PINDAI: LangkahTur = { judul: "Pindai label barang", teks: "Arahkan kamera
 
 export const TUR: Record<string, LangkahTur[]> = {
   DEPO: [
-    { judul: "Selamat datang, Admin depo", teks: "Anda menerima barang di depo, membuat resi, dan menyusun manifest. Tagihan dan pembayaran diurus Kasir dan Finance." },
-    { judul: "Resi cepat", teks: "Pilih Resi baru, isi pengirim, penerima, tujuan, dan isi barang, lalu cetak label." },
-    { judul: "Susun manifest", teks: "Buka Manifest, buat manifest ke kota tujuan, tambahkan resi, lalu segel agar bisa diserahkan." },
+    { judul: "Selamat datang, Admin depo", teks: "Tugas Anda memvalidasi fisik barang di kontainer, manifest, dan depo. Resi dan harga dibuat Kasir; tagihan diurus Finance." },
+    { judul: "Barang akan tiba dan siap muat", teks: "Akan tiba menampilkan manifest, nomor kontainer, dan kode segel untuk dicocokkan. Muat menampilkan barang yang dinyatakan siap kirim oleh gudang." },
+    { judul: "Barang langsung ke depo", teks: "Bila barang datang langsung, catat data awalnya di Langsung. Catatan otomatis diteruskan ke Kasir yang membuat resinya." },
+    { judul: "Selisih muatan", teks: "Di rincian manifest, catat barang yang kurang (dengan catatan detail) atau barang fisik yang belum terdata. Tidak perlu membuat resi baru." },
+  ],
+  DISPATCHER: [
+    { judul: "Selamat datang, Dispatcher", teks: "Anda mengoordinasi kurir dan jemputan. Anda tidak membuat resi dan tidak menyentuh uang." },
+    { judul: "Armada", teks: "Armada menunjukkan kurir yang bebas dan yang sedang bertugas, serta jemputan yang belum ditugaskan atau terlewat." },
+    { judul: "Tugaskan jemputan", teks: "Buka Jemput, pilih kurir, tanggal, dan zona. Kurir langsung melihatnya di menu Tugas. Setiap penugasan tercatat." },
   ],
   MITRA_POS: [
     { judul: "Selamat datang, Kasir", teks: "Anda satu-satunya yang membuat resi dan mencetak label. Ikuti langkah singkat ini, hanya beberapa detik." },
