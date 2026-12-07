@@ -1,0 +1,466 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Alur Kerja Lengkap Kamil Logistik Express</title>
+<style>
+@page{size:A4;margin:15mm 13mm 16mm}
+*{box-sizing:border-box}
+:root{--tua:#072f29;--hijau:#0b4d42;--teal:#0f6a5b;--aqua:#2f9e8a;--oren:#f28c28;--muda:#e3f6f1;--garis:#d5e8e3;--abu:#51706a}
+body{font:10.4pt/1.52 "Helvetica Neue",Arial,sans-serif;color:#0c2924;margin:0}
+h1{font-size:26pt;margin:0 0 4pt;color:#fff}
+h2{margin-top:18pt!important;font-size:15.5pt;color:var(--hijau);border-bottom:2.5px solid var(--oren);padding-bottom:3pt;margin:0 0 9pt;break-after:avoid}
+h2 .no{display:inline-block;background:var(--hijau);color:#fff;border-radius:6pt;padding:0 8pt;margin-right:7pt;font-size:13pt}
+h3{font-size:11.8pt;color:var(--teal);margin:12pt 0 4pt;break-after:avoid}
+h4{font-size:10.4pt;color:var(--hijau);margin:8pt 0 2pt;break-after:avoid}
+p{margin:3pt 0 6pt}
+.cover{background:linear-gradient(160deg,#04231e,#0f6a5b);color:#fff;border-radius:14pt;padding:40pt 30pt;margin-bottom:14pt;break-after:page;min-height:250mm}
+.cover p{color:#c8f8f0;font-size:12pt}.cover .tag{display:inline-block;background:var(--oren);color:#2b1600;border-radius:99pt;padding:2pt 10pt;font-weight:700;font-size:9.5pt;margin-bottom:12pt}
+.cover ul{color:#e6fffa;font-size:11pt;line-height:1.7;padding-left:16pt}
+.bab{break-before:page}
+table{border-collapse:collapse;width:100%;margin:6pt 0 9pt;font-size:9.3pt}
+th{background:var(--hijau);color:#fff;text-align:left;padding:4.5pt 6pt}
+td{padding:4.5pt 6pt;border-bottom:1px solid var(--garis);vertical-align:top}
+tr{break-inside:avoid}tr:nth-child(even) td{background:#f2f9f7}
+.flow{display:flex;gap:4pt;align-items:stretch;margin:8pt 0;break-inside:avoid}
+.st{flex:1 1 0;min-width:0;background:var(--muda);border:1.5px solid var(--aqua);border-radius:8pt;padding:5pt 4pt;font-size:8.4pt;text-align:center;line-height:1.3}
+.st b{display:block;color:var(--hijau);font-size:8.8pt}.st small{color:var(--abu);font-size:7.4pt}
+.st.o{background:#fff3e0;border-color:var(--oren)}.st.g{background:#d6f5df;border-color:#2e9e57}.st.r{background:#fde8ea;border-color:#d4455d}
+.ar{align-self:center;color:var(--oren);font-weight:900;flex:none;font-size:11pt}
+.box{border-left:4px solid var(--oren);background:#fff8ee;padding:6pt 10pt;border-radius:0 8pt 8pt 0;margin:7pt 0;break-inside:avoid}
+.ok{border-left-color:var(--aqua);background:#eaf8f4}.bad{border-left-color:#d4455d;background:#fdeff1}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:9pt}.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8pt}
+.card{border:1px solid var(--garis);border-radius:9pt;padding:7pt 9pt;break-inside:avoid;background:#fbfefd}
+.card h4{margin-top:0}
+ul,ol{margin:3pt 0 6pt 15pt;padding:0}li{margin:2pt 0}
+.peran{display:inline-block;border-radius:99pt;padding:0 7pt;font-size:8pt;font-weight:700;color:#fff;background:var(--teal);white-space:nowrap}
+.p-kasir{background:#0f6a5b}.p-gudang{background:#2f6fa8}.p-kurir{background:#b8651b}.p-fin{background:#7a4aa3}.p-mv{background:#a33a63}.p-sopir{background:#4a7a1f}.p-sis{background:#555}.p-cs{background:#8a7a00}
+.step{display:flex;gap:8pt;margin:5pt 0;break-inside:avoid}
+.step .n{flex:none;width:19pt;height:19pt;border-radius:50%;background:var(--oren);color:#2b1600;font-weight:800;text-align:center;line-height:19pt;font-size:9.5pt}
+.step div{flex:1}
+code,.kode{font-family:"Courier New",monospace;background:#eef6f4;border-radius:3pt;padding:0 3pt;font-size:9pt}
+.muted,small{color:var(--abu)}
+svg{display:block;margin:6pt auto;max-width:100%}
+.foot{margin-top:14pt;font-size:8.8pt;color:var(--abu);border-top:1px solid var(--garis);padding-top:5pt}
+.legend span{margin-right:6pt}
+</style></head><body>
+
+<!-- ================= SAMPUL ================= -->
+<div class="cover"><span class="tag">Laporan alur kerja lengkap</span>
+<h1>Kamil Logistik Express</h1>
+<p>Dari pelanggan mulai memesan, Kasir menerbitkan resi, barang ditimbang, dimuat, menyeberang pulau, sampai diterima pelanggan dan semua tagihannya selesai. Setiap tahap menjelaskan siapa yang bekerja, tombol apa yang ditekan, apa yang dijaga sistem, dan apa yang terjadi bila ada kendala.</p>
+<p style="margin-top:16pt"><b>Isi laporan</b></p>
+<ul>
+<li>Bab 1. Peta besar: cabang, peran, dan 10 status resi</li>
+<li>Bab 2. Sebelum resi: pelanggan, pesan jemput, tiga cara barang masuk</li>
+<li>Bab 3. Kasir menerbitkan resi (semua isian dan aturannya)</li>
+<li>Bab 4. Gudang asal: terima, periksa, timbang</li>
+<li>Bab 5. Uang di awal: bayar di loket, invoice Finance Pusat, Tutup Kas</li>
+<li>Bab 6. Manifest: muatan antar kota, segel, berangkat</li>
+<li>Bab 7. Di perjalanan, tiba, dan bongkar di gudang tujuan</li>
+<li>Bab 8. Resi terusan: Jakarta → Makassar → Mamuju</li>
+<li>Bab 9. Gerbang bayar, pengantaran, bukti terima, COD</li>
+<li>Bab 10. Setelah barang diterima: PKS Net 30, penagihan, penilaian</li>
+<li>Bab 11. Semua kondisi khusus (kendala, batal, selisih, klaim, dan lainnya)</li>
+<li>Bab 12. Serah terima tanggung jawab, jalur vendor MV, dan peran pendukung</li>
+<li>Lampiran: ringkasan peran per tahap, batas yang dijaga database, hal yang belum ada</li>
+</ul>
+<p style="margin-top:18pt;font-size:10pt">Disusun dari aturan yang benar-benar berjalan di database produksi dan kode aplikasi (bukan dari rencana), per 7 Desember 2026. Bahasa tampilan aplikasi: Indonesia, waktu WITA.</p>
+<p style="font-size:9.5pt">Versi bergerak dari laporan ini ada di halaman animasi pendamping: setiap tahap dimainkan seperti film pendek, lengkap dengan pilihan kondisinya.</p>
+</div>
+
+<!-- ================= BAB 1 ================= -->
+<h2><span class="no">1</span>Peta besar</h2>
+<h3>1.1 Jaringan dan prinsip dasar</h3>
+<div class="cols">
+<div class="card"><h4>Tiga cabang operasional + mitra</h4><ul>
+<li><b>Jakarta</b> (pusat, Finance Pusat), <b>Makassar</b> (hub Sulawesi dan Indonesia Timur), <b>Surabaya</b>.</li>
+<li>Sekitar 90 titik mitra tujuan (kota/kabupaten) tetap aktif sebagai tujuan resi.</li>
+<li>Akun Cabang Mitra memakai alur kerja yang sama dengan cabang; keuangannya tetap dikendalikan Finance Pusat.</li>
+<li>Rute tidak dibatasi master rute: Kasir memilih gudang tujuan dan moda sendiri.</li>
+</ul></div>
+<div class="card"><h4>Prinsip yang berlaku di seluruh aplikasi</h4><ul>
+<li><b>Satu pintu resi:</b> hanya Kasir menerbitkan resi dan mencetak label.</li>
+<li><b>Invoice satu pintu:</b> hanya Finance Pusat (Jakarta) menerbitkan invoice.</li>
+<li><b>Serah terima dua langkah:</b> tanggung jawab pindah hanya setelah penerima menekan terima.</li>
+<li><b>Status maju satu langkah</b>, tidak boleh loncat atau mundur.</li>
+<li><b>Aturan dijaga database</b>, bukan hanya tampilan; setiap aksi tercatat di catatan aktivitas.</li>
+</ul></div></div>
+
+<h3>1.2 Siapa saja yang bekerja (16 peran)</h3>
+<table><tr><th style="width:21%">Peran</th><th>Tugas utama dalam alur resi</th></tr>
+<tr><td><span class="peran p-kasir">Kasir</span></td><td>Menerbitkan resi, cetak label, mencatat bayar di loket, menyusun dan menyegel manifest, meneruskan resi, menutup resi, <b>Tutup Kas</b>, menerima Serah ke Kasir (termasuk Surat Jalan Kembali).</td></tr>
+<tr><td><span class="peran p-gudang">Staf gudang</span></td><td>Menerima barang di gudang, memeriksa dan memfoto, menimbang (satu per satu atau massal), memuat, membongkar, memindai.</td></tr>
+<tr><td><span class="peran p-gudang">Kepala gudang</span> <small>(Manajer Gudang)</small></td><td>Semua tugas gudang + menyerahkan manifest ke sopir, menekan <b>Berangkat</b>, menyelesaikan kendala, menyelesaikan selisih, mengantar barang, stok kendaraan dan alat berat.</td></tr>
+<tr><td><span class="peran p-gudang">Admin Depo</span></td><td>Hanya validasi fisik di depo, kontainer, dan pelabuhan (kondisi A, B, C di Bab 2 dan 6). Tidak membuat resi.</td></tr>
+<tr><td><span class="peran p-kurir">Kurir</span></td><td>Menjemput barang, mengantar ke penerima, mencatat bukti terima, mencatat uang COD yang diterima.</td></tr>
+<tr><td><span class="peran p-sopir">Sopir kontainer</span></td><td>Membawa muatan: mengisi data kapal/penerbangan/plat, menekan tiba, memperbarui perkiraan tiba.</td></tr>
+<tr><td><span class="peran p-fin">Finance Pusat</span></td><td>Satu-satunya penerbit invoice, antrean Siap Terbit (PKS), tagih via WhatsApp, konfirmasi COD, mencocokkan Tutup Kas, klaim ganti rugi, tagihan vendor.</td></tr>
+<tr><td><span class="peran p-fin">Admin Keuangan Cabang</span></td><td>Di cabang tujuan: hanya memvalidasi status bayar (“Sudah Bayar”) yang membuka gerbang antar, dan menutup kas cabang.</td></tr>
+<tr><td><span class="peran p-mv">MV dan MV Master</span></td><td>Divisi Mitra Vendor: alokasi ke vendor atau armada, HPP, pemantauan wilayah, link vendor tanpa akun, Surat Jalan balik.</td></tr>
+<tr><td><span class="peran p-cs">CS/Sales dan Dispatcher</span></td><td>CS: pantau resi, tindak lanjut, usul klaim. Dispatcher: menugaskan kurir untuk jemput, status armada.</td></tr>
+<tr><td><span class="peran p-sis">Pemilik, Super Admin, HRD, Admin konten</span></td><td>Pemilik hanya memantau. Super Admin mengelola akun, mitra, harga, koreksi, dan hapus permanen. HRD: kepegawaian. Admin konten: foto dan testimoni website.</td></tr></table>
+
+<h3>1.3 Sepuluh status resi</h3>
+<p>Setiap resi berjalan melalui status berikut, maju satu langkah tiap kali. Resi juga bisa <b>Dibatalkan</b> (berhenti diproses) atau <b>Perlu ditangani</b> (ada kendala terbuka).</p>
+<div class="flow">
+<div class="st"><b>1 Order baru</b><small>Kasir</small></div><div class="ar">›</div>
+<div class="st"><b>2 Sudah dijemput</b><small>Kurir</small></div><div class="ar">›</div>
+<div class="st"><b>3 Di gudang asal</b><small>Staf gudang / Depo</small></div><div class="ar">›</div>
+<div class="st"><b>4 Sudah ditimbang</b><small>Staf gudang</small></div><div class="ar">›</div>
+<div class="st"><b>5 Sudah dimuat</b><small>lewat manifest</small></div></div>
+<div class="flow">
+<div class="st"><b>6 Dalam perjalanan</b><small>Sopir / manifest</small></div><div class="ar">›</div>
+<div class="st"><b>7 Tiba di tujuan</b><small>pelabuhan/bandara</small></div><div class="ar">›</div>
+<div class="st"><b>8 Di gudang tujuan</b><small>dibongkar, dihitung</small></div><div class="ar">›</div>
+<div class="st o"><b>9 Sedang diantar</b><small>Kurir (gerbang bayar)</small></div><div class="ar">›</div>
+<div class="st g"><b>10 Sudah diterima</b><small>bukti foto + tanda tangan</small></div></div>
+<div class="box ok"><b>Cara membaca nomor resi.</b> Contoh: <span class="kode">KML-JKT-MKS-LJ-261207-1432-0007-PK</span>.
+<table style="margin:4pt 0 0"><tr><td><b>KML</b></td><td>merek Kamil Logistik (resi lama berawalan KLX tetap sah)</td><td><b>JKT-MKS</b></td><td>kota asal dan kota tujuan</td></tr>
+<tr><td><b>L / U / D</b></td><td>moda: Laut, Udara, Darat</td><td><b>J / A</b></td><td>J = dijemput kurir, A = diantar sendiri. <b>T</b> setelah huruf moda (mis. <span class="kode">LT</span>) = resi terusan</td></tr>
+<tr><td><b>261207-1432</b></td><td>tanggal 7-12-2026, jam 14.32 WITA</td><td><b>0007 · PK</b></td><td>urutan hari itu dari kota asal + dua karakter pemeriksa salah ketik</td></tr></table>
+Tiap barang (koli) dalam resi memakai nomor yang sama ditambah <span class="kode">-01</span>, <span class="kode">-02</span>, dan seterusnya untuk label dan pemindaian.</div>
+
+<!-- ================= BAB 2 ================= -->
+<h2><span class="no">2</span>Sebelum resi terbit</h2>
+<h3>2.1 Jalur pelanggan di website (tanpa login)</h3>
+<div class="flow">
+<div class="st"><b>Hitung ongkir</b><small>kalkulator, hanya perkiraan</small></div><div class="ar">›</div>
+<div class="st"><b>Pesan jemput</b><small>maks 3 per nomor WA per hari</small></div><div class="ar">›</div>
+<div class="st"><b>Dihubungi petugas</b><small>lewat WhatsApp</small></div><div class="ar">›</div>
+<div class="st"><b>Lacak resi</b><small>cukup kode resi</small></div><div class="ar">›</div>
+<div class="st g"><b>Terima + nilai</b><small>bintang layanan</small></div></div>
+<ul><li><b>Daftar harga publik hanya estimasi.</b> Harga resi sebenarnya ditentukan Finance Pusat/Kasir dari kondisi lapangan.</li>
+<li><b>Lapor masalah</b> (klaim atau keluhan) tersedia di halaman Klaim dan halaman Lacak; pelanggan diarahkan ke WhatsApp after sales dengan kode laporan.</li>
+<li>Invoice dibuka pelanggan lewat <b>tautan rahasia</b>; pelanggan korporat punya <b>portal</b> tautan rahasia sendiri.</li></ul>
+
+<h3>2.2 Pesan jemput: dari pesanan sampai barang di tangan kurir</h3>
+<div class="flow">
+<div class="st"><b>Baru</b><small>dari website / CS / Kasir</small></div><div class="ar">›</div>
+<div class="st"><b>Dihubungi</b><small>petugas telepon pelanggan</small></div><div class="ar">›</div>
+<div class="st"><b>Dijadwalkan</b><small>tanggal dan waktu jemput</small></div><div class="ar">›</div>
+<div class="st o"><b>Ditugaskan</b><small>Kasir/Dispatcher pilih kurir</small></div><div class="ar">›</div>
+<div class="st"><b>Dijemput</b><small>kurir melapor</small></div><div class="ar">›</div>
+<div class="st g"><b>Selesai</b><small>resi terbit</small></div></div>
+<ul><li>Kasir dan <span class="peran p-cs">Dispatcher</span> menugaskan kurir cabangnya; kurir dari cabang lain ditolak. Dispatcher memberi label zona, memantau armada (<b>ON_DUTY</b> bila punya tugas, selain itu <b>IDLE</b>), dan melihat jemput yang <b>terlewat</b> atau <b>belum ditugaskan</b>.</li>
+<li>Kurir hanya melapor dua hal: <b>Dijemput</b> atau <b>Gagal</b>. Penugasan dan perubahan dicatat di <code>pickup_events</code>.</li>
+<li><b>Opsi B (jemput):</b> Kasir <u>tidak</u> membuat resi sebelum barang ada. Setelah barang tiba di gudang, Kasir menekan “Barang sudah tiba, buat resi” pada pesanan jemput; data pengirim terisi otomatis.</li>
+<li>Pesanan berstatus Selesai atau Batal tidak bisa ditugaskan lagi.</li></ul>
+
+<h3>2.3 Tiga cara barang masuk ke sistem</h3>
+<div class="cols3">
+<div class="card"><h4>A. Diantar sendiri ke loket</h4><p>Pelanggan membawa barang ke gudang atau gerai. Kasir langsung menerbitkan resi (kode <b>A</b>). Tahap “Sudah dijemput” dilewati: status awal langsung <b>Di gudang asal</b>.</p></div>
+<div class="card"><h4>B. Dijemput kurir</h4><p>Pesanan jemput → kurir menjemput dan mengisi <b>pemeriksaan dan foto barang</b> dulu → barang tiba di gudang → Kasir menerbitkan resi (kode <b>J</b>), langsung berstatus Di gudang asal. Resi yang diterbitkan lebih dulu dengan cara masuk “dijemput” melewati tahap Sudah dijemput oleh kurir.</p></div>
+<div class="card"><h4>C. Masuk langsung ke depo</h4><p>Barang tiba di depo tanpa pesanan. <span class="peran p-gudang">Admin Depo</span> mencatat data awal, lalu diteruskan ke Kasir untuk dibuatkan <b>resi resmi</b>. Admin Depo sendiri tidak membuat resi.</p></div></div>
+<div class="box"><b>Kondisi lain di depo.</b> <b>Kondisi A:</b> barang akan tiba dari cabang pengirim; Admin Depo melihat daftar yang akan tiba plus rincian manifest, nomor kontainer, dan kode segel, lalu memvalidasi bongkar. <b>Kondisi B:</b> muat kontainer; yang tampil hanya barang yang sudah dinyatakan siap kirim oleh gudang pengirim.</div>
+
+<!-- ================= BAB 3 ================= -->
+<h2><span class="no">3</span>Kasir menerbitkan resi</h2>
+<p>Resi dibuat hanya oleh <span class="peran p-kasir">Kasir</span> di tiap gudang atau gerai. Kepala gudang, staf gudang, kurir, CS, Finance, dan Pemilik tidak bisa membuat resi atau mencetak label. Formulir “Buat resi baru” memuat isian berikut.</p>
+<table><tr><th style="width:26%">Isian</th><th>Aturan yang dijaga sistem</th></tr>
+<tr><td><b>Moda</b></td><td>Wajib pilih laut, udara, atau darat. Moda yang tidak dilayani pada rute itu dinonaktifkan di formulir bila tarif resminya ada; bila belum ada tarif, Kasir tetap boleh memilih dengan harga manual.</td></tr>
+<tr><td><b>Gudang tujuan</b></td><td>Wajib dipilih dan tidak boleh sama dengan gudang asal. Kota tujuan tidak perlu didaftar dulu di master rute.</td></tr>
+<tr><td><b>Pengirim dan penerima</b></td><td>Nama keduanya wajib. Alamat penerima wajib lengkap (jalan, nomor, patokan) sampai kelurahan/desa. Wilayah dipilih lengkap sampai kode wilayah yang sah.</td></tr>
+<tr><td><b>Cara barang masuk</b></td><td>Wajib pilih: dijemput atau diantar sendiri. Bila dijemput, alamat penjemputan wajib diisi.</td></tr>
+<tr><td><b>Jumlah barang (koli)</b></td><td>1 sampai 100. Tiap koli mendapat kode barcode sendiri.</td></tr>
+<tr><td><b>Rincian barang</b></td><td>Daftar nama + jumlah per baris (maks 30 baris). <b>Total jumlah pada rincian harus sama dengan jumlah koli.</b></td></tr>
+<tr><td><b>Isi, kemasan, nilai, rapuh</b></td><td>Isi barang wajib. Kemasan, perkiraan berat, nilai barang, dan penanda <b>RAPUH</b> ikut terbaca semua petugas berikutnya dan tercetak di label. Bila memakai asuransi, nilai barang wajib diisi.</td></tr>
+<tr><td><b>Surat jalan kembali</b></td><td>Wajib memilih <b>Ya atau Tidak</b>. Bila Ya, surat jalan bertanda tangan harus kembali ke cabang asal; ini menjadi pemicu hitung mundur Net 30 untuk mitra PKS (Bab 10).</td></tr>
+<tr><td><b>Metode pembayaran</b></td><td>Wajib: <b>Transfer</b> atau <b>COD</b>. <b>COD hanya untuk tujuan Sulawesi Selatan</b>; tujuan lain ditolak dengan pesan jelas.</td></tr>
+<tr><td><b>Biaya Lain-Lain</b></td><td>Hingga 3 baris (keterangan + jumlah). Otomatis terisi sebagai baris biaya pada invoice Finance Pusat sehingga masuk total tagihan.</td></tr>
+<tr><td><b>Pelanggan korporat/PKS</b></td><td>Dipilih dari daftar langganan (pencarian cepat). Akun harus aktif. <b>Bila batas kredit sudah terlampaui, resi ditolak</b>: “Minta pelunasan tagihan lebih dulu.”</td></tr>
+<tr><td><b>Kategori kiriman</b></td><td>Barang umum, <b>Kendaraan</b>, atau <b>Alat berat</b> (jalur khusus di 3.3). Dokumen kendaraan bersifat opsional.</td></tr></table>
+
+<h3>3.1 Apa yang terjadi saat tombol Terbitkan ditekan</h3>
+<div class="step"><div class="n">1</div><div>Sistem memeriksa semua aturan di atas. Bila ada yang melanggar, resi <u>tidak</u> terbit dan pesan perbaikan tampil dalam bahasa awam.</div></div>
+<div class="step"><div class="n">2</div><div>Nomor resi dibuat otomatis (urutan harian per kota asal + dua karakter pemeriksa) dan barcode tiap koli (-01, -02, …).</div></div>
+<div class="step"><div class="n">3</div><div>Jejak pelacakan pertama tercatat: “Resi dibuat” (<code>tracking_logs</code>) beserta pembuatnya. Resi tampil di halaman Lacak pelanggan.</div></div>
+<div class="step"><div class="n">4</div><div>Label dicetak (nama pengirim/penerima, tujuan, isi, penanda RAPUH, barcode per koli). Bila barang diantar sendiri, atau resi dibuat dari pesanan jemput <b>setelah barang tiba</b> (opsi B), status langsung <b>Di gudang asal</b>. Bila Kasir menerbitkan resi lebih dulu dengan cara masuk “dijemput”, status <b>Order baru</b> menunggu kurir menjemput.</div></div>
+
+<h3>3.2 Rute wajib lewat hub</h3>
+<div class="box">Kiriman dari/ke Sulawesi dan Indonesia Timur <b>wajib dikonsolidasi di Hub Makassar</b>; rute lain (Jakarta, Surabaya, darat) langsung. Untuk cabang yang diwajibkan transit, tujuan sementara resi = hub dan tujuan akhir tersimpan; nomor resi tetap memuat tujuan akhir. Penerusan dari hub dijelaskan di Bab 8.</div>
+
+<h3>3.3 Kendaraan dan alat berat melewati timbangan</h3>
+<p>Bila kategori kiriman <b>Kendaraan</b> atau <b>Alat berat</b>, resi <u>langsung</u> berstatus <b>Sudah ditimbang</b> (siap kirim) dan unit masuk <b>daftar stok Kepala gudang pengirim</b>. Staf gudang tidak menimbang atau mengukurnya. Tagihan tetap diterbitkan Finance Pusat dari data Kasir (umumnya borongan).</p>
+
+<h3>3.4 Setelah terbit: koreksi dan pembatalan oleh Kasir</h3>
+<table><tr><th style="width:27%">Aksi</th><th>Aturan</th></tr>
+<tr><td><b>Ubah data resi</b></td><td>Boleh untuk data seperti nama, nomor HP, alamat (alasan dicatat dan riwayat perubahan tersimpan). Tidak boleh bila resi sudah diantar, selesai, atau batal. <b>Rute, jumlah barang, dan berat tidak diubah di sini</b>: lewat pembatalan dan resi baru.</td></tr>
+<tr><td><b>Batalkan resi</b></td><td>Alasan wajib (minimal 3 huruf). Tidak boleh bila resi sudah masuk manifest/berangkat, masih punya kendala terbuka, atau invoicenya sudah ada pembayaran (hubungi Pemilik untuk pengembalian dana). Invoice otomatis di-<b>void</b>. <b>Kasir hanya membatalkan, tidak menghapus.</b></td></tr>
+<tr><td><b>Hapus permanen</b></td><td>Hanya Super Admin dan hanya untuk data contoh.</td></tr></table>
+
+<!-- ================= BAB 4 ================= -->
+<h2><span class="no">4</span>Gudang asal: terima, periksa, timbang</h2>
+<div class="step"><div class="n">1</div><div><b>Sudah dijemput</b> (hanya jalur jemput). Kurir <u>wajib</u> mengisi pemeriksaan barang dan foto (isi, kemasan, kondisi) sebelum tombol dapat ditekan. Kurir hanya boleh untuk resi cabangnya.</div></div>
+<div class="step"><div class="n">2</div><div><b>Di gudang asal.</b> Staf gudang atau Admin Depo mengisi lagi pemeriksaan dan foto saat terima. Tanpa itu, status tidak maju. Dari titik ini, barang berada dalam tanggung jawab gudang.</div></div>
+<div class="step"><div class="n">3</div><div><b>Timbang.</b> Staf gudang memindai barcode satu koli. Layar menampilkan data awal dari Kasir (isi, kemasan, perkiraan berat, rapuh), lalu petugas mengisi berat dan ukuran dan menyimpan.</div></div>
+<div class="step"><div class="n">4</div><div><b>Status otomatis “Sudah ditimbang”</b> begitu semua koli pada resi tercatat. Data timbang kini terbaca Finance Pusat untuk invoice.</div></div>
+
+<h3>4.1 Aturan timbang</h3>
+<table><tr><th style="width:30%">Kondisi</th><th>Yang terjadi</th></tr>
+<tr><td>Barang <b>identik</b> (koli sama berat dan ukuran)</td><td><b>Timbang massal:</b> petugas memasukkan jumlah (Qty) koli yang sama dalam <u>satu input</u>; total dihitung otomatis dari koli yang belum ditimbang (berurutan). Jumlah tidak boleh melebihi sisa koli.</td></tr>
+<tr><td>Batas wajar</td><td>Berat lebih dari 0 dan paling banyak 50.000 kg. Ukuran 1 sampai 2.000 cm per sisi; bila diisi, panjang-lebar-tinggi harus lengkap atau kosong semua.</td></tr>
+<tr><td>Akun <b>kilogram</b></td><td>Berat tagih = yang lebih besar antara berat asli dan berat volume (P×L×T cm ÷ 4.000 untuk laut dan darat, ÷ 6.000 untuk udara).</td></tr>
+<tr><td>Akun <b>kubikasi (m³)</b></td><td>Berat tidak diminta (disimpan 0); <b>ukuran wajib</b>. Basis tagih dikunci per akun: kilogram ATAU kubikasi, tidak keduanya. Udara selalu per kg (standar IATA).</td></tr>
+<tr><td>Resi sudah punya invoice</td><td>Penimbangan ditolak. Invoice harus dibatalkan/diterbitkan ulang lebih dulu bila data timbang perlu diperbaiki.</td></tr>
+<tr><td>Barang belum diserahkan kepada petugas</td><td>Ditolak: “Barang belum diserahkan kepada Anda.” (aturan serah terima, Bab 12).</td></tr>
+<tr><td>Salah timbang / salah sortir</td><td>Dilaporkan sebagai <b>kendala</b> (Bab 11) oleh gudang; tidak mengubah status resi.</td></tr></table>
+<div class="box ok"><b>Peran per langkah.</b> Sudah dijemput: Kurir. Di gudang asal: Staf gudang atau Admin Depo. Sudah ditimbang dan Sudah dimuat: Staf gudang. Kepala gudang dan Super Admin dapat melakukan semua langkah gudang. Langkah di luar peran ditolak: “Peran Anda tidak boleh melakukan langkah ini.” Resi yang sedang berada di gudang lain juga ditolak: “bukan tanggung jawab cabang Anda.”</div>
+
+<!-- ================= BAB 5 ================= -->
+<h2><span class="no">5</span>Uang di awal: loket, invoice, Tutup Kas</h2>
+<p>Pembagian tugas uang saat ini: <b>Kasir</b> hanya menerbitkan resi, mencatat pembayaran di loket, dan merekap setoran; <b>Finance Pusat (Jakarta)</b> satu-satunya penerbit invoice; <b>Admin Keuangan Cabang</b> hanya memvalidasi status bayar di tujuan.</p>
+
+<h3>5.1 Pembayaran di loket (Kasir)</h3>
+<ul><li>Cara bayar hanya <b>tunai</b> atau <b>transfer</b>. Untuk transfer, nama pengirim atau nomor referensi wajib (supaya cocok dengan mutasi rekening).</li>
+<li>Boleh dicicil. Setiap pembayaran tercatat di <code>shipment_payments</code> dan otomatis masuk pembukuan berpasangan yang selalu seimbang.</li>
+<li><b>Resi pelanggan PKS tidak dicatat di loket</b>: “Pelanggan PKS ditagih Finance Pusat lewat invoice.”</li>
+<li>Resi <b>COD</b> dibayar ke kurir saat barang diantar (Bab 9.3).</li></ul>
+
+<h3>5.2 Invoice oleh Finance Pusat</h3>
+<div class="step"><div class="n">1</div><div>Invoice hanya bisa dibuat <b>setelah barang ditimbang</b> (kendaraan/alat berat: setelah resi terbit). Resi dibatalkan tidak bisa ditagih.</div></div>
+<div class="step"><div class="n">2</div><div>Finance memilih satuan harga: <b>per kg</b>, <b>per m³</b>, atau <b>borongan</b>. Berat tagih minimal <b>30 kg</b>. Harga satuan diisi bebas sesuai kondisi lapangan dan data transaksi Kasir (master tarif hanya usulan awal).</div></div>
+<div class="step"><div class="n">3</div><div>Baris biaya tambahan maksimal 10 (nama 2–80 huruf, jumlah lebih dari nol). <b>Baris “Biaya lain-lain” dari Kasir terisi otomatis.</b> Total harus lebih dari nol dan masuk akal.</div></div>
+<div class="step"><div class="n">4</div><div>Invoice belum dibayar boleh diterbitkan ulang (riwayat tercatat). Yang sudah ada pembayarannya tidak bisa diterbitkan ulang.</div></div>
+<div class="step"><div class="n">5</div><div>Invoice dikirim ke pelanggan lewat tautan rahasia, cetak/PDF, atau WhatsApp (pesan disiapkan aplikasi; dikirim manual oleh petugas).</div></div>
+
+<table><tr><th style="width:24%">Skema pelanggan</th><th>Kapan harus lunas / jatuh tempo</th></tr>
+<tr><td><b>Retail</b> (tanpa akun)</td><td>Bayar setelah barang masuk gudang; <b>batas pelunasan sebelum barang di-dooring</b> (diantar). Tidak ada tanggal jatuh tempo.</td></tr>
+<tr><td><b>Rekanan / korporat</b></td><td>Tempo (14 atau 30 hari, atau sesuai PKS) dihitung sejak <b>hard copy invoice diterima customer</b> (dicatat Finance). Sebelum itu belum ada jatuh tempo. Batas kredit dijaga saat resi dibuat.</td></tr>
+<tr><td><b>Mitra PKS Net 30</b></td><td>Hitung mundur 30 hari dimulai saat <b>Surat Jalan Kembali terkonfirmasi</b> (Bab 10).</td></tr>
+<tr><td><b>COD</b></td><td>Uang dipungut kurir saat antar, lalu dikonfirmasi Finance (Bab 9.3).</td></tr></table>
+
+<h3>5.3 Tutup Kas (semua cabang)</h3>
+<div class="flow">
+<div class="st"><b>Pembayaran dicatat</b><small>Kasir / Admin Keuangan Cabang</small></div><div class="ar">›</div>
+<div class="st"><b>Hitung uang di laci</b><small>isi jumlah tunai</small></div><div class="ar">›</div>
+<div class="st o"><b>Tutup Kas</b><small>terkunci per shift/hari</small></div><div class="ar">›</div>
+<div class="st g"><b>Finance Pusat mencocokkan</b><small>Dicocokkan atau Selisih</small></div></div>
+<ul><li>Belum ada pembayaran baru = tidak ada yang ditutup. Bila uang yang dihitung berbeda dari catatan sistem, <b>catatan penjelasan wajib</b>.</li>
+<li>Pembayaran yang sudah ditutup terkunci; pada pencocokan, status <b>Selisih</b> wajib alasan.</li>
+<li><b>Serah ke Kasir</b>: Kasir menerima serah terima paket, dan mencatat dokumen fisik (termasuk Surat Jalan Kembali) yang masuk ke cabang, lengkap dengan nama yang menyerahkan.</li></ul>
+
+<!-- ================= BAB 6 ================= -->
+<h2><span class="no">6</span>Manifest: muatan antar kota</h2>
+<p>Satu manifest = satu muatan (kontainer, bagasi pesawat, atau truk) dari satu kota ke kota lain. Contoh kode <span class="kode">MNF-MKS-JKT-L-261207-1432-01-X</span>. Manifest <b>disusun hanya oleh Kasir</b>; gudang dan sopir menerima, menyerahkan, dan membongkar.</p>
+<div class="flow">
+<div class="st"><b>Terbuka</b><small>Kasir menambah resi</small></div><div class="ar">›</div>
+<div class="st"><b>Disegel</b><small>nomor segel dicatat</small></div><div class="ar">›</div>
+<div class="st"><b>Diserahkan ke sopir</b><small>sopir menekan terima</small></div><div class="ar">›</div>
+<div class="st o"><b>Berangkat</b><small>Kepala gudang / MV</small></div><div class="ar">›</div>
+<div class="st"><b>Tiba</b><small>sopir menekan tiba</small></div></div>
+<h3>6.1 Menyusun muatan</h3>
+<ul><li>Hanya resi yang <b>sudah ditimbang</b> yang bisa ditambah. Tujuan dan moda resi harus sama dengan manifest (“Resi ini ke kota X, bukan tujuan manifest ini”; “Jalur resi ini darat sedangkan manifest laut”).</li>
+<li>Satu resi tidak bisa masuk dua manifest. Resi dengan kendala terbuka atau yang dibatalkan tidak bisa masuk manifest.</li>
+<li><b>Kubikasi (m³) tampil berdampingan dengan kg</b> pada daftar, detail, dan total manifest; akun m³ menyembunyikan kg.</li>
+<li><b>Segel:</b> nomor segel minimal 3 karakter dan manifest tidak boleh kosong. Setelah disegel, barang tidak bisa ditambah lagi (hanya dibuka segel dengan alasan).</li></ul>
+<h3>6.2 Syarat berangkat per moda</h3>
+<table><tr><th style="width:15%">Moda</th><th>Data dan syarat</th></tr>
+<tr><td><b>Laut</b></td><td>Nama kapal, nomor <b>voyage</b>, pelabuhan muat dan bongkar, nomor kontainer, surat jalan pelabuhan.</td></tr>
+<tr><td><b>Darat</b></td><td>Plat truk, sopir (boleh nama teks), nomor segel box, hub transit.</td></tr>
+<tr><td><b>Udara</b></td><td><b>Nomor SMU/AWB wajib terisi dan pemeriksaan X-Ray berstatus Lolos</b>; tidak bisa dilewati dengan konfirmasi. Maskapai, penerbangan, catatan barang berbahaya dan alih penerbangan.</td></tr></table>
+<ul><li>Tombol <b>Berangkat</b> hanya untuk <b>Kepala gudang</b> atau <b>Divisi MV</b> (bukan sopir). Sistem memberi <b>peringatan bila ada resi belum lunas atau biaya manifest kosong</b>.</li>
+<li><b>Biaya manifest</b>: Kasir untuk armada internal, Divisi MV untuk kapal dan vendor; terbaca Finance lewat tabel yang sama (dasar margin dan laba rugi per resi).</li>
+<li>Saat manifest berangkat, semua resi di dalamnya otomatis menjadi <b>Dalam perjalanan</b> (dan alokasi MV laut/udara ikut Berangkat).</li></ul>
+<h3>6.3 Serah terima manifest</h3>
+<p>Setelah disegel Kasir, belum ada pemegang fisik: <b>Kepala gudang asal menyerahkannya ke sopir/pengangkut</b>, sopir menekan terima. Setelah tiba, manifest diserahkan ke petugas gudang tujuan. Tidak bisa menyerahkan ke diri sendiri, dan tidak bisa memulai serah terima baru bila masih ada yang menunggu konfirmasi. Serah terima manifest memindahkan tanggung jawab <b>semua resi di dalamnya sekaligus</b>.</p>
+
+<!-- ================= BAB 7 ================= -->
+<h2><span class="no">7</span>Perjalanan, tiba, dan bongkar</h2>
+<h3>7.1 Di perjalanan</h3>
+<ul><li>Sopir mengisi kapal/penerbangan/plat dan <b>perkiraan tiba (ETA)</b>. Pelanggan melihat status di halaman Lacak.</li>
+<li><b>ETA berubah</b> (kapal atau truk terlambat): sopir atau Kepala gudang memperbarui ETA <u>dengan alasan</u> selama manifest disegel atau di perjalanan; semua resi di manifest ikut diperbarui dan alasan tercatat.</li>
+<li>Halaman <b>Resi terlambat</b> menampilkan resi yang masih di perjalanan padahal ETA manifest sudah lewat (Pemilik dan Super Admin melihat semua; cabang melihat resi asal/tujuannya).</li>
+<li>Untuk moda yang dikerjakan vendor, Divisi MV memantau per wilayah dan moda (darat: Sumatera, Jateng, Jatim, Bali, NTB, NTT; udara: Kalimantan; laut: Kalimantan dan Sulawesi Utara).</li></ul>
+<h3>7.2 Tiba di tujuan dan bongkar</h3>
+<div class="step"><div class="n">1</div><div>Sopir menekan <b>Tiba</b>: semua resi menjadi <b>Tiba di tujuan</b> (pelabuhan/bandara/kota).</div></div>
+<div class="step"><div class="n">2</div><div>Manifest diserahkan ke gudang tujuan. Tim gudang tujuan (Kepala gudang dan Staf gudang) <b>membongkar dengan mencocokkan barang dengan daftar manifest</b>; bila ada serah terima yang masih menunggu, bongkar ditahan.</div></div>
+<div class="step"><div class="n">3</div><div><b>Dua cara bongkar:</b> pindai satu per satu, atau tombol <b>“Terima semua sesuai manifest”</b>. Barang yang <u>tidak ada</u> di manifest ditolak dan harus dipisah serta dilaporkan: “Barang ini TIDAK ada di manifest ini.”</div></div>
+<div class="step"><div class="n">4</div><div>Menyelesaikan bongkar: <b>jumlah harus sama</b>. Bila tidak sama (mis. 18 dari 20), <b>catatan selisih wajib diisi</b>. Resi yang selesai menjadi <b>Di gudang tujuan</b>.</div></div>
+<div class="step"><div class="n">5</div><div><b>Berita Acara Bongkar</b> dicetak: kode manifest, pengangkut, voyage, waktu bongkar, cara terima, jumlah seharusnya dan diterima, barang kurang per resi, kolom tanda tangan sopir dan penerima.</div></div>
+<div class="box bad"><b>Bila jumlah tidak cocok:</b> sistem membuat <b>kasus selisih</b>. Resi terkait <u>tidak boleh diantar</u> sampai selisihnya diselesaikan (ditandai ditemukan atau tidak ditemukan) di halaman manifest oleh Kasir, Kepala gudang, atau Super Admin. Barang fisik yang belum terdata dicatat ke manifest aktif <u>tanpa resi baru</u>; barang kurang wajib catatan detail (rekonsiliasi fisik oleh Admin Depo/Kasir).</div>
+
+<!-- ================= BAB 8 ================= -->
+<h2><span class="no">8</span>Resi terusan: Jakarta → Makassar → Mamuju</h2>
+<p>Barang yang tiba di cabang transit (mis. Makassar) tetapi tujuan akhirnya kota lain (mis. Mamuju) diteruskan. Ada <b>dua cara</b>, dipilih Kasir atau Kepala gudang di cabang tempat barang berada.</p>
+<svg viewBox="0 0 700 165" width="700" height="165" role="img" aria-label="Jakarta ke Makassar lalu Mamuju">
+<rect x="0" y="0" width="700" height="165" rx="12" fill="#f2f9f7"/>
+<g font-family="Arial" font-size="10.5" text-anchor="middle">
+<circle cx="70" cy="70" r="32" fill="#0b4d42"/><text x="70" y="74" fill="#fff" font-weight="700">Jakarta</text>
+<circle cx="350" cy="70" r="32" fill="#0f6a5b"/><text x="350" y="74" fill="#fff" font-weight="700">Makassar</text>
+<circle cx="630" cy="70" r="32" fill="#2f9e8a"/><text x="630" y="74" fill="#fff" font-weight="700">Mamuju</text>
+<path d="M104 70 H312" stroke="#f28c28" stroke-width="4" fill="none"/><path d="M310 63 l9 7 -9 7z" fill="#f28c28"/>
+<path d="M384 70 H592" stroke="#f28c28" stroke-width="4" stroke-dasharray="8 6" fill="none"/><path d="M590 63 l9 7 -9 7z" fill="#f28c28"/>
+<text x="208" y="54" fill="#0b4d42" font-weight="700">Resi induk · laut</text>
+<text x="208" y="92" fill="#51706a">manifest Jakarta → Makassar</text>
+<text x="488" y="54" fill="#0b4d42" font-weight="700">Resi terusan · darat (kode T)</text>
+<text x="488" y="92" fill="#51706a">manifest baru Makassar → Mamuju</text>
+<text x="350" y="130" fill="#51706a">Resi induk ditutup dengan catatan nomor resi terusan;</text>
+<text x="350" y="146" fill="#51706a">kedua resi saling menyebut di jejak pelacakan.</text></g></svg>
+<div class="cols">
+<div class="card"><h4>Cara 1: “Teruskan ke gudang lain” (satu nomor)</h4><ul>
+<li>Nomor resi <b>tidak berganti</b>; tiap penerusan tercatat sebagai leg.</li>
+<li>Syarat: barang sudah tiba <b>dan dibongkar</b> di gudang ini, tidak ada kendala terbuka, gudang berikutnya berbeda.</li>
+<li>Dipilih jalur: laut, udara, atau darat. Resi siap dimuat ke manifest berikutnya.</li></ul></div>
+<div class="card"><h4>Cara 2: “Buat resi terusan” (nomor baru tertaut)</h4><ul>
+<li>Dibuat <b>resi baru</b> dari cabang transit ke kota akhir; kode moda diikuti <b>T</b>.</li>
+<li>Resi baru tertaut ke resi induk (<code>parent_id</code>), menyalin pengirim, penerima, alamat, isi, nilai, dan jumlah koli; <b>biaya penerusan</b> tercatat dan masuk Biaya Lain-Lain.</li>
+<li>Status resi baru <b>Sudah ditimbang</b> (siap manifest). Resi induk ditutup. Satu resi induk hanya satu resi terusan.</li></ul></div></div>
+<div class="box"><b>Penjaga resi terusan:</b> hanya Kasir/Kepala gudang di cabang tempat barang berada; status wajib Di gudang tujuan; tujuan harus berbeda; biaya 0 sampai Rp1 miliar; kendala terbuka menolak; resi yang sudah punya resi terusan menolak: “Resi ini sudah punya resi terusan.” Pelacakan tiap resi mencatat “Resi terusan dari …” dan “Diteruskan dengan resi terusan …”.</div>
+<p class="muted">Catatan: pada versi ini jejak pelacakan terhubung lewat catatan di kedua resi dan nomor resi induk di data resi terusan; halaman Lacak publik per nomor resi menampilkan jejak resi itu sendiri.</p>
+
+<!-- ================= BAB 9 ================= -->
+<h2><span class="no">9</span>Gerbang bayar, pengantaran, bukti terima, COD</h2>
+<div style="break-inside:avoid"><h3>9.1 Gerbang bayar di cabang tujuan</h3>
+<p>Sebelum barang <b>diantar ke penerima</b> (Sedang diantar, termasuk lewat tautan vendor), sistem memeriksa pembayaran.</p>
+<svg viewBox="0 0 700 240" width="700" height="240" role="img" aria-label="Keputusan gerbang bayar">
+<g font-family="Arial" font-size="10.5" text-anchor="middle">
+<rect x="225" y="6" width="250" height="30" rx="8" fill="#0b4d42"/><text x="350" y="25" fill="#fff" font-weight="700">Barang akan diantar (Sedang diantar)</text>
+<path d="M350 36 V54" stroke="#f28c28" stroke-width="2.5"/>
+<rect x="225" y="54" width="250" height="32" rx="8" fill="#fff3e0" stroke="#f28c28"/><text x="350" y="74">Pelanggan korporat/PKS atau COD?</text>
+<path d="M225 70 H150" stroke="#2e9e57" stroke-width="2.5"/><text x="188" y="64" fill="#2e9e57" font-weight="700">YA</text>
+<rect x="10" y="54" width="140" height="32" rx="8" fill="#d6f5df" stroke="#2e9e57"/><text x="80" y="74">Lolos, tanpa gerbang</text>
+<path d="M350 86 V108" stroke="#d4455d" stroke-width="2.5"/><text x="372" y="101" fill="#d4455d" font-weight="700">TIDAK</text>
+<rect x="190" y="108" width="320" height="44" rx="8" fill="#fff3e0" stroke="#f28c28"/>
+<text x="350" y="126">Sudah ditandai “Sudah Bayar” oleh</text><text x="350" y="141">Admin Keuangan Cabang, atau invoice PAID?</text>
+<path d="M510 130 H560" stroke="#2e9e57" stroke-width="2.5"/><text x="535" y="124" fill="#2e9e57" font-weight="700">YA</text>
+<rect x="560" y="114" width="130" height="32" rx="8" fill="#d6f5df" stroke="#2e9e57"/><text x="625" y="134">Lolos diantar</text>
+<path d="M350 152 V172" stroke="#d4455d" stroke-width="2.5"/><text x="372" y="166" fill="#d4455d" font-weight="700">TIDAK</text>
+<rect x="150" y="172" width="400" height="60" rx="8" fill="#fde8ea" stroke="#d4455d"/>
+<text x="350" y="190" font-weight="700" fill="#8a1c2e">TERKUNCI</text>
+<text x="350" y="206">“Barang ini terkunci: pembayaran belum dikonfirmasi</text><text x="350" y="220">Admin Keuangan cabang tujuan. Minta mereka menandai ‘Sudah Bayar’ dulu.”</text></g></svg></div>
+<ul><li><span class="peran p-fin">Admin Keuangan Cabang</span> membuka <b>Bayar di tujuan</b>: memilih cara bayar (tunai, transfer, atau “sudah dibayar di cabang asal”). Bila Kasir asal belum mencatat pembayaran, <b>catatan dasar konfirmasi wajib</b>; transfer wajib referensi; jumlah diterima wajib benar.</li>
+<li>Admin Keuangan Cabang hanya <b>memvalidasi</b>. Ia tidak menerbitkan invoice.</li>
+<li>Resi PKS tidak memakai gerbang (ditagih Finance Pusat). Resi COD tidak memakai gerbang (dibayar ke kurir). Barang belum tiba atau sudah diterima: validasi ditolak.</li></ul>
+
+<h3>9.2 Pengantaran ke penerima</h3>
+<div class="step"><div class="n">1</div><div><b>Serah ke kurir.</b> Gudang tujuan menyerahkan ke kurir satu resi, atau <b>semua resi satu manifest sekaligus</b> (kurir menerima semuanya dengan satu ketukan; hanya resi di gudang tujuan yang siap yang ikut).</div></div>
+<div class="step"><div class="n">2</div><div><b>Sedang diantar.</b> Hanya kurir (atau Kepala gudang). Ditolak bila ada kendala terbuka, selisih manifest belum selesai, atau gerbang bayar terkunci.</div></div>
+<div class="step"><div class="n">3</div><div><b>Bukti terima (POD).</b> Penerima menerima barang lalu kurir mencatat: <b>nama penerima, foto barang yang sudah diterima, dan tanda tangan penerima</b>, ketiganya wajib. Status menjadi <b>Sudah diterima</b>. Tanpa foto dan tanda tangan, tombol tidak bisa dipakai.</div></div>
+<div class="step"><div class="n">4</div><div><b>Pelanggan</b> melihat status Diterima dan foto bukti terima di halaman Lacak, lalu dapat memberi <b>nilai bintang</b> untuk layanan.</div></div>
+<div class="box"><b>Tanpa kurir.</b> <u>Vendor atau pengangkut tanpa akun</u> menandai diterima lewat <b>link khusus</b>: foto bukti, nama penerima, dan laporan. Resi langsung <b>Sudah diterima</b>, pelacakan berubah, dan link otomatis terkunci. Ditolak bila barang belum berangkat, masih harus lanjut ke tujuan akhir, atau ongkir belum lunas (“Hubungi divisi MV sebelum menyerahkan barang ke penerima”). <b>Penutupan manual</b> juga tersedia: Kasir atau Kepala gudang tujuan menutup resi (catatan dan tautan bukti https boleh kosong) bila barang sudah tiba di gudang tujuan.</div>
+
+<h3>9.3 COD (bayar di tempat), hanya Sulawesi Selatan</h3>
+<div class="flow">
+<div class="st"><b>Resi COD</b><small>Kasir pilih metode COD</small></div><div class="ar">›</div>
+<div class="st"><b>Invoice ada</b><small>Finance Pusat</small></div><div class="ar">›</div>
+<div class="st o"><b>Kurir memungut uang</b><small>mencatat setoran tertunda</small></div><div class="ar">›</div>
+<div class="st g"><b>Finance mengonfirmasi</b><small>baru lunas</small></div></div>
+<ul><li>Kurir atau gudang <u>hanya mencatat</u> uang yang diterima; <b>yang menyatakan lunas hanya Finance</b> setelah uang cocok. Pencatat tidak boleh mengonfirmasi setorannya sendiri.</li>
+<li>Jumlah tidak boleh melebihi sisa tagihan; resi tanpa invoice atau yang sudah lunas ditolak; setoran yang masih menunggu konfirmasi menolak pencatatan baru.</li>
+<li>Bila jumlah yang dikonfirmasi berbeda dari catatan kurir, <b>alasan wajib</b>. Kasir, Kepala gudang, dan Finance melihat daftar COD cabangnya (Kasir hanya baca).</li></ul>
+
+<!-- ================= BAB 10 ================= -->
+<h2><span class="no">10</span>Setelah barang diterima</h2>
+<h3>10.1 Surat Jalan Kembali dan Net 30 (mitra PKS)</h3>
+<div class="flow">
+<div class="st"><b>Barang diterima</b><small>POD lengkap</small></div><div class="ar">›</div>
+<div class="st"><b>Surat Jalan kembali</b><small>diterima Kasir / MV</small></div><div class="ar">›</div>
+<div class="st o"><b>Hitung mundur 30 hari</b><small>dimulai otomatis</small></div><div class="ar">›</div>
+<div class="st"><b>Siap Terbit Invoice</b><small>antrean Finance Pusat</small></div><div class="ar">›</div>
+<div class="st g"><b>Tagih via WhatsApp</b><small>rekening pusat</small></div></div>
+<ul><li>Mulai hitung 30 hari: saat <b>Surat Jalan Kembali terkonfirmasi</b> (diterima Kasir/MV, atau diserahkan ke Finance), atau saat resi <u>tanpa</u> surat jalan kembali selesai diantar. Hanya sekali per resi PKS.</li>
+<li>Kasir mencatat Surat Jalan yang kembali lewat <b>Serah ke Kasir</b> (nama penyerah wajib; resi yang tidak memerlukan surat jalan kembali ditolak; yang sudah tercatat tidak bisa dicatat dua kali).</li>
+<li>Divisi MV melacak Surat Jalan balik dari vendor darat: batas terlambat dihitung sejak barang tiba (bawaan 14 hari, peringatan 7 hari), diterima MV lalu diserahkan ke Finance dengan <b>tanda terima</b>.</li>
+<li>Finance Pusat melihat antrean <b>“Siap terbit invoice”</b> berisi mitra, PIC, nomor surat jalan, jatuh tempo, lalu menerbitkan invoice dan menekan <b>Tagih via WhatsApp</b> (pesan memuat rekening pusat).</li></ul>
+<h3>10.2 Pelunasan dan pembukuan</h3>
+<ul><li>Finance mencatat pembayaran (transfer wajib referensi) atau membatalkan pembayaran yang salah (<code>payment_void</code>). Status tagihan: belum dibayar, dibayar sebagian, lunas, dibatalkan.</li>
+<li>Pengingat tagihan jatuh tempo muncul di <b>Perlu dihubungi</b>; piutang tampil di beranda Kasir, Kepala gudang, dan Pemilik.</li>
+<li><b>Komisi mitra</b> dihitung dari ongkir resi tiap mitra × persentase komisi (diatur Pemilik); bagian yang sudah lunas ditampilkan terpisah.</li>
+<li><b>Tagihan vendor</b>: setelah HPP satu pengiriman darat diisi, nominalnya menjadi utang ke vendor sampai Finance menandai lunas. HPP terkunci setelah dicocokkan Finance.</li>
+<li><b>Laba rugi per resi</b>: pendapatan dikurangi HPP semua leg dan biaya manifest (laporan margin).</li></ul>
+<h3>10.3 Penilaian dan penutup</h3>
+<p>Penerima dapat memberi nilai layanan (bintang). Skor tampil di beranda Kasir dan Pemilik. Resi <b>Sudah diterima</b> tidak bisa diubah lagi; link vendor terkunci; hanya Super Admin yang dapat mengoreksi lewat konsol Koreksi (tercatat di catatan aktivitas).</p>
+
+<!-- ================= BAB 11 ================= -->
+<h2><span class="no">11</span>Semua kondisi khusus</h2>
+<h3>11.1 Kendala pengiriman</h3>
+<p>Kepala gudang, Staf gudang, Admin Depo, kurir, atau sopir melaporkan kendala pada resi: <b>salah sortir, barang rusak/kurang, gagal kirim, retur, atau ditahan</b>. Foto paling banyak 3 (JPEG). Status resi <u>tidak berubah</u>, tetapi selama kendala terbuka <b>resi tidak bisa diantar, diterima, dibatalkan Kasir, diteruskan, atau masuk manifest baru</b>.</p>
+<ul><li>“Gagal kirim” hanya bisa dilaporkan saat barang sedang diantar. Kendala jenis yang sama tidak bisa dilapor dua kali selagi terbuka.</li>
+<li><b>Hanya Kepala gudang gudang terkait yang menyelesaikan</b>, dengan catatan (minimal 3 huruf): <b>dilanjutkan</b>, atau (khusus retur dan gagal kirim) <b>dikembalikan ke pengirim</b> sehingga resi dibatalkan.</li>
+<li>Catatan internal tidak tampil di halaman Lacak pelanggan. Penanda kendala muncul di beranda Kepala gudang dan Pemilik; Kasir membaca daftar kendala cabangnya.</li></ul>
+<h3>11.2 Tabel kondisi dan respons sistem</h3>
+<table><tr><th style="width:27%">Kondisi</th><th>Apa yang terjadi</th><th style="width:22%">Siapa</th></tr>
+<tr><td>Salah ketik data pengirim/alamat</td><td>Diperbaiki lewat <b>Ubah resi</b>; riwayat perubahan tersimpan.</td><td>Kasir</td></tr>
+<tr><td>Salah rute/jumlah/berat</td><td>Batalkan resi, terbitkan resi baru. Invoice lama di-void.</td><td>Kasir</td></tr>
+<tr><td>Pelanggan membatalkan setelah bayar</td><td>Pembatalan ditolak bila sudah ada pembayaran; Pemilik memproses pengembalian dana lebih dulu.</td><td>Kasir, Pemilik</td></tr>
+<tr><td>Resi sudah masuk manifest lalu dibatalkan</td><td>Ditolak di Kasir; Kepala gudang yang menangani (keluarkan dari manifest/segel dibuka).</td><td>Kepala gudang</td></tr>
+<tr><td>Salah timbang setelah invoice</td><td>Ditolak sampai invoice dibatalkan/diterbitkan ulang.</td><td>Finance, gudang</td></tr>
+<tr><td>Batas kredit korporat terlampaui</td><td>Resi baru ditolak: “Minta pelunasan tagihan lebih dulu.”</td><td>Kasir, Finance</td></tr>
+<tr><td>COD ke luar Sulawesi Selatan</td><td>Ditolak; pilih Transfer.</td><td>Kasir</td></tr>
+<tr><td>Manifest udara tanpa SMU atau X-Ray belum Lolos</td><td>Tombol Berangkat ditolak, tidak bisa dilewati.</td><td>Kepala gudang, MV</td></tr>
+<tr><td>Resi belum lunas / biaya manifest kosong saat berangkat</td><td>Muncul peringatan sebelum berangkat.</td><td>Kepala gudang, MV</td></tr>
+<tr><td>Kapal/truk terlambat</td><td>Revisi ETA beralasan; semua resi ikut diperbarui; muncul di Resi terlambat.</td><td>Sopir, Kepala gudang</td></tr>
+<tr><td>Barang kurang saat bongkar</td><td>Catatan selisih wajib; kasus selisih membuat resi terkait tidak boleh diantar sampai ditutup.</td><td>Gudang, Kasir/Kepala gudang</td></tr>
+<tr><td>Barang tidak ada di manifest</td><td>Ditolak saat pindai: dipisah dan dilaporkan.</td><td>Staf gudang</td></tr>
+<tr><td>Barang tiba tetapi tujuan akhir kota lain</td><td>Teruskan (satu nomor) atau buat resi terusan (nomor baru).</td><td>Kasir, Kepala gudang</td></tr>
+<tr><td>Retail belum bayar saat akan diantar</td><td>Gerbang bayar menolak (TERKUNCI) sampai Admin Keuangan Cabang menandai Sudah Bayar.</td><td>Admin Keuangan Cabang</td></tr>
+<tr><td>Gagal antar (penerima tidak ada)</td><td>Kurir lapor kendala “Gagal kirim” → Kepala gudang: lanjutkan antar ulang atau kembalikan ke pengirim.</td><td>Kurir, Kepala gudang</td></tr>
+<tr><td>Barang rusak</td><td>Kendala “Rusak” + foto; dapat berlanjut ke klaim ganti rugi (11.3).</td><td>Gudang, CS, Finance</td></tr>
+<tr><td>Serah terima tidak diterima lama</td><td>Peringatan di dashboard Kepala gudang (&gt; 4 jam) dan Pemilik (&gt; 8 jam).</td><td>Pemilik</td></tr>
+<tr><td>Uang laci beda dari catatan</td><td>Tutup Kas wajib catatan; Finance memberi status Selisih beralasan.</td><td>Kasir, Finance</td></tr>
+<tr><td>Setoran COD berbeda</td><td>Finance wajib mengisi alasan perbedaan jumlah.</td><td>Finance</td></tr>
+<tr><td>Salah kirim ke gudang lain</td><td>Resi di gudang lain ditolak: “bukan tanggung jawab cabang Anda”; kendala salah sortir.</td><td>Gudang</td></tr></table>
+<h3>11.3 Klaim dan keluhan pelanggan</h3>
+<div class="flow">
+<div class="st"><b>Baru</b><small>pelanggan lapor</small></div><div class="ar">›</div>
+<div class="st"><b>Diproses</b><small>CS/Finance</small></div><div class="ar">›</div>
+<div class="st"><b>Menunggu bukti</b><small>pelanggan melengkapi</small></div><div class="ar">›</div>
+<div class="st o"><b>Disetujui</b><small>nilai ditetapkan Finance</small></div><div class="ar">›</div>
+<div class="st g"><b>Dibayar / Selesai</b><small>atau Ditolak</small></div></div>
+<p>CS/Sales hanya <b>mengusulkan</b> nilai ganti rugi; <b>Finance mengelola penuh</b> (menyetujui dengan nilai, menandai dibayar); Pemilik hanya melihat. Setiap perubahan masuk <code>claim_events</code>.</p>
+<h3>11.4 Tindak lanjut pelanggan (“Perlu dihubungi”)</h3>
+<table><tr><th style="width:36%">Jenis</th><th>Tindakan petugas</th></tr>
+<tr><td>Belum dijemput</td><td>Hubungi pengirim, atur jam jemput.</td></tr><tr><td>Belum diantar ke gudang</td><td>Ingatkan pengirim membawa barang.</td></tr>
+<tr><td>Di gudang tujuan, belum diantar</td><td>Hubungi penerima, atur waktu antar.</td></tr><tr><td>Sedang diantar terlalu lama</td><td>Pastikan penerima siap.</td></tr>
+<tr><td>Barang bermasalah</td><td>Kabari penerima soal kendala.</td></tr><tr><td>Tagihan jatuh tempo</td><td>Ingatkan pembayaran. Tombol Chat memakai pesan WhatsApp siap kirim (boleh diubah) dan tombol Telepon.</td></tr></table>
+
+<!-- ================= BAB 12 ================= -->
+<h2><span class="no">12</span>Serah terima, jalur vendor MV, dan peran pendukung</h2>
+<h3>12.1 Aturan serah terima tanggung jawab</h3>
+<div class="flow">
+<div class="st"><b>Pemegang barang</b><small>menekan “Serahkan barang”, pilih penerima</small></div><div class="ar">›</div>
+<div class="st o"><b>Menunggu diterima</b><small>tanggung jawab belum pindah</small></div><div class="ar">›</div>
+<div class="st g"><b>Penerima menekan “Terima”</b><small>baru saat itu pemegang berpindah</small></div></div>
+<ul><li>Hanya pemegang saat ini yang bisa menyerahkan; hanya penerima yang dituju yang bisa menerima; tidak bisa ke diri sendiri; hanya satu serah terima menunggu per resi. Bila pemegang sudah berubah: “Minta serah terima diulang.”</li>
+<li>Halaman Serah memakai satu tombol utama: <b>“Terima barang”</b> atau <b>“Terima semua (n barang)”</b>. Dokumen (Serah ke Kasir) dicatat di bagian bawah.</li></ul>
+<h3>12.2 Jalur Divisi MV (vendor tanpa akun)</h3>
+<div class="flow">
+<div class="st"><b>Alokasi</b><small>MV pilih vendor/armada</small></div><div class="ar">›</div>
+<div class="st"><b>HPP diisi</b><small>otomatis dari rute vendor</small></div><div class="ar">›</div>
+<div class="st"><b>Link vendor</b><small>foto + laporan tanpa login</small></div><div class="ar">›</div>
+<div class="st"><b>Berangkat → Tiba</b><small>ikut manifest/resi</small></div><div class="ar">›</div>
+<div class="st g"><b>SJ balik → Finance</b><small>tanda terima</small></div></div>
+<ul><li>MV (satu cabang) dan MV Master (semua cabang, memverifikasi vendor). HPP per kiriman dipakai untuk <b>moda darat</b>; laut dan udara dibiayai lewat biaya manifest (agar tidak ganda). Resi multi-leg memiliki beberapa alokasi, tiap leg dengan HPP sendiri; laba rugi menjumlahkan semuanya.</li>
+<li>Link vendor dibuat per alokasi (link lama otomatis dicabut), foto JPEG tersimpan tertutup (tidak pernah publik), dan <b>terkunci otomatis</b> begitu resi Sudah diterima atau Dibatalkan.</li></ul>
+<h3>12.3 Peran pendukung yang berjalan paralel</h3>
+<ul><li><b>HRD:</b> absensi QR per cabang, cuti/izin, dokumen berlaku (SIM/KTP/kontrak), shift, rekap. Finance Pusat dapat menginput absensi.</li>
+<li><b>Pemilik:</b> pusat peringatan, proyeksi omzet, perbandingan cabang dan mitra, kepuasan pelanggan, laporan lengkap dan ekspor CSV, peta pantauan.</li>
+<li><b>Super Admin:</b> akun petugas, mitra dan cabang, tarif dan rute, harga publik, konten, koreksi, catatan aktivitas.</li></ul>
+
+<!-- ================= LAMPIRAN ================= -->
+<h2><span class="no">L</span>Lampiran</h2>
+<h3>L.1 Siapa melakukan apa di setiap status</h3>
+<table><tr><th style="width:22%">Tahap / status</th><th>Pelaku utama</th><th>Syarat yang dijaga</th></tr>
+<tr><td>1 Order baru</td><td>Kasir</td><td>Semua isian wajib, aturan COD, batas kredit.</td></tr>
+<tr><td>2 Sudah dijemput</td><td>Kurir</td><td>Pemeriksaan dan foto.</td></tr>
+<tr><td>3 Di gudang asal</td><td>Staf gudang / Admin Depo</td><td>Pemeriksaan dan foto terima.</td></tr>
+<tr><td>4 Sudah ditimbang</td><td>Staf gudang</td><td>Berat/ukuran, serah terima, belum ada invoice; kendaraan melewati.</td></tr>
+<tr><td>5 Sudah dimuat</td><td>Kasir menyusun, Staf gudang memuat (lewat manifest)</td><td>Tujuan dan moda sama, belum di manifest lain, tanpa kendala.</td></tr>
+<tr><td>6 Dalam perjalanan</td><td>Kepala gudang / MV menekan Berangkat; sopir</td><td>Disegel; SMU+X-Ray Lolos (udara).</td></tr>
+<tr><td>7 Tiba di tujuan</td><td>Sopir kontainer</td><td>Pemegang manifest.</td></tr>
+<tr><td>8 Di gudang tujuan</td><td>Staf gudang / Kepala gudang</td><td>Jumlah cocok atau catatan selisih.</td></tr>
+<tr><td>9 Sedang diantar</td><td>Kurir (Kepala gudang)</td><td>Gerbang bayar, tanpa kendala/selisih, serah terima ke kurir.</td></tr>
+<tr><td>10 Sudah diterima</td><td>Kurir / Kepala gudang / link vendor / penutupan Kasir</td><td>Nama penerima + foto + tanda tangan.</td></tr></table>
+<h3>L.2 Yang masih terbuka atau belum tercakup (jujur)</h3>
+<div class="box"><ul>
+<li>Fitur <b>Resi terusan (nomor baru)</b> dan <b>Biaya Lain-Lain</b> baru diuji lewat tes SQL dan pemeriksaan tipe; uji peramban end-to-end khusus keduanya belum ditulis. Tautan ke resi terusan pada halaman resi induk belum ditampilkan.</li>
+<li>Pelacakan publik menampilkan jejak per nomor resi; satu tampilan gabungan induk + terusan belum ada.</li>
+<li>Keputusan yang masih terbuka: unggah bukti bayar oleh pelanggan, distribusi aplikasi (APK), dan pengaktifan poin mitra.</li>
+<li>Pembayaran hanya transfer atau tunai (tanpa payment gateway); WhatsApp dikirim manual; tanpa mode offline penuh; verifikasi dua langkah ditunda.</li>
+<li>Rute antar otomatis per zona belum ada (Dispatcher baru memberi label zona).</li></ul></div>
+<h3>L.3 Istilah singkat</h3>
+<table><tr><th style="width:22%">Istilah</th><th>Arti</th></tr>
+<tr><td>Koli</td><td>Satu buah barang dalam resi, punya barcode sendiri.</td></tr><tr><td>Dooring</td><td>Mengantar barang sampai ke alamat penerima.</td></tr>
+<tr><td>Manifest</td><td>Daftar muatan satu kontainer/truk/pesawat antar kota.</td></tr><tr><td>HPP</td><td>Harga pokok pengiriman (biaya ke vendor/armada).</td></tr>
+<tr><td>PKS</td><td>Perjanjian kerja sama mitra; penagihan lewat invoice Finance Pusat, jatuh tempo 30 hari dari Surat Jalan kembali.</td></tr>
+<tr><td>POD</td><td>Proof of delivery: bukti terima (foto, tanda tangan, nama penerima).</td></tr>
+<tr><td>SMU/AWB</td><td>Nomor surat muatan udara.</td></tr><tr><td>BA Bongkar</td><td>Berita Acara Bongkar, dokumen hasil hitung barang di gudang tujuan.</td></tr></table>
+<div class="foot">Kamil Logistik Express · Laporan alur kerja lengkap · disusun dari fungsi database produksi dan kode aplikasi per 7 Desember 2026.</div>
+</body></html>
