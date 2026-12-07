@@ -35,9 +35,10 @@ END $$;
 -- udara hanya per kg
 RESET ROLE;
 UPDATE shipments SET mode = 'UDARA' WHERE id = current_setting('t.bs2')::uuid;
-SELECT t.as_user('00000000-0000-0000-0000-000000000002');
+SELECT t.as_user(current_setting('t.fin1')::uuid);
 SELECT t.fails($$select public.invoice_issue(current_setting('t.bs2')::uuid, 'M3', 1, 900000)$$, 'udara ditagih per kg');
 DO $$ BEGIN ASSERT (public.invoice_issue(current_setting('t.bs2')::uuid, 'KG', 40, 3000)->>'total')::bigint = 120000, 'udara per kg boleh'; END $$;
+SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 DO $$ BEGIN ASSERT (public.staff_get_shipment(current_setting('t.bs1')::uuid)->>'companyBasis') = 'M3', 'detail resi memuat basis akun'; END $$;
 RESET ROLE;
 SELECT 'basis_tagih OK' AS hasil;

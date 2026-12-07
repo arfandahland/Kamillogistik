@@ -19,7 +19,7 @@ type Detail = InvoiceView & { id: string; token: string; shipmentId: string; sen
 
 export default async function TagihanDetail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ ok?: string; e?: string }> }) {
   const { id } = await params; const sp = await searchParams;
-  const me = await requireRole(["SUPER_ADMIN", "OWNER", "MITRA_POS", "FINANCE"]);
+  const me = await requireRole(["SUPER_ADMIN", "OWNER", "FINANCE"]);
   const r = await staffRpc<Detail>("invoice_detail", { p_id: id });
   if (r.error || !r.data) return <main className="wrap section stack"><BackLink href="/app/tagihan" /><div className="err">{r.error ?? "Tagihan tidak ditemukan."}</div></main>;
   const inv = r.data;
@@ -67,7 +67,7 @@ export default async function TagihanDetail({ params, searchParams }: { params: 
               <h2 className="cardh">Skema penagihan</h2>
               <p style={{ margin: 0 }}><b>{SKEMA_NAMA[inv.billingRule] ?? inv.billingRule}</b></p>
               <p className="hint">Jatuh tempo: {teksJatuhTempo(inv)}.{inv.hardcopyAt ? ` Hard copy diterima ${tanggal(inv.hardcopyAt)}.` : " Hard copy invoice belum dicatat diterima customer."}</p>
-              {["FINANCE", "SUPER_ADMIN", "MITRA_POS"].includes(me.role) && !inv.hardcopyAt && inv.status !== "PAID" && (
+              {["FINANCE", "SUPER_ADMIN"].includes(me.role) && !inv.hardcopyAt && inv.status !== "PAID" && (
                 <form action={hardcopyDiterima} className="rbf">
                   <input type="hidden" name="id" value={inv.id} />
                   <label className="f" htmlFor="tgl-hc">Tanggal hard copy diterima customer</label>

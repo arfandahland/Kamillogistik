@@ -20,12 +20,14 @@ export type Me = { userId?: string; name: string; role: string; branchName: stri
 export default function StaffShell({ me, pending, children, forceFull }: { me: Me; pending: number; children: React.ReactNode; forceFull?: boolean }) {
   const owner = OWNER_VIEW.includes(me.role);
   const pantau = me.role === "OWNER"; // hanya memantau: menu pengelolaan disembunyikan
-  const finance = owner || me.role === "MITRA_POS";
+  const finance = owner || me.role === "MITRA_POS" || me.role === "FINANCE_CABANG";
   // Menu bawah di HP: tombol kerja utama + satu tombol per kelompok fitur. Menu samping di komputer: bagian bertajuk per kelompok.
   const lurus: Tab[] = me.role === "HRD"
     ? [{ href: "/app/lamaran", label: "Rekrutmen", icon: "users", also: ["/app/rekrutmen"] }, { href: "/app/karyawan", label: "Absensi", icon: "clock", also: ["/app/absen/qr", "/app/karyawan/cabang"] }, { href: "/app/pegawai", label: "Pegawai", icon: "user" }]
     : me.role === "FINANCE"
     ? PILAR_FINANCE.map((p) => ({ href: p.tabs[0]!.href, label: p.label, icon: p.icon, also: p.tabs.map((x) => x.href) }))
+    : me.role === "FINANCE_CABANG"
+    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/bayar-tujuan", label: "Bayar tujuan", icon: "check" }, { href: "/app/kas", label: "Kas", icon: "lock" }]
     : me.role === "DISPATCHER"
     ? [{ href: "/app/armada", label: "Armada", icon: "truck" }, { href: "/app/jemput", label: "Jemput", icon: "box" }]
     : me.role === "DEPO"
@@ -46,7 +48,7 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
         ...(["MITRA_POS", "HUB_MANAGER", "WAREHOUSE", "DRIVER"].includes(me.role) ? [{ href: "/app/arus", label: "Arus", icon: "ship" }] : []),
         ...(["MITRA_POS", "HUB_MANAGER", "WAREHOUSE", "CONTAINER_DRIVER"].includes(me.role) ? [{ href: "/app/manifest", label: "Manifest", icon: "layers" }] : []),
         { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true },
-        ...(me.role === "MITRA_POS" ? [{ href: "/app/tagihan", label: "Tagihan", icon: "file" }] : [{ href: "/app/serah", label: "Serah", icon: "swap", badge: pending }]),
+        { href: "/app/serah", label: "Serah", icon: "swap", badge: pending },
       ];
   const klaim = lurus.flatMap((t) => [t.href, ...(t.also ?? [])]);
   // Menu bawah maksimal 7 tombol supaya muat di HP tanpa digeser. Bila lebih, tombol kerja dibatasi 6 dan sisanya dilipat jadi satu tombol "Pusat".

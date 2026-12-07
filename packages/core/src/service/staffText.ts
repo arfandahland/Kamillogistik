@@ -5,7 +5,8 @@ export const ROLE_LABEL: Record<string, string> = {
   SUPER_ADMIN: "Super Admin",
   OWNER: "Pemilik (pantau)",
   HRD: "HRD (kepegawaian dan rekrutmen)",
-  FINANCE: "Finance",
+  FINANCE: "Finance Pusat",
+  FINANCE_CABANG: "Admin Keuangan Cabang",
   CS_SALES: "CS dan Sales",
   KONTEN: "Admin konten website",
   HUB_MANAGER: "Kepala gudang",
@@ -92,17 +93,18 @@ export const CAN_PRINT_LABEL = ["MITRA_POS"];
 export const OWNER_ROLE = "SUPER_ADMIN";
 /** Tampilan pantauan pemilik: Super Admin (kendali penuh) dan Owner (hanya memantau). */
 export const OWNER_VIEW: readonly string[] = ["SUPER_ADMIN", "OWNER"];
-export const SEES_MONEY = ["SUPER_ADMIN", "OWNER", "HUB_MANAGER", "MITRA_POS", "FINANCE"];
+export const SEES_MONEY = ["SUPER_ADMIN", "OWNER", "HUB_MANAGER", "MITRA_POS", "FINANCE", "FINANCE_CABANG"];
 
 /** Peran yang bisa dipilih saat Pemilik membuat akun baru. Tiga yang terakhir tidak terikat cabang. */
 /** Peran untuk akun baru. Sopir (CONTAINER_DRIVER) tidak dibuat lagi: nama sopir dan vendor dicatat sebagai teks pada manifest. */
-export const PERAN_BARU = ["DRIVER", "WAREHOUSE", "MITRA_POS", "DEPO", "DISPATCHER", "HUB_MANAGER", "HRD", "KONTEN", "FINANCE", "CS_SALES", "MV", "MV_MASTER", "OWNER", "SUPER_ADMIN"] as const;
+export const PERAN_BARU = ["DRIVER", "WAREHOUSE", "MITRA_POS", "DEPO", "DISPATCHER", "HUB_MANAGER", "HRD", "KONTEN", "FINANCE", "FINANCE_CABANG", "CS_SALES", "MV", "MV_MASTER", "OWNER", "SUPER_ADMIN"] as const;
 export const PERAN_TANPA_CABANG = ["HRD", "KONTEN", "FINANCE", "MV_MASTER", "OWNER", "SUPER_ADMIN"] as const;
 export const PERAN_KETERANGAN: Record<string, string> = {
   DEPO: "Validasi fisik di kontainer, manifest, pelabuhan, dan depo: catat barang akan tiba, barang siap muat, dan barang langsung ke depo (diteruskan ke Kasir), serta mencatat selisih muatan. Tidak membuat resi dan tidak melihat tagihan atau keuangan.",
   DISPATCHER: "Koordinator kurir dan armada: jadwal jemput, pembagian tugas per zona, pantau kurir bebas atau bertugas, dan pastikan tidak ada jemputan terlewat. Tidak membuat resi dan tidak menyentuh uang.",
   HRD: "Kepegawaian (dokumen, shift, absensi, cuti, rekap) dan Lamaran kerja. Tidak melihat resi maupun keuangan.",
-  FINANCE: "Kas, tagihan, setoran, pengeluaran, klaim ganti rugi (verifikasi, setujui, bayar), dan laporan keuangan seluruh cabang. Tidak menjalankan langkah resi.",
+  FINANCE_CABANG: "Memastikan pembayaran barang di cabang tujuan: tandai Sudah Bayar sebelum barang diserahkan ke penerima, dan tutup kas cabang. Tidak menerbitkan invoice dan tidak menjalankan langkah resi.",
+  FINANCE: "Satu-satunya yang menerbitkan invoice (dari data resi Kasir cabang dan Surat Jalan Kembali), menagih mitra PKS, mencocokkan tutup kas cabang, kas, setoran, pengeluaran, klaim ganti rugi, dan laporan keuangan seluruh cabang. Tidak menjalankan langkah resi. Kas, tagihan, setoran, pengeluaran, klaim ganti rugi (verifikasi, setujui, bayar), dan laporan keuangan seluruh cabang. Tidak menjalankan langkah resi.",
   CS_SALES: "Memantau resi cabang, tindak lanjut, pesanan jemput, dan mengusulkan ganti rugi klaim. Tidak membuat resi dan tidak melihat uang.",
   KONTEN: "Hanya mengelola foto dan testimoni di website.",
   MV: "Mengelola vendor, alokasi, HPP, SJ balik, dan dokumen pengiriman cabangnya. Melihat penjualan semua cabang, hanya baca.",

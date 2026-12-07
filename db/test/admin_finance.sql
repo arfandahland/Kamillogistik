@@ -11,7 +11,12 @@ SELECT t.as_anon();
 SELECT t.fails($$select public.record_payment(gen_random_uuid(), 'TUNAI', 1000)$$, 'permission denied');
 
 -- ---------- Pembayaran sebagian, lalu lunas ----------
-SELECT t.as_user('00000000-0000-0000-0000-000000000002');   -- kasir mitra
+SELECT t.as_user('00000000-0000-0000-0000-000000000001');
+DO $$ BEGIN PERFORM set_config('t.finadm', (public.owner_create_staff('fin.admfin@uji.id','Finance Adm','FINANCE',NULL,'Sandi1234'))->>'userId', false); END $$;
+SELECT t.as_user('00000000-0000-0000-0000-000000000002');   -- kasir mitra: tidak boleh mencatat pembayaran invoice atau melihat tagihan
+SELECT t.fails($$select public.staff_list_invoices()$$, 'izin');
+SELECT t.fails($$select public.record_payment(gen_random_uuid(), 'TUNAI', 1000)$$, 'izin');
+SELECT t.as_user(current_setting('t.finadm')::uuid);   -- Finance Pusat
 DO $$ DECLARE inv uuid; r jsonb; BEGIN
   SELECT (public.staff_list_invoices()->0->>'id')::uuid INTO inv;
   PERFORM set_config('t.inv', inv::text, false);

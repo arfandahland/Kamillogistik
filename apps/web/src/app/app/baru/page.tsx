@@ -1,3 +1,4 @@
+import PengirimLangganan from "@/components/PengirimLangganan";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { CAN_CREATE_ORDER } from "@kamil/core";
@@ -68,16 +69,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
             <section className="card rbsek" id="b2">
               <h2 className="tbjudul"><span className="tbno">2</span> Pengirim</h2>
               <PelangganField perusahaan={perusahaan} />
-              <div className="rbrow r23">
-                <div className="rbf">
-                  <label className="f" htmlFor="pengirim">Nama pengirim</label>
-                  <input id="pengirim" name="pengirim" required autoComplete="off" defaultValue={pj?.name ?? ""} />
-                </div>
-                <div className="rbf">
-                  <label className="f" htmlFor="hp_pengirim">Nomor WhatsApp pengirim</label>
-                  <input id="hp_pengirim" name="hp_pengirim" inputMode="tel" placeholder="Contoh: 0812 3456 7890" required autoComplete="tel" defaultValue={pj?.phone ?? ""} />
-                </div>
-              </div>
+              <PengirimLangganan nama={pj?.name ?? ""} hp={pj?.phone ?? ""} />
               <p className="hint">Wajib diisi dan benar. Dipakai untuk kabar jemput dan tagihan lewat WhatsApp.</p>
             </section>
           </div>

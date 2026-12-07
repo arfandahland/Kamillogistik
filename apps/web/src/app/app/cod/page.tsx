@@ -12,7 +12,7 @@ type Row = { id: string; shipmentId: string; resiNo: string; invoiceNo: string; 
 const ST: Record<string, string> = { MENUNGGU: "Menunggu konfirmasi", DITERIMA: "Diterima", DITOLAK: "Ditolak" };
 
 export default async function Cod({ searchParams }: { searchParams: Promise<{ s?: string; e?: string; ok?: string }> }) {
-  const me = await requireRole(["SUPER_ADMIN", "OWNER", "FINANCE", "HUB_MANAGER", "DRIVER", "WAREHOUSE"]);
+  const me = await requireRole(["SUPER_ADMIN", "OWNER", "FINANCE", "HUB_MANAGER", "DRIVER", "WAREHOUSE", "MITRA_POS"]);
   const sp = await searchParams;
   const status = ["MENUNGGU", "DITERIMA", "DITOLAK"].includes(sp.s ?? "") ? sp.s! : "MENUNGGU";
   const r = await staffRpc<Row[]>("cod_list", { p_status: status });

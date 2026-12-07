@@ -20,6 +20,15 @@ CREATE FUNCTION t.inspect(sid uuid, stg text) RETURNS void LANGUAGE sql SECURITY
     VALUES (sid, stg, 'barang uji', 'KARDUS', ARRAY['BAIK'], auth.uid()) RETURNING id)
   INSERT INTO public.inspection_photos(inspection_id, n, data) SELECT id, 1, 'data:image/jpeg;base64,AAAA' FROM i;
 $f$;
+-- Pembantu uji: terbitkan invoice sebagai Finance Pusat (invoice hanya boleh Finance; akun dibuat di bagian "Gudang menerima, menimbang, invoice").
+CREATE FUNCTION t.fin_issue(sid uuid, unit text, qty numeric, price bigint) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER AS $f$
+DECLARE old text := current_setting('request.jwt.claim.sub', true); r jsonb;
+BEGIN
+  PERFORM set_config('request.jwt.claim.sub', (SELECT v FROM t.state WHERE k = 'finpusat'), true);
+  r := public.invoice_issue(sid, unit, qty, price);
+  PERFORM set_config('request.jwt.claim.sub', coalesce(old, ''), true);
+  RETURN r;
+END $f$;
 GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA t TO PUBLIC;
 CREATE TABLE t.state (k text PRIMARY KEY, v text);
 GRANT ALL ON t.state TO PUBLIC;
@@ -118,7 +127,11 @@ DO $$ DECLARE m jsonb; BEGIN
     '[{"weightKg":5,"lCm":80,"wCm":50,"hCm":50},{"weightKg":3}]');
   ASSERT (m->>'weighed')::boolean AND (m->>'totalKg')::numeric = 8 AND (m->>'volumeKg')::numeric = 50, 'data timbang: ' || m::text;
 END $$;
-SELECT t.as_user('00000000-0000-0000-0000-000000000002');   -- kasir menerbitkan invoice dengan harga manual
+SELECT t.as_user('00000000-0000-0000-0000-000000000001');
+DO $$ BEGIN INSERT INTO t.state VALUES ('finpusat', (public.owner_create_staff('finpusat@x.id','Finance Pusat Alur','FINANCE',NULL,'Sandi1234'))->>'userId'); END $$;
+SELECT t.as_user('00000000-0000-0000-0000-000000000002');
+SELECT t.fails($$select public.invoice_issue((select v::uuid from t.state where k='sid'), 'KG', 50, 2500)$$, 'izin');   -- kasir TIDAK boleh menerbitkan invoice
+SELECT t.as_user((SELECT v::uuid FROM t.state WHERE k='finpusat'));   -- hanya Finance Pusat yang menerbitkan invoice dengan harga manual
 DO $$ DECLARE m jsonb; BEGIN
   m := public.invoice_issue((SELECT v::uuid FROM t.state WHERE k='sid'), 'KG', 50, 2500);
   ASSERT (m->>'total')::bigint = 125000, 'total invoice 125000, dapat ' || (m->>'total');
@@ -168,8 +181,8 @@ END $$;
 -- ---------- Audit & log permanen ----------
 RESET ROLE;
 DO $$ BEGIN
-  ASSERT (SELECT count(*) FROM audit_logs) = 8, 'tepat 8 tindakan diaudit (duplikat tidak dicatat ganda)';
-  ASSERT (SELECT count(DISTINCT action) FROM audit_logs) = 7, 'beragam aksi tercatat';
+  ASSERT (SELECT count(*) FROM audit_logs) = 9, 'tepat 9 tindakan diaudit (duplikat tidak dicatat ganda)';
+  ASSERT (SELECT count(DISTINCT action) FROM audit_logs) = 8, 'beragam aksi tercatat';
 END $$;
 SELECT t.fails($$delete from tracking_logs$$, 'append-only');
 SELECT t.fails($$update audit_logs set action='x'$$, 'append-only');

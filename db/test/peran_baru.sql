@@ -80,9 +80,9 @@ DO $$ BEGIN
 END $$;
 SELECT t.as_user(current_setting('t.cs')::uuid);
 SELECT t.fails($$select public.claim_propose(current_setting('t.claim')::uuid, 'DIPROSES', 1, 'x')$$, 'sudah diputuskan');
--- Peran lama tidak terpengaruh: kasir tetap melihat tagihan cabangnya dan tidak melihat klaim
+-- Kasir tidak lagi melihat daftar invoice (invoice hanya Finance Pusat) dan tidak melihat klaim
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
-DO $$ BEGIN ASSERT public.staff_list_invoices(NULL, NULL, 10) IS NOT NULL, 'kasir tetap bisa'; END $$;
+SELECT t.fails($$select public.staff_list_invoices(NULL, NULL, 10)$$, 'izin');
 SELECT t.fails($$select public.staff_claims()$$, 'izin');
 SELECT 'peran_baru OK' AS hasil;
 

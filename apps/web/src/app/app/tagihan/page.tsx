@@ -1,4 +1,4 @@
-import { teksJatuhTempo, teksPengingat } from "@/lib/tagih";
+import { teksJatuhTempo, teksPengingat, teksTagihPks, type Rekening } from "@/lib/tagih";
 import { waNumber } from "@/lib/publicRpc";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -13,7 +13,7 @@ import BackLink from "@/components/BackLink";
 
 export const metadata: Metadata = { title: "Daftar Tagihan" };
 
-type Row = { senderPhone?: string | null; token?: string; id: string; invoiceNo: string; resiNo: string; customer: string; total: number; paid: number; outstanding: number; dueDate: string | null; billingRule?: string | null; tempoDays?: number | null; hardcopyAt?: string | null; status: string };
+type Row = { mitra?: string | null; pic?: string | null; hpPic?: string | null; sjNo?: string | null; senderPhone?: string | null; token?: string; id: string; invoiceNo: string; resiNo: string; customer: string; total: number; paid: number; outstanding: number; dueDate: string | null; billingRule?: string | null; tempoDays?: number | null; hardcopyAt?: string | null; status: string };
 const TABS = [
   { k: "belum", t: "Belum dibayar" }, { k: "telat", t: "Lewat tempo" }, { k: "lunas", t: "Lunas" }, { k: "semua", t: "Semua" },
 ] as const;
@@ -22,10 +22,10 @@ const LABEL: Record<string, { t: string; cls: string }> = {
 };
 
 export default async function Tagihan({ searchParams }: { searchParams: Promise<{ s?: string; q?: string; hal?: string }> }) {
-  await requireRole(["SUPER_ADMIN","OWNER","MITRA_POS","FINANCE"]);
+  await requireRole(["SUPER_ADMIN","OWNER","FINANCE"]);
   const sp = await searchParams;
   const tab = TABS.find((t) => t.k === sp.s)?.k ?? "belum", q = (sp.q ?? "").trim();
-  const r = await staffRpc<Row[]>("staff_list_invoices", { p_q: q || null, p_limit: 200 });
+  const [r, rek] = await Promise.all([staffRpc<Row[]>("staff_list_invoices", { p_q: q || null, p_limit: 200 }), staffRpc<Rekening[]>("finance_rekening")]);
   const all = r.data ?? [];
   const rows = all.filter((x) => tab === "semua" ? true : tab === "lunas" ? x.status === "PAID" : tab === "telat" ? x.status === "OVERDUE" : x.status !== "PAID");
   const pg = halamanDari(rows, sp.hal);
@@ -34,6 +34,11 @@ export default async function Tagihan({ searchParams }: { searchParams: Promise<
   const belumN = all.filter((x) => x.status !== "PAID").length;
   const lunasN = all.filter((x) => x.status === "PAID").length;
   const totalBelum = all.filter((x) => x.status !== "PAID").reduce((x, r2) => x + r2.outstanding, 0);
+  const tagihPks = (x: Row) => {
+    const hp = waNumber(x.hpPic ?? null);
+    if (!x.mitra || !hp || x.status === "PAID" || x.outstanding <= 0) return null;
+    return `https://wa.me/${hp}?text=${encodeURIComponent(teksTagihPks({ mitra: x.mitra, pic: x.pic, invoiceNo: x.invoiceNo, resiNo: x.resiNo, sjNo: x.sjNo, outstanding: x.outstanding, dueDate: x.dueDate }, rupiah, rek.data ?? [], x.token ? `${process.env.SITE_URL ?? ""}/invoice/${x.token}` : undefined))}`;
+  };
   const ingat = (x: Row) => {
     const hp = waNumber(x.senderPhone ?? null);
     if (!hp || x.status === "PAID" || x.outstanding <= 0 || !x.token) return null;
@@ -68,7 +73,8 @@ export default async function Tagihan({ searchParams }: { searchParams: Promise<
                 <small><b>{rupiah(x.outstanding)}</b>{x.paid > 0 ? ` sisa dari ${rupiah(x.total)}` : " belum dibayar"}</small>
               </span>
             </Link>
-            {ingat(x) && <a className="btn ghost kecil" href={ingat(x)!} target="_blank" rel="noopener"><Icon name="clock" size={18} /> Ingatkan lewat WhatsApp</a>}
+            {tagihPks(x) && <a className="btn green kecil" href={tagihPks(x)!} target="_blank" rel="noopener"><Icon name="chat" size={18} /> Tagih via WhatsApp</a>}
+            {!x.mitra && ingat(x) && <a className="btn ghost kecil" href={ingat(x)!} target="_blank" rel="noopener"><Icon name="clock" size={18} /> Ingatkan lewat WhatsApp</a>}
             </div>
           );
         })}</div>

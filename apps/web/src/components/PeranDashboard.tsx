@@ -86,38 +86,36 @@ export function OwnerInsights({ d }: { d: OwnerInsight }) {
 
 /* ================= KASIR ================= */
 export type KasirData = {
-  cabang: string; hariIni: { resi: number; omzet: number; tunai: number; transfer: number; dijemput: number };
-  bulanIni: { resi: number; omzet: number; komisi: number }; piutang: { total: number; lembar: number; lewat: number };
-  perluTimbang: { id: string; resiNo: string; pengirim: string; status: AnyStatus }[]; pelangganLangganan: { nama: string; hp: string | null; resi: number }[];
-  tren: { d: string; n: number }[]; jemputBaru: number; rating: { rata: number | null; jumlah: number };
+  cabang: string; hariIni: { resi: number; tunai: number; transfer: number; dijemput: number };
+  belumTutup: { jumlah: number; tunai: number; transfer: number };
+  perluTimbang: { id: string; resiNo: string; pengirim: string; status: AnyStatus }[];
+  sjMenunggu: number; jemputBaru: number; jemputTerlewat: number;
 };
 export function KasirDash({ d }: { d: KasirData }) {
   const total = d.hariIni.tunai + d.hariIni.transfer;
-  const ringkas = `*Setoran kas ${d.cabang}*\n• Resi dibuat: ${d.hariIni.resi}\n• Tagihan hari ini: ${rupiah(d.hariIni.omzet)}\n• Diterima tunai: ${rupiah(d.hariIni.tunai)}\n• Diterima transfer: ${rupiah(d.hariIni.transfer)}\n• Total uang masuk: ${rupiah(total)}\n• Piutang belum lunas: ${rupiah(d.piutang.total)} (${d.piutang.lembar} tagihan)`;
+  const ringkas = `*Setoran kas ${d.cabang}*\n• Resi dibuat: ${d.hariIni.resi}\n• Diterima tunai: ${rupiah(d.hariIni.tunai)}\n• Diterima transfer: ${rupiah(d.hariIni.transfer)}\n• Total uang masuk: ${rupiah(total)}`;
   return (
     <section className="hub stack wrap" aria-label="Dashboard kasir">
       <h1 className="sr-only">Dashboard kasir {d.cabang}</h1>
       <StatRow items={[
         { ikon: "box", n: d.hariIni.resi, label: "Resi dibuat hari ini" },
-        { ikon: "file", n: rupiah(d.hariIni.omzet).replace("Rp", ""), label: "Tagihan hari ini (Rp)" },
         { ikon: "cash", n: rupiah(total).replace("Rp", ""), label: "Uang masuk hari ini (Rp)" },
-        { ikon: "truck", n: d.jemputBaru, label: "Pesanan jemput baru", sub: d.jemputBaru ? "Ketuk untuk memproses" : "Belum ada", href: "/app/jemput", warm: d.jemputBaru > 0 },
+        { ikon: "lock", n: d.belumTutup.jumlah, label: "Pembayaran belum ditutup", sub: d.belumTutup.jumlah ? "Ketuk untuk tutup kas" : "Kas sudah rapi", href: "/app/kas", warm: d.belumTutup.jumlah > 0 },
+        { ikon: "truck", n: d.jemputBaru, label: "Pesanan jemput baru", sub: d.jemputTerlewat ? `${d.jemputTerlewat} terlewat` : d.jemputBaru ? "Ketuk untuk memproses" : "Belum ada", href: "/app/jemput", warm: d.jemputBaru > 0 || d.jemputTerlewat > 0 },
       ]} />
       <div className="hubgrid">
         <Kartu ikon="box" judul="Menunggu gudang menimbang" flag={d.perluTimbang.length > 0} aksi={<span className="pill">{d.perluTimbang.length}</span>}>
           {d.perluTimbang.length === 0 ? <Kosong t="Semua resi sudah diproses." /> : <Potong tag="ul" kelas="rows" batas={3} items={d.perluTimbang.map((r) => <li key={r.id}><Link href={`/app/resi/${r.id}`}><b>{r.resiNo}</b><small>{STATUS_LABEL[r.status] ?? r.status} · {r.pengirim}</small></Link></li>)} />}
         </Kartu>
-        <Kartu ikon="cash" judul="Kas hari ini">
-          <dl className="infogrid"><div><dt>Tunai</dt><dd>{rupiah(d.hariIni.tunai)}</dd></div><div><dt>Transfer</dt><dd>{rupiah(d.hariIni.transfer)}</dd></div></dl>
-          <a className="btn" href={waLink(ringkas)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Kirim setoran ke Pemilik</a>
+        <Kartu ikon="cash" judul="Kas belum ditutup">
+          <dl className="infogrid"><div><dt>Tunai</dt><dd>{rupiah(d.belumTutup.tunai)}</dd></div><div><dt>Transfer</dt><dd>{rupiah(d.belumTutup.transfer)}</dd></div></dl>
+          <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
+            <Link className="btn" href="/app/kas"><Icon name="lock" size={20} /> Tutup kas</Link>
+            <a className="btn ghost" href={waLink(ringkas)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Kirim ringkasan</a>
+          </div>
         </Kartu>
-        <Kartu ikon="users" judul="Pelanggan langganan (60 hari)" lipat>
-          {d.pelangganLangganan.length === 0 ? <Kosong t="Belum ada pelanggan yang kirim 2 kali atau lebih dalam 60 hari." /> : <><HBars items={d.pelangganLangganan.slice(0, 5).map((p) => ({ label: p.nama, value: p.resi, note: `${p.resi} resi` }))} satuan="resi" empty="Belum ada." /></>}
-          {d.pelangganLangganan.length === 0 ? null : <Potong tag="ul" kelas="rows" batas={5} items={d.pelangganLangganan.map((p) => { const w = waNumber(p.hp); return <li key={p.nama}><span><b>{p.nama}</b><small>{p.resi} resi · {hpTampil(p.hp)}</small></span>{w && <a className="mini" href={`https://wa.me/${w}?text=${encodeURIComponent(`Halo ${p.nama.split(" ")[0]}, terima kasih sudah langganan kirim barang di Kamil Logistik. Ada kiriman baru yang bisa kami bantu?`)}`} target="_blank" rel="noopener noreferrer" aria-label={`Chat ${p.nama}`}><Icon name="chat" size={16} /></a>}</li>; })} />}
-        </Kartu>
-        <Kartu ikon="chart" judul="Bulan ini" lipat>
-          <dl className="infogrid ringkas"><div><dt>Resi dibuat</dt><dd>{d.bulanIni.resi}</dd></div><div><dt>Tagihan</dt><dd>{rupiah(d.bulanIni.omzet)}</dd></div><div><dt>Komisi terhitung</dt><dd>{rupiah(d.bulanIni.komisi)}</dd></div><div><dt>Kepuasan pelanggan</dt><dd>{d.rating.jumlah && d.rating.rata ? `${String(d.rating.rata).replace(".", ",")}/5` : "belum ada"}<small>{d.rating.jumlah} penilaian</small></dd></div></dl>
-          <div className="sparkbox"><Spark values={d.tren.map((t) => t.n)} color="var(--teal)" /></div>
+        <Kartu ikon="file" judul="Surat jalan menunggu" flag={d.sjMenunggu > 0} aksi={<span className="pill">{d.sjMenunggu}</span>}>
+          {d.sjMenunggu === 0 ? <Kosong t="Tidak ada surat jalan kembali yang ditunggu." /> : <><p className="muted small" style={{ margin: 0 }}>{d.sjMenunggu} resi sudah diterima penerima, surat jalan bertanda tangannya belum Anda terima.</p><Link className="btn ghost" href="/app/serah">Catat surat jalan diterima</Link></>}
         </Kartu>
       </div>
     </section>

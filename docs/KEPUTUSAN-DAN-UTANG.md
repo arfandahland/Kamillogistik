@@ -6,6 +6,13 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 
 | Topik | Keputusan | Sejak |
 |---|---|---|
+| Invoice hanya diterbitkan Finance Pusat | (peran FINANCE, tanpa cabang). Kasir hanya menerbitkan resi, mencatat pembayaran di loket (`kasir_catat_bayar`), dan mengirim data; Kasir tidak punya halaman Tagihan. Dasar invoice: data transaksi Kasir cabang + Surat Jalan Kembali (PKS). (Migrasi 103) | Des 2026 |
+| Cabang operasional aktif: Jakarta (pusat), Makassar, Surabaya. | HUB BPN dan MRW dinonaktifkan bila belum dipakai. Titik MITRA tujuan (~90) sengaja tetap aktif sebagai tujuan kiriman. | Des 2026 |
+| Admin Keuangan Cabang | (peran baru FINANCE_CABANG, terikat cabang): hanya memvalidasi status bayar di cabang tujuan (`/app/bayar-tujuan`) dan menutup/melihat kas. Tidak menerbitkan invoice. | Des 2026 |
+| Gerbang bayar di cabang tujuan | barang non-PKS dan bukan COD terkunci saat akan diantar (OUT_FOR_DELIVERY, tautan vendor) sampai Admin Keuangan Cabang menandai Sudah Bayar atau invoice lunas. Pesan galat memuat kata "terkunci". | Des 2026 |
+| PKS Net 30 | hitung mundur 30 hari mulai saat Surat Jalan Kembali terkonfirmasi (diterima Kasir/MV/diserahkan ke Finance) atau saat barang diterima bila tanpa SJ. Tabel `pks_billing`; antrean "Siap terbit invoice" di Finance Pusat (`pks_antrean`); tombol Tagih via WhatsApp memakai rekening pusat (`finance_rekening`). Tempo bawaan 30 hari menggantikan `top_days` perusahaan. (Migrasi 104) | Des 2026 |
+| Tutup Kas | per shift/hari di setiap cabang (`cash_closings`), terkunci sebelum dicocokkan Finance Pusat (status TERKUNCI → DICOCOKKAN / SELISIH). **Serah ke Kasir** berlaku untuk paket dan dokumen termasuk Surat Jalan Kembali (`doc_handovers`). (Migrasi 105) | Des 2026 |
+| Kendaraan dan alat berat melewati timbang | langsung SORTED_INVOICED ke stok Manajer Gudang (audit `lewati_timbang`). (Migrasi 106) | Des 2026 |
 | Harga resi | Kasir bebas menentukan harga tiap resi karena kondisi lapangan tiap cabang berbeda. Master tarif hanya usulan awal. | Des 2026 (ditegaskan) |
 | Daftar harga publik | Hanya estimasi di kalkulator ongkir pelanggan, bukan janji harga. Disimpan di database, diatur Super Admin. Daftar harga per kota tidak lagi ditampilkan di halaman Hitung ongkir (agar fokus pada kalkulator). | Des 2026 |
 | Dua sumber harga | Master Kasir (`routes_services`) dan harga publik (`price_list`) sengaja terpisah dan boleh berbeda. Disamakan sekali pada 1 Des 2026; setelah itu tidak otomatis. | Des 2026 |
@@ -32,6 +39,7 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Sedang | E2E sangat lambat (±80 menit) | Pecah jadi tes cepat untuk tiap push dan tes penuh untuk rilis. |
 | Sedang | Nama rute master Kasir salah eja | Contoh: Monokwari, Bolaemo, Pare-Pare, Pangkajene, Toli Toli, Bau Bau, "Mangondow …", "Kabupaten Gorontalo". Harganya sudah disamakan lewat alias, namanya belum diperbaiki. Rute Makassar → Jakarta belum cocok dengan Excel (Excel membedakan lima wilayah Jakarta). |
 | Sedang | Pembagian rute antar per zona | Dispatcher baru bisa memberi label zona pada jemput; rute antar otomatis per zona belum ada. |
+| Tinggi | `e2e/flow.cjs` (E2E penuh) belum disesuaikan | Masih memakai invoice oleh Kasir (`invoiceKasir`), kini ditolak. Perlu diganti ke akun Finance Pusat. Yang dijalankan: tes SQL + `e2e/alur-kasir-keuangan.cjs`. |
 | Sedang | E2E penuh belum dijalankan ulang | Sejak poles tampilan, menu, PWA, Dispatcher, Admin Depo, dan Finance baru `e2e/alur-baru.cjs` dan tes SQL yang dijalankan. |
 | Rendah | Timbang tetap ada di Admin Depo | Dipertahankan karena membantu validasi fisik; tinjau bila dianggap tidak relevan. |
 | Rendah | Gaya `.hg-*` di `globals.css` | Sisa daftar harga publik yang sudah dicabut dari tampilan; aman dihapus. |
@@ -40,7 +48,7 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 
 ## Gagasan yang disetujui untuk dipertimbangkan (belum dikerjakan)
 - Penghitung pemakaian halaman per peran selama 2 sampai 4 minggu.
-- Unggah bukti bayar oleh pelanggan dari halaman invoice.
+- Unggah bukti bayar oleh pelanggan dari halaman invoice (keputusan 'bukti bayar pelanggan' masih terbuka, begitu juga distribusi APK).
 - Peringatan keterlambatan: **muatan lewat ETA sudah ada** (halaman Resi terlambat, migrasi 097). Belum ada: piutang lewat tempo dan kendala belum ditangani 24 jam dalam satu tempat.
 - Daftar tugas kurir berurutan dengan tombol peta, serta mode kerja saat sinyal buruk. (Catatan: keputusan lama "tanpa mode offline" perlu ditinjau ulang lebih dulu.)
 

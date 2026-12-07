@@ -18,6 +18,7 @@ import TutupResiPanel from "@/components/TutupResiPanel";
 import TeruskanPanel from "@/components/TeruskanPanel";
 import { catatTerima, lanjut, periksa, serahkan, terima, timbang } from "../../actions";
 import { catatCod } from "../../cod/actions";
+import { kasirCatatBayar } from "../../bayar-tujuan/actions";
 import BackLink from "@/components/BackLink";
 
 type Detail = {
@@ -36,6 +37,9 @@ type Detail = {
   invoice: { invoiceNo: string; total: number; status: string; dueDate: string | null; billingRule?: string | null; tempoDays?: number | null; hardcopyAt?: string | null; calc: any } | null;
 };
 
+type PayInfo = { gerbang: boolean; tidakPerlu: string | null; sudahBayar: boolean; konfirmasi: { metode: string; jumlah: number | null; at: string; oleh: string | null; catatan: string | null } | null; loket: { metode: string; jumlah: number; referensi: string | null; at: string; oleh: string | null; jenis: string }[] | null };
+const METODE_BAYAR: Record<string, string> = { TUNAI: "Tunai", TRANSFER: "Transfer", SUDAH_DI_ASAL: "Sudah dibayar di asal" };
+
 type Pod = { source?: string; receiverName: string; photo: string; signature: string; signedAt: string; lat: number | null; lng: number | null; by: string | null };
 
 export default async function ResiDetail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ e?: string; ok?: string }> }) {
@@ -48,6 +52,9 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
   const s = d.data;
   const role = me.data.role as Actor;
   const invId = s.invoice && SEES_MONEY.includes(role) ? (await staffRpc<{ id: string }[]>("staff_list_invoices", { p_q: s.resiNo, p_limit: 1 })).data?.[0]?.id : undefined;
+  const uangRole = ["MITRA_POS", "FINANCE_CABANG", "FINANCE", "SUPER_ADMIN", "OWNER", "HUB_MANAGER", "DRIVER", "WAREHOUSE", "CS_SALES", "DEPO", "DISPATCHER"].includes(role as string);
+  const bayar = uangRole ? (await staffRpc<PayInfo>("shipment_pay_info", { p_id: id })).data : null;
+  const klaimResi = ["MITRA_POS", "FINANCE", "SUPER_ADMIN", "OWNER", "CS_SALES"].includes(role as string) ? (await staffRpc<{ kode: string; jenis: string; status: string; at: string }[]>("shipment_claims", { p_id: id })).data ?? [] : [];
   const pod = s.status === "DELIVERED" ? (await staffRpc<Pod>("get_pod", { p_id: id })).data : null;
   const viewOnly = (role as string) === "OWNER" || role === OWNER_ROLE || (role as string) === "MV" || (role as string) === "MV_MASTER"; // Pemilik hanya memantau (Super Admin mengoreksi lewat konsol)
   const here = me.data.branchName ?? null;
@@ -148,11 +155,50 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
           );
         })()}
 
-        {((role === "MITRA_POS" && isOrigin && s.segment !== "B2B") || (role as string) === "FINANCE") && !["CREATED", "PICKED_UP", "AT_ORIGIN_HUB", "CANCELLED", "EXCEPTION"].includes(s.status) && (!s.invoice || s.invoice.status !== "PAID") && (() => {
+        {(role as string) === "FINANCE" && !["CREATED", "PICKED_UP", "AT_ORIGIN_HUB", "CANCELLED", "EXCEPTION"].includes(s.status) && (!s.invoice || s.invoice.status !== "PAID") && (() => {
           const aktual = s.items.reduce((a, x) => a + Number(x.weightKg ?? 0), 0), cm3 = s.items.reduce((a, x) => a + Number(x.lCm ?? 0) * Number(x.wCm ?? 0) * Number(x.hCm ?? 0), 0);
           const div = s.mode === "UDARA" ? 6000 : 4000;
           return <InvoiceForm id={s.id} aktualKg={aktual} volumeKg={Math.round((cm3 / div) * 100) / 100} volumeM3={Math.round((cm3 / 1e6) * 10000) / 10000} ada={!!s.invoice} judul={s.invoice ? "Ubah invoice" : "Buat invoice"} basisKunci={s.companyBasis ?? null} udara={s.mode === "UDARA"} />;
         })()}
+
+        {bayar && !["CANCELLED", "EXCEPTION"].includes(s.status) && (
+          <div className="card stack">
+            <h2 style={{ margin: 0 }}>Pembayaran</h2>
+            {bayar.tidakPerlu === "PKS" && <p className="muted small" style={{ margin: 0 }}>Mitra PKS: tidak ada gerbang bayar. Finance Pusat menagih lewat invoice dengan tempo 30 hari setelah Surat Jalan Kembali terkonfirmasi.</p>}
+            {bayar.tidakPerlu === "COD" && <p className="muted small" style={{ margin: 0 }}>COD: uang dibayar ke kurir saat barang diantar, lalu disetor lewat Setoran COD.</p>}
+            {bayar.gerbang && (
+              <div className="row" style={{ gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                <span className={`pill ${bayar.sudahBayar ? "ok" : "bad"}`}>{bayar.sudahBayar ? "Sudah bayar" : "Belum bayar"}</span>
+                <span className="muted small">{bayar.sudahBayar ? "Barang boleh diserahkan ke penerima." : "Barang terkunci: belum boleh diantar ke penerima sampai Admin Keuangan cabang tujuan menandai Sudah Bayar."}</span>
+              </div>
+            )}
+            {bayar.konfirmasi && <p className="muted small" style={{ margin: 0 }}>Dikonfirmasi {bayar.konfirmasi.oleh ?? "Admin Keuangan"} · {METODE_BAYAR[bayar.konfirmasi.metode] ?? bayar.konfirmasi.metode}{bayar.konfirmasi.jumlah ? ` ${rupiah(bayar.konfirmasi.jumlah)}` : ""} · {tanggalWaktu(bayar.konfirmasi.at)}{bayar.konfirmasi.catatan ? ` · ${bayar.konfirmasi.catatan}` : ""}</p>}
+            {(bayar.loket ?? []).map((x, i) => <div key={i} className="row small" style={{ justifyContent: "space-between", gap: 8 }}><span>{x.jenis === "LOKET" ? "Loket asal" : "Cabang tujuan"} · {METODE_BAYAR[x.metode] ?? x.metode}{x.referensi ? ` · ${x.referensi}` : ""} · {x.oleh}</span><b className="mono">{rupiah(x.jumlah)}</b></div>)}
+            {role === "MITRA_POS" && isOrigin && !bayar.tidakPerlu && s.status !== "DELIVERED" && (
+              <form action={kasirCatatBayar} className="stack">
+                <input type="hidden" name="id" value={s.id} />
+                <div className="rbrow dua">
+                  <div className="rbf"><label className="f" htmlFor="by-metode">Cara bayar di loket</label><select id="by-metode" name="metode" defaultValue="TUNAI"><option value="TUNAI">Tunai</option><option value="TRANSFER">Transfer</option></select></div>
+                  <div className="rbf"><label className="f" htmlFor="by-jumlah">Jumlah diterima (Rp)</label><input id="by-jumlah" name="jumlah" inputMode="numeric" required /></div>
+                </div>
+                <div className="rbrow dua">
+                  <div className="rbf"><label className="f" htmlFor="by-ref">Referensi transfer</label><input id="by-ref" name="referensi" maxLength={120} placeholder="Nama pengirim atau nomor referensi" /></div>
+                  <div className="rbf"><label className="f" htmlFor="by-cat">Catatan</label><input id="by-cat" name="catatan" maxLength={300} /></div>
+                </div>
+                <SubmitButton className="btn">Catat pembayaran di loket</SubmitButton>
+                <p className="hint" style={{ margin: 0 }}>Kasir hanya mencatat uang yang diterima. Invoice diterbitkan Finance Pusat dari data resi ini.</p>
+              </form>
+            )}
+          </div>
+        )}
+        {klaimResi.length > 0 && (
+          <div className="card stack"><h2 style={{ margin: 0 }}>Klaim untuk resi ini</h2>
+            {klaimResi.map((k) => <div key={k.kode} className="row small" style={{ justifyContent: "space-between", gap: 8 }}><span><b>{k.kode}</b> · {k.jenis}</span><span className="muted">{k.status} · {tanggalWaktu(k.at)}</span></div>)}
+          </div>
+        )}
+        {s.vehicle && ["SORTED_INVOICED"].includes(s.status) && !s.manifest && (
+          <div className="card banner"><b>Jalur kendaraan dan alat berat</b><p className="muted" style={{ margin: "6px 0 0" }}>Unit ini tidak ditimbang dan diukur petugas gudang. Data sudah tercatat dari resi, dan unit langsung masuk daftar stok Kepala gudang sebagai siap kirim.</p></div>
+        )}
 
         {s.manifest && (
           <Link href={`/app/manifest/${s.manifest.id}`} className="card lift manifestlink">

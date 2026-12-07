@@ -43,6 +43,8 @@ Supabase (PostgreSQL + Auth + Storage)
 
 ## Tabel penting
 
+Tabel keuangan cabang (migrasi 103–105): `shipment_payments` (bayar di loket/cabang tujuan), `shipment_pay_gate` (gerbang bayar), `pks_billing` (siklus Net 30 PKS), `cash_closings` (Tutup Kas), `doc_handovers` (Serah dokumen ke Kasir). Invoice hanya diterbitkan peran FINANCE; FINANCE_CABANG hanya memvalidasi pembayaran.
+
 `shipments`, `shipment_items`, `tracking_logs`, `shipment_revisions`, `shipment_issues`, `invoices`, `payment_allocations`, `manifests`, `branches_partners` (cabang, mitra, hub, pelabuhan), `users`, `employee_profiles`, `routes_services` (master tarif Kasir), `route_price_history`, `price_list` dan `price_list_notes` (harga publik), `audit_logs`.
 
 ## Variabel lingkungan

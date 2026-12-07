@@ -7,6 +7,8 @@ INSERT INTO staff_invites(email, full_name, role, branch_id) VALUES
  ('kepala-sub@x.id','Kepala Gudang Surabaya','HUB_MANAGER',(SELECT id FROM branches_partners WHERE code='SUB'));
 INSERT INTO auth.users(id,email) VALUES ('00000000-0000-0000-0000-00000000000c','kepala-jkt@x.id'),('00000000-0000-0000-0000-00000000000d','gudang-sub@x.id'),('00000000-0000-0000-0000-00000000000e','kepala-sub@x.id');
 
+-- Cabang aktif produksi hanya 3 (migrasi 103); uji transit memakai hub Morowali sebagai data uji.
+UPDATE branches_partners SET status = 'ACTIVE' WHERE code IN ('MRW','BPN');
 SELECT set_config('t.mrw', (SELECT id::text FROM branches_partners WHERE code='MRW'), false), set_config('t.sub', (SELECT id::text FROM branches_partners WHERE code='SUB'), false), set_config('t.mks', (SELECT id::text FROM branches_partners WHERE code='MKS'), false), set_config('t.jkt', (SELECT id::text FROM branches_partners WHERE code='JKT'), false);
 -- Resi uji: dua resi Jakarta -> Makassar yang sudah ditimbang
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');

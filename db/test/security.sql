@@ -29,8 +29,12 @@ DO $$ DECLARE r jsonb; BEGIN
   r := public.measure_shipment(current_setting('t.sid')::uuid, '[{"weightKg":5},{"weightKg":5}]'::jsonb);
   ASSERT r IS NOT NULL, 'penimbangan normal tetap berhasil';
 END $$;
--- Batas wajar invoice manual oleh kasir
+-- Batas wajar invoice manual oleh Finance Pusat (kasir tidak boleh menerbitkan invoice)
+SELECT t.as_user('00000000-0000-0000-0000-000000000001');
+DO $$ BEGIN PERFORM set_config('t.finsec', (public.owner_create_staff('fin.sec@uji.id','Finance Sek','FINANCE',NULL,'Sandi1234'))->>'userId', false); END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
+SELECT t.fails($$select public.invoice_issue(current_setting('t.sid')::uuid, 'KG', 10, 1000)$$, 'izin');
+SELECT t.as_user(current_setting('t.finsec')::uuid);
 SELECT t.fails($$select public.invoice_issue(current_setting('t.sid')::uuid, 'METER', 10, 1000)$$, 'Pilih satuan');
 SELECT t.fails($$select public.invoice_issue(current_setting('t.sid')::uuid, 'KG', 0, 1000)$$, 'jumlah');
 SELECT t.fails($$select public.invoice_issue(current_setting('t.sid')::uuid, 'KG', 10, -1)$$, 'harga satuan');
@@ -40,7 +44,7 @@ SELECT t.fails($$select public.invoice_issue(current_setting('t.sid')::uuid, 'KG
 SELECT t.fails($$select public.invoice_issue(current_setting('t.sid')::uuid, 'KG', 10, 1000, (select jsonb_agg(jsonb_build_object('label','biaya','amount',1)) from generate_series(1,11)))$$, 'paling banyak 10');
 SELECT t.as_user('00000000-0000-0000-0000-000000000004');
 SELECT t.fails($$select public.invoice_issue(current_setting('t.sid')::uuid, 'KG', 10, 1000)$$, 'izin');
-SELECT t.as_user('00000000-0000-0000-0000-000000000002');
+SELECT t.as_user(current_setting('t.finsec')::uuid);
 DO $$ DECLARE r jsonb; BEGIN
   r := public.invoice_issue(current_setting('t.sid')::uuid, 'M3', 1.5, 500000, '[{"label":"Ongkos jemput","amount":50000},{"label":"Ongkir antar kecamatan","amount":120000}]'::jsonb, 3, 'harga dari pemilik');
   ASSERT (r->>'total')::bigint = 750000 + 50000 + 120000, 'm3 x harga + baris biaya bebas: ' || r::text;

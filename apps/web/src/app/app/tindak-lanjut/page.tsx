@@ -33,6 +33,7 @@ export default async function TindakLanjut({ searchParams }: { searchParams: Pro
         {KINDS.filter((k) => me.data?.role === "WAREHOUSE" ? k !== "TAGIHAN" : true).map((k) => (
           <Link key={k} href={`/app/tindak-lanjut?k=${k}`} className={`fchip ${kind === k ? "on" : ""}`}>{FOLLOWUP_LABEL[k].title}{n(k) ? <b>{n(k)}</b> : null}</Link>
         ))}
+        <Link href="/app/terlambat" className="fchip">Terlambat</Link>
       </div>
       <div className="stagger fstack">
         <Daftar p={sp.hal} path="/app/tindak-lanjut" params={{ k: sp.k }} satuan="pelanggan" items={todo.map((i) => <FollowupCard key={i.shipmentId + i.kind} item={i} siteUrl={SITE_URL} canMark={canMark} />)} />

@@ -14,7 +14,7 @@ RESET ROLE;
 UPDATE public.shipment_items SET weight_kg = 40 WHERE shipment_id = current_setting('t.v2')::uuid;
 UPDATE public.shipments SET status = 'SORTED_INVOICED' WHERE id = current_setting('t.v2')::uuid;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
-DO $$ BEGIN PERFORM public.invoice_issue(current_setting('t.v2')::uuid, 'KG', 40, 2500); END $$;
+DO $$ BEGIN PERFORM t.fin_issue(current_setting('t.v2')::uuid, 'KG', 40, 2500); END $$;
 RESET ROLE;
 DO $$ DECLARE a record; BEGIN
   FOR a IN SELECT id, origin_id FROM public.shipments WHERE id IN (current_setting('t.v1')::uuid, current_setting('t.v2')::uuid) LOOP
@@ -28,10 +28,15 @@ SELECT t.as_anon();
 SELECT t.fails($$select public.vendor_link_deliver(repeat('cd', 24), 'Siti', 'data:image/jpeg;base64,/9j/BBBB', NULL, 'Sopir Vendor')$$, 'belum berangkat');
 RESET ROLE;
 UPDATE public.shipments SET status = 'OUT_FOR_DELIVERY' WHERE id IN (current_setting('t.v1')::uuid, current_setting('t.v2')::uuid);
+-- Gerbang bayar cabang tujuan: Admin Keuangan Cabang Makassar menandai resi pertama Sudah Bayar; resi kedua tetap terkunci
+SELECT t.as_user('00000000-0000-0000-0000-000000000001');
+DO $$ BEGIN PERFORM set_config('t.fcm', (public.owner_create_staff('fkeu.mks@uji.id','Admin Keuangan Makassar','FINANCE_CABANG',current_setting('t.mksv')::uuid,'Sandi1234'))->>'userId', false); END $$;
+SELECT t.as_user(current_setting('t.fcm')::uuid);
+DO $$ BEGIN PERFORM public.bayar_tujuan_set(current_setting('t.v1')::uuid, 'TUNAI', 100000); END $$;
 SELECT t.as_anon();
 SELECT t.fails($$select public.vendor_link_deliver(repeat('cd', 24), '', 'data:image/jpeg;base64,/9j/BBBB', NULL, 'Sopir Vendor')$$, 'nama penerima');
 SELECT t.fails($$select public.vendor_link_deliver(repeat('cd', 24), 'Siti', 'data:image/png;base64,AAAA', NULL, 'Sopir Vendor')$$, 'JPEG');
-SELECT t.fails($$select public.vendor_link_deliver(repeat('ef', 24), 'Siti', 'data:image/jpeg;base64,/9j/CCCC', NULL, 'Sopir Vendor')$$, 'belum lunas');
+SELECT t.fails($$select public.vendor_link_deliver(repeat('ef', 24), 'Siti', 'data:image/jpeg;base64,/9j/CCCC', NULL, 'Sopir Vendor')$$, 'terkunci');
 -- berhasil
 DO $$ DECLARE r jsonb; BEGIN
   r := public.vendor_link_deliver(repeat('cd', 24), 'Siti Aminah', 'data:image/jpeg;base64,/9j/BBBB', 'Diterima di rumah', 'Sopir Vendor', '0812000');

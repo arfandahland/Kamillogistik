@@ -32,8 +32,8 @@ DO $$ BEGIN ASSERT public.konten_dashboard() ? 'tayang', 'pemilik boleh melihat 
 RESET ROLE;
 SELECT t.as_user(current_setting('t.kas')::uuid);
 DO $$ DECLARE r jsonb; k text; BEGIN r := public.kasir_dashboard();
-  FOREACH k IN ARRAY ARRAY['cabang','hariIni','bulanIni','piutang','perluTimbang','pelangganLangganan','tren','jemputBaru','rating'] LOOP ASSERT r ? k, 'kasir memuat ' || k; END LOOP;
-  ASSERT jsonb_array_length(r->'tren') = 7, 'tren kasir 7 hari'; END $$;
+  FOREACH k IN ARRAY ARRAY['cabang','hariIni','belumTutup','perluTimbang','sjMenunggu','jemputBaru','jemputTerlewat'] LOOP ASSERT r ? k, 'kasir memuat ' || k; END LOOP;
+  ASSERT NOT (r ? 'omzet') AND NOT (r ? 'rating') AND NOT (r ? 'pelangganLangganan'), 'beranda kasir tanpa omzet, kepuasan, dan pelanggan langganan'; END $$;
 SELECT t.fails($$select public.owner_insights()$$, 'izin'); SELECT t.fails($$select public.owner_set_target(1)$$, 'izin');
 SELECT t.fails($$select public.kurir_dashboard()$$, 'izin'); SELECT t.fails($$select public.konten_dashboard()$$, 'izin');
 RESET ROLE;

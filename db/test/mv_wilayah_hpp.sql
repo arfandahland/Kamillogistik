@@ -22,7 +22,7 @@ RESET ROLE;
 UPDATE public.shipment_items SET weight_kg = 40 WHERE shipment_id = current_setting('t.sw')::uuid;
 UPDATE public.shipments SET status = 'SORTED_INVOICED' WHERE id = current_setting('t.sw')::uuid;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
-DO $$ BEGIN PERFORM public.invoice_issue(current_setting('t.sw')::uuid, 'KG', 40, 2500); END $$;
+DO $$ BEGIN PERFORM t.fin_issue(current_setting('t.sw')::uuid, 'KG', 40, 2500); END $$;
 RESET ROLE;
 SELECT set_config('t.rno', (SELECT resi_no FROM public.shipments WHERE id = current_setting('t.sw')::uuid), false);
 INSERT INTO public.shipment_allocations(shipment_id, mode, branch_id, internal_fleet, status, hpp) VALUES (current_setting('t.sw')::uuid, 'DARAT', current_setting('t.jkt')::uuid, true, 'HPP_DIISI', 60000);

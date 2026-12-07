@@ -56,20 +56,21 @@ RESET ROLE;
 SELECT t.as_user('00000000-0000-0000-0000-000000000001');
 DO $$ BEGIN PERFORM set_config('t.fin0', (public.owner_create_staff('fin.awal@uji.id','Finance Awal','FINANCE',NULL,'Sandi1234'))->>'userId', false); END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');   -- Kasir tidak boleh menerbitkan invoice korporat
-SELECT t.fails($$select public.invoice_issue(current_setting('t.rb2b')::uuid, 'KG', 10, 2000)$$, 'Finance');
+SELECT t.fails($$select public.invoice_issue(current_setting('t.rb2b')::uuid, 'KG', 10, 2000)$$, 'izin');
 SELECT t.as_user(current_setting('t.fin0')::uuid);   -- Finance menerbitkan invoice korporat
 DO $$ DECLARE m1 jsonb; BEGIN
   m1 := public.invoice_issue(current_setting('t.rb2b')::uuid, 'KG', 10, 2000);
   ASSERT (m1->>'total')::bigint = 60000, 'B2B: 10 kg ditagih minimal 30 kg x Rp2.000 = Rp60.000, dapat ' || (m1->>'total');
 END $$;
-SELECT t.as_user('00000000-0000-0000-0000-000000000002');   -- Kasir menagih retail di loket
+SELECT t.as_user('00000000-0000-0000-0000-000000000002');   -- Kasir tidak menerbitkan invoice, Finance Pusat yang menerbitkan dari data resi
+SELECT t.as_user(current_setting('t.fin0')::uuid);
 DO $$ DECLARE m2 jsonb; BEGIN
   m2 := public.invoice_issue(current_setting('t.rret')::uuid, 'KG', 10, 2500);
-  ASSERT (m2->>'total')::bigint = 75000, 'ritel: harga manual kasir, minimal 30 kg';
+  ASSERT (m2->>'total')::bigint = 75000, 'ritel: harga manual Finance, minimal 30 kg';
 END $$;
 RESET ROLE;
 DO $$ BEGIN
-  ASSERT (SELECT due_date IS NULL AND billing_rule = 'TEMPO' AND tempo_days = 14 FROM invoices WHERE shipment_id = current_setting('t.rb2b')::uuid), 'rekanan: tempo 14 hari, jatuh tempo baru dihitung setelah hard copy diterima';
+  ASSERT (SELECT due_date IS NULL AND billing_rule = 'TEMPO' AND tempo_days = 30 FROM invoices WHERE shipment_id = current_setting('t.rb2b')::uuid), 'rekanan PKS: tempo 30 hari, jatuh tempo baru dihitung setelah hard copy diterima';
   ASSERT (SELECT due_date IS NULL AND billing_rule = 'SEBELUM_DOORING' FROM invoices WHERE shipment_id = current_setting('t.rret')::uuid), 'ritel: tanpa jatuh tempo, lunas sebelum dooring';
 END $$;
 
@@ -82,9 +83,13 @@ DO $$ DECLARE d jsonb; BEGIN
 END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 SELECT t.fails($$select public.create_shipment('jakarta-makassar-port-to-door-kg','PT Sinar Jaya','0811','B','0822','M',1,NULL,NULL,'DROPOFF',NULL,current_setting('t.co')::uuid)$$, 'Batas kredit');
+SELECT t.as_user(current_setting('t.fin0')::uuid);
 DO $$ DECLARE inv uuid; BEGIN
   SELECT (x->>'id')::uuid INTO inv FROM jsonb_array_elements(public.staff_list_invoices('UNPAID')) x WHERE x->>'resiNo' = (SELECT (public.staff_get_shipment(current_setting('t.rb2b')::uuid))->>'resiNo');
   PERFORM public.record_payment(inv, 'TUNAI', 60000);
+END $$;
+SELECT t.as_user('00000000-0000-0000-0000-000000000002');
+DO $$ BEGIN
   PERFORM public.create_shipment('jakarta-makassar-port-to-door-kg','PT Sinar Jaya','0811','B','0822','M',1,NULL,NULL,'DROPOFF',NULL,current_setting('t.co')::uuid);
 END $$;
 -- Nonaktif: tidak bisa dipakai lagi
@@ -115,7 +120,6 @@ UPDATE shipments SET status = 'SORTED_INVOICED' WHERE id IN (current_setting('t.
 UPDATE shipment_items SET weight_kg = 40 WHERE shipment_id IN (current_setting('t.rb2b2')::uuid, current_setting('t.rret2')::uuid);
 SELECT t.as_user(current_setting('t.fin0')::uuid);
 SELECT public.invoice_issue(current_setting('t.rb2b2')::uuid, 'KG', 40, 2000);
-SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 SELECT public.invoice_issue(current_setting('t.rret2')::uuid, 'KG', 40, 2500);
 RESET ROLE;
 SELECT set_config('t.ib', (SELECT id::text FROM public.invoices WHERE shipment_id = current_setting('t.rb2b2')::uuid), false), set_config('t.ir', (SELECT id::text FROM public.invoices WHERE shipment_id = current_setting('t.rret2')::uuid), false);
@@ -123,7 +127,7 @@ SELECT t.as_user(current_setting('t.finp')::uuid);
 DO $$ DECLARE ib uuid := current_setting('t.ib')::uuid; ir uuid := current_setting('t.ir')::uuid; r jsonb; BEGIN
   -- hard copy diterima 3 hari lalu: jatuh tempo = tanggal terima + 14
   r := public.invoice_hardcopy(ib, (now() AT TIME ZONE 'Asia/Makassar')::date - 0);
-  ASSERT (r->>'dueDate')::date = (now() AT TIME ZONE 'Asia/Makassar')::date + 14, 'rekanan: jatuh tempo = terima + tempo 14 hari: ' || r::text;
+  ASSERT (r->>'dueDate')::date = (now() AT TIME ZONE 'Asia/Makassar')::date + 30, 'rekanan PKS: jatuh tempo = terima + tempo 30 hari: ' || r::text;
   r := public.invoice_set_tempo(ib, 30);
   ASSERT (r->>'dueDate')::date = (now() AT TIME ZONE 'Asia/Makassar')::date + 30, 'tempo disesuaikan PKS jadi 30 hari: ' || r::text;
   ASSERT (public.invoice_detail(ib)->>'billingRule') = 'TEMPO' AND (public.invoice_detail(ib)->>'hardcopyAt') IS NOT NULL, 'detail memuat skema';
@@ -151,7 +155,7 @@ RESET ROLE;
 DO $$ BEGIN ASSERT (SELECT billing_rule = 'SEBELUM_DOORING' AND due_date IS NULL FROM invoices WHERE shipment_id = current_setting('t.rfin')::uuid), 'invoice Finance retail tanpa jatuh tempo'; END $$;
 -- gerbang dooring: belum lunas ditolak, setelah lunas boleh diantar, COD dikecualikan
 SELECT t.as_user('00000000-0000-0000-0000-000000000001');
-SELECT t.fails($$select public.advance_shipment(current_setting('t.rfin')::uuid, 'OUT_FOR_DELIVERY')$$, 'belum lunas');
+SELECT t.fails($$select public.advance_shipment(current_setting('t.rfin')::uuid, 'OUT_FOR_DELIVERY')$$, 'terkunci');
 RESET ROLE;
 SELECT set_config('t.ifin', (SELECT id::text FROM public.invoices WHERE shipment_id = current_setting('t.rfin')::uuid), false);
 SELECT t.as_user(current_setting('t.finp')::uuid);
