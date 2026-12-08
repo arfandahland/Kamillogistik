@@ -20,6 +20,11 @@ export async function buatManifest(fd: FormData) {
   });
   if (r.error || !r.data) redirect(`/app/manifest/baru?e=${encodeURIComponent(r.error ?? "Gagal membuat manifest")}`);
   revalidatePath("/app/manifest");
+  const j = str(fd, "jadwal");
+  if (/^[0-9a-f-]{36}$/i.test(j) && str(fd, "jalur") !== "UDARA" && str(fd, "jalur") !== "DARAT") {
+    const t = await staffRpc("manifest_set_jadwal", { p_manifest: r.data.id, p_schedule: j });
+    if (t.error) back(r.data.id, "e", `Manifest ${r.data.code} dibuat, tetapi belum terikat ke jadwal: ${t.error}`);
+  }
   back(r.data.id, "ok", `Manifest ${r.data.code} dibuat. Sekarang tambahkan resi yang akan dimuat.`);
 }
 export async function ubahManifest(fd: FormData) {
@@ -128,4 +133,26 @@ export async function bongkarSemuaLengkap(fd: FormData) {
   revalidatePath("/app/manifest"); revalidatePath(`/app/manifest/${id}`); revalidatePath("/app");
   if (f.error) back(id, "e", f.error);
   back(id, "ok", `Pembongkaran selesai: ${a.data?.scanned ?? ""} barang diterima lengkap sesuai manifest, ${f.data?.resiSelesai ?? ""} resi sudah tercatat di gudang.`);
+}
+
+export async function ikatJadwal(fd: FormData) {
+  const id = str(fd, "id"), j = str(fd, "jadwal");
+  await hasil(id, "manifest_set_jadwal", { p_manifest: id, p_schedule: /^[0-9a-f-]{36}$/i.test(j) ? j : null }, j ? "Manifest terikat ke jadwal kapal." : "Manifest dilepas dari jadwal kapal.");
+}
+const backJ = (kind: "e" | "ok", msg: string): never => redirect(`/app/manifest/jadwal?${kind}=${encodeURIComponent(msg)}`);
+export async function simpanJadwal(fd: FormData) {
+  const id = str(fd, "id");
+  const r = await staffRpc("jadwal_kapal_save", {
+    p_vessel: str(fd, "kapal"), p_voyage: str(fd, "voyage") || null, p_dest: str(fd, "tujuan"), p_etd: waktu(fd, "etd"), p_eta: waktu(fd, "eta"), p_closing: waktu(fd, "tutup"),
+    p_port_load: str(fd, "muat") || null, p_port_unload: str(fd, "bongkar") || null, p_note: str(fd, "catatan") || null, p_id: id || null, p_origin: str(fd, "asal") || null,
+  });
+  revalidatePath("/app/manifest/jadwal"); revalidatePath("/jadwal");
+  if (r.error) backJ("e", r.error);
+  backJ("ok", id ? "Jadwal diperbarui. Manifest yang terikat ikut diperbarui." : "Jadwal kapal ditambahkan.");
+}
+export async function statusJadwal(fd: FormData) {
+  const r = await staffRpc("jadwal_kapal_status", { p_id: str(fd, "id"), p_status: str(fd, "status") });
+  revalidatePath("/app/manifest/jadwal"); revalidatePath("/jadwal");
+  if (r.error) backJ("e", r.error);
+  backJ("ok", "Status jadwal diperbarui.");
 }

@@ -30,10 +30,10 @@ const resi = (nama, extra, company = "NULL", veh = "NULL") => `SELECT public.cre
     INSERT INTO auth.users(id,email,encrypted_password,email_confirmed_at,aud,role,raw_app_meta_data,raw_user_meta_data)
     SELECT gen_random_uuid(), email, extensions.crypt('Test1234', extensions.gen_salt('bf')), now(), 'authenticated','authenticated','{}','{}' FROM staff_invites WHERE email IN ('finpusat@uji.id','fkeu.mks@uji.id') AND used_at IS NULL AND NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.email=staff_invites.email);`);
   // ---- Resi uji (dibuat Kasir Jakarta) ----
-  const r1 = asUser("kasir@uji.id", resi("Pengirim Retail Uji", '{"suratJalanKembali":false,"caraBayar":"TRANSFER"}'));
-  const veh = asUser("kasir@uji.id", resi("Pengirim Mobil Uji", '{"suratJalanKembali":false,"caraBayar":"TRANSFER"}', "NULL", `'{"kategori":"KENDARAAN","jenis":"Sedan","nopol":"B 1234 XY"}'::jsonb`));
+  const r1 = asUser("kasir@uji.id", resi("Pengirim Retail Uji", '{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}'));
+  const veh = asUser("kasir@uji.id", resi("Pengirim Mobil Uji", '{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}', "NULL", `'{"kategori":"KENDARAAN","jenis":"Sedan","nopol":"B 1234 XY"}'::jsonb`));
   const co = sql(`SELECT public.owner_save_customer(NULL,'PT Mitra PKS Uji','Bu Pic','081234567890','pic@pks.id','Jakarta',30,0,'ACTIVE',NULL)::text FROM (SELECT set_config('request.jwt.claim.sub',(SELECT id::text FROM auth.users WHERE email='owner@uji.id'),false)) x;`).split("\n").pop();
-  const pks = asUser("kasir@uji.id", resi("PT Mitra PKS Uji", '{"suratJalanKembali":true,"caraBayar":"TRANSFER"}', `'${co}'::uuid`));
+  const pks = asUser("kasir@uji.id", resi("PT Mitra PKS Uji", '{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":true,"caraBayar":"TRANSFER"}', `'${co}'::uuid`));
   sql(`UPDATE shipment_items SET weight_kg=40 WHERE shipment_id IN ('${r1}','${pks}'); UPDATE shipments SET status='SORTED_INVOICED' WHERE id IN ('${r1}','${pks}');`);
   ok("kendaraan langsung SORTED_INVOICED tanpa timbang", sql(`SELECT status FROM shipments WHERE id='${veh}'`) === "SORTED_INVOICED");
 

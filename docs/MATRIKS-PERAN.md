@@ -52,6 +52,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/manifest/[id]` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/manifest/[id]/surat-jalan` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/manifest/baru` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
+| `/app/manifest/jadwal` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/manifest` | ✔ | ✔ |  |  |  |  |  |  |  | ✔ | ✔ | ✔ |  | ✔ | ✔ | ✔ | ✔ |  |
 | `/app/margin/[id]` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/margin` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -75,6 +76,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/rekrutmen` | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/resi/[id]/cetak` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/resi/[id]` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
+| `/app/resi/[id]/pod` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/ringkasan` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/rute-hub` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/sandi` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |

@@ -18,7 +18,7 @@ DO $$ BEGIN PERFORM set_config('t.vk', (public.mv_vendor_save(NULL,'PT Kapal Leg
 SELECT t.as_user(current_setting('t.kl')::uuid);
 DO $$ DECLARE r jsonb; BEGIN
   r := public.create_shipment_full(current_setting('t.jkt')::uuid,'LAUT','Pengirim Leg','0811','Penerima JKT','0822','Jl. Sudirman No. 1, Jakarta','{"province":"DKI Jakarta","regency":"Kota Jakarta Pusat","district":"Tanah Abang","village":"Bendungan Hilir","code":"31.71.01.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
-    '{"contents":"Ikan kering","extra":{"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+    '{"contents":"Ikan kering","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
   PERFORM set_config('t.sl', r->>'id', false);
 END $$;
 -- Resi satu leg biasa tidak boleh memakai tambah leg; resi lewat hub boleh
@@ -45,7 +45,7 @@ END $$;
 SELECT t.as_user(current_setting('t.kl')::uuid);
 DO $$ DECLARE r jsonb; BEGIN
   r := public.create_shipment_full(current_setting('t.mks')::uuid,'LAUT','Pengirim Satu','0811','Penerima MKS','0822','Jl. Pettarani No. 5, Makassar','{"province":"Sulawesi Selatan","regency":"Kota Makassar","district":"Panakkukang","village":"Pandang","code":"73.71.07.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
-    '{"contents":"Ikan kering","extra":{"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+    '{"contents":"Ikan kering","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
   PERFORM set_config('t.s1', r->>'id', false);
 END $$;
 SELECT t.as_user(current_setting('t.mvt')::uuid);

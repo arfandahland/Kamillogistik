@@ -15,7 +15,7 @@ END $$;
 -- Admin depo tidak membuat resi, tidak menyusun manifest, tidak membatalkan resi
 SELECT t.as_user(current_setting('t.depo')::uuid);
 SELECT t.fails($$select public.create_shipment_full(current_setting('t.jkt')::uuid,'LAUT','Budi','0811','Sari','0822','Jl. Sudirman No. 1, Jakarta','{"province":"DKI Jakarta","regency":"Kota Jakarta Pusat","district":"Tanah Abang","village":"Bendungan Hilir","code":"31.71.01.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
-    '{"contents":"Sparepart","extra":{"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb)$$, 'izin');
+    '{"contents":"Sparepart","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb)$$, 'izin');
 SELECT t.fails($$select public.manifest_create('JKT', 'LAUT', NULL, NULL, NULL, NULL, 'x')$$, 'izin');
 SELECT t.fails($$select public.invoice_issue(gen_random_uuid(), 'KG', 30, 2000, '[]'::jsonb, 7, NULL)$$, 'izin');
 SELECT t.fails($$select public.owner_create_staff('x.hrd@uji.id','X','HRD',NULL,'Sandi1234')$$, 'izin');
@@ -32,7 +32,7 @@ DO $$ DECLARE r jsonb; BEGIN
   ASSERT jsonb_array_length(public.depo_intake_list('BARU')->'items') >= 1, 'kasir melihat antrean dari depo';
   PERFORM public.depo_intake_set(current_setting('t.intake')::uuid, 'AMBIL', NULL, NULL);
   r := public.create_shipment_full(current_setting('t.jkt')::uuid,'LAUT','Budi','0811','Sari','0822','Jl. Sudirman No. 1, Jakarta','{"province":"DKI Jakarta","regency":"Kota Jakarta Pusat","district":"Tanah Abang","village":"Bendungan Hilir","code":"31.71.01.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
-    '{"contents":"Sparepart","extra":{"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+    '{"contents":"Sparepart","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
   PERFORM set_config('t.rd', r->>'id', false);
   PERFORM public.depo_intake_set(current_setting('t.intake')::uuid, 'RESI', (r->>'id')::uuid, 'resi terbit');
 END $$;

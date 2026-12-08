@@ -20,7 +20,7 @@ SELECT t.fails($$select public.record_pod(current_setting('t.sid')::uuid, 'Budi'
 SELECT t.fails($$select public.record_pod(current_setting('t.sid')::uuid, 'Budi', 'data:image/jpeg;base64,' || repeat('A', 2000), 'data:image/png;base64,BBBB')$$, 'kosong');
 SELECT t.fails($$select public.record_pod(current_setting('t.sid')::uuid, 'Budi', 'data:image/jpeg;base64,' || repeat('A', 700000), 'data:image/png;base64,' || repeat('B', 1000))$$, 'terlalu besar');
 DO $$ DECLARE r jsonb; BEGIN
-  r := public.record_pod(current_setting('t.sid')::uuid, 'Budi Santoso', 'data:image/jpeg;base64,' || repeat('A', 2000), 'data:image/png;base64,' || repeat('B', 1000), -5.14, 119.41);
+  r := public.record_pod(current_setting('t.sid')::uuid, 'Budi Santoso', 'data:image/jpeg;base64,' || repeat('A', 2000), 'data:image/png;base64,' || repeat('B', 1000), -5.14, 119.41, NULL, 'BAIK');
   ASSERT r->>'status' = 'DELIVERED', 'jadi DELIVERED: ' || r::text;
 END $$;
 RESET ROLE;

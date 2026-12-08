@@ -12,7 +12,7 @@ END $$;
 SELECT t.as_user(current_setting('t.kj2')::uuid);
 DO $$ DECLARE a jsonb; BEGIN
   a := public.create_shipment_full(current_setting('t.mks')::uuid,'LAUT','Pengirim RT','0811','Penerima RT','0822','Jl. Pettarani No. 9, Makassar','{"province":"Sulawesi Selatan","regency":"Kota Makassar","district":"Panakkukang","village":"Pandang","code":"73.71.07.1001"}'::jsonb,2,NULL,NULL,'DROPOFF',NULL,NULL,NULL,
-    '{"contents":"Mebel","extra":{"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+    '{"contents":"Mebel","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
   PERFORM set_config('t.ri', a->>'id', false);
 END $$;
 RESET ROLE;

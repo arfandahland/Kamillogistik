@@ -123,10 +123,22 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
                 <label className="f" htmlFor="nilai">Nilai barang, Rp (boleh kosong)</label>
                 <input id="nilai" name="nilai" inputMode="numeric" placeholder="Contoh: 1500000" />
               </div>
-              <fieldset className="kchips rbf" aria-label="Asuransi barang">
-                <legend className="f">Asuransi barang</legend>
-                <label className="kchip"><input type="radio" name="asuransi" value="" defaultChecked /> Tanpa asuransi</label>
-                <label className="kchip"><input type="radio" name="asuransi" value="ya" /> Pakai asuransi</label>
+              <fieldset className="rbf rincian" aria-label="Ketentuan layanan pelanggan">
+                <legend className="f">Penawaran packing kayu dan asuransi (wajib)</legend>
+                <p className="hint" style={{ margin: 0 }}>Tawarkan keduanya ke pelanggan, lalu catat jawabannya. Pilihan ini tercetak di POD yang ditandatangani penerima, jadi dasar bila barang bermasalah.</p>
+                <div className="kchips" role="radiogroup" aria-label="Packing kayu">
+                  <span className="f">Packing kayu</span>
+                  <label className="kchip"><input type="radio" name="packing" value="YA" required /> Pakai packing kayu</label>
+                  <label className="kchip"><input type="radio" name="packing" value="TOLAK" /> Pelanggan menolak</label>
+                  <label className="kchip"><input type="radio" name="packing" value="TIDAK_PERLU" /> Tidak perlu</label>
+                </div>
+                <div className="kchips" role="radiogroup" aria-label="Asuransi">
+                  <span className="f">Asuransi</span>
+                  <label className="kchip"><input type="radio" name="asuransi" value="ya" required /> Pakai asuransi</label>
+                  <label className="kchip"><input type="radio" name="asuransi" value="tidak" /> Pelanggan menolak</label>
+                </div>
+                <p className="hint" style={{ margin: 0 }}>Bila memakai asuransi, isi Nilai barang di atas dan catat biayanya di Biaya lain-lain.</p>
+                <label className="rbcek"><input type="checkbox" name="setuju" required /> Pelanggan sudah diberi tahu ketentuan pengiriman (packing kayu, asuransi, batas tanggung jawab) dan menyetujui pilihannya.</label>
               </fieldset>
               <fieldset className="rbf rincian" aria-label="Biaya lain-lain">
                 <legend className="f">Biaya lain-lain (boleh kosong)</legend>

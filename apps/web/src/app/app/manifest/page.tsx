@@ -28,6 +28,7 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
       <div className="pghead">
         <div><h1>Manifest</h1><p className="muted">Satu manifest = satu muatan (kontainer, pesawat, atau truk) ke satu kota tujuan.</p></div>
         {bisaBuat && <Link href="/app/manifest/baru" className="btn shine"><Icon name="plus" size={20} /> Buat manifest</Link>}
+        {bisaBuat && <Link href="/app/manifest/jadwal" className="btn ghost"><Icon name="ship" size={20} /> Jadwal kapal</Link>}
       </div>
       {menunggu.length > 0 && <div className="banner"><b>{menunggu.length} manifest menunggu Anda menerima.</b> Buka manifestnya lalu tekan tombol terima.</div>}
       <nav className="chips" aria-label="Saring">{TABS.map((t) => <Link key={t.k} className={`chip ${tab === t.k ? "on" : ""}`} href={t.k ? `/app/manifest?s=${t.k}` : "/app/manifest"}>{t.t}</Link>)}</nav>

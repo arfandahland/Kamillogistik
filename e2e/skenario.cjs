@@ -221,6 +221,7 @@ async function direction(browser, cfg, accounts) {
     await p.locator(".pod").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" })); await p.waitForTimeout(500);
     n += 1; const f = `${cfg.key}-${String(n).padStart(2, "0")}.png`; await p.screenshot({ path: `${OUT}/${f}` });
     steps.push({ n, who: cfg.labels[cfg.kurirD], title: "Menyiapkan bukti terima di tempat penerima", detail: "Kurir mengambil foto barang, penerima menandatangani di layar, lokasi GPS tercatat otomatis. Tombol simpan baru aktif setelah semuanya lengkap.", file: f });
+    await p.locator(".pod label", { has: p.locator("input[name=kondisi][value=BAIK]") }).click();
     const r2 = await act(p, p.getByRole("button", { name: "Simpan bukti terima" }));
     ok(`[${cfg.key}] bukti terima tersimpan`, r2.ok && /Bukti terima tersimpan/.test(r2.ok), JSON.stringify(r2));
     await shot(p, cfg.labels[cfg.kurirD], "Barang sukses diterima", "Status menjadi Sudah diterima (tahap terakhir). Resi selesai dan tidak bisa diubah lagi.");

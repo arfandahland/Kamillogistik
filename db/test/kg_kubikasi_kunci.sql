@@ -14,10 +14,10 @@ UPDATE public.companies SET billing_basis = 'M3' WHERE id = current_setting('t.c
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 DO $$ DECLARE r jsonb; BEGIN
   r := public.create_shipment_full(current_setting('t.mks')::uuid,'LAUT','PT Kubikasi Uji','0811','Penerima M3','0822','Jl. Pettarani No. 5, Makassar','{"province":"Sulawesi Selatan","regency":"Kota Makassar","district":"Panakkukang","village":"Pandang","code":"73.71.07.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, current_setting('t.cm3')::uuid, NULL,
-    '{"contents":"Mebel","extra":{"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+    '{"contents":"Mebel","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
   PERFORM set_config('t.sm3', r->>'id', false);
   r := public.create_shipment_full(current_setting('t.mks')::uuid,'LAUT','Pengirim Kg','0811','Penerima Kg','0822','Jl. Pettarani No. 6, Makassar','{"province":"Sulawesi Selatan","regency":"Kota Makassar","district":"Panakkukang","village":"Pandang","code":"73.71.07.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
-    '{"contents":"Pakaian","extra":{"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+    '{"contents":"Pakaian","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
   PERFORM set_config('t.skg', r->>'id', false);
 END $$;
 RESET ROLE;

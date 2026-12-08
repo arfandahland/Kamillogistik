@@ -36,6 +36,11 @@ async function isiWilayah(p, nama = "area") {
   await tunggu(`${b}-kec`); await p.selectOption(`${b}-kec`, { label: "Panakkukang" });
   await tunggu(`${b}-desa`); const v = await p.$eval(`${b}-desa option:nth-child(2)`, (o) => o.value); await p.selectOption(`${b}-desa`, v);
   if (nama === "area" && (await p.locator("input[name=sj]").count()) > 0) { await p.locator("label", { has: p.locator("input[name=sj][value=tidak]") }).click(); }
+  if (nama === "area" && (await p.locator("input[name=packing]").count()) > 0) {
+    await p.locator("label", { has: p.locator("input[name=packing][value=TIDAK_PERLU]") }).click();
+    if ((await p.locator("input[name=asuransi]:checked").count()) === 0) await p.locator("label", { has: p.locator("input[name=asuransi][value=tidak]") }).click();
+    await p.locator("input[name=setuju]").check();
+  }
 }
 /** Akun Finance Pusat (satu-satunya peran yang boleh menerbitkan invoice). Dibuat sekali di awal uji. */
 const FIN = "finance.awal@uji.id";
@@ -423,6 +428,10 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await p.fill("#penerima", "");
     ok("nama penerima kosong → tombol terkunci", (await p.getByRole("button", { name: "Simpan bukti terima" }).count()) === 0);
     await p.fill("#penerima", "Budi Santoso");
+    ok("tombol terkunci sampai kondisi barang dipilih", (await p.getByRole("button", { name: "Simpan bukti terima" }).count()) === 0 && /kondisi barang/.test(await p.locator(".pod").innerText()));
+    await p.locator(".pod label", { has: p.locator("input[name=kondisi][value=ADA_CATATAN]") }).click();
+    ok("kondisi 'ada catatan' mewajibkan catatan", (await p.getByRole("button", { name: "Simpan bukti terima" }).count()) === 0);
+    await p.locator(".pod label", { has: p.locator("input[name=kondisi][value=BAIK]") }).click();
     await p.locator(".pod").screenshot({ path: `${OUT}/e2e-pod-form.png` });
     r = await act(p, p.getByRole("button", { name: "Simpan bukti terima" }));
     ok("bukti terima tersimpan", r.ok && /Bukti terima tersimpan/.test(r.ok), JSON.stringify(r));

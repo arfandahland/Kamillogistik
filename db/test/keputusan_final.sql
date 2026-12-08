@@ -26,12 +26,12 @@ END $$;
 SELECT t.as_user(current_setting('t.ksub')::uuid);
 DO $$ DECLARE r jsonb; BEGIN
   r := public.create_shipment_full(current_setting('t.jkt')::uuid,'LAUT','Pengirim Depo','0811','Penerima JKT','0822','Jl. Sudirman No. 1, Jakarta','{"province":"DKI Jakarta","regency":"Kota Jakarta Pusat","district":"Tanah Abang","village":"Bendungan Hilir","code":"31.71.01.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
-    '{"contents":"Sparepart","extra":{"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+    '{"contents":"Sparepart","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
   PERFORM set_config('t.rd2', r->>'id', false);
 END $$;
 SELECT t.as_user(current_setting('t.depo2')::uuid);
 SELECT t.fails($$select public.create_shipment_full(current_setting('t.jkt')::uuid,'LAUT','Budi','0811','Sari','0822','Jl. Sudirman No. 1, Jakarta','{"province":"DKI Jakarta","regency":"Kota Jakarta Pusat","district":"Tanah Abang","village":"Bendungan Hilir","code":"31.71.01.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
-    '{"contents":"Sparepart","extra":{"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb)$$, 'izin');
+    '{"contents":"Sparepart","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb)$$, 'izin');
 DO $$ DECLARE r jsonb; bc text; BEGIN
   r := jsonb_build_object('id', current_setting('t.rd2'));
   PERFORM public.record_inspection((r->>'id')::uuid, 'ORIGIN_HUB', 'sparepart', 'KARDUS', '["BAIK"]'::jsonb, NULL, jsonb_build_array('data:image/jpeg;base64,/9j/AAAA'));

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { supabaseServer, staffRpc } from "@/lib/supabase/server";
 import { normalizePhone } from "@kamil/core";
+import { KETENTUAN_AKTIF } from "@/lib/ketentuan";
 
 const back = (id: string, kind: "e" | "ok", msg: string): never =>
   redirect(`/app/resi/${id}?${kind}=${encodeURIComponent(msg)}`);
@@ -52,7 +53,8 @@ export async function buatResi(fd: FormData) {
       packaging: kategori === "UMUM" ? String(fd.get("kemasan") ?? "").trim() : "",
       fragile: fd.get("rapuh") === "on",
       extra: {
-        jadwalJemput: String(fd.get("jadwal") ?? "").trim(), waktuJemput: String(fd.get("waktu") ?? ""), asuransi: fd.get("asuransi") === "ya",
+        jadwalJemput: String(fd.get("jadwal") ?? "").trim(), waktuJemput: String(fd.get("waktu") ?? ""), asuransi: fd.get("asuransi") === "ya" ? true : fd.get("asuransi") === "tidak" ? false : undefined,
+        packingKayu: String(fd.get("packing") ?? ""), ketentuanVer: KETENTUAN_AKTIF, ketentuanSetuju: fd.get("setuju") === "on",
         caraBayar: String(fd.get("bayar") ?? ""), refPelanggan: String(fd.get("refpel") ?? "").trim(),
         ...(fd.get("sj") === "ya" ? { suratJalanKembali: true } : fd.get("sj") === "tidak" ? { suratJalanKembali: false } : {}),
         biayaLain: fd.getAll("bl_ket").map((k, i) => ({ ket: String(k ?? "").trim().slice(0, 80), jumlah: Math.round(Number(String(fd.getAll("bl_jml")[i] ?? "").replace(/\D/g, "")) || 0) })).filter((b) => b.ket && b.jumlah > 0 && b.jumlah <= 1e9).slice(0, 8),
@@ -76,6 +78,17 @@ export async function buatResi(fd: FormData) {
   back(data.id, "ok", "Resi sudah dibuat. Berikan nomor resinya ke pengirim.");
 }
 
+export async function simpanKetentuan(fd: FormData) {
+  const id = String(fd.get("id"));
+  const { error } = await staffRpc("resi_set_ketentuan", {
+    p_id: id, p_packing: String(fd.get("packing") ?? ""), p_asuransi: fd.get("asuransi") === "ya" ? true : fd.get("asuransi") === "tidak" ? false : null,
+    p_setuju: fd.get("setuju") === "on", p_ver: KETENTUAN_AKTIF,
+  });
+  revalidatePath(`/app/resi/${id}`);
+  if (error) back(id, "e", error);
+  back(id, "ok", "Pilihan packing kayu dan asuransi tersimpan.");
+}
+
 export async function lanjut(fd: FormData) {
   const id = String(fd.get("id"));
   const { error } = await staffRpc("advance_shipment", { p_id: id, p_to: String(fd.get("to")), p_client_event_id: crypto.randomUUID() });
@@ -89,6 +102,7 @@ export async function catatTerima(fd: FormData) {
   const { error } = await staffRpc("record_pod", {
     p_id: id, p_receiver: String(fd.get("penerima") ?? ""), p_photo: String(fd.get("foto") ?? ""), p_signature: String(fd.get("ttd") ?? ""),
     p_lat: num(fd.get("lat")), p_lng: num(fd.get("lng")), p_client_event_id: crypto.randomUUID(),
+    p_condition: String(fd.get("kondisi") ?? ""), p_condition_note: String(fd.get("kondisi_cat") ?? "") || null, p_paper: fd.get("kertas") === "on",
   });
   revalidatePath("/app");
   if (error) back(id, "e", error);

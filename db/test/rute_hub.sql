@@ -17,7 +17,7 @@ END $$;
 SELECT t.as_user(current_setting('t.kt')::uuid);
 DO $$ DECLARE r jsonb; g jsonb; BEGIN
   r := public.create_shipment_full(current_setting('t.jkt')::uuid,'LAUT','Pengirim Timur','0811','Penerima Jakarta','0822','Jl. Sudirman No. 1, Jakarta','{"province":"DKI Jakarta","regency":"Kota Jakarta Pusat","district":"Tanah Abang","village":"Bendungan Hilir","code":"31.71.01.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
-    '{"contents":"Ikan kering","extra":{"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+    '{"contents":"Ikan kering","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
   PERFORM set_config('t.rt', r->>'id', false);
   ASSERT (r->>'resiNo') LIKE 'KML-TTX-JKT-%', 'nomor resi memuat tujuan akhir: ' || (r->>'resiNo');
   g := public.staff_get_shipment((r->>'id')::uuid);
@@ -25,14 +25,14 @@ DO $$ DECLARE r jsonb; g jsonb; BEGIN
   ASSERT (g->'finalDest'->>'name') IS NOT NULL, 'tujuan akhir tersimpan: ' || g::text;
   -- tujuan hub itu sendiri tidak perlu transit
   r := public.create_shipment_full(current_setting('t.mks')::uuid,'LAUT','Pengirim Timur','0811','Penerima Makassar','0822','Jl. Pettarani No. 5, Makassar','{"province":"Sulawesi Selatan","regency":"Kota Makassar","district":"Panakkukang","village":"Pandang","code":"73.71.07.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
-    '{"contents":"Ikan kering","extra":{"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+    '{"contents":"Ikan kering","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
   ASSERT (public.staff_get_shipment((r->>'id')::uuid)->'finalDest') = 'null'::jsonb OR (public.staff_get_shipment((r->>'id')::uuid)->'finalDest') IS NULL, 'tujuan hub tanpa transit';
 END $$;
 -- rute langsung: kasir Jakarta ke Surabaya tidak berubah
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 DO $$ DECLARE r jsonb; g jsonb; BEGIN
   r := public.create_shipment_full(current_setting('t.sub')::uuid,'LAUT','Pengirim JKT','0811','Penerima SUB','0822','Jl. Gubeng No. 1, Surabaya','{"province":"Jawa Timur","regency":"Kota Surabaya","district":"Gubeng","village":"Airlangga","code":"35.78.01.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
-    '{"contents":"Suku cadang","extra":{"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+    '{"contents":"Suku cadang","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
   g := public.staff_get_shipment((r->>'id')::uuid);
   ASSERT (g->'dest'->>'code') = 'SUB', 'rute langsung tetap ke Surabaya';
 END $$;

@@ -16,7 +16,9 @@ import Ringkas from "@/components/Ringkas";
 import RevisiPanel from "@/components/RevisiPanel";
 import TutupResiPanel from "@/components/TutupResiPanel";
 import TeruskanPanel from "@/components/TeruskanPanel";
+import { LABEL_PACKING } from "@/lib/ketentuan";
 import { catatTerima, lanjut, periksa, serahkan, terima, timbang } from "../../actions";
+import { simpanKetentuan } from "../../actions";
 import { catatCod } from "../../cod/actions";
 import { kasirCatatBayar } from "../../bayar-tujuan/actions";
 import BackLink from "@/components/BackLink";
@@ -32,7 +34,7 @@ type Detail = {
   handovers: { id: string; state: string; fromName: string; toName: string; toMe: boolean; at: string }[];
   legs?: { seq: number; from: string; to: string; mode: string; note: string | null; at: string }[];
   at?: string | null;
-  details?: { contents: string | null; declaredValue: number | null; estWeightKg: number | null; packaging: string | null; fragile: boolean; extra?: { suratJalanKembali?: boolean; rincian?: { nama: string; qty: number }[]; jadwalJemput?: string; waktuJemput?: string; asuransi?: boolean; caraBayar?: string; refPelanggan?: string; biayaLain?: { ket: string; jumlah: number }[] } } | null;
+  details?: { contents: string | null; declaredValue: number | null; estWeightKg: number | null; packaging: string | null; fragile: boolean; extra?: { suratJalanKembali?: boolean; rincian?: { nama: string; qty: number }[]; jadwalJemput?: string; waktuJemput?: string; asuransi?: boolean; packingKayu?: string; ketentuanVer?: number; ketentuanSetuju?: boolean; caraBayar?: string; refPelanggan?: string; biayaLain?: { ket: string; jumlah: number }[] } } | null;
   closed?: { at: string; byName: string | null; note: string | null; proofUrl: string | null; senderPhone: string | null } | null;
   invoice: { invoiceNo: string; total: number; status: string; dueDate: string | null; billingRule?: string | null; tempoDays?: number | null; hardcopyAt?: string | null; calc: any } | null;
 };
@@ -40,7 +42,7 @@ type Detail = {
 type PayInfo = { gerbang: boolean; tidakPerlu: string | null; sudahBayar: boolean; konfirmasi: { metode: string; jumlah: number | null; at: string; oleh: string | null; catatan: string | null } | null; loket: { metode: string; jumlah: number; referensi: string | null; at: string; oleh: string | null; jenis: string }[] | null };
 const METODE_BAYAR: Record<string, string> = { TUNAI: "Tunai", TRANSFER: "Transfer", SUDAH_DI_ASAL: "Sudah dibayar di asal" };
 
-type Pod = { source?: string; receiverName: string; photo: string; signature: string; signedAt: string; lat: number | null; lng: number | null; by: string | null };
+type Pod = { source?: string; receiverName: string; photo: string; signature: string; signedAt: string; lat: number | null; lng: number | null; by: string | null; condition?: string | null; conditionNote?: string | null; paperSigned?: boolean };
 
 export default async function ResiDetail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ e?: string; ok?: string }> }) {
   const { id } = await params;
@@ -109,6 +111,11 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
           {CAN_PRINT_LABEL.includes(role) && (isOrigin || (here !== null && here === s.at)) && (
           <div className="resiact">
             <Link className="btn" href={`/app/resi/${s.id}/cetak`}><Icon name="print" size={20} /> Cetak label</Link>
+          </div>
+          )}
+          {(role === "MITRA_POS" && isOrigin || (role as string) === "SUPER_ADMIN") && s.status !== "CANCELLED" && (
+          <div className="resiact">
+            <Link className="btn ghost" href={`/app/resi/${s.id}/pod`}><Icon name="print" size={20} /> Cetak POD (surat serah terima)</Link>
           </div>
           )}
         </div>
@@ -243,13 +250,36 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
         <RevisiPanel s={s} role={isOrigin ? role : "VIEW"} />
         </div>
         <div className="dkol">
+        {role === "MITRA_POS" && isOrigin && !["DELIVERED", "CANCELLED"].includes(s.status) && (
+          <details className="card ringkas-ket" open={!s.details?.extra?.ketentuanSetuju}>
+            <summary><b>{s.details?.extra?.ketentuanSetuju ? "Ubah pilihan packing kayu dan asuransi" : "Pilihan packing kayu dan asuransi belum dicatat"}</b></summary>
+            <form action={simpanKetentuan} className="stack" style={{ marginTop: 10 }}>
+              <input type="hidden" name="id" value={s.id} />
+              <div className="kchips" role="radiogroup" aria-label="Packing kayu">
+                <span className="f">Packing kayu</span>
+                {([["YA", "Pakai packing kayu"], ["TOLAK", "Pelanggan menolak"], ["TIDAK_PERLU", "Tidak perlu"]] as const).map(([v, l]) => (
+                  <label className="kchip" key={v}><input type="radio" name="packing" value={v} required defaultChecked={s.details?.extra?.packingKayu === v} /> {l}</label>))}
+              </div>
+              <div className="kchips" role="radiogroup" aria-label="Asuransi">
+                <span className="f">Asuransi</span>
+                <label className="kchip"><input type="radio" name="asuransi" value="ya" required defaultChecked={s.details?.extra?.asuransi === true} /> Pakai asuransi</label>
+                <label className="kchip"><input type="radio" name="asuransi" value="tidak" defaultChecked={s.details?.extra?.asuransi === false} /> Pelanggan menolak</label>
+              </div>
+              <label className="rbcek"><input type="checkbox" name="setuju" required /> Pelanggan sudah diberi tahu ketentuan pengiriman dan menyetujui pilihannya.</label>
+              <p className="hint" style={{ margin: 0 }}>Bila memakai asuransi, nilai barang harus sudah terisi di resi.</p>
+              <SubmitButton steps={["Menyimpan pilihan…"]}>Simpan pilihan</SubmitButton>
+            </form>
+          </details>
+        )}
         {s.details && (s.details.contents || s.details.estWeightKg != null || (s.details.extra && Object.keys(s.details.extra).length > 0) || s.details.declaredValue != null || s.details.packaging || s.details.fragile) && (
           <div className="card">
             <h2>Data awal dari Kasir</h2>
             <dl className="kv" style={{ margin: 0 }}>
               {s.details.contents && (<><dt>Isi barang</dt><dd>{s.details.contents}{s.details.fragile ? " · rapuh" : ""}</dd></>)}
               {s.details.packaging && (<><dt>Kemasan</dt><dd>{s.details.packaging}</dd></>)}
-              {s.details.extra?.asuransi && (<><dt>Asuransi</dt><dd>Pakai asuransi</dd></>)}
+              {s.details.extra?.asuransi != null && (<><dt>Asuransi</dt><dd>{s.details.extra.asuransi ? <b>Pakai asuransi</b> : "Ditolak pelanggan, tanpa asuransi"}</dd></>)}
+              {s.details.extra?.packingKayu && (<><dt>Packing kayu</dt><dd>{LABEL_PACKING[s.details.extra.packingKayu] ?? s.details.extra.packingKayu}</dd></>)}
+              {s.details.extra?.ketentuanSetuju && (<><dt>Ketentuan</dt><dd>Pelanggan sudah diberi tahu dan setuju (versi {s.details.extra.ketentuanVer ?? 1})</dd></>)}
               {s.details.extra?.jadwalJemput && (<><dt>Jadwal jemput</dt><dd>{new Date(s.details.extra.jadwalJemput + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}{s.details.extra.waktuJemput ? ` · ${({ PAGI: "pagi", SIANG: "siang", SORE: "sore" } as Record<string, string>)[s.details.extra.waktuJemput] ?? ""}` : ""}</dd></>)}
               {s.details.extra?.suratJalanKembali != null && (<><dt>Surat jalan kembali</dt><dd>{s.details.extra.suratJalanKembali ? <b>Ya, wajib kembali</b> : "Tidak perlu"}</dd></>)}
               {Array.isArray(s.details.extra?.biayaLain) && s.details.extra.biayaLain.length > 0 && (<><dt>Biaya lain-lain</dt><dd>{s.details.extra.biayaLain.map((b: { ket: string; jumlah: number }) => `${b.ket} Rp${Number(b.jumlah).toLocaleString("id-ID")}`).join(" · ")}</dd></>)}
@@ -325,6 +355,8 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
               <dt>Diterima oleh</dt><dd>{pod.receiverName}</dd>
               <dt>Waktu</dt><dd>{tanggalWaktu(pod.signedAt)}</dd>
               {pod.by && (<><dt>Dicatat oleh</dt><dd>{pod.by}</dd></>)}
+              {pod.condition && (<><dt>Kondisi saat diterima</dt><dd>{pod.condition === "BAIK" ? "Baik, lengkap" : <b>Ada catatan: {pod.conditionNote}</b>}</dd></>)}
+              {pod.paperSigned && (<><dt>Lembar POD cetak</dt><dd>Sudah ditandatangani penerima</dd></>)}
               {pod.lat != null && pod.lng != null && (<><dt>Lokasi</dt><dd><a href={`https://www.google.com/maps?q=${pod.lat},${pod.lng}`} target="_blank" rel="noopener noreferrer">Lihat di peta</a></dd></>)}
             </dl>
             <div className="podgrid">

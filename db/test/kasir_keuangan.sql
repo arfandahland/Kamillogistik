@@ -28,9 +28,9 @@ SELECT t.fails($$select public.owner_create_staff('fkeu.nobranch@uji.id','Tanpa 
 SELECT t.as_user(current_setting('t.kj')::uuid);
 DO $$ DECLARE a jsonb; b jsonb; c jsonb; BEGIN
   a := public.create_shipment_full(current_setting('t.mks')::uuid,'LAUT','Pengirim Retail','0811','Penerima Retail','0822','Jl. Pettarani No. 1, Makassar','{"province":"Sulawesi Selatan","regency":"Kota Makassar","district":"Panakkukang","village":"Pandang","code":"73.71.07.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
-    '{"contents":"Mebel","extra":{"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+    '{"contents":"Mebel","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
   b := public.create_shipment_full(current_setting('t.mks')::uuid,'LAUT','Pengirim COD','0811','Penerima COD','0822','Jl. Pettarani No. 2, Makassar','{"province":"Sulawesi Selatan","regency":"Kota Makassar","district":"Panakkukang","village":"Pandang","code":"73.71.07.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
-    '{"contents":"Mebel","extra":{"suratJalanKembali":false,"caraBayar":"COD"}}'::jsonb);
+    '{"contents":"Mebel","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"COD"}}'::jsonb);
   PERFORM set_config('t.r1', a->>'id', false); PERFORM set_config('t.rcod', b->>'id', false);
 END $$;
 RESET ROLE;
@@ -116,9 +116,9 @@ END $$;
 SELECT t.as_user(current_setting('t.kj')::uuid);
 DO $$ DECLARE a jsonb; b jsonb; BEGIN
   a := public.create_shipment_full(current_setting('t.mks')::uuid,'LAUT','PT Mitra PKS KK','0811','Penerima PKS','0822','Jl. Pettarani No. 3, Makassar','{"province":"Sulawesi Selatan","regency":"Kota Makassar","district":"Panakkukang","village":"Pandang","code":"73.71.07.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, current_setting('t.co')::uuid, NULL,
-    '{"contents":"Alat","extra":{"suratJalanKembali":true,"caraBayar":"TRANSFER"}}'::jsonb);
+    '{"contents":"Alat","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":true,"caraBayar":"TRANSFER"}}'::jsonb);
   b := public.create_shipment_full(current_setting('t.mks')::uuid,'LAUT','PT Mitra PKS KK','0811','Penerima PKS 2','0822','Jl. Pettarani No. 4, Makassar','{"province":"Sulawesi Selatan","regency":"Kota Makassar","district":"Panakkukang","village":"Pandang","code":"73.71.07.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, current_setting('t.co')::uuid, NULL,
-    '{"contents":"Alat","extra":{"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+    '{"contents":"Alat","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
   PERFORM set_config('t.pks1', a->>'id', false); PERFORM set_config('t.pks2', b->>'id', false);
 END $$;
 SELECT t.fails($$select public.kasir_catat_bayar(current_setting('t.pks1')::uuid, 'TUNAI', 1000)$$, 'PKS');
@@ -220,9 +220,9 @@ DO $$ BEGIN ASSERT jsonb_typeof(public.my_pending_handovers()) = 'array', 'Kasir
 SELECT t.as_user(current_setting('t.kj')::uuid);
 DO $$ DECLARE v jsonb; n jsonb; BEGIN
   v := public.create_shipment_full(current_setting('t.mks')::uuid,'LAUT','Pengirim Mobil','0811','Penerima Mobil','0822','Jl. Pettarani No. 5, Makassar','{"province":"Sulawesi Selatan","regency":"Kota Makassar","district":"Panakkukang","village":"Pandang","code":"73.71.07.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, '{"kategori":"KENDARAAN"}'::jsonb,
-    '{"contents":"Mobil","extra":{"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+    '{"contents":"Mobil","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
   n := public.create_shipment_full(current_setting('t.mks')::uuid,'LAUT','Pengirim Biasa','0811','Penerima Biasa','0822','Jl. Pettarani No. 6, Makassar','{"province":"Sulawesi Selatan","regency":"Kota Makassar","district":"Panakkukang","village":"Pandang","code":"73.71.07.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
-    '{"contents":"Mebel","extra":{"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+    '{"contents":"Mebel","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
   PERFORM set_config('t.veh', v->>'id', false); PERFORM set_config('t.biasa', n->>'id', false);
 END $$;
 RESET ROLE;

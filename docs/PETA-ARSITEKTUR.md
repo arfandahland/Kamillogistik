@@ -62,3 +62,8 @@ Kata sandi dan kunci rahasia tidak disimpan di repositori.
 ## Tampilan
 
 Aplikasi petugas memakai Tema Malam Kamil (`globals.css`, bagian TEMA MALAM KAMIL, aktif lewat `body:has(.appshell)`); jangan menambah warna di luar token. Menu per peran didefinisikan di `lib/pusat.ts`: Pemilik dan Super Admin punya 6 topik (Operasi, Uang, Orang, Mitra, Harga, Sistem) dengan strip tab di tiap halaman (`components/TabTopik.tsx`); peran lain punya kelompok sendiri.
+
+## Jadwal kapal dan POD (migrasi 111)
+- Tabel `sailing_schedules` (diakses lewat RPC `jadwal_kapal_*`); `manifests.schedule_id` mengikat manifest ke jadwal; `public_track_extra` memuat kunci `jadwal` untuk cek resi.
+- Pilihan layanan disimpan di `shipments.extra` (`packingKayu`, `asuransi`, `ketentuanVer`, `ketentuanSetuju`); divalidasi `_cek_ketentuan` saat `create_shipment_full`, dikoreksi lewat `resi_set_ketentuan`.
+- `record_pod` mewajibkan kondisi barang; `pod_dokumen` menyediakan data cetak untuk `/app/resi/[id]/pod`.

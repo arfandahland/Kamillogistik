@@ -25,6 +25,8 @@ export default function PodForm({ id, action, defaultName }: { id: string; actio
   const [foto, setFoto] = useState("");
   const [fotoErr, setFotoErr] = useState("");
   const [ttd, setTtd] = useState("");
+  const [kondisi, setKondisi] = useState("");
+  const [kcat, setKcat] = useState("");
   const [gps, setGps] = useState<{ lat: number; lng: number } | null>(null);
   const [gpsState, setGpsState] = useState<"cari" | "ok" | "mati">("cari");
   const cv = useRef<HTMLCanvasElement>(null);
@@ -62,8 +64,9 @@ export default function PodForm({ id, action, defaultName }: { id: string; actio
     try { setFoto(await kecilkan(f)); } catch (e) { setFoto(""); setFotoErr(e instanceof Error ? e.message : "Foto gagal diproses."); }
   }
 
-  const siap = foto !== "" && ttd !== "" && nama.trim().length >= 2;
-  const kurang = [foto ? null : "foto barang", ttd ? null : "tanda tangan", nama.trim().length >= 2 ? null : "nama penerima"].filter(Boolean).join(", ");
+  const kondisiOk = kondisi === "BAIK" || (kondisi === "ADA_CATATAN" && kcat.trim().length >= 5);
+  const siap = foto !== "" && ttd !== "" && nama.trim().length >= 2 && kondisiOk;
+  const kurang = [foto ? null : "foto barang", ttd ? null : "tanda tangan", nama.trim().length >= 2 ? null : "nama penerima", kondisiOk ? null : "kondisi barang"].filter(Boolean).join(", ");
 
   return (
     <form action={action} className="card pod">
@@ -77,6 +80,17 @@ export default function PodForm({ id, action, defaultName }: { id: string; actio
 
       <label className="f" htmlFor="penerima">Nama penerima</label>
       <input id="penerima" name="penerima" value={nama} onChange={(e) => setNama(e.target.value)} autoComplete="off" required />
+
+      <fieldset className="kchips" style={{ border: 0, padding: 0, margin: "12px 0 0" }} aria-label="Kondisi barang saat diterima">
+        <legend className="f">Kondisi barang saat diterima</legend>
+        <label className="kchip"><input type="radio" name="kondisi" value="BAIK" checked={kondisi === "BAIK"} onChange={() => setKondisi("BAIK")} /> Baik, lengkap</label>
+        <label className="kchip"><input type="radio" name="kondisi" value="ADA_CATATAN" checked={kondisi === "ADA_CATATAN"} onChange={() => setKondisi("ADA_CATATAN")} /> Ada catatan (rusak/kurang)</label>
+      </fieldset>
+      {kondisi === "ADA_CATATAN" && (<>
+        <label className="f" htmlFor="kondisi_cat">Catatan kondisi (wajib, tulis yang rusak atau kurang)</label>
+        <input id="kondisi_cat" name="kondisi_cat" value={kcat} onChange={(e) => setKcat(e.target.value)} maxLength={300} placeholder="Contoh: 1 dus penyok, isi pecah" autoComplete="off" />
+      </>)}
+      <label className="rbcek" style={{ marginTop: 12 }}><input type="checkbox" name="kertas" /> Lembar POD cetak sudah ditandatangani penerima dan dibawa pulang</label>
 
       <label className="f">Foto barang di tempat penerima</label>
       {foto ? (

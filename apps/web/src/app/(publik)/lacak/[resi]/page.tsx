@@ -38,7 +38,7 @@ export default async function Track({ params }: P) {
 
   const t = r.body as PublicTrack;
   const nilai = t.status === "DELIVERED" ? await publicRpc<{ canRate: boolean; rated: boolean; stars: number | null }>("public_rating_state", { p_resi: t.resi }) : null;
-  const extra = await publicRpc<{ podPhoto: string | null; via: { hub: string; tujuanAkhir: string } | null; vendorEvents: { label: string; at: string }[] }>("public_track_extra", { p_resi: t.resi });
+  const extra = await publicRpc<{ podPhoto: string | null; via: { hub: string; tujuanAkhir: string } | null; vendorEvents: { label: string; at: string }[]; jadwal?: { kapal: string | null; voyage: string | null; berangkat: string | null; tiba: string | null; pelabuhanMuat: string | null; pelabuhanBongkar: string | null; terjadwal: boolean } | null }>("public_track_extra", { p_resi: t.resi });
   const items = [
     ...t.history.map((h, i) => ({ ...h, kind: i === t.history.length - 1 ? "now" : "done" })),
     ...t.upcoming.map((u) => ({ ...u, detail: "", at: "", location: null as string | null, kind: "todo" })),
@@ -71,6 +71,17 @@ export default async function Track({ params }: P) {
         )}
         {t.pod && extra?.podPhoto && extra.podPhoto.startsWith("data:image/") && (
           <figure style={{ marginTop: 12 }}><img src={extra.podPhoto} alt={`Foto barang diterima oleh ${t.pod.receiverName}`} style={{ maxWidth: "100%", borderRadius: 12 }} /><figcaption className="muted">Foto bukti terima</figcaption></figure>
+        )}
+        {extra?.jadwal && (extra.jadwal.kapal || extra.jadwal.tiba) && (
+          <div className="card" style={{ marginTop: 12 }}>
+            <p style={{ margin: 0 }}><Icon name="ship" size={18} /> <b>Pengangkutan laut</b></p>
+            <dl className="kv" style={{ margin: "8px 0 0" }}>
+              {extra.jadwal.kapal && (<><dt>Kapal</dt><dd>{extra.jadwal.kapal}{extra.jadwal.voyage ? ` · voyage ${extra.jadwal.voyage}` : ""}</dd></>)}
+              {extra.jadwal.berangkat && (<><dt>Perkiraan berangkat</dt><dd>{tanggalWaktu(extra.jadwal.berangkat)}{extra.jadwal.pelabuhanMuat ? ` · ${extra.jadwal.pelabuhanMuat}` : ""}</dd></>)}
+              {extra.jadwal.tiba && (<><dt>Perkiraan tiba</dt><dd>{tanggalWaktu(extra.jadwal.tiba)}{extra.jadwal.pelabuhanBongkar ? ` · ${extra.jadwal.pelabuhanBongkar}` : ""}</dd></>)}
+            </dl>
+            <p className="hint" style={{ marginBottom: 0 }}>Jadwal berupa perkiraan dan bisa berubah karena cuaca atau kondisi pelabuhan.</p>
+          </div>
         )}
         {extra?.via && <p style={{ marginTop: 12 }}><Icon name="ship" size={18} /> Barang singgah di hub <b>{extra.via.hub}</b>, lalu diteruskan ke <b>{extra.via.tujuanAkhir}</b>.</p>}
       </div>

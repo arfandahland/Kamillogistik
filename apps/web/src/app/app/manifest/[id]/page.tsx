@@ -7,15 +7,16 @@ import SubmitButton from "@/components/SubmitButton";
 import ManifestPindai from "@/components/ManifestPindai";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
-import { isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, terimaSemuaManifest, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
+import { ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, terimaSemuaManifest, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
 import Potong from "@/components/Potong";
 import BackLink from "@/components/BackLink";
 import ReconPanel, { type Recon } from "@/components/ReconPanel";
 
 export const metadata: Metadata = { title: "Manifest" };
 type Place = { code: string; city: string; name: string };
+type JadwalRow = { id: string; kapal: string; voyage: string | null; asalKode: string; tujuanKode: string; etd: string; eta: string | null; status: string };
 type M = {
-  id: string; code: string; status: "OPEN" | "SEALED" | "IN_TRANSIT" | "ARRIVED" | "UNLOADED"; mode: "LAUT" | "DARAT" | "UDARA"; seal: string | null; container: string | null; carrier: string | null; voyage?: string | null; modaDetail?: Record<string, string>; portLoad?: string | null; portUnload?: string | null;
+  id: string; code: string; status: "OPEN" | "SEALED" | "IN_TRANSIT" | "ARRIVED" | "UNLOADED"; mode: "LAUT" | "DARAT" | "UDARA"; seal: string | null; container: string | null; carrier: string | null; voyage?: string | null; scheduleId?: string | null; modaDetail?: Record<string, string>; portLoad?: string | null; portUnload?: string | null;
   departureAt: string | null; eta: string | null; note: string | null; createdAt: string; origin: Place; dest: Place; holder: string | null; iAmHolder: boolean; pendingTo: string | null; pendingToMe: boolean;
   shipments: { id: string; resiNo: string; status: string; receiver: string; basis?: string | null; items: { barcode: string; kg: number | null; cbm?: number; scanned: boolean }[] }[];
   totals: { resi: number; items: number; scanned: number; kg: number; cbm?: number };
@@ -37,6 +38,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   const wh = role === "WAREHOUSE" || role === "HUB_MANAGER";
   const kepala = role === "HUB_MANAGER"; // serah ke sopir dan serah terima di tujuan adalah tugas Kepala gudang
   const kasirAsal = role === "MITRA_POS" && bn === m.origin.name; // isi, data pengangkutan, dan segel manifest ditentukan Kasir cabang asal
+  const jadwalPilihan = kasirAsal && m.mode === "LAUT" && ["OPEN", "SEALED"].includes(m.status) ? ((await staffRpc<JadwalRow[]>("jadwal_kapal_list", { p_scope: "AKTIF" })).data ?? []).filter((x) => x.status === "OPEN" && x.asalKode === m.origin.code && x.tujuanKode === m.dest.code || x.id === m.scheduleId) : [];
   const atOrigin = wh && bn === m.origin.name, atDest = wh && bn === m.dest.name;
   const sopir = role === "CONTAINER_DRIVER" || role === "HUB_MANAGER";
   const mvRole = (role as string) === "MV"; // pengendali jadwal pengangkutan, boleh menekan Berangkat
@@ -106,6 +108,18 @@ export default async function ManifestDetail({ params, searchParams }: { params:
                     <span><code style={{ fontSize: 12.5, wordBreak: "break-all" }}>{c.resiNo}</code><br /><small>{c.receiver} · {c.items} barang · {Number(c.kg).toLocaleString("id-ID")} kg</small></span>
                     <button className="btn ghost sm">Tambah</button></form>))} /></>)}
             </div>
+  {kasirAsal && m.mode === "LAUT" && ["OPEN", "SEALED"].includes(m.status) && (
+            <form action={ikatJadwal} className="card rbsek">
+              <h2 className="cardh">Jadwal kapal</h2><input type="hidden" name="id" value={m.id} />
+              <p className="hint" style={{ marginTop: 0 }}>{m.scheduleId ? "Manifest terikat ke jadwal kapal. Nama kapal, voyage, berangkat, dan tiba mengikuti jadwal, dan terlihat pelanggan saat cek resi." : "Ikat manifest ke jadwal kapal supaya pelanggan melihat kapal dan perkiraan tiba saat cek resi."}</p>
+              <div className="rbf"><label className="f" htmlFor="jadwal">Pilih jadwal</label>
+                <select id="jadwal" name="jadwal" defaultValue={m.scheduleId ?? ""}>
+                  <option value="">{jadwalPilihan.length ? "Tanpa jadwal kapal" : "Belum ada jadwal terbuka untuk rute ini"}</option>
+                  {jadwalPilihan.map((j) => <option key={j.id} value={j.id}>{j.kapal}{j.voyage ? ` · ${j.voyage}` : ""} · berangkat {tanggalWaktu(j.etd)}</option>)}
+                </select></div>
+              <SubmitButton className="btn ghost" steps={["Menyimpan…"]}>Simpan jadwal</SubmitButton>
+              <p className="hint" style={{ marginBottom: 0 }}><Link href="/app/manifest/jadwal">Kelola jadwal kapal</Link></p>
+            </form>)}
   {kasirAsal && (          <form action={ubahManifest} className="card rbsek">
               <h2 className="cardh">Data pengangkutan</h2><input type="hidden" name="id" value={m.id} />
               <div className="rbf"><label className="f" htmlFor="kontainer">Nomor kontainer / AWB / plat truk</label><input id="kontainer" name="kontainer" defaultValue={m.container ?? ""} autoComplete="off" /></div>

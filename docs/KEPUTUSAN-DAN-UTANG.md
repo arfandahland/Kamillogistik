@@ -35,6 +35,9 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Tempo PKS bebas | Hitung mundur jatuh tempo PKS 0 sampai 365 hari (bukan hanya 30). Awal = tempo mitra bila diisi, selain itu 30; Finance bisa ubah per resi lewat `pks_set_tempo`. Migrasi 109. | Des 2026 |
 | Tanggal resi manual | Kasir cabang asal boleh menyetel tanggal resi ke masa lalu (maks 365 hari, tidak untuk resi batal), tercatat di audit. Migrasi 109. | Des 2026 |
 | Absensi per cabang | QR absen satu per cabang (Finance/HRD membuat); selfie wajib dari kamera; absen lapangan (GPS wajib) untuk jabatan lapangan; HRD meninjau absen janggal dan foto acuan wajah. QR tunggal lama dicabut, harus dicetak ulang. Migrasi 108. | Des 2026 |
+| Jadwal kapal | Kasir cabang asal menyusun jadwal kapal (kapal, voyage, ETD, ETA) di Manifest > Jadwal kapal dan mengikat manifest jalur laut ke jadwal yang rutenya sama. Data kapal di manifest mengikuti jadwal; kapal, voyage, berangkat, dan tiba tampil ke pelanggan di cek resi dan di /jadwal. | Des 2026 |
+| Packing kayu dan asuransi wajib dicatat | Saat membuat resi Kasir wajib memilih packing kayu (pakai / pelanggan menolak / tidak perlu), asuransi (pakai / menolak), dan mencentang bahwa pelanggan sudah diberi tahu ketentuan. Pilihan tersimpan di resi dengan nomor versi ketentuan dan tercetak di POD. | Des 2026 |
+| POD cetak | Kasir mencetak POD (surat serah terima) dari detail resi; driver membawanya, penerima menandatangani. Memuat pilihan layanan, klausul ketentuan berversi, dan kolom kondisi barang. Saat driver mencatat bukti terima di aplikasi, kondisi barang (baik / ada catatan) wajib diisi. | Des 2026 |
 | Menu Finance | Lima tombol: Ringkasan, Pemasukan, Pengeluaran, Klaim, Laporan. | Des 2026 |
 | Data harga v2 | 86 baris tanpa provinsi di berkas diisi "Jawa Tengah". Baris Kerinci yang kembar diberi label "Kerinci (Riau)". Kota yang memang muncul dua kali dengan tarif berbeda dibiarkan seperti di berkas. | Des 2026 |
 
@@ -67,3 +70,7 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 ## Selesai (Des 2026)
 - Bug absensi zona waktu: `hr_my_status` memakai WITA tetap, `hr_attend` memakai zona cabang. Diperbaiki di migrasi 096; tes SQL kini berjalan dengan zona WITA (`TEST_TZ`).
 - Galat hidrasi #418 di Kepegawaian tab Shift tidak bisa direproduksi saat dijalankan sendiri; diduga sesekali muncul saat navigasi cepat. Dipantau lewat e2e.
+
+## Utang: ketentuan POD (Des 2026)
+- Teks klausul di `apps/web/src/lib/ketentuan.ts` adalah DRAF, perlu ditinjau Pemilik/penasihat hukum. Batas ganti rugi bila barang tidak diasuransikan (`BATAS_GANTI_RUGI_TANPA_ASURANSI`) sengaja kosong sampai Pemilik menetapkan angkanya; mengubah klausul = tambah versi baru dan naikkan `KETENTUAN_AKTIF`.
+- Tanda tangan pengirim saat ini di kertas POD; belum ada unggah foto lembar tertanda tangan (hanya tanda centang "lembar sudah ditandatangani" saat bukti terima).

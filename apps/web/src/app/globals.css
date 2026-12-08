@@ -2591,3 +2591,14 @@ body:not(:has(.appshell)) .btn[disabled] svg, body:not(:has(.appshell)) .btn:dis
 @media (min-width: 1000px) {
   body:not(:has(.appshell)) main.wrap:has(> section > .svcgrid) { max-width: 1040px; }
 }
+
+/* ----- POD cetak (surat serah terima) ----- */
+.podcetak .podh { font-size: 14px; margin: 14px 0 4px; text-transform: uppercase; letter-spacing: .02em; }
+.podcetak .podkotak { font-size: 16px; font-family: ui-monospace, Menlo, monospace; }
+.podcetak .podcatat { font-size: 12px; margin-top: 3px; }
+.podcetak .podklausul { margin: 4px 0; padding-left: 18px; font-size: 12px; line-height: 1.45; }
+.podcetak .podklausul li { margin-bottom: 3px; }
+.podcetak .podttd { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; text-align: center; font-size: 12px; }
+.podcetak .podttd i { display: block; height: 64px; border-bottom: 1px solid #000; margin: 4px 0; }
+.podcetak .podfoot { font-size: 11px; margin-top: 10px; color: #333; }
+@media print { .podcetak { font-size: 12px; } .podcetak table { margin-top: 6px; } }

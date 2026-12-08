@@ -10,9 +10,9 @@ END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 DO $$ DECLARE a jsonb; b jsonb; BEGIN
   a := public.create_shipment_full(current_setting('t.mkss')::uuid,'LAUT','Pengirim COD A','0811','Penerima COD A','0822','Jl. Pettarani No. 31, Makassar','{"province":"Sulawesi Selatan","regency":"Kota Makassar","district":"Panakkukang","village":"Pandang","code":"73.71.07.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
-    '{"contents":"Mebel","extra":{"suratJalanKembali":false,"caraBayar":"COD"}}'::jsonb);
+    '{"contents":"Mebel","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"COD"}}'::jsonb);
   b := public.create_shipment_full(current_setting('t.mkss')::uuid,'LAUT','Pengirim COD B','0811','Penerima COD B','0822','Jl. Pettarani No. 32, Makassar','{"province":"Sulawesi Selatan","regency":"Kota Makassar","district":"Panakkukang","village":"Pandang","code":"73.71.07.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
-    '{"contents":"Mebel","extra":{"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+    '{"contents":"Mebel","extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
   PERFORM set_config('t.sa', a->>'id', false); PERFORM set_config('t.sb', b->>'id', false);
 END $$;
 RESET ROLE;
