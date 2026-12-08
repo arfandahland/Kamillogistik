@@ -1865,7 +1865,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       for (const h of target) {
         await s.page.goto(`${BASE}${h}`, { waitUntil: "domcontentloaded" }).catch(() => {}); await s.page.waitForTimeout(250);
         const path = new URL(s.page.url()).pathname, want = h.split("?")[0];
-        const izin = await s.page.locator(".err").first().innerText().catch(() => "");
+        const izin = await s.page.locator(".err").first().innerText({ timeout: 700 }).catch(() => "");
         if ((path !== want && !(want === "/app/cari" && path.startsWith("/app"))) || /izin/i.test(izin)) buruk.push(`${h} → ${path}${izin ? " (" + izin.slice(0, 40) + ")" : ""}`);
       }
       ok(`AK5 ${nama}: ${target.length} tautan menu semuanya terbuka`, buruk.length === 0, buruk.join("; "));
