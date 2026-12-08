@@ -4,7 +4,7 @@
  */
 export type LangkahTur = { judul: string; teks: string; sasaran?: string[]; tuju?: { href: string; label: string } };
 
-const AKUN: LangkahTur = { judul: "Akun dan absen", teks: "Di menu Akun Anda mengubah nama dan nomor WhatsApp, mengganti kata sandi, dan absen masuk atau pulang. Panduan ini bisa dibuka lagi dari sana kapan saja.", sasaran: ["a[href='/app/akun']"], tuju: { href: "/app/akun", label: "Buka Akun" } };
+const AKUN: LangkahTur = { judul: "Akun dan absen", teks: "Di menu Akun Anda mengubah nama dan nomor WhatsApp, mengganti kata sandi, dan melihat kode pegawai serta status absen (absen dilakukan dengan scan QR cabang lalu selfie). Panduan ini bisa dibuka lagi dari sana kapan saja.", sasaran: ["a[href='/app/akun']"], tuju: { href: "/app/akun", label: "Buka Akun" } };
 const PINDAI: LangkahTur = { judul: "Pindai label barang", teks: "Arahkan kamera ke barcode atau QR di label. Resi langsung terbuka dan Anda tinggal melanjutkan langkahnya. Bisa juga ketik kode manual.", sasaran: ["a[href='/app/pindai']"], tuju: { href: "/app/pindai", label: "Coba pindai" } };
 
 export const TUR: Record<string, LangkahTur[]> = {

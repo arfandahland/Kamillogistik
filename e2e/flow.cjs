@@ -70,7 +70,7 @@ const periksaDulu = async (p, opts = {}) => {
 const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)));
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"] }); // kamera palsu untuk uji selfie langsung
   // Prefetch tautan latar belakang (Next.js) membuat "networkidle" di peramban uji tidak pernah tercapai. Dibatalkan hanya di uji;
   // navigasi biasa tidak terpengaruh dan pengguna sungguhan tidak melihat bedanya.
   const _newContext = browser.newContext.bind(browser);
@@ -1232,10 +1232,12 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     // Absen dan cuti oleh petugas lapangan
     const kk = await login(browser, "kurir@uji.id", PASS, { width: 390, height: 844 });
     await kk.page.goto(`${BASE}/app/akun`, { waitUntil: "networkidle" });
-    await act(kk.page, kk.page.getByRole("button", { name: "Absen masuk" }));
-    ok("AE1 petugas bisa absen masuk dari menu Akun", /Absen masuk tercatat/.test(await pesan(kk.page)));
-    await act(kk.page, kk.page.getByRole("button", { name: "Absen pulang" }));
-    ok("AE2 petugas bisa absen pulang", /Absen pulang tercatat/.test(await pesan(kk.page)));
+    ok("AE1 menu Akun tidak lagi punya tombol absen satu ketukan; menampilkan kode pegawai dan petunjuk scan QR cabang + selfie", (await kk.page.getByRole("button", { name: /^Absen (masuk|pulang)$/ }).count()) === 0 && /Kode pegawai Anda: KL-JKT-\d{3}/.test(await text(kk.page)) && /scan QR cabang/i.test(await text(kk.page)));
+    ok("AE2 kurir (bertugas di lapangan) melihat tautan Absen lapangan", (await kk.page.locator("a[href='/absen/lapangan']").count()) === 1);
+    const lap = await browser.newContext({ viewport: { width: 390, height: 844 }, permissions: ["geolocation", "camera"], geolocation: { latitude: -6.2, longitude: 106.8 } }); const lpg = await lap.newPage();
+    await lpg.goto(`${BASE}/absen/lapangan`, { waitUntil: "networkidle" });
+    ok("AE2b halaman absen lapangan terbuka tanpa login: kamera langsung, tanpa unggah galeri", (await lpg.locator("#abs-kode").count()) === 1 && (await lpg.locator("input[type=file]").count()) === 0 && (await lpg.getByRole("button", { name: /Buka kamera/ }).count()) === 1);
+    await lap.close();
     // Profil: ubah nama dan WhatsApp sendiri
     await kk.page.goto(`${BASE}/app/akun`, { waitUntil: "networkidle" });
     ok("AM1 halaman Akun memuat data akun, ubah profil, dan keamanan", /Data akun/.test(await text(kk.page)) && await kk.page.locator("#akun-nama").count() === 1 && /Keamanan/.test(await text(kk.page)));
@@ -1618,17 +1620,23 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
 
       const fn = await login(browser, "fin.absen@uji.id", "Sandi2026a", { width: 390, height: 844 });
       await fn.page.goto(`${BASE}/app/absen/qr`, { waitUntil: "networkidle" });
+      ok("AZ4a QR absensi per cabang: belum memilih cabang tidak menampilkan QR, ada pilihan tiap cabang", (await fn.page.locator(".abs-qr-kotak svg").count()) === 0 && (await fn.page.locator(".arus-cap", { hasText: "Makassar" }).count()) >= 1);
+      await fn.page.locator(".arus-cap", { hasText: "Makassar" }).first().click();
+      await fn.page.waitForSelector(".abs-qr-kotak svg", { timeout: 20000 }).catch(() => {});
       const urlQr = ((await text(fn.page)).match(/https?:\/\/\S+\/absen\/[0-9a-f]{32}/) || [])[0] || "";
-      ok("AZ4 Finance melihat QR absensi tunggal dan alamat halaman absen", urlQr !== "" && (await fn.page.locator(".abs-qr-kotak svg").count()) === 1, urlQr);
+      ok("AZ4 Finance melihat QR khusus cabang Makassar dan alamat halaman absennya", urlQr !== "" && (await fn.page.locator(".abs-qr-kotak svg").count()) === 1 && /Makassar/.test(await fn.page.locator(".abs-qr").innerText()), urlQr);
       const alamat = urlQr.replace(/^https?:\/\/[^/]+/, BASE);
 
-      const pub = await browser.newContext({ viewport: { width: 390, height: 844 }, permissions: ["geolocation"], geolocation: { latitude: -5.1477, longitude: 119.4327 } });
+      const pub = await browser.newContext({ viewport: { width: 390, height: 844 }, permissions: ["geolocation", "camera"], geolocation: { latitude: -5.1477, longitude: 119.4327 } });
       const pp = await pub.newPage();
+      const ambilSelfie = async () => { await pp.getByRole("button", { name: /Buka kamera/ }).click(); await pp.getByRole("button", { name: /Ambil foto/ }).waitFor({ timeout: 15000 }); await pp.waitForFunction(() => { const v = document.querySelector("video"); return !!v && v.videoWidth > 0; }, null, { timeout: 15000 }); await pp.getByRole("button", { name: /Ambil foto/ }).click(); await pp.locator("img.kam-foto").waitFor({ timeout: 15000 }); };
       await pp.goto(alamat, { waitUntil: "networkidle" });
-      ok("AZ5 halaman absen terbuka tanpa login", /\/absen\//.test(pp.url()) && (await pp.locator("#abs-kode").count()) === 1);
+      ok("AZ5 halaman absen terbuka tanpa login, menyebut cabang, dan selfie hanya lewat kamera (tanpa unggah galeri)", /\/absen\//.test(pp.url()) && (await pp.locator("#abs-kode").count()) === 1 && /Makassar/.test(await text(pp)) && (await pp.locator("input[type=file]").count()) === 0);
       await noOverflow(pp, "Halaman absen (HP)");
       await pp.fill("#abs-kode", kodeP.toLowerCase()); await pp.fill("#abs-pin", "000000");
       await pp.waitForFunction(() => /Lokasi terbaca|Lokasi belum aktif/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
+      ok("AZ5b tombol Absen sekarang mati sebelum selfie diambil", await pp.getByRole("button", { name: "Absen sekarang" }).isDisabled());
+      await ambilSelfie();
       await pp.getByRole("button", { name: "Absen sekarang" }).click();
       await pp.waitForSelector(".err", { timeout: 15000 }).catch(() => {});
       ok("AZ6 PIN salah: pesan umum, tidak membocorkan data", /Kode pegawai atau PIN salah/.test(await text(pp)));
@@ -1636,11 +1644,39 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       await pp.getByRole("button", { name: "Absen sekarang" }).click();
       await pp.waitForSelector(".abs-hasil", { timeout: 20000 }).catch(() => {});
       const hasilP = await text(pp);
-      ok("AZ7 absen masuk tercatat dengan nama, cabang, jam, dan lokasi di dalam radius", /Absen masuk tercatat/.test(hasilP) && /Budi Absensi Uji/.test(hasilP) && /Makassar/.test(hasilP) && !/Di luar lokasi/.test(hasilP), hasilP.slice(0, 160));
+      ok("AZ7 absen masuk tercatat dengan nama, cabang, jam, dan lokasi di dalam radius; selfie pertama ditandai sebagai calon foto acuan", /Absen masuk tercatat/.test(hasilP) && /Budi Absensi Uji/.test(hasilP) && /Makassar/.test(hasilP) && !/Di luar lokasi/.test(hasilP) && /ditinjau HRD/.test(hasilP), hasilP.slice(0, 200));
       await pp.getByRole("button", { name: "Lihat riwayat saya" }).click();
       await pp.waitForSelector(".abs-riwayat", { timeout: 15000 }).catch(() => {});
       ok("AZ8 karyawan melihat riwayat sendiri tanpa login", (await pp.locator(".abs-riwayat li").count()) >= 1);
       await pub.close();
+
+      // Absen lapangan ditolak untuk karyawan tanpa izin lapangan
+      const lp2 = await browser.newContext({ viewport: { width: 390, height: 844 }, permissions: ["geolocation", "camera"], geolocation: { latitude: -5.1477, longitude: 119.4327 } });
+      const lq = await lp2.newPage();
+      await lq.goto(`${BASE}/absen/lapangan`, { waitUntil: "networkidle" });
+      await lq.fill("#abs-kode", kodeP); await lq.fill("#abs-pin", pinP);
+      await lq.waitForFunction(() => /Lokasi terbaca/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
+      await lq.getByRole("button", { name: /Buka kamera/ }).click(); await lq.getByRole("button", { name: /Ambil foto/ }).waitFor({ timeout: 15000 });
+      await lq.waitForFunction(() => { const v = document.querySelector("video"); return !!v && v.videoWidth > 0; }, null, { timeout: 15000 }); await lq.getByRole("button", { name: /Ambil foto/ }).click(); await lq.locator("img.kam-foto").waitFor({ timeout: 15000 });
+      await lq.getByRole("button", { name: "Absen sekarang" }).click();
+      await lq.waitForSelector(".err", { timeout: 15000 }).catch(() => {});
+      ok("AZ8b absen lapangan ditolak untuk karyawan tanpa izin dari HRD", /belum diaktifkan/.test(await text(lq)));
+      await lp2.close();
+
+      // HRD meninjau: selfie pertama jadi foto acuan
+      const hr2 = await login(browser, "hrd.absen@uji.id", "Sandi2026a", { width: 390, height: 844 });
+      await hr2.page.goto(`${BASE}/app/absen/tinjau`, { waitUntil: "networkidle" });
+      ok("AZ8c HRD melihat absen Budi di antrean tinjauan dengan alasan foto acuan pertama", /Budi Absensi Uji/.test(await text(hr2.page)) && /Foto acuan wajah pertama/.test(await text(hr2.page)));
+      await hr2.page.getByRole("button", { name: /Lihat foto dan bandingkan/ }).first().click();
+      await hr2.page.waitForSelector(".tj-foto img", { timeout: 20000 }).catch(() => {});
+      ok("AZ8d foto selfie tampil berdampingan dengan foto acuan", (await hr2.page.locator(".tj-foto img").count()) >= 2);
+      await noOverflow(hr2.page, "Tinjau absen (HP)");
+      await hr2.page.getByRole("button", { name: "Setujui" }).first().click();
+      await hr2.page.waitForSelector(".ok", { timeout: 20000 }).catch(() => {});
+      ok("AZ8e HRD menyetujui absen dan menjadikannya foto acuan", /Absen disetujui/.test(await text(hr2.page)));
+      await hr2.page.goto(`${BASE}/app/karyawan?q=Budi+Absensi`, { waitUntil: "networkidle" });
+      ok("AZ8f kartu karyawan menandai foto acuan wajah ada", /Foto acuan wajah ada/.test(await text(hr2.page)));
+      await hr2.ctx.close();
 
       await fn.page.goto(`${BASE}/app/keuangan/kehadiran`, { waitUntil: "networkidle" });
       ok("AZ9 Finance: rekap per cabang menampilkan kartu cabang dengan hadir dan terlambat", (await fn.page.locator(".kh-cab").count()) >= 2 && /Terlambat/.test(await text(fn.page)));
@@ -1657,6 +1693,8 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       const csv = await fn.page.evaluate(async () => (await fetch("/app/ekspor/kehadiran")).text());
       ok("AZ12 Finance: unduh CSV rekap kehadiran memuat karyawan", /Kode,Nama,Cabang/.test(csv.replace(/"/g, "")) && /Budi Absensi Uji/.test(csv));
       await fn.page.goto(`${BASE}/app/absen/qr`, { waitUntil: "networkidle" });
+      await fn.page.locator(".arus-cap", { hasText: "Makassar" }).first().click();
+      await fn.page.waitForSelector(".abs-qr-kotak svg", { timeout: 20000 }).catch(() => {});
       await fn.page.locator("details summary", { hasText: "Ganti QR" }).click();
       await fn.page.getByRole("button", { name: /Buat QR baru/ }).click();
       await fn.page.waitForSelector(".ok", { timeout: 15000 }).catch(() => {});

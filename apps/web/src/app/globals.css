@@ -2118,6 +2118,14 @@ body:has(.appshell) .arus-cari { flex-wrap: nowrap; overflow: hidden; }
 /* ABSENSI QR: halaman publik karyawan */
 .abs-gps { margin: 0; display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; color: var(--muted); } .abs-gps.ok { color: #0f766e; } .abs-gps.mati { color: #b45309; }
 .abs-selfie { width: 120px; height: 120px; object-fit: cover; border-radius: 14px; margin-top: 8px; border: 1px solid var(--line); }
+/* Selfie langsung dari kamera (tanpa unggah galeri) */
+.kam { display: grid; gap: 10px; justify-items: center; text-align: center; } .kam .f { justify-self: start; }
+.kam-layar { position: relative; width: min(320px, 100%); aspect-ratio: 1 / 1; border-radius: 22px; overflow: hidden; background: var(--card); border: 1px solid var(--line); }
+.kam-video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; } .kam-layar:not(.on) .kam-video { visibility: hidden; }
+.kam-kosong { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+.kam-hasil { display: grid; gap: 10px; justify-items: center; } .kam-foto { width: min(240px, 70vw); aspect-ratio: 1 / 1; object-fit: cover; border-radius: 22px; border: 1px solid var(--line); }
+.kam .btn { min-width: 200px; } .kam .hint, .kam .err { justify-self: stretch; text-align: left; }
+.abs-lap { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; color: var(--muted); margin: 0; }
 .abs-hasil { text-align: center; justify-items: center; }
 .abs-ik { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; } .abs-ik.ok { background: #d1fae5; color: #047857; } .abs-ik.info { background: #fef3c7; color: #b45309; }
 .abs-jam { margin: 0; font-size: 34px; font-weight: 800; display: flex; align-items: baseline; gap: 8px; justify-content: center; } .abs-jam small { font-size: 12px; font-weight: 600; color: var(--muted); margin-right: 6px; } .abs-jam span { font-size: 22px; color: var(--muted); }
@@ -2565,3 +2573,8 @@ body:has(.appshell) .rincian > .row { display: grid; gap: 8px; justify-items: st
 /* Baris tombol di dalam kartu beranda: sama lebar, sejajar, satu baris teks; menumpuk bila layar sempit */
 body:has(.appshell) .hubcard > .row:has(> .btn) { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 10px; }
 body:has(.appshell) .hubcard > .row > .btn { justify-content: center; white-space: nowrap; width: 100%; }
+/* Tinjau absen: foto berdampingan */
+.tj-foto { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.tj-foto figure { margin: 0; display: grid; gap: 4px; text-align: center; font-size: 12.5px; color: var(--muted); }
+.tj-foto img, .tj-kosong { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); background: var(--card); }
+.tj-kosong { display: grid; place-items: center; color: var(--muted); }

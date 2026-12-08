@@ -6,6 +6,7 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 
 | Topik | Keputusan | Sejak |
 |---|---|---|
+| Absensi per cabang, selfie kamera, absen lapangan | (1) QR absen dibuat dari pusat (Finance, HRD, Super Admin) dan **khusus per cabang/kantor**; QR tunggal lama dicabut. (2) **Semua karyawan wajib absen** (Konten ikut; Super Admin dan Pemilik tidak). Tombol absen satu ketukan di menu Akun dihapus. (3) **Selfie wajib** tiap absen masuk dan pulang, diambil langsung dari kamera depan (`getUserMedia`), tanpa unggah galeri; foto gelap/tertutup ditolak. (4) **Absen lapangan** (`/absen/lapangan`) untuk petugas yang langsung ke depo atau lokasi lain: butuh izin HRD, selfie dan GPS wajib; lokasi dicocokkan ke cabang/gudang/depo terdaftar, bila tidak cocok ditandai untuk ditinjau HRD. (5) Absen ditandai (QR cabang lain, di luar radius, tanpa lokasi, lapangan di luar lokasi dikenal, foto acuan pertama) masuk antrean **Tinjau absen** HRD. (6) **Foto acuan wajah** per karyawan: selfie pertama jadi calon acuan, disetujui HRD, lalu HRD membandingkan selfie berikutnya berdampingan. Pencocokan wajah otomatis belum ada (kolom skor sudah disiapkan). Ditolak HRD tetap tercatat; jam diperbaiki lewat Koreksi absen. (Migrasi 108) | Des 2026 |
 | Invoice hanya diterbitkan Finance Pusat | (peran FINANCE, tanpa cabang). Kasir hanya menerbitkan resi, mencatat pembayaran di loket (`kasir_catat_bayar`), dan mengirim data; Kasir tidak punya halaman Tagihan. Dasar invoice: data transaksi Kasir cabang + Surat Jalan Kembali (PKS). (Migrasi 103) | Des 2026 |
 | Cabang operasional aktif: Jakarta (pusat), Makassar, Surabaya. | HUB BPN dan MRW dinonaktifkan bila belum dipakai. Titik MITRA tujuan (~90) sengaja tetap aktif sebagai tujuan kiriman. | Des 2026 |
 | Admin Keuangan Cabang | (peran baru FINANCE_CABANG, terikat cabang): hanya memvalidasi status bayar di cabang tujuan (`/app/bayar-tujuan`) dan menutup/melihat kas. Tidak menerbitkan invoice. | Des 2026 |
@@ -36,6 +37,8 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 
 | Prioritas | Masalah | Catatan |
 |---|---|---|
+| Sedang | Pengenalan wajah otomatis | Saat ini selfie dibandingkan HRD secara manual dengan foto acuan. Tahap berikut: pencocokan di peramban (embedding wajah, skor disimpan di `in_wajah_skor`/`out_wajah_skor`) dan deteksi kehidupan sederhana. Perlu uji coba di HP petugas sungguhan lebih dulu. |
+| Rendah | Selfie "langsung" tidak bisa dibuktikan 100% | Peramban tidak bisa menjamin foto bukan hasil kamera virtual. Mitigasi: tanpa input file, waktu server, GPS, ID perangkat, deteksi perangkat bersama, dan tinjauan HRD. |
 | Tinggi | Aksi pemilik akun | Perlindungan kata sandi bocor (Supabase Auth), nonaktifkan akun uji `@kamil-uji.test`, ganti kata sandi sementara. |
 | Sedang | Pencarian dan paginasi sisi database | Daftar panjang masih disaring di klien. Perlu dipindah ke database begitu resi menumpuk. |
 | Sedang | Galat hidrasi #418 di Ringkasan harian | Penyebab belum ditemukan. |

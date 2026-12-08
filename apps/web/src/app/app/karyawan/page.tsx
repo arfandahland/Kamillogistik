@@ -11,6 +11,7 @@ import KaryawanKartu, { type Karyawan } from "@/components/KaryawanKartu";
 
 export const metadata: Metadata = { title: "Karyawan dan Absensi" };
 export const dynamic = "force-dynamic";
+type HariIni = { wajib: number; hadir: number; belum: number; belumLewatJam: number; cuti: number; menungguTinjau: number; tanpaPin: number; daftarBelum: { id: string; kode: string; nama: string; cabang: string; jabatan: string | null; lewatJam: boolean; pinAda: boolean }[] };
 type Cabang = { id: string; kode: string; nama: string; zona: string; karyawan: number };
 const STATUS: [string, string][] = [["aktif", "Aktif"], ["nonaktif", "Nonaktif"], ["belumpin", "Belum punya PIN"], ["semua", "Semua"]];
 
@@ -23,6 +24,8 @@ export default async function KaryawanHalaman({ searchParams }: { searchParams: 
   const cab = await staffRpc<Cabang[]>("hr_cabang_absen_list");
   const cabang = cab.data ?? [];
   const c = cabang.find((x) => x.id === sp.c)?.id ?? "";
+  const hi = await staffRpc<HariIni>("hr_hari_ini", { p_branch: c || null });
+  const h = hi.data;
   const r = await staffRpc<Karyawan[]>("hr_pegawai_list", { p_branch: c || null, p_q: q || null });
   const semua = r.data ?? [];
   const rows = semua.filter((e) => (st === "semua" ? true : st === "aktif" ? e.aktif : st === "nonaktif" ? !e.aktif : e.aktif && !e.pinAda));
@@ -38,15 +41,22 @@ export default async function KaryawanHalaman({ searchParams }: { searchParams: 
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}{sp.e && <div className="err" role="alert">{sp.e}</div>}{(r.error || cab.error) && <div className="err">{r.error ?? cab.error}</div>}
       <StatRow items={[
         { ikon: "users", n: aktif.length, label: "Karyawan aktif" },
-        { ikon: "check", n: aktif.filter((e) => e.masuk).length, label: "Sudah absen hari ini" },
-        { ikon: "clock", n: aktif.filter((e) => !e.masuk).length, label: "Belum absen", warm: aktif.some((e) => !e.masuk) },
+        { ikon: "check", n: h?.hadir ?? aktif.filter((e) => e.masuk).length, label: "Sudah absen hari ini" },
+        { ikon: "clock", n: h?.belum ?? aktif.filter((e) => !e.masuk).length, label: "Belum absen (wajib)", warm: (h?.belum ?? 0) > 0 },
+        { ikon: "camera", n: h?.menungguTinjau ?? 0, label: "Absen perlu ditinjau", warm: (h?.menungguTinjau ?? 0) > 0 },
         { ikon: "lock", n: aktif.filter((e) => !e.pinAda).length, label: "Belum punya PIN", warm: aktif.some((e) => !e.pinAda) },
       ]} />
       <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
-        <Link href="/app/absen/qr" className="btn ghost sm"><Icon name="qr" size={16} /> QR absensi</Link>
+        <Link href="/app/absen/qr" className="btn ghost sm"><Icon name="qr" size={16} /> QR absensi per cabang</Link>
+        <Link href="/app/absen/tinjau" className="btn ghost sm"><Icon name="camera" size={16} /> Tinjau absen{h && h.menungguTinjau > 0 ? ` (${h.menungguTinjau})` : ""}</Link>
         <Link href="/app/keuangan/kehadiran" className="btn ghost sm"><Icon name="chart" size={16} /> Rekap kehadiran</Link>
         <Link href="/app/karyawan/cabang" className="btn ghost sm"><Icon name="sliders" size={16} /> Pengaturan absen cabang</Link>
       </div>
+      {h && h.belum > 0 && (
+        <details className="card admnew" open={h.belumLewatJam > 0}><summary>Belum absen hari ini: {h.belum} karyawan{h.belumLewatJam > 0 ? ` (${h.belumLewatJam} sudah lewat jam masuk)` : ""}</summary>
+          <ul className="rows">{h.daftarBelum.slice(0, 60).map((x) => <li key={x.id}><span><b>{x.nama}</b><small>{x.kode} · {x.cabang}{x.jabatan ? ` · ${x.jabatan}` : ""}</small></span>{x.lewatJam && <em className="warn">Lewat jam masuk</em>}{!x.pinAda && <em className="warn">Belum punya PIN</em>}</li>)}</ul>
+        </details>
+      )}
       {bisaUbah && <KaryawanBaru cabang={cabang.map((x) => ({ id: x.id, nama: x.nama }))} awal={c} />}
       <form action="/app/karyawan" role="search" className="arus-cari">
         <Icon name="search" size={18} className="ico" />

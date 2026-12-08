@@ -24,7 +24,7 @@ Supabase (PostgreSQL + Auth + Storage)
 |---|---|
 | `apps/web` | Aplikasi Next.js. `src/app` halaman, `src/components` komponen, `src/lib` pembantu (auth, RPC, menu, SEO). |
 | `packages/core` | Logika bisnis murni TypeScript tanpa framework: tarif (`tariff.ts`), kode resi (`resi.ts`), status, daftar harga (`service/daftarHarga.ts`), teks dan label peran (`service/staffText.ts`), asisten chat. Punya tes sendiri (`npm test`). |
-| `db/migrations` | Migrasi SQL bernomor `001`…`095`, dijalankan berurutan. Setiap perubahan skema atau fungsi database = satu berkas baru, tidak pernah mengubah berkas lama. |
+| `db/migrations` | Migrasi SQL bernomor `001`…`108`, dijalankan berurutan. Setiap perubahan skema atau fungsi database = satu berkas baru, tidak pernah mengubah berkas lama. |
 | `db/test` | Tes SQL per fitur dan `run.sh` yang menjalankan semua migrasi lalu semua tes pada Postgres lokal. |
 | `db/seed` | Data awal: akun uji per peran, cabang MV, daftar harga publik (`seed_daftar_harga.sql`). |
 | `e2e` | Uji peramban penuh: `run.sh` membangun aplikasi, menyalakan tiruan Supabase (`fake-supabase.mjs`) di atas database uji, lalu `flow.cjs` menjalankan alur semua peran. |
@@ -40,6 +40,8 @@ Supabase (PostgreSQL + Auth + Storage)
 **Kalkulator ongkir.** Rute dari master tarif (`routes_services`) digabung dengan daftar harga publik (`price_list`). Daftar harga dimuat dari database oleh `lib/daftarHargaDb.ts` (`public_price_list_v2`); bila database kosong, dipakai bawaan di `packages/core/src/service/daftarHarga.ts`. Kalkulator hanya perkiraan; harga resi ditentukan Kasir.
 
 **Resi.** Dibuat hanya oleh Kasir. Status berjalan dari `CREATED` sampai `DELIVERED`; `CANCELLED` menghentikan resi (invoice di-void, tidak bisa dimuat ke manifest). Pelacakan ditulis ke `tracking_logs`; perubahan data resi ke `shipment_revisions`.
+
+**Absensi (migrasi 061, 067, 096, 108).** Karyawan (`hr_employees`, kode `KL-<CABANG>-NNN`, PIN ber-hash, izin `absen_lapangan`, foto acuan `wajah_acuan`) terpisah dari akun aplikasi. Absen disimpan di `hr_absensi` (mode `KANTOR` atau `LAPANGAN`, selfie `in_foto`/`out_foto`, lokasi, `tinjau` TIDAK/MENUNGGU/DISETUJUI/DITOLAK). QR khusus per cabang di `hr_qr` (satu aktif per cabang). Halaman publik: `/absen/[token]` (scan QR cabang) dan `/absen/lapangan` (tanpa QR, GPS wajib). Selfie diambil lewat `components/KameraSelfie.tsx` (kamera depan, tanpa unggah galeri). HRD: `/app/karyawan`, `/app/absen/qr`, `/app/absen/tinjau`. Fungsi inti `_absen_proses` dipakai `absen_catat` dan `absen_lapangan`.
 
 ## Tabel penting
 

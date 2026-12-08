@@ -52,3 +52,19 @@ export async function simpanCabang(fd: FormData) {
   segarkan(); revalidatePath("/app/karyawan/cabang");
   redirect(`/app/karyawan/cabang?${r.error ? "e" : "ok"}=${encodeURIComponent(r.error ?? "Pengaturan absen cabang disimpan.")}#c-${str(fd, "id")}`);
 }
+
+/** Izinkan atau cabut absen lapangan (tanpa QR) untuk karyawan yang bertugas di luar kantor. */
+export async function ubahLapangan(fd: FormData) {
+  const back = str(fd, "back") || "/app/karyawan";
+  const r = await staffRpc("hr_pegawai_lapangan", { p_id: str(fd, "id"), p_boleh: str(fd, "boleh") === "1" });
+  segarkan();
+  redirect(`${back}${back.includes("?") ? "&" : "?"}${r.error ? "e" : "ok"}=${encodeURIComponent(r.error ?? "Izin absen lapangan diubah.")}`);
+}
+
+/** Hapus foto acuan wajah; selfie berikutnya menjadi calon foto acuan baru dan menunggu persetujuan. */
+export async function resetWajah(fd: FormData) {
+  const back = str(fd, "back") || "/app/karyawan";
+  const r = await staffRpc("hr_wajah_reset", { p_emp: str(fd, "id") });
+  segarkan();
+  redirect(`${back}${back.includes("?") ? "&" : "?"}${r.error ? "e" : "ok"}=${encodeURIComponent(r.error ?? "Foto acuan wajah direset. Selfie berikutnya menjadi calon acuan baru.")}`);
+}

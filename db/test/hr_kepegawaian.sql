@@ -9,16 +9,19 @@ RESET ROLE;
 SELECT t.as_anon();
 SELECT t.fails($$select public.hr_attend('MASUK')$$, 'permission denied');
 SELECT t.as_user('00000000-0000-0000-0000-000000000003');
-SELECT t.fails($$select public.hr_attend('PULANG')$$, 'belum absen masuk');
-SELECT t.fails($$select public.hr_attend('LEMBUR')$$, 'tidak dikenal');
-DO $$ BEGIN
-  PERFORM public.hr_attend('MASUK');
-  ASSERT (public.hr_my_status()->>'masuk') IS NOT NULL, 'absen masuk tercatat';
-END $$;
-SELECT t.fails($$select public.hr_attend('MASUK')$$, 'sudah absen masuk');
-DO $$ BEGIN PERFORM public.hr_attend('PULANG'); ASSERT (public.hr_my_status()->>'pulang') IS NOT NULL, 'absen pulang tercatat'; END $$;
-SELECT t.fails($$select public.hr_attend('PULANG')$$, 'sudah absen pulang');
--- Hari kerja status pribadi mengikuti zona absen cabang (bukan selalu WITA), sama dengan hr_attend.
+SELECT t.fails($$select public.hr_attend('MASUK')$$, 'scan QR cabang');
+SELECT t.fails($$select public.hr_attend('PULANG')$$, 'scan QR cabang');
+DO $$ BEGIN ASSERT (public.hr_my_status()->>'masuk') IS NULL, 'tombol satu ketukan sudah dihapus: belum ada absen'; ASSERT (public.hr_my_status()->>'wajibAbsen')::boolean, 'karyawan aktif wajib absen'; END $$;
+RESET ROLE;
+-- Absen masuk/pulang kini hanya lewat QR cabang atau absen lapangan; di sini baris absen dibuat langsung agar uji shift, cuti, dan rekap tetap berjalan.
+INSERT INTO public.hr_absensi(employee_id, work_date, check_in, sumber) SELECT h.id, (now() AT TIME ZONE b.absen_zona)::date, now(), 'APLIKASI' FROM public.hr_employees h JOIN public.branches_partners b ON b.id = h.branch_id WHERE h.user_id = '00000000-0000-0000-0000-000000000003';
+SELECT t.as_user('00000000-0000-0000-0000-000000000003');
+DO $$ BEGIN ASSERT (public.hr_my_status()->>'masuk') IS NOT NULL, 'absen masuk tercatat'; END $$;
+RESET ROLE;
+UPDATE public.hr_absensi SET check_out = now() WHERE employee_id = (SELECT id FROM public.hr_employees WHERE user_id = '00000000-0000-0000-0000-000000000003') AND check_out IS NULL;
+SELECT t.as_user('00000000-0000-0000-0000-000000000003');
+DO $$ BEGIN ASSERT (public.hr_my_status()->>'pulang') IS NOT NULL, 'absen pulang tercatat'; END $$;
+-- Hari kerja status pribadi mengikuti zona absen cabang (bukan selalu WITA), sama dengan absen QR.
 CREATE TEMP TABLE IF NOT EXISTS t_tgl(x text);
 TRUNCATE t_tgl; GRANT ALL ON t_tgl TO PUBLIC;
 DO $$ BEGIN INSERT INTO t_tgl SELECT public.hr_my_status()->>'tanggal'; END $$;

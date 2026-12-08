@@ -1,8 +1,10 @@
 import { staffRpc } from "@/lib/supabase/server";
 import SubmitButton from "./SubmitButton";
-import { absen, ajukanCuti } from "@/app/app/pegawai/actions";
+import Link from "next/link";
+import Icon from "./Icon";
+import { ajukanCuti } from "@/app/app/pegawai/actions";
 
-type St = { tanggal: string; masuk: string | null; pulang: string | null; shiftHariIni: string | null; shiftBesok: string | null;
+type St = { tanggal: string; wajibAbsen?: boolean; kode?: string | null; cabang?: string | null; lapangan?: boolean; pinAda?: boolean; masuk: string | null; pulang: string | null; shiftHariIni: string | null; shiftBesok: string | null;
   cuti: { id: string; kind: string; dari: string; sampai: string; alasan: string; status: string; catatan: string | null }[]; dokumenHampirHabis: { kind: string; berlaku: string }[] };
 const jam = (iso: string | null) => (iso ? new Date(iso).toLocaleTimeString("id-ID", { timeZone: "Asia/Makassar", hour: "2-digit", minute: "2-digit" }).replace(".", ":") : "");
 const tgl = (iso: string) => new Date(iso.slice(0, 10) + "T00:00:00Z").toLocaleDateString("id-ID", { timeZone: "UTC", day: "numeric", month: "short" });
@@ -20,8 +22,11 @@ export default async function AbsenKartu() {
         <h2>Absen hari ini</h2>
         <p className="muted" style={{ margin: 0 }}>{d.masuk ? `Masuk ${jam(d.masuk)}${d.pulang ? ` · pulang ${jam(d.pulang)}` : ""}` : "Belum absen masuk."}{d.shiftHariIni ? ` · shift ${d.shiftHariIni.toLowerCase()}` : ""}{d.shiftBesok ? ` · besok ${d.shiftBesok.toLowerCase()}` : ""}</p>
         {d.dokumenHampirHabis.length > 0 && <p className="down" style={{ margin: 0, fontWeight: 700 }}>Perhatian: {d.dokumenHampirHabis.map((x) => `${x.kind} berlaku sampai ${tgl(x.berlaku)}`).join(", ")}. Segera diperpanjang.</p>}
-        {!d.masuk && <form action={absen}><input type="hidden" name="aksi" value="MASUK" /><SubmitButton steps={["Mencatat absen masuk…"]}>Absen masuk</SubmitButton></form>}
-        {d.masuk && !d.pulang && <form action={absen}><input type="hidden" name="aksi" value="PULANG" /><SubmitButton className="btn ghost" steps={["Mencatat absen pulang…"]}>Absen pulang</SubmitButton></form>}
+        {d.kode && <p style={{ margin: 0 }}>Kode pegawai Anda: <b>{d.kode}</b>{d.cabang ? ` · ${d.cabang}` : ""}</p>}
+        {d.wajibAbsen && !d.pulang && (
+          <p className="hint" style={{ margin: 0 }}>{d.masuk ? "Saat pulang, scan lagi QR cabang lalu selfie." : "Absen wajib: scan QR cabang Anda, isi kode dan PIN, lalu selfie langsung dengan kamera."}{d.pinAda === false ? " PIN Anda belum dibuat; minta HRD membuatkan." : ""}</p>
+        )}
+        {d.lapangan && !d.pulang && <Link href="/absen/lapangan" className="btn ghost"><Icon name="pin" size={16} /> Absen lapangan (langsung ke depo atau lokasi lain)</Link>}
       </div>
       <form action={ajukanCuti} className="card stack">
         <h2>Ajukan cuti, izin, atau sakit</h2>

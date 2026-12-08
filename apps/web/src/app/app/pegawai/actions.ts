@@ -9,10 +9,6 @@ const kembali = (url: string, kind: "e" | "ok", msg: string): never => redirect(
 const selesai = (url: string, r: { error: string | null }, ok: string): never => { revalidatePath("/app/pegawai"); revalidatePath("/app/akun"); return r.error ? kembali(url, "e", r.error) : kembali(url, "ok", ok); };
 
 /* ----- Semua petugas ----- */
-export async function absen(fd: FormData) {
-  const aksi = str(fd, "aksi");
-  selesai("/app/akun", await staffRpc("hr_attend", { p_action: aksi }), aksi === "MASUK" ? "Absen masuk tercatat." : "Absen pulang tercatat.");
-}
 export async function ajukanCuti(fd: FormData) {
   selesai("/app/akun", await staffRpc("hr_leave_request", { p_kind: str(fd, "jenis"), p_from: tglOk(str(fd, "dari")), p_to: tglOk(str(fd, "sampai")), p_reason: str(fd, "alasan") }), "Pengajuan terkirim. HRD akan memutuskan.");
 }

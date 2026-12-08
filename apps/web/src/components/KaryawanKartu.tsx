@@ -2,9 +2,9 @@
 import { useActionState } from "react";
 import Icon from "./Icon";
 import PinHasil from "./PinHasil";
-import { simpanKaryawan, resetPin, koreksiAbsen, ubahAktif, type HasilKaryawan } from "@/app/app/karyawan/actions";
+import { simpanKaryawan, resetPin, koreksiAbsen, ubahAktif, ubahLapangan, resetWajah, type HasilKaryawan } from "@/app/app/karyawan/actions";
 
-export type Karyawan = { id: string; kode: string; nama: string; cabangId: string; cabang: string; jabatan: string | null; telepon: string | null; aktif: boolean; akun: boolean; pinAda: boolean; terkunci: boolean; masuk: string | null; pulang: string | null };
+export type Karyawan = { id: string; kode: string; nama: string; cabangId: string; cabang: string; jabatan: string | null; telepon: string | null; aktif: boolean; akun: boolean; pinAda: boolean; terkunci: boolean; masuk: string | null; pulang: string | null; lapangan?: boolean; wajah?: string };
 
 export default function KaryawanKartu({ e, cabang, bisaUbah, hariIni, zona, back }: { e: Karyawan; cabang: { id: string; nama: string }[]; bisaUbah: boolean; hariIni: string; zona: string; back: string }) {
   const [ub, aksiUb, sibukUb] = useActionState<HasilKaryawan | null, FormData>(simpanKaryawan, null);
@@ -21,6 +21,10 @@ export default function KaryawanKartu({ e, cabang, bisaUbah, hariIni, zona, back
         {e.aktif && !e.pinAda && <em className="warn">Belum punya PIN</em>}
         {e.terkunci && <em className="warn">PIN terkunci</em>}
         {e.akun && <em>Punya akun aplikasi</em>}
+        {e.aktif && e.lapangan && <em>Boleh absen lapangan</em>}
+        {e.aktif && e.wajah === "BELUM" && <em>Belum ada foto acuan wajah</em>}
+        {e.aktif && e.wajah === "MENUNGGU" && <em className="warn">Foto acuan menunggu persetujuan</em>}
+        {e.aktif && e.wajah === "DISETUJUI" && <em className="ok">Foto acuan wajah ada</em>}
       </div>
       {bisaUbah && (
         <details className="kary-kelola"><summary>Kelola</summary>
@@ -51,6 +55,16 @@ export default function KaryawanKartu({ e, cabang, bisaUbah, hariIni, zona, back
               {ko && <div className={ko.ok ? "ok" : "err"} role={ko.ok ? "status" : "alert"}>{ko.pesan}</div>}
               <button className="btn ghost" disabled={sibukKo}>{sibukKo ? "Menyimpan…" : "Simpan koreksi"}</button>
             </form>
+            <form action={ubahLapangan}>
+              <input type="hidden" name="id" value={e.id} /><input type="hidden" name="boleh" value={e.lapangan ? "0" : "1"} /><input type="hidden" name="back" value={back} />
+              <button className="btn ghost">{e.lapangan ? "Cabut izin absen lapangan" : "Izinkan absen lapangan (langsung ke depo)"}</button>
+            </form>
+            {e.wajah && e.wajah !== "BELUM" && (
+              <form action={resetWajah}>
+                <input type="hidden" name="id" value={e.id} /><input type="hidden" name="back" value={back} />
+                <button className="btn ghost">Reset foto acuan wajah</button>
+              </form>
+            )}
             <form action={ubahAktif}>
               <input type="hidden" name="id" value={e.id} /><input type="hidden" name="aktif" value={e.aktif ? "0" : "1"} /><input type="hidden" name="back" value={back} />
               <button className="btn ghost">{e.aktif ? "Nonaktifkan karyawan" : "Aktifkan kembali"}</button>

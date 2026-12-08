@@ -1,33 +1,17 @@
 "use client";
 import { useEffect, useState, useTransition } from "react";
 import Icon from "./Icon";
-import { absenCatat, absenPortal, ajukanCuti, type HasilAbsen, type HasilPortal } from "@/app/absen/[token]/aksi";
+import KameraSelfie from "./KameraSelfie";
+import { absenCatat, absenLapanganCatat, absenPortal, ajukanCuti, type HasilAbsen, type HasilPortal } from "@/app/absen/[token]/aksi";
 
 type Lokasi = { lat: number; lng: number; akurasi: number } | null;
 const hariPendek = (iso: string) => new Date(iso.slice(0, 10) + "T00:00:00Z").toLocaleDateString("id-ID", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" });
 
-/** Kecilkan selfie ke sisi terpanjang 480 px (JPEG) supaya ringan dikirim lewat sinyal seluler. */
-async function keJpeg(f: File): Promise<string> {
-  const url = URL.createObjectURL(f);
-  try {
-    const img = new Image(); img.src = url; await img.decode();
-    let skala = Math.min(1, 480 / Math.max(img.naturalWidth, img.naturalHeight));
-    for (let i = 0; i < 4; i++) {
-      const c = document.createElement("canvas");
-      c.width = Math.max(1, Math.round(img.naturalWidth * skala)); c.height = Math.max(1, Math.round(img.naturalHeight * skala));
-      c.getContext("2d")!.drawImage(img, 0, 0, c.width, c.height);
-      for (let q = 0.7; q >= 0.4; q -= 0.1) { const d = c.toDataURL("image/jpeg", q); if (d.length <= 250_000) return d; }
-      skala *= 0.8;
-    }
-    throw new Error("Foto terlalu besar.");
-  } finally { URL.revokeObjectURL(url); }
-}
-
-/** Formulir absen tanpa login: kode pegawai + PIN, lokasi otomatis, selfie bila diminta cabang. */
-export default function AbsenForm({ token }: { token: string }) {
+/** Formulir absen tanpa login: kode pegawai + PIN, lokasi otomatis, selfie WAJIB dari kamera. Mode lapangan: tanpa QR, GPS wajib. */
+export default function AbsenForm({ token, lapangan = false }: { token?: string; lapangan?: boolean }) {
   const [kode, setKode] = useState(""); const [pin, setPin] = useState("");
   const [lokasi, setLokasi] = useState<Lokasi>(null); const [gps, setGps] = useState<"cari" | "ok" | "mati">("cari");
-  const [foto, setFoto] = useState<string | null>(null); const [perluFoto, setPerluFoto] = useState(false);
+  const [foto, setFoto] = useState<string | null>(null); const [lokasiCatatan, setLokasiCatatan] = useState("");
   const [info, setInfo] = useState(""); const [galat, setGalat] = useState(""); const [hasil, setHasil] = useState<HasilAbsen | null>(null); const [portal, setPortal] = useState<HasilPortal | null>(null);
   const [sibuk, mulai] = useTransition();
   const [perangkat, setPerangkat] = useState("");
@@ -47,16 +31,17 @@ export default function AbsenForm({ token }: { token: string }) {
   const kirim = (e: React.FormEvent) => {
     e.preventDefault(); setGalat("");
     mulai(async () => {
-      const r = await absenCatat({ token, kode, pin, lat: lokasi?.lat, lng: lokasi?.lng, akurasi: lokasi?.akurasi, foto, perangkat });
-      if (r.perluFoto) { setPerluFoto(true); setGalat(r.pesan ?? "Ambil foto selfie dulu."); return; }
+      const r = lapangan
+        ? await absenLapanganCatat({ kode, pin, lat: lokasi?.lat ?? null, lng: lokasi?.lng ?? null, akurasi: lokasi?.akurasi, foto, perangkat, lokasi: lokasiCatatan })
+        : await absenCatat({ token: token ?? "", kode, pin, lat: lokasi?.lat, lng: lokasi?.lng, akurasi: lokasi?.akurasi, foto, perangkat });
+      if (r.perluFoto) { setFoto(null); setGalat(r.pesan ?? "Ambil foto selfie dulu."); return; }
       if (!r.ok) { setGalat(r.pesan ?? "Absen belum bisa dicatat."); setPin(""); return; }
       try { localStorage.setItem("abs_kode", kode.trim().toUpperCase()); } catch { /* tidak apa-apa */ }
       setHasil(r); setPin(pin);
     });
   };
-  const lihatRiwayat = () => mulai(async () => { const r = await absenPortal({ token, kode, pin }); if (!r.ok) { setGalat(r.pesan ?? "Riwayat belum bisa dibuka."); return; } setPortal(r); });
-  const selesai = () => { setHasil(null); setPortal(null); setPin(""); setFoto(null); setPerluFoto(false); setGalat(""); };
-  const pilihFoto = async (f?: File) => { if (!f) return; setGalat(""); try { setFoto(await keJpeg(f)); } catch (x) { setGalat(x instanceof Error ? x.message : "Foto tidak bisa dibaca."); } };
+  const lihatRiwayat = () => mulai(async () => { if (!token) return; const r = await absenPortal({ token: token ?? "", kode, pin }); if (!r.ok) { setGalat(r.pesan ?? "Riwayat belum bisa dibuka."); return; } setPortal(r); });
+  const selesai = () => { setHasil(null); setPortal(null); setPin(""); setFoto(null); setGalat(""); };
 
   if (portal) {
     const r = portal.riwayat ?? [];
@@ -75,8 +60,8 @@ export default function AbsenForm({ token }: { token: string }) {
                 <em className={c.status === "DITOLAK" ? "warn" : ""}>{c.status === "PENGAJUAN" ? "Menunggu HRD" : c.status === "DISETUJUI" ? "Disetujui" : "Ditolak"}</em>{c.catatan && <small className="muted">{c.catatan}</small>}</li>))}</ul>)}
         </div>
         <form className="stack" onSubmit={(e) => { e.preventDefault(); setGalat(""); setInfo(""); const f = new FormData(e.currentTarget);
-          mulai(async () => { const r = await ajukanCuti({ token, kode, pin, jenis: String(f.get("jenis")), dari: String(f.get("dari")), sampai: String(f.get("sampai") || f.get("dari")), alasan: String(f.get("alasan")) });
-            if (!r.ok) { setGalat(r.pesan); return; } setInfo(r.pesan); const p = await absenPortal({ token, kode, pin }); if (p.ok) setPortal(p); }); }}>
+          mulai(async () => { const r = await ajukanCuti({ token: token ?? "", kode, pin, jenis: String(f.get("jenis")), dari: String(f.get("dari")), sampai: String(f.get("sampai") || f.get("dari")), alasan: String(f.get("alasan")) });
+            if (!r.ok) { setGalat(r.pesan); return; } setInfo(r.pesan); const p = await absenPortal({ token: token ?? "", kode, pin }); if (p.ok) setPortal(p); }); }}>
           <h3 className="cardh">Ajukan cuti, izin, atau sakit</h3>
           <div className="rbf"><label className="f" htmlFor="cj">Jenis</label><select id="cj" name="jenis" defaultValue="IZIN"><option value="CUTI">Cuti</option><option value="IZIN">Izin</option><option value="SAKIT">Sakit</option></select></div>
           <div className="rbrow"><div className="rbf"><label className="f" htmlFor="cd">Mulai</label><input id="cd" name="dari" type="date" required /></div><div className="rbf"><label className="f" htmlFor="cs">Sampai (boleh kosong)</label><input id="cs" name="sampai" type="date" /></div></div>
@@ -102,8 +87,10 @@ export default function AbsenForm({ token }: { token: string }) {
           {hasil.telat && <em className="warn">Terlambat {hasil.menitTelat} menit</em>}
           {hasil.luarLokasi && <em className="warn">Di luar lokasi cabang{hasil.jarakM != null ? ` (${hasil.jarakM >= 1000 ? `${(hasil.jarakM / 1000).toFixed(1)} km` : `${hasil.jarakM} m`})` : ""}</em>}
           {hasil.tanpaLokasi && <em className="warn">Lokasi tidak terbaca</em>}
+          {hasil.mode === "LAPANGAN" && <em>Absen lapangan{hasil.lokasi ? ` · ${hasil.lokasi}` : ""}</em>}
+          {hasil.perluTinjau && <em className="warn">Ditandai untuk ditinjau HRD</em>}
         </div>
-        <button type="button" className="btn" onClick={lihatRiwayat} disabled={sibuk}>Lihat riwayat saya</button>
+        {token && <button type="button" className="btn" onClick={lihatRiwayat} disabled={sibuk}>Lihat riwayat saya</button>}
         <button type="button" className="btn ghost" onClick={selesai}>Selesai</button>
         {galat && <div className="err" role="alert">{galat}</div>}
       </section>
@@ -116,13 +103,14 @@ export default function AbsenForm({ token }: { token: string }) {
       <div className="rbf"><label className="f" htmlFor="abs-pin">PIN (6 angka)</label>
         <input id="abs-pin" type="password" inputMode="numeric" pattern="[0-9]*" maxLength={6} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))} autoComplete="off" placeholder="••••••" required /></div>
       <p className={`abs-gps ${gps}`} role="status"><Icon name="pin" size={16} />
-        {gps === "cari" ? "Mencari lokasi Anda…" : gps === "ok" ? "Lokasi terbaca." : "Lokasi belum aktif. Absen tetap bisa, tetapi ditandai tanpa lokasi. Aktifkan izin lokasi di peramban."}</p>
-      <div className="rbf"><label className="f" htmlFor="abs-foto">{perluFoto ? "Foto selfie (wajib di cabang ini)" : "Foto selfie (boleh dikosongkan)"}</label>
-        <input id="abs-foto" type="file" accept="image/*" capture="user" onChange={(e) => void pilihFoto(e.target.files?.[0])} />
-        {foto && <img src={foto} alt="Selfie Anda" className="abs-selfie" />}</div>
+        {gps === "cari" ? "Mencari lokasi Anda…" : gps === "ok" ? "Lokasi terbaca." : lapangan ? "Lokasi wajib untuk absen lapangan. Aktifkan izin lokasi di peramban." : "Lokasi belum aktif. Absen tetap bisa, tetapi ditandai untuk ditinjau HRD. Aktifkan izin lokasi di peramban."}</p>
+      {lapangan && <div className="rbf"><label className="f" htmlFor="abs-lok">Lokasi tugas (boleh dikosongkan)</label>
+        <input id="abs-lok" value={lokasiCatatan} onChange={(e) => setLokasiCatatan(e.target.value)} placeholder="Misalnya: Depo Pelabuhan Soekarno-Hatta" maxLength={120} autoComplete="off" /></div>}
+      <KameraSelfie foto={foto} onFoto={setFoto} disabled={sibuk} />
       {galat && <div className="err" role="alert">{galat}</div>}
-      <button className="btn green" disabled={sibuk || kode.trim().length < 5 || pin.length !== 6}>{sibuk ? "Mencatat…" : "Absen sekarang"}</button>
-      <p className="hint" style={{ margin: 0 }}>Absen pertama hari ini dicatat sebagai masuk, berikutnya sebagai pulang. Lupa PIN? Minta HRD membuatkan yang baru.</p>
+      <button className="btn green" disabled={sibuk || kode.trim().length < 5 || pin.length !== 6 || !foto || (lapangan && gps !== "ok")}>{sibuk ? "Mencatat…" : "Absen sekarang"}</button>
+      {!foto && kode.trim().length >= 5 && pin.length === 6 && <p className="hint" style={{ margin: 0 }}>Ambil selfie dulu, baru tombol absen aktif.</p>}
+      <p className="hint" style={{ margin: 0 }}>Absen pertama hari ini dicatat sebagai masuk, berikutnya sebagai pulang. Selfie wajib setiap kali. Lupa PIN? Minta HRD membuatkan yang baru.</p>
     </form>
   );
 }

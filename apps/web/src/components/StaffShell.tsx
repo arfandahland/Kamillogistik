@@ -23,7 +23,7 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
   const finance = owner || me.role === "MITRA_POS" || me.role === "FINANCE_CABANG";
   // Menu bawah di HP: tombol kerja utama + satu tombol per kelompok fitur. Menu samping di komputer: bagian bertajuk per kelompok.
   const lurus: Tab[] = me.role === "HRD"
-    ? [{ href: "/app/lamaran", label: "Rekrutmen", icon: "users", also: ["/app/rekrutmen"] }, { href: "/app/karyawan", label: "Absensi", icon: "clock", also: ["/app/absen/qr", "/app/karyawan/cabang"] }, { href: "/app/pegawai", label: "Pegawai", icon: "user" }]
+    ? [{ href: "/app/lamaran", label: "Rekrutmen", icon: "users", also: ["/app/rekrutmen"] }, { href: "/app/karyawan", label: "Absensi", icon: "clock", also: ["/app/absen/qr", "/app/absen/tinjau", "/app/karyawan/cabang"] }, { href: "/app/pegawai", label: "Pegawai", icon: "user" }]
     : me.role === "FINANCE"
     ? PILAR_FINANCE.map((p) => ({ href: p.tabs[0]!.href, label: p.label, icon: p.icon, also: p.tabs.map((x) => x.href) }))
     : me.role === "FINANCE_CABANG"
