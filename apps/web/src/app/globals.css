@@ -501,8 +501,8 @@ footer.pub small { display: block; margin-top: 12px; opacity: .8; font-size: 12.
 .admgrid { display: grid; gap: 12px; } .admcard { display: flex; align-items: center; gap: 14px; text-decoration: none; padding: 16px; }
 .admcard .ic { flex: none; width: 52px; height: 52px; border-radius: 17px; display: grid; place-items: center; background: var(--teal-soft); color: var(--teal); }
 .admcard span:nth-child(2) { flex: 1; min-width: 0; } .admcard b { display: block; } .admcard small { display: block; color: var(--muted); line-height: 1.35; font-size: 13.5px; }
-details.admnew, details.admitem { padding: 0; } details.admnew > form, details.admnew > .admbody { padding: 0 18px 18px; }
-details.admnew > summary { display: flex; align-items: center; gap: 10px; padding: 16px 18px; font-weight: 800; cursor: pointer; list-style: none; color: var(--teal); } details.admnew > summary::-webkit-details-marker, details.admitem > summary::-webkit-details-marker { display: none; }
+details.admnew, details.admitem, details.belumabsen { padding: 0; } details.belumabsen > .admbody, details.admnew > form, details.admnew > .admbody { padding: 0 18px 18px; }
+details.belumabsen > summary, details.admnew > summary { display: flex; align-items: center; gap: 10px; padding: 16px 18px; font-weight: 800; cursor: pointer; list-style: none; color: var(--teal); } details.belumabsen > summary::-webkit-details-marker, details.admnew > summary::-webkit-details-marker, details.admitem > summary::-webkit-details-marker { display: none; }
 details.admitem > summary { display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; list-style: none; }
 details.admitem > summary .ic { flex: none; width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; background: var(--teal-soft); color: var(--teal); }
 details.admitem > summary .meta { flex: 1; min-width: 0; } details.admitem > summary .meta b { display: block; } details.admitem > summary .meta small { display: block; color: var(--muted); font-size: 13px; line-height: 1.35; }

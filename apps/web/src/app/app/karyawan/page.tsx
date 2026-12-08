@@ -53,7 +53,7 @@ export default async function KaryawanHalaman({ searchParams }: { searchParams: 
         <Link href="/app/karyawan/cabang" className="btn ghost sm"><Icon name="sliders" size={16} /> Pengaturan absen cabang</Link>
       </div>
       {h && h.belum > 0 && (
-        <details className="card admnew" open={h.belumLewatJam > 0}><summary>Belum absen hari ini: {h.belum} karyawan{h.belumLewatJam > 0 ? ` (${h.belumLewatJam} sudah lewat jam masuk)` : ""}</summary>
+        <details className="card belumabsen" open={h.belumLewatJam > 0}><summary>Belum absen hari ini: {h.belum} karyawan{h.belumLewatJam > 0 ? ` (${h.belumLewatJam} sudah lewat jam masuk)` : ""}</summary>
           <ul className="rows">{h.daftarBelum.slice(0, 60).map((x) => <li key={x.id}><span><b>{x.nama}</b><small>{x.kode} · {x.cabang}{x.jabatan ? ` · ${x.jabatan}` : ""}</small></span>{x.lewatJam && <em className="warn">Lewat jam masuk</em>}{!x.pinAda && <em className="warn">Belum punya PIN</em>}</li>)}</ul>
         </details>
       )}
