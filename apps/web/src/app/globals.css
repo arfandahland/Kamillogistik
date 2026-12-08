@@ -2578,3 +2578,11 @@ body:has(.appshell) .hubcard > .row > .btn { justify-content: center; white-spac
 .tj-foto figure { margin: 0; display: grid; gap: 4px; text-align: center; font-size: 12.5px; color: var(--muted); }
 .tj-foto img, .tj-kosong { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); background: var(--card); }
 .tj-kosong { display: grid; place-items: center; color: var(--muted); }
+
+/* Kontras beranda publik: tulisan terang tidak boleh berdiri di atas latar terang (arahan pemilik, Des 2026).
+   Hanya menggelapkan latar kaca dan menebalkan warna teks, tanpa warna baru di luar token. */
+body:not(:has(.appshell)) .carousel { background: linear-gradient(180deg, rgba(6, 44, 38, .50), rgba(6, 44, 38, .82)); backdrop-filter: blur(6px); }
+body:not(:has(.appshell)) .ctext p { color: #effcf8; }
+body:not(:has(.appshell)) .ctext h3 { text-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
+body:not(:has(.appshell)) .btn[disabled], body:not(:has(.appshell)) .btn:disabled { opacity: 1; color: #0b4a40; background: linear-gradient(135deg, #bff0e4, #9fdfcf); box-shadow: none; }
+body:not(:has(.appshell)) .btn[disabled] svg, body:not(:has(.appshell)) .btn:disabled svg { color: #0b4a40; }
