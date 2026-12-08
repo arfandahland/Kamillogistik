@@ -2602,3 +2602,20 @@ body:not(:has(.appshell)) .btn[disabled] svg, body:not(:has(.appshell)) .btn:dis
 .podcetak .podttd i { display: block; height: 64px; border-bottom: 1px solid #000; margin: 4px 0; }
 .podcetak .podfoot { font-size: 11px; margin-top: 10px; color: #333; }
 @media print { .podcetak { font-size: 12px; } .podcetak table { margin-top: 6px; } }
+
+/* Saringan tanggal di Daftar */
+.dp-tgl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dp-tgl label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.dp-tgl input[type="date"] { min-height: 38px; padding: 4px 8px; font-size: 14px; }
+
+/* Daftar manifest ringkas (satu baris per manifest) */
+.mrow { display: grid; grid-template-columns: 28px minmax(0, 1.4fr) minmax(0, 1.6fr) auto; gap: 4px 12px; align-items: center; padding: 10px 14px; border-radius: 12px; }
+.mrow .mk { display: flex; flex-direction: column; min-width: 0; }
+.mrow .mk b { font-family: var(--mono); font-size: 14px; overflow-wrap: anywhere; }
+.mrow small { color: var(--muted); }
+.mrow .mr { display: flex; flex-direction: column; min-width: 0; }
+.mrow .ms { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+@media (max-width: 767px) {
+  .mrow { grid-template-columns: 28px minmax(0, 1fr) auto; }
+  .mrow .mr { grid-column: 2 / 4; }
+}

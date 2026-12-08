@@ -1,5 +1,4 @@
-import Pager from "@/components/Pager";
-import { halamanDari } from "@/lib/halaman";
+import Daftar from "@/components/Daftar";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "@/components/Icon";
@@ -21,7 +20,6 @@ export default async function Kiriman({ searchParams }: { searchParams: Promise<
   const belum = sp.b === "1";
   const r = await staffRpc<{ belumDibaca: number; daftar: Item[] }>("mv_vendor_inbox", { p_only_unread: belum, p_limit: 80 });
   const d = r.data?.daftar ?? [];
-  const pg = halamanDari(d, sp.hal);
   return (
     <main className="wrap narrow stack" style={{ paddingTop: 8 }}>
       <div className="pghead"><div><h1>Kiriman vendor</h1><p className="muted">Foto dan laporan dari vendor lewat link khusus, tanpa akun. Link dibuat di halaman Alokasi.</p></div></div>
@@ -31,7 +29,7 @@ export default async function Kiriman({ searchParams }: { searchParams: Promise<
         <Link role="tab" aria-selected={belum} className={`chip ${belum ? "on" : ""}`} href="/app/mv/kiriman?b=1">Belum dibaca ({r.data?.belumDibaca ?? 0})</Link>
       </div>
       {d.length === 0 ? <div className="card" style={{ textAlign: "center" }}><b>{belum ? "Semua sudah dibaca" : "Belum ada kiriman"}</b><p className="muted" style={{ margin: "4px 0 0" }}>Kiriman vendor akan muncul di sini.</p></div> : (
-        <div className="stagger">{pg.tampil.map((k) => (
+        <Daftar p={sp.hal} path="/app/mv/kiriman" params={{ b: sp.b }} kelas="stagger" satuan="kiriman" items={d.map((k) => (
           <article key={k.id} className={`card mvkir ${k.read ? "" : "baru"}`}>
             <header><b>{KIRIMAN_JENIS[k.kind] ?? k.kind}</b>{!k.read && <span className="pill warn">Baru</span>}</header>
             <p className="hint" style={{ margin: 0 }}>{tanggalWaktu(k.at)} · {k.name}{k.phone ? ` · ${k.phone}` : ""}</p>
@@ -43,9 +41,7 @@ export default async function Kiriman({ searchParams }: { searchParams: Promise<
               </a>)}
             {k.note && <p style={{ margin: 0, whiteSpace: "pre-wrap" }}>{k.note}</p>}
             {!k.read && !k.hasPhoto && <form action={tandaiBacaVendor}><input type="hidden" name="back" value={belum ? "/app/mv/kiriman?b=1" : "/app/mv/kiriman"} /><input type="hidden" name="id" value={k.id} /><SubmitButton className="btn ghost" steps={["Menandai…"]}><Icon name="check" size={18} /> Tandai sudah dibaca</SubmitButton></form>}
-          </article>))}
-        </div>)}
-      <Pager h={pg} path="/app/mv/kiriman" params={{ b: sp.b }} satuan="kiriman" />
+          </article>))} />)}
     </main>
   );
 }

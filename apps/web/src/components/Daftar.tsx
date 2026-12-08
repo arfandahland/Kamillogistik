@@ -14,6 +14,16 @@ import { halamanDari, UKURAN_HALAMAN } from "@/lib/halaman";
  */
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
 const digit = (s: string) => s.replace(/[.\-,\s/()+]/g, "");
+const BULAN: Record<string, number> = { jan: 1, januari: 1, feb: 2, februari: 2, mar: 3, maret: 3, apr: 4, april: 4, mei: 5, jun: 6, juni: 6, jul: 7, juli: 7, agu: 8, agt: 8, agustus: 8, ags: 8, sep: 9, sept: 9, september: 9, okt: 10, oktober: 10, nov: 11, november: 11, des: 12, desember: 12 };
+/** Ambil tanggal pertama dari teks baris (mis. "5 Des 2026", "05/12/2026", "2026-12-05") sebagai "YYYY-MM-DD"; kosong bila tidak ada. */
+const tanggalDari = (t: string): string => {
+  const a = t.match(/\b(\d{1,2})\s+([a-z]{3,9})\.?\s+(\d{4})\b/); // t sudah huruf kecil
+  const bln = a ? BULAN[a[2] ?? ""] : undefined;
+  if (a && bln) return `${a[3]}-${String(bln).padStart(2, "0")}-${(a[1] ?? "").padStart(2, "0")}`;
+  const b = t.match(/\b(\d{4})-(\d{2})-(\d{2})\b/); if (b) return `${b[1]}-${b[2]}-${b[3]}`;
+  const c = t.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/); if (c) return `${c[3]}-${(c[2] ?? "").padStart(2, "0")}-${(c[1] ?? "").padStart(2, "0")}`;
+  return "";
+};
 const AMBANG_CARI = 6;   // kolom cari baru muncul bila baris cukup banyak
 const MAKS_SARING = 8;   // saringan status ditampilkan bila ragamnya 2 sampai 8
 
@@ -22,13 +32,16 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
 }) {
   const T = tag;
   const sp = useSearchParams();
-  const awalQ = sp.get("cari") ?? "", awalSt = sp.get("st") ?? "", awalHal = sp.get(param) ?? p;
+  const awalQ = sp.get("cari") ?? "", awalSt = sp.get("st") ?? "", awalHal = sp.get(param) ?? p, awalDari = sp.get("dari") ?? "", awalSmp = sp.get("smp") ?? "";
   const [q, setQ] = useState(awalQ);
   const [st, setSt] = useState(awalSt);
+  const [dari, setDari] = useState(awalDari);
+  const [smp, setSmp] = useState(awalSmp);
   const [hal, setHal] = useState<string | undefined>(awalHal ?? undefined);
   const wadah = useRef<HTMLElement | null>(null);
   const [teks, setTeks] = useState<string[] | null>(null);
   const [label, setLabel] = useState<string[]>([]);
+  const [tgl, setTgl] = useState<string[]>([]);
 
   const daftar = useMemo(() => Children.toArray(items), [items]);
   const bisaCari = !tanpaCari && daftar.length >= AMBANG_CARI;
@@ -38,6 +51,7 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
     const el = wadah.current; if (!el) return;
     const kids = Array.from(el.children) as HTMLElement[];
     setTeks(kids.map((k) => norm(k.textContent ?? "")));
+    setTgl(kids.map((k) => tanggalDari(norm(k.textContent ?? ""))));
     setLabel(kids.map((k) => (k.querySelector(".pill, .stp, .badge") as HTMLElement | null)?.textContent?.trim() ?? ""));
   }, [daftar]);
 
@@ -47,9 +61,11 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
     return daftar.map((_, i) => {
       const t = teks[i] ?? "", td = digit(t);
       if (st && label[i] !== st) return false;
+      if (dari || smp) { const d = tgl[i]; if (!d || (dari && d < dari) || (smp && d > smp)) return false; }
       return kata.every((w) => (w.startsWith("-") && w.length > 1 ? !t.includes(w.slice(1)) : t.includes(w) || (/^\d[\d.\-,]*$/.test(w) && td.includes(digit(w)))));
     });
-  }, [teks, label, daftar, kata, st]);
+  }, [teks, label, tgl, daftar, kata, st, dari, smp]);
+  const adaTanggal = useMemo(() => tgl.filter(Boolean).length >= 2, [tgl]);
 
   const ragam = useMemo(() => {
     const m = new Map<string, number>();
@@ -62,17 +78,20 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
   const h = halamanDari(idx, hal, ukuran);
   const tampil = new Set(h.tampil);
 
-  const simpan = (nq: string, nst: string, nhal?: string) => {
+  const simpan = (nq: string, nst: string, nhal?: string, nd = dari, ns = smp) => {
     const u = new URL(window.location.href);
     nq ? u.searchParams.set("cari", nq) : u.searchParams.delete("cari");
     nst ? u.searchParams.set("st", nst) : u.searchParams.delete("st");
+    nd ? u.searchParams.set("dari", nd) : u.searchParams.delete("dari");
+    ns ? u.searchParams.set("smp", ns) : u.searchParams.delete("smp");
     nhal && nhal !== "1" ? u.searchParams.set(param, nhal) : u.searchParams.delete(param);
     window.history.replaceState(null, "", u.toString());
   };
   const ubahQ = (v: string) => { setQ(v); setHal(undefined); simpan(v, st); };
   const ubahSt = (v: string) => { const n = st === v ? "" : v; setSt(n); setHal(undefined); simpan(q, n); };
-  const reset = () => { setQ(""); setSt(""); setHal(undefined); simpan("", ""); };
-  const aktif = !!(q || st);
+  const ubahTgl = (d: string, sm: string) => { setDari(d); setSmp(sm); setHal(undefined); simpan(q, st, undefined, d, sm); };
+  const reset = () => { setQ(""); setSt(""); setDari(""); setSmp(""); setHal(undefined); simpan("", "", undefined, "", ""); };
+  const aktif = !!(q || st || dari || smp);
 
   const isi = daftar.map((it, i) => {
     const sembunyi = !tampil.has(i);
@@ -86,12 +105,21 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
         <div className="dp-bar" role="search">
           <div className="dp-cari">
             <Icon name="search" size={18} />
-            <input type="search" value={q} onChange={(e) => ubahQ(e.target.value)} placeholder={`Cari ${satuan}: nama, nomor, kota, status…`} aria-label={`Cari ${satuan}`} enterKeyHint="search" autoComplete="off" />
+            <input type="search" value={q} onChange={(e) => ubahQ(e.target.value)} placeholder={`Cari ${satuan}: nama, nomor, kota, status, tanggal…`} aria-label={`Cari ${satuan}`} enterKeyHint="search" autoComplete="off" />
             {q && <button type="button" className="dp-x" onClick={() => ubahQ("")} aria-label="Hapus pencarian">×</button>}
           </div>
           {tampilSaring && (
             <div className="dp-chips" role="group" aria-label="Saringan status">
               {ragam.map(([l, n]) => <button key={l} type="button" className={`dp-chip ${st === l ? "on" : ""}`} aria-pressed={st === l} onClick={() => ubahSt(l)}>{l}<b>{n}</b></button>)}
+            </div>
+          )}
+          {adaTanggal && (
+            <div className="dp-tgl" role="group" aria-label="Saring tanggal">
+              <label>Dari <input type="date" value={dari} max={smp || undefined} onChange={(e) => ubahTgl(e.target.value, smp)} /></label>
+              <label>Sampai <input type="date" value={smp} min={dari || undefined} onChange={(e) => ubahTgl(dari, e.target.value)} /></label>
+              <button type="button" className="dp-chip" onClick={() => { const h = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); ubahTgl(h, h); }}>Hari ini</button>
+              <button type="button" className="dp-chip" onClick={() => { const n = new Date(Date.now() + 8 * 3600e3); const a = new Date(n.getTime() - 6 * 864e5).toISOString().slice(0, 10); ubahTgl(a, n.toISOString().slice(0, 10)); }}>7 hari</button>
+              <button type="button" className="dp-chip" onClick={() => { const n = new Date(Date.now() + 8 * 3600e3); const a = n.toISOString().slice(0, 8) + "01"; ubahTgl(a, n.toISOString().slice(0, 10)); }}>Bulan ini</button>
             </div>
           )}
           <p className="dp-info" role="status" aria-live="polite">
@@ -104,7 +132,7 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
         <div className="card dp-kosong"><b>Tidak ada {satuan} yang cocok</b><p className="muted" style={{ margin: "4px 0 8px" }}>Coba kata lain atau hapus saringan.</p><button type="button" className="btn ghost sm" onClick={reset}>Hapus saringan</button></div>
       )}
       <T className={kelas} ref={wadah as never}>{isi}</T>
-      <Pager h={h} path={path} params={{ ...params, cari: q || undefined, st: st || undefined }} satuan={satuan} param={param} />
+      <Pager h={h} path={path} params={{ ...params, cari: q || undefined, st: st || undefined, dari: dari || undefined, smp: smp || undefined }} satuan={satuan} param={param} />
     </>
   );
 }

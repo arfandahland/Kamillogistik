@@ -4,8 +4,8 @@ import { MANIFEST_STATUS_LABEL, OWNER_VIEW } from "@kamil/core";
 import Icon from "@/components/Icon";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import { requireRole } from "@/lib/auth";
-import Pager from "@/components/Pager";
-import { halamanDari } from "@/lib/halaman";
+import Daftar from "@/components/Daftar";
+import { tanggal } from "@/lib/brand";
 import BackLink from "@/components/BackLink";
 
 export const metadata: Metadata = { title: "Manifest" };
@@ -18,7 +18,6 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
   const tab = TABS.find((t) => t.k === sp.s)?.k ?? "";
   const [me, r] = await Promise.all([getMe(), staffRpc<Row[]>("manifest_list", { p_status: tab || null, p_limit: 300 })]);
   const rows = r.data ?? [];
-  const pg = halamanDari(rows, sp.hal);
   const role = me.data?.role;
   const bisaBuat = role === "MITRA_POS"; // hanya Kasir yang menentukan isi manifest; gudang dan sopir menerima serta membongkar muatan
   const menunggu = rows.filter((x) => x.pendingToMe);
@@ -33,17 +32,14 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
       {menunggu.length > 0 && <div className="banner"><b>{menunggu.length} manifest menunggu Anda menerima.</b> Buka manifestnya lalu tekan tombol terima.</div>}
       <nav className="chips" aria-label="Saring">{TABS.map((t) => <Link key={t.k} className={`chip ${tab === t.k ? "on" : ""}`} href={t.k ? `/app/manifest?s=${t.k}` : "/app/manifest"}>{t.t}</Link>)}</nav>
       {r.error && <div className="err">{r.error}</div>}
-      <div className="stagger mlist">{pg.tampil.map((m) => (
-          <Link key={m.id} href={`/app/manifest/${m.id}`} className="card resi lift">
-            <span className="ic"><Icon name={m.mode === "UDARA" ? "plane" : m.mode === "DARAT" ? "truck" : "ship"} size={24} /></span>
-            <span className="meta">
-              <span className="toprow"><b className="no" style={{ fontSize: 15, wordBreak: "break-all" }}>{m.code}</b><span className={`pill ${m.status === "UNLOADED" ? "done" : ""}`}>{MANIFEST_STATUS_LABEL[m.status] ?? m.status}</span></span>
-              <small>{m.origin} → {m.dest} · {m.resi} resi · {m.items} barang</small>
-              <small>{[m.carrier, m.container].filter(Boolean).join(" · ") || "Pengangkut belum diisi"}{m.pendingToMe ? " · menunggu Anda" : ""}{m.openCase ? " · ada selisih" : ""}</small>
-            </span>
+      <Daftar p={sp.hal} path="/app/manifest" params={{ s: tab }} kelas="mlist" satuan="manifest" ukuran={15} items={rows.map((m) => (
+          <Link key={m.id} href={`/app/manifest/${m.id}`} className="card mrow lift">
+            <Icon name={m.mode === "UDARA" ? "plane" : m.mode === "DARAT" ? "truck" : "ship"} size={22} />
+            <span className="mk"><b>{m.code}</b><small>{[m.carrier, m.container].filter(Boolean).join(" · ") || "Pengangkut belum diisi"}</small></span>
+            <span className="mr"><span>{m.origin} → {m.dest}</span><small>{m.resi} resi · {m.items} barang{m.eta ? ` · ETA ${tanggal(m.eta)}` : ""}{m.pendingToMe ? " · menunggu Anda" : ""}{m.openCase ? " · ada selisih" : ""}</small></span>
+            <span className="ms"><span className={`pill ${m.status === "UNLOADED" ? "done" : ""}`}>{MANIFEST_STATUS_LABEL[m.status] ?? m.status}</span></span>
           </Link>
-        ))}</div>
-      <Pager h={pg} path="/app/manifest" params={{ s: tab }} satuan="manifest" />
+        ))} />
       <div>
         {!r.error && rows.length === 0 && <div className="card"><p className="muted" style={{ margin: 0 }}>{OWNER_VIEW.includes(role ?? "") ? "Belum ada manifest." : bisaBuat ? "Belum ada manifest. Tekan Buat manifest untuk mulai memuat." : "Belum ada manifest untuk Anda."}</p></div>}
       </div>
