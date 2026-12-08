@@ -36,6 +36,15 @@ export async function aturTempo(fd: FormData) {
   go(back, "ok", "Lama tempo diperbarui.");
 }
 
+/** Finance mengubah lama hitung mundur PKS satu resi (bebas 0 sampai 365 hari). */
+export async function aturTempoPks(fd: FormData) {
+  const back = "/app/keuangan/belum-ditagih";
+  const { error } = await staffRpc("pks_set_tempo", { p_shipment: str(fd, "id"), p_days: Math.round(num(fd, "hari") ?? -1) });
+  revalidatePath(back);
+  if (error) go(back, "e", error);
+  go(back, "ok", "Lama hitung mundur diperbarui.");
+}
+
 /* ---------- Mitra dan cabang ---------- */
 export async function aturHubTransit(fd: FormData) {
   const id = str(fd, "id");

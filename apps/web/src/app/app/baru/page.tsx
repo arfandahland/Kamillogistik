@@ -31,6 +31,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
   const depoId = depo && /^[0-9a-f-]{36}$/i.test(depo) ? depo : null;
   const dep = depoId ? (await staffRpc<{ items: { id: string; code: string; pengirim: string; hpPengirim: string | null; penerima: string | null; hpPenerima: string | null; tujuan: string | null; barang: string; qty: number; beratKg: number | null; kontainer: string | null; catatan: string | null }[] }>("depo_intake_list")).data?.items.find((x) => x.id === depoId) : null;
 
+  const hariIni = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date());
   return (
     <main className="wrap section stack rbpage">
       <BackLink />
@@ -146,6 +147,13 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
 
             <section className="card rbsek" id="b5">
               <h2 className="tbjudul"><span className="tbno">5</span> Jadwal dan pembayaran</h2>
+              <div className="rbrow">
+                <div className="rbf">
+                  <label className="f" htmlFor="tgl_resi">Tanggal resi (kosongkan = hari ini)</label>
+                  <input id="tgl_resi" name="tgl_resi" type="date" max={hariIni} />
+                  <p className="hint">Isi hanya bila resi ini menyusul atau harus mengikuti tanggal sebelumnya. Tanggal tidak boleh di masa depan.</p>
+                </div>
+              </div>
               <div className="rbrow">
                 <div className="rbf">
                   <label className="f" htmlFor="jadwal">Tanggal jemput (bila dijemput kurir)</label>

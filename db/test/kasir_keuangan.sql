@@ -247,5 +247,35 @@ DO $$ DECLARE d jsonb; k text; BEGIN
   FOREACH k IN ARRAY ARRAY['cabang','hariIni','belumTutup','perluTimbang','sjMenunggu','jemputBaru','jemputTerlewat'] LOOP ASSERT d ? k, 'beranda kasir memuat ' || k; END LOOP;
   ASSERT (d->'perluTimbang') IS NOT NULL, 'perlu timbang ada';
 END $$;
+
+-- ---------- 109: tempo bebas dan tanggal resi manual ----------
+RESET ROLE;
+DO $$ BEGIN
+  ASSERT (SELECT tempo_days FROM public.pks_billing WHERE shipment_id = current_setting('t.pks2')::uuid) = 30, 'tempo mitra 30 hari terpakai';
+END $$;
+SELECT t.as_user(current_setting('t.fp')::uuid);
+SELECT t.fails($$select public.pks_set_tempo(current_setting('t.pks2')::uuid, 400)$$, '0 sampai 365');
+DO $$ DECLARE r jsonb; d0 date; BEGIN
+  SELECT due_date INTO d0 FROM public.pks_billing WHERE shipment_id = current_setting('t.pks2')::uuid;
+  r := public.pks_set_tempo(current_setting('t.pks2')::uuid, 45);
+  ASSERT (r->>'tempoDays')::int = 45 AND (r->>'dueDate')::date = d0 + 15, 'jatuh tempo bergeser sesuai hari baru';
+  ASSERT (public.pks_antrean()->'siap'->0->>'tempoDays')::int = 45, 'antrean memuat tempoDays';
+END $$;
+SELECT t.as_user(current_setting('t.kj')::uuid);
+SELECT t.fails($$select public.pks_set_tempo(current_setting('t.pks2')::uuid, 10)$$, 'izin');
+-- Kasir: tanggal resi manual
+DO $$ DECLARE r jsonb; BEGIN
+  r := public.resi_set_tanggal(current_setting('t.pks2')::uuid, ((now() AT TIME ZONE 'Asia/Makassar')::date - 3));
+  ASSERT (r->>'ok')::boolean, 'tanggal resi diubah';
+END $$;
+SELECT t.fails($$select public.resi_set_tanggal(current_setting('t.pks2')::uuid, ((now() AT TIME ZONE 'Asia/Makassar')::date + 1))$$, 'masa depan');
+SELECT t.fails($$select public.resi_set_tanggal(current_setting('t.pks2')::uuid, ((now() AT TIME ZONE 'Asia/Makassar')::date - 400))$$, '365');
+SELECT t.as_user(current_setting('t.fp')::uuid);
+SELECT t.fails($$select public.resi_set_tanggal(current_setting('t.pks2')::uuid, ((now() AT TIME ZONE 'Asia/Makassar')::date - 1))$$, 'izin');
+RESET ROLE;
+DO $$ BEGIN
+  ASSERT (SELECT (created_at AT TIME ZONE 'Asia/Makassar')::date FROM public.shipments WHERE id = current_setting('t.pks2')::uuid) = (now() AT TIME ZONE 'Asia/Makassar')::date - 3, 'created_at mengikuti tanggal manual';
+  ASSERT (SELECT extra->>'tanggalManual' FROM public.shipments WHERE id = current_setting('t.pks2')::uuid) = 'true', 'tanda tanggal manual tersimpan';
+END $$;
 RESET ROLE;
 SELECT 'kasir_keuangan OK' AS hasil;

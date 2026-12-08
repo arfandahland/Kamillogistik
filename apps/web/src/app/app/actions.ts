@@ -62,9 +62,17 @@ export async function buatResi(fd: FormData) {
   });
   if (error || !data) redirect(`/app/baru?e=${encodeURIComponent(error ?? "Gagal membuat resi")}`);
   revalidatePath("/app");
+  // Tanggal resi manual (barang menyusul): hanya diterapkan bila diisi dan bukan hari ini.
+  const tgl = String(fd.get("tgl_resi") ?? "");
+  let galatTgl = "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(tgl)) {
+    const hari = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date());
+    if (tgl !== hari) { const t = await staffRpc("resi_set_tanggal", { p_id: data.id, p_tanggal: tgl }); if (t.error) galatTgl = t.error; }
+  }
   // Barang dari depo: hubungkan catatan Admin depo dengan resi yang baru dibuat (jejaknya tercatat di catatan itu).
   const depo = String(fd.get("depo") ?? "");
   if (/^[0-9a-f-]{36}$/i.test(depo)) { await staffRpc("depo_intake_set", { p_id: depo, p_action: "RESI", p_shipment: data.id, p_note: null }); revalidatePath("/app/dari-depo"); }
+  if (galatTgl) back(data.id, "e", `Resi sudah dibuat, tetapi tanggalnya belum bisa diubah: ${galatTgl}`);
   back(data.id, "ok", "Resi sudah dibuat. Berikan nomor resinya ke pengirim.");
 }
 

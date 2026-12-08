@@ -25,7 +25,7 @@ export function KorporatFields({ c }: { c?: Cust }) {
       <label className="f" htmlFor="alamat">Alamat</label><textarea id="alamat" name="alamat" defaultValue={c?.address ?? ""} />
       <div className="row">
         <div><label className="f" htmlFor="tempo">Tempo pembayaran</label>
-          <select id="tempo" name="tempo" defaultValue={String(c?.top ?? 7)}><option value="0">Tunai (langsung bayar)</option><option value="7">7 hari</option><option value="14">14 hari</option><option value="30">30 hari</option></select></div>
+          <input id="tempo" name="tempo" inputMode="numeric" defaultValue={String(c?.top ?? 7)} list="tempo-umum" required /><datalist id="tempo-umum"><option value="0" /><option value="7" /><option value="14" /><option value="30" /><option value="45" /><option value="60" /></datalist><p className="hint">Isi jumlah hari bebas, misalnya 21 atau 45. Isi 0 untuk tunai (langsung bayar). Mitra PKS memakai angka ini sebagai hitung mundur jatuh tempo.</p></div>
         <div><label className="f" htmlFor="kredit">Batas kredit (Rp)</label><input id="kredit" name="kredit" inputMode="numeric" defaultValue={c?.credit ?? 0} placeholder="0 = tanpa batas" /></div>
       </div>
       <p className="hint">Batas kredit = total tagihan yang belum lunas. Bila terlampaui, kasir tidak bisa membuat resi baru untuk pelanggan ini sampai ada pelunasan. Isi 0 bila tanpa batas.</p>

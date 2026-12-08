@@ -9,8 +9,10 @@ import { staffRpc } from "@/lib/supabase/server";
 import { tanggal } from "@/lib/brand";
 import { href } from "@/lib/mv";
 import { SKEMA_NAMA } from "@/lib/tagih";
+import SubmitButton from "@/components/SubmitButton";
+import { aturTempoPks } from "../../admin-actions";
 
-type PksSiap = { id: string; resiNo: string; mitra: string; pic: string | null; hpPic: string | null; asal: string; tujuan: string; sumber: string; sjAt: string; jatuhTempo: string; sisaHari: number; sjNo: string | null };
+type PksSiap = { id: string; resiNo: string; mitra: string; pic: string | null; hpPic: string | null; asal: string; tujuan: string; sumber: string; sjAt: string; jatuhTempo: string; tempoDays: number; sisaHari: number; sjNo: string | null };
 const SUMBER: Record<string, string> = { SJ_KASIR: "SJ diterima Kasir", SJ_MV: "SJ diterima MV", SJ_FINANCE: "SJ diserahkan ke Finance", TANPA_SJ: "Tanpa surat jalan, dihitung sejak barang diterima" };
 export const metadata: Metadata = { title: "Resi belum ditagih" };
 type Row = { shipmentId: string; resiNo: string; origin: string; dest: string; sender: string; receiver: string; status: string; mode: string; company: string | null; rule: string; tempoDays: number | null;
@@ -34,11 +36,17 @@ export default async function BelumDitagih({ searchParams }: { searchParams: Pro
       {pks?.data && (
         <section className="card stack" aria-label="Siap terbit invoice PKS">
           <div className="row" style={{ justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}><h2 style={{ margin: 0 }}>Siap terbit invoice (Mitra PKS)</h2><span className="pill">{pks.data.siap.length}</span></div>
-          <p className="muted small" style={{ margin: 0 }}>Hitung mundur 30 hari dimulai saat Surat Jalan Kembali terkonfirmasi (atau saat barang diterima bila tanpa surat jalan). Invoice hanya diterbitkan Finance Pusat.</p>
+          <p className="muted small" style={{ margin: 0 }}>Hitung mundur dimulai saat Surat Jalan Kembali terkonfirmasi (atau saat barang diterima bila tanpa surat jalan). Lamanya mengikuti tempo mitra (kosong = 30 hari) dan bisa diubah per resi. Invoice hanya diterbitkan Finance Pusat.</p>
           {pks.data.siap.length === 0 ? <p className="muted small" style={{ margin: 0 }}>Belum ada resi PKS yang siap diterbitkan invoicenya.</p> : pks.data.siap.map((x) => (
             <div key={x.id} className="row" style={{ justifyContent: "space-between", gap: 8, flexWrap: "wrap", borderTop: "1px solid var(--line, rgba(255,255,255,.12))", paddingTop: 8 }}>
               <div><b className="mvno">{x.resiNo}</b> · <b>{x.mitra}</b><div className="muted small">{x.asal} → {x.tujuan} · {SUMBER[x.sumber] ?? x.sumber}{x.sjNo ? ` · SJ ${x.sjNo}` : ""}</div>
-                <div className="small">Jatuh tempo {tanggal(x.jatuhTempo)} · <span style={{ color: x.sisaHari <= 7 ? "var(--st-wait)" : undefined }}>{x.sisaHari} hari lagi</span></div></div>
+                <div className="small">Jatuh tempo {tanggal(x.jatuhTempo)} · <span style={{ color: x.sisaHari <= 7 ? "var(--st-wait)" : undefined }}>{x.sisaHari} hari lagi</span> · tempo {x.tempoDays} hari</div>
+                {bisaBuat && <form action={aturTempoPks} className="row" style={{ gap: 6, marginTop: 4, alignItems: "center" }}>
+                  <input type="hidden" name="id" value={x.id} />
+                  <label className="small" htmlFor={`tp-${x.id}`}>Ubah tempo (hari)</label>
+                  <input id={`tp-${x.id}`} name="hari" inputMode="numeric" defaultValue={x.tempoDays} style={{ width: 72 }} required />
+                  <SubmitButton className="btn ghost sm" steps={["Menyimpan…"]}>Simpan</SubmitButton>
+                </form>}</div>
               {bisaBuat && <Link href={`/app/resi/${x.id}#invoice-form`} className="btn green sm"><Icon name="file" size={18} /> Terbitkan invoice</Link>}
             </div>))}
           {pks.data.menunggu.length > 0 && <details><summary className="small">Menunggu surat jalan kembali ({pks.data.menunggu.length})</summary>
