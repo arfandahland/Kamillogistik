@@ -2586,3 +2586,8 @@ body:not(:has(.appshell)) .ctext p { color: #effcf8; }
 body:not(:has(.appshell)) .ctext h3 { text-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
 body:not(:has(.appshell)) .btn[disabled], body:not(:has(.appshell)) .btn:disabled { opacity: 1; color: #0b4a40; background: linear-gradient(135deg, #bff0e4, #9fdfcf); box-shadow: none; }
 body:not(:has(.appshell)) .btn[disabled] svg, body:not(:has(.appshell)) .btn:disabled svg { color: #0b4a40; }
+
+/* Indeks layanan: kartu 3 kolom perlu lebar desktop (main.wrap bukan "main > .wrap", jadi tertahan 640px). */
+@media (min-width: 1000px) {
+  body:not(:has(.appshell)) main.wrap:has(> section > .svcgrid) { max-width: 1040px; }
+}
