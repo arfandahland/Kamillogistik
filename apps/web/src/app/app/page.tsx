@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { CAN_CREATE_ORDER, OWNER_VIEW, STATUS_GROUPS, type OwnerDashboard as OwnerData } from "@kamil/core";
 import OwnerDashboard from "@/components/OwnerDashboard";
-import { OwnerInsights, KasirDash, KurirDash, GudangDash, SopirDash, DepoDash, type DepoData, type OwnerInsight, type KasirData, type KurirData, type GudangData, type SopirData } from "@/components/PeranDashboard";
+import { KacabDash, type KacabData, type KacabHadir, OwnerInsights, KasirDash, KurirDash, GudangDash, SopirDash, DepoDash, type DepoData, type OwnerInsight, type KasirData, type KurirData, type GudangData, type SopirData } from "@/components/PeranDashboard";
 import HubDashboard, { type HubData } from "@/components/HubDashboard";
 import Link from "next/link";
 import Icon from "@/components/Icon";
@@ -23,6 +23,11 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   if (who?.role === "KONTEN") redirect("/app/konten");
   if (who?.role === "FINANCE") redirect("/app/keuangan");
   if (who?.role === "MV" || who?.role === "MV_MASTER") redirect("/app/mv");
+  if (who?.role === "KEPALA_CABANG") {
+    const [k, h, kn] = await Promise.all([staffRpc<KacabData>("kacab_dashboard", { p_days: 30 }), staffRpc<KacabHadir>("hr_hari_ini", { p_branch: null }), staffRpc<number>("issue_count")]);
+    if (!k.data) return <main className="wrap"><div className="err" role="alert">{k.error ?? "Dashboard cabang belum tersedia."}</div></main>;
+    return <><KendalaBadge n={Number(kn.data ?? 0)} /><KacabDash d={k.data} h={h.data ?? null} /></>;
+  }
   if (OWNER_VIEW.includes(who?.role ?? "")) {
     const [o, ins, kn] = await Promise.all([staffRpc<OwnerData>("owner_dashboard", { p_days: 30 }), staffRpc<OwnerInsight>("owner_insights"), staffRpc<number>("issue_count")]);
     return <><KendalaBadge n={Number(kn.data ?? 0)} /><OwnerDashboard initial={o.data} initialError={o.error} sisip={ins.data ? <OwnerInsights d={ins.data} /> : null} /></>;

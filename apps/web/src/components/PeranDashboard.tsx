@@ -183,6 +183,43 @@ export function GudangDash({ d }: { d: GudangData }) {
 }
 
 
+/* ================= KEPALA CABANG (hanya melihat) ================= */
+export type KacabData = {
+  cabang: string; hari: number; dibuat: number; batal: number; selesaiTujuan: number; akanTiba: number; aktifAsal: number; kendalaTerbuka: number;
+  tagihan: { diterbitkan: number; belumLunas: number }; kas: { tutupHariIni: number; selisih: number; selisihJumlah: number };
+  tren: { tgl: string; resi: number }[]; petugas: { nama: string; peran: string; resi: number }[];
+};
+export type KacabHadir = { wajib: number; hadir: number; belum: number; belumLewatJam: number; menungguTinjau: number; daftarBelum: { nama: string; posisi?: string; position?: string }[] };
+export function KacabDash({ d, h }: { d: KacabData; h: KacabHadir | null }) {
+  return (
+    <section className="hub stack wrap" aria-label="Dashboard kepala cabang">
+      <h1 className="sr-only">Dashboard kepala cabang {d.cabang}</h1>
+      <p className="muted" style={{ margin: 0 }}>{d.cabang} · {d.hari} hari terakhir · hanya untuk dilihat</p>
+      <StatRow items={[
+        { ikon: "box", n: d.dibuat, label: "Resi dibuat" },
+        { ikon: "down", n: d.akanTiba, label: "Akan tiba" },
+        { ikon: "check", n: d.selesaiTujuan, label: "Selesai diantar" },
+        { ikon: "alert", n: d.kendalaTerbuka, label: "Kendala terbuka", href: "/app/kendala", warm: d.kendalaTerbuka > 0 },
+      ]} />
+      <div className="hubgrid">
+        <Kartu ikon="chart" judul="Resi dibuat, 14 hari terakhir"><div className="sparkbox"><Spark values={d.tren.map((t) => t.resi)} color="var(--teal)" /></div>
+          <p className="hint" style={{ margin: 0 }}>Masih berjalan di cabang asal: {d.aktifAsal} resi · dibatalkan: {d.batal}</p></Kartu>
+        <Kartu ikon="user" judul="Kehadiran hari ini" flag={!!h && h.belumLewatJam > 0}>
+          {!h ? <Kosong t="Data kehadiran belum tersedia." /> : (<>
+            <dl className="infogrid tiga"><div><dt>Wajib</dt><dd>{h.wajib}</dd></div><div><dt>Hadir</dt><dd>{h.hadir}</dd></div><div><dt>Belum</dt><dd>{h.belum}</dd></div></dl>
+            {h.menungguTinjau > 0 && <p className="hint" style={{ margin: 0 }}>{h.menungguTinjau} absen menunggu tinjauan HRD.</p>}
+            {h.daftarBelum.length > 0 && <Potong tag="ul" kelas="rows" batas={5} items={h.daftarBelum.map((x, i) => <li key={i}><b>{x.nama}</b></li>)} />}
+          </>)}
+        </Kartu>
+        <Kartu ikon="cash" judul="Tagihan cabang" lipat><dl className="infogrid tiga"><div><dt>Diterbitkan</dt><dd>{rupiah(d.tagihan.diterbitkan)}</dd></div><div><dt>Belum lunas</dt><dd>{rupiah(d.tagihan.belumLunas)}</dd></div></dl></Kartu>
+        <Kartu ikon="lock" judul="Kas cabang" lipat flag={d.kas.selisihJumlah > 0}><dl className="infogrid tiga"><div><dt>Tutup kas hari ini</dt><dd>{d.kas.tutupHariIni}x</dd></div><div><dt>Selisih kas</dt><dd>{rupiah(d.kas.selisih)}</dd></div></dl>
+          {d.kas.selisihJumlah > 0 && <p className="hint" style={{ margin: 0 }}>{d.kas.selisihJumlah} penutupan kas ada selisih.</p>}</Kartu>
+        <Kartu ikon="users" judul="Resi dibuat per petugas" lipat>{d.petugas.length === 0 ? <Kosong t="Belum ada resi pada periode ini." /> : <HBars items={d.petugas.map((x) => ({ label: x.nama, value: x.resi }))} satuan="resi" empty="Belum ada data." />}</Kartu>
+      </div>
+    </section>
+  );
+}
+
 /* ================= ADMIN DEPO ================= */
 export type DepoData = {
   cabang: string; menungguTerima: { id: string; resiNo: string; pengirim: string; jam: number }[]; menungguUkur: { id: string; resiNo: string; pengirim: string; jam: number }[];

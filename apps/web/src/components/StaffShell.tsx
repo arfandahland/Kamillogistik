@@ -28,6 +28,8 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
     ? PILAR_FINANCE.map((p) => ({ href: p.tabs[0]!.href, label: p.label, icon: p.icon, also: p.tabs.map((x) => x.href) }))
     : me.role === "FINANCE_CABANG"
     ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/bayar-tujuan", label: "Bayar tujuan", icon: "check" }, { href: "/app/kas", label: "Kas", icon: "lock" }]
+    : me.role === "KEPALA_CABANG"
+    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/arus", label: "Arus", icon: "ship" }, { href: "/app/kendala", label: "Kendala", icon: "alert" }]
     : me.role === "DISPATCHER"
     ? [{ href: "/app/armada", label: "Armada", icon: "truck" }, { href: "/app/jemput", label: "Jemput", icon: "box" }]
     : me.role === "DEPO"

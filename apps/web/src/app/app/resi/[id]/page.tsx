@@ -261,7 +261,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
           </div>
         )}
 
-        {s.details?.extra?.caraBayar === "COD" && ["DRIVER", "WAREHOUSE", "HUB_MANAGER"].includes(role) && s.status !== "CANCELLED" && (
+        {s.details?.extra?.caraBayar === "COD" && ["DRIVER", "CONTAINER_DRIVER"].includes(role) && s.status !== "CANCELLED" && (
           <form action={catatCod} className="card stack">
             <h2>Uang COD</h2>
             <p className="muted small">Catat uang yang Anda terima dari penerima. Ini hanya catatan: tagihan baru lunas setelah Finance mengonfirmasi uangnya. Serahkan uang ke Finance.</p>

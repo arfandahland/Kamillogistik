@@ -105,7 +105,7 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
     case "DISPATCHER": return { judul: "Pusat Dispatcher", sapa: "Koordinasi kurir dan jemputan.", grup: [AKUN] };
     case "HUB_MANAGER": return { judul: "Pusat Gudang", sapa: "Muatan, masalah, dan pelanggan cabang Anda.", grup: [
       G("gudang", "Gudang", "Muatan dan barang", "Penimbangan, sortir, dan pencarian.", "layers", [TIMBANG, SORTIR, CARI]),
-      G("masalah", "Masalah", "Masalah dan pelanggan", "Yang perlu ditindaklanjuti hari ini.", "alert", [KENDALA, TERLAMBAT, DIHUBUNGI, JEMPUT, CODM]), AKUN] };
+      G("masalah", "Masalah", "Masalah dan pelanggan", "Yang perlu ditindaklanjuti hari ini.", "alert", [KENDALA, TERLAMBAT, DIHUBUNGI, JEMPUT]), AKUN] };
     case "WAREHOUSE": return { judul: "Pusat Gudang", sapa: "Kerja harian petugas gudang.", grup: [
       G("gudang", "Gudang", "Kerja gudang", "Sortir dan pencarian barang.", "box", [SORTIR, CARI]),
       G("masalah", "Masalah", "Masalah dan pelanggan", "Laporkan dan pantau.", "alert", [KENDALA, TERLAMBAT, DIHUBUNGI]), AKUN] };

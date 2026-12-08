@@ -9,7 +9,7 @@ import { staffRpc } from "@/lib/supabase/server";
 import { tanggalWaktu } from "@/lib/brand";
 
 export const metadata: Metadata = { title: "Arus barang" };
-const PERAN_ARUS = ["MITRA_POS", "HUB_MANAGER", "WAREHOUSE", "DRIVER"];
+const PERAN_ARUS = ["MITRA_POS", "HUB_MANAGER", "WAREHOUSE", "DRIVER", "KEPALA_CABANG"];
 
 type Row = { id: string; resiNo: string; status: AnyStatus; origin: string; dest: string; receiverName: string; senderName: string; createdAt: string; mine: boolean; arah?: string | null; lawan?: string | null; mode?: string | null; pickupType?: string | null };
 const MODA: Record<string, string> = { LAUT: "Laut", UDARA: "Udara", DARAT: "Darat" };

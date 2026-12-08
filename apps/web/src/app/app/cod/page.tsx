@@ -12,7 +12,7 @@ type Row = { id: string; shipmentId: string; resiNo: string; invoiceNo: string; 
 const ST: Record<string, string> = { MENUNGGU: "Menunggu konfirmasi", DITERIMA: "Diterima", DITOLAK: "Ditolak" };
 
 export default async function Cod({ searchParams }: { searchParams: Promise<{ s?: string; e?: string; ok?: string }> }) {
-  const me = await requireRole(["SUPER_ADMIN", "OWNER", "FINANCE", "HUB_MANAGER", "DRIVER", "WAREHOUSE", "MITRA_POS"]);
+  const me = await requireRole(["SUPER_ADMIN", "OWNER", "FINANCE", "DRIVER", "MITRA_POS"]);
   const sp = await searchParams;
   const status = ["MENUNGGU", "DITERIMA", "DITOLAK"].includes(sp.s ?? "") ? sp.s! : "MENUNGGU";
   const r = await staffRpc<Row[]>("cod_list", { p_status: status });
@@ -22,7 +22,7 @@ export default async function Cod({ searchParams }: { searchParams: Promise<{ s?
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <BackLink />
       <div className="pghead"><div><h1>Setoran COD</h1>
-        <p className="muted">Kurir atau gudang hanya mencatat uang COD yang diterima. Tagihan baru lunas setelah Finance mencocokkan uangnya.</p></div></div>
+        <p className="muted">Kurir hanya mencatat uang COD yang diterima. Tagihan baru lunas setelah Finance mencocokkan uangnya.</p></div></div>
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {(sp.e || r.error) && <div className="err" role="alert">{sp.e ?? r.error}</div>}
       <div className="chips">{Object.entries(ST).map(([k, v]) => <Link key={k} className={`chip${status === k ? " on" : ""}`} href={`/app/cod?s=${k}`}>{v}</Link>)}</div>

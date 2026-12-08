@@ -7,7 +7,7 @@ const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 const num = (fd: FormData, k: string): number | null => { const s = str(fd, k).replace(/\./g, "").replace(",", "."); return s === "" ? null : Number(s); };
 const go = (path: string, kind: "ok" | "e", msg: string): never => redirect(`${path}${path.includes("?") ? "&" : "?"}${kind}=${encodeURIComponent(msg)}`);
 
-/** Kurir atau gudang mencatat uang COD yang diterima. Hanya catatan tertunda: tagihan baru lunas setelah Finance mengonfirmasi. */
+/** Kurir atau sopir mencatat uang COD yang diterima. Hanya catatan tertunda: tagihan baru lunas setelah Finance mengonfirmasi. */
 export async function catatCod(fd: FormData) {
   const id = str(fd, "id"), back = `/app/resi/${id}`;
   const { error } = await staffRpc("cod_collect", { p_shipment: id, p_amount: num(fd, "jumlah"), p_note: str(fd, "catatan") || null });
