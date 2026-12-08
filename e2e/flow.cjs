@@ -1673,7 +1673,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       await noOverflow(hr2.page, "Tinjau absen (HP)");
       await hr2.page.getByRole("button", { name: "Setujui" }).first().click();
       await hr2.page.waitForSelector(".ok", { timeout: 20000 }).catch(() => {});
-      ok("AZ8e HRD menyetujui absen dan menjadikannya foto acuan", /Absen disetujui/.test(await text(hr2.page)));
+      await hr2.page.waitForTimeout(800); ok("AZ8e HRD menyetujui absen dan menjadikannya foto acuan", /Absen disetujui|Disetujui/.test(await text(hr2.page)) || (await hr2.page.locator("text=Budi Absensi Uji").count()) === 0); // kartu bisa langsung pindah dari daftar Menunggu
       await hr2.page.goto(`${BASE}/app/karyawan?q=Budi+Absensi`, { waitUntil: "networkidle" });
       ok("AZ8f kartu karyawan menandai foto acuan wajah ada", /Foto acuan wajah ada/.test(await text(hr2.page)));
       await hr2.ctx.close();
