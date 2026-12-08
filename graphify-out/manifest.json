@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/serah/page.tsx": {
-    "mtime": 1796652927.4493463,
-    "seen": 1796652944.4264715,
-    "ast_hash": "56c01f0f8112137712dc6f013b028118",
+    "mtime": 1796723360.865672,
+    "seen": 1796723474.7866116,
+    "ast_hash": "074d7abfbbefdc81efec66d6bf8f192e",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/tagihan/[id]/page.tsx": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "e2e/flow.cjs": {
-    "mtime": 1796720354.5095308,
-    "seen": 1796720453.6614337,
-    "ast_hash": "62fc55e5c45558cad18b9a22d38d370e",
+    "mtime": 1796723377.4553723,
+    "seen": 1796723474.787055,
+    "ast_hash": "d50c99acf338aee204ff4e113ca35677",
     "semantic_hash": ""
   },
   "e2e/kamera.cjs": {
@@ -1926,9 +1926,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/PeranDashboard.tsx": {
-    "mtime": 1796696401.3125894,
-    "seen": 1796696422.0999942,
-    "ast_hash": "3bb09b917e2e2a3c25ccb14d50dca98a",
+    "mtime": 1796723377.4530854,
+    "seen": 1796723474.7867725,
+    "ast_hash": "a6738ecdc3b645cb0f2dc1078cd0b66a",
     "semantic_hash": ""
   },
   "apps/web/src/components/TargetForm.tsx": {
@@ -9882,14 +9882,14 @@
     "semantic_hash": ""
   },
   "docs/KEPUTUSAN-DAN-UTANG.md": {
-    "mtime": 1796720377.2331164,
-    "seen": 1796720453.6635149,
-    "ast_hash": "6317d3cae0a587f78279ba4f33623ab0",
+    "mtime": 1796723394.881125,
+    "seen": 1796723474.787117,
+    "ast_hash": "97363833c522bc25411e711e82bb46a6",
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
-    "mtime": 1796720362.7424412,
-    "seen": 1796720453.6635702,
+    "mtime": 1796723386.1246755,
+    "seen": 1796723474.78712,
     "ast_hash": "d85098d7a7512875c4c4f7ccae89cc5a",
     "semantic_hash": ""
   },
@@ -10079,12 +10079,6 @@
     "ast_hash": "ca5bb40fcff059db7b5d8f9c551ac005",
     "semantic_hash": ""
   },
-  "apps/web/src/app/app/serah/actions.ts": {
-    "mtime": 1796637692.9108167,
-    "seen": 1796638203.3663788,
-    "ast_hash": "947f0e5b2baff4d9023f8a227456c28d",
-    "semantic_hash": ""
-  },
   "apps/web/src/components/PengirimLangganan.tsx": {
     "mtime": 1796637779.7307825,
     "seen": 1796638203.3699622,
@@ -10092,9 +10086,9 @@
     "semantic_hash": ""
   },
   "e2e/alur-kasir-keuangan.cjs": {
-    "mtime": 1796715416.0624933,
-    "seen": 1796715519.4736528,
-    "ast_hash": "a373b65465364788b2c30c3d2b007266",
+    "mtime": 1796723371.76613,
+    "seen": 1796723474.78705,
+    "ast_hash": "aa2083661184ce592e675864ee384b94",
     "semantic_hash": ""
   },
   "db/migrations/100_finance_klaim_temuan_peran.sql": {
@@ -10311,6 +10305,18 @@
     "mtime": 1796713745.7596045,
     "seen": 1796720591.6751866,
     "ast_hash": "235ac328e7d2063eb1675bde463599b2",
+    "semantic_hash": ""
+  },
+  "db/migrations/112_tugas_driver_otomatis.sql": {
+    "mtime": 1796719596.496852,
+    "seen": 1796723474.7869818,
+    "ast_hash": "8a7bbcc82b7c577c8880c576f70ecb59",
+    "semantic_hash": ""
+  },
+  "db/test/tugas_driver.sql": {
+    "mtime": 1796720279.037528,
+    "seen": 1796723474.787047,
+    "ast_hash": "5f70f74c6cde08e66186c1192300841a",
     "semantic_hash": ""
   },
   "package-lock.json": {
