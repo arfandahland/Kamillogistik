@@ -13,6 +13,9 @@ Rules:
 
 Untuk merapikan tampilan (tata letak HP dan komputer, form, kartu angka, pembagian fitur per peran), gunakan agen `ui-ux-designer` (`.claude/agents/ui-ux-designer.md`). Agen ini mengikuti Tema Malam Kamil (lihat di bawah); ia bekerja dari tangkapan layar nyata dan memakai komponen tata letak yang sudah ada di `apps/web/src/app/globals.css`.
 
+## Agen analisis aplikasi
+Untuk audit mendalam dan rencana perbaikan terurut (tampilan, alur, fitur per peran, daftar/data, performa, keamanan, aksesibilitas, kode, uji), gunakan agen `penganalisis-aplikasi` (`.claude/agents/penganalisis-aplikasi.md`). Agen ini hanya membaca dan melapor (tanpa mengubah kode); eksekusi perbaikan dilakukan terpisah setelah laporan disetujui.
+
 ## Skill UI/UX Pro Max
 Skill `ui-ux-pro-max` (MIT, dari github.com/nextlevelbuilder/ui-ux-pro-max-skill) terpasang di `.claude/skills/ui-ux-pro-max`. Pakai untuk panduan susunan, UX, grafik, dan aksesibilitas (`python3 -I .claude/skills/ui-ux-pro-max/scripts/search.py "<kata kunci>" --domain ux`). Palet dan font dari rekomendasi skill TIDAK dipakai; warna proyek mengikuti Tema Malam Kamil. Prinsip menu bawah: tiap tombol punya satu fungsi; jumlah tombol bebas (6 sampai 8 boleh) asal jelas di HP dan rapi di komputer; statistik tampil sebagai kartu atau grafik (bukan dropdown).
 
