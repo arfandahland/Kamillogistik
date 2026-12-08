@@ -106,12 +106,10 @@ const resi = (nama, extra, company = "NULL", veh = "NULL") => `SELECT public.cre
   sql(`UPDATE shipments SET status='DELIVERED' WHERE id='${pks}';`);
   await fp.goto(BASE + "/app/keuangan/belum-ditagih", { waitUntil: "networkidle" });
   ok("antrean PKS: resi menunggu surat jalan kembali", /Menunggu surat jalan kembali \(1\)/.test(await isi(fp)));
-  await ks.goto(BASE + "/app/serah", { waitUntil: "networkidle" });
-  ok("Kasir melihat form Dokumen diterima", /Dokumen diterima Kasir/.test(await isi(ks)));
-  await ks.selectOption("#dk-resi", pks); await ks.fill("#dk-dari", "Kurir Budi");
-  await ks.getByRole("button", { name: "Catat dokumen diterima" }).click(); await ks.waitForLoadState("networkidle"); await ks.waitForTimeout(600);
-  ok("Kasir mencatat Surat Jalan Kembali", /Surat jalan kembali tercatat/.test(await isi(ks)), (await ks.locator(".err").allInnerTexts()).join("|"));
-  await sepat(ks, "Serah Kasir 390px");
+  // Surat jalan kembali kini dicatat lewat RPC (UI Kasir dihapus; penerimaan dokumen ada di cabang terkait)
+  let sj = ""; try { sj = asUser("kasir@uji.id", `SELECT public.kasir_terima_dokumen('${pks}','SJ_KEMBALI','Kurir Budi')->>'ok';`); } catch (e) { sj = String(e.stderr || e.message); }
+  ok("Surat Jalan Kembali tercatat (RPC)", !/ERROR/i.test(sj), sj.slice(0, 120));
+  ok("halaman Serah Kasir tidak lagi memuat form Dokumen diterima", !/Dokumen diterima Kasir/.test(await (async () => { await ks.goto(BASE + "/app/serah", { waitUntil: "networkidle" }); return isi(ks); })()));
   await fp.goto(BASE + "/app/keuangan/belum-ditagih", { waitUntil: "networkidle" });
   ok("antrean Siap terbit invoice PKS memuat mitra dan 30 hari", /Siap terbit invoice/.test(await isi(fp)) && /PT Mitra PKS Uji/.test(await isi(fp)) && /30 hari lagi/.test(await isi(fp)));
   await fp.goto(BASE + `/app/resi/${pks}`, { waitUntil: "networkidle" });

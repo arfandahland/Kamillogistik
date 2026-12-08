@@ -89,7 +89,7 @@ export type KasirData = {
   cabang: string; hariIni: { resi: number; tunai: number; transfer: number; dijemput: number };
   belumTutup: { jumlah: number; tunai: number; transfer: number };
   perluTimbang: { id: string; resiNo: string; pengirim: string; status: AnyStatus }[];
-  sjMenunggu: number; jemputBaru: number; jemputTerlewat: number;
+  jemputBaru: number; jemputTerlewat: number;
 };
 export function KasirDash({ d }: { d: KasirData }) {
   const total = d.hariIni.tunai + d.hariIni.transfer;
@@ -113,9 +113,6 @@ export function KasirDash({ d }: { d: KasirData }) {
             <Link className="btn" href="/app/kas"><Icon name="lock" size={20} /> Tutup kas</Link>
             <a className="btn ghost" href={waLink(ringkas)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Kirim ringkasan</a>
           </div>
-        </Kartu>
-        <Kartu ikon="file" judul="Surat jalan menunggu" flag={d.sjMenunggu > 0} aksi={<span className="pill">{d.sjMenunggu}</span>}>
-          {d.sjMenunggu === 0 ? <Kosong t="Tidak ada surat jalan kembali yang ditunggu." /> : <><p className="muted small" style={{ margin: 0 }}>{d.sjMenunggu} resi sudah diterima penerima, surat jalan bertanda tangannya belum Anda terima.</p><Link className="btn ghost" href="/app/serah">Catat surat jalan diterima</Link></>}
         </Kartu>
       </div>
     </section>
@@ -176,7 +173,6 @@ export function GudangDash({ d }: { d: GudangData }) {
           {d.antreanTimbang.length === 0 ? <Kosong t="Tidak ada barang yang menunggu ditimbang." /> : <Potong tag="ul" kelas="rows" batas={5} items={d.antreanTimbang.map((r) => <li key={r.id}><Link href={`/app/resi/${r.id}`}><b>{r.resiNo}</b><small>dari {r.pengirim}</small></Link><span className="age">{jam(r.jam)}</span></li>)} />}
         </Kartu>
         <Kartu ikon="ship" judul="Manifest sedang disiapkan" lipat>{d.manifestHariIni.length === 0 ? <Kosong t="Belum ada manifest yang disiapkan." /> : <Potong tag="ul" kelas="rows" batas={5} items={d.manifestHariIni.map((m) => <li key={m.id}><Link href={`/app/manifest/${m.id}`}><b>{m.code}</b><small>ke {m.kota} · {m.status === "SEALED" ? "Siap berangkat" : "Sedang diisi"}</small></Link></li>)} />}</Kartu>
-        <Kartu ikon="chart" judul="Hasil kerja saya hari ini" lipat><dl className="infogrid tiga"><div><dt>Langkah</dt><dd>{d.hariIni.langkah}</dd></div><div><dt>Ditimbang</dt><dd>{d.hariIni.ditimbang}</dd></div><div><dt>Dimuat</dt><dd>{d.hariIni.dimuat}</dd></div></dl><div className="sparkbox"><Spark values={d.tren.map((t) => t.n)} color="var(--teal)" /></div></Kartu>
         <Kartu ikon="shield" judul="Selisih manifest" lipat flag={d.selisih > 0}><p style={{ margin: 0 }}><b className="big">{d.selisih}</b><small className="muted"> terbuka</small></p>{d.selisih > 0 && <p className="hint" style={{ margin: 0 }}>Beri tahu kepala gudang untuk menyelesaikannya.</p>}</Kartu>      </div>
     </section>
   );
@@ -245,10 +241,6 @@ export function DepoDash({ d }: { d: DepoData }) {
           {d.menungguUkur.length === 0 ? <Kosong t="Semua barang yang diterima sudah diukur." /> : <Potong tag="ul" kelas="rows" batas={5} items={d.menungguUkur.map((r) => <li key={r.id}><Link href={`/app/resi/${r.id}`}><b>{r.resiNo}</b><small>{r.pengirim} · {r.jam} jam lalu</small></Link></li>)} />}
         </Kartu>
         <Kartu ikon="ship" judul="Manifest sedang disiapkan" lipat>{d.manifestTerbuka.length === 0 ? <Kosong t="Belum ada manifest yang disiapkan." /> : <Potong tag="ul" kelas="rows" batas={5} items={d.manifestTerbuka.map((m) => <li key={m.id}><Link href={`/app/manifest/${m.id}`}><b>{m.code}</b><small>ke {m.kota} · {m.status === "SEALED" ? "Segel terpasang" : "Terbuka"}</small></Link></li>)} />}</Kartu>
-        <Kartu ikon="chart" judul="Hasil kerja saya hari ini" lipat>
-          <dl className="infogrid tiga"><div><dt>Langkah</dt><dd>{d.hariIni.langkah}</dd></div><div><dt>Diterima</dt><dd>{d.hariIni.diterima}</dd></div><div><dt>Diukur</dt><dd>{d.hariIni.diukur}</dd></div></dl>
-          <div className="sparkbox"><Spark values={d.tren.map((t) => t.n)} color="var(--teal)" /></div>
-        </Kartu>
       </div>
     </section>
   );
@@ -274,7 +266,6 @@ export function SopirDash({ d }: { d: SopirData }) {
         <Kartu ikon="truck" judul="Muatan saya" flag={d.aktif.length > 0} aksi={<span className="pill">{d.aktif.length}</span>}>
           {d.aktif.length === 0 ? <Kosong t="Tidak ada muatan aktif." /> : <Potong tag="ul" kelas="rows" batas={5} items={d.aktif.map((m) => <li key={m.id}><Link href={`/app/manifest/${m.id}`}><b>{m.code}{m.menunggu ? " · menunggu Anda terima" : ""}</b><small>{m.asal} → {m.tujuan} · {STM[m.status] ?? m.status} · {m.resi} resi{m.kontainer ? ` · ${m.kontainer}` : ""}{m.segel ? ` · segel ${m.segel}` : ""}</small><small>Berangkat {wkt(m.berangkat)} · tiba {wkt(m.eta)}</small></Link></li>)} />}
         </Kartu>
-        <Kartu ikon="clock" judul="Riwayat perjalanan" lipat>{d.riwayat.length === 0 ? <Kosong t="Belum ada perjalanan selesai." /> : <Potong tag="ul" kelas="rows" batas={5} items={d.riwayat.map((r) => <li key={r.code}><span><b>{r.code}</b><small>{r.asal} → {r.tujuan}</small></span><span className="age" style={{ color: "var(--muted)", background: "var(--card)" }}>{wkt(r.selesai)}</span></li>)} />}</Kartu>
       </div>
     </section>
   );
