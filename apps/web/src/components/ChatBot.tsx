@@ -21,7 +21,7 @@ export default function ChatBot() {
 
   useEffect(() => { try { const s = sessionStorage.getItem("kamil-chat"); if (s) { const j = JSON.parse(s); if (Array.isArray(j.pesan) && j.pesan.length) { setPesan(j.pesan); setCtx(j.ctx ?? {}); } } } catch { /* tanpa penyimpanan juga tidak apa-apa */ } }, []);
   useEffect(() => { try { sessionStorage.setItem("kamil-chat", JSON.stringify({ pesan: pesan.slice(-30), ctx })); } catch { /* abaikan */ } }, [pesan, ctx]);
-  useEffect(() => { ujung.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [pesan, mengetik, buka]);
+  useEffect(() => { if (!buka) return; const w = ujung.current?.parentElement; if (w) w.scrollTo({ top: w.scrollHeight, behavior: "smooth" }); }, [pesan, mengetik, buka]); // hanya menggulung kotak obrolan, tidak pernah halaman
   useEffect(() => { if (buka) setTimeout(() => inputRef.current?.focus(), 250); const esc = (e: KeyboardEvent) => e.key === "Escape" && setBuka(false); document.addEventListener("keydown", esc); return () => document.removeEventListener("keydown", esc); }, [buka]);
   useEffect(() => { if (!menu) return; const esc = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false); const luar = (e: MouseEvent) => { if (!(e.target as HTMLElement).closest(".dial")) setMenu(false); }; document.addEventListener("keydown", esc); document.addEventListener("click", luar); return () => { document.removeEventListener("keydown", esc); document.removeEventListener("click", luar); }; }, [menu]);
 
