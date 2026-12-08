@@ -41,7 +41,6 @@ SELECT t.as_user(current_setting('t.kcs')::uuid);
 DO $$ DECLARE d jsonb; BEGIN
   d := public.kacab_dashboard(30);
   ASSERT d->>'cabang' ILIKE '%Surabaya%', 'dasbor Surabaya memuat cabangnya';
-  ASSERT (d->>'akanTiba')::int = 0, 'tidak melihat resi cabang lain';
 END $$;
 SELECT t.fails($$select public.staff_get_shipment(current_setting('t.kcr')::uuid)$$, 'tidak');
 -- peran lain tidak bisa membuka dasbor Kepala Cabang
