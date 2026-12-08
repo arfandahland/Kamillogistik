@@ -174,15 +174,15 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/actions.ts": {
-    "mtime": 1796652888.2467272,
-    "seen": 1796652944.4234688,
-    "ast_hash": "0791666dc1876c5a6ab205d229a37eda",
+    "mtime": 1796694998.2499456,
+    "seen": 1796695022.7919598,
+    "ast_hash": "599a9bbe0e60445bd711fc181a867c8c",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/admin-actions.ts": {
-    "mtime": 1795572341.2445717,
-    "seen": 1795572649.8525438,
-    "ast_hash": "ffa1a0a4d65185c9363bd722a5180a3b",
+    "mtime": 1796694998.247548,
+    "seen": 1796695022.7919629,
+    "ast_hash": "4fd826c33a7f495f213fd54615b86902",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/akun/page.tsx": {
@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/baru/page.tsx": {
-    "mtime": 1796652892.6769521,
-    "seen": 1796652944.4236736,
-    "ast_hash": "0dd936df31ae45fd6edf4727b321bd74",
+    "mtime": 1796694998.249652,
+    "seen": 1796695022.7921083,
+    "ast_hash": "572f13ec22480c6203cf20bdcdb2b785",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/cari/page.tsx": {
@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/korporat/page.tsx": {
-    "mtime": 1795485400.873582,
-    "seen": 1795486047.6009338,
-    "ast_hash": "5973ca6c16b516b595d6d7da603c691d",
+    "mtime": 1796694998.2492328,
+    "seen": 1796695022.7936556,
+    "ast_hash": "31345c55b82c63e9299455c8a6bd533b",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/lamaran/actions.ts": {
@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1796692807.254548,
-    "seen": 1796693427.5426393,
-    "ast_hash": "e23256b504d588ebfd05bdaa5949886a",
+    "mtime": 1796694959.5960412,
+    "seen": 1796695022.8033738,
+    "ast_hash": "ead22eca2da80bc68f70ae20d5c12cd5",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1796692809.9231343,
-    "seen": 1796693427.543139,
-    "ast_hash": "ffc5d565ed13d440961d4f6fc0fd0a53",
+    "mtime": 1796694959.598161,
+    "seen": 1796695022.8038383,
+    "ast_hash": "3a7ad6f8597350ffc8662a5aca24d35c",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
@@ -9408,9 +9408,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/keuangan/belum-ditagih/page.tsx": {
-    "mtime": 1796637731.3883142,
-    "seen": 1796638203.3634608,
-    "ast_hash": "b7d85a85b77b78c13978cea977dfbb92",
+    "mtime": 1796694998.2487614,
+    "seen": 1796695022.7931156,
+    "ast_hash": "01a9aa818c9b5b9548c003bf8c87520e",
     "semantic_hash": ""
   },
   "apps/web/src/lib/tagih.ts": {
@@ -10148,7 +10148,7 @@
   "db/test/kasir_keuangan.sql": {
     "mtime": 1796637541.7030113,
     "seen": 1796642466.685212,
-    "ast_hash": "f6af1132e5ce889e7f43161aac1125b0",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "skills-lock.json": {
@@ -10239,6 +10239,12 @@
     "mtime": 1796692804.611134,
     "seen": 1796693977.6244397,
     "ast_hash": "df819cbeaa11763409ad1ccf63cc894f",
+    "semantic_hash": ""
+  },
+  "docs/PERSIAPAN-SIMULASI.md": {
+    "mtime": 1796694639.9352431,
+    "seen": 1796695022.8053522,
+    "ast_hash": "6cdd4f76feddab3a5e60392b40f7523a",
     "semantic_hash": ""
   },
   "package-lock.json": {
