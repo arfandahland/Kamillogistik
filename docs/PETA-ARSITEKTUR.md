@@ -67,3 +67,7 @@ Aplikasi petugas memakai Tema Malam Kamil (`globals.css`, bagian TEMA MALAM KAMI
 - Tabel `sailing_schedules` (diakses lewat RPC `jadwal_kapal_*`); `manifests.schedule_id` mengikat manifest ke jadwal; `public_track_extra` memuat kunci `jadwal` untuk cek resi.
 - Pilihan layanan disimpan di `shipments.extra` (`packingKayu`, `asuransi`, `ketentuanVer`, `ketentuanSetuju`); divalidasi `_cek_ketentuan` saat `create_shipment_full`, dikoreksi lewat `resi_set_ketentuan`.
 - `record_pod` mewajibkan kondisi barang; `pod_dokumen` menyediakan data cetak untuk `/app/resi/[id]/pod`.
+
+## Tugas Driver otomatis (migrasi 112)
+- `driver_tugas()` menyusun Beranda driver dari resi: jemput (CREATED + PICKUP di cabang driver), antar ke gudang (PICKED_UP dipegang driver), antar ke penerima (OUT_FOR_DELIVERY), serah terima menunggu. `driver_ambil_jemput` mengisi/mengosongkan `shipments.pickup_driver_id`.
+- Komponen `DriverTugas.tsx`; `/app/tugas` mengarah ke `/app`. Pesanan jemput online (`staff_my_pickups`) tampil di bagian yang sama.

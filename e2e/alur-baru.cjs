@@ -44,7 +44,7 @@ async function login(b, email) {
   const kurir = await login(b, "kurir@uji.id");
   await kurir.goto(BASE + "/app/tugas", { waitUntil: "networkidle" });
   const ada = /Kardus uji jemput/.test(await kurir.content());
-  ok("kurir melihat tugas jemput", ada || /Belum ada tugas/.test(await kurir.content()));
+  ok("kurir melihat tugas jemput di Beranda", ada || /Belum ada barang yang perlu dijemput/.test(await kurir.content()));
   if (ada) { await kurir.getByRole("button", { name: "Sudah dijemput" }).first().click(); const hilang = await kurir.waitForFunction(() => !document.body.innerText.includes("Kardus uji jemput"), null, { timeout: 8000 }).then(() => true).catch(() => false); ok("kurir melapor sudah dijemput", hilang); }
   // Finance: klaim
   const fin = await login(b, "finance@uji.id");

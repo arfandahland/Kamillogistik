@@ -9,7 +9,7 @@ import { staffRpc } from "@/lib/supabase/server";
 import { tanggalWaktu } from "@/lib/brand";
 
 export const metadata: Metadata = { title: "Arus barang" };
-const PERAN_ARUS = ["MITRA_POS", "HUB_MANAGER", "WAREHOUSE", "DRIVER", "KEPALA_CABANG"];
+const PERAN_ARUS = ["MITRA_POS", "HUB_MANAGER", "WAREHOUSE", "KEPALA_CABANG"];
 
 type Row = { id: string; resiNo: string; status: AnyStatus; origin: string; dest: string; receiverName: string; senderName: string; createdAt: string; mine: boolean; arah?: string | null; lawan?: string | null; mode?: string | null; pickupType?: string | null };
 const MODA: Record<string, string> = { LAUT: "Laut", UDARA: "Udara", DARAT: "Darat" };
@@ -19,7 +19,6 @@ const TUGAS: Record<string, Record<ArahArus, string>> = {
   MITRA_POS: { KELUAR: "Tugas Kasir: buat resi, tagih, dan susun manifest. Sesudah barang berangkat, Anda cukup memantau.", MASUK: "Barang yang tujuannya cabang Anda. Anda memantau dan memberi kabar ke penerima bila perlu." },
   HUB_MANAGER: { KELUAR: "Terima, timbang, muat, dan serahkan manifest bersegel ke sopir. Sesudah berangkat, pantau sampai diterima.", MASUK: "Terima manifest, bongkar, simpan di gudang, lalu atur pengantaran ke penerima." },
   WAREHOUSE: { KELUAR: "Terima dan timbang barang, lalu muat ke manifest.", MASUK: "Bongkar muatan yang tiba, periksa, dan simpan di gudang." },
-  DRIVER: { KELUAR: "Jemput barang ke alamat pengirim.", MASUK: "Antar barang dari gudang ke penerima." },
 };
 
 const IKON_FASE: Record<string, string> = { siap: "box", muat: "layers", jalan: "ship", tiba: "pin", selesai: "check", asal: "box", gudang: "home", antar: "truck", kendala: "alert" };

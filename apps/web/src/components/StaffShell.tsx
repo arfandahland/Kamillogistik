@@ -32,6 +32,8 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
     ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/arus", label: "Arus", icon: "ship" }, { href: "/app/kendala", label: "Kendala", icon: "alert" }]
     : me.role === "DISPATCHER"
     ? [{ href: "/app/armada", label: "Armada", icon: "truck" }, { href: "/app/jemput", label: "Jemput", icon: "box" }]
+    : me.role === "DRIVER"
+    ? [{ href: "/app", label: "Tugas", icon: "box", also: ["/app/tugas"] }, { href: "/app/serah", label: "Serah", icon: "swap", badge: pending }]
     : me.role === "DEPO"
     ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/depo/masuk", label: "Akan tiba", icon: "down" }, { href: "/app/depo/muat", label: "Muat", icon: "box" }, { href: "/app/depo/langsung", label: "Langsung", icon: "plus" }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }]
     : me.role === "CS_SALES"
@@ -46,8 +48,7 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
         { href: "/app", label: "Beranda", icon: "home" },
         ...(me.role === "MITRA_POS" ? [{ href: "/app/baru", label: "Resi baru", icon: "plus" }] : []),
         ...(me.role === "WAREHOUSE" ? [{ href: "/app/timbang", label: "Timbang", icon: "scale" }] : []),
-        ...(me.role === "DRIVER" ? [{ href: "/app/tugas", label: "Tugas", icon: "box" }] : []),
-        ...(["MITRA_POS", "HUB_MANAGER", "WAREHOUSE", "DRIVER"].includes(me.role) ? [{ href: "/app/arus", label: "Arus", icon: "ship" }] : []),
+        ...(["MITRA_POS", "HUB_MANAGER", "WAREHOUSE"].includes(me.role) ? [{ href: "/app/arus", label: "Arus", icon: "ship" }] : []),
         ...(["MITRA_POS", "HUB_MANAGER", "WAREHOUSE", "CONTAINER_DRIVER"].includes(me.role) ? [{ href: "/app/manifest", label: "Manifest", icon: "layers" }] : []),
         { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true },
         { href: "/app/serah", label: "Serah", icon: "swap", badge: pending },

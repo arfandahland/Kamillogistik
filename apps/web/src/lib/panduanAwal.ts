@@ -44,11 +44,10 @@ export const TUR: Record<string, LangkahTur[]> = {
     AKUN,
   ],
   DRIVER: [
-    { judul: "Selamat datang, Kurir", teks: "Anda menjemput dan mengantar barang. Ikuti langkah singkat ini." },
-    { judul: "Tugas hari ini", teks: "Di Beranda tampak barang yang harus Anda jemput atau antar. Sentuh satu resi untuk melihat alamat dan langkah berikutnya.", sasaran: ["a[href='/app']"] },
-    PINDAI,
-    { judul: "Terima dan serahkan barang", teks: "Setiap barang diterima dengan konfirmasi di menu Serah terima, supaya jelas siapa yang memegang barang.", sasaran: ["a[href='/app/serah']"] },
-    { judul: "Bukti terima", teks: "Saat barang sampai, ambil foto, minta tanda tangan penerima, dan simpan lokasi. Bukti terima bersifat opsional, tetapi sangat membantu." },
+    { judul: "Selamat datang, Driver", teks: "Anda menjemput barang dari pengirim dan mengantarnya ke penerima. Ikuti langkah singkat ini." },
+    { judul: "Tugas muncul otomatis", teks: "Begitu Kasir menerbitkan resi dengan cara masuk dijemput, tugasnya langsung tampil di Beranda. Ketuk Ambil tugas supaya driver lain tidak menjemput barang yang sama.", sasaran: ["a[href='/app']"] },
+    { judul: "Jemput dan serahkan", teks: "Di rumah pengirim, buka resinya lalu catat kondisi barang. Sesudah itu antar ke gudang dan serahkan lewat menu Serah.", sasaran: ["a[href='/app/serah']"] },
+    { judul: "Bukti terima", teks: "Saat barang sampai ke penerima, buka resinya, isi kondisi barang, foto, dan tanda tangan penerima. Wajib agar tidak jadi masalah di kemudian hari." },
     AKUN,
   ],
   CONTAINER_DRIVER: [

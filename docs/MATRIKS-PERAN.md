@@ -16,7 +16,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/baru` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/bayar-tujuan` | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/calon-mitra` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `/app/cari` | ✔ | ✔ |  | ✔ |  |  | ✔ |  |  | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |  |
+| `/app/cari` | ✔ | ✔ |  | ✔ |  |  | ✔ |  |  | ✔ | ✔ | ✔ |  | ✔ | ✔ | ✔ | ✔ |  |
 | `/app/catatan` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/cod` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  | ✔ |  | ✔ |  |  |  |  |  |
 | `/app/dari-depo` | ✔ | ✔ |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |
@@ -71,7 +71,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/pengaturan` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/peta` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/petugas` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `/app/pindai` |  |  |  |  |  |  |  |  |  | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |  |  |  |
+| `/app/pindai` |  |  |  |  |  |  |  |  |  | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  |
 | `/app/pusat` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/rekrutmen` | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/resi/[id]/cetak` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |

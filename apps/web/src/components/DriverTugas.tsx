@@ -1,0 +1,79 @@
+import Link from "next/link";
+import Icon from "@/components/Icon";
+import StatRow from "@/components/StatRow";
+import TugasKartu, { type Tugas } from "@/components/TugasKartu";
+import SubmitButton from "@/components/SubmitButton";
+import { ambilJemputResi } from "@/app/app/tugas/actions";
+import { waNumber } from "@/lib/publicRpc";
+import { hpTampil } from "@/lib/brand";
+
+export type DriverTugasData = {
+  jemput: { id: string; resiNo: string; pengirim: string; hpPengirim: string | null; alamat: string | null; penerima: string; tujuan: string; isi: string | null; jumlah: number; jadwal: string | null; waktu: string | null; dibuat: string; saya: boolean; cod: boolean }[];
+  keGudang: { id: string; resiNo: string; pengirim: string; asal: string; dibuat: string }[];
+  antar: { id: string; resiNo: string; penerima: string; hpPenerima: string | null; alamat: string | null; cod: boolean; dibuat: string }[];
+  menunggu: number;
+};
+const peta = (a: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}`;
+const WAKTU: Record<string, string> = { PAGI: "pagi", SIANG: "siang", SORE: "sore" };
+const tgl = (s: string | null) => (s ? new Date(s + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long" }) : "Tanpa jadwal");
+
+/** Beranda Driver: hanya tugas. Resi baru dengan cara masuk "dijemput" muncul sendiri di sini. */
+export default function DriverTugas({ d, pesanan, galat, ok }: { d: DriverTugasData; pesanan: Tugas[]; galat?: string | null; ok?: string }) {
+  const jemputSaya = d.jemput.filter((j) => j.saya);
+  const jemputBebas = d.jemput.filter((j) => !j.saya);
+  return (
+    <section className="hub stack wrap" aria-label="Tugas driver">
+      <h1 className="sr-only">Tugas driver</h1>
+      <StatRow items={[
+        { ikon: "pin", n: d.jemput.length + pesanan.length, label: "Perlu dijemput", warm: d.jemput.length + pesanan.length > 0 },
+        { ikon: "box", n: d.keGudang.length, label: "Antar ke gudang" },
+        { ikon: "truck", n: d.antar.length, label: "Antar ke penerima" },
+        { ikon: "swap", n: d.menunggu, label: "Menunggu diterima", href: "/app/serah", warm: d.menunggu > 0, sub: d.menunggu > 0 ? "Ketuk untuk terima" : undefined },
+      ]} />
+      {ok && <div className="ok" role="status">{ok}</div>}
+      {galat && <div className="err" role="alert">{galat}</div>}
+
+      <div className="card hubcard stack" style={{ gap: 8 }}>
+        <h2 style={{ margin: 0 }}>Jemput barang</h2>
+        <p className="muted small" style={{ margin: 0 }}>Muncul otomatis begitu Kasir menerbitkan resi dengan cara masuk dijemput. Ketuk Ambil tugas agar driver lain tidak menjemput barang yang sama.</p>
+        {d.jemput.length === 0 && pesanan.length === 0 && <p className="muted" style={{ margin: 0 }}>Belum ada barang yang perlu dijemput.</p>}
+        {[...jemputSaya, ...jemputBebas].map((j) => { const w = waNumber(j.hpPengirim ?? ""); return (
+          <article key={j.id} className="card stack" style={{ gap: 6 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}><b>{j.resiNo}</b><span className="muted">{tgl(j.jadwal)}{j.waktu ? ` · ${WAKTU[j.waktu] ?? ""}` : ""}</span></div>
+            <div><b>{j.pengirim}</b>{j.hpPengirim ? <span className="muted"> · {hpTampil(j.hpPengirim)}</span> : null}</div>
+            <div>{j.alamat ?? "Alamat jemput belum diisi"} <span className="muted">→ {j.tujuan}</span></div>
+            <div className="muted">{j.isi ?? "Isi barang belum dicatat"} · {j.jumlah} koli{j.cod ? " · COD" : ""}</div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              {j.alamat && <a className="btn ghost" href={peta(j.alamat)} target="_blank" rel="noopener noreferrer">Buka peta</a>}
+              {w && <a className="btn ghost" href={`https://wa.me/${w}?text=${encodeURIComponent(`Halo ${j.pengirim.split(" ")[0]}, saya driver Kamil Logistik untuk resi ${j.resiNo}. Boleh dipastikan Anda ada di lokasi?`)}`} target="_blank" rel="noopener noreferrer">Chat pengirim</a>}
+            </div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              {j.saya ? (<>
+                <Link className="btn green" href={`/app/resi/${j.id}`}>Jemput sekarang</Link>
+                <form action={ambilJemputResi}><input type="hidden" name="id" value={j.id} /><input type="hidden" name="ambil" value="0" /><SubmitButton className="btn ghost">Lepas tugas</SubmitButton></form>
+              </>) : (
+                <form action={ambilJemputResi}><input type="hidden" name="id" value={j.id} /><input type="hidden" name="ambil" value="1" /><SubmitButton className="btn green">Ambil tugas</SubmitButton></form>
+              )}
+            </div>
+          </article>); })}
+        {pesanan.length > 0 && <h3 style={{ margin: "6px 0 0" }}>Pesanan jemput dari pelanggan</h3>}
+        {pesanan.map((t) => <TugasKartu key={t.id} t={t} />)}
+      </div>
+
+      <div className="card hubcard stack" style={{ gap: 6 }}>
+        <h2 style={{ margin: 0 }}>Barang yang sudah dijemput</h2>
+        <p className="muted small" style={{ margin: 0 }}>Antar ke gudang cabang, lalu serahkan lewat menu Serah.</p>
+        {d.keGudang.length === 0 ? <p className="muted" style={{ margin: 0 }}>Tidak ada.</p> : <ul className="rows">{d.keGudang.map((r) => <li key={r.id}><Link href={`/app/resi/${r.id}`}><b>{r.resiNo}</b><small>{r.pengirim} · dari {r.asal}</small></Link></li>)}</ul>}
+      </div>
+
+      <div className="card hubcard stack" style={{ gap: 6 }}>
+        <h2 style={{ margin: 0 }}>Antar ke penerima</h2>
+        <p className="muted small" style={{ margin: 0 }}>Setelah barang sampai, buka resi lalu isi bukti terima (foto, tanda tangan, kondisi barang).</p>
+        {d.antar.length === 0 ? <p className="muted" style={{ margin: 0 }}>Tidak ada barang yang sedang diantar.</p> : <ul className="rows">{d.antar.map((r) => { const w = waNumber(r.hpPenerima ?? ""); return (
+          <li key={r.id}><Link href={`/app/resi/${r.id}`}><b>{r.resiNo}{r.cod ? " · COD" : ""}</b><small>{r.penerima}{r.alamat ? ` · ${r.alamat}` : ""}</small></Link>
+            {r.alamat && <a className="mini" href={peta(r.alamat)} target="_blank" rel="noopener noreferrer" aria-label={`Buka peta ${r.resiNo}`}><Icon name="pin" size={16} /></a>}
+            {w && <a className="mini" href={`https://wa.me/${w}?text=${encodeURIComponent(`Halo ${r.penerima.split(" ")[0]}, driver Kamil Logistik membawa kiriman resi ${r.resiNo}. Boleh dipastikan Anda ada di lokasi?`)}`} target="_blank" rel="noopener noreferrer" aria-label={`Chat penerima ${r.resiNo}`}><Icon name="chat" size={16} /></a>}</li>); })}</ul>}
+      </div>
+    </section>
+  );
+}

@@ -110,7 +110,7 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
       G("gudang", "Gudang", "Kerja gudang", "Sortir dan pencarian barang.", "box", [SORTIR, CARI]),
       G("masalah", "Masalah", "Masalah dan pelanggan", "Laporkan dan pantau.", "alert", [KENDALA, TERLAMBAT, DIHUBUNGI]), AKUN] };
     case "DRIVER": return { judul: "Pusat Kurir", sapa: "Tugas jemput dan antar Anda.", grup: [
-      G("lain", "Lainnya", "Alat bantu", "Cari resi dan setoran COD. Kendala dilaporkan dari kartu resi.", "grid", [CARI, CODM]), AKUN] };
+      G("lain", "Lainnya", "Setoran", "Setoran COD dari penerima. Kendala dilaporkan dari kartu resi.", "grid", [CODM]), AKUN] };
     case "CONTAINER_DRIVER": return { judul: "Pusat Sopir", sapa: "Muatan yang Anda bawa.", grup: [
       G("lain", "Lainnya", "Alat bantu", "Cari resi. Kendala dilaporkan dari kartu resi.", "grid", [CARI]), AKUN] };
     case "CS_SALES": return { judul: "Pusat Layanan Pelanggan", sapa: "Pelanggan, pesanan, dan keluhan.", grup: [

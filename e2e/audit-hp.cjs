@@ -4,7 +4,7 @@ const BASE = process.env.BASE || "http://localhost:3100";
 const PASS = "Test1234";
 const PAGES = {
   "kasir@uji.id": ["/app", "/app/baru", "/app/tagihan", "/app/pindai", "/app/tindak-lanjut", "/app/cari?q=a", "/app/akun", "/app/semua"],
-  "kurir@uji.id": ["/app", "/app/serah", "/app/pindai", "/app/akun"],
+  "kurir@uji.id": ["/app", "/app/serah", "/app/akun"],
   "gudang@uji.id": ["/app", "/app/manifest", "/app/manifest/baru", "/app/tindak-lanjut", "/app/serah"],
   "sopir@uji.id": ["/app", "/app/manifest"],
   "owner@uji.id": ["/app", "/app/semua", "/app/keuangan", "/app/kelola", "/app/mitra", "/app/petugas", "/app/tarif", "/app/tarif/riwayat", "/app/korporat", "/app/pengaturan", "/app/peta", "/app/ringkasan", "/app/keuangan/komisi", "/app/tindak-lanjut", "/app/manifest"],
