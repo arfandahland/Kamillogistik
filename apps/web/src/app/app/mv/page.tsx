@@ -21,7 +21,7 @@ export default async function BerandaMV({ searchParams }: { searchParams: Promis
   ]);
   const nBelum = (belum.data ?? []).length;
   const galat = aktif.error ?? belum.error ?? (finance ? null : sj.error);
-  const kir2 = kir_.data?.belumDibaca ? `${kir_.data.belumDibaca} kiriman belum dibaca. Foto dan laporan vendor lewat link khusus, tanpa akun.` : "Foto dan laporan vendor lewat link khusus, tanpa akun."
+  const belumBaca = kir_.data?.belumDibaca ?? 0;
   const kota = me.branchName ?? "";
   const kir = (m: string, t: string, d: string) => ({ href: `/app/mv/tracking?m=${m}`, icon: m === "UDARA" ? "plane" : m === "LAUT" ? "ship" : "truck", t, d });
   const WIL = "Sumatera, Jawa, Bali, NTB dan NTT, Kalimantan, dan Sulawesi Utara.";
@@ -30,12 +30,6 @@ export default async function BerandaMV({ searchParams }: { searchParams: Promis
     kir("DARAT", "Kiriman darat", `Per wilayah: ${WIL} Lengkap dengan penjualan, modal (HPP), dan margin.`),
     kir("LAUT", "Kiriman laut", `Per wilayah: ${WIL}`),
     kir("UDARA", "Kiriman udara", `Per wilayah: ${WIL}`),
-    { href: "/app/mv/alokasi", icon: "truck", t: "Alokasi dan HPP", d: "Pilih vendor atau armada internal untuk tiap resi dan isi HPP (modal). HPP langsung terhitung ke margin penjualan." },
-    { href: "/app/mv/penjualan", icon: "chart", t: "Penjualan dan margin", d: "Penjualan, modal (HPP), dan margin cabang Anda. Penjualan cabang lain hanya angka tagihan." },
-    { href: "/app/mv/kiriman", icon: "image", t: "Kiriman vendor", d: kir2 },
-    { href: "/app/mv/sj", icon: "file", t: "SJ balik", d: "Pantau surat jalan yang harus kembali, terima, dan serahkan ke Finance." },
-    { href: "/app/mv/udara", icon: "layers", t: "Manifest udara", d: "Unggah daftar manifest udara (CSV atau PDF) dan cek kecocokan nomor resinya." },
-    { href: "/app/mv/vendor", icon: "users", t: "Vendor", d: "Daftar vendor dan rutenya. Vendor yang Anda catat langsung aktif dan terverifikasi oleh Anda sendiri." },
   ];
   // MV Master: pemantau lintas cabang, hanya melihat
   const menuMaster = [
@@ -66,6 +60,7 @@ export default async function BerandaMV({ searchParams }: { searchParams: Promis
         { ikon: "alert", n: belum.data ? (nBelum >= 200 ? "200+" : nBelum) : "-", label: "Resi belum diberi vendor", warm: true, href: "/app/mv/alokasi?st=BELUM" },
         { ikon: "file", n: finance ? "-" : sj.data ? sj.data.terlambat : "-", label: "SJ terlambat", warm: true, href: finance ? "/app/keuangan/sj" : "/app/mv/sj?st=TERLAMBAT" },
       ]} />
+      {belumBaca > 0 && <Link href="/app/mv/kiriman" className="hint" role="status">{belumBaca} foto atau laporan vendor belum dibaca. Buka Foto vendor.</Link>}
       <div className="admgrid stagger">
         {menu.map((i) => (
           <Link key={i.t} href={i.href} className="card lift admcard">

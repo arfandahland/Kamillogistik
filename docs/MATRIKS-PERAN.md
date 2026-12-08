@@ -16,7 +16,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/baru` |  |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  | pagar redirect: CAN_CREATE_ORDER |
 | `/app/bayar-tujuan` | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/calon-mitra` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `/app/cari` | ✔ | ✔ |  | ✔ |  |  | ✔ |  |  | ✔ | ✔ | ✔ |  | ✔ | ✔ | ✔ | ✔ |  |
+| `/app/cari` | ✔ | ✔ |  | ✔ |  |  | ✔ |  |  | ✔ | ✔ | ✔ |  | ✔ | ✔ | ✔ | ✔ | memakai PERAN_CARI |
 | `/app/catatan` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/cod` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  | ✔ |  | ✔ |  |  |  |  |  |
 | `/app/dari-depo` | ✔ | ✔ |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |

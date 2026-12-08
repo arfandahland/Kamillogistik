@@ -13,10 +13,14 @@ import type { Tugas } from "@/components/TugasKartu";
 import StaffHome, { TABS, type Pending, type Row } from "@/components/StaffHome";
 import { staffRpc, getMe, getPending } from "@/lib/supabase/server";
 
-function KendalaBadge({ n }: { n: number }) {
-  if (n <= 0) return null;
-  return <div className="wrap" style={{ paddingBottom: 0 }}><Link href="/app/kendala" className="homebadge"><span className="n">{n}</span><span className="t"><b>Kendala pengiriman terbuka</b><small>Salah sortir, rusak, gagal kirim, retur, atau ditahan</small></span><Icon name="arrow" size={22} /></Link></div>;
+/** Satu baris "Perlu ditindak" untuk semua hal yang menunggu petugas (kendala, barang dari depo). Tidak tampil bila kosong. */
+function PerluTindak({ items }: { items: { n: number; t: string; href: string }[] }) {
+  const ada = items.filter((i) => i.n > 0);
+  if (!ada.length) return null;
+  const total = ada.reduce((a, i) => a + i.n, 0);
+  return <div className="wrap" style={{ paddingBottom: 0 }}><div className="homebadge perlu" role="status"><span className="n">{total}</span><span className="t"><b>Perlu ditindak</b><small>{ada.map((i, k) => <span key={i.href}>{k > 0 && " · "}<Link href={i.href} className="perlu-tautan">{i.n} {i.t}</Link></span>)}</small></span></div></div>;
 }
+const KendalaBadge = ({ n }: { n: number }) => <PerluTindak items={[{ n, t: "kendala pengiriman terbuka", href: "/app/kendala" }]} />;
 
 export default async function Beranda({ searchParams }: { searchParams: Promise<{ s?: string; q?: string; hal?: string; a?: string; e?: string; ok?: string }> }) {
   const sp = await searchParams;
@@ -68,8 +72,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   const arahHref = (k: string) => `/app?${new URLSearchParams({ ...(k ? { a: k } : {}), ...(sp.s ? { s: sp.s } : {}), ...(q ? { q } : {}) })}`;
   return (
     <>
-    <KendalaBadge n={Number(kn?.data ?? 0)} />
-    {dariDepo > 0 && <div className="wrap" style={{ paddingBottom: 0 }}><Link href="/app/dari-depo" className="homebadge"><span className="n">{dariDepo}</span><span className="t"><b>Barang dari depo menunggu resi</b><small>Admin depo mencatat barang yang datang langsung. Ambil dan buat resinya.</small></span></Link></div>}
+    <PerluTindak items={[{ n: Number(kn?.data ?? 0), t: "kendala pengiriman terbuka", href: "/app/kendala" }, { n: dariDepo, t: "barang dari depo menunggu resi", href: "/app/dari-depo" }]} />
     {hub?.data && <div className="wrap hubwrap"><HubDashboard d={hub.data} /></div>}
     {kas?.data && <KasirDash d={kas.data} />}{kur?.data && <KurirDash d={kur.data} />}{gud?.data && <GudangDash d={gud.data} />}{sop?.data && <SopirDash d={sop.data} />}{dep?.data && <DepoDash d={dep.data} />}
     {hub?.error && <div className="wrap"><div className="err">{hub.error}</div></div>}

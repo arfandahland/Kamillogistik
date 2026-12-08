@@ -8,12 +8,13 @@ import { staffRpc } from "@/lib/supabase/server";
 import { requireRole } from "@/lib/auth";
 import BackLink from "@/components/BackLink";
 
+import { PERAN_CARI } from "@/lib/peranCari";
 export const metadata: Metadata = { title: "Cari Resi atau Pelanggan" };
 type Hit = { id: string; resiNo: string; status: AnyStatus; origin: string; dest: string; senderName: string; receiverName: string; mode: "LAUT" | "DARAT" | "UDARA"; match: string };
 type Man = { id: string; code: string; status: string; origin: string; dest: string };
 
 export default async function Cari({ searchParams }: { searchParams: Promise<{ q?: string; hal?: string }> }) {
-  await requireRole(["SUPER_ADMIN", "OWNER", "HUB_MANAGER", "MITRA_POS", "DEPO", "WAREHOUSE", "CONTAINER_DRIVER", "FINANCE", "CS_SALES", "MV", "MV_MASTER"]);
+  await requireRole(PERAN_CARI);
   const sp = await searchParams;
   const q = (sp.q ?? "").trim().slice(0, 60);
   const r = q.length >= 2 ? await staffRpc<{ shipments: Hit[]; manifests: Man[] }>("staff_search", { p_q: q, p_limit: 100 }) : null;

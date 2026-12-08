@@ -22,7 +22,7 @@ async function login(b, email) {
   // Kasir (cabang sama dengan depo: Jakarta) melihat dan mengambil
   const kasir = await login(b, "kasir@uji.id");
   await kasir.goto(BASE + "/app", { waitUntil: "networkidle" });
-  ok("kasir melihat tanda Barang dari depo", /Barang dari depo menunggu resi/.test(await kasir.content()));
+  ok("kasir melihat tanda Barang dari depo", /barang dari depo menunggu resi/i.test(await kasir.content()));
   await kasir.goto(BASE + "/app/dari-depo", { waitUntil: "networkidle" });
   ok("kasir melihat catatan depo", (await kasir.content()).includes(kode));
   await kasir.getByRole("button", { name: /Ambil, saya yang buat resi/ }).first().click(); await kasir.waitForLoadState("networkidle"); await kasir.waitForTimeout(800);

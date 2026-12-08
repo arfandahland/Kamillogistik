@@ -1971,7 +1971,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const mv = await login(browser, "mv.jkt@uji.id", "Sandi2026a", { width: 390, height: 844 });
     await mv.page.goto(`${BASE}/app/mv`, { waitUntil: "networkidle" });
     const tv = await mv.page.locator("body").innerText();
-    ok("AR3 MV cabang melihat menu kerja harian dan kiriman per moda", /Divisi MV/.test(tv) && /Kiriman darat/.test(tv) && /Alokasi dan HPP/.test(tv) && /Penjualan dan margin/.test(tv), tv.slice(0, 160));
+    ok("AR3 MV cabang melihat menu kerja harian dan kiriman per moda", /Divisi MV/.test(tv) && /Kiriman darat/.test(tv)&&/Kiriman laut/.test(tv), tv.slice(0, 160));
     await mv.page.goto(`${BASE}/app/mv/tracking?m=DARAT`, { waitUntil: "networkidle" });
     ok("AR4 Pemantauan menampilkan penjualan, modal (HPP), dan margin", /Modal \(HPP\)/i.test(await mv.page.locator("body").innerText()));
     await mv.ctx.close();

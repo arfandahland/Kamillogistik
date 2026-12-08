@@ -1,4 +1,5 @@
 "use client";
+import { PERAN_CARI } from "@/lib/peranCari";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon from "./Icon";
@@ -16,7 +17,7 @@ export default function StaffHeader({ name, role, branch, greet, initials, force
             <Icon name="shield" size={14} /> <span className="rc-teks">{role}{branch ? ` · ${branch}` : " · Semua cabang"}</span>
           </span>
         </div>
-        <div className="hdract"><Link href="/app/cari" className="hdrsearch" aria-label="Cari resi, nama, atau nomor HP"><Icon name="search" size={22} /></Link>
+        <div className="hdract">{PERAN_CARI.includes(role) && <Link href="/app/cari" className="hdrsearch" aria-label="Cari resi, nama, atau nomor HP"><Icon name="search" size={22} /></Link>}
         <Link href="/app/akun" className="avatar" aria-label="Akun saya">{initials}</Link></div>
       </div>
     </header>

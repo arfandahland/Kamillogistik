@@ -2586,3 +2586,6 @@ body:not(:has(.appshell)) .btn[disabled] svg, body:not(:has(.appshell)) .btn:dis
   .mrow { grid-template-columns: 28px minmax(0, 1fr) auto; }
   .mrow .mr { grid-column: 2 / 4; }
 }
+
+/* "Perlu ditindak": satu baris untuk kendala dan barang dari depo */
+.homebadge.perlu small { display: block; } .perlu-tautan { color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
