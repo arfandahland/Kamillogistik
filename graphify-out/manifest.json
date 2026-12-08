@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/manifest/page.tsx": {
-    "mtime": 1796715416.0624933,
-    "seen": 1796715519.4662933,
-    "ast_hash": "09aa805ba6291dc74035f80cb6891049",
+    "mtime": 1796724481.0654478,
+    "seen": 1796724598.9675663,
+    "ast_hash": "e147473415ecf8a477cccf13e11b9646",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/mitra/page.tsx": {
@@ -414,9 +414,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/tagihan/page.tsx": {
-    "mtime": 1796637721.9996822,
-    "seen": 1796638203.3664258,
-    "ast_hash": "b76d8f4bd9a15736c1f819310bf504a6",
+    "mtime": 1796724505.6421416,
+    "seen": 1796724598.9676163,
+    "ast_hash": "e86437cd9cf4637d44d586bd2a22cff9",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/tarif/page.tsx": {
@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/tarif/riwayat/page.tsx": {
-    "mtime": 1795572341.2437208,
-    "seen": 1795572649.8549602,
-    "ast_hash": "0bf93229f51b9eb4bed3ca8c3b977178",
+    "mtime": 1796724505.642703,
+    "seen": 1796724598.9676194,
+    "ast_hash": "8c703bdc24de504f826da821ad547a99",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/tindak-actions.ts": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "e2e/flow.cjs": {
-    "mtime": 1796723377.4553723,
-    "seen": 1796723474.787055,
-    "ast_hash": "d50c99acf338aee204ff4e113ca35677",
+    "mtime": 1796724521.09353,
+    "seen": 1796724598.968028,
+    "ast_hash": "92f27b3dd923f295649391976da9b00a",
     "semantic_hash": ""
   },
   "e2e/kamera.cjs": {
@@ -9132,9 +9132,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/mv/kiriman/page.tsx": {
-    "mtime": 1795485576.8558114,
-    "seen": 1795486047.6010122,
-    "ast_hash": "7cedb1368498880626111716c51b3ca8",
+    "mtime": 1796724505.643073,
+    "seen": 1796724598.9675763,
+    "ast_hash": "bbb95c9081d433eca56529c370e98c27",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/mv/vendor-foto/[id]/route.ts": {
@@ -9234,9 +9234,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/Daftar.tsx": {
-    "mtime": 1795696139.8785844,
-    "seen": 1795698916.8556633,
-    "ast_hash": "612b34c47b8bec6753aa4e8ba24c83b3",
+    "mtime": 1796724486.5898132,
+    "seen": 1796724598.967695,
+    "ast_hash": "ce48a5eaad50a78aebbe6887efbb4f42",
     "semantic_hash": ""
   },
   "apps/web/src/components/Pager.tsx": {
