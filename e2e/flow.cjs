@@ -1853,10 +1853,12 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       const s = await login(browser, em, pw || PASS);
       if (!s.loggedIn) { ok(`AK5 ${nama}: bisa masuk`, false, em); await s.ctx.close(); continue; }
       try {
+      s.page.setDefaultTimeout(15000);
       const links = new Set();
       for (const start of ["/app", "/app/pusat"]) {
-        await s.page.goto(`${BASE}${start}`, { waitUntil: "domcontentloaded" }); await s.page.waitForTimeout(400);
-        (await s.page.$$eval("a[href^='/app']", (as) => as.map((a) => a.getAttribute("href")))).forEach((h) => links.add(h.split("#")[0]));
+        await s.page.goto(`${BASE}${start}`, { waitUntil: "domcontentloaded" }); await s.page.waitForTimeout(900);
+        const hs = await s.page.$$eval("a[href^='/app']", (as) => as.map((a) => a.getAttribute("href"))).catch(async () => { await s.page.waitForTimeout(1500); return s.page.$$eval("a[href^='/app']", (as) => as.map((a) => a.getAttribute("href"))); });
+        hs.forEach((h) => links.add(h.split("#")[0]));
       }
       const target = [...links].filter((h) => !/\/ekspor|\/foto|\/unduh|\/cetak|\/keluar|\/resi\/|\/tagihan\/|\/cv\/|\/manifest\/[0-9a-f]/.test(h) && h !== "/app").slice(0, 40);
       const buruk = [];
