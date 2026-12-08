@@ -32,7 +32,7 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
 }) {
   const T = tag;
   const sp = useSearchParams();
-  const awalQ = sp.get("cari") ?? "", awalSt = sp.get("st") ?? "", awalHal = sp.get(param) ?? p, awalDari = sp.get("dari") ?? "", awalSmp = sp.get("smp") ?? "";
+  const awalQ = sp.get("cari") ?? "", awalSt = sp.get("st") ?? "", awalHal = sp.get(param) ?? p, awalDari = sp.get("tgl1") ?? "", awalSmp = sp.get("tgl2") ?? "";
   const [q, setQ] = useState(awalQ);
   const [st, setSt] = useState(awalSt);
   const [dari, setDari] = useState(awalDari);
@@ -82,8 +82,8 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
     const u = new URL(window.location.href);
     nq ? u.searchParams.set("cari", nq) : u.searchParams.delete("cari");
     nst ? u.searchParams.set("st", nst) : u.searchParams.delete("st");
-    nd ? u.searchParams.set("dari", nd) : u.searchParams.delete("dari");
-    ns ? u.searchParams.set("smp", ns) : u.searchParams.delete("smp");
+    nd ? u.searchParams.set("tgl1", nd) : u.searchParams.delete("tgl1");
+    ns ? u.searchParams.set("tgl2", ns) : u.searchParams.delete("tgl2");
     nhal && nhal !== "1" ? u.searchParams.set(param, nhal) : u.searchParams.delete(param);
     window.history.replaceState(null, "", u.toString());
   };
@@ -132,7 +132,7 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
         <div className="card dp-kosong"><b>Tidak ada {satuan} yang cocok</b><p className="muted" style={{ margin: "4px 0 8px" }}>Coba kata lain atau hapus saringan.</p><button type="button" className="btn ghost sm" onClick={reset}>Hapus saringan</button></div>
       )}
       <T className={kelas} ref={wadah as never}>{isi}</T>
-      <Pager h={h} path={path} params={{ ...params, cari: q || undefined, st: st || undefined, dari: dari || undefined, smp: smp || undefined }} satuan={satuan} param={param} />
+      <Pager h={h} path={path} params={{ ...params, cari: q || undefined, st: st || undefined, tgl1: dari || undefined, tgl2: smp || undefined }} satuan={satuan} param={param} />
     </>
   );
 }
