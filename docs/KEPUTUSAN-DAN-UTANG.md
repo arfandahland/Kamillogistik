@@ -30,6 +30,11 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Admin Depo | Hanya validasi fisik: A (barang akan tiba, bongkar), B (muat kontainer dari barang yang dinyatakan siap oleh gudang), C (masuk langsung, dicatat lalu diteruskan ke Kasir yang membuat resi). Tidak lagi membuat resi atau menyusun manifest (migrasi 102). | Des 2026 |
 | Rekonsiliasi manifest | Barang kurang wajib catatan detail; barang fisik belum terdata masuk ke manifest aktif tanpa resi baru. Penutupan selisih oleh Kasir, Kepala gudang, atau Super Admin. | Des 2026 |
 | Klaim ganti rugi | Finance mengelola penuh (setujui dengan nilai, tandai dibayar); CS hanya mengusulkan; Pemilik hanya melihat. Setiap perubahan masuk `claim_events` (migrasi 100). | Des 2026 |
+| Kepala Cabang | Peran `KEPALA_CABANG` (Makassar, Surabaya) hanya MELIHAT performa dan proses cabangnya sendiri lewat `my_branch()` dan `kacab_dashboard`. Tanpa hak ubah, harga/margin, atau akun. Kepala Cabang Jakarta = Pemilik. Migrasi 110. | Des 2026 |
+| COD | Uang COD dicatat hanya Kurir atau Sopir; gudang tidak mencatat atau melihat setoran COD. Migrasi 110. | Des 2026 |
+| Tempo PKS bebas | Hitung mundur jatuh tempo PKS 0 sampai 365 hari (bukan hanya 30). Awal = tempo mitra bila diisi, selain itu 30; Finance bisa ubah per resi lewat `pks_set_tempo`. Migrasi 109. | Des 2026 |
+| Tanggal resi manual | Kasir cabang asal boleh menyetel tanggal resi ke masa lalu (maks 365 hari, tidak untuk resi batal), tercatat di audit. Migrasi 109. | Des 2026 |
+| Absensi per cabang | QR absen satu per cabang (Finance/HRD membuat); selfie wajib dari kamera; absen lapangan (GPS wajib) untuk jabatan lapangan; HRD meninjau absen janggal dan foto acuan wajah. QR tunggal lama dicabut, harus dicetak ulang. Migrasi 108. | Des 2026 |
 | Menu Finance | Lima tombol: Ringkasan, Pemasukan, Pengeluaran, Klaim, Laporan. | Des 2026 |
 | Data harga v2 | 86 baris tanpa provinsi di berkas diisi "Jawa Tengah". Baris Kerinci yang kembar diberi label "Kerinci (Riau)". Kota yang memang muncul dua kali dengan tarif berbeda dibiarkan seperti di berkas. | Des 2026 |
 
