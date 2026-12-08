@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BatasData from "@/components/BatasData";
 import Link from "next/link";
 import { STATUS_LABEL, stagesFor, arahArus, faseDari, fasePerArah, giliran, hitungArus, type ArahArus, type AnyStatus } from "@kamil/core";
 import Icon from "@/components/Icon";
@@ -171,6 +172,7 @@ export default async function Arus({ searchParams }: { searchParams: Promise<Par
           );
         })
       )}
+      <BatasData n={semua.length} batas={300} satuan="resi" />
       <Pager h={pg} path="/app/arus" params={{ a: a.toLowerCase(), f: F.f, g: F.g, m: F.m, k: F.k, u: F.u, q: F.q }} satuan="resi" />
     </main>
   );

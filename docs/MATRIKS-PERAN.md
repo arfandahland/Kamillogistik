@@ -12,8 +12,8 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/absen/tinjau` | ✔ | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/akun` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/armada` | ✔ | ✔ |  |  |  |  |  | ✔ |  | ✔ |  |  |  |  |  |  |  |  |
-| `/app/arus` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
-| `/app/baru` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
+| `/app/arus` |  |  |  |  |  | ✔ |  |  |  | ✔ | ✔ |  |  | ✔ |  |  |  | memakai PERAN_ARUS |
+| `/app/baru` |  |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  | pagar redirect: CAN_CREATE_ORDER |
 | `/app/bayar-tujuan` | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/calon-mitra` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/cari` | ✔ | ✔ |  | ✔ |  |  | ✔ |  |  | ✔ | ✔ | ✔ |  | ✔ | ✔ | ✔ | ✔ |  |
@@ -57,30 +57,30 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/margin/[id]` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/margin` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/mitra` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `/app/mv/alokasi` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
-| `/app/mv/kiriman` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
-| `/app/mv` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
-| `/app/mv/penjualan` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
+| `/app/mv/alokasi` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
+| `/app/mv/kiriman` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✔ |  | memakai MV_TULIS |
+| `/app/mv` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
+| `/app/mv/penjualan` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
 | `/app/mv/sj` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ |  |
-| `/app/mv/tanda-terima/[id]` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
-| `/app/mv/tracking` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
-| `/app/mv/udara` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
-| `/app/mv/vendor` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
+| `/app/mv/tanda-terima/[id]` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
+| `/app/mv/tracking` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
+| `/app/mv/udara` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
+| `/app/mv/vendor` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
 | `/app` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/pegawai` | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/pengaturan` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/peta` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/petugas` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/pindai` |  |  |  |  |  |  |  |  |  | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  |
-| `/app/pusat` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
+| `/app/pusat` | ✔ | ✔ | ✔ | ✔ | ✔ |  | ✔ | ✔ |  | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | memakai PERAN_PUSAT |
 | `/app/rekrutmen` | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `/app/resi/[id]/cetak` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
+| `/app/resi/[id]/cetak` |  |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  | pagar redirect: CAN_PRINT_LABEL |
 | `/app/resi/[id]` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/resi/[id]/pod` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/ringkasan` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/rute-hub` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/sandi` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
-| `/app/semua` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
+| `/app/semua` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | pagar redirect: OWNER_VIEW |
 | `/app/serah` |  |  |  |  |  |  |  |  |  | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  |  |
 | `/app/sortir` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/tagihan/[id]` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |

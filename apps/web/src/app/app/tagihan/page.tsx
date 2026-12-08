@@ -1,4 +1,5 @@
 import { teksJatuhTempo, teksPengingat, teksTagihPks, type Rekening } from "@/lib/tagih";
+import BatasData from "@/components/BatasData";
 import { waNumber } from "@/lib/publicRpc";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -58,6 +59,7 @@ export default async function Tagihan({ searchParams }: { searchParams: Promise<
       </div>
       {tab !== "lunas" && rows.length > 0 && <p className="hint" style={{ margin: 0 }}>Menampilkan {rows.length} tagihan, sisa {rupiah(open)}.</p>}
       {r.error && <div className="err">{r.error}</div>}
+      <BatasData n={rows.length} batas={200} satuan="tagihan" />
       <Daftar p={sp.hal} path="/app/tagihan" params={{ s: tab, q }} kelas="rlist stagger" satuan="tagihan" items={rows.map((x) => {
           const l = LABEL[x.status] ?? LABEL.UNPAID!;
           return (

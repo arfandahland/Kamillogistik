@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import BatasData from "@/components/BatasData";
 import { CAN_CREATE_ORDER, OWNER_VIEW, STATUS_GROUPS, type OwnerDashboard as OwnerData } from "@kamil/core";
 import OwnerDashboard from "@/components/OwnerDashboard";
 import { KacabDash, type KacabData, type KacabHadir, OwnerInsights, KasirDash, KurirDash, GudangDash, SopirDash, DepoDash, type DepoData, type OwnerInsight, type KasirData, type KurirData, type GudangData, type SopirData } from "@/components/PeranDashboard";
@@ -72,7 +73,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
     {hub?.data && <div className="wrap hubwrap"><HubDashboard d={hub.data} /></div>}
     {kas?.data && <KasirDash d={kas.data} />}{kur?.data && <KurirDash d={kur.data} />}{gud?.data && <GudangDash d={gud.data} />}{sop?.data && <SopirDash d={sop.data} />}{dep?.data && <DepoDash d={dep.data} />}
     {hub?.error && <div className="wrap"><div className="err">{hub.error}</div></div>}
-    <StaffHome rows={pg.tampil} pager={<Pager h={pg} path="/app" params={{ s: tab !== "aktif" ? tab : "", q, a: arahSel }} satuan="resi" />} pending={pend.data ?? []}
+    <StaffHome rows={pg.tampil} pager={<><BatasData n={all.length} batas={300} satuan="resi" /><Pager h={pg} path="/app" params={{ s: tab !== "aktif" ? tab : "", q, a: arahSel }} satuan="resi" /></>} pending={pend.data ?? []}
       stats={{ aktif: all.filter((r) => aktif.includes(r.status)).length, menunggu: (pend.data ?? []).length,
         selesai: all.filter((r) => r.status === "DELIVERED").length, dipegang: all.filter((r) => r.mine).length }}
       followup={fq?.data ? fq.data.count : null} tab={tab} q={q} canCreate={!!me.data && CAN_CREATE_ORDER.includes(me.data.role)} error={list.error} arah={{ semua: all, sel: arahSel, href: arahHref }} hubMode={punyaDash} hideStats={punyaDash || peran === "CS_SALES"} title={peran === "CS_SALES" ? "Resi cabang" : punyaDash ? "Daftar resi" : "Tugas hari ini"} hideList={peran === "CONTAINER_DRIVER"} />

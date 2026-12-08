@@ -8,6 +8,11 @@ LABEL = {"SUPER_ADMIN": "Super Admin", "OWNER": "Pemilik (pantau)", "HRD": "HRD"
          "HUB_MANAGER": "Kepala gudang", "MITRA_POS": "Kasir", "DEPO": "Admin depo", "DRIVER": "Kurir", "WAREHOUSE": "Staf gudang",
          "CONTAINER_DRIVER": "Sopir kontainer", "MV": "MV", "MV_MASTER": "MV Master"}
 ORDER = list(LABEL)
+# Konstanta peran bernama (mis. MV_BACA) dibaca dari kode: export const NAMA = ["A", "B"];
+KONST = {}
+for f in glob.glob("apps/web/src/**/*.ts*", recursive=True) + glob.glob("packages/core/src/**/*.ts", recursive=True):
+    for nm, isi in re.findall(r"(?:export )?const ([A-Z_]+)(?::[^=]+)? = \[([^\]]*)\]", open(f).read()):
+        KONST[nm] = re.findall(r'"([A-Z_]+)"', isi)
 baris = []
 for p in sorted(glob.glob("apps/web/src/app/app/**/page.tsx", recursive=True)):
     s = open(p).read()
@@ -15,6 +20,8 @@ for p in sorted(glob.glob("apps/web/src/app/app/**/page.tsx", recursive=True)):
     d = d.rstrip("/") or "/app"
     m = re.search(r"requireRole\(\[([^\]]*)\]", s)
     if m: r = re.findall(r'"([A-Z_]+)"', m.group(1)); ket = ""
+    elif (mk := re.search(r"requireRole\(([A-Z_]+)\)", s)) and mk.group(1) in KONST: r = KONST[mk.group(1)]; ket = f"memakai {mk.group(1)}"
+    elif (mr := re.search(r"!([A-Z_]+)\.includes\([^)]*\)\)? ?(?:\{ ?)?redirect\(", s)) and mr.group(1) in KONST: r = KONST[mr.group(1)]; ket = f"pagar redirect: {mr.group(1)}"
     elif "requireOwnerView" in s: r = ["SUPER_ADMIN", "OWNER"]; ket = ""
     elif "requireOwner(" in s: r = ["SUPER_ADMIN"]; ket = ""
     else: r = []; ket = "tanpa pagar di halaman (dijaga database / menu)"

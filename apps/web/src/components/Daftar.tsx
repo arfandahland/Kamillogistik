@@ -24,6 +24,8 @@ const tanggalDari = (t: string): string => {
   const c = t.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/); if (c) return `${c[3]}-${(c[2] ?? "").padStart(2, "0")}-${(c[1] ?? "").padStart(2, "0")}`;
   return "";
 };
+/** Tanggal "YYYY-MM-DD" menurut jam perangkat pengguna (WIB, WITA, atau WIT), bergeser `selisih` hari. */
+const hariLokal = (selisih: number): string => { const d = new Date(); d.setDate(d.getDate() + selisih); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const AMBANG_CARI = 6;   // kolom cari baru muncul bila baris cukup banyak
 const MAKS_SARING = 8;   // saringan status ditampilkan bila ragamnya 2 sampai 8
 
@@ -51,8 +53,8 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
     const el = wadah.current; if (!el) return;
     const kids = Array.from(el.children) as HTMLElement[];
     setTeks(kids.map((k) => norm(k.textContent ?? "")));
-    setTgl(kids.map((k) => tanggalDari(norm(k.textContent ?? ""))));
-    setLabel(kids.map((k) => (k.querySelector(".pill, .stp, .badge") as HTMLElement | null)?.textContent?.trim() ?? ""));
+    setTgl(kids.map((k) => (/^\d{4}-\d{2}-\d{2}$/.test(k.dataset.tgl ?? "") ? (k.dataset.tgl as string) : tanggalDari(norm(k.textContent ?? "")))));
+    setLabel(kids.map((k) => (k.dataset.status ?? (k.querySelector(".pill, .stp, .badge") as HTMLElement | null)?.textContent?.trim()) ?? ""));
   }, [daftar]);
 
   const kata = useMemo(() => norm(q).split(" ").filter(Boolean), [q]);
@@ -117,9 +119,9 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
             <div className="dp-tgl" role="group" aria-label="Saring tanggal">
               <label>Dari <input type="date" value={dari} max={smp || undefined} onChange={(e) => ubahTgl(e.target.value, smp)} /></label>
               <label>Sampai <input type="date" value={smp} min={dari || undefined} onChange={(e) => ubahTgl(dari, e.target.value)} /></label>
-              <button type="button" className="dp-chip" onClick={() => { const h = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); ubahTgl(h, h); }}>Hari ini</button>
-              <button type="button" className="dp-chip" onClick={() => { const n = new Date(Date.now() + 8 * 3600e3); const a = new Date(n.getTime() - 6 * 864e5).toISOString().slice(0, 10); ubahTgl(a, n.toISOString().slice(0, 10)); }}>7 hari</button>
-              <button type="button" className="dp-chip" onClick={() => { const n = new Date(Date.now() + 8 * 3600e3); const a = n.toISOString().slice(0, 8) + "01"; ubahTgl(a, n.toISOString().slice(0, 10)); }}>Bulan ini</button>
+              <button type="button" className="dp-chip" onClick={() => { const h = hariLokal(0); ubahTgl(h, h); }}>Hari ini</button>
+              <button type="button" className="dp-chip" onClick={() => { ubahTgl(hariLokal(-6), hariLokal(0)); }}>7 hari</button>
+              <button type="button" className="dp-chip" onClick={() => { const n = new Date(); ubahTgl(`${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-01`, hariLokal(0)); }}>Bulan ini</button>
             </div>
           )}
           <p className="dp-info" role="status" aria-live="polite">
@@ -129,7 +131,7 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
         </div>
       )}
       {idx.length === 0 && daftar.length > 0 && teks && (
-        <div className="card dp-kosong"><b>Tidak ada {satuan} yang cocok</b><p className="muted" style={{ margin: "4px 0 8px" }}>Coba kata lain atau hapus saringan.</p><button type="button" className="btn ghost sm" onClick={reset}>Hapus saringan</button></div>
+        <div className="card dp-kosong" role="status"><b>Tidak ada {satuan} yang cocok</b><p className="muted" style={{ margin: "4px 0 8px" }}>Coba kata lain atau hapus saringan.</p><button type="button" className="btn ghost sm" onClick={reset}>Hapus saringan</button></div>
       )}
       <T className={kelas} ref={wadah as never}>{isi}</T>
       <Pager h={h} path={path} params={{ ...params, cari: q || undefined, st: st || undefined, tgl1: dari || undefined, tgl2: smp || undefined }} satuan={satuan} param={param} />

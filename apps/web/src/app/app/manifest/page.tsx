@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BatasData from "@/components/BatasData";
 import Link from "next/link";
 import { MANIFEST_STATUS_LABEL, OWNER_VIEW } from "@kamil/core";
 import Icon from "@/components/Icon";
@@ -32,6 +33,7 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
       {menunggu.length > 0 && <div className="banner"><b>{menunggu.length} manifest menunggu Anda menerima.</b> Buka manifestnya lalu tekan tombol terima.</div>}
       <nav className="chips" aria-label="Saring">{TABS.map((t) => <Link key={t.k} className={`chip ${tab === t.k ? "on" : ""}`} href={t.k ? `/app/manifest?s=${t.k}` : "/app/manifest"}>{t.t}</Link>)}</nav>
       {r.error && <div className="err">{r.error}</div>}
+      <BatasData n={rows.length} batas={300} satuan="manifest" />
       <Daftar p={sp.hal} path="/app/manifest" params={{ s: tab }} kelas="mlist" satuan="manifest" ukuran={15} items={rows.map((m) => (
           <Link key={m.id} href={`/app/manifest/${m.id}`} className="card mrow lift">
             <Icon name={m.mode === "UDARA" ? "plane" : m.mode === "DARAT" ? "truck" : "ship"} size={22} />

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BatasData from "@/components/BatasData";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import Daftar from "@/components/Daftar";
@@ -64,7 +65,8 @@ export default async function BelumDitagih({ searchParams }: { searchParams: Pro
       </form>
       {list.length === 0 && !r.error ? (
         <div className="card kosong"><span className="kic"><Icon name="check" size={28} /></span><b>Semua resi sudah ditagih</b><p className="muted">Resi baru dari Kasir akan muncul di sini sampai invoicenya dibuat.</p></div>
-      ) : (
+      ) : (<>
+        <BatasData n={semua.length} batas={200} satuan="resi" />
         <Daftar tanpaCari p={sp.hal} path="/app/keuangan/belum-ditagih" params={{ q, s }} kelas="mvlist" satuan="resi" items={list.map((x) => (
           <div key={x.shipmentId} className="card mvsj">
             <div className="mvsj-a"><b className="mvno">{x.resiNo}</b><span className={`pill ${x.siap ? "done" : "warn"}`}>{x.siap ? "Siap ditagih" : "Belum ditimbang"}</span></div>
@@ -74,7 +76,7 @@ export default async function BelumDitagih({ searchParams }: { searchParams: Pro
             {!x.siap && <small className="muted">Invoice dibuat setelah gudang menimbang barang.</small>}
           </div>
         ))} />
-      )}
+      </>)}
     </main>
   );
 }

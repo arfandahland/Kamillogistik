@@ -107,6 +107,7 @@ const resi = (nama, extra, company = "NULL", veh = "NULL") => `SELECT public.cre
   await fp.goto(BASE + "/app/keuangan/belum-ditagih", { waitUntil: "networkidle" });
   ok("antrean PKS: resi menunggu surat jalan kembali", /Menunggu surat jalan kembali \(1\)/.test(await isi(fp)));
   // Surat jalan kembali kini dicatat lewat RPC (UI Kasir dihapus; penerimaan dokumen ada di cabang terkait)
+  // Catatan: kasir_terima_dokumen adalah RPC warisan (UI Kasir sudah dihapus); dipakai di sini hanya untuk menyiapkan data uji.
   let sj = ""; try { sj = asUser("kasir@uji.id", `SELECT public.kasir_terima_dokumen('${pks}','SJ_KEMBALI','Kurir Budi')->>'ok';`); } catch (e) { sj = String(e.stderr || e.message); }
   ok("Surat Jalan Kembali tercatat (RPC)", !/ERROR/i.test(sj), sj.slice(0, 120));
   ok("halaman Serah Kasir tidak lagi memuat form Dokumen diterima", !/Dokumen diterima Kasir/.test(await (async () => { await ks.goto(BASE + "/app/serah", { waitUntil: "networkidle" }); return isi(ks); })()));

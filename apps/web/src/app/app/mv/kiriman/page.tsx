@@ -1,4 +1,5 @@
 import Daftar from "@/components/Daftar";
+import BatasData from "@/components/BatasData";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "@/components/Icon";
@@ -29,7 +30,7 @@ export default async function Kiriman({ searchParams }: { searchParams: Promise<
         <Link role="tab" aria-selected={belum} className={`chip ${belum ? "on" : ""}`} href="/app/mv/kiriman?b=1">Belum dibaca ({r.data?.belumDibaca ?? 0})</Link>
       </div>
       {d.length === 0 ? <div className="card" style={{ textAlign: "center" }}><b>{belum ? "Semua sudah dibaca" : "Belum ada kiriman"}</b><p className="muted" style={{ margin: "4px 0 0" }}>Kiriman vendor akan muncul di sini.</p></div> : (
-        <Daftar p={sp.hal} path="/app/mv/kiriman" params={{ b: sp.b }} kelas="stagger" satuan="kiriman" items={d.map((k) => (
+        <><BatasData n={d.length} batas={80} satuan="kiriman" /><Daftar p={sp.hal} path="/app/mv/kiriman" params={{ b: sp.b }} kelas="stagger" satuan="kiriman" items={d.map((k) => (
           <article key={k.id} className={`card mvkir ${k.read ? "" : "baru"}`}>
             <header><b>{KIRIMAN_JENIS[k.kind] ?? k.kind}</b>{!k.read && <span className="pill warn">Baru</span>}</header>
             <p className="hint" style={{ margin: 0 }}>{tanggalWaktu(k.at)} · {k.name}{k.phone ? ` · ${k.phone}` : ""}</p>
@@ -41,7 +42,7 @@ export default async function Kiriman({ searchParams }: { searchParams: Promise<
               </a>)}
             {k.note && <p style={{ margin: 0, whiteSpace: "pre-wrap" }}>{k.note}</p>}
             {!k.read && !k.hasPhoto && <form action={tandaiBacaVendor}><input type="hidden" name="back" value={belum ? "/app/mv/kiriman?b=1" : "/app/mv/kiriman"} /><input type="hidden" name="id" value={k.id} /><SubmitButton className="btn ghost" steps={["Menandai…"]}><Icon name="check" size={18} /> Tandai sudah dibaca</SubmitButton></form>}
-          </article>))} />)}
+          </article>))} /></>)}
     </main>
   );
 }
