@@ -9876,21 +9876,21 @@
     "semantic_hash": ""
   },
   "tools/matriks-peran.py": {
-    "mtime": 1796637788.6590497,
-    "seen": 1796638203.3779023,
-    "ast_hash": "048f77366b1b7f8ffb261041ef9347df",
+    "mtime": 1796703257.9222913,
+    "seen": 1796703262.0747395,
+    "ast_hash": "10b925bf3dd974c3e2d9b2259036d058",
     "semantic_hash": ""
   },
   "docs/KEPUTUSAN-DAN-UTANG.md": {
-    "mtime": 1796693234.4907968,
-    "seen": 1796693427.5446541,
-    "ast_hash": "87a555901fc4593b6a69b8fc6d43e938",
+    "mtime": 1796703257.9616485,
+    "seen": 1796703262.0747597,
+    "ast_hash": "b1f269e75d0477b6d9e4fcd6a98c932c",
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
-    "mtime": 1796693301.9145775,
-    "seen": 1796693427.5446987,
-    "ast_hash": "d904b2b6c56eec976e4af7cf9bba6927",
+    "mtime": 1796703257.9434676,
+    "seen": 1796703262.0747633,
+    "ast_hash": "2211506da06e21094b524fa1b683916c",
     "semantic_hash": ""
   },
   "docs/PETA-ARSITEKTUR.md": {
