@@ -555,7 +555,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await p.goto(`${BASE}/app/korporat`, { waitUntil: "networkidle" });
     const nf = p.locator("details.admnew").first(); await nf.locator("summary").click();
     await nf.locator("#nama").fill("PT Sinar Jaya"); await nf.locator("#kontak").fill("Bu Rina"); await nf.locator("#hp").fill("08111222333");
-    await nf.locator("#tempo").selectOption("14"); await nf.locator("#kredit").fill("20000");
+    await nf.locator("#tempo").fill("14"); await nf.locator("#kredit").fill("20000");
     let r = await act(p, nf.getByRole("button", { name: "Daftarkan" }));
     ok("pemilik mendaftarkan pelanggan korporat (tempo 14 hari, batas kredit Rp20.000)", r.ok && /didaftarkan/.test(r.ok), JSON.stringify(r));
     await p.locator("#rute").selectOption({ label: (await p.locator("#rute option").allInnerTexts()).find((t) => /Jakarta → Makassar · Laut \(per kg\)/.test(t)) });
