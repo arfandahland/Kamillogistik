@@ -39,12 +39,13 @@ export default function TinjauKartu({ t, bisaPutuskan }: { t: Tinjau; bisaPutusk
       {bisaPutuskan && menunggu && (
         <form action={aksi} className="stack">
           <input type="hidden" name="id" value={t.id} />
+          <input type="hidden" name="hasil" defaultValue="" />
           <div className="rbf"><label className="f" htmlFor={`tc-${t.id}`}>Catatan (wajib bila menolak)</label><input id={`tc-${t.id}`} name="catatan" maxLength={300} placeholder="Misalnya: wajah tidak sama, bukan dinas ke lokasi itu" autoComplete="off" /></div>
           <label className="cek"><input type="checkbox" name="acuan" value="1" defaultChecked={t.acuan !== "DISETUJUI"} /> Jadikan selfie ini foto acuan wajah</label>
           {hasil && !hasil.ok && <div className="err" role="alert">{hasil.pesan}</div>}
           <div className="row" style={{ gap: 8 }}>
-            <button className="btn green" name="hasil" value="SETUJU" disabled={sibuk}>Setujui</button>
-            <button className="btn ghost" name="hasil" value="TOLAK" disabled={sibuk}>Tolak</button>
+            <button type="submit" className="btn green" disabled={sibuk} onClick={(e) => { (e.currentTarget.form!.elements.namedItem("hasil") as HTMLInputElement).value = "SETUJU"; }}>Setujui</button>
+            <button type="submit" className="btn ghost" disabled={sibuk} onClick={(e) => { (e.currentTarget.form!.elements.namedItem("hasil") as HTMLInputElement).value = "TOLAK"; }}>Tolak</button>
           </div>
         </form>
       )}
