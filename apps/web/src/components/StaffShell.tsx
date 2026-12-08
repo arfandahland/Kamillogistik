@@ -1,6 +1,7 @@
 import { CAN_CREATE_ORDER, OWNER_VIEW, ROLE_LABEL } from "@kamil/core";
 import Sidebar from "./Sidebar";
 import StaffHeader from "./StaffHeader";
+import { PERAN_CARI } from "@/lib/peranCari";
 import TabBar from "./TabBar";
 import Icon from "./Icon";
 import Gerak from "./Gerak";
@@ -41,7 +42,7 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
     : me.role === "MV" || me.role === "MV_MASTER"
     ? [{ href: "/app/mv", label: "Beranda", icon: "home" }, { href: "/app/mv/alokasi", label: "Alokasi", icon: "truck", also: ["/app/mv/vendor"] }, { href: "/app/mv/tracking", label: "Pantau", icon: "pin" }, { href: "/app/mv/sj", label: "SJ", icon: "file", also: ["/app/mv/tanda-terima"] }]
     : owner
-    ? [{ href: "/app", label: "Pantauan", icon: "chart" }, { href: "/app/keputusan", label: "Keputusan", icon: "alert" }]
+    ? [{ href: "/app", label: "Pantauan", icon: "chart" }, ...(pantau ? [{ href: "/app/keputusan", label: "Keputusan", icon: "alert" }] : [])]
     : me.role === "KONTEN"
     ? [{ href: "/app/konten", label: "Konten", icon: "grid" }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : [
@@ -83,7 +84,7 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
         </div>
       } />
       <div className="appmain">
-        <StaffHeader name={rapikanNama(me.name)} role={role} branch={me.branchName} greet={sapaan()} initials={initials(me.name)} forceFull={forceFull} />
+        <StaffHeader name={rapikanNama(me.name)} role={role} branch={me.branchName} greet={sapaan()} initials={initials(me.name)} forceFull={forceFull} bisaCari={PERAN_CARI.includes(me.role)} />
         <div className="dtop">
           <div><b>{sapaan()}, {rapikanNama(me.name)}</b><small>{tanggal}</small></div>
           <span className="rolechip dk"><Icon name="shield" size={14} /> {role}{me.branchName ? ` · ${me.branchName}` : " · Semua cabang"}</span>

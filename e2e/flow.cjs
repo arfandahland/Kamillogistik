@@ -1296,7 +1296,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const kt = await mg.page.locator("main").innerText();
     ok("AE10 kendala dilaporkan dan tampil terbuka di halaman resi", /Kendala dilaporkan/.test(kt) && /Terbuka/.test(kt) && /ditahan/.test(kt), kt.slice(0, 160));
     await mg.page.goto(`${BASE}/app`, { waitUntil: "networkidle" });
-    ok("AE11 beranda kepala gudang menampilkan penanda kendala terbuka", (await mg.page.locator("a.homebadge[href='/app/kendala']").count()) === 1);
+    ok("AE11 beranda kepala gudang menampilkan penanda kendala terbuka", (await mg.page.locator(".homebadge a[href='/app/kendala']").count()) === 1);
     await mg.page.goto(`${BASE}/app/kendala`, { waitUntil: "networkidle" });
     ok("AE12 daftar kendala memuat resi tersebut", (await mg.page.locator("main").innerText()).includes(rno)); await noOverflow(mg.page, "Daftar kendala (HP)");
     const pub = await fetch(`${BASE}/lacak/${rno}`); const pubt = await pub.text();

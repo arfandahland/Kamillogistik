@@ -60,7 +60,7 @@ export default async function BerandaMV({ searchParams }: { searchParams: Promis
         { ikon: "alert", n: belum.data ? (nBelum >= 200 ? "200+" : nBelum) : "-", label: "Resi belum diberi vendor", warm: true, href: "/app/mv/alokasi?st=BELUM" },
         { ikon: "file", n: finance ? "-" : sj.data ? sj.data.terlambat : "-", label: "SJ terlambat", warm: true, href: finance ? "/app/keuangan/sj" : "/app/mv/sj?st=TERLAMBAT" },
       ]} />
-      {belumBaca > 0 && <Link href="/app/mv/kiriman" className="hint" role="status">{belumBaca} foto atau laporan vendor belum dibaca. Buka Foto vendor.</Link>}
+      {!master && belumBaca > 0 && <Link href="/app/mv/kiriman" className="hint" role="status">{belumBaca} foto atau laporan vendor belum dibaca. Buka Foto vendor.</Link>}
       <div className="admgrid stagger">
         {menu.map((i) => (
           <Link key={i.t} href={i.href} className="card lift admcard">
