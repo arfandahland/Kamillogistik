@@ -2100,9 +2100,9 @@
     "semantic_hash": ""
   },
   "db/test/hr_kepegawaian.sql": {
-    "mtime": 1796351584.478093,
-    "seen": 1796355109.651562,
-    "ast_hash": "",
+    "mtime": 1796692834.693595,
+    "seen": 1796693977.6244965,
+    "ast_hash": "3bdb185dba8ad677a77e4f9aec68fe1f",
     "semantic_hash": ""
   },
   "db/test/peran_baru.sql": {
@@ -9294,9 +9294,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/karyawan/page.tsx": {
-    "mtime": 1796693128.679116,
-    "seen": 1796693427.5319104,
-    "ast_hash": "b817e03a577ec7111fd4fdaa4d6640cd",
+    "mtime": 1796693943.1999986,
+    "seen": 1796693977.6233575,
+    "ast_hash": "9b435d4f1892a7396ba36927465fb435",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/keuangan/kehadiran/[id]/page.tsx": {
@@ -9366,9 +9366,9 @@
     "semantic_hash": ""
   },
   "db/test/absensi.sql": {
-    "mtime": 1795565533.7644513,
-    "seen": 1795566344.2141795,
-    "ast_hash": "",
+    "mtime": 1796692965.6105268,
+    "seen": 1796693977.6244628,
+    "ast_hash": "b6964225b932767ce063c57e5f0b3a43",
     "semantic_hash": ""
   },
   "db/test/bongkar_langsung.sql": {
@@ -10233,6 +10233,12 @@
     "mtime": 1796693089.0823576,
     "seen": 1796693427.5380635,
     "ast_hash": "6321980a1ae2ab370394a176fcc69b7d",
+    "semantic_hash": ""
+  },
+  "db/migrations/108_absensi_per_cabang_selfie_lapangan.sql": {
+    "mtime": 1796692804.611134,
+    "seen": 1796693977.6244397,
+    "ast_hash": "df819cbeaa11763409ad1ccf63cc894f",
     "semantic_hash": ""
   },
   "package-lock.json": {
