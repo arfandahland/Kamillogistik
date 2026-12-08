@@ -330,9 +330,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/page.tsx": {
-    "mtime": 1796631018.1846747,
-    "seen": 1796632204.5909374,
-    "ast_hash": "8fc476fcc242d3fa9b4fed735ecae822",
+    "mtime": 1796696389.0634193,
+    "seen": 1796696422.0975392,
+    "ast_hash": "bbc15b372408884be623c310c691fd7c",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/pengaturan/page.tsx": {
@@ -378,9 +378,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/resi/[id]/page.tsx": {
-    "mtime": 1796652900.084896,
-    "seen": 1796652944.4263167,
-    "ast_hash": "14e6d9454f3bd52571591aea59abb790",
+    "mtime": 1796696372.4213643,
+    "seen": 1796696422.0977879,
+    "ast_hash": "d6eb16e385b2f0d9d20cc2c0bd19cefa",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/ringkasan/page.tsx": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/StaffShell.tsx": {
-    "mtime": 1796693106.4380448,
-    "seen": 1796693427.5377846,
-    "ast_hash": "33a79ff7f9ba97b3f44f47f0cd9290b5",
+    "mtime": 1796696372.4223323,
+    "seen": 1796696422.1003888,
+    "ast_hash": "bfbc3fff5c325094a5218a718153efba",
     "semantic_hash": ""
   },
   "apps/web/src/components/SubmitButton.tsx": {
@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1796694959.5960412,
-    "seen": 1796695022.8033738,
-    "ast_hash": "ead22eca2da80bc68f70ae20d5c12cd5",
+    "mtime": 1796696343.0763648,
+    "seen": 1796696422.103893,
+    "ast_hash": "80796e8efc7f8c55efa08248d559d0ec",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1796694959.598161,
-    "seen": 1796695022.8038383,
-    "ast_hash": "3a7ad6f8597350ffc8662a5aca24d35c",
+    "mtime": 1796696322.846158,
+    "seen": 1796696422.1042717,
+    "ast_hash": "0d3f68761b76c7e3300fe84f3ef4c9b0",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
@@ -1062,9 +1062,9 @@
     "semantic_hash": ""
   },
   "packages/core/src/service/staffText.ts": {
-    "mtime": 1796637574.363986,
-    "seen": 1796638203.3772264,
-    "ast_hash": "e7a4b5f026d375ef0569f3b6ac223ba0",
+    "mtime": 1796696372.420256,
+    "seen": 1796696422.1046033,
+    "ast_hash": "b3f9eced3c53ffe9f33ee4f667e5474e",
     "semantic_hash": ""
   },
   "packages/core/src/service/supabaseRepo.ts": {
@@ -1926,9 +1926,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/PeranDashboard.tsx": {
-    "mtime": 1796637662.6421983,
-    "seen": 1796638203.3699672,
-    "ast_hash": "9bd268cd5f1484f322dfff719a47babf",
+    "mtime": 1796696401.3125894,
+    "seen": 1796696422.0999942,
+    "ast_hash": "3bb09b917e2e2a3c25ccb14d50dca98a",
     "semantic_hash": ""
   },
   "apps/web/src/components/TargetForm.tsx": {
@@ -2016,9 +2016,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/kendala/page.tsx": {
-    "mtime": 1796637680.6383913,
-    "seen": 1796638203.363419,
-    "ast_hash": "b905f8f52f41655d68495b4f3595905f",
+    "mtime": 1796696372.4217677,
+    "seen": 1796696422.0964034,
+    "ast_hash": "abcab2382bf18c024185081b3f4c54f4",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/pegawai/actions.ts": {
@@ -9000,9 +9000,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/lib/panduanAwal.ts": {
-    "mtime": 1796693301.8805907,
-    "seen": 1796693427.5387156,
-    "ast_hash": "b9bcf229209624baaff0b4e1106c9dd1",
+    "mtime": 1796696372.4224932,
+    "seen": 1796696422.1010706,
+    "ast_hash": "629b0ab28aa4f3bb408b28938b8e9f9e",
     "semantic_hash": ""
   },
   "docs/panduan-penggunaan.html": {
@@ -9036,9 +9036,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/lib/pusat.ts": {
-    "mtime": 1796693113.4086244,
-    "seen": 1796693427.5387664,
-    "ast_hash": "826139e0255f4f0dbb80e09b8a26e377",
+    "mtime": 1796696372.4215868,
+    "seen": 1796696422.1011097,
+    "ast_hash": "fd329ef3eb92922b2c2de0c2f135aca8",
     "semantic_hash": ""
   },
   "db/migrations/056_data_awal_lengkap.sql": {
@@ -9216,9 +9216,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/arus/page.tsx": {
-    "mtime": 1796630954.0531676,
-    "seen": 1796632204.5890963,
-    "ast_hash": "5684ebd591702b39ba5226d5cec17005",
+    "mtime": 1796696372.4221256,
+    "seen": 1796696422.0956645,
+    "ast_hash": "0c1ea8c64d8e63a5e808d069c80fdbfc",
     "semantic_hash": ""
   },
   "packages/core/src/service/arus.ts": {
@@ -9648,15 +9648,15 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/cod/actions.ts": {
-    "mtime": 1795595295.0886083,
-    "seen": 1795595652.3070536,
-    "ast_hash": "58109719f774e36d0aa6c83bf05c2016",
+    "mtime": 1796696372.4210103,
+    "seen": 1796696422.0958292,
+    "ast_hash": "45ca5402dde2897c9845cb31f6d5cd60",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/cod/page.tsx": {
-    "mtime": 1796637680.6393092,
-    "seen": 1796638203.3624988,
-    "ast_hash": "8925494307e39e58b56a13af6f69abc9",
+    "mtime": 1796696372.4206157,
+    "seen": 1796696422.0958314,
+    "ast_hash": "ede5938dfb1e98022b40e8f71b5b79d4",
     "semantic_hash": ""
   },
   "db/migrations/084_manifest_basis_resi.sql": {
