@@ -253,10 +253,10 @@ RESET ROLE;
 DO $$ BEGIN
   ASSERT (SELECT tempo_days FROM public.pks_billing WHERE shipment_id = current_setting('t.pks2')::uuid) = 30, 'tempo mitra 30 hari terpakai';
 END $$;
+SELECT set_config('t.d0', (SELECT due_date::text FROM public.pks_billing WHERE shipment_id = current_setting('t.pks2')::uuid), false);
 SELECT t.as_user(current_setting('t.fp')::uuid);
 SELECT t.fails($$select public.pks_set_tempo(current_setting('t.pks2')::uuid, 400)$$, '0 sampai 365');
-DO $$ DECLARE r jsonb; d0 date; BEGIN
-  SELECT due_date INTO d0 FROM public.pks_billing WHERE shipment_id = current_setting('t.pks2')::uuid;
+DO $$ DECLARE r jsonb; d0 date := current_setting('t.d0')::date; BEGIN
   r := public.pks_set_tempo(current_setting('t.pks2')::uuid, 45);
   ASSERT (r->>'tempoDays')::int = 45 AND (r->>'dueDate')::date = d0 + 15, 'jatuh tempo bergeser sesuai hari baru';
   ASSERT (public.pks_antrean()->'siap'->0->>'tempoDays')::int = 45, 'antrean memuat tempoDays';
