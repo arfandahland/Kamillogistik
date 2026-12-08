@@ -9234,9 +9234,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/Daftar.tsx": {
-    "mtime": 1796724486.5898132,
-    "seen": 1796724598.967695,
-    "ast_hash": "ce48a5eaad50a78aebbe6887efbb4f42",
+    "mtime": 1796725813.5456922,
+    "seen": 1796725822.970768,
+    "ast_hash": "51874a6971b77b8deb63953abc6f9819",
     "semantic_hash": ""
   },
   "apps/web/src/components/Pager.tsx": {
