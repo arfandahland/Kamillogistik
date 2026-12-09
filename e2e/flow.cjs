@@ -2158,6 +2158,64 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await kg.ctx.close();
   } catch (e) { ok("AU pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
+  console.log("\n[AX] Gudang: penempatan massal, QC tujuan, bypass Admin Depo (PIC Pelabuhan)");
+  try {
+    const cpx = require("child_process"), dbn = require("fs").readFileSync(__dirname + "/.dbname", "utf8").trim();
+    const dbx = (q) => cpx.spawnSync("su", ["postgres", "-c", `psql -At -q -X -d ${dbn}`], { input: q, encoding: "utf8" }).stdout.trim();
+    dbx(`INSERT INTO shipments(resi_no, segment, origin_id, dest_id, sender_name, receiver_name, status, dest_regency)
+      SELECT v.r, 'RITEL', (SELECT id FROM branches_partners WHERE code='MKS'), (SELECT id FROM branches_partners WHERE code='JKT'), 'Pengirim Uji', 'Penerima Uji', 'AT_DEST_HUB', v.k
+      FROM (VALUES ('KML-GX-0001','Jakarta Selatan'),('KML-GX-0002','Kota Bandung'),('KML-GX-0003','Jakarta Barat')) AS v(r,k)
+      ON CONFLICT (resi_no) DO NOTHING;`);
+    const kg = await login(browser, "manajer@uji.id", PASS, { width: 390, height: 844 }); const g = kg.page;
+    await g.goto(`${BASE}/app/gudang?tab=placement`, { waitUntil: "networkidle" });
+    const t1 = await text(g);
+    ok("AX1 Kepala gudang melihat tiga resi menunggu penempatan", /KML-GX-0001/.test(t1) && /KML-GX-0002/.test(t1) && /KML-GX-0003/.test(t1));
+    ok("AX2 Badge arah: LOKAL JAKARTA dan TRANSIT KOTA BANDUNG", /LOKAL JAKARTA/.test(t1) && /TRANSIT KOTA BANDUNG/.test(t1), t1.slice(0, 300));
+    ok("AX3 Resi belum tercentang sebelum dipilih", (await g.locator("input[name=ids]:checked").count()) === 0);
+    await g.locator("label", { hasText: "KML-GX-0001" }).locator("input").check();
+    await g.locator("label", { hasText: "KML-GX-0002" }).locator("input").check();
+    await Promise.all([g.waitForURL(/ok=/, { timeout: 60000 }), g.locator("button[name=gudang]").first().click()]);
+    ok("AX4 Penempatan massal berhasil dan pindah ke tab QC", /tab=qc/.test(g.url()) && /2 resi ditempatkan/.test(await g.locator(".ok").first().innerText()));
+    const t2 = await text(g);
+    ok("AX5 Antrean QC memuat dua resi, resi ketiga tetap pending", /KML-GX-0001/.test(t2) && /KML-GX-0002/.test(t2) && !/KML-GX-0003/.test(t2));
+    // QC rusak tanpa catatan ditolak server
+    const f2 = g.locator("form", { has: g.locator("text=KML-GX-0002") }).first();
+    await f2.locator("select[name=hasil]").selectOption("RUSAK");
+    await Promise.all([g.waitForURL(/e=/, { timeout: 60000 }), f2.locator("button[type=submit]").click()]);
+    ok("AX6 QC rusak tanpa catatan ditolak dengan pesan jelas", /Jelaskan kondisi/.test(await g.locator(".err").first().innerText()));
+    // QC rusak dengan catatan dan lolos
+    await g.goto(`${BASE}/app/gudang?tab=qc`, { waitUntil: "networkidle" });
+    const f2b = g.locator("form", { has: g.locator("text=KML-GX-0002") }).first();
+    await f2b.locator("select[name=hasil]").selectOption("RUSAK");
+    await f2b.locator("textarea[name=catatan]").fill("1 dus penyok di sudut");
+    await Promise.all([g.waitForURL(/ok=/, { timeout: 60000 }), f2b.locator("button[type=submit]").click()]);
+    ok("AX7 QC rusak dengan catatan tersimpan", /Hasil QC tersimpan/.test(await g.locator(".ok").first().innerText()));
+    const f1 = g.locator("form", { has: g.locator("text=KML-GX-0001") }).first();
+    await Promise.all([g.waitForURL(/ok=/, { timeout: 60000 }), f1.locator("button[type=submit]").click()]);
+    ok("AX8 QC lolos tersimpan dan antrean QC kosong", /Hasil QC tersimpan/.test(await g.locator(".ok").first().innerText()) && !/KML-GX-0001|KML-GX-0002/.test((await text(g)).split("Hasil QC tersimpan")[1] ?? ""));
+    await g.screenshot({ path: `${OUT}/gudang-hp.png` });
+    await kg.ctx.close();
+    // Admin Depo (PIC Pelabuhan): bypass beralasan, tanpa tab QC
+    const dp = await login(browser, "depo.uji@uji.id", PASS, { width: 390, height: 844 }); const d = dp.page;
+    await d.goto(`${BASE}/app/gudang`, { waitUntil: "networkidle" });
+    ok("AX9 Admin depo membuka halaman Gudang dengan tombol bypass dan tanpa tab QC", /KML-GX-0003/.test(await text(d)) && (await d.locator("button", { hasText: "Bypass" }).count()) >= 1 && (await d.locator("nav.seg").count()) === 0);
+    const fb = d.locator("form", { has: d.locator("text=KML-GX-0003") }).first();
+    await fb.locator("input[name=alasan]").fill("ab");
+    const lolosKlien = await fb.evaluate((f) => f.checkValidity());
+    ok("AX10 Alasan bypass terlalu pendek ditolak sebelum dikirim", lolosKlien === false);
+    await fb.locator("input[name=alasan]").fill("Bongkar langsung ke truk dooring");
+    await Promise.all([d.waitForURL(/ok=/, { timeout: 60000 }), fb.locator("button[type=submit]").click()]);
+    ok("AX11 Bypass beralasan tersimpan", /Bypass dicatat/.test(await d.locator(".ok").first().innerText()));
+    ok("AX12 Resi bypass hilang dari antrean pending", !/KML-GX-0003/.test((await text(d)).split("Bypass dicatat")[1] ?? ""));
+    await dp.ctx.close();
+    // Kasir tidak boleh membuka halaman Gudang
+    const ks = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
+    await ks.page.goto(`${BASE}/app/gudang`, { waitUntil: "networkidle" });
+    ok("AX13 Kasir tidak bisa membuka halaman Gudang (dialihkan)", !/\/app\/gudang/.test(ks.page.url()));
+    await ks.ctx.close();
+  } catch (e) { ok("AX pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
+
+
   await browser.close();
   const fail = results.filter((r) => !r.ok);
   console.log(`\n==== HASIL: ${results.length - fail.length}/${results.length} lolos ====`);
