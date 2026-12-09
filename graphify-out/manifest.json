@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1796811131.8894725,
-    "seen": 1796811328.2627048,
-    "ast_hash": "b7c7d609bc1b75fc9fd2344eed2b3115",
+    "mtime": 1796812180.1178968,
+    "seen": 1796812386.1122155,
+    "ast_hash": "f130b8c21a40f552101313cc8eadd98c",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1796811131.8916287,
-    "seen": 1796811328.2631195,
-    "ast_hash": "8d4177dff19f393f4ee443dd75ee854f",
+    "mtime": 1796812167.1652138,
+    "seen": 1796812386.112626,
+    "ast_hash": "af98e53b246911461606620ddd892204",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
@@ -9036,9 +9036,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/lib/pusat.ts": {
-    "mtime": 1796742906.8218458,
-    "seen": 1796743213.9982026,
-    "ast_hash": "35efbf4e1fa31073bbe0a142fcc1bfb4",
+    "mtime": 1796812262.3891268,
+    "seen": 1796812386.1088808,
+    "ast_hash": "04db0ea077c2e1373de4895f1942cae1",
     "semantic_hash": ""
   },
   "db/migrations/056_data_awal_lengkap.sql": {
@@ -9888,9 +9888,9 @@
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
-    "mtime": 1796743117.3653593,
-    "seen": 1796743214.0029573,
-    "ast_hash": "fec6e19dc7d098f6b021e57bc9b610c0",
+    "mtime": 1796812380.3984258,
+    "seen": 1796812386.1141222,
+    "ast_hash": "5c638091299f71cb586fddc0a6c840dd",
     "semantic_hash": ""
   },
   "docs/PETA-ARSITEKTUR.md": {
@@ -10662,9 +10662,21 @@
     "semantic_hash": ""
   },
   "docs/SINKRON-STITCH-V2.md": {
-    "mtime": 1796811847.580814,
-    "seen": 1796811853.573453,
-    "ast_hash": "3b1b5676d7700a2877ea0ed83f9643ad",
+    "mtime": 1796812380.4167109,
+    "seen": 1796812386.1143286,
+    "ast_hash": "0e0dfd899494ab60e0ddff3123728b25",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/app/gudang/actions.ts": {
+    "mtime": 1796812262.3844671,
+    "seen": 1796812386.1026762,
+    "ast_hash": "bb66b2bab6f625cc0499f517f64aeb8b",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/app/gudang/page.tsx": {
+    "mtime": 1796812262.3857083,
+    "seen": 1796812386.1026788,
+    "ast_hash": "d377542461e28a852c61ae8db0167b41",
     "semantic_hash": ""
   },
   "package-lock.json": {
