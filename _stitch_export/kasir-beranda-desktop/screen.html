@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Beranda Kasir Jakarta — Kamil Logistik Express</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container": "#0c231f",
+            "on-background": "#cee8e1",
+            "surface-tint": "#47ddbb",
+            "on-primary-fixed": "#002019",
+            "surface": "#011713",
+            "surface-variant": "#223934",
+            "on-tertiary-fixed": "#2f1500",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "on-tertiary": "#4d2600",
+            "primary-container": "#36d1b0",
+            "tertiary-container": "#ffa75c",
+            "background": "#011713",
+            "surface-container-highest": "#223934",
+            "primary-fixed-dim": "#47ddbb",
+            "surface-bright": "#273d39",
+            "on-secondary-fixed": "#00201a",
+            "surface-dim": "#011713",
+            "on-secondary-fixed-variant": "#095044",
+            "on-primary-fixed-variant": "#005142",
+            "secondary-fixed": "#b0efde",
+            "secondary-fixed-dim": "#95d3c3",
+            "on-primary": "#00382d",
+            "on-secondary-container": "#84c1b1",
+            "primary-fixed": "#6afad7",
+            "on-surface-variant": "#bbcac3",
+            "on-error": "#690005",
+            "inverse-surface": "#cee8e1",
+            "inverse-primary": "#006b58",
+            "surface-container-lowest": "#00110e",
+            "on-error-container": "#ffdad6",
+            "secondary": "#95d3c3",
+            "tertiary-fixed": "#ffdcc3",
+            "error": "#ffb4ab",
+            "tertiary": "#ffcda7",
+            "surface-container-low": "#081f1b",
+            "secondary-container": "#095044",
+            "inverse-on-surface": "#1e3530",
+            "on-surface": "#cee8e1",
+            "outline-variant": "#3c4a45",
+            "on-tertiary-container": "#743c00",
+            "tertiary-fixed-dim": "#ffb77d",
+            "outline": "#85948e",
+            "error-container": "#93000a",
+            "surface-container-high": "#172e2a",
+            "on-secondary": "#00382e",
+            "on-primary-container": "#005545",
+            "primary": "#5ceecb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.25rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xl": "1.5rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "data-md": ["JetBrains Mono"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "data-lg": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "data-sm": ["JetBrains Mono"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "data-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "data-lg": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "data-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      background: rgba(12, 35, 31, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(190, 245, 232, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(3, 26, 22, 0.45);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<div class="flex min-h-screen bg-gradient-to-b from-surface-container-low via-surface to-surface-container-lowest">
+<!-- SideNavBar (Tetap di kiri) -->
+<aside class="fixed inset-y-0 left-0 z-30 flex flex-col justify-between h-screen w-64 bg-surface-container shadow-md px-space-md py-space-xl">
+<div class="space-y-space-xl">
+<!-- Brand Logo -->
+<div class="px-space-sm flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-xl bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-tight">Kamil Logistik Express</span>
+</div>
+<!-- 7 Menu Navigasi -->
+<nav aria-label="Navigasi utama" class="space-y-1">
+<a class="flex items-center gap-3 px-space-md py-2.5 rounded-xl min-h-[44px] bg-surface-container-high text-primary font-bold transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1, 'wght' 400;">home</span>
+<span class="font-label-lg text-label-lg">Beranda</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-2.5 rounded-xl min-h-[44px] text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">note_add</span>
+<span class="font-body-md text-body-md">Resi baru</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-2.5 rounded-xl min-h-[44px] text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+<span class="font-body-md text-body-md">Arus</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-2.5 rounded-xl min-h-[44px] text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="font-body-md text-body-md">Manifest</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-2.5 rounded-xl min-h-[44px] text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+<span class="font-body-md text-body-md">Pindai</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-2.5 rounded-xl min-h-[44px] text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">handshake</span>
+<span class="font-body-md text-body-md">Serah</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-2.5 rounded-xl min-h-[44px] text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+<span class="font-body-md text-body-md">Pusat</span>
+</a>
+</nav>
+</div>
+<!-- Profil Kasir di Bawah -->
+<div class="pt-space-md">
+<div class="flex items-center gap-3 p-space-sm rounded-xl bg-surface-container-low/80 border border-outline-variant/30 min-h-[44px]">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-primary font-headline-sm text-headline-sm flex items-center justify-center shrink-0 border border-primary/25">
+            KJ
+          </div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Kasir Jakarta</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Kasir mitra · Gudang Jakarta</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Area Konten Utama -->
+<main class="flex-1 ml-64 min-w-0">
+<div class="max-w-[1200px] mx-auto px-space-xl py-space-xl space-y-space-lg">
+<!-- Header Atas -->
+<header class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="space-y-1">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Selamat siang</p>
+<div class="flex flex-wrap items-center gap-3">
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Kasir Jakarta</h1>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Kasir mitra · Gudang Jakarta
+              </span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<!-- Kotak Cari -->
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input aria-label="Cari resi cepat" class="w-64 min-h-[44px] pl-10 pr-4 rounded-xl bg-surface-container-low border border-outline-variant/50 text-on-surface placeholder:text-on-surface-variant/70 font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all" placeholder="Cari resi cepat..." type="text"/>
+</div>
+<!-- Tombol Utama Buat Resi -->
+<button class="min-h-[44px] px-5 rounded-xl bg-gradient-to-r from-primary to-primary-container text-on-primary font-label-lg text-label-lg inline-flex items-center gap-2 shadow-md hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Buat resi</span>
+</button>
+</div>
+</header>
+<!-- Peringatan Oranye 'Perlu ditindak' -->
+<section aria-label="Peringatan perlu ditindak" class="rounded-xl bg-tertiary-container/10 border border-tertiary/30 px-space-md py-3 flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-3">
+<div class="inline-flex items-center gap-2 text-tertiary font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<span>Perlu ditindak</span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex flex-wrap items-center gap-2 font-body-md text-body-md text-on-surface">
+<a class="inline-flex items-center min-h-[44px] px-2 -my-2 rounded-lg hover:bg-tertiary-container/15 text-tertiary-fixed underline decoration-tertiary/50 underline-offset-4 transition-colors" href="#">
+                2 kendala pengiriman terbuka
+              </a>
+<span class="text-on-surface-variant">dan</span>
+<a class="inline-flex items-center min-h-[44px] px-2 -my-2 rounded-lg hover:bg-tertiary-container/15 text-tertiary-fixed underline decoration-tertiary/50 underline-offset-4 transition-colors" href="#">
+                1 barang dari depo menunggu resi
+              </a>
+</div>
+</div>
+</section>
+<!-- Grid 4 Kolom Kartu Angka -->
+<section aria-label="Ringkasan angka hari ini" class="grid grid-cols-4 gap-space-md">
+<!-- Kartu 1 -->
+<div class="glass-card rounded-xl p-space-md flex flex-col justify-between gap-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Resi dibuat hari ini</span>
+<div class="font-data-lg text-[28px] leading-9 font-semibold text-on-surface tabular-nums">48</div>
+<div class="h-4"></div>
+</div>
+<!-- Kartu 2 -->
+<div class="glass-card rounded-xl p-space-md flex flex-col justify-between gap-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Uang masuk hari ini (Rp)</span>
+<div class="font-data-lg text-[28px] leading-9 font-semibold text-primary tabular-nums">Rp 6.100.000</div>
+<div class="h-4"></div>
+</div>
+<!-- Kartu 3 -->
+<a class="glass-card rounded-xl p-space-md flex flex-col justify-between gap-2 hover:border-primary/40 transition-colors min-h-[44px]" href="#">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Pembayaran belum ditutup</span>
+<div class="font-data-lg text-[28px] leading-9 font-semibold text-tertiary tabular-nums">12</div>
+<span class="font-body-sm text-body-sm text-primary">Ketuk untuk tutup kas</span>
+</a>
+<!-- Kartu 4 -->
+<div class="glass-card rounded-xl p-space-md flex flex-col justify-between gap-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Pesanan jemput baru</span>
+<div class="font-data-lg text-[28px] leading-9 font-semibold text-on-surface tabular-nums">4</div>
+<span class="font-body-sm text-body-sm text-error">2 terlewat</span>
+</div>
+</section>
+<!-- Grid 2 Kolom Berdampingan -->
+<section class="grid grid-cols-2 gap-space-md">
+<!-- Kolom Kiri: Menunggu gudang menimbang -->
+<div class="glass-card rounded-xl p-space-md flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Menunggu gudang menimbang</h2>
+<span class="inline-flex items-center justify-center min-w-[26px] h-6 px-2 rounded-full bg-surface-container-highest border border-outline-variant/40 font-data-sm text-data-sm text-primary tabular-nums">5</span>
+</div>
+<button class="min-h-[44px] px-3 rounded-xl text-primary hover:bg-surface-container-high font-label-lg text-label-lg transition-colors cursor-pointer" type="button">
+                Lihat semua
+              </button>
+</div>
+<div class="divide-y divide-outline-variant/30">
+<!-- Baris 1 -->
+<div class="min-h-[44px] py-2.5 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<p class="font-data-md text-data-md text-on-surface tabular-nums">KML-JKT-08425</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Pengirim: Toko Berkah Jaya</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-tertiary shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Menunggu timbang
+                </span>
+</div>
+<!-- Baris 2 -->
+<div class="min-h-[44px] py-2.5 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<p class="font-data-md text-data-md text-on-surface tabular-nums">KML-JKT-08424</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Pengirim: CV Sinar Mandiri</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-tertiary shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Menunggu timbang
+                </span>
+</div>
+<!-- Baris 3 -->
+<div class="min-h-[44px] py-2.5 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<p class="font-data-md text-data-md text-on-surface tabular-nums">KML-JKT-08423</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Pengirim: Ibu Ratna Sari</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-tertiary shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Menunggu timbang
+                </span>
+</div>
+</div>
+</div>
+<!-- Kolom Kanan: Kas belum ditutup -->
+<div class="glass-card rounded-xl p-space-md flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Kas belum ditutup</h2>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Shift aktif
+              </span>
+</div>
+<div class="grid grid-cols-2 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-low/80 border border-outline-variant/30 space-y-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tunai</span>
+<p class="font-data-lg text-data-lg text-on-surface tabular-nums">Rp 4.250.000</p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low/80 border border-outline-variant/30 space-y-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Transfer</span>
+<p class="font-data-lg text-data-lg text-on-surface tabular-nums">Rp 1.850.000</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3 pt-1">
+<button class="flex-1 min-h-[44px] px-4 rounded-xl bg-gradient-to-r from-primary to-primary-container text-on-primary font-label-lg text-label-lg inline-flex items-center justify-center gap-2 hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span>Tutup kas</span>
+</button>
+<button class="flex-1 min-h-[44px] px-4 rounded-xl bg-surface-container-high border border-outline-variant/50 text-on-surface font-label-lg text-label-lg inline-flex items-center justify-center gap-2 hover:bg-surface-bright active:scale-[0.98] transition-all cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">chat</span>
+<span>Kirim ringkasan (WhatsApp)</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Baris Status Tindak Lanjut -->
+<div class="flex items-center gap-2 px-2 py-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>
+<span>Semua pelanggan sudah dikabari / Tidak ada antrean tindak lanjut</span>
+</div>
+<!-- Bagian Daftar Resi -->
+<section aria-label="Daftar resi" class="glass-card rounded-xl p-space-md space-y-space-md">
+<!-- Baris Atas Daftar Resi -->
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<!-- 4 Chip Penghitung Arah Barang -->
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Akan masuk <span class="font-data-sm text-primary tabular-nums">6</span>
+</span>
+<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Di cabang ini <span class="font-data-sm text-primary tabular-nums">14</span>
+</span>
+<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Sudah keluar <span class="font-data-sm text-primary tabular-nums">18</span>
+</span>
+<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span>
+                Selesai <span class="font-data-sm text-primary tabular-nums">10</span>
+</span>
+</div>
+<!-- Kotak Cari & Tab -->
+<div class="flex flex-wrap items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input aria-label="Cari nomor resi atau nama" class="w-64 min-h-[44px] pl-9 pr-3 rounded-xl bg-surface-container-low border border-outline-variant/50 text-on-surface placeholder:text-on-surface-variant/70 font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="Cari nomor resi atau nama" type="text"/>
+</div>
+<div class="inline-flex p-1 rounded-xl bg-surface-container-low border border-outline-variant/40">
+<button class="min-h-[36px] px-3 rounded-lg bg-surface-container-high text-primary font-label-sm text-label-sm cursor-pointer" type="button">Sedang berjalan</button>
+<button class="min-h-[36px] px-3 rounded-lg text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm cursor-pointer" type="button">Semua</button>
+<button class="min-h-[36px] px-3 rounded-lg text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm cursor-pointer" type="button">Selesai</button>
+</div>
+</div>
+</div>
+<!-- Tabel Daftar Resi -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/40 text-on-surface-variant font-label-sm text-label-sm">
+<th class="py-3 px-3">Nomor resi</th>
+<th class="py-3 px-3">Rute</th>
+<th class="py-3 px-3">Penerima</th>
+<th class="py-3 px-3">Status</th>
+<th class="py-3 px-3">Posisi</th>
+<th class="py-3 px-3 text-right">Dibuat</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/25 font-body-md text-body-md">
+<!-- Baris 1 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3.5 px-3 font-data-md text-data-md text-primary tabular-nums">KML-JKT-08421</td>
+<td class="py-3.5 px-3 text-on-surface">Jakarta → Surabaya</td>
+<td class="py-3.5 px-3 text-on-surface">Budi Santoso</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      Dalam Perjalanan
+                    </span>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      Sudah keluar
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-right font-data-sm text-data-sm text-on-surface-variant tabular-nums">12 Mei 2025 · 13:45</td>
+</tr>
+<!-- Baris 2 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3.5 px-3 font-data-md text-data-md text-primary tabular-nums">KML-JKT-08420</td>
+<td class="py-3.5 px-3 text-on-surface">Jakarta → Bandung</td>
+<td class="py-3.5 px-3 text-on-surface">Siti Aminah</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                      Tiba / Menunggu
+                    </span>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                      Di cabang ini
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-right font-data-sm text-data-sm text-on-surface-variant tabular-nums">12 Mei 2025 · 13:20</td>
+</tr>
+<!-- Baris 3 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3.5 px-3 font-data-md text-data-md text-primary tabular-nums">KML-JKT-08419</td>
+<td class="py-3.5 px-3 text-on-surface">Jakarta → Semarang</td>
+<td class="py-3.5 px-3 text-on-surface">PT Maju Bersama</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      Selesai
+                    </span>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span>
+                      Selesai
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-right font-data-sm text-data-sm text-on-surface-variant tabular-nums">12 Mei 2025 · 11:05</td>
+</tr>
+<!-- Baris 4 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3.5 px-3 font-data-md text-data-md text-primary tabular-nums">KML-JKT-08418</td>
+<td class="py-3.5 px-3 text-on-surface">Jakarta → Yogyakarta</td>
+<td class="py-3.5 px-3 text-on-surface">Ahmad Fauzi</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      Dalam Perjalanan
+                    </span>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/40 font-label-sm text-label-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      Sudah keluar
+                    </span>
+</td>
+<td class="py-3.5 px-3 text-right font-data-sm text-data-sm text-on-surface-variant tabular-nums">12 Mei 2025 · 10:40</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/30">
+<button class="min-h-[44px] px-4 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-lg text-label-lg transition-colors cursor-pointer" type="button">
+              Sebelumnya
+            </button>
+<span class="font-data-sm text-data-sm text-on-surface-variant tabular-nums">Hal. 1 dari 4</span>
+<button class="min-h-[44px] px-4 rounded-xl bg-surface-container-low border border-outline-variant/40 text-on-surface hover:bg-surface-container-high font-label-lg text-label-lg transition-colors cursor-pointer" type="button">
+              Berikutnya
+            </button>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>

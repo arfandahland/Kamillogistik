@@ -2642,3 +2642,18 @@ body:not(:has(.appshell)) .btn[disabled] svg, body:not(:has(.appshell)) .btn:dis
 .kasir-buat { width: 100%; justify-content: center; font-size: 17px; }
 body:has(.appshell) .stats.dash .stat > .sl { color: var(--ink); opacity: .92; }
 body:has(.appshell) .stats.dash .stat .ssub { color: var(--teal-dark); }
+
+/* Beranda Kasir v2: arah barang jadi chip ringkas, tindak lanjut kosong jadi strip tenang, tombol Buat resi lebar penuh hanya di HP */
+body:has(.appshell) .arahbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+body:has(.appshell) .arahkartu { display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; min-height: 44px; border-radius: 999px; flex: 0 1 auto; }
+body:has(.appshell) .arahkartu::before { display: none; }
+body:has(.appshell) .arahkartu .ai { width: 24px; height: 24px; border-radius: 50%; background: transparent; color: var(--ac); }
+body:has(.appshell) .arahkartu .at { margin: 0; font-size: 14px; font-weight: 700; }
+body:has(.appshell) .arahkartu b { order: 3; font: 700 14px/1 var(--mono, monospace); font-variant-numeric: tabular-nums; justify-self: auto; padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--ac) 22%, transparent); }
+body:has(.appshell) .arahkartu small { display: none; }
+body:has(.appshell) .arahkartu:hover { transform: none; }
+body:has(.appshell) .homebadge.zero { min-height: 44px; padding: 8px 14px; border-radius: 14px; background: transparent; border: 1px solid var(--line); box-shadow: none; color: var(--muted); gap: 10px; }
+body:has(.appshell) .homebadge.zero .n { min-width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--st-ok) 22%, transparent); color: var(--st-ok); }
+body:has(.appshell) .homebadge.zero .t b { font-size: 14px; font-weight: 600; color: var(--ink); }
+body:has(.appshell) .homebadge.zero small { display: none; }
+@media (min-width: 1024px) { .kasir-buat { width: auto; align-self: flex-end; } }
