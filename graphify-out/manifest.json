@@ -1926,9 +1926,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/PeranDashboard.tsx": {
-    "mtime": 1796723377.4530854,
-    "seen": 1796723474.7867725,
-    "ast_hash": "a6738ecdc3b645cb0f2dc1078cd0b66a",
+    "mtime": 1796790811.161697,
+    "seen": 1796790973.8116288,
+    "ast_hash": "bb05d9487cad21748803504a5ff5f33c",
     "semantic_hash": ""
   },
   "apps/web/src/components/TargetForm.tsx": {
@@ -9882,9 +9882,9 @@
     "semantic_hash": ""
   },
   "docs/KEPUTUSAN-DAN-UTANG.md": {
-    "mtime": 1796743129.0717664,
-    "seen": 1796743214.002925,
-    "ast_hash": "9b0fec660e7a661a6eef028cfa5ec862",
+    "mtime": 1796790946.0625994,
+    "seen": 1796790973.8120346,
+    "ast_hash": "10f3493635b894d2a5a7db7dcbdad550",
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
@@ -10461,6 +10461,126 @@
     "mtime": 1796788683.9823458,
     "seen": 1796788722.0994647,
     "ast_hash": "30c57583c10d5f35feba7aeaea6ce3d2",
+    "semantic_hash": ""
+  },
+  "_stitch_export/depo-muat/screen.html": {
+    "mtime": 1796789351.3013446,
+    "seen": 1796790973.8120172,
+    "ast_hash": "6ce9437cc4d8369ae7a3de936f95eb32",
+    "semantic_hash": ""
+  },
+  "_stitch_export/gudang-timbang/screen.html": {
+    "mtime": 1796789297.8254037,
+    "seen": 1796790973.8120186,
+    "ast_hash": "e6d005101ab972e21de92d858ac3ae5f",
+    "semantic_hash": ""
+  },
+  "_stitch_export/kasir-beranda-v2/screen.html": {
+    "mtime": 1796790739.2321365,
+    "seen": 1796790973.8120198,
+    "ast_hash": "fc63bcbab45624a72a08e155681d4ff4",
+    "semantic_hash": ""
+  },
+  "_stitch_export/kasir-beranda/screen.html": {
+    "mtime": 1796789100.7936945,
+    "seen": 1796790973.8120208,
+    "ast_hash": "73357e0915ba6fd7087b625ea65575f8",
+    "semantic_hash": ""
+  },
+  "_stitch_export/kasir-buat-resi/screen.html": {
+    "mtime": 1796789180.4443934,
+    "seen": 1796790973.812022,
+    "ast_hash": "aecd0b23ff6b3cbbe41acc98cd492fab",
+    "semantic_hash": ""
+  },
+  "_stitch_export/kurir-tugas/screen.html": {
+    "mtime": 1796789417.717176,
+    "seen": 1796790973.8120227,
+    "ast_hash": "d3db3057a3d86526ae85b4c2337cecbc",
+    "semantic_hash": ""
+  },
+  "_stitch_export/lamaran-hrd/screen.html": {
+    "mtime": 1796789615.6885743,
+    "seen": 1796790973.8120239,
+    "ast_hash": "5d9d4f6949c6b0050abe627fd9e4dcbd",
+    "semantic_hash": ""
+  },
+  "_stitch_export/marketing-penjualan/screen.html": {
+    "mtime": 1796789468.459299,
+    "seen": 1796790973.8120248,
+    "ast_hash": "3becec001f6085737d54250cde510c4e",
+    "semantic_hash": ""
+  },
+  "_stitch_export/owner-ringkasan/screen.html": {
+    "mtime": 1796789552.9240415,
+    "seen": 1796790973.8120255,
+    "ast_hash": "c3dd3183c46cd91891544b84227d4b68",
+    "semantic_hash": ""
+  },
+  "_stitch_export/resi-detail/screen.html": {
+    "mtime": 1796789243.6799731,
+    "seen": 1796790973.8120263,
+    "ast_hash": "361d7364f709a473b7ebc2bd0d21346c",
+    "semantic_hash": ""
+  },
+  "_stitch_export/depo-muat/screen.png": {
+    "mtime": 1796789350.8343856,
+    "seen": 1796790973.812063,
+    "ast_hash": "0a028cea4357d480aebf94ac998435b5",
+    "semantic_hash": ""
+  },
+  "_stitch_export/gudang-timbang/screen.png": {
+    "mtime": 1796789296.8823159,
+    "seen": 1796790973.8120642,
+    "ast_hash": "7a245ea63e311f83706877b09d1f5e44",
+    "semantic_hash": ""
+  },
+  "_stitch_export/kasir-beranda-v2/screen.png": {
+    "mtime": 1796790738.711663,
+    "seen": 1796790973.8120654,
+    "ast_hash": "04c2dbb2502f520fcfad22e3f098d339",
+    "semantic_hash": ""
+  },
+  "_stitch_export/kasir-beranda/screen.png": {
+    "mtime": 1796789100.3383267,
+    "seen": 1796790973.8120666,
+    "ast_hash": "e17dc056f815b701c6757d6ac6a1b422",
+    "semantic_hash": ""
+  },
+  "_stitch_export/kasir-buat-resi/screen.png": {
+    "mtime": 1796789179.4593847,
+    "seen": 1796790973.8120677,
+    "ast_hash": "e4f0a9e8873200db13c44c1fed3cd39b",
+    "semantic_hash": ""
+  },
+  "_stitch_export/kurir-tugas/screen.png": {
+    "mtime": 1796789416.7473729,
+    "seen": 1796790973.812069,
+    "ast_hash": "197b25de9b1d28c49af73a6c7b98dcfa",
+    "semantic_hash": ""
+  },
+  "_stitch_export/lamaran-hrd/screen.png": {
+    "mtime": 1796789615.3293362,
+    "seen": 1796790973.8120701,
+    "ast_hash": "670cb50f0c1aafdbeaa018536b7bbdb0",
+    "semantic_hash": ""
+  },
+  "_stitch_export/marketing-penjualan/screen.png": {
+    "mtime": 1796789468.0419269,
+    "seen": 1796790973.812071,
+    "ast_hash": "032c231050b52363f7eafa08bb162120",
+    "semantic_hash": ""
+  },
+  "_stitch_export/owner-ringkasan/screen.png": {
+    "mtime": 1796789551.9793317,
+    "seen": 1796790973.8120723,
+    "ast_hash": "308330b8fa356dde9a8de3daa8ab8ff9",
+    "semantic_hash": ""
+  },
+  "_stitch_export/resi-detail/screen.png": {
+    "mtime": 1796789243.1878388,
+    "seen": 1796790973.8120732,
+    "ast_hash": "f6b151acb3e4cd3a61c0b37e5a18cf45",
     "semantic_hash": ""
   },
   "package-lock.json": {
