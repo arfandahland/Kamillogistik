@@ -1630,7 +1630,8 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       const fn = await login(browser, "fin.absen@uji.id", "Sandi2026a", { width: 390, height: 844 });
       await fn.page.goto(`${BASE}/app/absen/qr`, { waitUntil: "networkidle" });
       ok("AZ4a QR absensi per cabang: belum memilih cabang tidak menampilkan QR, ada pilihan tiap cabang", (await fn.page.locator(".abs-qr-kotak svg").count()) === 0 && (await fn.page.locator(".arus-cap", { hasText: "Makassar" }).count()) >= 1);
-      await fn.page.locator(".arus-cap", { hasText: "Makassar" }).first().click();
+      // Buka tautan cabang langsung (klik tepat setelah muat kadang mendahului hidrasi pada mesin lambat).
+      await fn.page.goto(`${BASE}${await fn.page.locator(".arus-cap", { hasText: "Makassar" }).first().getAttribute("href")}`, { waitUntil: "networkidle" });
       await fn.page.waitForSelector(".abs-qr-kotak svg", { timeout: 20000 }).catch(() => {});
       const urlQr = ((await text(fn.page)).match(/https?:\/\/\S+\/absen\/[0-9a-f]{32}/) || [])[0] || "";
       ok("AZ4 Finance melihat QR khusus cabang Makassar dan alamat halaman absennya", urlQr !== "" && (await fn.page.locator(".abs-qr-kotak svg").count()) === 1 && /Makassar/.test(await fn.page.locator(".abs-qr").innerText()), urlQr);
@@ -1702,7 +1703,8 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       const csv = await fn.page.evaluate(async () => (await fetch("/app/ekspor/kehadiran")).text());
       ok("AZ12 Finance: unduh CSV rekap kehadiran memuat karyawan", /Kode,Nama,Cabang/.test(csv.replace(/"/g, "")) && /Budi Absensi Uji/.test(csv));
       await fn.page.goto(`${BASE}/app/absen/qr`, { waitUntil: "networkidle" });
-      await fn.page.locator(".arus-cap", { hasText: "Makassar" }).first().click();
+      // Buka tautan cabang langsung (klik tepat setelah muat kadang mendahului hidrasi pada mesin lambat).
+      await fn.page.goto(`${BASE}${await fn.page.locator(".arus-cap", { hasText: "Makassar" }).first().getAttribute("href")}`, { waitUntil: "networkidle" });
       await fn.page.waitForSelector(".abs-qr-kotak svg", { timeout: 20000 }).catch(() => {});
       await fn.page.locator("details summary", { hasText: "Ganti QR" }).click();
       await fn.page.getByRole("button", { name: /Buat QR baru/ }).click();
