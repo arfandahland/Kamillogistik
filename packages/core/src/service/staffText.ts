@@ -99,7 +99,7 @@ export const SEES_MONEY = ["SUPER_ADMIN", "OWNER", "HUB_MANAGER", "MITRA_POS", "
 
 /** Peran yang bisa dipilih saat Pemilik membuat akun baru. Tiga yang terakhir tidak terikat cabang. */
 /** Peran untuk akun baru. Sopir (CONTAINER_DRIVER) tidak dibuat lagi: nama sopir dan vendor dicatat sebagai teks pada manifest. */
-export const PERAN_BARU = ["DRIVER", "WAREHOUSE", "MITRA_POS", "DEPO", "DISPATCHER", "MARKETING", "HUB_MANAGER", "HRD", "KONTEN", "FINANCE", "FINANCE_CABANG", "KEPALA_CABANG", "CS_SALES", "MV", "MV_MASTER", "OWNER", "SUPER_ADMIN"] as const;
+export const PERAN_BARU = ["DRIVER", "MITRA_POS", "DEPO", "DISPATCHER", "MARKETING", "HUB_MANAGER", "HRD", "KONTEN", "FINANCE", "FINANCE_CABANG", "KEPALA_CABANG", "CS_SALES", "MV", "MV_MASTER", "OWNER", "SUPER_ADMIN"] as const;
 export const PERAN_TANPA_CABANG = ["HRD", "KONTEN", "FINANCE", "MV_MASTER", "OWNER", "SUPER_ADMIN"] as const;
 export const PERAN_KETERANGAN: Record<string, string> = {
   DEPO: "Validasi fisik di kontainer, manifest, pelabuhan, dan depo: catat barang akan tiba, barang siap muat, dan barang langsung ke depo (diteruskan ke Kasir), serta mencatat selisih muatan. Tidak membuat resi dan tidak melihat tagihan atau keuangan.",

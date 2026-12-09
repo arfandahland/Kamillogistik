@@ -223,7 +223,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
             <p className="muted" style={{ margin: "6px 0 10px" }}>{action.hint}</p>
             <Link className="btn" href={s.manifest ? `/app/manifest/${s.manifest.id}` : "/app/manifest"}><Icon name="layers" size={20} /> {action.label}</Link></div>
         )}
-        {action?.kind === "pod" && <PodForm id={s.id} action={catatTerima} defaultName={s.receiverName} />}
+        {action?.kind === "pod" && <PodForm id={s.id} action={catatTerima} defaultName={s.receiverName} disclaimer={s.details?.extra?.asuransi === false || s.details?.extra?.packingKayu === "TOLAK"} />}
 
         {atMine && ["ARRIVED_DEST_PORT", "AT_DEST_HUB", "OUT_FOR_DELIVERY"].includes(s.status) && ["WAREHOUSE", "HUB_MANAGER", "DRIVER"].includes(role ?? "") && !s.inspections.some((i) => i.stage === "DEST_HUB") && (
           <details className="card destlapor"><summary><Icon name="camera" size={20} /> Laporkan kondisi barang di sini</summary>

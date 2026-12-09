@@ -7,7 +7,7 @@ import SubmitButton from "@/components/SubmitButton";
 import ManifestPindai from "@/components/ManifestPindai";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
-import { ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, terimaSemuaManifest, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
+import { setSjTujuan, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, terimaSemuaManifest, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
 import Potong from "@/components/Potong";
 import BackLink from "@/components/BackLink";
 import ReconPanel, { type Recon } from "@/components/ReconPanel";
@@ -17,7 +17,7 @@ type Place = { code: string; city: string; name: string };
 type JadwalRow = { id: string; kapal: string; voyage: string | null; asalKode: string; tujuanKode: string; etd: string; eta: string | null; status: string };
 type M = {
   id: string; code: string; status: "OPEN" | "SEALED" | "IN_TRANSIT" | "ARRIVED" | "UNLOADED"; mode: "LAUT" | "DARAT" | "UDARA"; seal: string | null; container: string | null; carrier: string | null; voyage?: string | null; scheduleId?: string | null; modaDetail?: Record<string, string>; portLoad?: string | null; portUnload?: string | null;
-  departureAt: string | null; eta: string | null; note: string | null; createdAt: string; origin: Place; dest: Place; holder: string | null; iAmHolder: boolean; pendingTo: string | null; pendingToMe: boolean;
+  departureAt: string | null; eta: string | null; etaAuto?: boolean; etaMin?: string | null; sjTujuan?: "KONTAINER" | "CURAH" | null; note: string | null; createdAt: string; origin: Place; dest: Place; holder: string | null; iAmHolder: boolean; pendingTo: string | null; pendingToMe: boolean;
   shipments: { id: string; resiNo: string; status: string; receiver: string; basis?: string | null; items: { barcode: string; kg: number | null; cbm?: number; scanned: boolean }[] }[];
   totals: { resi: number; items: number; scanned: number; kg: number; cbm?: number };
   cases: { id: string; expected: number; found: number; status: string; note: string | null }[];
@@ -81,10 +81,18 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             {m.portUnload && (<><dt>Pelabuhan bongkar</dt><dd>{m.portUnload}</dd></>)}
             {m.seal && (<><dt>Nomor segel</dt><dd>{m.seal}</dd></>)}
             {m.departureAt && (<><dt>Berangkat</dt><dd>{tanggalWaktu(m.departureAt)}</dd></>)}
-            {m.eta && (<><dt>Perkiraan tiba</dt><dd>{tanggalWaktu(m.eta)}</dd></>)}
+            {m.eta && (<><dt>Perkiraan tiba</dt><dd>{m.etaAuto && m.etaMin ? `${tanggalWaktu(m.etaMin)} sampai ${tanggalWaktu(m.eta)} (otomatis, 5 sampai 10 hari)` : tanggalWaktu(m.eta)}</dd></>)}
+            {m.sjTujuan && (<><dt>Surat jalan untuk</dt><dd>{m.sjTujuan === "CURAH" ? "PIC Curah" : "PIC Kontainer"}</dd></>)}
             <dt>Dipegang</dt><dd>{m.iAmHolder ? "Anda" : m.holder ?? (m.status === "SEALED" ? "Menunggu gudang asal menyerahkan ke sopir" : "-")}{m.pendingTo ? ` (menunggu ${m.pendingTo} menerima)` : ""}</dd>
             {m.note && (<><dt>Catatan</dt><dd>{m.note}</dd></>)}
           </dl>
+          {kasirAsal && ["OPEN", "SEALED"].includes(m.status) && (
+            <form action={setSjTujuan} className="rbrow" style={{ alignItems: "end", marginBottom: 8 }}>
+              <input type="hidden" name="id" value={m.id} />
+              <div className="rbf"><label className="f" htmlFor="sj-tujuan">Surat jalan diserahkan ke</label>
+                <select id="sj-tujuan" name="tujuan" defaultValue={m.sjTujuan ?? "KONTAINER"}><option value="KONTAINER">PIC Kontainer</option><option value="CURAH">PIC Curah</option></select></div>
+              <SubmitButton className="btn ghost" steps={["Menyimpan…"]}>Simpan tujuan</SubmitButton>
+            </form>)}
           <div className="resiact"><Link className="btn" href={`/app/manifest/${m.id}/cetak`}><Icon name="print" size={20} /> Cetak manifest</Link>{m.status !== "OPEN" && <Link className="btn ghost" href={`/app/manifest/${m.id}/surat-jalan`}><Icon name="file" size={20} /> Surat jalan pelabuhan</Link>}<a className="btn ghost" href={`/app/manifest/${m.id}/unduh`}><Icon name="file" size={20} /> Unduh isi manifest (CSV)</a><a className="btn wabtn" href={waLink(`Manifest ${m.code}\n${m.origin.city} → ${m.dest.city} (${MODA_LABEL[m.mode]})\nStatus: ${MANIFEST_STATUS_LABEL[m.status]}\n${m.totals.resi} resi, ${m.totals.items} barang, ${Number(m.totals.kg).toLocaleString("id-ID")} kg${m.container ? `\n${m.mode === "UDARA" ? "AWB" : m.mode === "DARAT" ? "Plat truk" : "Kontainer"}: ${m.container}` : ""}${m.carrier ? `\nPengangkut: ${m.carrier}` : ""}${m.seal ? `\nSegel: ${m.seal}` : ""}`).replace("https://wa.me/" + BRAND.whatsappNumber, "https://wa.me/")} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Kirim lewat WhatsApp</a></div>
         </div>
         </div>

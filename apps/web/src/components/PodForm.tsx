@@ -21,7 +21,7 @@ async function kecilkan(file: File): Promise<string> {
   return out;
 }
 
-export default function PodForm({ id, action, defaultName }: { id: string; action: (fd: FormData) => void | Promise<void>; defaultName: string }) {
+export default function PodForm({ id, action, defaultName, disclaimer = false }: { id: string; action: (fd: FormData) => void | Promise<void>; defaultName: string; disclaimer?: boolean }) {
   const [nama, setNama] = useState(defaultName);
   const [foto, setFoto] = useState("");
   const [fotoErr, setFotoErr] = useState("");
@@ -113,7 +113,8 @@ export default function PodForm({ id, action, defaultName }: { id: string; actio
       )}
       {fotoErr && <div className="err" role="alert">{fotoErr}</div>}
 
-      <label className="f">Tanda tangan penerima</label>
+      {disclaimer && <div className="err" role="note"><b>Wajib TTD Disclaimer.</b> Pelanggan menolak asuransi atau packing kayu. Tanda tangan penerima di bawah menyatakan pelanggan menanggung risiko kerusakan dan kehilangan selama pengiriman.</div>}
+      <label className="f">{disclaimer ? "Tanda tangan penerima (disclaimer perlindungan)" : "Tanda tangan penerima"}</label>
       <div className={`sigbox ${ttd ? "ok" : ""}`}>
         <canvas ref={cv} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} aria-label="Area tanda tangan penerima" />
         {!ttd && <span className="sighint">Minta penerima menandatangani di sini</span>}

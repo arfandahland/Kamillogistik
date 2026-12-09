@@ -210,9 +210,8 @@ DO $$ BEGIN
   PERFORM public.accept_handover(current_setting('t.hid')::uuid);
   ASSERT (SELECT (public.staff_get_shipment(current_setting('t.tb')::uuid)->>'iAmHolder')::boolean), 'sopir kini pemegang barang';
 END $$;
--- Kasir tidak menimbang
+-- Kasir kini boleh mengisi data timbang (peran Staf Gudang dihapus dari alur, migrasi 119); diuji di test/kasir_timbang.sql
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
-SELECT t.fails($$select public.measure_item(current_setting('t.tbno') || '-01', 5)$$, 'izin');
 SELECT 'timbang_cepat OK' AS hasil;
 -- 048: profil saya (lihat + ubah nama dan WhatsApp sendiri)
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');   -- kasir Jakarta

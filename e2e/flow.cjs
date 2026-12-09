@@ -2216,6 +2216,23 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await ks.ctx.close();
   } catch (e) { ok("AX pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
+  // [AY] Fitur dari audit: Kasir menimbang, peringatan prioritas, halaman Kendala (barang tertinggal), tab Terusan
+  try {
+    const ky = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
+    await ky.page.goto(`${BASE}/app/timbang`, { waitUntil: "networkidle" });
+    ok("AY1 Kasir bisa membuka layar Timbang (peran Staf Gudang dihentikan)", /\/app\/timbang/.test(ky.page.url()));
+    const pr = await ky.page.evaluate(async () => { const r = await fetch("/api/prioritas", { cache: "no-store" }); return { s: r.status, j: await r.json() }; });
+    ok("AY2 API prioritas menjawab untuk Kasir (daftar peringatan)", pr.s === 200 && Array.isArray(pr.j.items), JSON.stringify(pr).slice(0, 160));
+    await ky.page.goto(`${BASE}/app/kendala`, { waitUntil: "networkidle" });
+    ok("AY3 Halaman Kendala Kasir terbuka tanpa galat", /Kendala pengiriman/.test(await ky.page.locator("main").innerText()));
+    await ky.ctx.close();
+    const gy = await login(browser, "manajer@uji.id", PASS, { width: 390, height: 844 });
+    await gy.page.goto(`${BASE}/app/gudang?tab=terusan`, { waitUntil: "networkidle" });
+    const tg = await gy.page.locator("main").innerText();
+    ok("AY4 Tab Terusan tampil di Gudang (armada sendiri atau mitra)", /Terusan \(\d+\)/.test(tg) && /Tidak ada barang TRANSIT|Cara meneruskan/.test(tg), tg.slice(0, 120));
+    await gy.ctx.close();
+  } catch (e) { ok("AY pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
+
 
   await browser.close();
   const fail = results.filter((r) => !r.ok);

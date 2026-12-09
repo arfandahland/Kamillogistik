@@ -23,3 +23,13 @@ export async function selesaikanKendala(fd: FormData) {
   if (r.error) back(id, "e", r.error);
   back(id, "ok", str(fd, "tindakan") === "RETUR_SELESAI" ? "Kendala selesai. Barang dikembalikan ke pengirim dan resi dibatalkan." : "Kendala selesai. Pengiriman bisa dilanjutkan.");
 }
+
+/** Barang tertinggal: jadwalkan ulang tanpa resi baru (lepas dari manifest lama, siap masuk manifest berikutnya). */
+export async function jadwalUlangTertinggal(fd: FormData) {
+  const id = str(fd, "id");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) redirect("/app/kendala?e=" + encodeURIComponent("Data tidak valid."));
+  const { error } = await staffRpc("tertinggal_jadwal_ulang", { p_id: id, p_note: str(fd, "catatan") || null });
+  revalidatePath("/app/kendala"); revalidatePath("/app");
+  if (error) redirect("/app/kendala?e=" + encodeURIComponent(error));
+  redirect("/app/kendala?ok=" + encodeURIComponent("Resi dijadwalkan ulang. Masukkan ke manifest berikutnya; tidak perlu resi baru."));
+}

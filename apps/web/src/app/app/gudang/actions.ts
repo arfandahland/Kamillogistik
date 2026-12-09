@@ -31,3 +31,15 @@ export async function bypassPic(fd: FormData) {
   if (error) kembali("e", error);
   kembali("ok", "Bypass dicatat. Resi langsung siap kirim.");
 }
+
+/** Terusan transit setelah QC: Armada Sendiri atau Mitra Ekspedisi (nama, resi mitra, foto serah terima). Tetap satu resi awal. */
+export async function pilihTerusan(fd: FormData) {
+  const mode = String(fd.get("mode") ?? "");
+  const { error } = await staffRpc("terusan_pilih", {
+    p_id: String(fd.get("id") ?? ""), p_mode: mode, p_mitra: String(fd.get("mitra") ?? "").trim() || null,
+    p_mitra_resi: String(fd.get("mitra_resi") ?? "").trim() || null, p_foto: String(fd.get("foto") ?? "") || null,
+  });
+  revalidatePath("/app/gudang");
+  if (error) redirect(`/app/gudang?tab=terusan&e=${encodeURIComponent(error)}`);
+  redirect(`/app/gudang?tab=terusan&ok=${encodeURIComponent(mode === "MITRA" ? "Diserahkan ke mitra ekspedisi dan tercatat di resi yang sama." : "Diteruskan dengan armada Kamil Logistik.")}`);
+}

@@ -10,7 +10,7 @@ import BackLink from "@/components/BackLink";
 
 export const metadata: Metadata = { title: "Surat Jalan Pelabuhan" };
 export const dynamic = "force-dynamic";
-type M = { id: string; code: string; status: string; mode: "LAUT" | "DARAT" | "UDARA"; seal: string | null; container: string | null; carrier: string | null; voyage?: string | null; modaDetail?: Record<string, string>; portLoad?: string | null; portUnload?: string | null;
+type M = { id: string; code: string; status: string; mode: "LAUT" | "DARAT" | "UDARA"; seal: string | null; container: string | null; carrier: string | null; voyage?: string | null; modaDetail?: Record<string, string>; sjTujuan?: "KONTAINER" | "CURAH" | null; portLoad?: string | null; portUnload?: string | null;
   departureAt: string | null; eta: string | null; origin: { city: string; name: string }; dest: { city: string; name: string }; holder: string | null;
   shipments: { id: string; resiNo: string; receiver: string; basis?: string | null; items: { barcode: string; kg: number | null; cbm?: number }[] }[]; totals: { resi: number; items: number; kg: number; cbm?: number } };
 
@@ -28,6 +28,7 @@ export default async function SuratJalan({ params }: { params: Promise<{ id: str
       <BackLink href={`/app/manifest/${id}`} ke="manifest" />
       <div className="noprint resiact"><PrintButton label={m.mode === "UDARA" ? "Cetak SMU" : "Cetak surat jalan"} /><a className="btn wabtn" href={waLink(`${judul}\n${m.code}\n${m.origin.city} → ${m.dest.city}\n${m.totals.resi} resi, ${m.totals.items} barang, ${Number(m.totals.kg).toLocaleString("id-ID")} kg${m.container ? `\n${m.mode === "UDARA" ? "AWB" : m.mode === "DARAT" ? "Plat truk" : "Kontainer"}: ${m.container}` : ""}${md.smu ? `\nSMU: ${md.smu}` : ""}${md.sopir ? `\nSopir: ${md.sopir}` : ""}${m.seal ? `\nSegel: ${m.seal}` : ""}`).replace("https://wa.me/" + BRAND.whatsappNumber, "https://wa.me/")} target="_blank" rel="noopener noreferrer">Kirim lewat WhatsApp</a></div>
       <article className="docprint">
+        {m.sjTujuan && <p style={{ margin: "0 0 8px", fontWeight: 700 }}>Diserahkan ke: {m.sjTujuan === "CURAH" ? "PIC Curah" : "PIC Kontainer"} (gudang pengirim)</p>}
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "start" }}>
           <div>
             <h1>{judul} · {MODA_LABEL[m.mode].toUpperCase()}</h1>

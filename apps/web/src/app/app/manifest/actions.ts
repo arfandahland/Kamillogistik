@@ -90,15 +90,15 @@ export async function selesaikanSelisih(fd: FormData) {
 }
 
 /** Dipakai pemindai kamera di halaman manifest: tambah resi (saat mengisi) atau cocokkan barang (saat membongkar). */
-export async function pindaiManifest(id: string, mode: "tambah" | "bongkar", kode: string): Promise<{ ok: boolean; pesan: string }> {
+export async function pindaiManifest(id: string, mode: "tambah" | "bongkar", kode: string): Promise<{ ok: boolean; pesan: string; arah?: "LOKAL" | "TRANSIT"; kota?: string | null; tujuan?: string; resi?: string }> {
   const r = mode === "tambah"
     ? await staffRpc<{ resiNo: string; items: number; kg: number }>("manifest_add", { p_id: id, p_code: kode })
-    : await staffRpc<{ scanned: number; expected: number }>("manifest_scan_unload", { p_id: id, p_code: kode });
+    : await staffRpc<{ scanned: number; expected: number; arah?: "LOKAL" | "TRANSIT"; kota?: string | null; tujuan?: string; resi?: string }>("manifest_scan_unload", { p_id: id, p_code: kode });
   if (r.error || !r.data) return { ok: false, pesan: r.error ?? "Gagal." };
   revalidatePath(`/app/manifest/${id}`);
   if (mode === "tambah") { const d = r.data as { resiNo: string; items: number; kg: number }; return { ok: true, pesan: `${d.resiNo} masuk (${d.items} barang, ${Number(d.kg).toLocaleString("id-ID")} kg)` }; }
-  const d = r.data as { scanned: number; expected: number };
-  return { ok: true, pesan: `Cocok. ${d.scanned} dari ${d.expected} barang sudah dipindai.` };
+  const d = r.data as { scanned: number; expected: number; arah?: "LOKAL" | "TRANSIT"; kota?: string | null; tujuan?: string; resi?: string };
+  return { ok: true, pesan: `Cocok. ${d.scanned} dari ${d.expected} barang sudah dipindai.`, arah: d.arah, kota: d.kota, tujuan: d.tujuan, resi: d.resi };
 }
 export async function revisiEta(fd: FormData) {
   const id = str(fd, "id");
@@ -155,4 +155,9 @@ export async function statusJadwal(fd: FormData) {
   revalidatePath("/app/manifest/jadwal"); revalidatePath("/jadwal");
   if (r.error) backJ("e", r.error);
   backJ("ok", "Status jadwal diperbarui.");
+}
+
+export async function setSjTujuan(fd: FormData) {
+  const id = str(fd, "id");
+  await hasil(id, "manifest_set_sj_tujuan", { p_id: id, p_tujuan: str(fd, "tujuan") }, "Tujuan surat jalan disimpan.");
 }

@@ -91,7 +91,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/tarif` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/tarif/riwayat` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/terlambat` | ✔ | ✔ |  |  |  |  | ✔ |  |  | ✔ | ✔ |  |  | ✔ |  |  |  |  |
-| `/app/timbang` |  |  |  |  |  |  |  |  |  | ✔ |  | ✔ |  | ✔ |  |  |  |  |
+| `/app/timbang` |  |  |  |  |  |  |  |  |  | ✔ | ✔ | ✔ |  | ✔ |  |  |  |  |
 | `/app/tindak-lanjut` | ✔ | ✔ |  |  |  |  | ✔ |  |  | ✔ | ✔ |  |  | ✔ |  |  |  |  |
 | `/app/tugas` |  |  |  |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |
 
