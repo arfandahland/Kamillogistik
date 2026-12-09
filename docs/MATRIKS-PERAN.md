@@ -23,7 +23,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/depo/langsung` | ✔ | ✔ |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |
 | `/app/depo/masuk` | ✔ | ✔ |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |
 | `/app/depo/muat` | ✔ | ✔ |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |
-| `/app/gudang` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
+| `/app/gudang` |  |  |  |  |  |  |  |  |  | ✔ |  | ✔ |  | ✔ |  |  |  |  |
 | `/app/hapus-resi` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/harga-publik` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/jemput` | ✔ |  |  |  |  |  | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |  |  |  |
