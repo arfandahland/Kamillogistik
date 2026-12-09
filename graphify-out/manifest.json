@@ -642,9 +642,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/ManifestPindai.tsx": {
-    "mtime": 1796821774.22423,
-    "seen": 1796822111.3102858,
-    "ast_hash": "d3c5d101ac5cbb098cfda119c446a911",
+    "mtime": 1796823451.4123008,
+    "seen": 1796823695.5498075,
+    "ast_hash": "2670f4cf58f6463170d9462047189264",
     "semantic_hash": ""
   },
   "apps/web/src/components/MoneyCharts.tsx": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "e2e/flow.cjs": {
-    "mtime": 1796821980.421712,
-    "seen": 1796822111.3197033,
-    "ast_hash": "7f6928c6683b93e15461ba88e4fb7cbb",
+    "mtime": 1796823501.5893605,
+    "seen": 1796823695.550567,
+    "ast_hash": "53a28c5feeaeb4d25b3eb50a53967902",
     "semantic_hash": ""
   },
   "e2e/kamera.cjs": {
@@ -9882,9 +9882,9 @@
     "semantic_hash": ""
   },
   "docs/KEPUTUSAN-DAN-UTANG.md": {
-    "mtime": 1796823405.0577629,
-    "seen": 1796823410.428289,
-    "ast_hash": "152cf7ebe653923907dc248a46d85c99",
+    "mtime": 1796823562.469718,
+    "seen": 1796823695.5508244,
+    "ast_hash": "7bcec23abdb5212a4978ff1e2e2491ad",
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
@@ -10899,6 +10899,12 @@
     "mtime": 1796823252.2217574,
     "seen": 1796823410.428144,
     "ast_hash": "440c061647cc7cee713607a7d3741b1f",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/api/bongkar/route.ts": {
+    "mtime": 1796823477.4297655,
+    "seen": 1796823695.5462625,
+    "ast_hash": "e6193c75a0a0e5adc2dca4f9c364acc5",
     "semantic_hash": ""
   },
   "package-lock.json": {
