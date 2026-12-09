@@ -104,4 +104,4 @@ Tidak ada peran PIC Pelabuhan tersendiri. PIC Pelabuhan adalah Admin Depo (peran
 - Migrasi 120: cabang dengan satu gudang aktif menempatkan resi otomatis saat tiba; cabang dua gudang menunggu pilihan Kepala gudang.
 - Surat jalan digital (QR besar, tujuan PIC Curah atau Kontainer) tampil di HP pada halaman surat jalan.
 - Migrasi 117 sampai 121 BELUM dipasang ke produksi (menunggu persetujuan pemilik).
-- Antrean offline pindai bongkar sudah ada (`/api/bongkar`, idempoten); bypass PIC masih utang; peringatan tempo habis SUDAH ADA (migrasi 121, banner Finance/Pemilik).
+- Antrean offline ada untuk pindai bongkar (`/api/bongkar`, idempoten) dan catatan bypass PIC (`/api/depo-intake`; bila respons hilang di jaringan, catatan bisa ganda dan dibatalkan Kasir); peringatan tempo habis SUDAH ADA (migrasi 121, banner Finance/Pemilik).

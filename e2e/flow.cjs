@@ -2236,6 +2236,10 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const pf = await fn.page.evaluate(async () => { const r = await fetch("/api/prioritas", { cache: "no-store" }); return { s: r.status, j: await r.json() }; });
     ok("AY6 API prioritas menjawab untuk Finance (peringatan tempo)", pf.s === 200 && Array.isArray(pf.j.items), JSON.stringify(pf).slice(0, 160));
     await fn.ctx.close();
+    const dp = await login(browser, "depo@uji.id", PASS, { width: 390, height: 844 });
+    const bp = await dp.page.evaluate(async () => { const fd = new FormData(); fd.append("pengirim", "X"); fd.append("barang", "ab"); const r = await fetch("/api/depo-intake", { method: "POST", body: fd }); return r.status; });
+    ok("AY7 penerima antrean offline bypass PIC menolak catatan tanpa foto dan kontainer (422)", bp === 422, String(bp));
+    await dp.ctx.close();
     await gy.ctx.close();
   } catch (e) { ok("AY pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 

@@ -1,4 +1,5 @@
 import FotoDokumen from "@/components/FotoDokumen";
+import BypassOffline from "@/components/BypassOffline";
 import type { Metadata } from "next";
 import Icon from "@/components/Icon";
 import BackLink from "@/components/BackLink";
@@ -25,6 +26,7 @@ export default async function DepoLangsung({ searchParams }: { searchParams: Pro
         <details className="card admnew" open={!!sp.e || (q.data?.items ?? []).length === 0}>
           <summary><Icon name="plus" size={20} /> Catat barang yang datang</summary>
           <form action={catatBarangLangsung} className="stack">
+            <BypassOffline />
             <div className="rbrow"><div className="rbf"><label className="f" htmlFor="d-pengirim">Nama pengirim</label><input id="d-pengirim" name="pengirim" required minLength={2} maxLength={80} autoComplete="off" /></div>
               <div className="rbf"><label className="f" htmlFor="d-hp">WhatsApp pengirim</label><input id="d-hp" name="hpPengirim" inputMode="tel" autoComplete="off" /></div></div>
             <div className="rbrow"><div className="rbf"><label className="f" htmlFor="d-penerima">Nama penerima</label><input id="d-penerima" name="penerima" maxLength={80} autoComplete="off" /></div>
