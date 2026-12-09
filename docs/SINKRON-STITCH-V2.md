@@ -10,6 +10,11 @@ Sembilan layar: Desktop Operasional, PIC Kontainer/Curah, Driver, Manajer Gudang
 ## Sudah ada di kode (dipertahankan)
 Tanda tangan/POD (`PodForm`, `resi/[id]/pod`), Surat Jalan (`SuratJalanField`, `manifest/[id]/surat-jalan`), label/barcode (`LabelStudio`), antrean offline (`lib/offline/queue.ts`), PDF (`lib/pdf/dokumen.ts`), realtime hook.
 
+## Selesai di branch ini (belum dipasang ke produksi)
+- Migrasi 117 + tes SQL `db/test/gudang_penempatan.sql` (lolos): `gudang_papan`, `gudang_tempatkan`, `gudang_qc`, `pic_bypass`.
+- Halaman `/app/gudang` (Manajer/Staf gudang: dua tab Penempatan dan QC; Admin Depo: bypass beralasan), badge LOKAL/TRANSIT terpasang, masuk Pusat > Gudang.
+- Migrasi 117 dan e2e penuh BELUM dijalankan di produksi; pasang migrasi sebelum push kode ke produksi (aturan RUNBOOK).
+
 ## Celah (butuh backend, bukan hanya tampilan — perlu persetujuan sebelum migrasi/produksi)
 1. Penempatan G1/G2: migrasi 116 ada, tetapi belum ada RPC `penempatan_*` dan halaman. 
 2. QC tujuan (Lolos / Rusak / Kurang koli + catatan wajib): pakai `shipment_inspections` yang ada; perlu RPC dan halaman Gudang.
