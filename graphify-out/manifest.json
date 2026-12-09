@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "apps/web/package.json": {
-    "mtime": 1794983214.1591408,
-    "seen": 1795104170.4403362,
-    "ast_hash": "0e0348460203cf031a762589c7e75bff",
+    "mtime": 1796811187.0455089,
+    "seen": 1796811328.228071,
+    "ast_hash": "8ea2de1de7b09e250a42376f14f35e85",
     "semantic_hash": ""
   },
   "apps/web/src/app/(publik)/[slug]/opengraph-image.tsx": {
@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1796743079.515609,
-    "seen": 1796743214.0013545,
-    "ast_hash": "afa9be107cb5e48966bc56fa7b9fe9f8",
+    "mtime": 1796811131.8894725,
+    "seen": 1796811328.2627048,
+    "ast_hash": "b7c7d609bc1b75fc9fd2344eed2b3115",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1796743079.5180206,
-    "seen": 1796743214.0017407,
-    "ast_hash": "7274877da66245fa0e7636578bda4f99",
+    "mtime": 1796811131.8916287,
+    "seen": 1796811328.2631195,
+    "ast_hash": "8d4177dff19f393f4ee443dd75ee854f",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
@@ -9882,9 +9882,9 @@
     "semantic_hash": ""
   },
   "docs/KEPUTUSAN-DAN-UTANG.md": {
-    "mtime": 1796790946.0625994,
-    "seen": 1796790973.8120346,
-    "ast_hash": "10f3493635b894d2a5a7db7dcbdad550",
+    "mtime": 1796811304.4955943,
+    "seen": 1796811328.2645507,
+    "ast_hash": "dfc7244b4b1517e857e1548cc3027191",
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
@@ -10625,10 +10625,34 @@
     "ast_hash": "4ffc9839835efa2377db25be75467693",
     "semantic_hash": ""
   },
+  "apps/web/src/hooks/useRealtimeNotif.ts": {
+    "mtime": 1796811224.514872,
+    "seen": 1796811328.259065,
+    "ast_hash": "c25c7376fcaa0db488475c5402293537",
+    "semantic_hash": ""
+  },
+  "apps/web/src/lib/offline/kompres.ts": {
+    "mtime": 1796811210.3015096,
+    "seen": 1796811328.2593439,
+    "ast_hash": "58f408ae3585a92bda8bdb5c20851586",
+    "semantic_hash": ""
+  },
+  "apps/web/src/lib/offline/queue.ts": {
+    "mtime": 1796811210.3067386,
+    "seen": 1796811328.2593462,
+    "ast_hash": "26eb024e6e194000ce0b47d9d4906ab8",
+    "semantic_hash": ""
+  },
+  "apps/web/src/lib/pdf/dokumen.ts": {
+    "mtime": 1796811210.3083792,
+    "seen": 1796811328.2594445,
+    "ast_hash": "94d98d5993bb811d6d6cd2dbe296fbee",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1794983214.1951408,
-    "seen": 1795104170.4405415,
-    "ast_hash": "7b4773479c601a054d91410aceb1b1e2",
+    "mtime": 1796811187.0815089,
+    "seen": 1796811328.2655303,
+    "ast_hash": "ae2e557fb38244ba2d7ae959b8e05371",
     "semantic_hash": ""
   }
 }
