@@ -85,3 +85,9 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 
 ## Desain Stitch = rekomendasi tampilan (arahan pemilik, 9 Des 2026)
 Hasil Stitch (`_stitch_export/`) hanya acuan tata letak dan komponen yang lebih rapi, profesional, dan jelas. Alur kerja dan fitur yang sudah berjalan di aplikasi tetap yang berlaku; isi karangan Stitch (angka, fitur, jam batas) tidak dipakai. Brief ke Stitch harus memuat isi nyata halaman (lihat `_stitch_export/kasir-beranda-v2` sebagai contoh). Tema terang Des 2026 tetap dipertahankan (kartu tidak digelapkan seperti hasil Stitch). Sudah diterapkan: Beranda Kasir (tombol Buat resi menonjol, label kartu angka lebih terbaca).
+
+## Fondasi Kamil Logistik Core (branch feat/kamil-logistik-core)
+- Keputusan pemilik: dibangun sebagai TAMBAHAN di atas sistem yang berjalan (bukan skema baru). Tabel dan peran yang ada dipertahankan (`branches_partners`, `users`/`employee_profiles`, `shipments`, `manifests`, peran MITRA_POS dst.).
+- Migrasi 116 (`warehouses`, `shipments.warehouse_id`, `shipments.placement_status`; seed Jakarta 1 gudang, Makassar Gudang 1 dan 2). BELUM dipasang ke produksi; pasang sebelum kode yang memakainya.
+- Utilitas siap pakai tanpa logika bisnis: antrean offline IndexedDB (`lib/offline/queue.ts`, `kompres.ts`, foto maks 400 KB), kerangka PDF (`lib/pdf/dokumen.ts`: invoice corporate, berita acara tertinggal, surat jalan cadangan), hook realtime (`hooks/useRealtimeNotif.ts`).
+- Utang: tabel notifikasi dalam aplikasi belum ada (`notifications` = antrean WhatsApp); RPC penempatan, QC resi (sementara pakai `shipment_inspections`), serah terima mitra (`forwarding_handovers`), dan pemasangan antrean offline ke halaman driver/PIC belum dikerjakan.
