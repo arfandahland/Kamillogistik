@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detail Resi - Kamil Logistik Express</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "#ffb4ab",
+            "on-primary-fixed-variant": "#005142",
+            "surface-container-highest": "#223934",
+            "on-primary": "#00382d",
+            "outline": "#85948e",
+            "tertiary-fixed": "#ffdcc3",
+            "on-secondary-fixed-variant": "#095044",
+            "on-tertiary": "#4d2600",
+            "surface-dim": "#011713",
+            "on-secondary-container": "#84c1b1",
+            "tertiary": "#ffcda7",
+            "inverse-on-surface": "#1e3530",
+            "surface-container-lowest": "#00110e",
+            "on-primary-container": "#005545",
+            "surface-variant": "#223934",
+            "on-tertiary-fixed": "#2f1500",
+            "on-background": "#cee8e1",
+            "on-secondary-fixed": "#00201a",
+            "primary": "#5ceecb",
+            "on-primary-fixed": "#002019",
+            "primary-fixed": "#6afad7",
+            "surface-container-low": "#081f1b",
+            "tertiary-fixed-dim": "#ffb77d",
+            "on-error-container": "#ffdad6",
+            "inverse-surface": "#cee8e1",
+            "error-container": "#93000a",
+            "primary-fixed-dim": "#47ddbb",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "secondary-container": "#095044",
+            "surface-container": "#0c231f",
+            "on-surface-variant": "#bbcac3",
+            "surface-bright": "#273d39",
+            "tertiary-container": "#ffa75c",
+            "surface": "#011713",
+            "on-error": "#690005",
+            "inverse-primary": "#006b58",
+            "surface-tint": "#47ddbb",
+            "on-surface": "#cee8e1",
+            "on-secondary": "#00382e",
+            "outline-variant": "#3c4a45",
+            "background": "#011713",
+            "secondary-fixed": "#b0efde",
+            "primary-container": "#36d1b0",
+            "secondary": "#95d3c3",
+            "surface-container-high": "#172e2a",
+            "secondary-fixed-dim": "#95d3c3",
+            "on-tertiary-container": "#743c00"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "1.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.25rem"
+          },
+          "fontFamily": {
+            "data-md": ["JetBrains Mono"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "data-lg": ["JetBrains Mono"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "data-sm": ["JetBrains Mono"],
+            "body-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "data-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "data-lg": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "data-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(3, 26, 22, 0.45);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex justify-center">
+<div class="w-full max-w-[390px] min-h-screen bg-gradient-to-b from-surface-container-low via-background to-surface-container-lowest relative pb-28">
+<!-- 1. TopAppBar -->
+<header class="sticky top-0 z-40 docked full-width bg-surface-container-low/80 dark:bg-surface-container-low/80 backdrop-blur-md shadow-sm dark:shadow-sm flex justify-between items-center w-full px-4 py-2">
+<button aria-label="Kembali" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-on-surface hover:bg-surface-container-high active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface dark:text-on-surface">Detail Resi</h1>
+<button aria-label="Notifikasi" class="relative min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+</header>
+<main class="px-4 pt-4 space-y-4">
+<!-- 2. Kepala (Header) -->
+<section class="glass-card bg-surface-container/80 backdrop-blur-md border border-outline-variant/40 rounded-xl p-4 space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Nomor Resi</span>
+<p class="font-data-lg text-headline-lg-mobile tracking-tight text-primary tabular-nums">KML-MKS-08421</p>
+</div>
+<!-- Status Pill (wait/yellow-amber) -->
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary/15 border border-tertiary/30 text-tertiary font-label-sm text-label-sm shrink-0">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+            Di gudang
+          </span>
+</div>
+<div class="pt-2 border-t border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-primary text-[20px]">route</span>
+<span class="font-label-lg text-label-lg">Makassar</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">arrow_forward</span>
+<span class="font-label-lg text-label-lg">Surabaya</span>
+</div>
+<span class="font-data-sm text-data-sm text-on-surface-variant">REG-LAUT</span>
+</div>
+</section>
+<!-- 3. Kartu Pengirim dan Penerima -->
+<section class="grid grid-cols-1 gap-3">
+<!-- Pengirim -->
+<div class="glass-card bg-surface-container/75 backdrop-blur-md border border-outline-variant/40 rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-lg bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[16px]">upload</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pengirim</span>
+</div>
+<span class="font-data-sm text-data-sm text-primary tabular-nums">0812-4190-3382</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface">CV Sumber Rejeki</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Jl. Nusantara No. 114, Wajo, Makassar</p>
+</div>
+<!-- Penerima -->
+<div class="glass-card bg-surface-container/75 backdrop-blur-md border border-outline-variant/40 rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-lg bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Penerima</span>
+</div>
+<span class="font-data-sm text-data-sm text-primary tabular-nums">0813-3055-9104</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface">Toko Jaya Abadi (Bp. Hendra)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Jl. Kembang Jepun No. 48, Pabean, Surabaya</p>
+</div>
+</section>
+<!-- 4. Kartu Rincian Barang -->
+<section class="glass-card bg-surface-container/75 backdrop-blur-md border border-outline-variant/40 rounded-xl p-4">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-[20px]">inventory_2</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Rincian Barang</h2>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<div class="bg-surface-container-low/80 border border-outline-variant/30 rounded-lg p-2.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Jumlah</span>
+<span class="font-data-md text-data-md text-on-surface tabular-nums mt-0.5 block">4 Koli</span>
+</div>
+<div class="bg-surface-container-low/80 border border-outline-variant/30 rounded-lg p-2.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Berat</span>
+<span class="font-data-md text-data-md text-on-surface tabular-nums mt-0.5 block">68.5 kg</span>
+</div>
+<div class="bg-surface-container-low/80 border border-outline-variant/30 rounded-lg p-2.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Ukuran (cm)</span>
+<span class="font-data-sm text-data-sm text-on-surface tabular-nums mt-1 block">60×40×45</span>
+</div>
+</div>
+</section>
+<!-- 5. Kartu Harga dan Pembayaran -->
+<section class="glass-card bg-surface-container/75 backdrop-blur-md border border-outline-variant/40 rounded-xl p-4 space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">payments</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Harga &amp; Pembayaran</h2>
+</div>
+<!-- Status Pill Lunas (ok) -->
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/15 border border-primary/30 text-primary font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+            Lunas
+          </span>
+</div>
+<div class="space-y-1.5 pt-1">
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Ongkos Kirim (68.5 kg × Rp 6.000)</span>
+<span class="font-data-sm text-data-sm text-on-surface tabular-nums">Rp 411.000</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Biaya Packing Kayu</span>
+<span class="font-data-sm text-data-sm text-on-surface tabular-nums">Rp 35.000</span>
+</div>
+</div>
+<div class="pt-2.5 border-t border-outline-variant/30 flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Total Biaya</span>
+<span class="font-body-sm text-body-sm text-secondary">Transfer Bank BCA</span>
+</div>
+<span class="font-data-lg text-data-lg text-primary tabular-nums">Rp 446.000</span>
+</div>
+</section>
+<!-- 6. Linimasa Vertikal Tahap Pengiriman -->
+<section class="glass-card bg-surface-container/75 backdrop-blur-md border border-outline-variant/40 rounded-xl p-4">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-[20px]">timeline</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Linimasa Pengiriman</h2>
+</div>
+<ol class="relative ml-2.5 space-y-4">
+<!-- Diterima (Selesai) -->
+<li class="relative pl-6 pb-1 border-l border-primary/60">
+<span class="absolute -left-[7px] top-1 w-3.5 h-3.5 rounded-full bg-primary flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary"></span>
+</span>
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Diterima</span>
+<span class="font-data-sm text-data-sm text-on-surface-variant tabular-nums">12 Mei, 09:15</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Loket Makassar • Petugas: Andi</p>
+</li>
+<!-- Di gudang (Aktif saat ini) -->
+<li class="relative pl-6 pb-1 border-l border-outline-variant/50">
+<span class="absolute -left-[9px] top-0.5 w-4 h-4 rounded-full bg-primary/25 border-2 border-primary flex items-center justify-center shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</span>
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-primary">Di gudang</span>
+<span class="font-data-sm text-data-sm text-primary tabular-nums">12 Mei, 11:40</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">Gudang Transit Makassar • Menunggu muat kontainer</p>
+</li>
+<!-- Dimuat (Berikutnya) -->
+<li class="relative pl-6 pb-1 border-l border-outline-variant/30">
+<span class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-surface-container-highest border border-outline-variant"></span>
+<span class="font-body-md text-body-md text-on-surface-variant">Dimuat</span>
+</li>
+<!-- Di laut (Berikutnya) -->
+<li class="relative pl-6 pb-1 border-l border-outline-variant/30">
+<span class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-surface-container-highest border border-outline-variant"></span>
+<span class="font-body-md text-body-md text-on-surface-variant">Di laut</span>
+</li>
+<!-- Tiba (Berikutnya) -->
+<li class="relative pl-6 pb-1 border-l border-outline-variant/30">
+<span class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-surface-container-highest border border-outline-variant"></span>
+<span class="font-body-md text-body-md text-on-surface-variant">Tiba</span>
+</li>
+<!-- Diantar (Berikutnya) -->
+<li class="relative pl-6">
+<span class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-surface-container-highest border border-outline-variant"></span>
+<span class="font-body-md text-body-md text-on-surface-variant">Diantar</span>
+</li>
+</ol>
+</section>
+<!-- 7. Kartu "Pemegang saat ini" -->
+<section class="glass-card bg-surface-container/80 backdrop-blur-md border border-outline-variant/40 rounded-xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full bg-secondary-container border border-primary/30 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined">badge</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Pemegang saat ini</span>
+<p class="font-label-lg text-label-lg text-on-surface">Rahmat Hidayat</p>
+<p class="font-body-sm text-body-sm text-secondary">Kurir Jemput • Sejak <span class="font-data-sm text-data-sm tabular-nums">11:40 WITA</span></p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+          Aktif
+        </span>
+</section>
+<!-- 8. Tombol Utama Besar -->
+<button class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-gradient-to-r from-primary to-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-all duration-150" id="primary-handover-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+<span>Serahkan barang ke Budi (Kepala gudang)</span>
+</button>
+<!-- 9. Accordion "Pilih orang lain" -->
+<section class="glass-card bg-surface-container/75 backdrop-blur-md border border-outline-variant/40 rounded-xl overflow-hidden">
+<button class="w-full min-h-[48px] px-4 py-3 flex items-center justify-between text-left hover:bg-surface-container-high/60 transition-colors" onclick="toggleAccordion('accordion-other', 'icon-other')" type="button">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">group</span>
+<span class="font-label-lg text-label-lg text-on-surface">Pilih orang lain</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200" id="icon-other">expand_more</span>
+</button>
+<div class="hidden px-4 pb-4 pt-1 space-y-2 border-t border-outline-variant/20" id="accordion-other">
+<button class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-surface-container-low/80 hover:bg-surface-container-high border border-outline-variant/30 flex items-center justify-between text-left active:scale-95 transition-all" type="button">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Siti Aminah</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Admin Manifest</p>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">chevron_right</span>
+</button>
+<button class="w-full min-h-[44px] px-3 py-2 rounded-lg bg-surface-container-low/80 hover:bg-surface-container-high border border-outline-variant/30 flex items-center justify-between text-left active:scale-95 transition-all" type="button">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Dedi Kurniawan</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Supir Truk Kontainer</p>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- 10. Accordion "Riwayat" -->
+<section class="glass-card bg-surface-container/75 backdrop-blur-md border border-outline-variant/40 rounded-xl overflow-hidden">
+<button class="w-full min-h-[48px] px-4 py-3 flex items-center justify-between text-left hover:bg-surface-container-high/60 transition-colors" onclick="toggleAccordion('accordion-history', 'icon-history')" type="button">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">history</span>
+<span class="font-label-lg text-label-lg text-on-surface">Riwayat</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200" id="icon-history">expand_more</span>
+</button>
+<div class="hidden px-4 pb-4 pt-2 space-y-3 border-t border-outline-variant/20" id="accordion-history">
+<div class="flex items-start justify-between gap-2">
+<div>
+<p class="font-body-md text-body-md text-on-surface">Serah terima ke Rahmat Hidayat</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Scan masuk Gudang Makassar</p>
+</div>
+<span class="font-data-sm text-data-sm text-on-surface-variant tabular-nums shrink-0">11:40</span>
+</div>
+<div class="flex items-start justify-between gap-2 pt-2 border-t border-outline-variant/20">
+<div>
+<p class="font-body-md text-body-md text-on-surface">Resi dibuat oleh Andi</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pembayaran Lunas (BCA)</p>
+</div>
+<span class="font-data-sm text-data-sm text-on-surface-variant tabular-nums shrink-0">09:15</span>
+</div>
+</div>
+</section>
+</main>
+<!-- 11. BottomNavBar -->
+<nav aria-label="Navigasi Utama" class="fixed bottom-0 left-0 right-0 z-50 max-w-[390px] mx-auto">
+<div class="bg-surface-container/85 dark:bg-surface-container/85 backdrop-blur-md rounded-xl mx-4 mb-4 shadow-lg dark:shadow-lg flex justify-around items-center px-2 py-2">
+<!-- Beranda (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 min-h-[44px] min-w-[44px] rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Beranda</span>
+</a>
+<!-- Resi (Active) -->
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 min-h-[44px] min-w-[44px] active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-label-sm text-label-sm mt-0.5 font-semibold">Resi</span>
+</a>
+<!-- Pindai (Center Prominent) -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary px-3 py-1.5 min-h-[44px] min-w-[44px] rounded-xl bg-secondary-container/80 border border-primary/30 shadow-md hover:bg-surface-container-high active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="font-label-sm text-label-sm mt-0.5">Pindai</span>
+</a>
+<!-- Kas (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 min-h-[44px] min-w-[44px] rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-sm text-label-sm mt-0.5">Kas</span>
+</a>
+<!-- Pusat (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 min-h-[44px] min-w-[44px] rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span class="font-label-sm text-label-sm mt-0.5">Pusat</span>
+</a>
+</div>
+</nav>
+</div>
+<script>
+    function toggleAccordion(contentId, iconId) {
+      const content = document.getElementById(contentId);
+      const icon = document.getElementById(iconId);
+      const isHidden = content.classList.contains('hidden');
+      if (isHidden) {
+        content.classList.remove('hidden');
+        icon.style.transform = 'rotate(180deg)';
+      } else {
+        content.classList.add('hidden');
+        icon.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    document.getElementById('primary-handover-btn').addEventListener('click', function () {
+      this.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span><span>Diserahkan ke Budi</span>';
+    });
+  </script>
+</body></html>

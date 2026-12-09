@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Muat Kapal Curah - Kamil Logistik Express</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#005545",
+            "surface-container-lowest": "#00110e",
+            "primary-fixed-dim": "#47ddbb",
+            "inverse-primary": "#006b58",
+            "surface-bright": "#273d39",
+            "tertiary": "#ffcda7",
+            "secondary-container": "#095044",
+            "on-primary-fixed": "#002019",
+            "on-background": "#cee8e1",
+            "on-secondary-fixed-variant": "#095044",
+            "background": "#011713",
+            "surface-container": "#0c231f",
+            "outline-variant": "#3c4a45",
+            "on-surface": "#cee8e1",
+            "outline": "#85948e",
+            "on-tertiary-container": "#743c00",
+            "surface-tint": "#47ddbb",
+            "secondary": "#95d3c3",
+            "surface-dim": "#011713",
+            "surface-container-low": "#081f1b",
+            "inverse-surface": "#cee8e1",
+            "secondary-fixed": "#b0efde",
+            "secondary-fixed-dim": "#95d3c3",
+            "on-error-container": "#ffdad6",
+            "inverse-on-surface": "#1e3530",
+            "surface-variant": "#223934",
+            "tertiary-fixed": "#ffdcc3",
+            "surface-container-high": "#172e2a",
+            "tertiary-fixed-dim": "#ffb77d",
+            "on-secondary-fixed": "#00201a",
+            "on-secondary-container": "#84c1b1",
+            "error": "#ffb4ab",
+            "on-secondary": "#00382e",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "on-surface-variant": "#bbcac3",
+            "primary-container": "#36d1b0",
+            "surface": "#011713",
+            "on-primary-fixed-variant": "#005142",
+            "primary-fixed": "#6afad7",
+            "error-container": "#93000a",
+            "on-tertiary-fixed": "#2f1500",
+            "on-error": "#690005",
+            "primary": "#5ceecb",
+            "on-primary": "#00382d",
+            "on-tertiary": "#4d2600",
+            "tertiary-container": "#ffa75c",
+            "surface-container-highest": "#223934"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-xl": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.25rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "data-lg": ["JetBrains Mono"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "data-sm": ["JetBrains Mono"],
+            "data-md": ["JetBrains Mono"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "data-lg": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "data-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "data-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      background: rgba(12, 35, 31, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(1, 23, 19, 0.45);
+    }
+    .nocturnal-bg {
+      background: radial-gradient(circle at 85% 10%, rgba(54, 209, 176, 0.12) 0%, transparent 45%),
+                  radial-gradient(circle at 15% 60%, rgba(9, 80, 68, 0.25) 0%, transparent 55%),
+                  #011713;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="nocturnal-bg text-on-background min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container">
+<div class="max-w-[390px] mx-auto min-h-screen flex flex-col relative pb-28">
+<!-- 1. Header / TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface-container-low/80 dark:bg-surface-container-low/80 backdrop-blur-md shadow-sm dark:shadow-sm flex justify-between items-center w-full px-4 py-2">
+<div class="flex items-center gap-2">
+<button aria-label="Kembali" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface dark:text-on-surface leading-tight">Muat Kapal Curah</h1>
+<p class="font-label-sm text-label-sm text-primary dark:text-primary">Kamil Logistik Express</p>
+</div>
+</div>
+<button aria-label="Notifikasi" class="relative min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-tertiary"></span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-4 pt-4 space-y-4">
+<!-- 2. Lencana jenis depo -->
+<div class="flex items-center justify-between">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary-container/80 border border-outline-variant/40">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="material-symbols-outlined text-primary text-[16px]">directions_boat</span>
+<span class="font-label-sm text-label-sm text-secondary-fixed font-semibold">Kapal curah</span>
+</div>
+<span class="font-data-sm text-data-sm text-on-surface-variant">SHIFT MALAM • 22:15 WITA</span>
+</div>
+<!-- 3. Pilih kapal / voyage -->
+<section class="glass-card rounded-xl border border-outline-variant/30 p-4 space-y-3">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="voyage-select">Pilih Kapal &amp; Voyage</label>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-highest text-primary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            Sandar Dermaga 2
+          </span>
+</div>
+<div class="relative">
+<select class="w-full min-h-[44px] bg-surface-container-lowest border border-outline-variant/40 rounded-xl pl-3.5 pr-10 py-2.5 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container appearance-none" id="voyage-select">
+<option selected="" value="VOY-2025-042">KM Nusantara Jaya • VOY-2025-042</option>
+<option value="VOY-2025-043">KM Bahari Sentosa • VOY-2025-043</option>
+<option value="VOY-2025-044">KM Samudera Timur • VOY-2025-044</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant">expand_more</span>
+</div>
+<div class="flex items-center justify-between pt-1 text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">route</span>
+<span class="font-body-sm text-body-sm text-on-surface">Makassar (MKS) → Surabaya (SUB)</span>
+</div>
+<span class="font-data-sm text-data-sm text-secondary">ETD 02:00</span>
+</div>
+</section>
+<!-- 4. Bilah kapasitas muatan -->
+<section class="glass-card rounded-xl border border-outline-variant/30 p-4 space-y-3.5">
+<div class="flex items-center justify-between">
+<h2 class="font-label-lg text-label-lg text-on-surface">Kapasitas Muatan Kapal</h2>
+<span class="font-data-sm text-data-sm text-primary">73.8% Terisi</span>
+</div>
+<!-- Berat (kg) -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Berat Muatan</span>
+<span class="font-data-md text-data-md text-on-surface">18.450 <span class="text-on-surface-variant">/ 25.000 kg</span></span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-lowest overflow-hidden border border-outline-variant/20">
+<div class="h-full rounded-full bg-gradient-to-r from-primary-container to-primary transition-all duration-300" style="width: 73.8%"></div>
+</div>
+</div>
+<!-- Volume (m3) -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Volume Ruang</span>
+<span class="font-data-md text-data-md text-on-surface">42,8 <span class="text-on-surface-variant">/ 60,0 m3</span></span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-lowest overflow-hidden border border-outline-variant/20">
+<div class="h-full rounded-full bg-gradient-to-r from-secondary-container to-secondary transition-all duration-300" style="width: 71.3%"></div>
+</div>
+</div>
+</section>
+<!-- 5. Tombol Pindai Tambah Resi -->
+<button class="w-full min-h-[48px] rounded-xl bg-gradient-to-r from-primary to-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2.5 shadow-lg active:scale-95 transition-all duration-150" id="scan-add-btn" type="button">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span>Pindai Tambah Resi</span>
+</button>
+<!-- 6. Daftar resi yang dimuat -->
+<section class="space-y-2.5">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-label-lg text-label-lg text-on-surface">Daftar Resi Dimuat</h2>
+<span class="font-data-sm text-data-sm text-on-surface-variant" id="resi-count-badge">3 Resi</span>
+</div>
+<div class="space-y-2.5" id="resi-list">
+<!-- Resi 1 -->
+<article class="glass-card rounded-xl border border-outline-variant/30 p-3.5 flex items-center justify-between min-h-[44px]">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-data-md text-data-md text-primary font-semibold">KML-MKS-08421</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Dimuat
+                </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">PT Sumber Makmur • 14 Koli</p>
+</div>
+<div class="text-right">
+<p class="font-data-md text-data-md text-on-surface">4.250 kg</p>
+<p class="font-data-sm text-data-sm text-on-surface-variant">9,6 m3</p>
+</div>
+</article>
+<!-- Resi 2 -->
+<article class="glass-card rounded-xl border border-outline-variant/30 p-3.5 flex items-center justify-between min-h-[44px]">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-data-md text-data-md text-primary font-semibold">KML-MKS-08419</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Dimuat
+                </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">CV Bahari Jaya • 28 Koli</p>
+</div>
+<div class="text-right">
+<p class="font-data-md text-data-md text-on-surface">8.100 kg</p>
+<p class="font-data-sm text-data-sm text-on-surface-variant">18,4 m3</p>
+</div>
+</article>
+<!-- Resi 3 -->
+<article class="glass-card rounded-xl border border-outline-variant/30 p-3.5 flex items-center justify-between min-h-[44px]">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-data-md text-data-md text-primary font-semibold">KML-MKS-08415</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Siap
+                </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">UD Berkah Abadi • 19 Koli</p>
+</div>
+<div class="text-right">
+<p class="font-data-md text-data-md text-on-surface">6.100 kg</p>
+<p class="font-data-sm text-data-sm text-on-surface-variant">14,8 m3</p>
+</div>
+</article>
+</div>
+</section>
+<!-- 7. Ringkasan Total Muatan -->
+<section class="glass-card rounded-xl border border-outline-variant/30 p-4 space-y-3">
+<h2 class="font-label-lg text-label-lg text-on-surface">Ringkasan Total Muatan</h2>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-lowest/70 rounded-lg p-3 border border-outline-variant/20">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Total Resi</p>
+<p class="font-data-lg text-data-lg text-on-surface mt-0.5" id="total-resi">3</p>
+</div>
+<div class="bg-surface-container-lowest/70 rounded-lg p-3 border border-outline-variant/20">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Total Koli</p>
+<p class="font-data-lg text-data-lg text-on-surface mt-0.5" id="total-koli">61</p>
+</div>
+<div class="bg-surface-container-lowest/70 rounded-lg p-3 border border-outline-variant/20">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Total Berat</p>
+<p class="font-data-lg text-data-lg text-primary mt-0.5" id="total-berat">18.450 kg</p>
+</div>
+<div class="bg-surface-container-lowest/70 rounded-lg p-3 border border-outline-variant/20">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Total Volume</p>
+<p class="font-data-lg text-data-lg text-secondary mt-0.5" id="total-volume">42,8 m3</p>
+</div>
+</div>
+</section>
+<!-- 8. Tombol 'Tutup muatan' -->
+<div class="pt-1 pb-4">
+<button class="w-full min-h-[48px] rounded-xl bg-surface-container-high border border-primary/40 text-primary font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-secondary-container hover:text-secondary-fixed active:scale-95 transition-all duration-150" id="close-manifest-btn" type="button">
+<span class="material-symbols-outlined">lock</span>
+<span>Tutup muatan</span>
+</button>
+</div>
+</main>
+<!-- 9. Menu bawah melayang (BottomNavBar) -->
+<nav aria-label="Navigasi Utama" class="fixed bottom-0 left-0 right-0 z-50 max-w-[390px] mx-auto bg-surface-container/85 dark:bg-surface-container/85 backdrop-blur-md floating rounded-xl mx-4 mb-4 shadow-lg dark:shadow-lg flex justify-around items-center px-2 py-2">
+<!-- Beranda -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 min-h-[44px] min-w-[44px] rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" href="#beranda">
+<span class="material-symbols-outlined text-[22px]">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Beranda</span>
+</a>
+<!-- Resi (Active) -->
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 min-h-[44px] min-w-[44px] active:scale-95 transition-all duration-150" href="#resi">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-label-sm text-label-sm font-semibold mt-0.5">Resi</span>
+</a>
+<!-- Pindai (Center Prominent) -->
+<a class="flex flex-col items-center justify-center -mt-5 bg-primary text-on-primary rounded-full p-3.5 min-h-[52px] min-w-[52px] shadow-lg ring-4 ring-surface-container-lowest active:scale-95 transition-all duration-150" href="#pindai">
+<span class="material-symbols-outlined text-[26px]">qr_code_scanner</span>
+</a>
+<!-- Kas -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 min-h-[44px] min-w-[44px] rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" href="#kas">
+<span class="material-symbols-outlined text-[22px]">payments</span>
+<span class="font-label-sm text-label-sm mt-0.5">Kas</span>
+</a>
+<!-- Pusat -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 min-h-[44px] min-w-[44px] rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" href="#pusat">
+<span class="material-symbols-outlined text-[22px]">hub</span>
+<span class="font-label-sm text-label-sm mt-0.5">Pusat</span>
+</a>
+</nav>
+<!-- Toast Notification -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden max-w-[350px] w-full px-4 py-3 rounded-xl glass-card border border-primary/40 shadow-lg flex items-center gap-3" id="toast">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<p class="font-body-sm text-body-sm text-on-surface" id="toast-msg"></p>
+</div>
+</div>
+<script>
+    const scanAddBtn = document.getElementById('scan-add-btn');
+    const closeManifestBtn = document.getElementById('close-manifest-btn');
+    const resiList = document.getElementById('resi-list');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-msg');
+
+    let resiCount = 3;
+    let totalKoli = 61;
+    let totalBerat = 18450;
+    let totalVolume = 42.8;
+
+    function showToast(message) {
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    scanAddBtn.addEventListener('click', () => {
+      resiCount += 1;
+      const newKoli = 12;
+      const newBerat = 1250;
+      const newVol = 3.2;
+
+      totalKoli += newKoli;
+      totalBerat += newBerat;
+      totalVolume = +(totalVolume + newVol).toFixed(1);
+
+      const newCode = `KML-MKS-084${21 + resiCount}`;
+      const card = document.createElement('article');
+      card.className = 'glass-card rounded-xl border border-outline-variant/30 p-3.5 flex items-center justify-between min-h-[44px]';
+      card.innerHTML = `
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="font-data-md text-data-md text-primary font-semibold">${newCode}</span>
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              Dimuat
+            </span>
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">PT Karya Mandiri • ${newKoli} Koli</p>
+        </div>
+        <div class="text-right">
+          <p class="font-data-md text-data-md text-on-surface">${newBerat.toLocaleString('id-ID')} kg</p>
+          <p class="font-data-sm text-data-sm text-on-surface-variant">${newVol.toString().replace('.', ',')} m3</p>
+        </div>
+      `;
+      resiList.prepend(card);
+
+      document.getElementById('resi-count-badge').textContent = `${resiCount} Resi`;
+      document.getElementById('total-resi').textContent = resiCount;
+      document.getElementById('total-koli').textContent = totalKoli;
+      document.getElementById('total-berat').textContent = `${totalBerat.toLocaleString('id-ID')} kg`;
+      document.getElementById('total-volume').textContent = `${totalVolume.toString().replace('.', ',')} m3`;
+
+      showToast(`Resi ${newCode} berhasil ditambahkan ke muatan.`);
+    });
+
+    closeManifestBtn.addEventListener('click', () => {
+      showToast('Muatan kapal curah berhasil ditutup & dikonfirmasi.');
+    });
+  </script>
+</body></html>

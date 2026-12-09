@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Buat resi baru - Kamil Logistik Express</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#ffa75c",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "surface-bright": "#273d39",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#005142",
+            "surface-container-highest": "#223934",
+            "outline": "#85948e",
+            "on-primary": "#00382d",
+            "on-primary-container": "#005545",
+            "surface-container": "#0c231f",
+            "on-tertiary-fixed": "#2f1500",
+            "primary-fixed": "#6afad7",
+            "outline-variant": "#3c4a45",
+            "surface": "#011713",
+            "surface-container-high": "#172e2a",
+            "inverse-surface": "#cee8e1",
+            "error": "#ffb4ab",
+            "on-tertiary-container": "#743c00",
+            "primary-fixed-dim": "#47ddbb",
+            "on-surface-variant": "#bbcac3",
+            "on-secondary-container": "#84c1b1",
+            "tertiary-fixed-dim": "#ffb77d",
+            "surface-tint": "#47ddbb",
+            "primary": "#5ceecb",
+            "on-primary-fixed": "#002019",
+            "error-container": "#93000a",
+            "secondary": "#95d3c3",
+            "inverse-primary": "#006b58",
+            "surface-dim": "#011713",
+            "on-secondary": "#00382e",
+            "on-tertiary": "#4d2600",
+            "surface-container-low": "#081f1b",
+            "surface-variant": "#223934",
+            "on-surface": "#cee8e1",
+            "on-error": "#690005",
+            "secondary-fixed-dim": "#95d3c3",
+            "on-background": "#cee8e1",
+            "surface-container-lowest": "#00110e",
+            "inverse-on-surface": "#1e3530",
+            "secondary-fixed": "#b0efde",
+            "on-secondary-fixed": "#00201a",
+            "background": "#011713",
+            "secondary-container": "#095044",
+            "tertiary": "#ffcda7",
+            "tertiary-fixed": "#ffdcc3",
+            "on-secondary-fixed-variant": "#095044",
+            "primary-container": "#36d1b0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.25rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "space-xl": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "data-lg": ["JetBrains Mono"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "data-md": ["JetBrains Mono"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "data-sm": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "data-lg": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "data-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "data-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(1, 23, 19, 0.45);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex justify-center antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Mobile Viewport Container (390px) -->
+<div class="w-full max-w-[390px] min-h-screen bg-surface relative flex flex-col shadow-2xl overflow-x-hidden">
+<!-- Ambient Nocturnal Teal Glow -->
+<div class="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[390px] h-72 bg-gradient-to-b from-secondary-container/30 to-transparent blur-2xl z-0"></div>
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container-low/80 backdrop-blur-md shadow-sm flex justify-between items-center px-4 py-2">
+<div class="flex items-center gap-2">
+<button aria-label="Kembali" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-on-surface hover:bg-surface-container-high active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">Buat resi baru</h1>
+</div>
+<button aria-label="Notifikasi" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Scrollable Form Content -->
+<main class="relative z-10 flex-1 px-4 pt-4 pb-44 space-y-4">
+<form class="space-y-4" id="resiForm">
+<!-- 1. Pengirim -->
+<section class="glass-card bg-surface-container/80 backdrop-blur-md border border-outline-variant/40 rounded-xl p-4 space-y-3">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-secondary-container text-primary font-data-sm text-data-sm flex items-center justify-center">1</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">1 Pengirim</h2>
+</div>
+<div class="space-y-3">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="senderName">Nama pengirim</label>
+<input class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl px-3.5 text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md transition-colors" id="senderName" placeholder="Contoh: Budi Santoso" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="senderPhone">Nomor telepon</label>
+<input class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl px-3.5 text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-data-md text-data-md transition-colors" id="senderPhone" placeholder="0812-3456-7890" type="tel"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="senderAddress">Alamat asal</label>
+<textarea class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl px-3.5 py-2.5 text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md transition-colors resize-none" id="senderAddress" placeholder="Jl. Raya Logistik No. 12, Jakarta Timur" rows="2"></textarea>
+</div>
+</div>
+</section>
+<!-- 2. Penerima -->
+<section class="glass-card bg-surface-container/80 backdrop-blur-md border border-outline-variant/40 rounded-xl p-4 space-y-3">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-secondary-container text-primary font-data-sm text-data-sm flex items-center justify-center">2</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">2 Penerima</h2>
+</div>
+<div class="space-y-3">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="receiverName">Nama penerima</label>
+<input class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl px-3.5 text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md transition-colors" id="receiverName" placeholder="Contoh: Siti Aminah" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="receiverPhone">Nomor telepon</label>
+<input class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl px-3.5 text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-data-md text-data-md transition-colors" id="receiverPhone" placeholder="0813-9876-5432" type="tel"/>
+</div>
+<div class="grid grid-cols-1 gap-3">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="provinsi">Provinsi</label>
+<select class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl px-3 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md" id="provinsi">
+<option value="">Pilih Provinsi</option>
+<option selected="" value="jabar">Jawa Barat</option>
+<option value="jateng">Jawa Tengah</option>
+<option value="jatim">Jawa Timur</option>
+<option value="dki">DKI Jakarta</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="kota">Kota / Kab.</label>
+<select class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl px-3 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md" id="kota">
+<option value="">Pilih Kota</option>
+<option selected="" value="bandung">Kota Bandung</option>
+<option value="bekasi">Kota Bekasi</option>
+<option value="bogor">Kota Bogor</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="kecamatan">Kecamatan</label>
+<select class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl px-3 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md" id="kecamatan">
+<option value="">Pilih Kec.</option>
+<option selected="" value="coblong">Coblong</option>
+<option value="cicendo">Cicendo</option>
+<option value="sukajadi">Sukajadi</option>
+</select>
+</div>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="receiverAddress">Alamat lengkap</label>
+<textarea class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl px-3.5 py-2.5 text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md transition-colors resize-none" id="receiverAddress" placeholder="Jl. Dago Pakar No. 88, RT 02/RW 05" rows="2"></textarea>
+</div>
+</div>
+</section>
+<!-- 3. Barang -->
+<section class="glass-card bg-surface-container/80 backdrop-blur-md border border-outline-variant/40 rounded-xl p-4 space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-secondary-container text-primary font-data-sm text-data-sm flex items-center justify-center">3</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">3 Barang</h2>
+</div>
+<span class="font-data-sm text-data-sm text-secondary bg-secondary-container/60 px-2.5 py-0.5 rounded-full">1 Koli</span>
+</div>
+<div class="space-y-3" id="itemsContainer">
+<!-- Item Row 1 -->
+<div class="item-row bg-surface-container-low/70 border border-outline-variant/30 rounded-xl p-3 space-y-2.5">
+<div class="grid grid-cols-2 gap-2.5">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Jumlah (pcs)</label>
+<input class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl px-3 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-data-md text-data-md" min="1" type="number" value="1"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Berat (kg)</label>
+<div class="relative">
+<input class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl pl-3 pr-9 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-data-md text-data-md" min="0.1" step="0.1" type="number" value="2.5"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 font-data-sm text-data-sm text-on-surface-variant">kg</span>
+</div>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Ukuran P x L x T (cm)</label>
+<div class="grid grid-cols-3 gap-2">
+<div class="relative">
+<input class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl pl-2.5 pr-7 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-data-md text-data-md" min="1" placeholder="P" type="number" value="30"/>
+<span class="absolute right-2 top-1/2 -translate-y-1/2 font-data-sm text-data-sm text-outline">P</span>
+</div>
+<div class="relative">
+<input class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl pl-2.5 pr-7 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-data-md text-data-md" min="1" placeholder="L" type="number" value="20"/>
+<span class="absolute right-2 top-1/2 -translate-y-1/2 font-data-sm text-data-sm text-outline">L</span>
+</div>
+<div class="relative">
+<input class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl pl-2.5 pr-7 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-data-md text-data-md" min="1" placeholder="T" type="number" value="15"/>
+<span class="absolute right-2 top-1/2 -translate-y-1/2 font-data-sm text-data-sm text-outline">T</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full min-h-[44px] bg-surface-container-high/60 hover:bg-surface-container-high border border-outline-variant/50 rounded-xl flex items-center justify-center gap-2 text-primary font-label-lg text-label-lg active:scale-95 transition-all duration-150" id="addItemBtn" type="button">
+<span class="material-symbols-outlined">add</span>
+<span>+ Tambah barang</span>
+</button>
+</section>
+<!-- 4. Layanan dan harga -->
+<section class="glass-card bg-surface-container/80 backdrop-blur-md border border-outline-variant/40 rounded-xl p-4 space-y-3">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-secondary-container text-primary font-data-sm text-data-sm flex items-center justify-center">4</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">4 Layanan dan harga</h2>
+</div>
+<div class="space-y-3">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="serviceType">Layanan pengiriman</label>
+<select class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl px-3 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md" id="serviceType">
+<option selected="" value="reguler">Kamil Reguler (1-2 Hari)</option>
+<option value="kilat">Kamil Kilat (Besok Sampai)</option>
+<option value="kargo">Kamil Kargo (Ekonomis &gt;10kg)</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="basePrice">Harga ditentukan kasir (Rp)</label>
+<div class="relative">
+<span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-data-md text-data-md text-on-surface-variant">Rp</span>
+<input class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl pl-10 pr-3.5 text-right text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-data-md text-data-md" id="basePrice" min="0" step="500" type="number" value="45000"/>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5" for="extraFee">Biaya lain-lain (Rp)</label>
+<div class="relative">
+<span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-data-md text-data-md text-on-surface-variant">Rp</span>
+<input class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl pl-10 pr-3.5 text-right text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-data-md text-data-md" id="extraFee" min="0" step="500" type="number" value="5000"/>
+</div>
+</div>
+<div class="pt-2 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Total</span>
+<span class="font-data-lg text-data-lg text-primary tracking-tight" id="totalDisplay">Rp 50.000</span>
+</div>
+</div>
+</section>
+<!-- 5. Pembayaran -->
+<section class="glass-card bg-surface-container/80 backdrop-blur-md border border-outline-variant/40 rounded-xl p-4 space-y-3">
+<div class="flex items-center gap-2.5">
+<span class="w-6 h-6 rounded-full bg-secondary-container text-primary font-data-sm text-data-sm flex items-center justify-center">5</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">5 Pembayaran</h2>
+</div>
+<div class="space-y-3">
+<div>
+<span class="block font-label-sm text-label-sm text-on-surface-variant mb-1.5">Metode pembayaran</span>
+<div aria-label="Metode pembayaran" class="grid grid-cols-2 gap-2.5" role="radiogroup">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="paymentMethod" type="radio" value="Transfer"/>
+<div class="min-h-[44px] rounded-xl border border-outline-variant/50 bg-surface-container-lowest/80 peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary flex items-center justify-center gap-2 font-label-lg text-label-lg text-on-surface-variant transition-all">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+<span>Transfer</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="paymentMethod" type="radio" value="COD"/>
+<div class="min-h-[44px] rounded-xl border border-outline-variant/50 bg-surface-container-lowest/80 peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary flex items-center justify-center gap-2 font-label-lg text-label-lg text-on-surface-variant transition-all">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>COD</span>
+</div>
+</label>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="salesSelect">Marketing / Sales</label>
+<span class="font-body-sm text-body-sm text-outline">Opsional / boleh kosong</span>
+</div>
+<select class="w-full min-h-[44px] bg-surface-container-lowest/90 border border-outline-variant/50 rounded-xl px-3 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md" id="salesSelect">
+<option value="">-- Tanpa Marketing / Sales --</option>
+<option value="andi">Andi Wijaya (Sales Timur)</option>
+<option value="rina">Rina Kusuma (Sales Barat)</option>
+<option value="dedi">Dedi Pratama (Corporate)</option>
+</select>
+</div>
+</div>
+</section>
+</form>
+</main>
+<!-- Sticky Bottom Action Bar (Above Floating BottomNavBar) -->
+<div class="fixed bottom-[84px] left-1/2 -translate-x-1/2 w-full max-w-[390px] px-4 z-40 pointer-events-none">
+<button class="pointer-events-auto w-full min-h-[44px] bg-gradient-to-r from-primary to-primary-container text-on-primary font-label-lg text-label-lg rounded-xl shadow-lg flex items-center justify-center gap-2 active:scale-95 transition-all duration-150" form="resiForm" type="submit">
+<span class="material-symbols-outlined">receipt_long</span>
+<span>Buat resi</span>
+</button>
+</div>
+<!-- Floating BottomNavBar -->
+<nav aria-label="Navigasi Utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-50 px-4 pb-4 pointer-events-none">
+<div class="pointer-events-auto bg-surface-container/85 backdrop-blur-md rounded-xl shadow-lg flex justify-around items-center px-2 py-2 glass-card">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 min-h-[44px] min-w-[44px] rounded-xl hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Beranda</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1.5 min-h-[44px] min-w-[44px] active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-label-sm text-label-sm mt-0.5">Resi</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary px-3 py-1.5 min-h-[44px] min-w-[44px] rounded-xl hover:bg-surface-container-high active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="font-label-sm text-label-sm mt-0.5">Pindai</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 min-h-[44px] min-w-[44px] rounded-xl hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-sm text-label-sm mt-0.5">Kas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 min-h-[44px] min-w-[44px] rounded-xl hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span class="font-label-sm text-label-sm mt-0.5">Pusat</span>
+</a>
+</div>
+</nav>
+</div>
+<script>
+    const basePriceInput = document.getElementById('basePrice');
+    const extraFeeInput = document.getElementById('extraFee');
+    const totalDisplay = document.getElementById('totalDisplay');
+    const addItemBtn = document.getElementById('addItemBtn');
+    const itemsContainer = document.getElementById('itemsContainer');
+
+    function updateTotal() {
+      const base = parseInt(basePriceInput.value, 10) || 0;
+      const extra = parseInt(extraFeeInput.value, 10) || 0;
+      const total = base + extra;
+      totalDisplay.textContent = 'Rp ' + total.toLocaleString('id-ID');
+    }
+
+    basePriceInput.addEventListener('input', updateTotal);
+    extraFeeInput.addEventListener('input', updateTotal);
+
+    addItemBtn.addEventListener('click', () => {
+      const template = itemsContainer.querySelector('.item-row').cloneNode(true);
+      template.querySelectorAll('input').forEach(input => {
+        if (input.type === 'number') input.value = '';
+      });
+      itemsContainer.appendChild(template);
+    });
+  </script>
+</body></html>
