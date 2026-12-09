@@ -15,7 +15,7 @@ export async function tempatkanResi(fd: FormData) {
   if (ids.length === 0) kembali("e", "Pilih minimal satu resi.");
   const { data, error } = await staffRpc<{ jumlah: number }>("gudang_tempatkan", { p_ids: ids, p_gudang: gudang });
   if (error) kembali("e", error);
-  kembali("ok", `${data?.jumlah ?? ids.length} resi ditempatkan. Lanjut ke QC tujuan.`);
+  kembali("ok", `${data?.jumlah ?? ids.length} resi ditempatkan. Lanjut periksa di tab QC tujuan.`, "qc");
 }
 
 /** Simpan hasil QC tujuan satu resi. */

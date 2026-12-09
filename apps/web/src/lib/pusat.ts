@@ -103,13 +103,13 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
     case "FINANCE_CABANG": return { judul: "Pusat Keuangan Cabang", sapa: "Pembayaran barang di cabang tujuan dan tutup kas.", grup: [
       G("uang", "", "Uang cabang", "Validasi pembayaran dan tutup kas.", "cash", [BAYARTUJ, KAS, { href: "/app/marketing/laporan", icon: "users", t: "Laporan marketing", d: "Resi cabang Anda per marketing, lengkap dengan omzet." }]), AKUN] };
     case "DEPO": return { judul: "Pusat Depo", sapa: "Validasi fisik barang di kontainer, manifest, dan depo. Resi dibuat Kasir.", grup: [
-      G("lain", "Lainnya", "Alat bantu depo", "Timbang dan cari resi. Kendala dilaporkan dari kartu resi.", "grid", [TIMBANG, CARI]), AKUN] };
+      G("lain", "Lainnya", "Alat bantu depo", "Timbang dan cari resi. Kendala dilaporkan dari kartu resi.", "grid", [GUDANG, TIMBANG, CARI]), AKUN] };
     case "DISPATCHER": return { judul: "Pusat Dispatcher", sapa: "Koordinasi kurir dan jemputan.", grup: [AKUN] };
     case "HUB_MANAGER": return { judul: "Pusat Gudang", sapa: "Muatan, masalah, dan pelanggan cabang Anda.", grup: [
       G("gudang", "Gudang", "Muatan dan barang", "Penimbangan, sortir, dan pencarian.", "layers", [TIMBANG, GUDANG, SORTIR, CARI]),
       G("masalah", "Masalah", "Masalah dan pelanggan", "Yang perlu ditindaklanjuti hari ini.", "alert", [KENDALA, TERLAMBAT, DIHUBUNGI, JEMPUT]), AKUN] };
     case "WAREHOUSE": return { judul: "Pusat Gudang", sapa: "Kerja harian petugas gudang.", grup: [
-      G("gudang", "Gudang", "Kerja gudang", "Sortir dan pencarian barang.", "box", [SORTIR, CARI]),
+      G("gudang", "Gudang", "Kerja gudang", "Sortir dan pencarian barang.", "box", [GUDANG, SORTIR, CARI]),
       G("masalah", "Masalah", "Masalah dan pelanggan", "Laporkan dan pantau.", "alert", [KENDALA, TERLAMBAT, DIHUBUNGI]), AKUN] };
     case "DRIVER": return { judul: "Pusat Kurir", sapa: "Tugas jemput dan antar Anda.", grup: [
       G("lain", "Lainnya", "Setoran", "Setoran COD dari penerima. Kendala dilaporkan dari kartu resi.", "grid", [CODM]), AKUN] };
