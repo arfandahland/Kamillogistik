@@ -2232,6 +2232,10 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("AY4 Tab Terusan tampil di Gudang (armada sendiri atau mitra)", /Terusan \(\d+\)/.test(tg) && /Tidak ada barang TRANSIT|Cara meneruskan/.test(tg), tg.slice(0, 120));
     const bk = await gy.page.evaluate(async () => { const fd = new FormData(); fd.append("id", "not-a-uuid"); fd.append("kode", "X"); const r = await fetch("/api/bongkar", { method: "POST", body: fd }); return r.status; });
     ok("AY5 penerima antrean offline bongkar menolak data tidak valid (400)", bk === 400, String(bk));
+    const fn = await login(browser, "finance@uji.id", PASS, { width: 390, height: 844 });
+    const pf = await fn.page.evaluate(async () => { const r = await fetch("/api/prioritas", { cache: "no-store" }); return { s: r.status, j: await r.json() }; });
+    ok("AY6 API prioritas menjawab untuk Finance (peringatan tempo)", pf.s === 200 && Array.isArray(pf.j.items), JSON.stringify(pf).slice(0, 160));
+    await fn.ctx.close();
     await gy.ctx.close();
   } catch (e) { ok("AY pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 

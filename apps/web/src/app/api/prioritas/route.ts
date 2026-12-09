@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { staffRpc } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
-type Item = { id: string; jenis: "BYPASS_PIC" | "TERTINGGAL"; pesan: string; at: string; shipmentId: string | null };
+type Item = { id: string; jenis: "BYPASS_PIC" | "TERTINGGAL" | "TEMPO_HABIS" | "TEMPO_DEKAT"; pesan: string; at: string; shipmentId: string | null };
 
 /** Peringatan prioritas cabang saya (bypass PIC untuk Kasir, barang tertinggal untuk Kasir dan Kepala gudang). Satu panggilan ringan; peran lain mendapat daftar kosong. */
 export async function GET() {

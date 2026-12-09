@@ -2,8 +2,10 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-type Item = { id: string; jenis: "BYPASS_PIC" | "TERTINGGAL"; pesan: string; at: string; shipmentId: string | null };
+type Item = { id: string; jenis: "BYPASS_PIC" | "TERTINGGAL" | "TEMPO_HABIS" | "TEMPO_DEKAT"; pesan: string; at: string; shipmentId: string | null };
 const JEDA = 30_000;
+const HREF: Record<Item["jenis"], string> = { BYPASS_PIC: "/app/dari-depo", TERTINGGAL: "/app/kendala", TEMPO_HABIS: "/app/tagihan", TEMPO_DEKAT: "/app/tagihan" };
+const JUDUL: Record<Item["jenis"], string> = { BYPASS_PIC: "Prioritas dari PIC", TERTINGGAL: "Barang tertinggal", TEMPO_HABIS: "Tempo habis", TEMPO_DEKAT: "Tempo segera habis" };
 
 /** Banner peringatan prioritas: memeriksa tiap 30 detik hanya saat tab terlihat dan perangkat online, jadi ringan dan tidak mengganggu antrean offline. */
 export default function PrioritasBanner({ aktif }: { aktif: boolean }) {
@@ -33,8 +35,8 @@ export default function PrioritasBanner({ aktif }: { aktif: boolean }) {
   return (
     <div className="prioritas" role="alert" aria-live="assertive">
       {items.slice(0, 3).map((i) => (
-        <Link key={i.id} className={`prioritas-baris ${i.jenis === "TERTINGGAL" ? "bad" : "wait"}`} href={i.jenis === "TERTINGGAL" ? "/app/kendala" : "/app/dari-depo"}>
-          <b>{i.jenis === "TERTINGGAL" ? "Barang tertinggal" : "Prioritas dari PIC"}</b><span>{i.pesan}</span>
+        <Link key={i.id} className={`prioritas-baris ${i.jenis === "TERTINGGAL" || i.jenis === "TEMPO_HABIS" ? "bad" : "wait"}`} href={HREF[i.jenis]}>
+          <b>{JUDUL[i.jenis]}</b><span>{i.pesan}</span>
         </Link>
       ))}
       {items.length > 3 && <small>+{items.length - 3} peringatan lain</small>}

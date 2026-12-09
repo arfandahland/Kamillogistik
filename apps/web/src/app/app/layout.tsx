@@ -17,5 +17,5 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </div></main>
     );
   }
-  return <StaffShell me={me.data} pending={(pend.data ?? []).length}><PrioritasBanner aktif={["MITRA_POS", "HUB_MANAGER"].includes(me.data.role)} />{children}<AntreanOffline /></StaffShell>;
+  return <StaffShell me={me.data} pending={(pend.data ?? []).length}><PrioritasBanner aktif={["MITRA_POS", "HUB_MANAGER", "FINANCE", "OWNER", "SUPER_ADMIN"].includes(me.data.role)} />{children}<AntreanOffline /></StaffShell>;
 }
