@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/baru/page.tsx": {
-    "mtime": 1796742843.4880848,
-    "seen": 1796743213.9922805,
-    "ast_hash": "9e46bfae2dc92b357526e7834e2ff5ea",
+    "mtime": 1796793687.5814776,
+    "seen": 1796793698.078548,
+    "ast_hash": "44623d11219e36e5de3788c28764a3ee",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/cari/page.tsx": {
@@ -10581,6 +10581,36 @@
     "mtime": 1796789243.1878388,
     "seen": 1796790973.8120732,
     "ast_hash": "f6b151acb3e4cd3a61c0b37e5a18cf45",
+    "semantic_hash": ""
+  },
+  "_stitch_export/kasir-beranda-desktop/screen.html": {
+    "mtime": 1796791554.5670125,
+    "seen": 1796793698.0791752,
+    "ast_hash": "0e56174ac1d0bc717fa1a136060df9b9",
+    "semantic_hash": ""
+  },
+  "_stitch_export/kasir-beranda-v3/screen.html": {
+    "mtime": 1796791492.4086585,
+    "seen": 1796793698.0791783,
+    "ast_hash": "1238e564a1eb3f0e3debd9d1b2cf8996",
+    "semantic_hash": ""
+  },
+  "_stitch_export/kasir-beranda-desktop/screen.png": {
+    "mtime": 1796791554.1491947,
+    "seen": 1796793698.079222,
+    "ast_hash": "8f2ce3f176d667e48b383a493dc7ecce",
+    "semantic_hash": ""
+  },
+  "_stitch_export/kasir-beranda-v3/screen.png": {
+    "mtime": 1796791492.0240283,
+    "seen": 1796793698.079224,
+    "ast_hash": "09a753fd5130f08edae99c5be421f737",
+    "semantic_hash": ""
+  },
+  "_stitch_export/kasir-resi-baru-a/screen.png": {
+    "mtime": 1796793662.716538,
+    "seen": 1796793698.079227,
+    "ast_hash": "7256e16e12d10d6176b97e63878977f1",
     "semantic_hash": ""
   },
   "package-lock.json": {
