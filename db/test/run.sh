@@ -51,6 +51,7 @@ psql_run "-d $DB" < test/jemput_klaim.sql
 psql_run "-d $DB" < test/hub.sql
 psql_run "-d $DB" < test/gudang_penempatan.sql
 psql_run "-d $DB" < test/kasir_timbang_eta_tertinggal.sql
+psql_run "-d $DB" < test/penempatan_otomatis.sql
 psql_run "-d $DB" < test/per_peran.sql
 psql_run "-d $DB" < test/kendala_transit.sql
 psql_run "-d $DB" < test/hr_kepegawaian.sql
