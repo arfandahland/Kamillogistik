@@ -2190,6 +2190,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await f2b.locator("textarea[name=catatan]").fill("1 dus penyok di sudut");
     await Promise.all([g.waitForURL(/ok=/, { timeout: 60000 }), f2b.locator("button[type=submit]").click()]);
     ok("AX7 QC rusak dengan catatan tersimpan", /Hasil QC tersimpan/.test(await g.locator(".ok").first().innerText()));
+    await g.goto(`${BASE}/app/gudang?tab=qc`, { waitUntil: "networkidle" });
     const f1 = g.locator("form", { has: g.locator("text=KML-GX-0001") }).first();
     await Promise.all([g.waitForURL(/ok=/, { timeout: 60000 }), f1.locator("button[type=submit]").click()]);
     ok("AX8 QC lolos tersimpan dan antrean QC kosong", /Hasil QC tersimpan/.test(await g.locator(".ok").first().innerText()) && !/KML-GX-0001|KML-GX-0002/.test((await text(g)).split("Hasil QC tersimpan")[1] ?? ""));
