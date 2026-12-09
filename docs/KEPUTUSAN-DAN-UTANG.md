@@ -91,3 +91,6 @@ Hasil Stitch (`_stitch_export/`) hanya acuan tata letak dan komponen yang lebih 
 - Migrasi 116 (`warehouses`, `shipments.warehouse_id`, `shipments.placement_status`; seed Jakarta 1 gudang, Makassar Gudang 1 dan 2). BELUM dipasang ke produksi; pasang sebelum kode yang memakainya.
 - Utilitas siap pakai tanpa logika bisnis: antrean offline IndexedDB (`lib/offline/queue.ts`, `kompres.ts`, foto maks 400 KB), kerangka PDF (`lib/pdf/dokumen.ts`: invoice corporate, berita acara tertinggal, surat jalan cadangan), hook realtime (`hooks/useRealtimeNotif.ts`).
 - Utang: tabel notifikasi dalam aplikasi belum ada (`notifications` = antrean WhatsApp); RPC penempatan, QC resi (sementara pakai `shipment_inspections`), serah terima mitra (`forwarding_handovers`), dan pemasangan antrean offline ke halaman driver/PIC belum dikerjakan.
+
+## PIC Pelabuhan = Admin Depo (keputusan pemilik, 9 Des 2026)
+Tidak ada peran PIC Pelabuhan tersendiri. PIC Pelabuhan adalah Admin Depo (peran `DEPO`), satu akun per orang. Pembeda tanggung jawab lewat `depo_jenis`: CURAH (kapal curah) dan KONTAINER (kapal kargo kontainer), masing-masing punya admin sendiri. Bypass (`pic_bypass`) dan Bongkar Tag Lokal/Transit dibuat untuk peran DEPO, tanpa peran baru dan tanpa migrasi peran.
