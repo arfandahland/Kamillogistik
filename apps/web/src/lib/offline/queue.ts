@@ -22,6 +22,7 @@ export async function tambahAntrean(i: Omit<ItemAntrean, "id" | "dibuat" | "perc
   return (await db()).add("antrean", { ...i, dibuat: Date.now(), percobaan: 0 });
 }
 export async function jumlahAntrean(): Promise<number> { return (await db()).count("antrean"); }
+export async function jumlahAntreanJenis(j: JenisAntrean): Promise<number> { return (await (await db()).getAll("antrean")).filter((x) => x.jenis === j).length; }
 
 /** Kirim semua item; yang gagal (jaringan) tetap di antrean. Server error 4xx dibuang setelah 5 percobaan. */
 export async function sinkronkan(): Promise<{ terkirim: number; sisa: number }> {
