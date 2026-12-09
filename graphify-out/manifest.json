@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1796822082.4793,
-    "seen": 1796822111.318978,
-    "ast_hash": "8e5f49e0f2e472f045388540fecd5139",
+    "mtime": 1796823236.8717136,
+    "seen": 1796823273.690235,
+    "ast_hash": "8bb38d117b0bcf42e1ffcbcf5a5cd97b",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
