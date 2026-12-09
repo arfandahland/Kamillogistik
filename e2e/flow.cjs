@@ -2230,6 +2230,8 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await gy.page.goto(`${BASE}/app/gudang?tab=terusan`, { waitUntil: "networkidle" });
     const tg = await gy.page.locator("main").innerText();
     ok("AY4 Tab Terusan tampil di Gudang (armada sendiri atau mitra)", /Terusan \(\d+\)/.test(tg) && /Tidak ada barang TRANSIT|Cara meneruskan/.test(tg), tg.slice(0, 120));
+    const bk = await gy.page.evaluate(async () => { const fd = new FormData(); fd.append("id", "not-a-uuid"); fd.append("kode", "X"); const r = await fetch("/api/bongkar", { method: "POST", body: fd }); return r.status; });
+    ok("AY5 penerima antrean offline bongkar menolak data tidak valid (400)", bk === 400, String(bk));
     await gy.ctx.close();
   } catch (e) { ok("AY pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 

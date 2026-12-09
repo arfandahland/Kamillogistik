@@ -5,6 +5,7 @@ import Pemindai from "./PemindaiLoader";
 import Icon from "./Icon";
 import ArahBadge from "./ui/ArahBadge";
 import { pindaiManifest } from "@/app/app/manifest/actions";
+import { tambahAntrean } from "@/lib/offline/queue";
 
 type Hasil = Awaited<ReturnType<typeof pindaiManifest>>;
 
@@ -17,7 +18,18 @@ export default function ManifestPindai({ id, mode }: { id: string; mode: "tambah
   const [sukses, setSukses] = useState<Hasil | null>(null);
   const [pending, start] = useTransition();
   const kirim = async (k: string) => {
-    const h = await pindaiManifest(id, mode, k);
+    let h: Hasil;
+    try {
+      if (mode === "bongkar" && typeof navigator !== "undefined" && !navigator.onLine) throw new Error("offline");
+      h = await pindaiManifest(id, mode, k);
+    } catch {
+      if (mode !== "bongkar") { h = { ok: false, pesan: "Tidak ada sinyal. Coba lagi saat online." }; }
+      else {
+        await tambahAntrean({ jenis: "scan_bongkar", url: "/api/bongkar", fields: { id, kode: k } });
+        window.dispatchEvent(new Event("kamil-antrean"));
+        h = { ok: true, pesan: `${k} tersimpan di HP, terkirim otomatis saat ada sinyal.` };
+      }
+    }
     setLog((l) => [h, ...l].slice(0, 4));
     if (h.ok) { router.refresh(); if (mode === "bongkar" && h.arah) { setSukses(h); setTimeout(() => setSukses((x) => (x === h ? null : x)), 1600); } }
     return h;
