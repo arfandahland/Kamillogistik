@@ -10613,6 +10613,18 @@
     "ast_hash": "7256e16e12d10d6176b97e63878977f1",
     "semantic_hash": ""
   },
+  "AGENTS.md": {
+    "mtime": 1796794267.4239085,
+    "seen": 1796794271.7064238,
+    "ast_hash": "61c25b0238203097079cb4de9b1c2b56",
+    "semantic_hash": ""
+  },
+  "docs/KOLABORASI-ANTIGRAVITY.md": {
+    "mtime": 1796794267.4226694,
+    "seen": 1796794271.7064462,
+    "ast_hash": "4ffc9839835efa2377db25be75467693",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
     "mtime": 1794983214.1951408,
     "seen": 1795104170.4405415,
