@@ -1,0 +1,17 @@
+/**
+ * Menu bawah baku per peran (satu fungsi per tombol, maksimal 7). "Pindai" selalu di tengah.
+ * Sumber kebenaran tampilan sebenarnya tetap StaffShell; daftar ini dipakai AppShell sebagai pedoman dan uji.
+ * Peran yang belum tercantum memakai menu dari StaffShell.
+ */
+export const ROLE_MENUS: Record<string, string[]> = {
+  MITRA_POS: ["Beranda", "Resi", "Pindai", "Kas", "Pusat"],
+  HUB_MANAGER: ["Beranda", "Timbang", "Pindai", "Sortir", "Pusat"],
+  DEPO_CURAH: ["Beranda", "Masuk", "Pindai", "Muat", "Pusat"],
+  DEPO_KONTAINER: ["Beranda", "Masuk", "Pindai", "Muat", "Pusat"],
+  DRIVER: ["Beranda", "Tugas", "Pindai", "COD", "Akun"],
+  FINANCE: ["Beranda", "Tagihan", "Keuangan", "Laporan", "Pusat"],
+  CS_SALES: ["Beranda", "Cari", "Jemput", "Klaim", "Terlambat", "Pusat"],
+  MARKETING: ["Penjualan", "Akun"],
+  OWNER: ["Beranda", "Pantauan", "Keputusan", "Keuangan", "Pusat"],
+  KEPALA_CABANG: ["Beranda", "Arus", "Kendala", "Marketing", "Pusat"],
+};

@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "e2e/flow.cjs": {
-    "mtime": 1796743046.6096957,
-    "seen": 1796743214.001672,
-    "ast_hash": "d5088fa0775facf2a76cbbc8790923b9",
+    "mtime": 1796788641.5540023,
+    "seen": 1796788718.430377,
+    "ast_hash": "f3ae301d356873de87ed18bd15d445f5",
     "semantic_hash": ""
   },
   "e2e/kamera.cjs": {
@@ -10413,6 +10413,54 @@
     "mtime": 1796784733.7094572,
     "seen": 1796784745.5364504,
     "ast_hash": "7aed8f17f8b232da056ac93a80958475",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/ui/ActionAlertBanner.tsx": {
+    "mtime": 1796788683.986194,
+    "seen": 1796788722.0994291,
+    "ast_hash": "d0e02f686247787baeeb7d095409e619",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/ui/AppShell.tsx": {
+    "mtime": 1796788683.9913025,
+    "seen": 1796788722.0994315,
+    "ast_hash": "43ec1ebbc12344c0019d66bbd7216694",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/ui/BottomSheet.tsx": {
+    "mtime": 1796788683.9901826,
+    "seen": 1796788722.0994322,
+    "ast_hash": "a564509be34bf5fded4ec156c41f431f",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/ui/GlassCard.tsx": {
+    "mtime": 1796788683.9834185,
+    "seen": 1796788722.0994332,
+    "ast_hash": "ffb17bd4c9e5a323c68e768121ecae7f",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/ui/StandardList.tsx": {
+    "mtime": 1796788683.9884126,
+    "seen": 1796788722.0994341,
+    "ast_hash": "762252b749f40f5dce1c0faeb1bea4cb",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/ui/StatRow.tsx": {
+    "mtime": 1796788683.9873347,
+    "seen": 1796788722.099435,
+    "ast_hash": "5e38888980fb208c38247f5742768b43",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/ui/StatusPill.tsx": {
+    "mtime": 1796788683.9845448,
+    "seen": 1796788722.099436,
+    "ast_hash": "2a8f72ab924cf2a4c1a919ba9d04ec97",
+    "semantic_hash": ""
+  },
+  "apps/web/src/lib/roleMenus.ts": {
+    "mtime": 1796788683.9823458,
+    "seen": 1796788722.0994647,
+    "ast_hash": "30c57583c10d5f35feba7aeaea6ce3d2",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -2595,3 +2595,45 @@ body:not(:has(.appshell)) .btn[disabled] svg, body:not(:has(.appshell)) .btn:dis
 
 /* Timbang: satu centang untuk semua barang sisa berukuran sama */
 .tbsama { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+
+/* ===== SISTEM UI BAKU (token dari arahan desain; komponen di src/components/ui) ===== */
+:root {
+  /* Mode terang website publik */
+  --pub-bg: #f2f9f7;
+  --pub-text: #0c2924;
+  --pub-teal: #1d8a76;
+  --pub-teal-dark: #0b4d42;
+  --pub-cta: #f28c28;
+}
+.theme-kamil-night, body:has(.appshell) {
+  /* Tema Malam Kamil (/app) */
+  --bg-gradient: linear-gradient(160deg, #0d5246 0%, #062c26 60%, #031a16 100%);
+  --glass-bg: rgba(11, 43, 37, 0.72);
+  --glass-border: rgba(190, 245, 232, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.06);
+  --text-main: #eafaf6;
+  --text-muted: #9bc4bb;
+  --accent-aqua: #36d1b0;
+  --btn-primary: linear-gradient(135deg, #34e0ba 0%, #1aa88c 100%);
+  --alert-orange: #f28c28;
+  --alert-yellow: #ffd23f;
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+/* Angka penting (resi, kg, rupiah, tanggal) selalu rata dan mudah dibandingkan */
+.tabular-angka { font-family: 'JetBrains Mono', var(--mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; font-size: 16px; }
+/* Area sentuh minimal 44 px untuk tombol dan input */
+.tap44 { min-height: 44px; }
+.ui-glass { background: linear-gradient(160deg, var(--glass-highlight), transparent), var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 20px; padding: 16px; color: var(--text-main); box-shadow: var(--glass-shadow); backdrop-filter: blur(14px); }
+.ui-glass.pad0 { padding: 0; }
+.ui-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 2px 12px; border-radius: 99px; font-size: 13px; font-weight: 800; border: 1px solid currentColor; white-space: nowrap; }
+.ui-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.ui-pill.ok { color: var(--st-ok); background: rgba(52, 211, 153, .14); } .ui-pill.go { color: var(--st-go); background: rgba(34, 211, 238, .14); }
+.ui-pill.wait { color: var(--st-wait); background: rgba(251, 191, 36, .14); } .ui-pill.bad { color: var(--st-bad); background: rgba(251, 113, 133, .14); }
+.ui-alert { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--alert-orange); background: rgba(242, 140, 40, .14); color: var(--alert-yellow); text-decoration: none; min-height: 44px; }
+.ui-alert.info { border-color: var(--accent-aqua); background: rgba(54, 209, 176, .12); color: var(--text-main); }
+.ui-alert b { color: var(--text-main); } .ui-alert small { color: var(--text-muted); display: block; }
+.ui-sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
+.ui-sheet > .back { position: absolute; inset: 0; background: rgba(3, 26, 22, .6); border: 0; }
+.ui-sheet > .box { position: relative; width: min(100%, 560px); max-height: 88dvh; overflow: auto; border-radius: 24px 24px 0 0; padding: 12px 16px calc(20px + env(safe-area-inset-bottom)); }
+.ui-sheet .grip { display: block; width: 44px; height: 5px; border-radius: 9px; background: var(--glass-border); margin: 0 auto 10px; }
+@media (min-width: 768px) { .ui-sheet { align-items: center; } .ui-sheet > .box { border-radius: 24px; } }
