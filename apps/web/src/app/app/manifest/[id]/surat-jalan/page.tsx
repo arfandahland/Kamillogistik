@@ -27,6 +27,16 @@ export default async function SuratJalan({ params }: { params: Promise<{ id: str
     <main className="wrap section stack">
       <BackLink href={`/app/manifest/${id}`} ke="manifest" />
       <div className="noprint resiact"><PrintButton label={m.mode === "UDARA" ? "Cetak SMU" : "Cetak surat jalan"} /><a className="btn wabtn" href={waLink(`${judul}\n${m.code}\n${m.origin.city} → ${m.dest.city}\n${m.totals.resi} resi, ${m.totals.items} barang, ${Number(m.totals.kg).toLocaleString("id-ID")} kg${m.container ? `\n${m.mode === "UDARA" ? "AWB" : m.mode === "DARAT" ? "Plat truk" : "Kontainer"}: ${m.container}` : ""}${md.smu ? `\nSMU: ${md.smu}` : ""}${md.sopir ? `\nSopir: ${md.sopir}` : ""}${m.seal ? `\nSegel: ${m.seal}` : ""}`).replace("https://wa.me/" + BRAND.whatsappNumber, "https://wa.me/")} target="_blank" rel="noopener noreferrer">Kirim lewat WhatsApp</a></div>
+      <section className="card stack noprint" aria-label="Surat jalan digital" style={{ alignItems: "center", textAlign: "center" }}>
+        <b>Surat jalan digital</b>
+        {m.sjTujuan && <span className="pill">Serahkan ke {m.sjTujuan === "CURAH" ? "PIC Curah" : "PIC Kontainer"}</span>}
+        <div style={{ background: "#fff", padding: 10, borderRadius: 12, width: "min(260px, 70vw)" }} dangerouslySetInnerHTML={{ __html: qrSvg(m.code).replace("<svg ", '<svg style="width:100%;height:auto" ') }} />
+        <b style={{ fontFamily: "var(--mono)", wordBreak: "break-all" }}>{m.code}</b>
+        <div className="small">{m.origin.city} → {m.dest.city} · {m.totals.resi} resi · {m.totals.items} barang</div>
+        <div className="small">{m.container ? `Kontainer ${m.container}` : "Curah"} · Segel {m.seal ?? "-"}{m.voyage ? ` · Voyage ${m.voyage}` : ""}</div>
+        <div className="small">Perkiraan tiba {m.eta ? tanggalWaktu(m.eta) : "-"}</div>
+        <p className="small" style={{ margin: 0 }}>Tunjukkan layar ini ke petugas. Petugas memindai QR untuk membuka manifest.</p>
+      </section>
       <article className="docprint">
         {m.sjTujuan && <p style={{ margin: "0 0 8px", fontWeight: 700 }}>Diserahkan ke: {m.sjTujuan === "CURAH" ? "PIC Curah" : "PIC Kontainer"} (gudang pengirim)</p>}
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "start" }}>

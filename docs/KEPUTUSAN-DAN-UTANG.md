@@ -94,3 +94,14 @@ Hasil Stitch (`_stitch_export/`) hanya acuan tata letak dan komponen yang lebih 
 
 ## PIC Pelabuhan = Admin Depo (keputusan pemilik, 9 Des 2026)
 Tidak ada peran PIC Pelabuhan tersendiri. PIC Pelabuhan adalah Admin Depo (peran `DEPO`), satu akun per orang. Pembeda tanggung jawab lewat `depo_jenis`: CURAH (kapal curah) dan KONTAINER (kapal kargo kontainer), masing-masing punya admin sendiri. Bypass (`pic_bypass`) dan Bongkar Tag Lokal/Transit dibuat untuk peran DEPO, tanpa peran baru dan tanpa migrasi peran.
+
+## Keputusan audit 11 poin (arahan pemilik, 9 Des 2026)
+- Berat barang tidak ada di form resi. Petugas gudang menyampaikan hasil timbang ke Kasir cabang pengirim, lalu Kasir melengkapi berat dan volume (migrasi 119: Kasir boleh `measure_*`). Depo memakai berat volume.
+- Staf Gudang dihentikan: akun baru tidak bisa dibuat (`PERAN_BARU`). Peran `WAREHOUSE` masih ada di DB dan uji untuk akun lama. UTANG: pindahkan atau nonaktifkan akun lama (tindakan pemilik), lalu hapus peran dari fungsi, menu, dan fixture e2e.
+- Flag Wajib TTD Disclaimer di POD bila asuransi ditolak atau packing kayu ditolak. Peringatan prioritas (bypass PIC, barang tertinggal) tampil sebagai banner untuk Kasir dan Kepala gudang.
+- Auto-ETA 5 sampai 10 hari saat manifest berangkat tanpa ETA. Barang tertinggal saat bongkar ditandai, diberi peringatan ke cabang asal, dan dijadwal ulang oleh Kasir.
+- Terusan: armada sendiri atau mitra ekspedisi (nama, resi mitra, foto serah terima wajib).
+- Migrasi 120: cabang dengan satu gudang aktif menempatkan resi otomatis saat tiba; cabang dua gudang menunggu pilihan Kepala gudang.
+- Surat jalan digital (QR besar, tujuan PIC Curah atau Kontainer) tampil di HP pada halaman surat jalan.
+- Migrasi 117 sampai 120 BELUM dipasang ke produksi (menunggu persetujuan pemilik).
+- Utang: antrean offline untuk pindai bongkar dan bypass; peringatan saat tempo habis (hitung mundur sudah ada di Finance).
