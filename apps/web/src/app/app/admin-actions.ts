@@ -80,9 +80,13 @@ export async function simpanMitra(fd: FormData) {
 
 /* ---------- Petugas ---------- */
 export async function buatPetugas(fd: FormData) {
-  const { error } = await staffRpc("owner_create_staff", { p_email: str(fd, "email"), p_name: str(fd, "nama"), p_role: str(fd, "peran"), p_branch: str(fd, "cabang") || null, p_password: str(fd, "sandi") });
+  // Admin depo punya dua jenis: kapal curah dan kapal kargo kontainer (peran tetap DEPO, jenis disimpan terpisah).
+  const pilih = str(fd, "peran");
+  const jenis = pilih === "DEPO_CURAH" ? "CURAH" : pilih === "DEPO_KONTAINER" ? "KONTAINER" : null;
+  const { data, error } = await staffRpc<{ userId?: string }>("owner_create_staff", { p_email: str(fd, "email"), p_name: str(fd, "nama"), p_role: jenis ? "DEPO" : pilih, p_branch: str(fd, "cabang") || null, p_password: str(fd, "sandi") });
   revalidatePath("/app/petugas");
   if (error) go("/app/petugas", "e", error);
+  if (jenis && data?.userId) { const j = await staffRpc("owner_set_depo_jenis", { p_user: data.userId, p_jenis: jenis }); if (j.error) go("/app/petugas", "e", `Akun dibuat, tetapi jenis depo belum tersimpan: ${j.error}`); }
   go("/app/petugas", "ok", `Akun ${str(fd, "email")} dibuat. Beri tahu sandi sementaranya kepada yang bersangkutan, lalu minta diganti lewat menu Akun.`);
 }
 export async function ubahStatusPetugas(fd: FormData) {

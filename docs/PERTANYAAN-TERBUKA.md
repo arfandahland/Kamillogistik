@@ -23,3 +23,12 @@ Hasil analisis aplikasi 8 Des 2026. Semua temuan yang jelas sudah dikerjakan; ya
 14. Pengisian `data-tgl` dan `data-status` di setiap baris daftar. `Daftar` sudah membaca atribut itu; sisanya memakai tebakan dari teks. Perlu dilakukan halaman per halaman bersama butir 9.
 15. Tes unit bahwa `qrSvg` dan `barcodeSvg` tidak menghasilkan `<script` atau atribut `on*`.
 16. 29 tag `<img>` tanpa `next/image`; periksa `loading="lazy"` dan ukuran pada foto kendala, POD, dan dokumen.
+
+## Asumsi yang dipakai pada Sales Marketing, Depo, dan serah otomatis (8 Des 2026)
+17. Omzet marketing dihitung dari invoice (bukan VOID) pada resi yang ia tangani, sama dengan angka penjualan MV. Resi yang belum diinvoice tampil sebagai "belum ada tagihan". Betulkah itu ukuran yang diinginkan, atau cukup jumlah resi?
+18. Target marketing berupa omzet per bulan, diatur Super Admin per orang. Perlu target jumlah resi juga? Perlu komisi marketing?
+19. Marketing hanya melihat resi miliknya. Finance Pusat, Pemilik, dan Super Admin melihat semua; Admin Keuangan Cabang dan Kepala Cabang melihat resi cabangnya (asal atau tujuan). Sudah sesuai?
+20. Pilihan marketing di Kasir opsional ("Tanpa marketing"). Perlu diwajibkan?
+21. Admin Depo kapal curah dan kapal kargo kontainer saat ini hanya dibedakan sebagai penanda (hak akses sama). Bila fitur kerjanya berbeda (misalnya nomor kontainer hanya untuk kontainer), sebutkan bedanya.
+22. Penerima serah terima disarankan otomatis menurut tahap resi dan kota: Kurir ke Staf gudang atau Kepala gudang asal, Gudang ke Kepala gudang, Kepala gudang ke Admin depo, tiba di tujuan ke Kepala gudang tujuan, lalu ke Kurir tujuan. Bila ada lebih dari satu kandidat di kota itu, sistem tidak menebak dan petugas memilih sendiri. Perlu aturan lain, misalnya penugasan tetap per zona?
+23. Alur otomatis penuh (tanpa petugas menekan serah sama sekali) belum dikerjakan: serah terima tetap perlu ketukan penerima agar tanggung jawab tercatat. Perlu dibuat otomatis sepenuhnya pada tahap tertentu?

@@ -64,7 +64,7 @@ async function act(page, locator) {
   return { ok: ok_ > 0 ? (await page.locator(".ok").first().innerText()) : null, err: err > 0 ? (await page.locator(".err").first().innerText()) : null };
 }
 const pilihTujuan = async (page, kota = "Makassar") => { await selectByText(page, "#tujuan", kota); await page.selectOption("#moda", "LAUT"); };
-const selectByText = (page, sel, sub) => page.evaluate(([s, t]) => { const el = document.querySelector(s); const o = [...el.options].find((x) => x.text.includes(t)); if (!o) return false; el.value = o.value; el.dispatchEvent(new Event("change", { bubbles: true })); return true; }, [sel, sub]);
+const selectByText = (page, sel, sub) => page.evaluate(([s, t]) => { const el = document.querySelector(s) || document.querySelector(s.replace('name=ke]', 'name=ke_lain]')); const o = [...el.options].find((x) => x.text.includes(t)); if (!o) return false; el.value = o.value; el.dispatchEvent(new Event("change", { bubbles: true })); return true; }, [sel, sub]);
 const periksaDulu = async (p, opts = {}) => {
   await p.fill("#isi", opts.isi || "Pakaian dan perlengkapan");
   if (opts.bad) { await p.getByText(opts.bad, { exact: true }).click(); await p.fill("#catatan", "Sudut kardus penyok, isi aman"); }
@@ -360,7 +360,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     r = await act(p, p.getByRole("button", { name: /Kapal sudah sandar di Makassar/ }));
     ok("kapal sandar di pelabuhan tujuan", r.ok && /sudah tiba/.test(r.ok), JSON.stringify(r));
     await selectByText(p, "select[name=ke]", "Kepala Gudang Makassar");
-    ok("AJ2 serah terima saat tiba hanya menawarkan Kepala gudang tujuan", !(await p.locator("select[name=ke] option").allTextContents()).some((t) => /^Gudang Makassar/.test(t)));
+    ok("AJ2 serah terima saat tiba hanya menawarkan Kepala gudang tujuan", !(await p.locator("select[name=ke] option, select[name=ke_lain] option").allTextContents()).some((t) => /^Gudang Makassar/.test(t)));
     r = await act(p, p.getByRole("button", { name: "Serahkan manifest" }));
     ok("sopir menyerahkan manifest ke gudang Makassar", r.ok && /Menunggu penerima/.test(r.ok), JSON.stringify(r));
   }

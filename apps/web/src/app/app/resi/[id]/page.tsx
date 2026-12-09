@@ -2,6 +2,7 @@ import { teksJatuhTempo } from "@/lib/tagih";
 import Link from "next/link";
 import { CAN_PRINT_LABEL, chatLink, displayPhone, isProblem, KEMASAN_LABEL, KONDISI_LABEL, STAGE_LABEL, type Inspection, MASUK_LABEL, MODA_LABEL, nextAction, normalizePhone, telLink, OWNER_ROLE, ROLE_LABEL, SEES_MONEY, statusLabel, type Actor, type AnyStatus } from "@kamil/core";
 import { staffRpc, getMe, type Staff } from "@/lib/supabase/server";
+import { penerimaDisarankan } from "@/lib/penerimaSerah";
 import { rupiah, tanggalWaktu } from "@/lib/brand";
 import { SITE_URL } from "@/lib/site";
 import SubmitButton from "@/components/SubmitButton";
@@ -57,6 +58,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
   const uangRole = ["MITRA_POS", "FINANCE_CABANG", "FINANCE", "SUPER_ADMIN", "OWNER", "HUB_MANAGER", "DRIVER", "WAREHOUSE", "CS_SALES", "DEPO", "DISPATCHER"].includes(role as string);
   const bayar = uangRole ? (await staffRpc<PayInfo>("shipment_pay_info", { p_id: id })).data : null;
   const klaimResi = ["MITRA_POS", "FINANCE", "SUPER_ADMIN", "OWNER", "CS_SALES"].includes(role as string) ? (await staffRpc<{ kode: string; jenis: string; status: string; at: string }[]>("shipment_claims", { p_id: id })).data ?? [] : [];
+  const mktNama = (await staffRpc<Record<string, string>>("marketing_nama_resi", { p_ids: [id] })).data?.[id] ?? null;
   const pod = s.status === "DELIVERED" ? (await staffRpc<Pod>("get_pod", { p_id: id })).data : null;
   const viewOnly = (role as string) === "OWNER" || role === OWNER_ROLE || (role as string) === "MV" || (role as string) === "MV_MASTER"; // Pemilik hanya memantau (Super Admin mengoreksi lewat konsol)
   const here = me.data.branchName ?? null;
@@ -67,6 +69,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
   const pendingToMe = viewOnly ? undefined : s.handovers.find((h) => h.state === "PENDING_ACK" && h.toMe);
   const pending = s.handovers.find((h) => h.state === "PENDING_ACK");
   const directory = !viewOnly && s.iAmHolder && !pending ? (await staffRpc<{ id: string; name: string; role: string; branchName: string | null }[]>("staff_directory")).data ?? [] : [];
+  const saran = directory.length ? penerimaDisarankan(s.status, { id: me.data?.userId }, directory, s.origin.city, s.dest.city) : null;
 
   return (
     <main className="wrap section stack detail">
@@ -93,6 +96,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
             {s.area && (<><dt>Wilayah tujuan</dt><dd>{s.area.village}, {s.area.district}, {s.area.regency}, {s.area.province}</dd></>)}
             {s.vehicle && (<><dt>{s.vehicle.kategori === "ALAT_BERAT" ? "Alat berat" : "Kendaraan"}</dt><dd>{[s.vehicle.jenis, s.vehicle.merek, s.vehicle.nopol].filter(Boolean).join(" · ")}{s.vehicle.stnk ? ` · STNK: ${s.vehicle.stnk}` : ""}{s.vehicle.bpkb ? ` · BPKB: ${s.vehicle.bpkb}` : ""}</dd></>)}
             {s.pickupType === "PICKUP" && s.pickupAddress && (<><dt>Alamat jemput</dt><dd>{s.pickupAddress}</dd></>)}
+            {mktNama && (<><dt>Marketing</dt><dd>{mktNama}</dd></>)}
             <dt>Barang dipegang</dt><dd>{s.iAmHolder ? "Anda" : s.holder?.name ?? (s.pickupType === "PICKUP" ? "Belum ada (menunggu dijemput)" : "Belum ada (menunggu diantar pelanggan)")}</dd>
           </dl>
           <div className="followup" aria-label="Hubungi pelanggan">
@@ -230,13 +234,30 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
           <form action={serahkan} className="card">
             <h2>Serahkan barang ke petugas lain</h2>
             <input type="hidden" name="id" value={s.id} />
-            <label className="f" htmlFor="ke">Diserahkan kepada</label>
-            <select id="ke" name="ke" required defaultValue="">
-              <option value="" disabled>Pilih petugas…</option>
-              {directory.map((u) => <option key={u.id} value={u.id}>{u.name} — {ROLE_LABEL[u.role] ?? u.role}{u.branchName ? ` (${u.branchName})` : ""}</option>)}
-            </select>
-            <p className="hint">Penerima harus menekan tombol terima di HP-nya. Sebelum itu, barang masih tanggung jawab Anda.</p>
-            <SubmitButton className="btn ghost" steps={["Memeriksa penerima…", "Mengirim permintaan serah terima…"]}>Serahkan barang</SubmitButton>
+            {saran ? (
+              <>
+                <input type="hidden" name="ke" value={saran.id} />
+                <p className="hint" style={{ marginTop: 0 }}>Penerima berikutnya sudah ditentukan sistem menurut tahap resi ini.</p>
+                <SubmitButton steps={["Memeriksa penerima…", "Mengirim permintaan serah terima…"]}>Serahkan barang ke {saran.name} ({ROLE_LABEL[saran.role] ?? saran.role})</SubmitButton>
+                <details className="tbdetail"><summary>Pilih petugas lain</summary>
+                  <label className="f" htmlFor="ke2">Diserahkan kepada</label>
+                  <select id="ke2" name="ke_lain" defaultValue="">
+                    <option value="">Tetap ke {saran.name}</option>
+                    {directory.map((u) => <option key={u.id} value={u.id}>{u.name} — {ROLE_LABEL[u.role] ?? u.role}{u.branchName ? ` (${u.branchName})` : ""}</option>)}
+                  </select>
+                </details>
+              </>
+            ) : (
+              <>
+                <label className="f" htmlFor="ke">Diserahkan kepada</label>
+                <select id="ke" name="ke" required defaultValue="">
+                  <option value="" disabled>Pilih petugas…</option>
+                  {directory.map((u) => <option key={u.id} value={u.id}>{u.name} — {ROLE_LABEL[u.role] ?? u.role}{u.branchName ? ` (${u.branchName})` : ""}</option>)}
+                </select>
+                <p className="hint">Penerima harus menekan tombol terima di HP-nya. Sebelum itu, barang masih tanggung jawab Anda.</p>
+                <SubmitButton className="btn ghost" steps={["Memeriksa penerima…", "Mengirim permintaan serah terima…"]}>Serahkan barang</SubmitButton>
+              </>
+            )}
           </form>
         )}
         {pending && !pendingToMe && (

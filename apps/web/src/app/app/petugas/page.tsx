@@ -9,7 +9,7 @@ import { buatPetugas, resetSandi, ubahPetugas, ubahStatusPetugas } from "../admi
 import BackLink from "@/components/BackLink";
 
 export const metadata: Metadata = { title: "Daftar Petugas" };
-type S = { id: string; name: string; email: string; role: string; branchName: string | null; status: string; lastLogin: string | null };
+type S = { id: string; name: string; email: string; role: string; branchName: string | null; depoJenis?: string | null; status: string; lastLogin: string | null };
 type P = { id: string; name: string; type: string; city: string; status: string };
 
 export default async function Petugas({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string }> }) {
@@ -27,7 +27,7 @@ export default async function Petugas({ searchParams }: { searchParams: Promise<
           <label className="f">Nama lengkap</label><input name="nama" required />
           <label className="f">Email untuk masuk</label><input name="email" type="email" inputMode="email" autoCapitalize="none" required />
           <label className="f">Peran</label>
-          <select name="peran" defaultValue="DRIVER">{PERAN_BARU.map((k) => <option key={k} value={k}>{k === "SUPER_ADMIN" ? "Admin pusat (akses penuh)" : ROLE_LABEL[k]}</option>)}</select>
+          <select name="peran" defaultValue="DRIVER">{PERAN_BARU.flatMap((k) => k === "DEPO" ? [<option key="DEPO_CURAH" value="DEPO_CURAH">Admin depo kapal curah</option>, <option key="DEPO_KONTAINER" value="DEPO_KONTAINER">Admin depo kapal kargo kontainer</option>] : [<option key={k} value={k}>{k === "SUPER_ADMIN" ? "Admin pusat (akses penuh)" : ROLE_LABEL[k]}</option>])}</select>
           <p className="hint">{PERAN_TANPA_CABANG.map((k) => `${k === "SUPER_ADMIN" ? "Admin pusat" : ROLE_LABEL[k]}: ${PERAN_KETERANGAN[k]}`).join(" ")}</p>
           <label className="f">Bekerja di (wajib untuk MV, Kasir, Admin depo, gudang, dan kurir; kosongkan hanya untuk Admin pusat, Pemilik, Finance, HRD, Konten, dan MV Master)</label>
           <select name="cabang" defaultValue=""><option value="">Tidak terikat cabang</option>{branches.map((b) => <option key={b.id} value={b.id}>{b.name} ({b.city})</option>)}</select>
@@ -41,7 +41,7 @@ export default async function Petugas({ searchParams }: { searchParams: Promise<
           <details key={u.id} className="card admitem">
             <summary>
               <span className="ic"><Icon name="user" size={22} /></span>
-              <span className="meta"><b>{u.name}</b><small>{ROLE_LABEL[u.role] ?? u.role}{u.branchName ? ` · ${u.branchName}` : ""}</small><small>{u.email} · {u.lastLogin ? `terakhir masuk ${tanggalWaktu(u.lastLogin)}` : "belum pernah masuk"}</small></span>
+              <span className="meta"><b>{u.name}</b><small>{ROLE_LABEL[u.role] ?? u.role}{u.role === "DEPO" && u.depoJenis ? (u.depoJenis === "CURAH" ? " · kapal curah" : " · kapal kargo kontainer") : ""}{u.branchName ? ` · ${u.branchName}` : ""}</small><small>{u.email} · {u.lastLogin ? `terakhir masuk ${tanggalWaktu(u.lastLogin)}` : "belum pernah masuk"}</small></span>
               <span className={`pill ${u.status === "ACTIVE" ? "done" : "late"}`}>{u.status === "ACTIVE" ? "Aktif" : "Nonaktif"}</span>
             </summary>
             <div className="admbody">

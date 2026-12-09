@@ -16,7 +16,7 @@ import PolesUI from "./PolesUI";
 
 type Tab = { href: string; label: string; icon: string; badge?: number; featured?: boolean; also?: string[]; grup?: string; sec?: string };
 
-export type Me = { userId?: string; name: string; role: string; branchName: string | null };
+export type Me = { userId?: string; name: string; role: string; branchName: string | null; depoJenis?: "CURAH" | "KONTAINER" | null };
 
 export default function StaffShell({ me, pending, children, forceFull }: { me: Me; pending: number; children: React.ReactNode; forceFull?: boolean }) {
   const owner = OWNER_VIEW.includes(me.role);
@@ -28,9 +28,11 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
     : me.role === "FINANCE"
     ? PILAR_FINANCE.map((p) => ({ href: p.tabs[0]!.href, label: p.label, icon: p.icon, also: p.tabs.map((x) => x.href) }))
     : me.role === "FINANCE_CABANG"
-    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/bayar-tujuan", label: "Bayar tujuan", icon: "check" }, { href: "/app/kas", label: "Kas", icon: "lock" }]
+    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/bayar-tujuan", label: "Bayar tujuan", icon: "check" }, { href: "/app/kas", label: "Kas", icon: "lock" }, { href: "/app/marketing/laporan", label: "Marketing", icon: "users", also: ["/app/marketing"] }]
+    : me.role === "MARKETING"
+    ? [{ href: "/app/marketing", label: "Penjualan", icon: "chart" }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : me.role === "KEPALA_CABANG"
-    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/arus", label: "Arus", icon: "ship" }, { href: "/app/kendala", label: "Kendala", icon: "alert" }]
+    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/arus", label: "Arus", icon: "ship" }, { href: "/app/kendala", label: "Kendala", icon: "alert" }, { href: "/app/marketing/laporan", label: "Marketing", icon: "users", also: ["/app/marketing"] }]
     : me.role === "DISPATCHER"
     ? [{ href: "/app/armada", label: "Armada", icon: "truck" }, { href: "/app/jemput", label: "Jemput", icon: "box" }]
     : me.role === "DRIVER"
@@ -64,13 +66,13 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
     ? [{ href: grupTab[0]!.href, label: "Pusat", icon: "grid", grup: grupTab[0]!.grup, also: [...dilipat.flatMap((t) => [t.href, ...(t.also ?? [])]), ...grupTab.flatMap((x) => ["/app/pusat", ...(x.also ?? [])])] }]
     : grupTab;
   const tabsBawah: Tab[] = [...utama, ...grupRingkas];
-  const navAll = me.role === "KONTEN" ? lurus : [
+  const navAll = me.role === "KONTEN" || me.role === "MARKETING" ? lurus : [
     ...lurus.map((t) => ({ ...t, featured: false })),
     ...(PERAN_PUSAT.includes(me.role) ? grupPusat(me.role).grup.flatMap((g) => g.items.filter((i) => !klaim.includes(i.href)).map((i) => ({ href: i.href, label: i.t, icon: i.icon, sec: g.judul }))) : []),
   ].filter((t, i, a) => a.findIndex((x) => x.href === t.href) === i);
   const navPemilik: Tab[] = [...lurus.map((t) => ({ ...t, featured: false })), ...grupTab.map((g) => ({ href: g.href, label: g.label, icon: g.icon, also: g.also })), { href: "/app/cari", label: "Cari resi", icon: "search" }, { href: "/app/akun", label: "Akun", icon: "user" }];
   const navSamping = owner ? navPemilik : navAll;
-  const role = ROLE_LABEL[me.role] ?? me.role;
+  const role = (ROLE_LABEL[me.role] ?? me.role) + (me.role === "DEPO" && me.depoJenis ? (me.depoJenis === "CURAH" ? " (kapal curah)" : " (kapal kargo kontainer)") : "");
   const tanggal = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Makassar" }).format(new Date());
   const tabHrefs = tabsBawah.map((t) => t.href);
   const induk = tabsBawah.find((t) => t.grup)?.href ?? tabHrefs[0] ?? "/app";

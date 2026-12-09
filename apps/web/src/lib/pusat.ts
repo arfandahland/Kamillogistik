@@ -75,6 +75,7 @@ const KELOLA: Record<string, PusatItem> = Object.fromEntries([
   { href: "/app/konten", icon: "image", t: "Konten website", d: "Unggah dan atur foto dokumentasi dan testimoni yang tampil di beranda." },
   { href: "/app/pengaturan", icon: "sliders", t: "Pengaturan dan rekening", d: "Data perusahaan dan rekening bank yang tampil di invoice." },
   { href: "/app/catatan", icon: "list", t: "Catatan aktivitas", d: "Siapa mengubah apa dan kapan: akun, tarif, lamaran, konten." },
+  { href: "/app/marketing/laporan", icon: "users", t: "Laporan marketing", d: "Resi, omzet, dan capaian target tiap sales marketing." },
   CARI, HAPUS,
 ].map((i) => [i.href, i]));
 const K = (...h: string[]) => h.map((x) => KELOLA[x]!).filter(Boolean);
@@ -86,7 +87,7 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
     case "SUPER_ADMIN": case "OWNER": {
       const grup = [
         G("operasional", "Operasi", "Operasional harian", "Pantau muatan, pelanggan, dan masalah.", "truck", K("/app/keputusan", "/app/ringkasan", "/app/peta", "/app/semua", "/app/manifest", "/app/mv", "/app/tindak-lanjut", "/app/kendala", "/app/terlambat", "/app/jemput", "/app/klaim", "/app/cari")),
-        G("uang", "Uang", "Uang dan laporan", "Pemasukan, piutang, margin, dan komisi.", "cash", K("/app/keuangan", "/app/keuangan/belum-ditagih", "/app/tagihan", "/app/kas", "/app/bayar-tujuan", "/app/laba-rugi", "/app/margin", "/app/keuangan/komisi", "/app/laporan")),
+        G("uang", "Uang", "Uang dan laporan", "Pemasukan, piutang, margin, dan komisi.", "cash", K("/app/keuangan", "/app/keuangan/belum-ditagih", "/app/tagihan", "/app/kas", "/app/bayar-tujuan", "/app/laba-rugi", "/app/margin", "/app/marketing/laporan", "/app/keuangan/komisi", "/app/laporan")),
         G("orang", "Orang", "Petugas dan pegawai", "Akun petugas, karyawan, absensi, dan kepegawaian.", "users", K("/app/petugas", "/app/karyawan", "/app/pegawai", "/app/keuangan/input-absen", "/app/keuangan/kehadiran", "/app/absen/qr", "/app/absen/tinjau")),
         G("mitra", "Mitra", "Mitra, pelanggan, dan rekrutmen", "Gerai mitra, pelanggan korporat, calon mitra, dan lamaran kerja.", "store", K("/app/mitra", "/app/korporat", "/app/calon-mitra", "/app/rekrutmen", "/app/lamaran")),
         G("harga", "Harga", "Harga dan rute", "Tarif master Kasir, harga publik, riwayat perubahan, dan hub transit.", "tag", K("/app/tarif", "/app/harga-publik", "/app/tarif/riwayat", "/app/rute-hub")),
@@ -99,7 +100,7 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
       G("kontak", "Kontak", "Pelanggan", "Jaga hubungan, jawab pertanyaan, dan pantau resi terlambat.", "users", [DIHUBUNGI, JEMPUT, CARI]),
       G("kas", "Kas", "Kas dan masalah", "Tutup kas harian, kendala resi cabang Anda, dan setoran COD (hanya baca).", "cash", [KAS, KENDALA, CODM, DARIDEPO]), AKUN] };
     case "FINANCE_CABANG": return { judul: "Pusat Keuangan Cabang", sapa: "Pembayaran barang di cabang tujuan dan tutup kas.", grup: [
-      G("uang", "", "Uang cabang", "Validasi pembayaran dan tutup kas.", "cash", [BAYARTUJ, KAS]), AKUN] };
+      G("uang", "", "Uang cabang", "Validasi pembayaran dan tutup kas.", "cash", [BAYARTUJ, KAS, { href: "/app/marketing/laporan", icon: "users", t: "Laporan marketing", d: "Resi cabang Anda per marketing, lengkap dengan omzet." }]), AKUN] };
     case "DEPO": return { judul: "Pusat Depo", sapa: "Validasi fisik barang di kontainer, manifest, dan depo. Resi dibuat Kasir.", grup: [
       G("lain", "Lainnya", "Alat bantu depo", "Timbang dan cari resi. Kendala dilaporkan dari kartu resi.", "grid", [TIMBANG, CARI]), AKUN] };
     case "DISPATCHER": return { judul: "Pusat Dispatcher", sapa: "Koordinasi kurir dan jemputan.", grup: [AKUN] };
@@ -150,7 +151,7 @@ export const PILAR_FINANCE: { slug: string; label: string; icon: string; tabs: {
   { slug: "pemasukan", label: "Pemasukan", icon: "down", tabs: [{ href: "/app/tagihan", label: "Semua tagihan" }, { href: "/app/keuangan/belum-ditagih", label: "Siap terbit invoice" }, { href: "/app/kas", label: "Tutup kas cabang" }, { href: "/app/cod", label: "Setoran COD" }] },
   { slug: "pengeluaran", label: "Pengeluaran", icon: "bank", tabs: [{ href: "/app/margin", label: "Biaya manifest dan margin" }, { href: "/app/keuangan/komisi", label: "Komisi mitra" }, { href: "/app/keuangan/input-absen", label: "Input absensi" }, { href: "/app/keuangan/kehadiran", label: "Rekap kehadiran" }] },
   { slug: "klaim", label: "Klaim", icon: "shield", tabs: [{ href: "/app/klaim", label: "Klaim ganti rugi" }] },
-  { slug: "laporan", label: "Laporan", icon: "chart", tabs: [{ href: "/app/laporan", label: "Laporan lengkap" }, { href: "/app/laba-rugi", label: "Laba rugi per resi" }] },
+  { slug: "laporan", label: "Laporan", icon: "chart", tabs: [{ href: "/app/laporan", label: "Laporan lengkap" }, { href: "/app/laba-rugi", label: "Laba rugi per resi" }, { href: "/app/marketing/laporan", label: "Laporan marketing" }] },
 ];
 
 export function topikTab(role: string): { slug: string; judul: string; tabs: { href: string; label: string }[] }[] {

@@ -41,7 +41,9 @@ export default function TimbangForm({ kode, mode, awal, sisa = 1, basis = null }
       </section>
       {sisa > 1 && (
         <section className="tbblok">
-          <label className="tbjudul" htmlFor="jumlah"><span className="tbno">3</span> Jumlah barang dengan berat dan ukuran sama <small>isi bila banyak barang serupa; sisa {sisa} barang</small></label>
+          <div className="tbjudul"><span className="tbno">3</span> Barang lain ukurannya sama? <small>sisa {sisa} barang di resi ini</small></div>
+          <label className="kchip tbsama"><input type="checkbox" checked={jumlah === String(sisa)} onChange={(e) => setJumlah(e.target.checked ? String(sisa) : "1")} /> Ya, semua {sisa} barang yang belum ditimbang sama dengan ini</label>
+          <label className="tbjudul" htmlFor="jumlah"><small>Atau hanya sebagian: jumlah barang dengan berat dan ukuran sama</small></label>
           <div className="tbkecil"><input id="jumlah" name="jumlah" inputMode="numeric" autoComplete="off" value={jumlah} onChange={(e) => setJumlah(e.target.value.replace(/\D/g, ""))} aria-describedby="tb-jml" /><i>barang</i></div>
           <p className="hint" id="tb-jml" style={{ margin: 0 }}>{hit.n > 1 ? `${hit.n} barang × ${hit.b != null ? fmt(hit.b) : "?"} kg = ${hit.totalKg != null ? fmt(hit.totalKg) : "-"} kg${hit.totalCbm != null ? ` · ${fmt(hit.totalCbm)} m³` : ""}. Sistem mencatat semuanya sekaligus.` : "Biarkan 1 bila hanya menimbang satu barang."}</p>
         </section>

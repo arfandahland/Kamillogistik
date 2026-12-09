@@ -20,7 +20,7 @@ export async function supabaseServer() {
   });
 }
 
-export type Staff = { userId: string; name: string; role: string; branchId: string | null; branchName: string | null };
+export type Staff = { userId: string; name: string; role: string; branchId: string | null; branchName: string | null; depoJenis?: "CURAH" | "KONTAINER" | null };
 
 /** Panggil fungsi database sebagai petugas. Pesan galat dari database sudah berbahasa awam. */
 export async function staffRpc<T = any>(fn: string, args: Record<string, unknown> = {}): Promise<{ data: T | null; error: string | null }> {

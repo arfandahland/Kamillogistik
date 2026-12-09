@@ -2589,3 +2589,9 @@ body:not(:has(.appshell)) .btn[disabled] svg, body:not(:has(.appshell)) .btn:dis
 
 /* "Perlu ditindak": satu baris untuk kendala dan barang dari depo */
 .homebadge.perlu small { display: block; } .perlu-tautan { color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+
+/* Marketing: batang capaian target (token tema, tanpa warna baru) */
+.progbar { height: 12px; border-radius: 999px; background: rgba(255, 255, 255, .12); overflow: hidden; } .progbar > i { display: block; height: 100%; border-radius: 999px; background: var(--st-ok, #34d399); }
+
+/* Timbang: satu centang untuk semua barang sisa berukuran sama */
+.tbsama { display: flex; align-items: center; gap: 10px; min-height: 48px; }

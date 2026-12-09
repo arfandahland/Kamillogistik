@@ -71,6 +71,9 @@ export async function buatResi(fd: FormData) {
     const hari = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date());
     if (tgl !== hari) { const t = await staffRpc("resi_set_tanggal", { p_id: data.id, p_tanggal: tgl }); if (t.error) galatTgl = t.error; }
   }
+  // Marketing yang menangani pelanggan (opsional): dicatat pada resi.
+  const mkt = String(fd.get("marketing") ?? "");
+  if (/^[0-9a-f-]{36}$/i.test(mkt)) { const m = await staffRpc("resi_set_marketing", { p_id: data.id, p_marketing: mkt }); if (m.error) galatTgl = galatTgl || m.error; }
   // Barang dari depo: hubungkan catatan Admin depo dengan resi yang baru dibuat (jejaknya tercatat di catatan itu).
   const depo = String(fd.get("depo") ?? "");
   if (/^[0-9a-f-]{36}$/i.test(depo)) { await staffRpc("depo_intake_set", { p_id: depo, p_action: "RESI", p_shipment: data.id, p_note: null }); revalidatePath("/app/dari-depo"); }
@@ -140,7 +143,7 @@ export async function terbitkanInvoice(fd: FormData) {
 
 export async function serahkan(fd: FormData) {
   const id = String(fd.get("id"));
-  const to = String(fd.get("ke") ?? "");
+  const to = String(fd.get("ke_lain") || fd.get("ke") || "");
   if (!to) back(id, "e", "Pilih dulu siapa yang menerima barang.");
   const { error } = await staffRpc("start_handover", { p_shipment: id, p_to_user: to, p_client_event_id: crypto.randomUUID() });
   if (error) back(id, "e", error);

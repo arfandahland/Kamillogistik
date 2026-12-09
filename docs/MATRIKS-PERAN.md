@@ -56,6 +56,8 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/manifest` | ✔ | ✔ |  |  |  |  |  |  |  | ✔ | ✔ | ✔ |  | ✔ | ✔ | ✔ | ✔ |  |
 | `/app/margin/[id]` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/margin` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `/app/marketing/laporan` | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |
+| `/app/marketing` | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/mitra` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/mv/alokasi` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
 | `/app/mv/kiriman` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✔ |  | memakai MV_TULIS |

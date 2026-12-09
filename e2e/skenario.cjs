@@ -50,7 +50,7 @@ async function act(page, locator) {
   const okEl = await page.locator(".ok").count(), errEl = await page.locator(".err").count();
   return { ok: okEl ? await page.locator(".ok").first().innerText() : null, err: errEl ? await page.locator(".err").first().innerText() : null };
 }
-const pick = (page, sel, sub) => page.evaluate(([s, t]) => { const el = document.querySelector(s); const o = [...el.options].find((x) => x.text.includes(t)); if (!o) return false; el.value = o.value; el.dispatchEvent(new Event("change", { bubbles: true })); return true; }, [sel, sub]);
+const pick = (page, sel, sub) => page.evaluate(([s, t]) => { const el = document.querySelector(s) || document.querySelector(s.replace('name=ke]', 'name=ke_lain]')); const o = [...el.options].find((x) => x.text.includes(t)); if (!o) return false; el.value = o.value; el.dispatchEvent(new Event("change", { bubbles: true })); return true; }, [sel, sub]);
 
 async function direction(browser, cfg, accounts) {
   const steps = [];

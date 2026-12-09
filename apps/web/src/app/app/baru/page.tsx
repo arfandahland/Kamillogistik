@@ -12,6 +12,7 @@ import JenisKiriman from "@/components/JenisKiriman";
 import MetodeBayar from "@/components/MetodeBayar";
 import RincianBarang from "@/components/RincianBarang";
 import SuratJalanField from "@/components/SuratJalanField";
+import MarketingField from "@/components/MarketingField";
 import { randomUUID } from "node:crypto";
 import { buatResi } from "../actions";
 import BackLink from "@/components/BackLink";
@@ -22,10 +23,11 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
   const { e, jemput, depo } = await searchParams;
   const me = (await getMe()).data;
   if (!me || !CAN_CREATE_ORDER.includes(me.role)) redirect("/app");
-  const [tujuanR, pjR, perR] = await Promise.all([
+  const [tujuanR, pjR, perR, mktR] = await Promise.all([
     staffRpc<{ id: string; name: string; city: string }[]>("staff_dest_hubs"),
     jemput && /^[0-9a-f-]{36}$/i.test(jemput) ? staffRpc<{ id: string; code: string; name: string; phone: string; address: string; itemDesc: string; status: string; shipmentId: string | null }>("staff_pickup_get", { p_id: jemput }) : Promise.resolve({ data: null }),
     staffRpc<{ id: string; name: string; top: number }[]>("staff_list_customers"),
+    staffRpc<{ id: string; nama: string }[]>("marketing_list"),
   ]);
   const tujuan = tujuanR.data ?? [], pj = pjR.data, perusahaan = perR.data ?? [];
   const depoId = depo && /^[0-9a-f-]{36}$/i.test(depo) ? depo : null;
@@ -181,6 +183,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
               </div>
               <MetodeBayar />
               <SuratJalanField />
+              <MarketingField daftar={mktR.data ?? []} />
               <div className="rbf">
                 <label className="f" htmlFor="refpel">Nomor referensi pelanggan, misalnya PO (boleh kosong)</label>
                 <input id="refpel" name="refpel" maxLength={60} autoComplete="off" />

@@ -28,6 +28,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   if (who?.role === "HRD") redirect("/app/lamaran");
   if (who?.role === "DISPATCHER") redirect("/app/armada");
   if (who?.role === "KONTEN") redirect("/app/konten");
+  if (who?.role === "MARKETING") redirect("/app/marketing");
   if (who?.role === "FINANCE") redirect("/app/keuangan");
   if (who?.role === "MV" || who?.role === "MV_MASTER") redirect("/app/mv");
   if (who?.role === "KEPALA_CABANG") {

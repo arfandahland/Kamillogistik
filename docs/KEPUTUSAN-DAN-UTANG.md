@@ -77,3 +77,8 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 ## Utang: ketentuan POD (Des 2026)
 - Teks klausul di `apps/web/src/lib/ketentuan.ts` adalah DRAF, perlu ditinjau Pemilik/penasihat hukum. Batas ganti rugi bila barang tidak diasuransikan (`BATAS_GANTI_RUGI_TANPA_ASURANSI`) sengaja kosong sampai Pemilik menetapkan angkanya; mengubah klausul = tambah versi baru dan naikkan `KETENTUAN_AKTIF`.
 - Tanda tangan pengirim saat ini di kertas POD; belum ada unggah foto lembar tertanda tangan (hanya tanda centang "lembar sudah ditandatangani" saat bukti terima).
+
+## Sales Marketing, jenis Admin Depo, serah terima disarankan (migrasi 114 dan 115, Des 2026)
+- Peran baru `MARKETING`: Kasir memilih marketing per resi (`shipments.marketing_user_id`, lewat `resi_set_marketing`); marketing melihat resi, omzet, dan capaian target miliknya (`/app/marketing`); Pemilik, Finance, Admin Keuangan Cabang, dan Kepala Cabang melihat `/app/marketing/laporan`; Super Admin mengatur target (`marketing_target`).
+- Admin Depo punya penanda jenis (`employee_profiles.depo_jenis`: CURAH atau KONTAINER); peran dan hak akses tetap `DEPO`.
+- Penerima serah terima disarankan sistem (`lib/penerimaSerah.ts`); pilihan petugas lain tersembunyi di bawah tombol utama.

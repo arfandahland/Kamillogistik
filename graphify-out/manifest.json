@@ -174,15 +174,15 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/actions.ts": {
-    "mtime": 1796715416.0624933,
-    "seen": 1796715519.4647083,
-    "ast_hash": "4ad720df886688483fd15804fa7eddfa",
+    "mtime": 1796743028.258093,
+    "seen": 1796743213.9921396,
+    "ast_hash": "c976666fd0676552f5f46018c109a6e0",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/admin-actions.ts": {
-    "mtime": 1796694998.247548,
-    "seen": 1796695022.7919629,
-    "ast_hash": "4fd826c33a7f495f213fd54615b86902",
+    "mtime": 1796743098.8657532,
+    "seen": 1796743213.9921415,
+    "ast_hash": "8923378902978a7f414c7d1a2134ed09",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/akun/page.tsx": {
@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/baru/page.tsx": {
-    "mtime": 1796715416.0624933,
-    "seen": 1796715519.4648426,
-    "ast_hash": "11f07418ddd2019bcb3de0a73b9e76ad",
+    "mtime": 1796742843.4880848,
+    "seen": 1796743213.9922805,
+    "ast_hash": "9e46bfae2dc92b357526e7834e2ff5ea",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/cari/page.tsx": {
@@ -330,9 +330,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/page.tsx": {
-    "mtime": 1796738751.0088437,
-    "seen": 1796738897.0039196,
-    "ast_hash": "185145643750f34100450a5d4ccb5531",
+    "mtime": 1796742906.8224516,
+    "seen": 1796743213.9942849,
+    "ast_hash": "ff6da9d00a4f17c400b8ba52c5f39bbc",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/pengaturan/page.tsx": {
@@ -348,9 +348,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/petugas/page.tsx": {
-    "mtime": 1795598859.3834684,
-    "seen": 1795600629.2502868,
-    "ast_hash": "6c49a033976d0384c227ca48bef51847",
+    "mtime": 1796743114.3975713,
+    "seen": 1796743213.9943783,
+    "ast_hash": "1d7986552829d676bf99297af43157d4",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/pindai/actions.ts": {
@@ -378,9 +378,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/resi/[id]/page.tsx": {
-    "mtime": 1796715416.0624933,
-    "seen": 1796715519.467069,
-    "ast_hash": "0b9e965d83f35df1f5df66bd50a20343",
+    "mtime": 1796743046.6043012,
+    "seen": 1796743213.994537,
+    "ast_hash": "aee15c68ee848f9c1b165fba86222f39",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/ringkasan/page.tsx": {
@@ -744,9 +744,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/StaffHeader.tsx": {
-    "mtime": 1796738693.5547404,
-    "seen": 1796738897.007759,
-    "ast_hash": "b5ded15ccef4e3d3115365eabf0e36fb",
+    "mtime": 1796742319.0780504,
+    "seen": 1796742427.1266365,
+    "ast_hash": "f39e693dd18b237f1824c8872722d4b9",
     "semantic_hash": ""
   },
   "apps/web/src/components/StaffHome.tsx": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/StaffShell.tsx": {
-    "mtime": 1796738771.6629622,
-    "seen": 1796738897.007782,
-    "ast_hash": "ae5953c699666ec8a6c26d8471923ac2",
+    "mtime": 1796743098.8654876,
+    "seen": 1796743213.9973974,
+    "ast_hash": "530d977727d49f8a0301c618998e285d",
     "semantic_hash": ""
   },
   "apps/web/src/components/SubmitButton.tsx": {
@@ -858,9 +858,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/lib/supabase/server.ts": {
-    "mtime": 1795208336.5234036,
-    "seen": 1795208494.230644,
-    "ast_hash": "45f596248adfb12621f6b7738ce55366",
+    "mtime": 1796743098.8651514,
+    "seen": 1796743213.9983044,
+    "ast_hash": "80214a0b0d246bcff6536bcff71067cd",
     "semantic_hash": ""
   },
   "apps/web/src/lib/testimoni.ts": {
@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1796732187.241969,
-    "seen": 1796732331.4438891,
-    "ast_hash": "e854927015422683a21342717c658f9a",
+    "mtime": 1796743079.515609,
+    "seen": 1796743214.0013545,
+    "ast_hash": "afa9be107cb5e48966bc56fa7b9fe9f8",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "e2e/flow.cjs": {
-    "mtime": 1796738786.4765143,
-    "seen": 1796738897.012376,
-    "ast_hash": "2218c61a737f3e34d5ca26c807614b37",
+    "mtime": 1796743046.6096957,
+    "seen": 1796743214.001672,
+    "ast_hash": "d5088fa0775facf2a76cbbc8790923b9",
     "semantic_hash": ""
   },
   "e2e/kamera.cjs": {
@@ -954,15 +954,15 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1796732187.234873,
-    "seen": 1796732331.4450977,
-    "ast_hash": "e660497c90a79514ebb80a3c40e23876",
+    "mtime": 1796743079.5180206,
+    "seen": 1796743214.0017407,
+    "ast_hash": "7274877da66245fa0e7636578bda4f99",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
-    "mtime": 1796715416.0624933,
-    "seen": 1796715519.4737806,
-    "ast_hash": "88a856e3edbce0e4c54d27fd38a40f75",
+    "mtime": 1796743046.603955,
+    "seen": 1796743214.001743,
+    "ast_hash": "45f92dabe846e9b84ffe45870848e0e4",
     "semantic_hash": ""
   },
   "e2e/skenario.sh": {
@@ -1062,9 +1062,9 @@
     "semantic_hash": ""
   },
   "packages/core/src/service/staffText.ts": {
-    "mtime": 1796696372.420256,
-    "seen": 1796696422.1046033,
-    "ast_hash": "b3f9eced3c53ffe9f33ee4f667e5474e",
+    "mtime": 1796742906.8215668,
+    "seen": 1796743214.0021594,
+    "ast_hash": "80ce8653a3e5ab98c7c6d13a2f0afe9c",
     "semantic_hash": ""
   },
   "packages/core/src/service/supabaseRepo.ts": {
@@ -8742,9 +8742,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/TimbangForm.tsx": {
-    "mtime": 1795574351.4952111,
-    "seen": 1795591023.9428778,
-    "ast_hash": "c485ed2dba3c71e333148e2720489fcb",
+    "mtime": 1796742976.9932106,
+    "seen": 1796743213.9975698,
+    "ast_hash": "13b10f8b301aff7b9061ca9ce1872a3b",
     "semantic_hash": ""
   },
   "db/migrations/047_data_awal_resi_timbang_cepat.sql": {
@@ -8850,9 +8850,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/mv/page.tsx": {
-    "mtime": 1796738721.07342,
-    "seen": 1796738897.0036552,
-    "ast_hash": "612d27fd7fd17d1070fc736a7edd2903",
+    "mtime": 1796742319.0788548,
+    "seen": 1796742427.1263618,
+    "ast_hash": "65cdf0a7a584a3444f715ac7d2be3555",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/mv/penjualan/page.tsx": {
@@ -9036,9 +9036,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/lib/pusat.ts": {
-    "mtime": 1796738709.7083006,
-    "seen": 1796738897.0087702,
-    "ast_hash": "7ba7158ba7ce8dcdc773287d309098f8",
+    "mtime": 1796742906.8218458,
+    "seen": 1796743213.9982026,
+    "ast_hash": "35efbf4e1fa31073bbe0a142fcc1bfb4",
     "semantic_hash": ""
   },
   "db/migrations/056_data_awal_lengkap.sql": {
@@ -9882,15 +9882,15 @@
     "semantic_hash": ""
   },
   "docs/KEPUTUSAN-DAN-UTANG.md": {
-    "mtime": 1796732295.7746696,
-    "seen": 1796732331.4484632,
-    "ast_hash": "91bab4f069dd6f5ec9d6abf5ff64accc",
+    "mtime": 1796743129.0717664,
+    "seen": 1796743214.002925,
+    "ast_hash": "9b0fec660e7a661a6eef028cfa5ec862",
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
-    "mtime": 1796738777.9410498,
-    "seen": 1796738897.0136316,
-    "ast_hash": "e29ab6aa9843db4f937bab887ed29ea3",
+    "mtime": 1796743117.3653593,
+    "seen": 1796743214.0029573,
+    "ast_hash": "fec6e19dc7d098f6b021e57bc9b610c0",
     "semantic_hash": ""
   },
   "docs/PETA-ARSITEKTUR.md": {
@@ -10332,9 +10332,9 @@
     "semantic_hash": ""
   },
   "docs/PERTANYAAN-TERBUKA.md": {
-    "mtime": 1796732295.7563038,
-    "seen": 1796732331.4486654,
-    "ast_hash": "edb9a2fc070433ed3908b25c7ed80ffc",
+    "mtime": 1796743129.0677664,
+    "seen": 1796743214.002991,
+    "ast_hash": "71c44dd195b722943c8e6dd758272e40",
     "semantic_hash": ""
   },
   "apps/web/src/lib/peranCari.ts": {
@@ -10353,6 +10353,36 @@
     "mtime": 1796732184.30333,
     "seen": 1796739020.3681958,
     "ast_hash": "bc449eaf447f29e0d8bccbf3b13c854f",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/app/marketing/actions.ts": {
+    "mtime": 1796742882.3275774,
+    "seen": 1796743213.9938931,
+    "ast_hash": "401100d9fd049ee55b1ae9b023e4e41d",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/app/marketing/laporan/page.tsx": {
+    "mtime": 1796742882.331604,
+    "seen": 1796743213.9938955,
+    "ast_hash": "047d9ae4b1996ee2e7e55759043d645b",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/app/marketing/page.tsx": {
+    "mtime": 1796742882.3300073,
+    "seen": 1796743213.993897,
+    "ast_hash": "3926877bb155ca1e67225857f79ba16f",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/MarketingField.tsx": {
+    "mtime": 1796742843.4757562,
+    "seen": 1796743213.9965887,
+    "ast_hash": "d0b442e15d5b520b949164f7cc796692",
+    "semantic_hash": ""
+  },
+  "apps/web/src/lib/penerimaSerah.ts": {
+    "mtime": 1796743016.1946144,
+    "seen": 1796743213.9981422,
+    "ast_hash": "59d5cda52c157a03c30179f379c7aad8",
     "semantic_hash": ""
   },
   "package-lock.json": {
