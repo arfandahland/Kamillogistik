@@ -2136,9 +2136,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/manifest/[id]/surat-jalan/page.tsx": {
-    "mtime": 1796821845.0858822,
-    "seen": 1796822111.305565,
-    "ast_hash": "330fb2f6754140f0185ff7a89fa5cd89",
+    "mtime": 1796823334.6348166,
+    "seen": 1796823410.4276495,
+    "ast_hash": "db0dd92f6cf3815422542d704f767a2b",
     "semantic_hash": ""
   },
   "db/migrations/033_prebooking_antar.sql": {
@@ -9882,9 +9882,9 @@
     "semantic_hash": ""
   },
   "docs/KEPUTUSAN-DAN-UTANG.md": {
-    "mtime": 1796812755.1425023,
-    "seen": 1796812759.5470808,
-    "ast_hash": "97dee5932be7df0d5695b2e9b54b0a27",
+    "mtime": 1796823405.0577629,
+    "seen": 1796823410.428289,
+    "ast_hash": "152cf7ebe653923907dc248a46d85c99",
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
@@ -10893,6 +10893,12 @@
     "mtime": 1796823116.9540057,
     "seen": 1796823122.3846173,
     "ast_hash": "e8abc33dda52070394339b0ff4cd551e",
+    "semantic_hash": ""
+  },
+  "db/test/penempatan_otomatis.sql": {
+    "mtime": 1796823252.2217574,
+    "seen": 1796823410.428144,
+    "ast_hash": "440c061647cc7cee713607a7d3741b1f",
     "semantic_hash": ""
   },
   "package-lock.json": {
