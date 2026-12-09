@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import StaffShell from "@/components/StaffShell";
+import AntreanOffline from "@/components/AntreanOffline";
 import { getMe, getPending } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Aplikasi Petugas", robots: { index: false } };
@@ -15,5 +16,5 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </div></main>
     );
   }
-  return <StaffShell me={me.data} pending={(pend.data ?? []).length}>{children}</StaffShell>;
+  return <StaffShell me={me.data} pending={(pend.data ?? []).length}>{children}<AntreanOffline /></StaffShell>;
 }

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import SubmitButton from "./SubmitButton";
 import Icon from "./Icon";
+import { tambahAntrean } from "@/lib/offline/queue";
 
 /** Kecilkan foto di HP sebelum dikirim: sisi terpanjang 960px, JPEG. Foto asli bisa 5 MB+, hasilnya sekitar 80–150 KB. */
 async function kecilkan(file: File): Promise<string> {
@@ -64,12 +65,23 @@ export default function PodForm({ id, action, defaultName }: { id: string; actio
     try { setFoto(await kecilkan(f)); } catch (e) { setFoto(""); setFotoErr(e instanceof Error ? e.message : "Foto gagal diproses."); }
   }
 
+  const [tertunda, setTertunda] = useState(false);
+  /** Tanpa sinyal: simpan bukti di HP (IndexedDB), terkirim otomatis saat online. Dengan sinyal: kirim lewat aksi biasa. */
+  async function kirim(e: React.FormEvent<HTMLFormElement>) {
+    if (navigator.onLine) return;
+    e.preventDefault();
+    const f = Object.fromEntries(Array.from(new FormData(e.currentTarget).entries()).filter(([, v]) => typeof v === "string")) as Record<string, string>;
+    await tambahAntrean({ jenis: "foto_pod", url: "/api/pod", fields: { ...f, event_id: crypto.randomUUID() } });
+    window.dispatchEvent(new Event("kamil-antrean"));
+    setTertunda(true);
+  }
+
   const kondisiOk = kondisi === "BAIK" || (kondisi === "ADA_CATATAN" && kcat.trim().length >= 5);
   const siap = foto !== "" && ttd !== "" && nama.trim().length >= 2 && kondisiOk;
   const kurang = [foto ? null : "foto barang", ttd ? null : "tanda tangan", nama.trim().length >= 2 ? null : "nama penerima", kondisiOk ? null : "kondisi barang"].filter(Boolean).join(", ");
 
   return (
-    <form action={action} className="card pod">
+    <form action={action} onSubmit={kirim} className="card pod">
       <h2>Barang sudah sampai?</h2>
       <p className="muted" style={{ marginTop: 0 }}>Catat bukti penerimaan: foto barang, nama, dan tanda tangan penerima.</p>
       <input type="hidden" name="id" value={id} />
@@ -111,7 +123,8 @@ export default function PodForm({ id, action, defaultName }: { id: string; actio
       <p className="hint" style={{ marginBottom: 12 }}>
         {gpsState === "ok" ? "Lokasi pengantaran tercatat otomatis." : gpsState === "cari" ? "Mencari lokasi Anda…" : "Lokasi tidak aktif. Tidak wajib, tapi sebaiknya diaktifkan."}
       </p>
-      {siap
+      {tertunda && <div className="ok" role="status">Tidak ada sinyal. Bukti terima tersimpan di HP dan akan terkirim otomatis saat online. Jangan hapus data aplikasi.</div>}
+      {tertunda ? null : siap
         ? <SubmitButton steps={["Memeriksa foto dan tanda tangan…", "Mengirim bukti terima…", "Mencatat barang sudah diterima…"]}>Simpan bukti terima</SubmitButton>
         : <button type="button" className="btn" disabled>Lengkapi dulu: {kurang}</button>}
     </form>

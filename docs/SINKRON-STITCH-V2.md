@@ -25,3 +25,8 @@ Tanda tangan/POD (`PodForm`, `resi/[id]/pod`), Surat Jalan (`SuratJalanField`, `
 
 ## Urutan kerja usulan
 Gudang (G1/G2 + QC) -> Driver (QR SJ + POD offline) -> PIC Pelabuhan -> Manajer Ops -> Finance/HPP -> Sales/Kepala Cabang.
+
+## Driver (dikerjakan)
+- Tanda tangan POD dan QR surat jalan SUDAH ada sebelumnya (`PodForm`, `manifest/[id]/surat-jalan`).
+- Baru: antrean offline untuk bukti terima. `PodForm` menyimpan ke IndexedDB bila tanpa sinyal, `/api/pod` menerima kiriman ulang (idempoten lewat `p_client_event_id`), `AntreanOffline` menampilkan penanda tertunda (kuning) dan terkirim (hijau) di seluruh `/app`.
+- Belum: bypass/scan bongkar PIC lewat antrean offline, QR surat jalan khusus tampilan Driver.
