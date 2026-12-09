@@ -6,7 +6,7 @@ import { waNumber } from "@/lib/publicRpc";
 
 export type Lamaran = { id: string; code: string; position: string; name: string; phone: string; email: string | null; city: string; experience: string | null; sim: string | null; note: string | null; status: StatusLamaran; hrdNote: string | null; cvName: string; cvType: string; createdAt: string };
 
-export default function LamaranKartu({ a, posisi, pesan }: { a: Lamaran; posisi: string; pesan: string }) {
+export default function LamaranKartu({ a, posisi, pesan, prioritas = "" }: { a: Lamaran; posisi: string; pesan: string; prioritas?: string }) {
   const [st, setSt] = useState<StatusLamaran>(a.status);
   const [cat, setCat] = useState(a.hrdNote ?? "");
   const [err, setErr] = useState(""); const [saved, setSaved] = useState(false);
@@ -14,9 +14,9 @@ export default function LamaranKartu({ a, posisi, pesan }: { a: Lamaran; posisi:
   const wa = waNumber(a.phone);
   const simpan = (s: StatusLamaran) => { setErr(""); setSaved(false); start(async () => { const r = await ubahLamaran(a.id, s, cat); if (r.ok) { setSt(s); setSaved(true); } else setErr(r.error ?? "Gagal."); }); };
   return (
-    <article className="card stack" style={{ gap: 6 }}>
+    <article className="card stack" style={{ gap: 6, ...(prioritas ? { borderLeft: "4px solid var(--teal)" } : {}) }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}><b>{a.name}</b><span className="muted">{new Date(a.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}</span></div>
-      <div><b>{posisi}</b> · {a.city} · <span className="muted">{a.code}</span></div>
+      <div><b>{posisi}</b>{prioritas && <span className="pill" style={{ marginLeft: 6 }}>{prioritas}</span>} · {a.city} · <span className="muted">{a.code}</span></div>
       {a.sim && <div>SIM: {a.sim}</div>}
       {a.experience && <div>{a.experience}</div>}
       {a.note && <div className="muted">Catatan: {a.note}</div>}
