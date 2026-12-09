@@ -17,6 +17,14 @@ async function login(b, email) {
   const kode = "Sparepart uji " + Date.now();
   if (!(await depo.locator("#d-pengirim").isVisible())) await depo.locator("details.admnew summary").click();
   await depo.fill("#d-pengirim", "Budi Uji"); await depo.fill("#d-barang", kode); await depo.fill("#d-tujuan", "Makassar");
+  // Aturan emas: nomor kontainer dan foto fisik barang wajib. Tanpa keduanya, catatan tidak diteruskan ke Kasir.
+  await depo.getByRole("button", { name: /Simpan dan teruskan ke Kasir/ }).click(); await depo.waitForTimeout(600);
+  ok("depo tanpa nomor kontainer dan foto: catatan tidak tersimpan", !/diteruskan ke Kasir/.test(await depo.locator(".ok").first().textContent({ timeout: 800 }).catch(() => "")));
+  await depo.fill("#d-kontainer", "MSKU1234567");
+  await depo.getByRole("button", { name: /Unggah dari galeri/ }).click();
+  const png1 = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==", "base64");
+  await depo.setInputFiles("#mvfoto-berkas", { name: "kontainer.png", mimeType: "image/png", buffer: png1 }); await depo.waitForTimeout(500);
+  await depo.fill("#mvfoto-alasan", "Uji unggah foto kontainer");
   await depo.getByRole("button", { name: /Simpan dan teruskan ke Kasir/ }).click(); await depo.waitForLoadState("networkidle");
   ok("depo mencatat barang langsung", /diteruskan ke Kasir/.test(await depo.locator(".ok").first().textContent().catch(() => "")));
   // Kasir (cabang sama dengan depo: Jakarta) melihat dan mengambil

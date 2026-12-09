@@ -1,3 +1,4 @@
+import FotoDokumen from "@/components/FotoDokumen";
 import type { Metadata } from "next";
 import Icon from "@/components/Icon";
 import BackLink from "@/components/BackLink";
@@ -30,9 +31,10 @@ export default async function DepoLangsung({ searchParams }: { searchParams: Pro
               <div className="rbf"><label className="f" htmlFor="d-hpp">WhatsApp penerima</label><input id="d-hpp" name="hpPenerima" inputMode="tel" autoComplete="off" /></div></div>
             <div className="rbf"><label className="f" htmlFor="d-tujuan">Kota tujuan</label><input id="d-tujuan" name="tujuan" maxLength={120} autoComplete="off" /></div>
             <div className="rbf"><label className="f" htmlFor="d-barang">Barang</label><input id="d-barang" name="barang" required minLength={3} maxLength={300} autoComplete="off" placeholder="Contoh: 3 kardus sparepart motor" /></div>
-            <div className="rbrow"><div className="rbf"><label className="f" htmlFor="d-qty">Jumlah koli</label><input id="d-qty" name="qty" inputMode="numeric" defaultValue="1" /></div>
+            <div className="rbrow"><div className="rbf"><label className="f" htmlFor="d-qty">Jumlah koli</label><input id="d-qty" name="qty" type="number" inputMode="numeric" min={1} max={100} defaultValue="1" required /></div>
               <div className="rbf"><label className="f" htmlFor="d-berat">Perkiraan berat kg</label><input id="d-berat" name="berat" inputMode="decimal" autoComplete="off" /></div></div>
-            <div className="rbf"><label className="f" htmlFor="d-kontainer">Nomor kontainer (bila ada)</label><input id="d-kontainer" name="kontainer" maxLength={60} autoComplete="off" /></div>
+            <div className="rbf"><label className="f" htmlFor="d-kontainer">Nomor kontainer atau nama curah</label><input id="d-kontainer" name="kontainer" required minLength={2} maxLength={60} autoComplete="off" /></div>
+            <FotoDokumen bolehUnggah wajib label="Foto fisik barang di kontainer atau curah" />
             <div className="rbf"><label className="f" htmlFor="d-cat">Catatan</label><input id="d-cat" name="catatan" maxLength={300} autoComplete="off" /></div>
             <SubmitButton className="btn green" steps={["Memeriksa data…", "Meneruskan ke Kasir…"]}>Simpan dan teruskan ke Kasir</SubmitButton>
           </form>

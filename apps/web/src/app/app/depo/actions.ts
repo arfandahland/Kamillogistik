@@ -13,7 +13,7 @@ export async function catatBarangLangsung(fd: FormData) {
   const { data, error } = await staffRpc<{ code: string }>("depo_intake_create", {
     p_sender: str(fd, "pengirim"), p_sender_phone: str(fd, "hpPengirim") || null, p_receiver: str(fd, "penerima") || null, p_receiver_phone: str(fd, "hpPenerima") || null,
     p_destination: str(fd, "tujuan") || null, p_item: str(fd, "barang"), p_qty: qty, p_weight: berat != null && Number.isFinite(berat) ? berat : null,
-    p_container: str(fd, "kontainer") || null, p_note: str(fd, "catatan") || null,
+    p_container: str(fd, "kontainer") || null, p_note: str(fd, "catatan") || null, p_photo: str(fd, "foto") || null,
   });
   revalidatePath("/app/depo/langsung"); revalidatePath("/app/dari-depo");
   if (error || !data) redirect(`/app/depo/langsung?e=${encodeURIComponent(error ?? "Catatan belum tersimpan")}`);

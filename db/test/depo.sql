@@ -21,7 +21,11 @@ SELECT t.fails($$select public.invoice_issue(gen_random_uuid(), 'KG', 30, 2000, 
 SELECT t.fails($$select public.owner_create_staff('x.hrd@uji.id','X','HRD',NULL,'Sandi1234')$$, 'izin');
 -- Kondisi C: catatan barang langsung ke depo, diteruskan ke Kasir
 DO $$ DECLARE r jsonb; BEGIN
-  r := public.depo_intake_create('Budi','0811','Sari','0822','Jakarta','Sparepart motor',2,15,NULL,'datang langsung');
+  -- tanpa nomor kontainer atau tanpa foto: ditolak (aturan emas: barang fisik harus ada)
+  BEGIN PERFORM public.depo_intake_create('Budi','0811','Sari','0822','Jakarta','Sparepart motor',2,15,NULL,'x','data:image/jpeg;base64,/9j/AA=='); RAISE EXCEPTION 'harus ditolak'; EXCEPTION WHEN OTHERS THEN ASSERT SQLERRM LIKE '%nomor kontainer%', 'tanpa kontainer ditolak: ' || SQLERRM; END;
+  BEGIN PERFORM public.depo_intake_create('Budi','0811','Sari','0822','Jakarta','Sparepart motor',2,15,'MSKU123','x',NULL); RAISE EXCEPTION 'harus ditolak'; EXCEPTION WHEN OTHERS THEN ASSERT SQLERRM LIKE '%Foto fisik%', 'tanpa foto ditolak: ' || SQLERRM; END;
+  BEGIN PERFORM public.depo_intake_create('Budi','0811','Sari','0822','Jakarta','Sparepart motor',0,15,'MSKU123','x','data:image/jpeg;base64,/9j/AA=='); RAISE EXCEPTION 'harus ditolak'; EXCEPTION WHEN OTHERS THEN ASSERT SQLERRM LIKE '%minimal 1%', 'koli 0 ditolak: ' || SQLERRM; END;
+  r := public.depo_intake_create('Budi','0811','Sari','0822','Jakarta','Sparepart motor',2,15,'MSKU1234567','datang langsung','data:image/jpeg;base64,/9j/AA==');
   PERFORM set_config('t.intake', r->>'id', false);
   ASSERT jsonb_array_length(public.depo_intake_list('BARU')->'items') >= 1, 'catatan tampil di daftar depo';
 END $$;
