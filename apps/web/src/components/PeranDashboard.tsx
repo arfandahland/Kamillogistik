@@ -97,6 +97,7 @@ export function KasirDash({ d }: { d: KasirData }) {
   return (
     <section className="hub stack wrap" aria-label="Dashboard kasir">
       <h1 className="sr-only">Dashboard kasir {d.cabang}</h1>
+      <Link href="/app/baru" className="btn tap44 kasir-buat"><Icon name="plus" size={22} /> Buat resi</Link>
       <StatRow items={[
         { ikon: "box", n: d.hariIni.resi, label: "Resi dibuat hari ini" },
         { ikon: "cash", n: rupiah(total).replace("Rp", ""), label: "Uang masuk hari ini (Rp)" },

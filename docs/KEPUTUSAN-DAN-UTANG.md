@@ -82,3 +82,6 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 - Peran baru `MARKETING`: Kasir memilih marketing per resi (`shipments.marketing_user_id`, lewat `resi_set_marketing`); marketing melihat resi, omzet, dan capaian target miliknya (`/app/marketing`); Pemilik, Finance, Admin Keuangan Cabang, dan Kepala Cabang melihat `/app/marketing/laporan`; Super Admin mengatur target (`marketing_target`).
 - Admin Depo punya penanda jenis (`employee_profiles.depo_jenis`: CURAH atau KONTAINER); peran dan hak akses tetap `DEPO`.
 - Penerima serah terima disarankan sistem (`lib/penerimaSerah.ts`); pilihan petugas lain tersembunyi di bawah tombol utama.
+
+## Desain Stitch = rekomendasi tampilan (arahan pemilik, 9 Des 2026)
+Hasil Stitch (`_stitch_export/`) hanya acuan tata letak dan komponen yang lebih rapi, profesional, dan jelas. Alur kerja dan fitur yang sudah berjalan di aplikasi tetap yang berlaku; isi karangan Stitch (angka, fitur, jam batas) tidak dipakai. Brief ke Stitch harus memuat isi nyata halaman (lihat `_stitch_export/kasir-beranda-v2` sebagai contoh). Tema terang Des 2026 tetap dipertahankan (kartu tidak digelapkan seperti hasil Stitch). Sudah diterapkan: Beranda Kasir (tombol Buat resi menonjol, label kartu angka lebih terbaca).
