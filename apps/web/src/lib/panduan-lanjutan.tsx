@@ -2,12 +2,15 @@ import Link from "next/link";
 import type { Artikel } from "./panduan";
 import { DATA_A } from "./panduan-lanjutan-a";
 import { DATA_B } from "./panduan-lanjutan-b";
+import { DATA_C } from "./panduan-lanjutan-c";
+import { DATA_D } from "./panduan-lanjutan-d";
 
 /** Bagian artikel: [judul, isi, daftar butir (opsional)]. */
 export type Bagian = [string, string, string[]?];
 export type Data = {
   s: string; t: string; h: string; d: string; i: string; b: Bagian[]; f: [string, string][];
   /** Tautan layanan terkait (slug layanan). */ l?: string[];
+  /** Tanggal terbit atau pembaruan (YYYY-MM-DD). */ u?: string;
 };
 
 const LAYANAN: Record<string, string> = {
@@ -19,7 +22,7 @@ const LAYANAN: Record<string, string> = {
 /** Satu bentuk tetap untuk semua artikel lanjutan: pembuka, bagian berjudul, pertanyaan umum, dan tautan alat. Isi tiap artikel ditulis sendiri-sendiri. */
 function bangun(x: Data): Artikel {
   return {
-    slug: x.s, title: x.t, heading: x.h, description: x.d, updated: "2026-11-23", faq: x.f,
+    slug: x.s, title: x.t, heading: x.h, description: x.d, updated: x.u ?? "2026-11-23", faq: x.f,
     body: () => (<>
       <p>{x.i}</p>
       {x.b.map(([judul, isi, butir]) => (
@@ -38,4 +41,5 @@ function bangun(x: Data): Artikel {
   };
 }
 
-export const ARTIKEL_LANJUTAN: Artikel[] = [...DATA_A, ...DATA_B].map(bangun);
+const BARU = "2026-12-10";
+export const ARTIKEL_LANJUTAN: Artikel[] = [...DATA_A, ...DATA_B, ...[...DATA_C, ...DATA_D].map((x) => ({ ...x, u: BARU }))].map(bangun);

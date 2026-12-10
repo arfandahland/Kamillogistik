@@ -748,6 +748,13 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     for (const sl of ["ekspedisi-jakarta-makassar-lewat-laut", "kirim-barang-ke-papua-dan-maluku-dari-makassar", "door-to-door-port-to-door-atau-port-to-port", "kirim-barang-online-shop-umkm-ke-sulawesi", "cara-membaca-kode-resi-kamil-logistik", "jadi-mitra-ekspedisi-kamil-logistik"]) {
       const g = await get(`/panduan/${sl}`); ok(`SEO: panduan ${sl} terbuka dengan Article`, g.status === 200 && types(g.body).includes("Article") && !/undefined|NaN/.test(g.body.replace(/<script[\s\S]*?<\/script>/g, "")), String(g.status));
     }
+    for (const sl of ["alternatif-jne-jnt-lion-parcel-untuk-barang-besar", "kamus-istilah-ekspedisi-dan-logistik", "kirim-barang-cod-di-sulawesi-selatan", "cargo-udara-jakarta-makassar-cara-dan-biaya-faktor"]) {
+      const g = await get(`/panduan/${sl}`); ok(`SEO: artikel baru ${sl} punya Article, FAQPage, Breadcrumb, dan tautan Baca juga`, g.status === 200 && ["Article", "FAQPage", "BreadcrumbList"].every((t) => types(g.body).includes(t)) && /Baca juga/.test(g.body) && !/undefined|NaN/.test(g.body.replace(/<script[\s\S]*?<\/script>/g, "")), String(g.status));
+    }
+    const panIdx = await get("/panduan"); ok("SEO: indeks panduan memuat ItemList dan 100 artikel lebih", /"ItemList"/.test(panIdx.body) && (panIdx.body.match(/href="\/panduan\//g) || []).length >= 100);
+    const artOg = await get("/panduan/kamus-istilah-ekspedisi-dan-logistik"); const ogArtUrl = (artOg.body.match(/property="og:image" content="([^"]+)"/) || [])[1];
+    const ogArt = ogArtUrl ? await fetch(ogArtUrl.replace(/^https?:\/\/[^/]+/, BASE)) : { status: 0, headers: new Headers() };
+    ok("SEO: tiap artikel punya gambar pratinjau sendiri (bukan og.png umum)", ogArt.status === 200 && /image\/png/.test(ogArt.headers.get("content-type") || "") && /opengraph-image/.test(ogArtUrl || ""), String(ogArt.status));
     const idx = await get("/sitemap.xml");
     const segs = [...idx.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/^https?:\/\/[^/]+/, ""));
     ok("SEO: sitemap.xml adalah indeks dengan 4 peta situs (utama, layanan, rute, panduan)", /<sitemapindex/.test(idx.body) && segs.length === 4 && segs.every((x) => /^\/sitemap\/\d\.xml$/.test(x)), segs.join(","));

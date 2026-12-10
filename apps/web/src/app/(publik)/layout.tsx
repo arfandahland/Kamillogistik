@@ -24,6 +24,12 @@ const TABS = [
   { href: "/masuk", label: "Masuk", icon: "lock" },
 ];
 
+/** Panduan yang paling sering dicari: tautan di footer semua halaman supaya mesin pencari menemukannya dari mana saja. */
+const POPULER: [string, string][] = [
+  ["cara-hitung-ongkir-cargo", "Cara hitung ongkir"], ["alternatif-jne-jnt-lion-parcel-untuk-barang-besar", "Alternatif kurir paket"], ["cara-memilih-ekspedisi-cargo-terpercaya", "Memilih ekspedisi terpercaya"],
+  ["tips-hemat-ongkir-kirim-barang-antar-pulau", "Tips hemat ongkir"], ["alur-kirim-barang-dari-jemput-sampai-diterima", "Alur pengiriman"], ["kamus-istilah-ekspedisi-dan-logistik", "Kamus istilah"],
+];
+
 export default async function PublikLayout({ children }: { children: React.ReactNode }) {
   const wil = kelompokWilayah(await getRoutePairs());
   return (
@@ -37,11 +43,13 @@ export default async function PublikLayout({ children }: { children: React.React
           <p>{BRAND.tagline}</p>
           <nav aria-label="Tautan cepat"><Link href="/ongkir">Hitung ongkir</Link><Link href="/lacak">Cek resi</Link><Link href="/ekspedisi">Rute dan tarif</Link><Link href="/panduan">Panduan</Link><Link href="/layanan">Layanan</Link><Link href="/tentang">Tentang</Link><Link href="/jemput">Pesan jemput</Link><Link href="/klaim">Klaim</Link><Link href="/kontak">Kontak</Link><Link href="/mitra">Jadi mitra</Link><Link href="/karir">Karir</Link><Link href="/jadwal">Jadwal</Link><Link href="/peta-situs">Peta situs</Link><Link href="/syarat">Syarat</Link><Link href="/kebijakan-privasi">Privasi</Link><Link href="/masuk">Masuk petugas</Link></nav>
           {wil.length > 0 && <nav aria-label="Tujuan pengiriman" className="footwil"><b>Ekspedisi ke:</b> {wil.map((k) => <Link key={k.wilayah.slug} href={`/ekspedisi-ke-${k.wilayah.slug}`}>{k.wilayah.nama}</Link>)}</nav>}
+          <nav aria-label="Panduan populer" className="footwil"><b>Panduan populer:</b> {POPULER.map(([slug, t]) => <Link key={slug} href={`/panduan/${slug}`}>{t}</Link>)}</nav>
           <div className="footco">
             <b>{PERUSAHAAN.namaHukum}</b>
             <p>Berdiri sejak {PERUSAHAAN.tahunBerdiri} · gudang dan kantor di {PERUSAHAAN.kantor.map((k) => k.kota).join(", ")}</p>
             <p><Link href="/kontak">Alamat lengkap</Link> · {PERUSAHAAN.wa.map((w) => w.tampil).join(" / ")}</p>
             <p><a href={`mailto:${PERUSAHAAN.email}`}>{PERUSAHAAN.email}</a></p>
+            {process.env.GOOGLE_REVIEW_URL && <p><a href={process.env.GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer">Puas dengan layanan kami? Beri ulasan di Google</a></p>}
             <p className="footsoc">Ikuti kami</p>
             <Sosmed />
           </div>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbLd } from "@/lib/seo";
+import { breadcrumbLd, itemListLd } from "@/lib/seo";
+import { abs } from "@/lib/site";
 import { ARTIKEL } from "@/lib/panduan";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function Panduan() {
   return (
     <main className="wrap section stack">
-      <JsonLd data={[breadcrumbLd([{ name: "Beranda", path: "/" }, { name: "Panduan", path: "/panduan" }])]} />
+      <JsonLd data={[breadcrumbLd([{ name: "Beranda", path: "/" }, { name: "Panduan", path: "/panduan" }]), { "@context": "https://schema.org", "@type": "CollectionPage", name: "Panduan kirim barang cargo", url: abs("/panduan"), inLanguage: "id-ID", description: metadata.description }, itemListLd("Panduan kirim barang cargo", ARTIKEL.map((a) => ({ name: a.heading, path: `/panduan/${a.slug}` })))]} />
       <nav aria-label="Jejak halaman" className="crumbs"><Link href="/">Beranda</Link> › <span>Panduan</span></nav>
       <header className="card routehead">
         <h1>Panduan kirim barang cargo</h1>

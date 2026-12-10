@@ -5,7 +5,8 @@ import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import { getRoutePairs } from "@/lib/routes";
 import { ARTIKEL } from "@/lib/panduan";
-import { breadcrumbLd, organizationLd } from "@/lib/seo";
+import { artikelTerkait } from "@/lib/panduanTerkait";
+import { breadcrumbLd, orgId, organizationLd } from "@/lib/seo";
 import { abs } from "@/lib/site";
 import { waLink } from "@/lib/brand";
 
@@ -18,8 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!a) return { title: "Panduan tidak ditemukan", robots: { index: false } };
   return {
     title: a.title, description: a.description, alternates: { canonical: `/panduan/${a.slug}` },
-    openGraph: { type: "article", locale: "id_ID", title: a.title, description: a.description, images: ["/og.png"], modifiedTime: a.updated },
-    twitter: { card: "summary_large_image", images: ["/og.png"] },
+    openGraph: { type: "article", locale: "id_ID", title: a.title, description: a.description, modifiedTime: a.updated, publishedTime: a.updated, authors: ["Kamil Logistik Express"], section: "Panduan ekspedisi dan cargo" },
+    twitter: { card: "summary_large_image", title: a.title, description: a.description },
   };
 }
 
@@ -28,11 +29,13 @@ export default async function Artikel({ params }: { params: Promise<{ slug: stri
   const a = ARTIKEL.find((x) => x.slug === slug);
   if (!a) notFound();
   const pairs = await getRoutePairs();
-  const lain = ARTIKEL.filter((x) => x.slug !== a.slug).slice(0, 3);
+  const lain = artikelTerkait(a, ARTIKEL, 6);
   const ld = {
     "@context": "https://schema.org", "@type": "Article", headline: a.heading, description: a.description, inLanguage: "id-ID",
     datePublished: a.updated, dateModified: a.updated, mainEntityOfPage: abs(`/panduan/${a.slug}`), image: abs("/og.png"),
-    author: { "@type": "Organization", name: "Kamil Logistik Express" }, publisher: { "@type": "Organization", name: "Kamil Logistik Express", logo: { "@type": "ImageObject", url: abs("/logo-square.png"), width: 512, height: 512 } },
+    articleSection: "Panduan ekspedisi dan cargo", isPartOf: { "@type": "CollectionPage", name: "Panduan kirim barang cargo", url: abs("/panduan") },
+    about: { "@type": "Thing", name: "Jasa ekspedisi dan cargo antar pulau" }, keywords: a.slug.split("-").join(", "),
+    author: { "@type": "Organization", "@id": orgId, name: "Kamil Logistik Express", url: abs("/") }, publisher: { "@type": "Organization", "@id": orgId, name: "Kamil Logistik Express", logo: { "@type": "ImageObject", url: abs("/logo-square.png"), width: 512, height: 512 } },
   };
   return (
     <main className="wrap section stack">
@@ -49,7 +52,7 @@ export default async function Artikel({ params }: { params: Promise<{ slug: stri
         <a className="btn" href={waLink(`Halo Kamil Logistik, saya baru baca panduan "${a.title}" dan mau bertanya.`)}><Icon name="chat" size={22} /> Chat WhatsApp</a>
       </section>
       <section aria-labelledby="lain">
-        <h2 id="lain" className="sech">Panduan lainnya</h2>
+        <h2 id="lain" className="sech">Baca juga</h2>
         <div className="stack">{lain.map((x) => <Link key={x.slug} href={`/panduan/${x.slug}`} className="card lift"><b>{x.heading}</b></Link>)}</div>
       </section>
     </main>
