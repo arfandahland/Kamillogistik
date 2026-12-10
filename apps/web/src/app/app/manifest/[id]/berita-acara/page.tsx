@@ -1,3 +1,5 @@
+import { requireRole } from "@/lib/auth";
+import { PERAN_MANIFEST } from "@/lib/peranManifest";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MODA_LABEL } from "@kamil/core";
@@ -14,6 +16,7 @@ type B = { code: string; mode: "LAUT" | "DARAT" | "UDARA"; voyage: string | null
   rows: { resiNo: string; receiver: string; expected: number; scanned: number; missing: string[] }[] };
 
 export default async function BeritaAcara({ params }: { params: Promise<{ id: string }> }) {
+  await requireRole(PERAN_MANIFEST);
   const { id } = await params;
   const r = await staffRpc<B>("manifest_unload_report", { p_id: id });
   if (r.error || !r.data) return <main className="wrap section stack"><BackLink href={`/app/manifest/${id}`} ke="manifest" /><div className="err">{r.error ?? "Berita acara tidak tersedia."}</div></main>;

@@ -55,7 +55,7 @@ const KELOLA: Record<string, PusatItem> = Object.fromEntries([
   { href: "/app/tagihan", icon: "file", t: "Semua tagihan", d: "Cari invoice, catat pembayaran, cetak, dan kirim ke pelanggan." },
   { href: "/app/laba-rugi", icon: "chart", t: "Laba rugi per resi", d: "Tagihan dikurangi HPP vendor semua leg dan biaya manifest, per resi, rute, moda, dan kapal." },
   { href: "/app/margin", icon: "tag", t: "Margin manifest dan rute", d: "Pendapatan dikurangi biaya kapal, armada, dan pelabuhan per manifest dan per rute." },
-  { href: "/app/keuangan/komisi", icon: "bank", t: "Komisi mitra", d: "Ongkir dan komisi tiap mitra pada periode yang dipilih." },
+  { href: "/app/keuangan/komisi", icon: "bank", t: "Komisi mitra (gerai)", d: "Ongkir dan komisi tiap mitra pada periode yang dipilih." },
   { href: "/app/laporan", icon: "chart", t: "Laporan lengkap", d: "Omzet, piutang, rute, kinerja mitra, jemput dan klaim per periode. Unduh Excel untuk pembukuan." },
   { href: "/app/petugas", icon: "user", t: "Petugas", d: "Buat akun, ganti sandi, atau nonaktifkan kurir, gudang, kasir, MV, dan lainnya." },
   { href: "/app/keuangan/input-absen", icon: "clock", t: "Input absensi", d: "Masukkan jam masuk dan pulang karyawan yang lupa absen, per cabang dan tanggal." },

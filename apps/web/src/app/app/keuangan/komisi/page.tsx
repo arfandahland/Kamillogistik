@@ -24,7 +24,7 @@ export default async function Komisi({ searchParams }: { searchParams: Promise<{
     <main className="wrap narrow stack" style={{ paddingTop: 8 }}>
       <BackLink href="/app/keuangan" ke="keuangan" />
       <Link href="/app/keuangan" className="muted backlink">← Keuangan</Link>
-      <h1>Komisi mitra</h1>
+      <h1>Komisi mitra (gerai)</h1>
       <form className="card kfilter">
         <label className="f" htmlFor="dari">Dari</label><input id="dari" name="dari" type="date" defaultValue={dari} />
         <label className="f" htmlFor="sampai">Sampai</label><input id="sampai" name="sampai" type="date" defaultValue={sampai} />

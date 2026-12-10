@@ -1,3 +1,5 @@
+import { requireRole } from "@/lib/auth";
+import { PERAN_MANIFEST } from "@/lib/peranManifest";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MANIFEST_STATUS_LABEL, MODA_LABEL, OWNER_VIEW } from "@kamil/core";
@@ -31,6 +33,7 @@ const SHORT: Record<string, string> = { OPEN: "Diisi", SEALED: "Disegel", IN_TRA
 const dtl = (iso: string | null) => (iso ? new Date(new Date(iso).getTime() + 8 * 3600_000).toISOString().slice(0, 16) : "");
 
 export default async function ManifestDetail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ e?: string; ok?: string }> }) {
+  await requireRole(PERAN_MANIFEST);
   const { id } = await params;
   const sp = await searchParams;
   const [me, r] = await Promise.all([getMe(), staffRpc<M>("manifest_get", { p_id: id })]);

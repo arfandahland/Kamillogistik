@@ -1,3 +1,5 @@
+import { requireRole } from "@/lib/auth";
+import { PERAN_MANIFEST } from "@/lib/peranManifest";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MODA_LABEL } from "@kamil/core";
@@ -15,6 +17,7 @@ type M = { id: string; code: string; status: string; mode: "LAUT" | "DARAT" | "U
   shipments: { id: string; resiNo: string; receiver: string; basis?: string | null; items: { barcode: string; kg: number | null; cbm?: number }[] }[]; totals: { resi: number; items: number; kg: number; cbm?: number } };
 
 export default async function SuratJalan({ params }: { params: Promise<{ id: string }> }) {
+  await requireRole(PERAN_MANIFEST);
   const { id } = await params;
   const r = await staffRpc<M>("manifest_get", { p_id: id });
   if (r.error || !r.data) return <main className="wrap section stack"><div className="err">{r.error ?? "Manifest tidak ditemukan."}</div></main>;

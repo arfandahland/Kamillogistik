@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import SubmitButton from "@/components/SubmitButton";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
@@ -10,7 +11,8 @@ type B = { id: string; nama: string; persen: number; diatur: boolean };
 
 /** Persen komisi tiap Marketing (dari omzet). Hanya Pemilik, Super Admin, dan Kepala Cabang Jakarta; cabang lain ditolak oleh database. */
 export default async function Komisi({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string }> }) {
-  await requireRole(["SUPER_ADMIN", "OWNER", "KEPALA_CABANG"]);
+  const me = await requireRole(["SUPER_ADMIN", "OWNER", "KEPALA_CABANG"]);
+  if (me.role === "KEPALA_CABANG" && !/jakarta/i.test(me.branchName ?? "")) redirect("/app/marketing/laporan");
   const sp = await searchParams;
   const q = await staffRpc<B[]>("komisi_aturan_list");
   if (q.error) return <main className="wrap"><div className="err" role="alert">{q.error}</div></main>;

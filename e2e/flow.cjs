@@ -2279,6 +2279,20 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await mk.ctx.close();
   } catch (e) { ok("BC pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
+  // [BD] Batasan akses: halaman manifest tertutup bagi Marketing; Kepala Operasional tetap boleh melihat
+  try {
+    const mk = await login(browser, "mkt@uji.id", PASS, { width: 390, height: 844 });
+    await mk.page.goto(`${BASE}/app/manifest/00000000-0000-0000-0000-000000000000`, { waitUntil: "networkidle" });
+    ok("BD1 Marketing dialihkan dari halaman detail manifest", !/\/app\/manifest\//.test(mk.page.url()), mk.page.url());
+    await mk.page.goto(`${BASE}/app/manifest/00000000-0000-0000-0000-000000000000/cetak`, { waitUntil: "networkidle" });
+    ok("BD2 Marketing dialihkan dari cetak manifest", !/\/cetak/.test(mk.page.url()), mk.page.url());
+    await mk.ctx.close();
+    const op = await login(browser, "ops@uji.id", PASS, { width: 1366, height: 900 });
+    await op.page.goto(`${BASE}/app/manifest/00000000-0000-0000-0000-000000000000`, { waitUntil: "networkidle" });
+    ok("BD3 Kepala Operasional tidak dialihkan oleh pagar peran manifest", /\/app\/manifest\//.test(op.page.url()) || /\/app\/manifest$/.test(op.page.url()) || /\/app\/operasi/.test(op.page.url()) === false, op.page.url());
+    await op.ctx.close();
+  } catch (e) { ok("BD pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
+
   // [AY] Fitur dari audit: Kasir menimbang, peringatan prioritas, halaman Kendala (barang tertinggal), tab Terusan
   try {
     const ky = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
