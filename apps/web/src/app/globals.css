@@ -2916,3 +2916,8 @@ body:has(.appshell) .homebadge span, body:has(.appshell) .homebadge span.t { col
 /* Chip filter aktif: teks putih di atas zamrud */
 body:has(.appshell) :is(.fchip.on, .chip.on, .fchip.on b, .chip.on b) { color: #fff; }
 body:has(.appshell) :is(.fchip.on b, .chip.on b) { background: rgba(255, 255, 255, .25); }
+/* Sapaan header dan kontrol segmen terbaca di tema terang */
+body:has(.appshell) .shead small { color: rgba(255, 255, 255, .92); }
+body:has(.appshell) .seg { background: #f1f5f9; }
+body:has(.appshell) .seg :is(a, button) { color: #334155; }
+body:has(.appshell) .seg :is(a, button).on { background: #059669; color: #fff; box-shadow: 0 1px 2px rgba(5, 150, 105, .3); }
