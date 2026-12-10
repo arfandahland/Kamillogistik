@@ -2,24 +2,24 @@
 -- dipegang Kepala Operasional. Alur manifest (segel, serah ke sopir, berangkat) tidak berubah.
 -- Akun Dispatcher yang sudah ada tidak diubah otomatis; Super Admin memindahkannya secara sadar.
 
-CREATE OR REPLACE FUNCTION pg_temp.ganti_peran(p_name text, p_dari text, p_ke text) RETURNS void LANGUAGE plpgsql AS $$
-DECLARE n int; o oid; d text;
+-- Di setiap fungsi penugasan jemput/armada: bila KEPALA_OPS sudah ada, cukup buang DISPATCHER;
+-- bila belum, DISPATCHER diganti KEPALA_OPS. Aman dijalankan di basis data dengan riwayat berbeda.
+DO $$
+DECLARE f text; o oid; n int; d text;
 BEGIN
-  SELECT count(*), min(p.oid) INTO n, o FROM pg_proc p WHERE p.proname = p_name AND p.pronamespace = 'public'::regnamespace;
-  IF n <> 1 THEN RAISE EXCEPTION 'Fungsi % ditemukan % kali (harus 1).', p_name, n; END IF;
-  d := pg_get_functiondef(o);
-  IF position(p_dari IN d) = 0 THEN
-    IF position(p_ke IN d) > 0 THEN RETURN; END IF;
-    RAISE EXCEPTION 'Pola tidak ditemukan di %: %', p_name, p_dari;
-  END IF;
-  EXECUTE replace(d, p_dari, p_ke);
+  FOREACH f IN ARRAY ARRAY['staff_pickups','staff_pickup_events','staff_pickup_set','staff_fleet','staff_pickup_assign','staff_pickup_unassign'] LOOP
+    SELECT count(*), min(p.oid) INTO n, o FROM pg_proc p WHERE p.proname = f AND p.pronamespace = 'public'::regnamespace;
+    IF n <> 1 THEN RAISE EXCEPTION 'Fungsi % ditemukan % kali (harus 1).', f, n; END IF;
+    d := pg_get_functiondef(o);
+    IF position('''DISPATCHER''' IN d) = 0 THEN CONTINUE; END IF;
+    IF position('''KEPALA_OPS''' IN d) > 0 THEN
+      d := replace(replace(d, ',''DISPATCHER''', ''), '''DISPATCHER'',', '');
+    ELSE
+      d := replace(d, '''DISPATCHER''', '''KEPALA_OPS''');
+    END IF;
+    EXECUTE d;
+  END LOOP;
 END $$;
-
-SELECT pg_temp.ganti_peran('staff_pickups', ',''CS_SALES'',''DISPATCHER'']', ',''CS_SALES'',''KEPALA_OPS'']');
-SELECT pg_temp.ganti_peran('staff_pickup_events', ',''CS_SALES'',''DISPATCHER'']', ',''CS_SALES'',''KEPALA_OPS'']');
-SELECT pg_temp.ganti_peran('staff_fleet', ',''MITRA_POS'',''DISPATCHER'']', ',''MITRA_POS'',''KEPALA_OPS'']');
-SELECT pg_temp.ganti_peran('staff_pickup_assign', ',''MITRA_POS'',''DISPATCHER'']', ',''MITRA_POS'',''KEPALA_OPS'']');
-SELECT pg_temp.ganti_peran('staff_pickup_unassign', ',''MITRA_POS'',''DISPATCHER'']', ',''MITRA_POS'',''KEPALA_OPS'']');
 
 -- Akun baru dengan peran Dispatcher tidak lagi bisa dibuat atau dipindahkan ke peran itu.
 DO $$
