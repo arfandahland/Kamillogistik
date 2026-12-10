@@ -330,9 +330,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/page.tsx": {
-    "mtime": 1796860770.5421698,
-    "seen": 1796863716.8313723,
-    "ast_hash": "9b55e71157eb31ab5fa8697adae81d09",
+    "mtime": 1796877523.749785,
+    "seen": 1796877684.945973,
+    "ast_hash": "ed2d4acc52999991c3341119daa83dd2",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/pengaturan/page.tsx": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/StaffShell.tsx": {
-    "mtime": 1796861594.273288,
-    "seen": 1796863716.8342419,
-    "ast_hash": "4a7abe9a508be4a38d9137e939cf4215",
+    "mtime": 1796877664.1383724,
+    "seen": 1796877684.9501321,
+    "ast_hash": "46da89d8cf269a9b3beb300ca9228f8e",
     "semantic_hash": ""
   },
   "apps/web/src/components/SubmitButton.tsx": {
@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1796860701.2912133,
-    "seen": 1796863716.8384752,
-    "ast_hash": "88603353d9ca06eb63dbffcac292cb76",
+    "mtime": 1796877505.3703442,
+    "seen": 1796877684.9557247,
+    "ast_hash": "12c559423a629a172ae2fe1aa1d23c04",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "e2e/flow.cjs": {
-    "mtime": 1796868124.1251628,
-    "seen": 1796868377.7726386,
-    "ast_hash": "59cc5f966c45e865f1aeab1f974f28fd",
+    "mtime": 1796877572.9788296,
+    "seen": 1796877684.9564548,
+    "ast_hash": "55ebc9b9cd98fb1d4dad50938cbfab7b",
     "semantic_hash": ""
   },
   "e2e/kamera.cjs": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1796861034.8867295,
-    "seen": 1796863716.8388472,
-    "ast_hash": "59a396eb2f273c2fc3b8490e5bf4c380",
+    "mtime": 1796877523.7476785,
+    "seen": 1796877684.9565346,
+    "ast_hash": "e40e3b9e07b5c0389c1b7be528da9026",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
@@ -1062,9 +1062,9 @@
     "semantic_hash": ""
   },
   "packages/core/src/service/staffText.ts": {
-    "mtime": 1796873686.057547,
-    "seen": 1796873785.2205713,
-    "ast_hash": "f62de5680500b693fe93d6678d794638",
+    "mtime": 1796877523.7490902,
+    "seen": 1796877684.9569423,
+    "ast_hash": "52cbb53b40027b23997aac0dec02ba0a",
     "semantic_hash": ""
   },
   "packages/core/src/service/supabaseRepo.ts": {
@@ -8736,9 +8736,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/timbang/page.tsx": {
-    "mtime": 1796860731.398585,
-    "seen": 1796863716.8318603,
-    "ast_hash": "0804cf8917c38cb3b348485387c30bb4",
+    "mtime": 1796877523.7447298,
+    "seen": 1796877684.946721,
+    "ast_hash": "f1bcf21a24550921a9c76b6a948e41b9",
     "semantic_hash": ""
   },
   "apps/web/src/components/TimbangForm.tsx": {
@@ -9000,9 +9000,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/lib/panduanAwal.ts": {
-    "mtime": 1796860740.630553,
-    "seen": 1796863716.8351748,
-    "ast_hash": "d05e009ba4e97cf3a096fc68b58aa07b",
+    "mtime": 1796877587.6150532,
+    "seen": 1796877684.951396,
+    "ast_hash": "7c1083f99931bfb5b0876c1bebd1306b",
     "semantic_hash": ""
   },
   "docs/panduan-penggunaan.html": {
@@ -9888,9 +9888,9 @@
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
-    "mtime": 1796860786.766101,
-    "seen": 1796863716.8403797,
-    "ast_hash": "93df56d63c72fac7442dff46f28bb9db",
+    "mtime": 1796877580.967354,
+    "seen": 1796877684.9586594,
+    "ast_hash": "143b1566ddf86a3346b258eaa768de48",
     "semantic_hash": ""
   },
   "docs/PETA-ARSITEKTUR.md": {
@@ -10002,9 +10002,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/depo/masuk/page.tsx": {
-    "mtime": 1796630900.3237295,
-    "seen": 1796632204.5892694,
-    "ast_hash": "4bf0eda43c46f9325951433f5d875e65",
+    "mtime": 1796877539.8561454,
+    "seen": 1796877684.942256,
+    "ast_hash": "b20e7342a0943a71e05ecf885e33f55b",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/depo/muat/page.tsx": {
@@ -10050,9 +10050,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/baru/cari-action.ts": {
-    "mtime": 1796637779.7257395,
-    "seen": 1796638203.362308,
-    "ast_hash": "ae223acc3eadc54eb324fd030087c9fe",
+    "mtime": 1796877560.1177804,
+    "seen": 1796877684.9418995,
+    "ast_hash": "1103d3229f6d3683447f5e7368dd25dd",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/bayar-tujuan/actions.ts": {
@@ -10080,9 +10080,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/PengirimLangganan.tsx": {
-    "mtime": 1796637779.7307825,
-    "seen": 1796638203.3699622,
-    "ast_hash": "a8106dba34c15349176b44dafb33b95f",
+    "mtime": 1796877560.1179883,
+    "seen": 1796877684.9496124,
+    "ast_hash": "9b41f1100d4454602c7a23cc2a10a0ff",
     "semantic_hash": ""
   },
   "e2e/alur-kasir-keuangan.cjs": {
@@ -10368,9 +10368,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/marketing/page.tsx": {
-    "mtime": 1796742882.3300073,
-    "seen": 1796743213.993897,
-    "ast_hash": "3926877bb155ca1e67225857f79ba16f",
+    "mtime": 1796877664.1398935,
+    "seen": 1796877684.945416,
+    "ast_hash": "5eff349d0f795df54a485de378f27888",
     "semantic_hash": ""
   },
   "apps/web/src/components/MarketingField.tsx": {
@@ -10458,9 +10458,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/lib/roleMenus.ts": {
-    "mtime": 1796788683.9823458,
-    "seen": 1796788722.0994647,
-    "ast_hash": "30c57583c10d5f35feba7aeaea6ce3d2",
+    "mtime": 1796877664.1388109,
+    "seen": 1796877684.9515867,
+    "ast_hash": "9348330ef585f20caee377cfb53b38db",
     "semantic_hash": ""
   },
   "_stitch_export/depo-muat/screen.html": {
@@ -10995,6 +10995,18 @@
     "mtime": 1796869950.4653268,
     "seen": 1796869955.2366447,
     "ast_hash": "d9aee5ddf3822fbb0542ed6f8ae6adef",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/app/operasi/actions.ts": {
+    "mtime": 1796877539.8425643,
+    "seen": 1796877684.945968,
+    "ast_hash": "70a25d9f60a17ead4740f9e9a4232037",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/app/operasi/page.tsx": {
+    "mtime": 1796877539.8428442,
+    "seen": 1796877684.9459705,
+    "ast_hash": "35746ea70b85922b96cdae3ac53a1e21",
     "semantic_hash": ""
   },
   "package-lock.json": {
