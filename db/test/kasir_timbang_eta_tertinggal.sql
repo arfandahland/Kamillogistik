@@ -6,6 +6,7 @@ SELECT t.as_user('00000000-0000-0000-0000-000000000001');
 DO $$ BEGIN
   PERFORM set_config('t.dp', (public.owner_create_staff('dp119@uji.id','Depo 119','DEPO',current_setting('t.jkt')::uuid,'Sandi1234'))->>'userId', false);
   PERFORM set_config('t.gm', (public.owner_create_staff('gm119@uji.id','Gudang 119','HUB_MANAGER',current_setting('t.mks')::uuid,'Sandi1234'))->>'userId', false);
+  PERFORM set_config('t.gj', (public.owner_create_staff('gj119@uji.id','Gudang JKT 119','HUB_MANAGER',current_setting('t.jkt')::uuid,'Sandi1234'))->>'userId', false);
 END $$;
 RESET ROLE;
 -- resi di gudang asal Jakarta dengan 2 koli
@@ -14,14 +15,16 @@ VALUES ('TST-K-1','RITEL',current_setting('t.jkt')::uuid,current_setting('t.mks'
 INSERT INTO public.shipment_items(shipment_id, barcode) SELECT id, resi_no || '-01' FROM public.shipments WHERE resi_no='TST-K-1';
 INSERT INTO public.shipment_items(shipment_id, barcode) SELECT id, resi_no || '-02' FROM public.shipments WHERE resi_no='TST-K-1';
 SELECT set_config('t.k1', (select id::text from public.shipments where resi_no='TST-K-1'), false);
--- Kasir Jakarta mengisi berat dan ukuran sendiri (tanpa Staf Gudang)
+-- Sejak migrasi 123 Kasir hanya melihat timbang; Kepala gudang yang menginput
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
+SELECT t.fails($$select public.measure_shipment(current_setting('t.k1')::uuid, '[{"weightKg":10},{"weightKg":12}]'::jsonb)$$, 'izin');
+SELECT t.as_user(current_setting('t.gj')::uuid);
 DO $$ DECLARE r jsonb; BEGIN
   r := public.measure_shipment(current_setting('t.k1')::uuid, '[{"weightKg":10,"lCm":50,"wCm":40,"hCm":30},{"weightKg":12}]'::jsonb);
-  ASSERT (r->>'totalKg')::numeric = 22, 'Kasir menyimpan berat total 22 kg: ' || r::text;
+  ASSERT (r->>'totalKg')::numeric = 22, 'Kepala gudang menyimpan berat total 22 kg: ' || r::text;
 END $$;
 RESET ROLE;
-DO $$ BEGIN ASSERT (SELECT status FROM public.shipments WHERE id = current_setting('t.k1')::uuid) = 'SORTED_INVOICED', 'resi siap diinvoice setelah Kasir isi timbang'; END $$;
+DO $$ BEGIN ASSERT (SELECT status FROM public.shipments WHERE id = current_setting('t.k1')::uuid) = 'SORTED_INVOICED', 'resi siap diinvoice setelah Kepala gudang isi timbang'; END $$;
 
 -- Auto-ETA: berangkat tanpa ETA => 5 sampai 10 hari; ETA yang diisi petugas tidak ditimpa
 INSERT INTO public.manifests(code, type, origin_id, dest_id, status, mode) VALUES ('TST-M-119','MASTER',current_setting('t.jkt')::uuid,current_setting('t.mks')::uuid,'SEALED','LAUT'), ('TST-M-120','MASTER',current_setting('t.jkt')::uuid,current_setting('t.mks')::uuid,'SEALED','LAUT');
