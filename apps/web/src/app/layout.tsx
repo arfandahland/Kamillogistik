@@ -5,6 +5,7 @@ import NavProgress from "@/components/NavProgress";
 import CariPilih from "@/components/CariPilih";
 import ValidasiTampak from "@/components/ValidasiTampak";
 import PwaRegister from "@/components/PwaRegister";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -28,7 +29,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id">
-      <body><NavProgress /><CariPilih /><ValidasiTampak /><PwaRegister />{children}</body>
+      <body><NavProgress /><CariPilih /><ValidasiTampak /><PwaRegister />{children}<Analytics /></body>
     </html>
   );
 }
