@@ -2263,7 +2263,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
 
   // [BC] Komisi marketing: diatur Pemilik, dilihat Marketing
   try {
-    const ow = await login(browser, "owner@uji.id", PASS, { width: 1366, height: 900 });
+    const ow = await login(browser, "owner@uji.id", "Pemilik2026x", { width: 1366, height: 900 });
     await ow.page.goto(`${BASE}/app/marketing/komisi`, { waitUntil: "networkidle" });
     ok("BC1 Pemilik membuka Aturan komisi marketing", /Aturan komisi marketing/.test(await ow.page.locator("main").innerText()));
     const f = ow.page.locator("form:has-text('Komisi (%')").first();
