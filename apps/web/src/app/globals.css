@@ -2710,3 +2710,4 @@ body:not(:has(.appshell)) .crumbs a { color: #0b6a58; }
   body:not(:has(.appshell)) .hint,
   body:not(:has(.appshell)) .card p { font-size: 15.5px; line-height: 1.55; }
 }
+body:not(:has(.appshell)) .sosmed.big a { color: #0b6a58; }
