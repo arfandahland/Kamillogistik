@@ -9036,9 +9036,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/lib/pusat.ts": {
-    "mtime": 1796860740.630276,
-    "seen": 1796863716.835238,
-    "ast_hash": "2bcceb3c682e3f237cf0d789fc2e8cbf",
+    "mtime": 1796878629.0786407,
+    "seen": 1796878642.2284176,
+    "ast_hash": "ed9307f52e85221411f96aac8c713028",
     "semantic_hash": ""
   },
   "db/migrations/056_data_awal_lengkap.sql": {
@@ -11037,6 +11037,12 @@
     "mtime": 1796877505.3668423,
     "seen": 1796877874.3148763,
     "ast_hash": "e17a33196012b06b9d452943b31beca2",
+    "semantic_hash": ""
+  },
+  "db/migrations/124_marketing_prospek_peringkat.sql": {
+    "mtime": 1796877632.6531093,
+    "seen": 1796878642.2285635,
+    "ast_hash": "9f9c32289bd91db0ade905a23a860b4a",
     "semantic_hash": ""
   },
   "package-lock.json": {
