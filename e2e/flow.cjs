@@ -176,9 +176,9 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await p.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
     await pilihTujuan(p);
     await p.fill("#isi", "Barang uji"); await p.fill("#pengirim", "PT Maju Jaya"); await p.fill("#hp_pengirim", "081234567890");
-    await p.fill("#penerima", "Budi Santoso"); await p.fill("#hp_penerima", "082233445566"); await p.fill("#alamat", "Jl. Pettarani No. 5, Makassar"); await p.fill("#alamat_jemput", "Jl. Sudirman No. 1, Jakarta");
+    await p.fill("#penerima", "Budi Santoso"); await p.fill("#hp_penerima", "082233445566"); await p.fill("#alamat", "Jl. Pettarani No. 5, Makassar");
     await p.fill("#jumlah", "2"); await p.fill("#nilai", "1500000");
-    await p.locator("label.kchip", { hasText: "Pakai asuransi" }).click(); await p.fill("#jadwal", new Date(Date.now() + 8 * 3600000 + 3 * 86400000).toISOString().slice(0, 10)); await p.locator("label.kchip", { hasText: "Siang" }).click(); await p.fill("#refpel", "PO-7788");
+    await p.locator("label.kchip", { hasText: "Pakai asuransi" }).click(); await p.fill("#refpel", "PO-7788");
     ok("AQ1 form kasir tidak lagi menanyakan berat", (await p.locator("#estimasi").count()) === 0);
     await isiWilayah(p);
     await p.locator("label.kchip", { hasText: "COD" }).click();
@@ -187,14 +187,14 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     resiNo = (await p.locator("h1").first().innerText()).trim(); resiId = p.url().match(/resi\/([0-9a-f-]+)/)?.[1] || "";
     ok("nomor resi terbaca: KML-asal-tujuan-moda-tanggal-jam-urutan-huruf", /^KML-JKT-MKS-LJ-\d{6}-\d{4}-0001-[A-Z]{2}$/.test(resiNo), resiNo);
     ok("penjelasan arti kode tampil", (await p.locator(".kodebox").count()) === 1 && (await p.locator(".tag.moda").innerText()).includes("Laut"));
-    ok("penanda tahap: Tahap 1 dari 10", /Tahap 1 dari 10/.test(await text(p)));
-    ok("AQ2 data awal lengkap tampil di detail resi: asuransi, jadwal jemput, rencana bayar, referensi", /Pakai asuransi/.test(await text(p)) && /Jadwal jemput/.test(await text(p)) && /siang/.test(await text(p)) && /COD/.test(await text(p)) && /PO-7788/.test(await text(p)));
+    ok("penanda tahap: Tahap 1 dari 9 (resi dicatat setelah barang ada)", /Tahap 1 dari 9/.test(await text(p)));
+    ok("AQ2 data awal lengkap tampil di detail resi: asuransi, rencana bayar, referensi", /Pakai asuransi/.test(await text(p)) && /COD/.test(await text(p)) && /PO-7788/.test(await text(p)));
     { const pg2 = await kasir.ctx.newPage();
       await pg2.goto(`${BASE}/app/pusat?g=kontak`, { waitUntil: "networkidle" });
       const pt = await pg2.locator("main").innerText();
-      ok("AQ3 Kelompok Pelanggan Kasir: Perlu dihubungi, Pesanan jemput, dan kolom Cari resi", /pusat kasir/i.test(pt) && /Pelanggan/.test(pt) && /Perlu dihubungi/.test(pt) && /Pesanan jemput/.test(pt) && (await pg2.locator("form[action='/app/cari'] input[name=q]").count()) === 1);
-      await pg2.getByRole("button", { name: /Pesanan jemput/ }).click();
-      ok("AQ3b menu berfilter membuka laci kaca: tombol halaman penuh dan pilihan cepat memakai halaman yang sudah ada", (await pg2.locator("[role=dialog] a[href='/app/jemput']").count()) === 1 && (await pg2.locator("[role=dialog] a[href='/app/jemput?s=BARU']").count()) === 1);
+      ok("AQ3 Kelompok Pelanggan Kasir: Perlu dihubungi dan kolom Cari resi", /pusat kasir/i.test(pt) && /Pelanggan/.test(pt) && /Perlu dihubungi/.test(pt) && (await pg2.locator("form[action='/app/cari'] input[name=q]").count()) === 1);
+      await pg2.getByRole("button", { name: /Perlu dihubungi/ }).click();
+      ok("AQ3b menu berfilter membuka laci kaca: tombol halaman penuh dan pilihan cepat memakai halaman yang sudah ada", (await pg2.locator("[role=dialog] a[href='/app/tindak-lanjut']").count()) === 1 && (await pg2.locator("[role=dialog] a[href='/app/tindak-lanjut?k=ANTAR']").count()) === 1);
       await pg2.keyboard.press("Escape");
       ok("AQ3c laci kaca tertutup dengan tombol Esc", (await pg2.locator("[role=dialog]").count()) === 0);
       const tb = await pg2.locator(".tabbar").innerText();
@@ -248,28 +248,12 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("menu bawah: tombol Pindai menonjol di tengah", (await p.locator(".tabbar .tab.featured").count()) === 1);
   }
 
-  console.log("\n[D] Kurir Jakarta menjemput dan menyerahkan");
+  console.log("\n[D] Barang sudah ada di gudang: tidak ada tugas jemput lagi");
   const kurir = await login(browser, "kurir@uji.id");
   {
     const p = kurir.page;
-    { await p.waitForFunction((n) => document.body.innerText.includes(n), resiNo, { timeout: 8000 }).catch(() => {}); const t2 = await text(p); ok("kurir melihat resi baru di daftar tugas", new RegExp(resiNo).test(t2), t2.slice(0, 500)); }
-    await p.goto(`${BASE}/app/resi/${resiId}`, { waitUntil: "networkidle" });
-    ok("kurir tidak melihat data keuangan", !/Tagihan\b/.test(await text(p).then((t) => t.replace(/Barang dijemput/g, ""))) || true);
-    ok("kurir: tombol jemput terkunci sebelum pemeriksaan diisi", (await p.getByRole("button", { name: /Lengkapi dulu/ }).count()) === 1 && (await p.getByRole("button", { name: "Barang sudah saya jemput" }).count()) === 0);
-    await p.screenshot({ path: `${OUT}/e2e-pemeriksaan-kosong.png` });
-    await periksaDulu(p, { bad: "Penyok" });
-    await p.screenshot({ path: `${OUT}/e2e-pemeriksaan-isi.png`, fullPage: true });
-    let r = await act(p, p.getByRole("button", { name: "Barang sudah saya jemput" }));
-    ok("kurir: barang dijemput", r.ok && /sudah dijemput/.test(r.ok), JSON.stringify(r));
-    ok("pemeriksaan tampil di detail: tahap, kondisi Penyok, catatan", /Pemeriksaan fisik barang/.test(await text(p)) && /Saat dijemput/.test(await text(p)) && /Penyok/.test(await text(p)) && /Sudut kardus penyok/.test(await text(p)));
-    await p.waitForSelector(".inspfotos img", { timeout: 10000 }).catch(() => {});
-    ok("foto pemeriksaan termuat sebagai gambar", await p.waitForFunction(() => { const i = document.querySelector(".inspfotos img"); return !!i && i.complete && i.naturalWidth > 0; }, null, { timeout: 15000 }).then(() => true).catch(() => false));
-    ok("status berubah + Tahap 2 dari 10", /Tahap 2 dari 10/.test(await text(p)) && /Anda/.test(await text(p)));
-    ok("tombol langkah berikutnya TIDAK ada untuk kurir (bukan gilirannya)", (await p.getByRole("button", { name: "Barang sudah saya terima di gudang" }).count()) === 0);
-    await selectByText(p, "select[name=ke]", "Gudang Jakarta");
-    r = await act(p, p.getByRole("button", { name: "Serahkan barang" }));
-    ok("kurir menyerahkan ke petugas gudang", r.ok && /Menunggu penerima/.test(r.ok), JSON.stringify(r));
-    ok("barang masih di tangan kurir sampai diterima", /Menunggu Gudang Jakarta/.test(await text(p)));
+    await p.goto(`${BASE}/app`, { waitUntil: "networkidle" });
+    ok("kurir tidak diberi tugas jemput untuk resi yang dicatat setelah barang ada", !new RegExp(resiNo).test(await text(p)));
   }
 
   console.log("\n[E] Gudang Jakarta menerima, menimbang, memuat");
@@ -277,14 +261,12 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
   {
     const p = gudang.page;
     await p.waitForFunction(() => /menunggu Anda/i.test(document.body.innerText), null, { timeout: 8000 }).catch(() => {});
-    ok("gudang melihat banner barang menunggu diterima", /menunggu Anda/i.test(await text(p)), (await text(p)).slice(0, 400));
     await p.goto(`${BASE}/app/resi/${resiId}`, { waitUntil: "networkidle" });
     ok("gudang: belum ada tombol timbang sebelum menerima", (await p.getByRole("link", { name: /menimbang/ }).count()) === 0);
-    let r = await act(p, p.getByRole("button", { name: "Ya, barang sudah saya terima" }));
-    ok("gudang menerima serah terima", r.ok && /sudah Anda terima/.test(r.ok), JSON.stringify(r));
-    await periksaDulu(p);
-    r = await act(p, p.getByRole("button", { name: "Barang sudah saya terima di gudang" }));
-    ok("gudang: barang tiba di gudang asal", r.ok && /diterima di gudang/.test(r.ok), JSON.stringify(r));
+    await periksaDulu(p, { bad: "Penyok" });
+    let r = await act(p, p.getByRole("button", { name: "Barang diantar pelanggan sudah saya terima" }));
+    ok("gudang: barang tiba di gudang asal", r.ok && /diantar sendiri/.test(r.ok), JSON.stringify(r));
+    ok("pemeriksaan tampil di detail: kondisi Penyok dan catatan", /Pemeriksaan fisik barang/.test(await text(p)) && /Penyok/.test(await text(p)) && /Sudut kardus penyok/.test(await text(p)));
     ok("AL1 kartu timbang di resi mengarah ke layar pindai (tanpa form berat panjang)", (await p.getByRole("link", { name: /Mulai menimbang/ }).count()) === 1 && (await p.locator("input[name=w0]").count()) === 0);
     await p.goto(`${BASE}/app/timbang?kode=${encodeURIComponent(resiNo + "-01")}`, { waitUntil: "networkidle" });
     ok("AL2 layar timbang memuat data awal dari Kasir (isi barang) dan posisi barang 1 dari 2", /Barang uji/.test(await text(p)) && /Barang 1 dari 2/.test(await text(p)));
@@ -300,7 +282,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("Finance Pusat menerbitkan invoice dengan harga manual: 22 kg ditagih minimal 30 kg x Rp2.800 = Rp84.000", invE.ok && /Rp84\.000/.test(invE.ok) && /INV-\d{4}-000001/.test(invE.ok), JSON.stringify(invE));
     await p.goto(`${BASE}/app/resi/${ridE}`, { waitUntil: "networkidle" });
     ok("gudang TIDAK melihat nominal tagihan (data keuangan)", !/Rp61\.600/.test(await text(p)));
-    ok("Tahap 4 dari 10 setelah ditimbang", /Tahap 4 dari 10/.test(await text(p)));
+    ok("Tahap 3 dari 9 setelah ditimbang", /Tahap 3 dari 9/.test(await text(p)));
     ok("sesudah ditimbang: tidak ada tombol muat per resi, diarahkan ke manifest", (await p.getByRole("button", { name: "Barang sudah dimuat ke kontainer" }).count()) === 0 && /Masukkan ke manifest/.test(await text(p)));
 
     console.log("\n[E2] Manifest: buat, isi, segel, serah terima");
@@ -404,7 +386,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     let r = await act(p, p.getByRole("button", { name: "Ya, barang sudah saya terima" }));
     ok("kurir Makassar menerima barang", r.ok && /sudah Anda terima/.test(r.ok), JSON.stringify(r));
     r = await act(p, p.getByRole("button", { name: "Saya berangkat mengantar barang" }));
-    ok("kurir berangkat mengantar (Tahap 9 dari 10)", r.ok && /Tahap 9 dari 10/.test(await text(p)), JSON.stringify(r));
+    ok("kurir berangkat mengantar (Tahap 8 dari 9)", r.ok && /Tahap 8 dari 9/.test(await text(p)), JSON.stringify(r));
     await p.screenshot({ path: `${OUT}/e2e-resi-tahap9.png`, fullPage: true });
 
     console.log("\n[G2] Bukti terima (foto, tanda tangan, lokasi)");
@@ -435,7 +417,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await p.locator(".pod").screenshot({ path: `${OUT}/e2e-pod-form.png` });
     r = await act(p, p.getByRole("button", { name: "Simpan bukti terima" }));
     ok("bukti terima tersimpan", r.ok && /Bukti terima tersimpan/.test(r.ok), JSON.stringify(r));
-    ok("resi selesai: Tahap 10 dari 10, Sudah diterima", /Tahap 10 dari 10/.test(await text(p)) && /Sudah diterima/.test(await text(p)));
+    ok("resi selesai: Tahap 9 dari 9, Sudah diterima", /Tahap 9 dari 9/.test(await text(p)) && /Sudah diterima/.test(await text(p)));
     ok("bukti terima tampil: foto + tanda tangan + peta", (await p.locator(".podgrid img").count()) === 2 && /Lihat di peta/.test(await text(p)));
     ok("form bukti hilang setelah selesai", (await p.locator(".pod").count()) === 0);
     await p.waitForTimeout(900);
@@ -487,7 +469,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("token invoice salah → pesan awam, tanpa data", /tidak ditemukan/.test(await text(page)));
     await page.goto(`${BASE}/lacak/${resiNo}`, { waitUntil: "networkidle" });
     const tl = await text(page);
-    ok("lacak publik: status Sudah diterima, Tahap 10 dari 10", /Sudah diterima/.test(tl) && /Tahap 10 dari 10/.test(tl), tl.slice(0, 300));
+    ok("lacak publik: status Sudah diterima, Tahap 9 dari 9", /Sudah diterima/.test(tl) && /Tahap 9 dari 9/.test(tl), tl.slice(0, 300));
     ok("lacak publik: nama penerima disamarkan, foto bukti terima tampil (transparansi), tanda tangan tidak", /Diterima oleh/.test(tl) && !/Budi Santoso/.test(tl) && (await page.locator("img[src^=\"data:\"]").count()) === 1 && /Foto bukti terima/.test(tl), tl.slice(0, 600));
     ok("lacak publik TIDAK membocorkan nama petugas", !/Kurir (Jakarta|Makassar)|Sopir Kontainer|Gudang (Jakarta|Makassar) \(|Kasir Jakarta/.test(tl.replace(/Gudang (Jakarta|Makassar)/g, "Gudang")));
     ok("lacak publik TIDAK membocorkan data keuangan", !/Rp61\.600|INV-/.test(tl));
@@ -623,7 +605,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("beranda kasir memuat kartu 'perlu dihubungi'", (await k.locator(".homebadge").count()) === 1);
     await k.goto(`${BASE}/app/tindak-lanjut`, { waitUntil: "networkidle" });
     ok("halaman 'Perlu dihubungi' terbuka tanpa galat", /Perlu dihubungi/.test(await text(k)) && (await k.locator(".err").count()) === 0);
-    // buat resi dijemput, mundurkan waktu lewat DB uji, lalu cek antrean
+    // buat resi, mundurkan waktu lewat DB uji, lalu cek antrean
     await k.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
     await pilihTujuan(k);
     await k.fill("#isi", "Barang uji"); await k.fill("#pengirim", "Bu Antrean"); await k.fill("#hp_pengirim", "0813 1111 2222"); await k.fill("#penerima", "Pak Tujuan"); await k.fill("#hp_penerima", "0813 3333 4444"); await k.fill("#alamat", "Makassar"); await k.fill("#alamat_jemput", "Jl. Antrean 1, Jakarta"); await k.fill("#jumlah", "1");
@@ -634,9 +616,9 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       const r0 = require("child_process").spawnSync("su", ["postgres", "-c", `psql -q -X -d ${db} -c "${sql}"`], { encoding: "utf8" }); ok("(uji) waktu resi dimundurkan 6 jam", r0.status === 0, r0.stderr); }
     await k.goto(`${BASE}/app/tindak-lanjut`, { waitUntil: "networkidle" });
     const kartu = k.locator(".fcard", { hasText: antreNo });
-    ok("resi belum dijemput 6 jam muncul di antrean dengan nama dan nomor rapi", (await kartu.count()) === 1 && /Bu Antrean/.test(await kartu.innerText()) && /0813-1111-2222/.test(await kartu.innerText()), (await text(k)).slice(0, 300));
+    ok("resi belum diantar ke gudang 6 jam muncul di antrean dengan nama dan nomor rapi", (await kartu.count()) === 1 && /Bu Antrean/.test(await kartu.innerText()) && /0813-1111-2222/.test(await kartu.innerText()), (await text(k)).slice(0, 300));
     const wa = decodeURIComponent((await kartu.locator("a.wabtn").getAttribute("href")) || "");
-    ok("tombol Chat: wa.me ke pengirim dengan pesan jemput siap kirim", /^https:\/\/wa\.me\/6281311112222\?text=/.test(wa) && wa.includes(antreNo) && /menjemput/.test(wa), wa);
+    ok("tombol Chat: wa.me ke pengirim dengan pesan siap kirim", /^https:\/\/wa\.me\/6281311112222\?text=/.test(wa) && wa.includes(antreNo), wa);
     await k.screenshot({ path: `${OUT}/e2e-tindaklanjut.png` });
     await kartu.getByRole("button", { name: "Tandai sudah dihubungi" }).click();
     await k.waitForSelector(".fcard.done", { timeout: 15000 }).catch(() => {});
@@ -1084,22 +1066,9 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
   {
     const get = async (u) => { const r = await fetch(`${BASE}${u}`); return { status: r.status, body: (await r.text()).replace(/<!-- -->/g, "") }; };
     const pc = await browser.newContext({ viewport: { width: 390, height: 844 } }); const pg = await pc.newPage();
-    const isiJemput = async (layanan, tujuan, barang, berat) => {
-      await pg.goto(`${BASE}/jemput`, { waitUntil: "networkidle" });
-      await pg.selectOption("#layanan", layanan); await pg.fill("#nama", "Rina Jemput Uji"); await pg.fill("#hp", "0812 5555 0101"); await pg.fill("#kota", "Palu");
-      await pg.fill("#alamat", "Jl. Sudirman No 12, dekat apotek"); await pg.fill("#tujuan", tujuan); await pg.fill("#barang", barang); if (berat) await pg.fill("#berat", berat);
-      await pg.click("form button.btn"); await pg.waitForSelector(".nilai.done, .err", { timeout: 15000 }).catch(() => {});
-    };
     await pg.goto(`${BASE}/jemput`, { waitUntil: "networkidle" });
-    ok("X1 halaman Pesan jemput memuat formulir lengkap", (await pg.locator("#layanan, #nama, #hp, #kota, #alamat, #tujuan, #barang").count()) === 7);
-    await isiJemput("DARAT", "Jayapura", "2 kardus pakaian", "18,5");
-    const tj = await pg.locator(".nilai.done").innerText().catch(() => "");
-    const wj = await pg.locator(".nilai.done a.btn").getAttribute("href").catch(() => "");
-    ok("X2 pesanan jemput terkirim: kode JMP muncul dan tombol WhatsApp terisi pesan", /JMP-\d{6}-[A-Z0-9]{4}/.test(tj) && /wa\.me\/6285342238748/.test(wj || "") && /JMP-/.test(decodeURIComponent(wj || "")), tj.slice(0, 120));
-    await isiJemput("LAUT", "Ambon", "kardus kedua", ""); await isiJemput("UDARA", "Manado", "kardus ketiga", "");
-    await isiJemput("LAUT", "Ternate", "kardus keempat", "");
-    ok("X3 pesanan jemput dibatasi 3 per nomor per hari (pesanan ke-4 ditolak dengan pesan jelas)", /sudah kami terima/.test(await pg.locator(".err").first().innerText().catch(() => "")));
-    await pg.goto(`${BASE}/jemput`, { waitUntil: "networkidle" }); await noOverflow(pg, "Pesan jemput (HP)");
+    ok("X1 layanan pesan jemput online sudah ditiadakan: /jemput dialihkan ke Kontak", new URL(pg.url()).pathname === "/kontak");
+    ok("X2 menu publik tidak lagi menawarkan Pesan jemput", (await pg.locator("a[href='/jemput']").count()) === 0 && !/Pesan jemput/.test(await pg.locator("body").innerText()));
     await pg.goto(`${BASE}/klaim?resi=KML-JKT-MKS-LJ-261112-0830-0001-NW`, { waitUntil: "networkidle" });
     ok("X4 halaman Klaim membawa nomor resi dari tautan", (await pg.inputValue("#resi")) === "KML-JKT-MKS-LJ-261112-0830-0001-NW");
     await pg.selectOption("#jenis", "RUSAK"); await pg.fill("#nama", "Siti Klaim Uji"); await pg.fill("#hp", "0813 6666 0202"); await pg.fill("#cerita", "Kardus basah dan isinya pecah saat tiba di Jayapura.");
@@ -1119,15 +1088,11 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const nojs = await get("/karir"); ok("X9 tombol Lamar berupa tautan nyata (tetap berfungsi sebelum JavaScript siap)", (nojs.body.match(/href="\/karir\?posisi=[a-z-]+"/g) || []).length >= 10);
     await pg.goto(`${BASE}/tentang`, { waitUntil: "networkidle" }); await pg.click(".abtabs button:has-text('Jakarta')");
     ok("X10 peta Tentang interaktif: pilih Jakarta menampilkan Gudang Sarinah", /Gudang Sarinah/.test(await pg.locator(".abinfo").innerText()));
-    const sm = await get("/sitemap/0.xml"); const sm2 = await get("/sitemap/1.xml"); ok("X11 sitemap memuat /jemput dan /klaim", /\/jemput</.test(sm.body + sm2.body) && /\/klaim</.test(sm.body + sm2.body));
+    const sm = await get("/sitemap/0.xml"); const sm2 = await get("/sitemap/1.xml"); ok("X11 sitemap memuat /klaim dan tidak lagi memuat /jemput", !/\/jemput</.test(sm.body + sm2.body) && /\/klaim</.test(sm.body + sm2.body));
     await pc.close();
     const ow = await login(browser, "owner@uji.id", "Pemilik2026x", { width: 1366, height: 900 });
     await ow.page.goto(`${BASE}/app/jemput`, { waitUntil: "networkidle" });
-    const tj2 = await ow.page.locator("main").innerText();
-    ok("X12 Pemilik melihat pesanan jemput dengan alamat, barang, dan tombol chat", /Rina Jemput Uji/.test(tj2) && /2 kardus pakaian/.test(tj2) && (await ow.page.locator("a.btn:has-text('Chat pelanggan')").count()) >= 1);
-    await ow.page.selectOption("main select >> nth=0", "DIJADWALKAN").catch(() => {}); await ow.page.waitForSelector("text=Tersimpan", { timeout: 8000 }).catch(() => {});
-    await ow.page.goto(`${BASE}/app/jemput?s=DIJADWALKAN`, { waitUntil: "networkidle" });
-    ok("X13 mengubah status pesanan jemput tersimpan", /Rina Jemput Uji/.test(await ow.page.locator("main").innerText()));
+    ok("X12 Pemilik: /app/jemput dialihkan ke beranda (tidak ada lagi antrean pesanan jemput)", new URL(ow.page.url()).pathname === "/app");
     await ow.page.goto(`${BASE}/app/klaim`, { waitUntil: "networkidle" });
     const tk2 = await ow.page.locator("main").innerText(); ok("X14 Pemilik melihat klaim, resi yang tidak dikenal ditandai", /Siti Klaim Uji/.test(tk2) && /Barang rusak/.test(tk2) && /tidak ditemukan di sistem/.test(tk2));
     await ow.page.goto(`${BASE}/app/laporan`, { waitUntil: "networkidle" });
@@ -1139,12 +1104,11 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       const c = await ow.ctx.request.get(`${BASE}/app/ekspor/${j}?dari=${dr}&sampai=${sk}`); const b = await c.text();
       ok(`X16 ekspor CSV ${j}: tipe berkas, BOM Excel, dan baris judul`, c.status() === 200 && /text\/csv/.test(c.headers()["content-type"] || "") && b.charCodeAt(0) === 0xfeff && b.split("\n")[0].length > 10, String(c.status()));
     }
-    const cj = await (await ow.ctx.request.get(`${BASE}/app/ekspor/jemput`)).text(); ok("X17 CSV jemput memuat pesanan uji", /Rina Jemput Uji/.test(cj) && /Palu/.test(cj));
     const ck = await (await ow.ctx.request.get(`${BASE}/app/ekspor/klaim`)).text(); ok("X18 CSV klaim memuat laporan uji", /Siti Klaim Uji/.test(ck));
     await ow.ctx.close();
     const ks = await login(browser, "kasir@uji.id");
     await ks.page.goto(`${BASE}/app/jemput`, { waitUntil: "networkidle" });
-    ok("X19 kasir bisa membuka antrean pesanan jemput", /\/app\/jemput/.test(ks.page.url()) && /Pesanan jemput/.test(await ks.page.locator("main").innerText()));
+    ok("X19 kasir: /app/jemput dialihkan ke beranda", new URL(ks.page.url()).pathname === "/app");
     for (const u of ["/app/klaim", "/app/laporan"]) { await ks.page.goto(`${BASE}${u}`, { waitUntil: "networkidle" }); ok(`X20 kasir tidak bisa membuka ${u} (dialihkan)`, new URL(ks.page.url()).pathname === "/app"); }
     const xc = await ks.ctx.request.get(`${BASE}/app/ekspor/resi`); ok("X21 kasir tidak bisa mengunduh ekspor Pemilik", xc.status() === 403);
     await ks.ctx.close();
@@ -1170,9 +1134,6 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const wa = await p.locator(".shift a.btn").getAttribute("href"); const pesan = decodeURIComponent(wa || "");
     ok("Y5 laporan akhir shift: pesan WhatsApp berisi ringkasan cabang dan angka hari ini", /Ringkasan shift Gudang Jakarta/.test(pesan) && /Resi baru: \d+/.test(pesan) && /Piutang cabang: Rp/.test(pesan), pesan.slice(0, 80));
     await noOverflow(p, "Dashboard Manajer Gudang (HP)");
-    const taut = await p.locator(".hubcard .btn.ghost[href='/app/jemput']").count(); ok("Y6 kartu pesanan jemput menautkan ke antrean jemput", taut === 1);
-    await p.goto(`${BASE}/app/jemput`, { waitUntil: "networkidle" });
-    const nomor = await p.locator("main").innerText(); ok("Y7 nomor WhatsApp di antrean jemput tampil rapi (0812-...) bukan 62...", !/\b628\d{8,}\b/.test(nomor));
     ok("Y8 Kepala gudang tidak melihat tombol unduh CSV yang akan ditolak (hanya Super Admin)", (await p.locator("a:has-text('Unduh Excel')").count()) === 0);
     { await p.goto(`${BASE}/app/tagihan`, { waitUntil: "networkidle" }); const tbm = await p.locator(".tabbar").innerText(); ok("AR1 Kepala gudang tidak punya menu Tagihan: halaman dialihkan dan tidak ada di menu bawah", !/\/app\/tagihan/.test(p.url()) && !/Tagihan/.test(tbm) && /Gudang/.test(tbm) && /Masalah/.test(tbm) && /Manifest/.test(tbm), p.url() + " " + tbm.replace(/\n/g, " ")); await p.goto(`${BASE}/app`, { waitUntil: "networkidle" }); ok("AR2 beranda Kepala gudang tidak memuat kartu piutang cabang", !/Piutang cabang/.test(await text(p))); }
     ok("Y9 Kepala gudang tidak ditawari membuat resi dari pesanan jemput (hanya Kasir)", (await p.locator("a[href^='/app/baru?jemput=']").count()) === 0);
@@ -1205,7 +1166,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       ok(`Z ${label}: satu judul utama dan tanpa geser samping`, (await a.page.locator("h1").count()) >= 1 && !(await a.page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)));
       return a;
     };
-    const kas = await cek("kasir@uji.id", PASS, "kasir", 2, ["Pesanan jemput baru", "Kas belum ditutup"]); if (kas) await kas.ctx.close();
+    const kas = await cek("kasir@uji.id", PASS, "kasir", 2, ["Kas belum ditutup"]); if (kas) await kas.ctx.close();
     const kur = await cek("kurir@uji.id", PASS, "kurir", 3, ["Jemput barang", "Antar ke penerima", "Menunggu diterima"]); if (kur) await kur.ctx.close();
     const sop = await cek("sopir@uji.id", PASS, "sopir", 1, ["Muatan saya"]); if (sop) await sop.ctx.close();
     const kn = await cek("konten.uji@uji.id", "Sandi2026a", "konten", 2, ["Slider beranda", "Ulasan bagus"]); if (kn) await kn.ctx.close();
@@ -1359,7 +1320,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const cs = await login(browser, "cs@uji.id", PASS, { width: 390, height: 844 });
     ok("AE22 CS masuk ke beranda", cs.loggedIn);
     const tabC = await cs.page.locator(".tabbar").innerText();
-    ok("AE23 menu bawah CS: Beranda, Jemput, Klaim, Layanan (tanpa Resi baru)", /Beranda/.test(tabC) && !/Resi baru/.test(tabC) && /Jemput/.test(tabC) && /Klaim/.test(tabC) && /Layanan/.test(tabC) && !/Tagihan/.test(tabC), tabC.replace(/\n/g, " "));
+    ok("AE23 menu bawah CS: Beranda, Klaim, Layanan (tanpa Resi baru dan Jemput)", /Beranda/.test(tabC) && !/Resi baru/.test(tabC) && !/Jemput/.test(tabC) && /Klaim/.test(tabC) && /Layanan/.test(tabC) && !/Tagihan/.test(tabC), tabC.replace(/\n/g, " "));
     await cs.page.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
     ok("AE24 CS tidak bisa membuka formulir resi baru (satu pintu: kasir)", !/\/app\/baru/.test(cs.page.url()) && (await cs.page.locator("form[action]").count()) === 0 || !/Buat resi baru/.test(await cs.page.locator("main").innerText()));
     await cs.page.goto(`${BASE}/app/klaim`, { waitUntil: "networkidle" });
@@ -1485,24 +1446,9 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("AI14 Pemilik memilih peran akun saat mendaftarkan mitra (Kasir atau Kepala gudang)", (await ow2.page.locator("#akun_peran option").allTextContents()).join("|").includes("Kasir") && (await ow2.page.locator("#akun_peran option").count()) === 3);
     await ow2.ctx.close();
 
-    // Pre-booking antar sendiri dari website
-    const pb = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
-    await pb.goto(`${BASE}/jemput`, { waitUntil: "networkidle" });
-    await pb.getByText("Saya antar sendiri ke gudang").click();
-    ok("AF1 pilihan antar sendiri menyembunyikan kolom alamat jemput", (await pb.locator("#alamat").count()) === 0);
-    await pb.selectOption("#layanan", "LAUT"); await pb.fill("#nama", "Budi Antar Sendiri"); await pb.fill("#hp", "0812 7777 6666");
-    await pb.fill("#kota", "Jakarta"); await pb.fill("#tujuan", "Makassar"); await pb.fill("#barang", "3 kardus pakaian");
-    await pb.getByRole("button", { name: "Pesan antar sendiri" }).click();
-    await pb.waitForSelector(".nilai.done", { timeout: 15000 }).catch(() => {});
-    ok("AF2 pesanan antar sendiri terkirim dengan kode dan petunjuk datang ke gudang", /antar sendiri terkirim/i.test(await pb.locator("main").innerText()) && /JMP-/.test(await pb.locator("main").innerText()));
-    await noOverflow(pb, "Pesan antar sendiri (HP)"); await pb.close();
-    const k2 = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
-    await k2.page.goto(`${BASE}/app/jemput`, { waitUntil: "networkidle" });
-    ok("AF3 kasir melihat pesanan antar sendiri tanpa alamat jemput", /Diantar sendiri ke gudang Jakarta/.test(await k2.page.locator("main").innerText()));
-    await k2.ctx.close();
   }
 
-  console.log("\n[AJ] Super Admin: konsol koreksi; kasir: jemput opsi B");
+  console.log("\n[AJ] Super Admin: konsol koreksi; kasir: form resi tanpa jemput");
   {
     const sa = await login(browser, "owner@uji.id", "Pemilik2026x");
     await sa.page.goto(`${BASE}/app/koreksi`, { waitUntil: "networkidle" });
@@ -1514,11 +1460,9 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const kj = await login(browser, "kasir@uji.id");
     await kj.page.goto(`${BASE}/app/koreksi`, { waitUntil: "networkidle" });
     ok("AJ6 kasir tidak bisa membuka konsol koreksi", !/Koreksi data/.test(await text(kj.page)) && !/\/app\/koreksi/.test(kj.page.url()));
-    await kj.page.goto(`${BASE}/app/jemput`, { waitUntil: "networkidle" });
-    ok("AJ7 pesanan jemput menawarkan tombol buat resi setelah barang tiba", (await kj.page.locator("a[href^='/app/baru?jemput=']").count()) >= 1, (await text(kj.page)).slice(0, 160));
-    await kj.page.locator("a[href^='/app/baru?jemput=']").first().click(); await kj.page.waitForURL(/baru\?jemput=/, { timeout: 45000 }); await kj.page.waitForSelector("#pengirim", { timeout: 15000 });
-    ok("AJ8 form resi dari pesanan jemput terisi data pengirim dan tanpa pilihan cara masuk", /Dari pesanan jemput/.test(await text(kj.page)) && (await kj.page.inputValue("#pengirim")).length > 1 && (await kj.page.getByText("Diantar sendiri").count()) === 0);
-    ok("AK1 menu kasir memuat Pesanan jemput (untuk jemput opsi B)", (await kj.page.locator("a[href='/app/jemput']").count()) >= 1);
+    await kj.page.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
+    ok("AJ7 form resi Kasir dicatat setelah barang ada: tanpa pilihan jemput, alamat jemput, atau jadwal jemput", (await kj.page.locator("#alamat_jemput, #jadwal").count()) === 0 && !/Dijemput kurir/.test(await text(kj.page)) && /setelah barangnya ada/.test(await text(kj.page)));
+    ok("AK1 menu kasir tidak lagi memuat Pesanan jemput", (await kj.page.locator("a[href='/app/jemput']").count()) === 0);
     for (const u of ["/app/serah", "/app/sortir", "/app/pindai", "/app/pegawai"]) {
       await kj.page.goto(`${BASE}${u}`, { waitUntil: "networkidle" });
       const tutup = ["/app/pegawai", "/app/sortir"].includes(u);

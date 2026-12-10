@@ -2,6 +2,8 @@
 -- Pesan jemput, klaim, laporan, dan ekspor: pelanggan anonim hanya bisa mengirim; petugas berizin yang membaca.
 RESET ROLE;
 SELECT t.as_anon();
+SELECT t.fails($$select public.public_pickup_request('Budi Santoso','081200000201','Palu','Jl. Sudirman No 5','Makassar','DARAT','Kardus pakaian',10,NULL,NULL)$$, 'permission denied');
+RESET ROLE;
 SELECT t.fails($$select public.public_pickup_request('Al','081200000201','Palu','Jl. Sudirman No 5','Makassar','DARAT','Kardus pakaian',10,NULL,NULL)$$, 'nama');
 SELECT t.fails($$select public.public_pickup_request('Budi Santoso','123','Palu','Jl. Sudirman No 5','Makassar','DARAT','Kardus pakaian',10,NULL,NULL)$$, 'Nomor WhatsApp');
 SELECT t.fails($$select public.public_pickup_request('Budi Santoso','081200000201','Palu','Jl. Sudirman No 5','Makassar','KAPAL','Kardus pakaian',10,NULL,NULL)$$, 'jenis layanan');
@@ -15,6 +17,7 @@ DO $$ DECLARE r jsonb; BEGIN
 END $$;
 SELECT t.fails($$select public.public_pickup_request('Budi Santoso','081200000201','Palu','Jl. Sudirman No 5','Makassar','DARAT','Kardus lagi',5,NULL,NULL)$$, 'sudah kami terima');
 
+SELECT t.as_anon();
 SELECT t.fails($$select public.public_claim('', 'BASI','Siti Aminah','081200000301','Barang tiba dalam keadaan pecah total')$$, 'jenis masalah');
 SELECT t.fails($$select public.public_claim('', 'RUSAK','Siti Aminah','081200000301','pecah')$$, 'jelas');
 DO $$ DECLARE r jsonb; BEGIN
@@ -80,8 +83,8 @@ SELECT t.fails($$select public.staff_claim_set(gen_random_uuid(),'SELESAI',NULL,
 RESET ROLE;
 \echo 'JEMPUT, KLAIM, LAPORAN DAN EKSPOR LOLOS'
 
--- ===== 033: pre-booking antar sendiri =====
-SELECT t.as_anon();
+-- ===== 033: pre-booking antar sendiri (RPC publik ditutup di migrasi 128; uji logika sebagai pemilik DB) =====
+RESET ROLE;
 SELECT t.fails($$select public.public_pickup_request('Budi Antar','081200000555','Jakarta','','Makassar','LAUT','3 kardus pakaian',NULL,NULL,NULL,'TERBANG')$$, 'dijemput atau diantar');
 SELECT t.fails($$select public.public_pickup_request('Budi Antar','081200000555','Jakarta','x','Makassar','LAUT','3 kardus pakaian',NULL,NULL,NULL,'JEMPUT')$$, 'alamat penjemputan');
 DO $$ DECLARE r jsonb; BEGIN

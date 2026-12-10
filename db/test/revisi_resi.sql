@@ -103,7 +103,6 @@ SELECT 'penutupan_resi OK' AS hasil;
 
 -- ================= 044: jemput opsi B (resi dibuat setelah barang tiba) =================
 RESET ROLE;
-SELECT t.as_anon();
 DO $$ DECLARE r jsonb; BEGIN
   r := public.public_pickup_request('Rina Jemput B','081299990044','Jakarta','Jl. Melati No 9, Jakarta','Makassar','LAUT','Dus pakaian',20,NULL,NULL);
   PERFORM set_config('t.pj', r->>'code', false);

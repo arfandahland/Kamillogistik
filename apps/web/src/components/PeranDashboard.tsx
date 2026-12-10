@@ -39,7 +39,6 @@ export function OwnerInsights({ d }: { d: OwnerInsight }) {
     { n: p.selisih, t: "selisih manifest terbuka", href: "/app/manifest", ikon: "shield" },
     { n: p.tagihanLewat, t: `tagihan lewat jatuh tempo (${rupiah(p.piutangLewat)})`, href: "/app/tagihan", ikon: "cash" },
     { n: p.klaimTerbuka, t: "klaim atau keluhan belum selesai", href: "/app/klaim", ikon: "shield" },
-    { n: p.jemputBaru, t: "pesanan jemput website belum diproses", href: "/app/jemput", ikon: "truck" },
     { n: p.calonMitra, t: "calon mitra baru menunggu dihubungi", href: "/app/calon-mitra", ikon: "store" },
     { n: p.lamaranBaru, t: "lamaran kerja baru", href: "/app/lamaran", ikon: "users" },
   ].filter((x) => x.n > 0);
@@ -102,7 +101,6 @@ export function KasirDash({ d }: { d: KasirData }) {
         { ikon: "box", n: d.hariIni.resi, label: "Resi dibuat hari ini" },
         { ikon: "cash", n: rupiah(total).replace("Rp", ""), label: "Uang masuk hari ini (Rp)" },
         { ikon: "lock", n: d.belumTutup.jumlah, label: "Pembayaran belum ditutup", sub: d.belumTutup.jumlah ? "Ketuk untuk tutup kas" : "Kas sudah rapi", href: "/app/kas", warm: d.belumTutup.jumlah > 0 },
-        { ikon: "truck", n: d.jemputBaru, label: "Pesanan jemput baru", sub: d.jemputTerlewat ? `${d.jemputTerlewat} terlewat` : d.jemputBaru ? "Ketuk untuk memproses" : "Belum ada", href: "/app/jemput", warm: d.jemputBaru > 0 || d.jemputTerlewat > 0 },
       ]} />
       <div className="hubgrid">
         <Kartu ikon="box" judul="Menunggu gudang menimbang" flag={d.perluTimbang.length > 0} aksi={<span className="pill">{d.perluTimbang.length}</span>}>

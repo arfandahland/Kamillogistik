@@ -5,10 +5,10 @@ import BackLink from "@/components/BackLink";
 import StatRow from "@/components/StatRow";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
-import type { KurirPilihan } from "@/components/JemputKartu";
 
 export const metadata: Metadata = { title: "Armada dan Kurir" };
 
+type KurirPilihan = { id: string; nama: string; status: "IDLE" | "ON_DUTY"; tugas: number; antar: number };
 type Armada = { kurir: (KurirPilihan & { cabang: string | null; terakhir: string | null })[]; belumDitugaskan: number; terlewat: number };
 
 export default async function ArmadaHalaman() {
@@ -21,13 +21,11 @@ export default async function ArmadaHalaman() {
     <main className="wrap narrow stack" style={{ paddingTop: 8 }}>
       <BackLink />
       <h1>Armada dan kurir</h1>
-      <p className="muted" style={{ marginTop: -6 }}>Kurir bertugas bila punya tugas jemput atau barang yang sedang diantar. Selain itu dianggap bebas dan siap diberi tugas.</p>
+      <p className="muted" style={{ marginTop: -6 }}>Kurir bertugas bila punya tugas atau barang yang sedang diantar. Selain itu dianggap bebas dan siap diberi tugas.</p>
       {q.error && <div className="err" role="alert">{q.error}</div>}
       <StatRow items={[
         { ikon: "users", n: idle, label: "Kurir bebas" },
         { ikon: "truck", n: duty, label: "Sedang bertugas" },
-        { ikon: "alert", n: d?.belumDitugaskan ?? 0, label: "Jemputan belum ditugaskan", href: "/app/jemput?k=belum", warm: (d?.belumDitugaskan ?? 0) > 0 },
-        { ikon: "clock", n: d?.terlewat ?? 0, label: "Terlewat jadwal", href: "/app/jemput?k=terlewat", warm: (d?.terlewat ?? 0) > 0 },
       ]} />
       <div className="stagger fstack">
         {(d?.kurir ?? []).map((k) => (
@@ -39,7 +37,6 @@ export default async function ArmadaHalaman() {
         ))}
         {(d?.kurir ?? []).length === 0 && !q.error && <div className="card kosong-kartu"><span className="kosong-ik"><Icon name="truck" size={28} /></span><b>Belum ada kurir di cabang ini</b><p className="muted" style={{ margin: "4px 0 0" }}>Pemilik membuat akun kurir di menu Petugas.</p></div>}
       </div>
-      <p><Link className="btn" href="/app/jemput">Atur penugasan jemput</Link></p>
     </main>
   );
 }

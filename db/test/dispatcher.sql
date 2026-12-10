@@ -9,7 +9,7 @@ DO $$ BEGIN
   PERFORM set_config('t.kur2', (public.owner_create_staff('kurir2.sub@uji.id','Kurir Dua','DRIVER',current_setting('t.sub')::uuid,'Sandi1234'))->>'userId', false);
   PERFORM set_config('t.ksb', (public.owner_create_staff('kasir.jmp@uji.id','Kasir Jemput','MITRA_POS',current_setting('t.sub')::uuid,'Sandi1234'))->>'userId', false);
 END $$;
-SELECT t.as_anon();
+RESET ROLE;
 DO $$ BEGIN PERFORM public.public_pickup_request('Rina Wati','081200000777','Surabaya','Jl. Basuki Rahmat 10','Makassar','DARAT','Kardus pakaian',12,NULL,'Telepon dulu'); END $$;
 RESET ROLE;
 SELECT set_config('t.pk', (SELECT id::text FROM public.pickup_requests ORDER BY created_at DESC LIMIT 1), false);

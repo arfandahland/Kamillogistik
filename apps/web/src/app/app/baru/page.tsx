@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import { CAN_CREATE_ORDER } from "@kamil/core";
 import { staffRpc, getMe, type Staff } from "@/lib/supabase/server";
 import SubmitButton from "@/components/SubmitButton";
-import CaraMasukField from "@/components/CaraMasukField";
 import ModaField from "@/components/ModaField";
 import PelangganField from "@/components/PelangganField";
 import WilayahField from "@/components/WilayahField";
@@ -22,19 +21,18 @@ import type { KasirData } from "@/components/PeranDashboard";
 
 export const metadata: Metadata = { title: "Buat Resi Baru" };
 
-export default async function Baru({ searchParams }: { searchParams: Promise<{ e?: string; jemput?: string; depo?: string }> }) {
-  const { e, jemput, depo } = await searchParams;
+export default async function Baru({ searchParams }: { searchParams: Promise<{ e?: string; depo?: string }> }) {
+  const { e, depo } = await searchParams;
   const me = (await getMe()).data;
   if (!me || !CAN_CREATE_ORDER.includes(me.role)) redirect("/app");
-  const [tujuanR, pjR, perR, mktR, kasR] = await Promise.all([
+  const [tujuanR, perR, mktR, kasR] = await Promise.all([
     staffRpc<{ id: string; name: string; city: string }[]>("staff_dest_hubs"),
-    jemput && /^[0-9a-f-]{36}$/i.test(jemput) ? staffRpc<{ id: string; code: string; name: string; phone: string; address: string; itemDesc: string; status: string; shipmentId: string | null }>("staff_pickup_get", { p_id: jemput }) : Promise.resolve({ data: null }),
     staffRpc<{ id: string; name: string; top: number }[]>("staff_list_customers"),
     staffRpc<{ id: string; nama: string }[]>("marketing_list"),
     me.role === "MITRA_POS" ? staffRpc<KasirData>("kasir_dashboard") : Promise.resolve(null),
   ]);
   const kd = kasR?.data ?? null;
-  const tujuan = tujuanR.data ?? [], pj = pjR.data, perusahaan = perR.data ?? [];
+  const tujuan = tujuanR.data ?? [], perusahaan = perR.data ?? [];
   const depoId = depo && /^[0-9a-f-]{36}$/i.test(depo) ? depo : null;
   const dep = depoId ? (await staffRpc<{ items: { id: string; code: string; pengirim: string; hpPengirim: string | null; penerima: string | null; hpPenerima: string | null; tujuan: string | null; barang: string; qty: number; beratKg: number | null; kontainer: string | null; catatan: string | null }[] }>("depo_intake_list")).data?.items.find((x) => x.id === depoId) : null;
 
@@ -43,22 +41,20 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
     <main className="wrap section stack rbpage">
       <BackLink />
       <header className="pghead">
-        <div><h1>Buat resi baru</h1><p className="muted">Isi lima bagian di bawah dari atas ke bawah. Tombol Buat resi ada di paling bawah.</p></div>
+        <div><h1>Buat resi baru</h1><p className="muted">Catat resi setelah barangnya ada, di depo atau di gudang. Isi lima bagian dari atas ke bawah; tombol Buat resi ada di paling bawah.</p></div>
       </header>
       {kd && <StatRow items={[
         { ikon: "box", n: kd.hariIni.resi, label: "Resi dibuat hari ini" },
         { ikon: "cash", n: rupiah(kd.hariIni.tunai + kd.hariIni.transfer).replace("Rp", ""), label: "Uang masuk hari ini (Rp)" },
         { ikon: "lock", n: kd.belumTutup.jumlah, label: "Pembayaran belum ditutup", href: "/app/kas", warm: kd.belumTutup.jumlah > 0 },
-        { ikon: "truck", n: kd.jemputBaru, label: "Pesanan jemput baru", href: "/app/jemput", warm: kd.jemputBaru > 0 || kd.jemputTerlewat > 0 },
       ]} />}
-      {pj && <div className="banner"><b>Dari pesanan jemput {pj.code}</b><p style={{ margin: "4px 0 0" }}>Barang sudah dijemput dan tiba di gudang. Resi dibuat sekarang dan langsung tercatat Di gudang asal. Alamat jemput: {pj.address}</p></div>}
       {dep && <div className="banner"><b>Dari catatan depo {dep.code}</b><p style={{ margin: "4px 0 0" }}>{dep.barang} · {dep.qty} koli{dep.beratKg != null ? ` · ± ${dep.beratKg} kg` : ""}. Pengirim: {dep.pengirim}{dep.hpPengirim ? ` (${dep.hpPengirim})` : ""}. Penerima: {dep.penerima ?? "belum diisi"}{dep.hpPenerima ? ` (${dep.hpPenerima})` : ""}{dep.tujuan ? `, tujuan ${dep.tujuan}` : ""}{dep.kontainer ? `, kontainer ${dep.kontainer}` : ""}.{dep.catatan ? ` Catatan: ${dep.catatan}` : ""} Setelah resi dibuat, catatan ini otomatis terhubung.</p></div>}
       {e && <div className="err" role="alert">{e}</div>}
       {tujuan.length === 0 ? <section className="card"><p className="muted" style={{ margin: 0 }}>Belum ada gudang tujuan yang aktif. Hubungi pemilik.</p></section> : (
         <form className="rbform" action={buatResi}>
           <nav className="rbnav" aria-label="Loncat ke bagian">{[["b1", "Rute"], ["b2", "Pengirim"], ["b3", "Penerima"], ["b4", "Barang"], ["b5", "Bayar"]].map(([h, t], i) => <a key={h} href={`#${h}`}><span>{i + 1}</span>{t}</a>)}</nav>
           <input type="hidden" name="ref" value={randomUUID()} />
-          {pj && <input type="hidden" name="jemput" value={pj.id} />}
+          <input type="hidden" name="masuk" value="DROPOFF" />
           {dep && <input type="hidden" name="depo" value={dep.id} />}
           {/* Dua kolom seimbang di komputer: kiri Rute + Penerima, kanan Pengirim + Barang + Pembayaran. Di HP urutan tetap 1 sampai 5 (CSS order). */}
           <div className="rbkol">
@@ -77,8 +73,6 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
                   <ModaField />
                 </div>
               </div>
-              {!pj && <CaraMasukField kotaAsal={me.branchName?.replace(/^Gudang /, "") ?? undefined} />}
-              {pj && <p className="hint">Barang masuk lewat pesanan jemput, jadi cara masuk tidak perlu dipilih.</p>}
             </section>
 
             <section className="card rbsek" id="b3">
@@ -106,8 +100,8 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
             <section className="card rbsek" id="b2">
               <h2 className="tbjudul"><span className="tbno">2</span> Pengirim</h2>
               <PelangganField perusahaan={perusahaan} />
-              <PengirimLangganan nama={pj?.name ?? ""} hp={pj?.phone ?? ""} />
-              <p className="hint">Wajib diisi dan benar. Dipakai untuk kabar jemput dan tagihan lewat WhatsApp.</p>
+              <PengirimLangganan nama="" hp="" />
+              <p className="hint">Wajib diisi dan benar. Dipakai untuk kabar pengiriman dan tagihan lewat WhatsApp.</p>
             </section>
 
             <section className="card rbsek" id="b4">
@@ -178,19 +172,6 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
                   <input id="tgl_resi" name="tgl_resi" type="date" max={hariIni} />
                   <p className="hint">Isi hanya bila resi ini menyusul atau harus mengikuti tanggal sebelumnya. Tanggal tidak boleh di masa depan.</p>
                 </div>
-              </div>
-              <div className="rbrow">
-                <div className="rbf">
-                  <label className="f" htmlFor="jadwal">Tanggal jemput (bila dijemput kurir)</label>
-                  <input id="jadwal" name="jadwal" type="date" />
-                </div>
-                <fieldset className="kchips rbf" aria-label="Waktu jemput">
-                  <legend className="f">Waktu jemput</legend>
-                  <label className="kchip"><input type="radio" name="waktu" value="" defaultChecked /> Bebas</label>
-                  <label className="kchip"><input type="radio" name="waktu" value="PAGI" /> Pagi</label>
-                  <label className="kchip"><input type="radio" name="waktu" value="SIANG" /> Siang</label>
-                  <label className="kchip"><input type="radio" name="waktu" value="SORE" /> Sore</label>
-                </fieldset>
               </div>
               <MetodeBayar />
               <SuratJalanField />
