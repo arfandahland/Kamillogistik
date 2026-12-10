@@ -69,7 +69,7 @@ export default async function Marketing({ searchParams }: { searchParams: Promis
       )}
       {pk.data && pk.data.length > 0 && (
         <section className="card stack" aria-label="Peringkat marketing bulan ini"><h2 style={{ margin: 0 }}>Peringkat bulan ini</h2>
-          <ol className="plain">{pk.data.map((m, i) => <li key={m.id}><b>{i + 1}. {m.nama}{m.saya ? " (Anda)" : ""}</b> <span className="muted">{rupiah(m.omzet)} · {m.resi} resi</span></li>)}</ol>
+          <ol className="plain">{pk.data.map((m) => <li key={m.id}><b>{m.nama}{m.saya ? " (Anda)" : ""}</b> <span className="muted">{rupiah(m.omzet)} · {m.resi} resi</span></li>)}</ol>
         </section>
       )}
       {(() => {

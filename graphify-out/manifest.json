@@ -10152,9 +10152,9 @@
     "semantic_hash": ""
   },
   "e2e/audit-tampilan.cjs": {
-    "mtime": 1796876586.521008,
-    "seen": 1796876597.337409,
-    "ast_hash": "52d5c391145c4faf711e5710bb25642a",
+    "mtime": 1796901843.4403245,
+    "seen": 1796902145.1668487,
+    "ast_hash": "a1b7227f223f7a6a1b2547c1b39023eb",
     "semantic_hash": ""
   },
   "db/migrations/107_resi_terusan_tertaut.sql": {
@@ -10368,9 +10368,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/marketing/page.tsx": {
-    "mtime": 1796880677.419953,
-    "seen": 1796880810.2120469,
-    "ast_hash": "3547bab1ebeb577094539072f2de5d0a",
+    "mtime": 1796902126.1181836,
+    "seen": 1796902145.1659694,
+    "ast_hash": "85edf7190bd10f6840275e3d4b120cc3",
     "semantic_hash": ""
   },
   "apps/web/src/components/MarketingField.tsx": {
@@ -10740,9 +10740,9 @@
     "semantic_hash": ""
   },
   "db/test/kasir_timbang_eta_tertinggal.sql": {
-    "mtime": 1796821669.3690891,
-    "seen": 1796876597.3373177,
-    "ast_hash": "",
+    "mtime": 1796889592.6668825,
+    "seen": 1796902145.1667717,
+    "ast_hash": "c9e2b4821777472d544c3a14b4f5e018",
     "semantic_hash": ""
   },
   ".claude/skills/antislop-human/contrast-check.py": {
@@ -11079,6 +11079,18 @@
     "mtime": 1796884248.8592432,
     "seen": 1796884397.943574,
     "ast_hash": "f0685e19d633260e427b7f15da87bc6f",
+    "semantic_hash": ""
+  },
+  "db/migrations/126_manifest_otomatis.sql": {
+    "mtime": 1796889510.7025652,
+    "seen": 1796902145.1667252,
+    "ast_hash": "bbccdf97681bb4ee46f746a542bdc4d7",
+    "semantic_hash": ""
+  },
+  "db/test/manifest_otomatis.sql": {
+    "mtime": 1796889797.9745135,
+    "seen": 1796902145.166791,
+    "ast_hash": "0aa562bfdb6949ddac42b132bc947311",
     "semantic_hash": ""
   },
   "package-lock.json": {

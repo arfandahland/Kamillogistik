@@ -1114,7 +1114,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await pg.goto(`${BASE}/karir`, { waitUntil: "networkidle" });
     const sums = await pg.$$(".jobrow summary"); await sums[3].click();
     const tombol = pg.locator(".jobrow[open] a.btn").first(); const slugBtn = ((await tombol.getAttribute("href")) || "").split("posisi=")[1];
-    await tombol.click(); await pg.waitForSelector(".mdlbox select", { timeout: 8000 }).catch(() => {});
+    await tombol.evaluate((e) => e.scrollIntoView({ block: "center" })); await tombol.click(); await pg.waitForSelector(".mdlbox select", { timeout: 8000 }).catch(() => {});
     ok("X8 tombol Lamar posisi ini membuka formulir dengan posisi yang benar", !!slugBtn && (await pg.locator(".mdlbox select").first().inputValue().catch(() => "")) === slugBtn, slugBtn);
     const nojs = await get("/karir"); ok("X9 tombol Lamar berupa tautan nyata (tetap berfungsi sebelum JavaScript siap)", (nojs.body.match(/href="\/karir\?posisi=[a-z-]+"/g) || []).length >= 10);
     await pg.goto(`${BASE}/tentang`, { waitUntil: "networkidle" }); await pg.click(".abtabs button:has-text('Jakarta')");

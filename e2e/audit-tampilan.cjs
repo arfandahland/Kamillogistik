@@ -19,6 +19,10 @@ const AKUN = {
   mv: ["mv@uji.id", "Test1234"],
   mv_master: ["mvmaster@uji.id", "Test1234"],
   konten: ["konten@uji.id", "Test1234"],
+  dispatcher: ["dispatcher@uji.id", "Test1234"],
+  kepala_ops: ["kepops@uji.id", "Test1234"],
+  kepala_cabang: ["kepcab@uji.id", "Test1234"],
+  marketing: ["marketing@uji.id", "Test1234"],
 };
 const PILIH = (process.env.ROLES || Object.keys(AKUN).join(",")).split(",");
 const VP = [["desktop", { width: 1440, height: 900 }], ["hp", { width: 390, height: 844 }]];
