@@ -3,6 +3,7 @@ import { MODA_LABEL } from "@kamil/core";
 import Icon from "@/components/Icon";
 import StatRow from "@/components/StatRow";
 import SubmitButton from "@/components/SubmitButton";
+import Daftar from "@/components/Daftar";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
 import { tanggalWaktu } from "@/lib/brand";
@@ -16,7 +17,7 @@ type Beres = { id: string; kode: string; moda: Moda; tujuanSj: string | null; tu
 const JALUR: Record<string, string> = { KONTAINER: "PIC Kontainer", CURAH: "PIC Curah" };
 
 /** Kepala Operasional: manifest siap kirim yang menunggu diserahkan ke PIC. PIC dipilih otomatis; cukup satu ketukan. */
-export default async function Operasi({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string }> }) {
+export default async function Operasi({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string; hal?: string }> }) {
   const me = await requireRole(["KEPALA_OPS", "SUPER_ADMIN", "OWNER"]);
   const bisaSerah = me.role !== "OWNER"; // Pemilik hanya memantau
   const sp = await searchParams;
@@ -31,8 +32,7 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
       <section className="stack" aria-label="Manifest menunggu diserahkan">
         <h2>Menunggu diserahkan</h2>
         {tunggu.length === 0 && <p className="muted">Tidak ada manifest yang menunggu.</p>}
-        <div className="stagger fstack">
-          {tunggu.map((m) => (
+        <Daftar p={sp.hal} path="/app/operasi" satuan="manifest" kelas="stagger fstack" items={tunggu.map((m) => (
             <article key={m.id} className="card stack" style={{ gap: 4 }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}><b>{m.kode}</b><span className="pill wait">{m.tujuanSj ? JALUR[m.tujuanSj] ?? m.tujuanSj : "PIC"}</span></div>
               <div className="muted">{m.asal ?? "-"} → {m.tujuan ?? "-"} · {MODA_LABEL[m.moda]} · {m.resi} resi{m.sealedAt ? ` · disegel ${tanggalWaktu(m.sealedAt)}` : ""}</div>
@@ -42,8 +42,7 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
                 ? <form action={serahkanManifest}><input type="hidden" name="id" value={m.id} /><input type="hidden" name="pic" value={m.picId ?? ""} /><SubmitButton className="btn green" steps={["Menyerahkan…"]}><Icon name="swap" size={18} /> Serahkan ke {m.picNama}</SubmitButton></form>
                 : <p className="hint" role="status">Belum ada PIC {m.tujuanSj ? (JALUR[m.tujuanSj] ?? "").replace("PIC ", "") : ""} aktif di cabang ini. Minta Super Admin menambahkan akun PIC.</p>}
             </article>
-          ))}
-        </div>
+          ))} />
       </section>
       {beres.length > 0 && (
         <section className="stack" aria-label="Manifest sudah diserahkan">

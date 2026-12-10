@@ -1,3 +1,4 @@
+import Daftar from "@/components/Daftar";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireRole } from "@/lib/auth";
@@ -11,7 +12,7 @@ export const metadata: Metadata = { title: "Setoran COD" };
 type Row = { id: string; shipmentId: string; resiNo: string; invoiceNo: string; amount: number; status: string; collectedAt: string; note: string | null; by: string; receivedAmount: number | null; decisionNote: string | null };
 const ST: Record<string, string> = { MENUNGGU: "Menunggu konfirmasi", DITERIMA: "Diterima", DITOLAK: "Ditolak" };
 
-export default async function Cod({ searchParams }: { searchParams: Promise<{ s?: string; e?: string; ok?: string }> }) {
+export default async function Cod({ searchParams }: { searchParams: Promise<{ s?: string; e?: string; ok?: string; hal?: string }> }) {
   const me = await requireRole(["SUPER_ADMIN", "OWNER", "FINANCE", "DRIVER", "MITRA_POS"]);
   const sp = await searchParams;
   const status = ["MENUNGGU", "DITERIMA", "DITOLAK"].includes(sp.s ?? "") ? sp.s! : "MENUNGGU";
@@ -27,11 +28,11 @@ export default async function Cod({ searchParams }: { searchParams: Promise<{ s?
       {(sp.e || r.error) && <div className="err" role="alert">{sp.e ?? r.error}</div>}
       <div className="chips">{Object.entries(ST).map(([k, v]) => <Link key={k} className={`chip${status === k ? " on" : ""}`} href={`/app/cod?s=${k}`}>{v}</Link>)}</div>
       {rows.length === 0 && <div className="card muted">Tidak ada setoran {(ST[status] ?? "").toLowerCase()}.</div>}
-      {rows.map((c) => (
+      <Daftar p={sp.hal} path="/app/cod" params={{ s: status }} satuan="setoran" kelas="stack" items={rows.map((c) => (
         <div key={c.id} className="card stack">
           <div className="row" style={{ justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
             <div><Link href={`/app/resi/${c.shipmentId}`}><b>{c.resiNo}</b></Link><div className="muted small">{c.invoiceNo} · dicatat {c.by} · {tanggalWaktu(c.collectedAt)}</div></div>
-            <div style={{ textAlign: "right" }}><b>{rupiah(c.amount)}</b><div className="muted small">{ST[c.status]}</div></div>
+            <div style={{ textAlign: "right" }}><b>{rupiah(c.amount)}</b><span className={`pill ${c.status === "DITERIMA" ? "ok" : c.status === "DITOLAK" ? "bad" : "wait"}`}>{ST[c.status]}</span></div>
           </div>
           {c.note && <p className="muted small">Catatan kurir: {c.note}</p>}
           {c.status !== "MENUNGGU" && <p className="muted small">{c.status === "DITERIMA" ? `Diterima Finance ${rupiah(c.receivedAmount ?? c.amount)}` : "Ditolak"}{c.decisionNote ? `: ${c.decisionNote}` : ""}</p>}
@@ -53,7 +54,7 @@ export default async function Cod({ searchParams }: { searchParams: Promise<{ s?
             </div>
           )}
         </div>
-      ))}
+      ))} />
     </main>
   );
 }

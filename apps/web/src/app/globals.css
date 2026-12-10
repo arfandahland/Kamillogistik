@@ -2734,3 +2734,27 @@ body:not(:has(.appshell)) .rc-price b { color: var(--teal-700); }
 @media (prefers-color-scheme: dark) {
   body:not(:has(.appshell)) .ticker { background: rgba(255, 255, 255, .66); }
 }
+
+/* =====================================================================
+   KERAPATAN APLIKASI (arahan pemilik, 10 Des 2026): tombol, kartu, dan kapsul di aplikasi petugas dibuat lebih kecil
+   dan rapat agar tidak memakan halaman, seperti aplikasi kerja profesional. Hanya ukuran; warna tetap token Tema Malam Kamil.
+   Sasaran sentuh tetap >= 40px di HP.
+   ===================================================================== */
+body:has(.appshell) .btn { min-height: 46px; padding: 8px 16px; font-size: 15px; border-radius: 12px; gap: 8px; box-shadow: none; }
+body:has(.appshell) .btn:not(.ghost):not(.green):not(.danger):not(.sm.ghost) { box-shadow: 0 4px 14px rgba(94, 234, 212, .18); }
+body:has(.appshell) .btn.sm { min-height: 40px; padding: 6px 12px; font-size: 14px; border-radius: 10px; }
+body:has(.appshell) .card, body:has(.appshell) .hubcard, body:has(.appshell) .arahkartu, body:has(.appshell) .sumtile { padding: 12px 14px; border-radius: 14px; }
+body:has(.appshell) .card.resi { padding: 10px 12px; }
+body:has(.appshell) .stat { padding: 10px 12px; border-radius: 14px; }
+body:has(.appshell) .pill { font-size: 12px; font-weight: 700; padding: 2px 9px; gap: 5px; line-height: 1.5; }
+body:has(.appshell) .pghead h1, body:has(.appshell) main h1 { font-size: clamp(19px, 2.4vw, 24px); }
+body:has(.appshell) main h2 { font-size: clamp(15px, 1.9vw, 18px); }
+body:has(.appshell) .stack { gap: 10px; }
+body:has(.appshell) .fstack { gap: 8px; }
+body:has(.appshell) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), body:has(.appshell) select { min-height: 42px; padding: 8px 12px; font-size: 15px; border-radius: 10px; }
+@media (min-width: 768px) {
+  /* Di komputer tombol tidak memenuhi lebar halaman. */
+  body:has(.appshell) .btn:not(.sm):not(.block) { width: fit-content; min-width: 150px; min-height: 40px; }
+  body:has(.appshell) .btn.sm { min-height: 34px; }
+  body:has(.appshell) .card, body:has(.appshell) .hubcard { padding: 12px 16px; }
+}
