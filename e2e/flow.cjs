@@ -606,7 +606,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     // buat resi, mundurkan waktu lewat DB uji, lalu cek antrean
     await k.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
     await pilihTujuan(k);
-    await k.fill("#isi", "Barang uji"); await k.fill("#pengirim", "Bu Antrean"); await k.fill("#hp_pengirim", "0813 1111 2222"); await k.fill("#penerima", "Pak Tujuan"); await k.fill("#hp_penerima", "0813 3333 4444"); await k.fill("#alamat", "Makassar"); await k.fill("#alamat_jemput", "Jl. Antrean 1, Jakarta"); await k.fill("#jumlah", "1");
+    await k.fill("#isi", "Barang uji"); await k.fill("#pengirim", "Bu Antrean"); await k.fill("#hp_pengirim", "0813 1111 2222"); await k.fill("#penerima", "Pak Tujuan"); await k.fill("#hp_penerima", "0813 3333 4444"); await k.fill("#alamat", "Makassar"); await k.fill("#jumlah", "1");
     await isiWilayah(k);
     await act(k, k.getByRole("button", { name: "Buat resi" }));
     const antreNo = (await k.locator("h1.resicode").innerText()).trim();
