@@ -816,7 +816,9 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await p.goto(`${BASE}/karir`, { waitUntil: "networkidle" });
     ok("R1 halaman karir memuat 12 posisi", (await p.locator("details.card").count()) === 12);
     ok("R2 daftar karir memuat ItemList lowongan (JobPosting ada di halaman tiap posisi)", (await p.locator("script[type='application/ld+json']").allInnerTexts()).join("").includes("ItemList"));
-    { const dj = await get("/karir/driver-sim-b"); const jp = ld(dj.body).find((x) => x && x["@type"] === "JobPosting");
+    { const get = async (u) => { const r = await fetch(`${BASE}${u}`); return { status: r.status, body: (await r.text()).replace(/<!-- -->/g, "") }; };
+      const ld = (html) => [...html.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].flatMap((m) => { try { const j = JSON.parse(m[1]); return Array.isArray(j) ? j : [j]; } catch { return [null]; } });
+      const dj = await get("/karir/driver-sim-b"); const jp = ld(dj.body).find((x) => x && x["@type"] === "JobPosting");
       ok("R2b halaman lowongan: JobPosting dengan validThrough, url sama dengan canonical, tombol lamar", dj.status === 200 && !!jp && /^\d{4}-\d{2}-\d{2}$/.test(jp.validThrough || "") && /\/karir\/driver-sim-b$/.test(jp.url) && /rel="canonical" href="[^"]*\/karir\/driver-sim-b"/.test(dj.body) && /Lamar posisi ini/.test(dj.body), String(dj.status));
       const nf = await get("/karir/tidak-ada-posisi-ini"); ok("R2c posisi yang tidak ada mengembalikan 404", nf.status === 404, String(nf.status)); }
     await noOverflow(p, "halaman karir (HP)");
