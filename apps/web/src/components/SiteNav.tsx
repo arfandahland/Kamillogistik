@@ -12,6 +12,8 @@ const LANGSUNG: { href: string; label: string; exact?: boolean }[] = [
   { href: "/lacak", label: "Cek resi" },
   { href: "/ongkir", label: "Hitung ongkir" },
 ];
+/** Pulau/wilayah yang dilayani tetapi belum punya halaman tarif per kota: arahkan ke kalkulator. */
+const NUSANTARA = ["Sumatera", "Jawa", "Kalimantan", "Bali dan Nusa Tenggara"];
 const PERUSAHAAN = [
   { href: "/jemput", label: "Pesan jemput", ket: "Barang dijemput ke alamat Anda", icon: "truck", baru: true },
   { href: "/klaim", label: "Klaim dan keluhan", ket: "Lapor barang rusak atau hilang", icon: "shield" },
@@ -67,6 +69,10 @@ export default function SiteNav({ wilayah }: { wilayah: WilNav[] }) {
                   <p className="ddhead">Ekspedisi ke wilayah</p>
                   <div className="ddgrid">
                     {wilayah.map((w) => <Link key={w.slug} role="menuitem" href={`/ekspedisi-ke-${w.slug}`}><Icon name="pin" size={16} /><span>{w.nama}<small>{w.n} rute</small></span></Link>)}
+                  </div>
+                  <p className="ddhead">Seluruh Nusantara</p>
+                  <div className="ddgrid">
+                    {NUSANTARA.map((n) => <Link key={n} role="menuitem" href="/ongkir"><Icon name="pin" size={16} /><span>{n}<small>Hitung ongkir</small></span></Link>)}
                   </div>
                   <Link role="menuitem" href="/ekspedisi" className="ddall">Lihat semua rute dan tarif <Icon name="arrow" size={16} /></Link>
                 </div>
