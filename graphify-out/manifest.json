@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1796877754.977466,
-    "seen": 1796877874.3161163,
-    "ast_hash": "640686ab8f6114b932f20f12ba3d13d6",
+    "mtime": 1796880710.709487,
+    "seen": 1796880810.2263567,
+    "ast_hash": "604515d1b07ebcf40afd14673e24f9cb",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "e2e/flow.cjs": {
-    "mtime": 1796877768.774858,
-    "seen": 1796877874.3165016,
-    "ast_hash": "0e1cb4cdd07a84e6210e8f4b2709e2d1",
+    "mtime": 1796880710.7296388,
+    "seen": 1796880810.2267447,
+    "ast_hash": "04a534e6b34f54cdd76d96a06c3a502d",
     "semantic_hash": ""
   },
   "e2e/kamera.cjs": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1796877754.979706,
-    "seen": 1796877874.316576,
-    "ast_hash": "bf88c21d77b84c202d7fd5b1eb8ab6a8",
+    "mtime": 1796880710.7141216,
+    "seen": 1796880810.2269108,
+    "ast_hash": "3349a180ba7dbaa849d5bf412f4a8039",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
@@ -10362,15 +10362,15 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/marketing/laporan/page.tsx": {
-    "mtime": 1796742882.331604,
-    "seen": 1796743213.9938955,
-    "ast_hash": "047d9ae4b1996ee2e7e55759043d645b",
+    "mtime": 1796880682.1140301,
+    "seen": 1796880810.2120438,
+    "ast_hash": "5986556478f05e6b419cdbd3c6951a24",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/marketing/page.tsx": {
-    "mtime": 1796877664.1398935,
-    "seen": 1796877684.945416,
-    "ast_hash": "5eff349d0f795df54a485de378f27888",
+    "mtime": 1796880677.419953,
+    "seen": 1796880810.2120469,
+    "ast_hash": "3547bab1ebeb577094539072f2de5d0a",
     "semantic_hash": ""
   },
   "apps/web/src/components/MarketingField.tsx": {
@@ -11043,6 +11043,36 @@
     "mtime": 1796877632.6531093,
     "seen": 1796878642.2285635,
     "ast_hash": "9f9c32289bd91db0ade905a23a860b4a",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/app/marketing/komisi/actions.ts": {
+    "mtime": 1796880677.4030309,
+    "seen": 1796880810.2120376,
+    "ast_hash": "c0f179d9876d94d47f452a021c44e8a8",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/app/marketing/komisi/page.tsx": {
+    "mtime": 1796880677.4055843,
+    "seen": 1796880810.2120407,
+    "ast_hash": "278be0cf1b0f62cab0e27d561c2d33b2",
+    "semantic_hash": ""
+  },
+  "db/migrations/125_marketing_komisi_aturan.sql": {
+    "mtime": 1796880653.3190293,
+    "seen": 1796881627.1001017,
+    "ast_hash": "f1a85285de5e813e3a516b4b84019418",
+    "semantic_hash": ""
+  },
+  "docs/SKENARIO-TES-MANUAL.md": {
+    "mtime": 1796881617.8990867,
+    "seen": 1796881627.100357,
+    "ast_hash": "08f29cc7cc849e0f6ae839fad1a70b51",
+    "semantic_hash": ""
+  },
+  "docs/ANALISIS-BATASAN-PERAN.md": {
+    "mtime": 1796882226.6633153,
+    "seen": 1796882231.0663755,
+    "ast_hash": "2db2a0f786ffabc70bbe4f83fab1937e",
     "semantic_hash": ""
   },
   "package-lock.json": {
