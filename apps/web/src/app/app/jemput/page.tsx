@@ -12,8 +12,8 @@ import { catatJemput } from "./actions";
 export const metadata: Metadata = { title: "Pesanan Jemput" };
 
 export default async function JemputAntrean({ searchParams }: { searchParams: Promise<{ hal?: string; s?: string; k?: string; ok?: string; e?: string }> }) {
-  const me = await requireRole(["SUPER_ADMIN", "HUB_MANAGER", "MITRA_POS", "CS_SALES", "DISPATCHER"]); const sp = await searchParams;
-  const bisaTugas = ["SUPER_ADMIN", "MITRA_POS", "DISPATCHER"].includes(me.role);
+  const me = await requireRole(["SUPER_ADMIN", "HUB_MANAGER", "MITRA_POS", "CS_SALES", "KEPALA_OPS"]); const sp = await searchParams;
+  const bisaTugas = ["SUPER_ADMIN", "MITRA_POS", "KEPALA_OPS"].includes(me.role);
   const bisaCatat = ["SUPER_ADMIN", "MITRA_POS", "CS_SALES"].includes(me.role);
   const status = Object.keys(STATUS_JEMPUT).find((k) => k === sp.s);
   const q = await staffRpc<{ counts: Record<string, number>; items: Jemput[] }>("staff_pickups", { p_status: status ?? null });

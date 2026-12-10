@@ -110,3 +110,8 @@ Tidak ada peran PIC Pelabuhan tersendiri. PIC Pelabuhan adalah Admin Depo (peran
 - Kasir input resi, Kepala gudang menimbang, resi otomatis berstatus siap kirim (stok siap muat). Tidak ada pilihan manual di antaranya.
 - Di Manifest, Kasir melihat kartu "Siap dimuat" per tujuan dan jalur; satu ketukan "Buat manifest dan masukkan semua" membuat manifest (atau memakai yang masih terbuka) dan memasukkan semua resi siap (`manifest_siap_muat`, `manifest_otomatis`). Resi yang punya kendala terbuka dilewati.
 - Yang tetap manual dengan sengaja: penyegelan muatan (konfirmasi fisik) dan serah ke PIC oleh Kepala Operasional.
+
+## Dispatcher ditiadakan (arahan pemilik, 10 Des 2026; migrasi 127)
+- Peran Dispatcher dihapus. Armada dan penugasan jemput dipegang Kepala Operasional (menu Tugas, Jemput, Armada, Akun). Kasir tetap boleh menugaskan jemput. Alur manifest (segel, serah ke sopir, berangkat) tidak berubah.
+- Akun baru berperan Dispatcher ditolak di database. Akun Dispatcher lama tidak diubah otomatis; Super Admin memindahkannya ke peran lain secara sadar.
+- Utang: nilai DISPATCHER masih ada di CHECK constraint `employee_profiles` dan `staff_invites` (dibiarkan agar data lama tidak rusak); hapus setelah tidak ada akun berperan itu.

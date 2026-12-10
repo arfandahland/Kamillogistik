@@ -36,7 +36,7 @@ const BAYARTUJ: PusatItem = { href: "/app/bayar-tujuan", icon: "check", t: "Baya
 const GUDANG: PusatItem = { href: "/app/gudang", icon: "layers", t: "Penempatan dan QC", d: "Tempatkan resi ke Gudang 1 atau 2, lalu periksa kondisi barang." };
 const SORTIR: PusatItem = { href: "/app/sortir", icon: "flip", t: "Sortir tujuan akhir", d: "Resi dikelompokkan per kabupaten atau kota tujuan akhir." };
 
-export const PERAN_PUSAT = ["MITRA_POS", "DEPO", "DISPATCHER", "HUB_MANAGER", "DRIVER", "CONTAINER_DRIVER", "CS_SALES", "FINANCE", "FINANCE_CABANG", "HRD", "MV", "MV_MASTER", "SUPER_ADMIN", "OWNER"];
+export const PERAN_PUSAT = ["MITRA_POS", "DEPO", "HUB_MANAGER", "DRIVER", "CONTAINER_DRIVER", "CS_SALES", "FINANCE", "FINANCE_CABANG", "HRD", "MV", "MV_MASTER", "SUPER_ADMIN", "OWNER"];
 
 /** Daftar halaman Pemilik dan Super Admin. */
 const KELOLA: Record<string, PusatItem> = Object.fromEntries([
@@ -104,7 +104,6 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
       G("uang", "", "Uang cabang", "Validasi pembayaran dan tutup kas.", "cash", [BAYARTUJ, KAS, { href: "/app/marketing/laporan", icon: "users", t: "Laporan marketing", d: "Resi cabang Anda per marketing, lengkap dengan omzet." }]), AKUN] };
     case "DEPO": return { judul: "Pusat Depo", sapa: "Validasi fisik barang di kontainer, manifest, dan depo. Resi dibuat Kasir.", grup: [
       G("lain", "Lainnya", "Alat bantu depo", "Timbang dan cari resi. Kendala dilaporkan dari kartu resi.", "grid", [GUDANG, TIMBANG, CARI]), AKUN] };
-    case "DISPATCHER": return { judul: "Pusat Dispatcher", sapa: "Koordinasi kurir dan jemputan.", grup: [AKUN] };
     case "HUB_MANAGER": return { judul: "Pusat Gudang", sapa: "Muatan, masalah, dan pelanggan cabang Anda.", grup: [
       G("gudang", "Gudang", "Muatan dan barang", "Penimbangan, sortir, dan pencarian.", "layers", [TIMBANG, GUDANG, SORTIR, CARI]),
       G("masalah", "Masalah", "Masalah dan pelanggan", "Yang perlu ditindaklanjuti hari ini.", "alert", [KENDALA, TERLAMBAT, DIHUBUNGI, JEMPUT]), AKUN] };

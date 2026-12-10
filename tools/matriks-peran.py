@@ -4,7 +4,7 @@ Pemakaian dari akar repositori: python3 tools/matriks-peran.py
 Hak akses sebenarnya tetap dijaga di database (require_role pada fungsi RPC); tabel ini hanya pagar di halaman."""
 import glob, re, datetime
 
-LABEL = {"SUPER_ADMIN": "Super Admin", "OWNER": "Pemilik (pantau)", "HRD": "HRD", "FINANCE": "Finance Pusat", "FINANCE_CABANG": "Admin Keuangan Cabang", "KEPALA_CABANG": "Kepala Cabang (lihat saja)", "CS_SALES": "CS/Sales", "DISPATCHER": "Dispatcher", "KONTEN": "Konten",
+LABEL = {"SUPER_ADMIN": "Super Admin", "OWNER": "Pemilik (pantau)", "HRD": "HRD", "FINANCE": "Finance Pusat", "FINANCE_CABANG": "Admin Keuangan Cabang", "KEPALA_CABANG": "Kepala Cabang (lihat saja)", "CS_SALES": "CS/Sales", "KONTEN": "Konten",
          "HUB_MANAGER": "Kepala gudang", "MITRA_POS": "Kasir", "DEPO": "PIC (Admin depo)", "DRIVER": "Driver (Kurir)", "WAREHOUSE": "Staf gudang (tanpa akun)", "MARKETING": "Marketing", "KEPALA_OPS": "Kepala Operasional",
          "CONTAINER_DRIVER": "Sopir kontainer", "MV": "MV", "MV_MASTER": "MV Master"}
 ORDER = list(LABEL)

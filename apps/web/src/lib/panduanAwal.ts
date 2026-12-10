@@ -14,11 +14,6 @@ export const TUR: Record<string, LangkahTur[]> = {
     { judul: "Barang langsung ke depo", teks: "Bila barang datang langsung, catat data awalnya di Langsung. Catatan otomatis diteruskan ke Kasir yang membuat resinya." },
     { judul: "Selisih muatan", teks: "Di rincian manifest, catat barang yang kurang (dengan catatan detail) atau barang fisik yang belum terdata. Tidak perlu membuat resi baru." },
   ],
-  DISPATCHER: [
-    { judul: "Selamat datang, Dispatcher", teks: "Anda mengoordinasi kurir dan jemputan. Anda tidak membuat resi dan tidak menyentuh uang." },
-    { judul: "Armada", teks: "Armada menunjukkan kurir yang bebas dan yang sedang bertugas, serta jemputan yang belum ditugaskan atau terlewat." },
-    { judul: "Tugaskan jemputan", teks: "Buka Jemput, pilih kurir, tanggal, dan zona. Kurir langsung melihatnya di menu Tugas. Setiap penugasan tercatat." },
-  ],
   MITRA_POS: [
     { judul: "Selamat datang, Kasir", teks: "Anda satu-satunya yang membuat resi dan mencetak label. Ikuti langkah singkat ini, hanya beberapa detik." },
     { judul: "Buat resi baru", teks: "Isi pengirim, penerima, alamat tujuan sampai kelurahan, isi barang, lalu pilih cara barang masuk. Setelah jadi, cetak label barcode dan tempel di barang.", sasaran: ["a[href='/app/baru']"], tuju: { href: "/app/baru", label: "Buat resi" } },
@@ -57,6 +52,7 @@ export const TUR: Record<string, LangkahTur[]> = {
   KEPALA_OPS: [
     { judul: "Selamat datang, Kepala Operasional", teks: "Anda memimpin operasional gudang: memilih dan menyerahkan manifest siap kirim ke PIC Kontainer atau PIC Curah." },
     { judul: "Tugas serah manifest", teks: "Manifest yang sudah disegel muncul di Tugas. Sistem memilih PIC yang cocok otomatis; cukup ketuk Serahkan.", sasaran: ["a[href='/app/operasi']"] },
+    { judul: "Jemput dan armada", teks: "Di Jemput, pilih kurir, tanggal, dan zona untuk tiap jemputan. Di Armada, lihat kurir yang bebas atau bertugas dan jemputan yang terlewat. Setiap penugasan tercatat." },
     AKUN,
   ],
   FINANCE_CABANG: [
