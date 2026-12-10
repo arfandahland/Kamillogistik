@@ -10,7 +10,7 @@ import ManifestPindai from "@/components/ManifestPindai";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import JagaAntreanBongkar from "@/components/JagaAntreanBongkar";
-import { setSjTujuan, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, terimaSemuaManifest, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
+import { setSjTujuan, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
 import Potong from "@/components/Potong";
 import BackLink from "@/components/BackLink";
 import ReconPanel, { type Recon } from "@/components/ReconPanel";
@@ -91,12 +91,15 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             {m.note && (<><dt>Catatan</dt><dd>{m.note}</dd></>)}
           </dl>
           {kasirAsal && ["OPEN", "SEALED"].includes(m.status) && (
-            <form action={setSjTujuan} className="rbrow" style={{ alignItems: "end", marginBottom: 8 }}>
-              <input type="hidden" name="id" value={m.id} />
-              <div className="rbf"><label className="f" htmlFor="sj-tujuan">Surat jalan diserahkan ke</label>
-                <select id="sj-tujuan" name="tujuan" defaultValue={m.sjTujuan ?? "KONTAINER"}><option value="KONTAINER">PIC Kontainer</option><option value="CURAH">PIC Curah</option></select></div>
-              <SubmitButton className="btn ghost" steps={["Menyimpan…"]}>Simpan tujuan</SubmitButton>
-            </form>)}
+            <details className="potong" style={{ marginBottom: 8 }}>
+              <summary><span className="p-buka">Surat jalan otomatis ke {m.sjTujuan === "CURAH" ? "PIC Curah" : "PIC Kontainer"}. Ubah</span><span className="p-tutup">Tutup</span></summary>
+              <form action={setSjTujuan} className="rbrow" style={{ alignItems: "end", marginTop: 8 }}>
+                <input type="hidden" name="id" value={m.id} />
+                <div className="rbf"><label className="f" htmlFor="sj-tujuan">Surat jalan diserahkan ke</label>
+                  <select id="sj-tujuan" name="tujuan" defaultValue={m.sjTujuan ?? "KONTAINER"}><option value="KONTAINER">PIC Kontainer</option><option value="CURAH">PIC Curah</option></select></div>
+                <SubmitButton className="btn ghost" steps={["Menyimpan…"]}>Simpan tujuan</SubmitButton>
+              </form>
+            </details>)}
           <div className="resiact"><Link className="btn" href={`/app/manifest/${m.id}/cetak`}><Icon name="print" size={20} /> Cetak manifest</Link>{m.status !== "OPEN" && <Link className="btn ghost" href={`/app/manifest/${m.id}/surat-jalan`}><Icon name="file" size={20} /> Surat jalan pelabuhan</Link>}<a className="btn ghost" href={`/app/manifest/${m.id}/unduh`}><Icon name="file" size={20} /> Unduh isi manifest (CSV)</a><a className="btn wabtn" href={waLink(`Manifest ${m.code}\n${m.origin.city} → ${m.dest.city} (${MODA_LABEL[m.mode]})\nStatus: ${MANIFEST_STATUS_LABEL[m.status]}\n${m.totals.resi} resi, ${m.totals.items} barang, ${Number(m.totals.kg).toLocaleString("id-ID")} kg${m.container ? `\n${m.mode === "UDARA" ? "AWB" : m.mode === "DARAT" ? "Plat truk" : "Kontainer"}: ${m.container}` : ""}${m.carrier ? `\nPengangkut: ${m.carrier}` : ""}${m.seal ? `\nSegel: ${m.seal}` : ""}`).replace("https://wa.me/" + BRAND.whatsappNumber, "https://wa.me/")} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Kirim lewat WhatsApp</a></div>
         </div>
         </div>
@@ -135,9 +138,14 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   {kasirAsal && (          <form action={ubahManifest} className="card rbsek">
               <h2 className="cardh">Data pengangkutan</h2><input type="hidden" name="id" value={m.id} />
               <div className="rbf"><label className="f" htmlFor="kontainer">Nomor kontainer / AWB / plat truk</label><input id="kontainer" name="kontainer" defaultValue={m.container ?? ""} autoComplete="off" /></div>
-              <div className="rbf"><label className="f" htmlFor="pengangkut">Nama kapal / nomor penerbangan</label><input id="pengangkut" name="pengangkut" defaultValue={m.carrier ?? ""} autoComplete="off" /></div>
-              <div className="rbrow"><div className="rbf"><label className="f" htmlFor="berangkat">Perkiraan berangkat</label><input id="berangkat" name="berangkat" type="datetime-local" defaultValue={dtl(m.departureAt)} /></div>
-                <div className="rbf"><label className="f" htmlFor="tiba">Perkiraan tiba</label><input id="tiba" name="tiba" type="datetime-local" defaultValue={dtl(m.eta)} /></div></div>
+              {m.scheduleId ? (<>
+                <input type="hidden" name="pengangkut" value={m.carrier ?? ""} /><input type="hidden" name="berangkat" value={dtl(m.departureAt)} /><input type="hidden" name="tiba" value={dtl(m.eta)} />
+                <p className="hint" style={{ margin: "0 0 8px" }}>Kapal, jam berangkat, dan perkiraan tiba mengikuti jadwal kapal yang dipilih. Tidak perlu diisi lagi.</p>
+              </>) : (<>
+                <div className="rbf"><label className="f" htmlFor="pengangkut">Nama kapal / nomor penerbangan</label><input id="pengangkut" name="pengangkut" defaultValue={m.carrier ?? ""} autoComplete="off" /></div>
+                <div className="rbrow"><div className="rbf"><label className="f" htmlFor="berangkat">Perkiraan berangkat</label><input id="berangkat" name="berangkat" type="datetime-local" defaultValue={dtl(m.departureAt)} /></div>
+                  <div className="rbf"><label className="f" htmlFor="tiba">Perkiraan tiba</label><input id="tiba" name="tiba" type="datetime-local" defaultValue={dtl(m.eta)} /></div></div>
+              </>)}
               <div className="rbf"><label className="f" htmlFor="catatan">Catatan</label><input id="catatan" name="catatan" defaultValue={m.note ?? ""} autoComplete="off" /></div>
               <SubmitButton className="btn ghost" steps={["Menyimpan…"]}>Simpan data pengangkutan</SubmitButton>
             </form>)}
@@ -168,7 +176,8 @@ export default async function ManifestDetail({ params, searchParams }: { params:
           <form action={serahkanManifest} className="card rbsek"><input type="hidden" name="id" value={m.id} />
             <h2 className="cardh">Serahkan manifest ke sopir</h2>
             <label className="f" htmlFor="ke">Diserahkan kepada</label>
-            <select id="ke" name="ke" required defaultValue=""><option value="" disabled>Pilih sopir…</option>{sopirList.map((u) => <option key={u.id} value={u.id}>{u.name}{u.branchName ? ` (${u.branchName})` : ""}</option>)}</select>
+            {sopirList.length === 1 ? (<><input type="hidden" name="ke" value={sopirList[0]!.id} /><p style={{ margin: "4px 0 8px" }}><b>{sopirList[0]!.name}</b>{sopirList[0]!.branchName ? ` (${sopirList[0]!.branchName})` : ""}</p></>) : (
+              <select id="ke" name="ke" required defaultValue=""><option value="" disabled>Pilih sopir…</option>{sopirList.map((u) => <option key={u.id} value={u.id}>{u.name}{u.branchName ? ` (${u.branchName})` : ""}</option>)}</select>)}
             <p className="hint">Semua {m.totals.resi} resi berpindah tanggung jawab sekaligus setelah sopir menekan terima.</p>
             <SubmitButton className="btn ghost" steps={["Memeriksa penerima…", "Mengirim permintaan serah terima…"]}>Serahkan manifest</SubmitButton>
           </form>
@@ -180,9 +189,14 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             {m.mode === "UDARA" && (!m.modaDetail?.smu || m.modaDetail?.xray !== "LOLOS") && (<div className="err" role="alert"><b>Belum bisa berangkat.</b> Barang udara wajib punya nomor SMU/AWB dan lulus X-Ray. {!m.modaDetail?.smu && "Nomor SMU belum diisi. "}{m.modaDetail?.xray !== "LOLOS" && `Status X-Ray: ${({ BELUM: "belum diperiksa", DITAHAN: "ditahan" } as Record<string, string>)[m.modaDetail?.xray ?? ""] ?? "belum diisi"}.`} Isi di Data penerbangan.</div>)}
             {risk?.berisiko && (<div className="err" role="alert"><b>Periksa dulu sebelum berangkat.</b><ul style={{ margin: "6px 0 0 18px" }}>{risk.belumLunas > 0 && <li>{risk.belumLunas} resi belum lunas.</li>}{risk.tanpaInvoice > 0 && <li>{risk.tanpaInvoice} resi belum ditagih.</li>}{risk.tanpaBiaya && <li>Biaya manifest belum diisi, jadi laba rugi belum bermakna.</li>}</ul>
               <label style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 8 }}><input type="checkbox" name="lanjut" required /> Saya mengerti dan tetap memberangkatkan manifest ini.</label></div>)}
-            <div className="rbf"><label className="f" htmlFor="pengangkut">{m.mode === "UDARA" ? "Nomor penerbangan" : m.mode === "DARAT" ? "Plat truk" : "Nama kapal"}</label><input id="pengangkut" name="pengangkut" defaultValue={m.carrier ?? ""} autoComplete="off" /></div>
-            <div className="rbrow"><div className="rbf"><label className="f" htmlFor="berangkat">Berangkat</label><input id="berangkat" name="berangkat" type="datetime-local" defaultValue={dtl(m.departureAt)} /></div>
-              <div className="rbf"><label className="f" htmlFor="tiba">Perkiraan tiba</label><input id="tiba" name="tiba" type="datetime-local" defaultValue={dtl(m.eta)} /></div></div>
+            {m.scheduleId ? (<>
+              <input type="hidden" name="pengangkut" value={m.carrier ?? ""} /><input type="hidden" name="berangkat" value={dtl(m.departureAt)} /><input type="hidden" name="tiba" value={dtl(m.eta)} />
+              <p className="hint" style={{ margin: "0 0 8px" }}>{m.carrier ? `${m.carrier}. ` : ""}Jadwal berangkat dan perkiraan tiba mengikuti jadwal kapal.</p>
+            </>) : (<>
+              <div className="rbf"><label className="f" htmlFor="pengangkut">{m.mode === "UDARA" ? "Nomor penerbangan" : m.mode === "DARAT" ? "Plat truk" : "Nama kapal"}</label><input id="pengangkut" name="pengangkut" defaultValue={m.carrier ?? ""} autoComplete="off" /></div>
+              <div className="rbrow"><div className="rbf"><label className="f" htmlFor="berangkat">Berangkat</label><input id="berangkat" name="berangkat" type="datetime-local" defaultValue={dtl(m.departureAt)} /></div>
+                <div className="rbf"><label className="f" htmlFor="tiba">Perkiraan tiba</label><input id="tiba" name="tiba" type="datetime-local" defaultValue={dtl(m.eta)} /></div></div>
+            </>)}
             <SubmitButton steps={["Memeriksa manifest…", "Mencatat keberangkatan semua resi…"]}>{m.mode === "UDARA" ? "Pesawat sudah berangkat" : m.mode === "DARAT" ? "Truk sudah berangkat" : "Kapal sudah berangkat"}</SubmitButton>
           </form>
         )}
@@ -198,7 +212,8 @@ export default async function ManifestDetail({ params, searchParams }: { params:
           <form action={serahkanManifest} className="card rbsek"><input type="hidden" name="id" value={m.id} />
             <h2 className="cardh">Serahkan ke gudang {m.dest.city}</h2>
             <label className="f" htmlFor="ke">Diserahkan kepada</label>
-            <select id="ke" name="ke" required defaultValue=""><option value="" disabled>Pilih Kepala gudang…</option>{gudangTujuan.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}</select>
+            {gudangTujuan.length === 1 ? (<><input type="hidden" name="ke" value={gudangTujuan[0]!.id} /><p style={{ margin: "4px 0 8px" }}><b>{gudangTujuan[0]!.name}</b></p></>) : (
+              <select id="ke" name="ke" required defaultValue=""><option value="" disabled>Pilih Kepala gudang…</option>{gudangTujuan.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}</select>)}
             <SubmitButton className="btn ghost" steps={["Memeriksa penerima…", "Mengirim permintaan serah terima…"]}>Serahkan manifest</SubmitButton>
           </form>
         )}
@@ -210,7 +225,9 @@ export default async function ManifestDetail({ params, searchParams }: { params:
         {((kasirAsal && (m.status === "OPEN" || m.status === "SEALED")) || (role === "CONTAINER_DRIVER" && m.iAmHolder && (m.status === "SEALED" || m.status === "IN_TRANSIT"))) && (
           <form action={isiVoyage} className="card rbsek">
             <h2 className="cardh">Voyage dan pelabuhan</h2><input type="hidden" name="id" value={m.id} />
+            {m.scheduleId ? <input type="hidden" name="voyage" value={m.voyage ?? ""} /> : (
             <div className="rbf"><label className="f" htmlFor="voyage">Nomor voyage / penerbangan</label><input id="voyage" name="voyage" defaultValue={m.voyage ?? ""} maxLength={40} autoComplete="off" /></div>
+            )}
             <div className="rbf"><label className="f" htmlFor="pmuat">Pelabuhan atau bandara muat</label><input id="pmuat" name="muat" defaultValue={m.portLoad ?? ""} maxLength={80} autoComplete="off" /></div>
             <div className="rbf"><label className="f" htmlFor="pbongkar">Pelabuhan atau bandara bongkar</label><input id="pbongkar" name="bongkar" defaultValue={m.portUnload ?? ""} maxLength={80} autoComplete="off" /></div>
             <SubmitButton className="btn ghost" steps={["Menyimpan…"]}>Simpan voyage dan pelabuhan</SubmitButton>
@@ -261,12 +278,6 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             <div className="progbar" aria-label={`${m.totals.scanned} dari ${m.totals.items} barang`}><i style={{ width: `${m.totals.items ? Math.round((m.totals.scanned / m.totals.items) * 100) : 0}%` }} /></div>
             <b>{m.totals.scanned} dari {m.totals.items} barang</b>
             <ManifestPindai id={m.id} mode="bongkar" />
-            {kurang > 0 && (
-              <form action={terimaSemuaManifest} style={{ marginTop: 12 }}><input type="hidden" name="id" value={m.id} />
-                <SubmitButton className="btn ghost" steps={["Menandai semua barang…"]}>Terima semua sesuai manifest</SubmitButton>
-                <p className="hint" style={{ margin: "6px 0 0" }}>Untuk muatan curah atau banyak barang yang jumlahnya sudah cocok. Tanpa pindai satu per satu.</p>
-              </form>
-            )}
             <form action={selesaiBongkar} style={{ marginTop: 16 }}><input type="hidden" name="id" value={m.id} />
               <JagaAntreanBongkar />
               {kurang > 0 && (<><div className="rbf"><label className="f" htmlFor="catatan">Catatan selisih (wajib bila jumlah kurang)</label><input id="catatan" name="catatan" required autoComplete="off" placeholder="Contoh: barang 2 dari resi … tidak ada di kontainer" /></div></>)}
