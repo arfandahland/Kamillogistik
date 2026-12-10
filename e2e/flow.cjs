@@ -102,14 +102,13 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("halaman rute otomatis memuat", /Ekspedisi Jakarta ke Makassar/.test(await text(page)) && /Rp2\.500\/kg/.test(await text(page)));
     await page.goto(`${BASE}/ekspedisi-tidak-ada-sama-sekali`, { waitUntil: "networkidle" });
     ok("rute yang tidak ada → 404 yang rapi", /tidak ditemukan|could not be found/i.test(await text(page)));
-    await page.goto(`${BASE}/ongkir`, { waitUntil: "networkidle" });
-    await page.selectOption("#asal", "JKT");
-    await page.selectOption("#tujuan", { label: "Kendari" });
-    await page.fill("#w0", "60"); await page.click("form > button.btn:not(.ghost)");
-    if (!(await page.waitForSelector(".price", { timeout: 8000 }).then(() => true).catch(() => false))) {
-      // Klik pertama bisa mendahului hydration halaman: ulangi sekali.
-      await page.selectOption("#asal", "JKT"); await page.selectOption("#tujuan", { label: "Kendari" }); await page.fill("#w0", "60"); await page.click("form > button.btn:not(.ghost)");
-      await page.waitForSelector(".price", { timeout: 15000 }).catch(() => {});
+    // Di mesin uji yang sibuk, klik bisa mendahului hydration: muat ulang dan coba lagi sampai tiga kali.
+    for (let coba = 0; coba < 3; coba++) {
+      await page.goto(`${BASE}/ongkir`, { waitUntil: "networkidle" }); await page.waitForTimeout(1500 * (coba + 1));
+      await page.selectOption("#asal", "JKT");
+      await page.selectOption("#tujuan", { label: "Kendari" });
+      await page.fill("#w0", "60"); await page.click("form > button.btn:not(.ghost)");
+      if (await page.waitForSelector(".price", { timeout: 10000 }).then(() => true).catch(() => false)) break;
     }
     ok("kalkulator ongkir: Jakarta ke Kendari 60 kg x Rp6.500 = Rp390.000 (daftar harga resmi)", /Rp390\.000/.test(await text(page)), (await text(page)).slice(0, 200));
     await page.goto(`${BASE}/lacak/KML-JKT-MKS-LJ-261118-1400-0998-RF`, { waitUntil: "networkidle" });
