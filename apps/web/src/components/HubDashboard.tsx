@@ -23,7 +23,7 @@ export type HubData = {
 };
 type Agenda = { id: string; code: string; kota: string; status: string; mode: string; waktu: string | null };
 
-const PERAN: Record<string, string> = { ...ROLE_LABEL, MITRA_POS: "Kasir", DRIVER: "Kurir" };
+const PERAN: Record<string, string> = { ...ROLE_LABEL, MITRA_POS: "Kasir", DRIVER: "Driver", DEPO: "PIC Depo" };
 const jam = (n: number) => (n >= 48 ? `${Math.floor(n / 24)} hari` : `${n} jam`);
 const wkt = (iso: string | null) => (iso ? new Date(iso).toLocaleString("id-ID", { timeZone: "Asia/Makassar", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).replace(/\./g, ":") : "jadwal belum diisi");
 const STMAN: Record<string, string> = { OPEN: "Sedang diisi", SEALED: "Siap berangkat", IN_TRANSIT: "Di perjalanan", ARRIVED: "Sudah tiba" };

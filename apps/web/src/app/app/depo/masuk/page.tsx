@@ -16,12 +16,22 @@ export default async function DepoMasuk() {
   await requireRole(["DEPO", "SUPER_ADMIN", "OWNER"]);
   const q = await staffRpc<Masuk[]>("depo_inbound");
   const list = q.data ?? [];
+  const dari = await staffRpc<{ id: string; kode: string; moda: "LAUT" | "DARAT" | "UDARA"; tujuanSj: string | null; tujuan: string | null; resi: number; at: string | null }[]>("pic_manifest_saya");
+  const dariOps = dari.data ?? [];
   return (
     <main className="wrap narrow stack" style={{ paddingTop: 8 }}>
       <BackLink />
       <h1>Barang akan tiba</h1>
       <p className="muted" style={{ marginTop: -6 }}>Manifest yang menuju depo Anda. Cocokkan nomor kontainer dan kode segel dengan fisik, buka manifest untuk melihat rincian isi, lalu catat bila ada selisih.</p>
       {q.error && <div className="err" role="alert">{q.error}</div>}
+      {dariOps.length > 0 && (
+        <section className="stack" aria-label="Diserahkan Kepala Operasional">
+          <h2>Diserahkan Kepala Operasional</h2>
+          {dariOps.map((m) => (
+            <Link key={m.id} href={`/app/manifest/${m.id}`} className="card lift"><b>{m.kode}</b> <span className="muted">{m.tujuan ?? "-"} · {MODA_LABEL[m.moda]} · {m.resi} resi{m.at ? ` · ${tanggalWaktu(m.at)}` : ""}</span></Link>
+          ))}
+        </section>
+      )}
       <div className="stagger fstack">
         {list.map((m) => (
           <article key={m.id} className="card stack" style={{ gap: 4 }}>

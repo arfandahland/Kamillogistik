@@ -29,7 +29,7 @@ export type OwnerInsight = {
   rating: { rata: number | null; jumlah: number; bintang1_2: number };
   sistem: { akunAktif: number; perPeran: Record<string, number>; langkah24Jam: number; resiTotal: number; aktivitasTerakhir: string | null };
 };
-const PERAN: Record<string, string> = { ...ROLE_LABEL, MITRA_POS: "Kasir", DRIVER: "Kurir" };
+const PERAN: Record<string, string> = { ...ROLE_LABEL, MITRA_POS: "Kasir", DRIVER: "Driver", DEPO: "PIC Depo" };
 
 export function OwnerInsights({ d }: { d: OwnerInsight }) {
   const p = d.peringatan, pr = d.proyeksi;

@@ -13,7 +13,9 @@ export default function PengirimLangganan({ nama, hp }: { nama: string; hp: stri
     return () => { if (tunda.current) clearTimeout(tunda.current); };
   }, [n]);
   const isi = (id: string, v: string) => { const el = document.getElementById(id) as HTMLInputElement | null; if (el && v) { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); } };
-  const pilih = (p: Langganan) => { setN(p.nama); setH(p.hp ?? ""); setSaran([]); if (p.penerima) isi("penerima", p.penerima); if (p.hpPenerima) isi("hp_penerima", p.hpPenerima); };
+  const pilih = (p: Langganan) => { setN(p.nama); setH(p.hp ?? ""); setSaran([]); if (p.penerima) isi("penerima", p.penerima); if (p.hpPenerima) isi("hp_penerima", p.hpPenerima);
+    // Pelanggan tetap membawa marketing-nya: pilih otomatis, Kasir tidak perlu memilih ulang.
+    if (p.marketingId) document.querySelector<HTMLInputElement>(`input[name="marketing"][value="${p.marketingId}"]`)?.click(); };
   return (
     <div className="rbrow r23">
       <div className="rbf" style={{ position: "relative" }}>

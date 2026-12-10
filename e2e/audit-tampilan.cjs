@@ -6,19 +6,19 @@ const fs = require("fs");
 const BASE = process.env.BASE || "http://localhost:3100";
 const OUT = process.env.OUT || "/tmp/audit";
 const AKUN = {
-  superadmin: ["owner@uji.id", process.env.OWNER_PASS || "Pemilik2026x"],
+  superadmin: ["owner@uji.id", process.env.OWNER_PASS || "Test1234"],
   kasir: ["kasir@uji.id", "Test1234"],
   finance: ["finance@uji.id", "Test1234"],
-  hrd: ["hrd.uji@uji.id", "Sandi2026a"],
+  hrd: ["hrd@uji.id", "Test1234"],
   kepala_gudang: ["manajer@uji.id", "Test1234"],
   staf_gudang: ["gudang@uji.id", "Test1234"],
-  admin_depo: ["depo.uji@uji.id", "Test1234"],
+  admin_depo: ["depo@uji.id", "Test1234"],
   kurir: ["kurir@uji.id", "Test1234"],
   sopir: ["sopir@uji.id", "Test1234"],
   cs: ["cs@uji.id", "Test1234"],
-  mv: ["mv.jkt@uji.id", "Test1234"],
-  mv_master: ["mv.master@uji.id", "Test1234"],
-  konten: ["konten.uji@uji.id", "Test1234"],
+  mv: ["mv@uji.id", "Test1234"],
+  mv_master: ["mvmaster@uji.id", "Test1234"],
+  konten: ["konten@uji.id", "Test1234"],
 };
 const PILIH = (process.env.ROLES || Object.keys(AKUN).join(",")).split(",");
 const VP = [["desktop", { width: 1440, height: 900 }], ["hp", { width: 390, height: 844 }]];
