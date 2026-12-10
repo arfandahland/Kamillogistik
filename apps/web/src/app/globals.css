@@ -2758,3 +2758,131 @@ body:has(.appshell) input:not([type="checkbox"]):not([type="radio"]):not([type="
   body:has(.appshell) .btn.sm { min-height: 34px; }
   body:has(.appshell) .card, body:has(.appshell) .hubcard { padding: 12px 16px; }
 }
+
+/* =========================================================================================
+   TEMA TERANG KAMIL (arahan pemilik, Des 2026): menggantikan Tema Malam Kamil di aplikasi petugas (/app).
+   Latar slate-50, kartu putih bertepi tipis, aksen emerald hanya untuk tombol utama, tab aktif, fokus, dan header.
+   Blok ini sengaja ada PALING AKHIR sehingga menimpa semua aturan tema malam di atas. Status: amber menunggu,
+   biru diproses, indigo perjalanan, hijau selesai, merah bermasalah.
+   ========================================================================================= */
+body:has(.appshell) {
+  color-scheme: light;
+  --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --rim: #e2e8f0;
+  --teal: #059669; --teal-dark: #065f46; --teal-soft: #ecfdf5; --teal-700: #047857; --teal-800: #065f46; --teal-900: #064e3b;
+  --danger: #be123c; --danger-bg: #fff1f2; --ok-bg: #ecfdf5; --ok-ink: #065f46;
+  --aqua: #059669; --aqua-glow: 0 1px 2px rgba(5, 150, 105, .25);
+  --glass: #ffffff; --alert-orange: #d97706; --alert-yellow: #92400e;
+  --glass-bg: #ffffff; --glass-border: #e2e8f0; --glass-highlight: transparent; --text-main: #0f172a; --text-muted: #475569;
+  --accent-aqua: #059669; --glass-shadow: 0 1px 2px rgba(15, 23, 42, .06);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06); --shadow-md: 0 2px 8px rgba(15, 23, 42, .08); --shadow-lg: 0 8px 24px rgba(15, 23, 42, .12);
+  --st-ok: #047857; --st-go: #4338ca; --st-wait: #b45309; --st-bad: #be123c;
+  background: #f8fafc; background-attachment: scroll; color: var(--ink);
+}
+/* kartu */
+body:has(.appshell) .card, body:has(.appshell) .hubcard, body:has(.appshell) .stat, body:has(.appshell) .arahkartu, body:has(.appshell) .sumtile,
+body:has(.appshell) .ui-glass, body:has(.appshell) .fcard, body:has(.appshell) .fdonebox, body:has(.appshell) .admgrid {
+  background: #fff; border: 1px solid #e2e8f0; border-top-color: #e2e8f0; border-radius: 16px; color: var(--ink);
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 1px 2px rgba(15, 23, 42, .06);
+}
+body:has(.appshell) .admgrid .admcard { border-top-color: #eef2f7; }
+body:has(.appshell) .stat b { background: none; -webkit-text-fill-color: currentColor; color: #0f172a; }
+body:has(.appshell) .stat .si, body:has(.appshell) .hi, body:has(.appshell) .admcard .ic, body:has(.appshell) .pgi, body:has(.appshell) .gl-ik {
+  background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; box-shadow: none;
+}
+body:has(.appshell) .stat.warm .si, body:has(.appshell) .hi.warm { background: #fffbeb; border-color: #fde68a; color: #b45309; box-shadow: none; }
+body:has(.appshell) .stats.dash .stat > .sl { color: #475569; opacity: 1; }
+body:has(.appshell) .stats.dash .stat .ssub, body:has(.appshell) .stats.dash .stat.warm .ssub { color: #64748b; }
+body:has(.appshell) .sech, body:has(.appshell) h2.sech { color: #0f172a; }
+body:has(.appshell) a.card:hover, body:has(.appshell) a.resi:hover { border-color: #6ee7b7; }
+/* header ringkas emerald */
+body:has(.appshell) .shead { background: linear-gradient(135deg, #047857 0%, #059669 60%, #10b981 100%); color: #fff; }
+body:has(.appshell) .shead::after { background: rgba(255, 255, 255, .08); }
+/* tombol */
+body:has(.appshell) .btn:not(.ghost):not(.green):not(.danger):not(.sm.ghost) { background: #059669; color: #fff; border-color: transparent; box-shadow: 0 1px 2px rgba(5, 150, 105, .3); }
+body:has(.appshell) .btn:not(.ghost):not(.green):not(.danger):not(.sm.ghost):hover { background: #047857; }
+body:has(.appshell) .btn.ghost { background: #fff; border: 1.5px solid #cbd5e1; color: #0f172a; box-shadow: none; }
+body:has(.appshell) .btn.danger { background: #be123c; color: #fff; }
+body:has(.appshell) form:is(.rbsek, .mvfilter) > .btn.ghost:last-child { background: #059669; color: #fff; }
+/* input */
+body:has(.appshell) input:not([type=checkbox]):not([type=radio]), body:has(.appshell) select, body:has(.appshell) textarea {
+  background: #fff; border: 1.5px solid #cbd5e1; color: #0f172a;
+}
+body:has(.appshell) input::placeholder, body:has(.appshell) textarea::placeholder { color: #94a3b8; }
+body:has(.appshell) input:focus, body:has(.appshell) select:focus, body:has(.appshell) textarea:focus { border-color: #059669; box-shadow: 0 0 0 3px rgba(5, 150, 105, .2); }
+body:has(.appshell) input[type=checkbox] { border-color: #94a3b8; background: #fff; }
+body:has(.appshell) input[type=checkbox]:checked { background: #059669; border-color: #059669; }
+body:has(.appshell) input[type=checkbox]::after { border-color: #fff; }
+body:has(.appshell) input[type=checkbox]:focus-visible { outline-color: rgba(5, 150, 105, .45); }
+body:has(.appshell) input[type=file]::file-selector-button { background: #059669; color: #fff; }
+body:has(.appshell) .cp-btn { background: #fff; border-color: #cbd5e1; }
+body:has(.appshell) .cp-btn.kosong span, body:has(.appshell) .cp-btn .cp-ph { color: #94a3b8; }
+body:has(.appshell) :is(.searchcard, .dp-bar .dp-cari):focus-within { border-color: #059669; box-shadow: 0 0 0 3px rgba(5, 150, 105, .18); }
+body:has(.appshell) fieldset.rincian { background: #f8fafc; }
+/* chip dan pilihan kartu */
+body:has(.appshell) .chip, body:has(.appshell) .fchip, body:has(.appshell) .cp-chips button, body:has(.appshell) .masukopt, body:has(.appshell) .kchip, body:has(.appshell) .paper {
+  background: #fff; border-color: #cbd5e1; color: #334155;
+}
+body:has(.appshell) .chip.on, body:has(.appshell) .fchip.on, body:has(.appshell) .fchip[aria-selected=true], body:has(.appshell) .cp-chips button[aria-pressed=true],
+body:has(.appshell) .cp-chips button.on, body:has(.appshell) .cp-chips button[aria-checked=true] { background: #059669; color: #fff; border-color: transparent; box-shadow: none; }
+body:has(.appshell) .masukopt.on, body:has(.appshell) .masukopt:has(input:checked), body:has(.appshell) .kchip.on, body:has(.appshell) .kchip:has(input:checked), body:has(.appshell) .paper.on, body:has(.appshell) .arahkartu.on {
+  background: #ecfdf5; border-color: #059669; color: #065f46; box-shadow: none;
+}
+body:has(.appshell) .masukopt small, body:has(.appshell) .paper small { color: #64748b; }
+body:has(.appshell) .masukopt.on small, body:has(.appshell) .masukopt:has(input:checked) small, body:has(.appshell) .paper.on small { color: #047857; }
+body:has(.appshell) .masukopt .ci { background: #059669; color: #fff; }
+body:has(.appshell) .cp-chips { background: #f1f5f9; }
+body:has(.appshell) .cp-chips .cp-chip { color: #475569; }
+body:has(.appshell) .cp-chips .cp-chip.on { background: #059669; color: #fff; box-shadow: none; }
+body:has(.appshell) .arahkartu small, body:has(.appshell) .arahkartu span, body:has(.appshell) .sumtile small { color: #64748b; }
+body:has(.appshell) .sumtile b { color: #0f172a; }
+/* kapsul status semantik */
+body:has(.appshell) .pill, body:has(.appshell) .tag, body:has(.appshell) .itemchip { background: #f1f5f9; color: #334155; border-color: #e2e8f0; }
+body:has(.appshell) .pill.done, body:has(.appshell) .hubalert.ok, body:has(.appshell) .itemchip.ok, body:has(.appshell) .ui-pill.ok { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+body:has(.appshell) .pill.sea, body:has(.appshell) .pill.part, body:has(.appshell) .tag.moda { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; }
+body:has(.appshell) .pill.go, body:has(.appshell) .ui-pill.go { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+body:has(.appshell) .pill.new, body:has(.appshell) .pill.tiba, body:has(.appshell) .pill.warn, body:has(.appshell) .pill.wait, body:has(.appshell) .ui-pill.wait,
+body:has(.appshell) .tag.corp, body:has(.appshell) .fage, body:has(.appshell) .hubalert.warn, body:has(.appshell) .itemchip.warn { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+body:has(.appshell) .pill.late, body:has(.appshell) .pill.bad, body:has(.appshell) .ui-pill.bad, body:has(.appshell) .fcard.danger .fage { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+body:has(.appshell) .pill::before { box-shadow: none; }
+body:has(.appshell) .card.resi { border-left: 4px solid #34d399; }
+body:has(.appshell) .card.resi.st-new { border-left-color: #f59e0b; }
+body:has(.appshell) .card.resi.st-sea { border-left-color: #6366f1; }
+body:has(.appshell) .card.resi.st-done { border-left-color: #94a3b8; }
+body:has(.appshell) .card.resi .prog { background: #e2e8f0; }
+body:has(.appshell) .card.resi .prog i { background: #10b981; box-shadow: none; }
+body:has(.appshell) .fcard { border-left-color: #f59e0b; }
+/* kode, log, daftar */
+body:has(.appshell) .kodeparts code, body:has(.appshell) main code { background: #f1f5f9; border-color: #e2e8f0; color: #0f172a; font-weight: 700; }
+body:has(.appshell) .mlog li, body:has(.appshell) .cand form, body:has(.appshell) .riwayatscan li, body:has(.appshell) .shiplist li, body:has(.appshell) .pend { background: #f8fafc; color: #0f172a; border-color: #e2e8f0; }
+body:has(.appshell) .mlog li.bad { background: #fff1f2; color: #be123c; }
+body:has(.appshell) .mlog li.ok { background: #ecfdf5; color: #047857; }
+body:has(.appshell) .empty, body:has(.appshell) .kosong, body:has(.appshell) .kosong-kartu { background: #fff; border-color: #cbd5e1; color: #475569; }
+body:has(.appshell) .empty .ico { filter: none; }
+body:has(.appshell) .banner, body:has(.appshell) .alerts li.warn, body:has(.appshell) .kpi.warn, body:has(.appshell) .warnbox { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+body:has(.appshell) .ui-alert { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+body:has(.appshell) .ui-alert.info { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+body:has(.appshell) .ui-alert b { color: #0f172a; } body:has(.appshell) .ui-alert small { color: #475569; }
+body:has(.appshell) .ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+body:has(.appshell) .err { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+body:has(.appshell) .backlink { background: #fff; border: 1px solid #e2e8f0; color: #0f172a; }
+/* menu bawah dan sidebar */
+body:has(.appshell) .tabbar { background: rgba(255, 255, 255, .97); border: 1px solid #e2e8f0; box-shadow: 0 8px 28px rgba(15, 23, 42, .14); -webkit-backdrop-filter: none; backdrop-filter: none; }
+body:has(.appshell) .tab { color: #64748b; }
+body:has(.appshell) .tab.on { color: #047857; }
+body:has(.appshell) .tab.on .ti { background: #ecfdf5; box-shadow: none; }
+body:has(.appshell) .tab.on::after { background: #059669; box-shadow: none; }
+body:has(.appshell) .tabbar .tab.featured .ti, body:has(.appshell) .tabbar .tab.featured.on .ti { background: #059669; color: #fff; box-shadow: 0 8px 20px rgba(5, 150, 105, .4), 0 0 0 5px #fff; }
+body:has(.appshell) .sidebar { background: #fff; border-right: 1px solid #e2e8f0; color: #0f172a; }
+body:has(.appshell) .sidebar a.sn, body:has(.appshell) .sidebar .sn { color: #334155; }
+body:has(.appshell) .sidebar .sn:hover { background: #f1f5f9; }
+body:has(.appshell) .sidebar .sn.on { background: #ecfdf5; box-shadow: inset 3px 0 0 #059669; color: #047857; }
+/* jendela, tabel, toast */
+body:has(.appshell) .mdlbox, body:has(.appshell) .ui-sheet > .box { background: #fff; border: 1px solid #e2e8f0; color: #0f172a; }
+body:has(.appshell) .mdlgrip, body:has(.appshell) .ui-sheet .grip { background: #cbd5e1; }
+body:has(.appshell) .mdlx { background: #f1f5f9; color: #0f172a; }
+body:has(.appshell) .ui-sheet > .back { background: rgba(15, 23, 42, .45); }
+body:has(.appshell) table.tkartu thead th { background: #f1f5f9; color: #334155; }
+body:has(.appshell) .toast { background: #0f172a; color: #fff; }
+body:has(.appshell) .toast.err { background: #be123c; color: #fff; }
+body:has(.appshell) .muted, body:has(.appshell) .hint, body:has(.appshell) small { color: #64748b; }
+body:has(.appshell) a:not(.btn):not(.tab):not(.sn):not(.chip):not(.card):not(.rowlink) { color: #047857; }
