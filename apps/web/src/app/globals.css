@@ -2696,3 +2696,17 @@ body:has(.appshell) .homebadge.zero small { display: none; }
 @keyframes scanMasuk { from { opacity: 0; transform: translateY(6px); } }
 @keyframes scanPop { 0% { transform: scale(.4); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .scan-sukses, .scan-centang { animation: none; } }
+
+/* Keterbacaan desktop situs publik (Des 2026): teks redup dan tautan remah roti lebih gelap, ukuran sedikit lebih besar. Hanya memakai nada token yang sudah ada. */
+body:not(:has(.appshell)) {
+  --muted: #3b5a53;
+}
+body:not(:has(.appshell)) .hint,
+body:not(:has(.appshell)) .muted,
+body:not(:has(.appshell)) .card p { color: #35544d; }
+body:not(:has(.appshell)) .crumbs { font-size: 15px; color: #35544d; }
+body:not(:has(.appshell)) .crumbs a { color: #0b6a58; }
+@media (min-width: 900px) {
+  body:not(:has(.appshell)) .hint,
+  body:not(:has(.appshell)) .card p { font-size: 15.5px; line-height: 1.55; }
+}
