@@ -99,7 +99,7 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
     }
     case "MITRA_POS": return { judul: "Pusat Kasir", sapa: "Semua alat Kasir, dikelompokkan menurut pekerjaannya.", grup: [
       G("kontak", "Kontak", "Pelanggan", "Jaga hubungan, jawab pertanyaan, dan pantau resi terlambat.", "users", [DIHUBUNGI, JEMPUT, CARI]),
-      G("kas", "Kas", "Kas dan masalah", "Tutup kas harian, kendala resi cabang Anda, setoran COD (hanya baca), dan isi berat serta ukuran barang dari info petugas gudang.", "cash", [KAS, KENDALA, CODM, DARIDEPO, TIMBANG]), AKUN] };
+      G("kas", "Kas", "Kas dan masalah", "Tutup kas harian, kendala resi cabang Anda, setoran COD (hanya baca), serta hasil timbang dari Kepala gudang (hanya lihat).", "cash", [KAS, KENDALA, CODM, DARIDEPO]), AKUN] };
     case "FINANCE_CABANG": return { judul: "Pusat Keuangan Cabang", sapa: "Pembayaran barang di cabang tujuan dan tutup kas.", grup: [
       G("uang", "", "Uang cabang", "Validasi pembayaran dan tutup kas.", "cash", [BAYARTUJ, KAS, { href: "/app/marketing/laporan", icon: "users", t: "Laporan marketing", d: "Resi cabang Anda per marketing, lengkap dengan omzet." }]), AKUN] };
     case "DEPO": return { judul: "Pusat Depo", sapa: "Validasi fisik barang di kontainer, manifest, dan depo. Resi dibuat Kasir.", grup: [
