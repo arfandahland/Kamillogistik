@@ -24,10 +24,11 @@ export default async function Marketing({ searchParams }: { searchParams: Promis
   const sendiri = me.role === "MARKETING";
   const u = /^[0-9a-f-]{36}$/i.test(sp.u ?? "") ? sp.u! : null;
   if (!sendiri && !u) redirect("/app/marketing/laporan");
-  const [d, l, pk] = await Promise.all([
+  const [d, l, pk, km] = await Promise.all([
     staffRpc<Dash>("marketing_dashboard", { p_user: u }),
     staffRpc<Resi[]>("marketing_resi_list", { p_user: u, p_limit: 300 }),
     sendiri ? staffRpc<{ id: string; nama: string; omzet: number; resi: number; saya: boolean }[]>("marketing_peringkat") : Promise.resolve({ data: null }),
+    sendiri ? staffRpc<{ diatur: boolean; persen: number; omzet: number; komisi: number }>("marketing_komisi_saya") : Promise.resolve({ data: null }),
   ]);
   if (!d.data) return <main className="wrap"><div className="err" role="alert">{d.error ?? "Data marketing belum tersedia."}</div></main>;
   const x = d.data, rows = l.data ?? [];
@@ -57,6 +58,13 @@ export default async function Marketing({ searchParams }: { searchParams: Promis
       {x.pelanggan.length > 0 && (
         <section className="card stack"><h2 style={{ margin: 0 }}>Pelanggan teratas bulan ini</h2>
           <ul className="plain">{x.pelanggan.map((p) => <li key={p.nama}><b>{p.nama}</b> <span className="muted">{p.resi} resi · {rupiah(p.omzet)}</span></li>)}</ul>
+        </section>
+      )}
+      {km.data && (
+        <section className="card stack" aria-label="Komisi saya"><h2 style={{ margin: 0 }}>Komisi saya bulan ini</h2>
+          {km.data.diatur
+            ? <p style={{ margin: 0 }}><b>{rupiah(km.data.komisi)}</b> <span className="muted">({km.data.persen}% dari omzet {rupiah(km.data.omzet)})</span></p>
+            : <p className="muted" style={{ margin: 0 }}>Persen komisi Anda belum diatur oleh pimpinan.</p>}
         </section>
       )}
       {pk.data && pk.data.length > 0 && (

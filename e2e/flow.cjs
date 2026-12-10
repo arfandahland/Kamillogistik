@@ -2261,6 +2261,24 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await kc.ctx.close();
   } catch (e) { ok("BB pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
+  // [BC] Komisi marketing: diatur Pemilik, dilihat Marketing
+  try {
+    const ow = await login(browser, "owner@uji.id", PASS, { width: 1366, height: 900 });
+    await ow.page.goto(`${BASE}/app/marketing/komisi`, { waitUntil: "networkidle" });
+    ok("BC1 Pemilik membuka Aturan komisi marketing", /Aturan komisi marketing/.test(await ow.page.locator("main").innerText()));
+    const f = ow.page.locator("form:has-text('Komisi (%')").first();
+    await f.locator("input[name=persen]").fill("2.5"); await f.locator("button").click();
+    await ow.page.waitForURL(/komisi\?(ok|e)=/, { timeout: 15000 }).catch(() => {}); await ow.page.waitForLoadState("networkidle");
+    ok("BC2 komisi tersimpan", /Komisi tersimpan/.test(await ow.page.locator("main").innerText()), (await ow.page.locator("main").innerText()).slice(0, 160));
+    await ow.ctx.close();
+    const mk = await login(browser, "mkt@uji.id", PASS, { width: 390, height: 844 });
+    await mk.page.goto(`${BASE}/app/marketing`, { waitUntil: "networkidle" });
+    ok("BC3 Marketing melihat komisinya sendiri (2.5%)", /Komisi saya bulan ini/.test(await mk.page.locator("main").innerText()) && /2\.5%/.test(await mk.page.locator("main").innerText()));
+    await mk.page.goto(`${BASE}/app/marketing/komisi`, { waitUntil: "networkidle" });
+    ok("BC4 Marketing tidak bisa mengatur komisi", !/\/app\/marketing\/komisi/.test(mk.page.url()), mk.page.url());
+    await mk.ctx.close();
+  } catch (e) { ok("BC pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
+
   // [AY] Fitur dari audit: Kasir menimbang, peringatan prioritas, halaman Kendala (barang tertinggal), tab Terusan
   try {
     const ky = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });

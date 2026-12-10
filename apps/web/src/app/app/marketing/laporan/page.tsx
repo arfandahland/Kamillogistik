@@ -21,6 +21,7 @@ export default async function LaporanMarketing({ searchParams }: { searchParams:
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <div className="pghead"><div><h1>Laporan marketing</h1><p className="muted">Resi dan omzet per marketing, {dari} sampai {sampai}. Target dibandingkan pada bulan {sampai.slice(0, 7)}.</p></div></div>
+      <Link href="/app/marketing/komisi" className="btn ghost sm">Atur komisi marketing</Link>
       <form className="card dp-tgl" method="get" aria-label="Rentang tanggal">
         <label>Dari <input type="date" name="dari" defaultValue={dari} /></label>
         <label>Sampai <input type="date" name="sampai" defaultValue={sampai} /></label>
