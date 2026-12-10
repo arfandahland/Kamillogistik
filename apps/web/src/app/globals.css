@@ -2886,3 +2886,33 @@ body:has(.appshell) .toast { background: #0f172a; color: #fff; }
 body:has(.appshell) .toast.err { background: #be123c; color: #fff; }
 body:has(.appshell) .muted, body:has(.appshell) .hint, body:has(.appshell) small { color: #64748b; }
 body:has(.appshell) a:not(.btn):not(.tab):not(.sn):not(.chip):not(.card):not(.rowlink) { color: #047857; }
+
+/* ---- Perbaikan tema terang (hasil tangkapan layar Des 2026): sisa warna tema malam di sidebar dan pencarian ---- */
+body:has(.appshell) .sidebar .sn-sec { color: #64748b; }
+body:has(.appshell) .sidebar .who { border-top: 1px solid #e2e8f0; }
+body:has(.appshell) .sidebar .whorow b { color: #0f172a; }
+body:has(.appshell) .sidebar .whorow small { color: #475569; }
+body:has(.appshell) .sidebar .sout { color: #be123c; border: 1.5px solid #fecdd3; background: #fff; }
+body:has(.appshell) .sidebar .sout:hover { background: #fff1f2; border-color: #fda4af; }
+body:has(.appshell) .dp-cari { gap: 0; padding: 0; }
+body:has(.appshell) .dp-cari > svg { left: 14px; }
+body:has(.appshell) .dp-cari input[type=search] { padding-left: 44px !important; width: 100%; }
+body:has(.appshell) .searchcard input { padding-left: 48px !important; }
+/* Aksi utama tidak lagi oranye (oranye hanya untuk peringatan): satu gaya zamrud */
+body:has(.appshell) :is(.hubquick a:first-child, .mcta) { background: #059669; color: #fff; border: 0; box-shadow: 0 1px 2px rgba(5, 150, 105, .3); }
+body:has(.appshell) .hubquick a:not(:first-child) { color: #0f172a; }
+body:has(.appshell) .hubquick a { font-size: 14px; }
+body:has(.appshell) .hubquick a:first-child, body:has(.appshell) .hubquick a:first-child * { color: #fff; }
+/* Lencana prioritas dan legenda grafik: terbaca di tema terang */
+body:has(.appshell) .homebadge { background: #fff; color: #0f172a; border: 1px solid #e2e8f0; border-left: 4px solid #94a3b8; box-shadow: var(--shadow-sm, 0 1px 2px rgba(15, 23, 42, .06)); }
+body:has(.appshell) .homebadge.perlu { background: #fffbeb; border-color: #fde68a; border-left-color: #d97706; }
+body:has(.appshell) .homebadge b, body:has(.appshell) .homebadge small { color: #0f172a; display: block; }
+body:has(.appshell) .homebadge small { color: #475569; margin-top: 2px; }
+body:has(.appshell) .legend, body:has(.appshell) .legend span { color: #334155; }
+body:has(.appshell) .homebadge .n { background: #fef3c7; color: #92400e; }
+body:has(.appshell) .homebadge.zero { background: #ecfdf5; border-color: #a7f3d0; border-left-color: #059669; box-shadow: none; }
+body:has(.appshell) .homebadge.zero .n { background: #d1fae5; color: #065f46; }
+body:has(.appshell) .homebadge span, body:has(.appshell) .homebadge span.t { color: #0f172a; }
+/* Chip filter aktif: teks putih di atas zamrud */
+body:has(.appshell) :is(.fchip.on, .chip.on, .fchip.on b, .chip.on b) { color: #fff; }
+body:has(.appshell) :is(.fchip.on b, .chip.on b) { background: rgba(255, 255, 255, .25); }
