@@ -1,7 +1,7 @@
 "use server";
 import { staffRpc } from "@/lib/supabase/server";
 
-export type Langganan = { nama: string; hp: string | null; resi: number; penerima: string | null; hpPenerima: string | null };
+export type Langganan = { nama: string; hp: string | null; resi: number; penerima: string | null; hpPenerima: string | null; marketingId?: string | null };
 
 /** Pelanggan langganan cabang Kasir yang cocok dengan ketikan (nama atau nomor HP). Hanya cabang Kasir sendiri. */
 export async function cariLangganan(q: string): Promise<Langganan[]> {

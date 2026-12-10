@@ -12,6 +12,7 @@ export const ROLE_MENUS: Record<string, string[]> = {
   FINANCE: ["Beranda", "Tagihan", "Keuangan", "Laporan", "Pusat"],
   CS_SALES: ["Beranda", "Cari", "Jemput", "Klaim", "Terlambat", "Pusat"],
   MARKETING: ["Penjualan", "Akun"],
+  KEPALA_OPS: ["Tugas", "Akun"],
   OWNER: ["Beranda", "Pantauan", "Keputusan", "Keuangan", "Pusat"],
   KEPALA_CABANG: ["Beranda", "Arus", "Kendala", "Marketing", "Pusat"],
 };

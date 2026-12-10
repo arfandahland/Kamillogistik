@@ -2227,11 +2227,23 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await ks.ctx.close();
   } catch (e) { ok("AX pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
+  // [BA] Alur peran baru: Kepala Operasional menyerahkan manifest ke PIC; PIC melihat; Kasir tidak menimbang
+  try {
+    const op = await login(browser, "ops@uji.id", PASS, { width: 1366, height: 900 });
+    ok("BA1 Kepala Operasional masuk dan diarahkan ke Tugas operasional", op.loggedIn && /\/app\/operasi/.test(op.page.url()), op.page.url());
+    const t = await op.page.locator("main").innerText();
+    ok("BA2 halaman Tugas operasional memuat judul dan penghitung manifest", /Tugas operasional/.test(t) && /Menunggu diserahkan/.test(t), t.slice(0, 200));
+    ok("BA3 Kepala Operasional tidak membuka halaman Kasir (Buat resi)", (await op.page.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" }).then(() => !/\/app\/baru/.test(op.page.url()))));
+    await op.ctx.close();
+    const dp = await login(browser, "depo.uji@uji.id", "Sandi2026a", { width: 390, height: 844 }).catch(() => null);
+    if (dp && dp.loggedIn) { await dp.page.goto(`${BASE}/app/depo/masuk`, { waitUntil: "networkidle" }); ok("BA4 PIC (Admin depo) membuka Barang akan tiba tanpa galat", /Barang akan tiba/.test(await dp.page.locator("main").innerText())); await dp.ctx.close(); }
+  } catch (e) { ok("BA pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
+
   // [AY] Fitur dari audit: Kasir menimbang, peringatan prioritas, halaman Kendala (barang tertinggal), tab Terusan
   try {
     const ky = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
     await ky.page.goto(`${BASE}/app/timbang`, { waitUntil: "networkidle" });
-    ok("AY1 Kasir bisa membuka layar Timbang (peran Staf Gudang dihentikan)", /\/app\/timbang/.test(ky.page.url()));
+    ok("AY1 Kasir hanya melihat hasil timbang: layar Timbang tertutup untuk Kasir (Kepala gudang yang menginput)", !/\/app\/timbang/.test(ky.page.url()), ky.page.url());
     const pr = await ky.page.evaluate(async () => { const r = await fetch("/api/prioritas", { cache: "no-store" }); return { s: r.status, j: await r.json() }; });
     ok("AY2 API prioritas menjawab untuk Kasir (daftar peringatan)", pr.s === 200 && Array.isArray(pr.j.items), JSON.stringify(pr).slice(0, 160));
     await ky.page.goto(`${BASE}/app/kendala`, { waitUntil: "networkidle" });

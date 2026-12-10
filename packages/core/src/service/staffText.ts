@@ -8,6 +8,7 @@ export const ROLE_LABEL: Record<string, string> = {
   FINANCE: "Finance Pusat",
   FINANCE_CABANG: "Admin Keuangan Cabang",
   KEPALA_CABANG: "Kepala Cabang (pantau)",
+  KEPALA_OPS: "Kepala Operasional",
   CS_SALES: "CS dan Sales",
   KONTEN: "Admin konten website",
   HUB_MANAGER: "Kepala gudang",
@@ -99,10 +100,11 @@ export const SEES_MONEY = ["SUPER_ADMIN", "OWNER", "HUB_MANAGER", "MITRA_POS", "
 
 /** Peran yang bisa dipilih saat Pemilik membuat akun baru. Tiga yang terakhir tidak terikat cabang. */
 /** Peran untuk akun baru. Sopir (CONTAINER_DRIVER) tidak dibuat lagi: nama sopir dan vendor dicatat sebagai teks pada manifest. */
-export const PERAN_BARU = ["DRIVER", "MITRA_POS", "DEPO", "DISPATCHER", "MARKETING", "HUB_MANAGER", "HRD", "KONTEN", "FINANCE", "FINANCE_CABANG", "KEPALA_CABANG", "CS_SALES", "MV", "MV_MASTER", "OWNER", "SUPER_ADMIN"] as const;
+export const PERAN_BARU = ["DRIVER", "MITRA_POS", "DEPO", "DISPATCHER", "MARKETING", "HUB_MANAGER", "HRD", "KONTEN", "FINANCE", "FINANCE_CABANG", "KEPALA_CABANG", "KEPALA_OPS", "CS_SALES", "MV", "MV_MASTER", "OWNER", "SUPER_ADMIN"] as const;
 export const PERAN_TANPA_CABANG = ["HRD", "KONTEN", "FINANCE", "MV_MASTER", "OWNER", "SUPER_ADMIN"] as const;
 export const PERAN_KETERANGAN: Record<string, string> = {
   DEPO: "Validasi fisik di kontainer, manifest, pelabuhan, dan depo: catat barang akan tiba, barang siap muat, dan barang langsung ke depo (diteruskan ke Kasir), serta mencatat selisih muatan. Tidak membuat resi dan tidak melihat tagihan atau keuangan.",
+  KEPALA_OPS: "Memimpin operasional gudang: memilih dan menyerahkan manifest siap kirim ke PIC Kontainer atau PIC Curah (PIC dipilih otomatis sesuai jalur surat jalan). Tidak membuat resi dan tidak melihat keuangan.",
   KEPALA_CABANG: "Memantau kinerja dan proses cabangnya sendiri (Makassar atau Surabaya): resi, kendala, kehadiran, kas, dan tagihan cabang. Hanya melihat, tidak mengubah data. Kepala cabang Jakarta adalah Pemilik.",
   DISPATCHER: "Koordinator kurir dan armada: jadwal jemput, pembagian tugas per zona, pantau kurir bebas atau bertugas, dan pastikan tidak ada jemputan terlewat. Tidak membuat resi dan tidak menyentuh uang.",
   HRD: "Kepegawaian (dokumen, shift, absensi, cuti, rekap) dan Lamaran kerja. Tidak melihat resi maupun keuangan.",

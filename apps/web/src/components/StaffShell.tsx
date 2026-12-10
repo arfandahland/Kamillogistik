@@ -33,6 +33,8 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
     ? [{ href: "/app/marketing", label: "Penjualan", icon: "chart" }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : me.role === "KEPALA_CABANG"
     ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/arus", label: "Arus", icon: "ship" }, { href: "/app/kendala", label: "Kendala", icon: "alert" }, { href: "/app/marketing/laporan", label: "Marketing", icon: "users", also: ["/app/marketing"] }]
+    : me.role === "KEPALA_OPS"
+    ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : me.role === "DISPATCHER"
     ? [{ href: "/app/armada", label: "Armada", icon: "truck" }, { href: "/app/jemput", label: "Jemput", icon: "box" }]
     : me.role === "DRIVER"
