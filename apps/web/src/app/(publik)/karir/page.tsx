@@ -3,9 +3,7 @@ import Link from "next/link";
 import { KELOMPOK_POSISI, POSISI, HRD_WA_TAMPIL, waHrdLink } from "@kamil/core";
 import JsonLd from "@/components/JsonLd";
 import { LamarProvider, LamarTombol } from "@/components/FormModal";
-import { breadcrumbLd, organizationLd } from "@/lib/seo";
-import { BRAND } from "@/lib/brand";
-import { SITE_URL } from "@/lib/site";
+import { breadcrumbLd, itemListLd, organizationLd } from "@/lib/seo";
 import { publicRpcCached } from "@/lib/publicRpc";
 
 export const metadata: Metadata = {
@@ -17,16 +15,10 @@ export const metadata: Metadata = {
 export default async function Karir({ searchParams }: { searchParams: Promise<{ posisi?: string; lamar?: string }> }) {
   const sp = await searchParams;
   const ditutup = (await publicRpcCached<string[]>("public_closed_positions", {}, 120, "posisi")) ?? [];
-  const lowongan = POSISI.map((p) => ({
-    "@context": "https://schema.org", "@type": "JobPosting", title: p.judul, description: `${p.ringkas} Syarat: ${p.syarat.join("; ")}.`,
-    datePosted: "2026-11-19", employmentType: "FULL_TIME", directApply: true, url: `${SITE_URL}/karir?posisi=${p.slug}`,
-    hiringOrganization: { "@type": "Organization", name: "Kamil Logistik Express", sameAs: SITE_URL },
-    jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", streetAddress: BRAND.alamat.jalan, addressLocality: BRAND.alamat.kota, addressRegion: BRAND.alamat.provinsi, postalCode: BRAND.alamat.pos, addressCountry: "ID" } },
-  }));
   return (
     <LamarProvider awal={sp.posisi} bukaAwal={sp.lamar === "1"} ditutup={ditutup}>
     <main className="wrap section stack">
-      <JsonLd data={[organizationLd(), breadcrumbLd([{ name: "Beranda", path: "/" }, { name: "Karir", path: "/karir" }]), ...lowongan]} />
+      <JsonLd data={[organizationLd(), breadcrumbLd([{ name: "Beranda", path: "/" }, { name: "Karir", path: "/karir" }]), itemListLd("Lowongan Kamil Logistik", POSISI.filter((x) => !ditutup.includes(x.slug)).map((x) => ({ name: x.judul, path: `/karir/${x.slug}` })))]} />
       <nav aria-label="Jejak halaman" className="crumbs"><Link href="/">Beranda</Link> › <span>Karir</span></nav>
       <header className="stack">
         <h1 style={{ margin: 0 }}>Bergabung dengan Kamil Logistik</h1>
@@ -42,6 +34,7 @@ export default async function Karir({ searchParams }: { searchParams: Promise<{ 
                 <summary style={{ cursor: "pointer", fontWeight: 700 }}>{p.judul}{ditutup.includes(p.slug) && <em className="closedtag">Ditutup</em>}</summary>
                 <p style={{ margin: "8px 0" }}>{p.ringkas}</p>
                 <ul style={{ margin: "0 0 10px", paddingLeft: 18 }}>{p.syarat.map((s) => <li key={s}>{s}</li>)}</ul>
+                <p style={{ margin: "0 0 10px" }}><Link href={`/karir/${p.slug}`}>Lihat halaman lowongan</Link></p>
                 {ditutup.includes(p.slug) ? <p className="hint" style={{ margin: 0 }}>Lowongan ini sedang ditutup. Pantau terus halaman ini atau lamar posisi lain.</p> : <LamarTombol slug={p.slug}>Lamar posisi ini</LamarTombol>}
               </details>
             ))}

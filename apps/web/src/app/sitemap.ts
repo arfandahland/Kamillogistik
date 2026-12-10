@@ -3,7 +3,7 @@ import { getRoutePairs } from "@/lib/routes";
 import { abs } from "@/lib/site";
 import { ARTIKEL } from "@/lib/panduan";
 import { LAYANAN } from "@/lib/layanan";
-import { kelompokWilayah } from "@kamil/core";
+import { kelompokWilayah, POSISI } from "@kamil/core";
 
 export const revalidate = 3600;
 /** Peta situs bertingkat: 0 halaman utama dan perusahaan, 1 layanan dan alat, 2 rute dan wilayah, 3 panduan. Indeksnya di /sitemap.xml. */
@@ -17,7 +17,7 @@ export default async function sitemap(props: { id: number | string | Promise<num
   const id = Number(await props.id);
   const now = new Date();
   if (id === 0) return [
-    u("/", 1, "weekly", now), u("/tentang", 0.8, "monthly", now), u("/kontak", 0.7, "monthly", now), u("/mitra", 0.7, "monthly", now), u("/karir", 0.6, "weekly", now),
+    u("/", 1, "weekly", now), u("/tentang", 0.8, "monthly", now), u("/kontak", 0.7, "monthly", now), u("/mitra", 0.7, "monthly", now), u("/karir", 0.6, "weekly", now), ...POSISI.map((x) => u(`/karir/${x.slug}`, 0.5, "weekly", now)),
     u("/ongkir", 0.8, "monthly", now), u("/lacak", 0.5, "monthly", now), u("/jadwal", 0.7, "weekly", now), u("/jemput", 0.8, "monthly", now), u("/klaim", 0.5, "monthly", now), u("/peta-situs", 0.3, "monthly", now), u("/syarat", 0.3, "yearly", now), u("/kebijakan-privasi", 0.3, "yearly", now),
   ];
   if (id === 1) return [u("/layanan", 0.9, "monthly", now), ...LAYANAN.map((l) => u(`/layanan/${l.slug}`, 0.85, "monthly", now)), u("/alat/berat-volumetrik", 0.7, "yearly", now)];

@@ -815,7 +815,10 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const pc = await browser.newContext({ viewport: { width: 390, height: 844 } }); const p = await pc.newPage();
     await p.goto(`${BASE}/karir`, { waitUntil: "networkidle" });
     ok("R1 halaman karir memuat 12 posisi", (await p.locator("details.card").count()) === 12);
-    ok("R2 JSON-LD JobPosting ada", (await p.locator("script[type='application/ld+json']").allInnerTexts()).join("").includes("JobPosting"));
+    ok("R2 daftar karir memuat ItemList lowongan (JobPosting ada di halaman tiap posisi)", (await p.locator("script[type='application/ld+json']").allInnerTexts()).join("").includes("ItemList"));
+    { const dj = await get("/karir/driver-sim-b"); const jp = ld(dj.body).find((x) => x && x["@type"] === "JobPosting");
+      ok("R2b halaman lowongan: JobPosting dengan validThrough, url sama dengan canonical, tombol lamar", dj.status === 200 && !!jp && /^\d{4}-\d{2}-\d{2}$/.test(jp.validThrough || "") && /\/karir\/driver-sim-b$/.test(jp.url) && /rel="canonical" href="[^"]*\/karir\/driver-sim-b"/.test(dj.body) && /Lamar posisi ini/.test(dj.body), String(dj.status));
+      const nf = await get("/karir/tidak-ada-posisi-ini"); ok("R2c posisi yang tidak ada mengembalikan 404", nf.status === 404, String(nf.status)); }
     await noOverflow(p, "halaman karir (HP)");
     await p.goto(`${BASE}/karir?posisi=driver-sim-b#formulir`, { waitUntil: "networkidle" });
     ok("R3 posisi terpilih dari tautan dan kolom SIM muncul", (await p.locator("#posisi").inputValue()) === "driver-sim-b" && (await p.locator("#sim").count()) === 1);
