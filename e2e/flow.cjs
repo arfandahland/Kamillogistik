@@ -558,7 +558,6 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("form kasir memuat pilihan pelanggan korporat", (await k.getByText("Perusahaan langganan").count()) === 1);
     await pilihTujuan(k);
     await k.getByText("Perusahaan langganan").click(); await k.selectOption("#company", { label: "PT Sinar Jaya (tempo 14 hari)" });
-    await k.getByText("Diantar sendiri").click();
     await k.fill("#isi", "Barang uji"); await k.fill("#pengirim", "PT Sinar Jaya"); await k.fill("#hp_pengirim", "0811 2223 334"); await k.fill("#penerima", "Gudang Penerima"); await k.fill("#hp_penerima", "0812-9988-7766"); await k.fill("#alamat", "Jl. Tol Reformasi, Makassar"); await k.fill("#jumlah", "1");
     await isiWilayah(k);
     r = await act(k, k.getByRole("button", { name: "Buat resi" }));
@@ -584,7 +583,6 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await k.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
     await pilihTujuan(k);
     await k.getByText("Perusahaan langganan").click(); await k.selectOption("#company", { label: "PT Sinar Jaya (tempo 14 hari)" });
-    await k.getByText("Diantar sendiri").click();
     await k.fill("#isi", "Barang uji"); await k.fill("#pengirim", "PT Sinar Jaya"); await k.fill("#hp_pengirim", "081122233344"); await k.fill("#penerima", "X"); await k.fill("#hp_penerima", "081299887766"); await k.fill("#alamat", "Jl. Contoh No. 1"); await k.fill("#jumlah", "1");
     await isiWilayah(k);
     r = await act(k, k.getByRole("button", { name: "Buat resi" }));
@@ -762,7 +760,6 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const k = kasir.page;
     await k.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
     await pilihTujuan(k);
-    await k.getByText("Diantar sendiri").click();
     await k.fill("#isi", "Barang uji"); await k.fill("#pengirim", "A"); await k.fill("#hp_pengirim", "0211234567"); await k.fill("#penerima", "B"); await k.fill("#hp_penerima", "081299887766"); await k.fill("#alamat", "Jl. Contoh No. 1"); await k.fill("#jumlah", "1");
     await isiWilayah(k);
     const r = await act(k, k.getByRole("button", { name: "Buat resi" }));
@@ -1402,7 +1399,6 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await kw.page.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
     ok("AJ1 tujuan berupa daftar gudang (Surabaya ada, tanpa patokan master rute)", (await kw.page.locator("#tujuan option").allTextContents()).some((t) => /Surabaya/.test(t)) && await kw.page.locator("#rute").count() === 0);
     await pilihTujuan(kw.page);
-    await kw.page.getByText("Diantar sendiri").click();
     await kw.page.fill("#isi", "Barang uji"); await kw.page.fill("#pengirim", "Budi Motor"); await kw.page.fill("#hp_pengirim", "081377778888"); await kw.page.fill("#penerima", "Siti Penerima"); await kw.page.fill("#hp_penerima", "081355556666");
     await kw.page.fill("#alamat", "Jl. Perintis Kemerdekaan No. 10, depan apotek");
     await kw.page.fill("#jumlah", "1");
@@ -1412,7 +1408,6 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("AI7 alamat tujuan wajib lengkap: tanpa memilih kelurahan atau desa, resi tidak terbuat", !sebelum.ok && (/lengkap|Pilih|kelurahan/i.test(sebelum.err || "") || /\/app\/baru/.test(kw.page.url())), JSON.stringify(sebelum));
     await kw.page.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
     await pilihTujuan(kw.page);
-    await kw.page.getByText("Diantar sendiri").click();
     await kw.page.fill("#isi", "Barang uji"); await kw.page.fill("#pengirim", "Budi Motor"); await kw.page.fill("#hp_pengirim", "081377778888"); await kw.page.fill("#penerima", "Siti Penerima"); await kw.page.fill("#hp_penerima", "081355556666");
     await kw.page.fill("#alamat", "Jl. Perintis Kemerdekaan No. 10, depan apotek"); await kw.page.fill("#jumlah", "1");
     await kw.page.locator("label.jk-opsi", { hasText: "Kendaraan" }).click();
@@ -2064,7 +2059,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await k.locator("label.jk-opsi", { hasText: "Alat berat" }).click();
     ok("AW2 Pilih Alat berat: isian kendaraan muncul berlabel alat berat, isi barang dan rincian koli hilang", (await k.locator("label[for=kd-jenis]").innerText()).includes("alat berat") && (await k.locator("#isi").count()) === 0 && (await k.locator("#rincian-barang").count()) === 0);
     await k.locator("label.jk-opsi", { hasText: "Kendaraan" }).click();
-    await pilihTujuan(k); await k.getByText("Diantar sendiri").click();
+    await pilihTujuan(k);
     await k.fill("#kd-jenis", "Motor"); await k.fill("#kd-merek", "Honda Vario 125"); await k.fill("#pengirim", "A"); await k.fill("#hp_pengirim", "081234567890"); await k.fill("#penerima", "B"); await k.fill("#hp_penerima", "081299887766"); await k.fill("#alamat", "Jl. Contoh No. 1");
     await isiWilayah(k);
     const r = await act(k, k.getByRole("button", { name: "Buat resi" }));
