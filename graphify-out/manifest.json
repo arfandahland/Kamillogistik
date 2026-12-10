@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/(publik)/layout.tsx": {
-    "mtime": 1796386054.4612937,
-    "seen": 1796386580.212931,
-    "ast_hash": "3d47a1b24e94afba4bd15951db32e2ea",
+    "mtime": 1796865333.073926,
+    "seen": 1796865570.7108848,
+    "ast_hash": "d4883bafd279b2ff882d514f499eacd2",
     "semantic_hash": ""
   },
   "apps/web/src/app/(publik)/ongkir/loading.tsx": {
@@ -120,15 +120,15 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/(publik)/panduan/[slug]/page.tsx": {
-    "mtime": 1795435325.4887712,
-    "seen": 1795435593.1444473,
-    "ast_hash": "f57a200aafc6072bd9a59f08f861e558",
+    "mtime": 1796865316.0205662,
+    "seen": 1796865570.7109072,
+    "ast_hash": "52dd80b8d6a8c1662196cc84020a43d6",
     "semantic_hash": ""
   },
   "apps/web/src/app/(publik)/panduan/page.tsx": {
-    "mtime": 1794976563.2098172,
-    "seen": 1795104170.440355,
-    "ast_hash": "5ac4c549c1c7b6213e14de53edd579ab",
+    "mtime": 1796865316.02125,
+    "seen": 1796865570.7109098,
+    "ast_hash": "c177ed039948504226e6a34efa3df1f7",
     "semantic_hash": ""
   },
   "apps/web/src/app/(publik)/syarat/page.tsx": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "e2e/flow.cjs": {
-    "mtime": 1796861923.354561,
-    "seen": 1796863716.8387868,
-    "ast_hash": "2fcb944d327865c626e7607dc3820022",
+    "mtime": 1796865450.583423,
+    "seen": 1796865570.7126012,
+    "ast_hash": "d44d4558f8bd37a829244ef74395adb6",
     "semantic_hash": ""
   },
   "e2e/kamera.cjs": {
@@ -9186,9 +9186,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/lib/panduan-lanjutan.tsx": {
-    "mtime": 1795435325.4614694,
-    "seen": 1795435593.1447985,
-    "ast_hash": "1faa19f3c51839eeb877fa6181f7f2b8",
+    "mtime": 1796865298.246977,
+    "seen": 1796865570.7119324,
+    "ast_hash": "1c147f74cd0958a1708bf133175d9fc8",
     "semantic_hash": ""
   },
   "db/migrations/060_manifest_kasir.sql": {
@@ -10935,6 +10935,48 @@
     "mtime": 1796829631.1990373,
     "seen": 1796855355.2376888,
     "ast_hash": "8b24b02daf74700c7dcca9c795ff4e54",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/(publik)/panduan/[slug]/opengraph-image.tsx": {
+    "mtime": 1796865316.0250494,
+    "seen": 1796865570.7109036,
+    "ast_hash": "7ce321394aec815c4ee5a23c9f18849d",
+    "semantic_hash": ""
+  },
+  "apps/web/src/lib/panduan-lanjutan-c.ts": {
+    "mtime": 1796865232.7423358,
+    "seen": 1796865570.7119262,
+    "ast_hash": "640ba3379e5de378846abf91a20a3621",
+    "semantic_hash": ""
+  },
+  "apps/web/src/lib/panduan-lanjutan-d.ts": {
+    "mtime": 1796865292.1250482,
+    "seen": 1796865570.711929,
+    "ast_hash": "03cc6761f60f450e391720224f4c2b43",
+    "semantic_hash": ""
+  },
+  "apps/web/src/lib/panduanTerkait.ts": {
+    "mtime": 1796865450.584214,
+    "seen": 1796865570.7119403,
+    "ast_hash": "fa8669314d4b8e9210d6afbd2f92462e",
+    "semantic_hash": ""
+  },
+  "db/migrations/122_nonaktifkan_staf_gudang.sql": {
+    "mtime": 1796860609.7687697,
+    "seen": 1796865570.7123516,
+    "ast_hash": "676547bd7e3a1f3fe0230e849c5d9016",
+    "semantic_hash": ""
+  },
+  "db/test/nonaktifkan_staf_gudang.sql": {
+    "mtime": 1796860681.9813023,
+    "seen": 1796865570.7125146,
+    "ast_hash": "4c197c725800eb99be767cf138d3ddaa",
+    "semantic_hash": ""
+  },
+  "docs/SEO-GOOGLE.md": {
+    "mtime": 1796865450.583986,
+    "seen": 1796865570.7128665,
+    "ast_hash": "daf589dcf6e3f25519d92bcf759bc8bb",
     "semantic_hash": ""
   },
   "package-lock.json": {
