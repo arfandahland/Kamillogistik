@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/(publik)/layout.tsx": {
-    "mtime": 1796865333.073926,
-    "seen": 1796865570.7108848,
-    "ast_hash": "d4883bafd279b2ff882d514f499eacd2",
+    "mtime": 1796871469.3732808,
+    "seen": 1796871480.6694698,
+    "ast_hash": "1b1fdf799e7c2f35b6a00295707cf96b",
     "semantic_hash": ""
   },
   "apps/web/src/app/(publik)/ongkir/loading.tsx": {
@@ -1620,9 +1620,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/SiteNav.tsx": {
-    "mtime": 1795214483.3881726,
-    "seen": 1795214549.5651367,
-    "ast_hash": "6e77cbfa76aa1ee5ac449b3792835604",
+    "mtime": 1796871469.3727765,
+    "seen": 1796871480.669882,
+    "ast_hash": "1f83bacd56bf55fc4aa0db1e9221f8aa",
     "semantic_hash": ""
   },
   "docs/LOGIN-GOOGLE.md": {
