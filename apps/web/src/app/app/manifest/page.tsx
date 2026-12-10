@@ -8,19 +8,23 @@ import { requireRole } from "@/lib/auth";
 import Daftar from "@/components/Daftar";
 import { tanggal } from "@/lib/brand";
 import BackLink from "@/components/BackLink";
+import { buatManifestOtomatis } from "./actions";
 
 export const metadata: Metadata = { title: "Manifest" };
 type Row = { id: string; code: string; status: string; mode: string; origin: string; dest: string; carrier: string | null; container: string | null; eta: string | null; resi: number; items: number; pendingToMe: boolean; iAmHolder: boolean; openCase: boolean };
+type Siap = { dest: string; kota: string; mode: string; resi: number; kg: number };
+const MODA: Record<string, string> = { LAUT: "Laut", DARAT: "Darat", UDARA: "Udara" };
 const TABS = [{ k: "", t: "Semua" }, { k: "OPEN", t: "Sedang diisi" }, { k: "SEALED", t: "Siap berangkat" }, { k: "IN_TRANSIT", t: "Di perjalanan" }, { k: "ARRIVED", t: "Sudah tiba" }, { k: "UNLOADED", t: "Selesai" }];
 
-export default async function Manifest({ searchParams }: { searchParams: Promise<{ s?: string; hal?: string }> }) {
+export default async function Manifest({ searchParams }: { searchParams: Promise<{ s?: string; hal?: string; e?: string }> }) {
   await requireRole(["SUPER_ADMIN","OWNER","MITRA_POS","DEPO","HUB_MANAGER","CONTAINER_DRIVER","MV","MV_MASTER"]);
   const sp = await searchParams;
   const tab = TABS.find((t) => t.k === sp.s)?.k ?? "";
   const [me, r] = await Promise.all([getMe(), staffRpc<Row[]>("manifest_list", { p_status: tab || null, p_limit: 300 })]);
   const rows = r.data ?? [];
   const role = me.data?.role;
-  const bisaBuat = role === "MITRA_POS"; // hanya Kasir yang menentukan isi manifest; gudang dan sopir menerima serta membongkar muatan
+  const bisaBuat = role === "MITRA_POS";
+  const siap = bisaBuat ? (await staffRpc<Siap[]>("manifest_siap_muat", {})).data ?? [] : []; // hanya Kasir yang menentukan isi manifest; gudang dan sopir menerima serta membongkar muatan
   const menunggu = rows.filter((x) => x.pendingToMe);
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
@@ -30,6 +34,21 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
         {bisaBuat && <Link href="/app/manifest/baru" className="btn shine"><Icon name="plus" size={20} /> Buat manifest</Link>}
         {bisaBuat && <Link href="/app/manifest/jadwal" className="btn ghost"><Icon name="ship" size={20} /> Jadwal kapal</Link>}
       </div>
+      {sp.e && <div className="err">{sp.e}</div>}
+      {siap.length > 0 && (
+        <section className="stack" aria-label="Siap dimuat">
+          <h2 style={{ margin: 0 }}>Siap dimuat</h2>
+          <p className="muted" style={{ margin: 0 }}>Barang sudah ditimbang dan siap dikirim. Satu ketukan memasukkan semuanya ke manifest.</p>
+          {siap.map((g) => (
+            <form key={g.dest + g.mode} action={buatManifestOtomatis} className="card">
+              <input type="hidden" name="tujuan" value={g.dest} /><input type="hidden" name="jalur" value={g.mode} />
+              <b>{g.kota} · {MODA[g.mode] ?? g.mode}</b>
+              <p className="muted" style={{ margin: "2px 0 8px" }}>{g.resi} resi · {Number(g.kg).toLocaleString("id-ID")} kg</p>
+              <button className="btn">Buat manifest dan masukkan semua</button>
+            </form>
+          ))}
+        </section>
+      )}
       {menunggu.length > 0 && <div className="banner"><b>{menunggu.length} manifest menunggu Anda menerima.</b> Buka manifestnya lalu tekan tombol terima.</div>}
       <nav className="chips" aria-label="Saring">{TABS.map((t) => <Link key={t.k} className={`chip ${tab === t.k ? "on" : ""}`} href={t.k ? `/app/manifest?s=${t.k}` : "/app/manifest"}>{t.t}</Link>)}</nav>
       {r.error && <div className="err">{r.error}</div>}

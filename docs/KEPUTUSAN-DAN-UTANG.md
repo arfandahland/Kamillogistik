@@ -105,3 +105,8 @@ Tidak ada peran PIC Pelabuhan tersendiri. PIC Pelabuhan adalah Admin Depo (peran
 - Surat jalan digital (QR besar, tujuan PIC Curah atau Kontainer) tampil di HP pada halaman surat jalan.
 - Migrasi 117 sampai 121 BELUM dipasang ke produksi (menunggu persetujuan pemilik).
 - Antrean offline ada untuk pindai bongkar (`/api/bongkar`, idempoten) dan catatan bypass PIC (`/api/depo-intake`; bila respons hilang di jaringan, catatan bisa ganda dan dibatalkan Kasir); peringatan tempo habis SUDAH ADA (migrasi 121, banner Finance/Pemilik).
+
+## Alur resi serba otomatis (arahan pemilik, 10 Des 2026; migrasi 126)
+- Kasir input resi, Kepala gudang menimbang, resi otomatis berstatus siap kirim (stok siap muat). Tidak ada pilihan manual di antaranya.
+- Di Manifest, Kasir melihat kartu "Siap dimuat" per tujuan dan jalur; satu ketukan "Buat manifest dan masukkan semua" membuat manifest (atau memakai yang masih terbuka) dan memasukkan semua resi siap (`manifest_siap_muat`, `manifest_otomatis`). Resi yang punya kendala terbuka dilewati.
+- Yang tetap manual dengan sengaja: penyegelan muatan (konfirmasi fisik) dan serah ke PIC oleh Kepala Operasional.

@@ -5,6 +5,7 @@ import SubmitButton from "@/components/SubmitButton";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
 import { tanggal } from "@/lib/brand";
+import Daftar from "@/components/Daftar";
 import { simpanProspek, hapusProspek } from "./actions";
 
 export const metadata: Metadata = { title: "Prospek dan Tindak Lanjut" };
@@ -13,7 +14,7 @@ type P = { id: string; nama: string; hp: string | null; catatan: string | null; 
 const LABEL: Record<string, string> = { BARU: "Baru", DIHUBUNGI: "Sudah dihubungi", PENAWARAN: "Penawaran terkirim", DEAL: "Deal", BATAL: "Batal" };
 
 /** Prospek dan tindak lanjut Marketing: calon pelanggan, status, dan tanggal menghubungi lagi. */
-export default async function Prospek({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string }> }) {
+export default async function Prospek({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string; hal?: string }> }) {
   await requireRole(["MARKETING"]);
   const sp = await searchParams;
   const q = await staffRpc<P[]>("prospek_list");
@@ -34,9 +35,8 @@ export default async function Prospek({ searchParams }: { searchParams: Promise<
         <input type="hidden" name="status" value="BARU" />
         <SubmitButton className="btn green" steps={["Menyimpan…"]}><Icon name="plus" size={18} /> Simpan prospek</SubmitButton>
       </form>
-      <section className="stack" aria-label="Daftar prospek">
-        {list.length === 0 && <p className="muted">Belum ada prospek.</p>}
-        {list.map((p) => (
+      {list.length === 0 && <p className="muted">Belum ada prospek.</p>}
+      <Daftar p={sp.hal} path="/app/marketing/prospek" satuan="prospek" kelas="stack" items={list.map((p) => (
           <article key={p.id} className="card stack" style={{ gap: 6 }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}><b>{p.nama}</b><span className={`pill ${p.status === "DEAL" ? "done" : p.terlambat ? "late" : "wait"}`}>{LABEL[p.status] ?? p.status}</span></div>
             {p.catatan && <span className="muted">{p.catatan}</span>}
@@ -50,8 +50,7 @@ export default async function Prospek({ searchParams }: { searchParams: Promise<
             </form>
             <form action={hapusProspek}><input type="hidden" name="id" value={p.id} /><SubmitButton className="btn ghost sm" steps={["Menghapus…"]}>Hapus</SubmitButton></form>
           </article>
-        ))}
-      </section>
+        ))} />
     </main>
   );
 }
