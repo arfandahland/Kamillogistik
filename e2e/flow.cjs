@@ -610,11 +610,11 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await isiWilayah(k);
     await act(k, k.getByRole("button", { name: "Buat resi" }));
     const antreNo = (await k.locator("h1.resicode").innerText()).trim();
-    { const db = require("fs").readFileSync(__dirname + "/.dbname", "utf8").trim(); const sql = `UPDATE shipments SET created_at = now() - interval '6 hours' WHERE resi_no='${antreNo}'`;
-      const r0 = require("child_process").spawnSync("su", ["postgres", "-c", `psql -q -X -d ${db} -c "${sql}"`], { encoding: "utf8" }); ok("(uji) waktu resi dimundurkan 6 jam", r0.status === 0, r0.stderr); }
+    { const db = require("fs").readFileSync(__dirname + "/.dbname", "utf8").trim(); const sql = `UPDATE shipments SET created_at = now() - interval '30 hours' WHERE resi_no='${antreNo}'`;
+      const r0 = require("child_process").spawnSync("su", ["postgres", "-c", `psql -q -X -d ${db} -c "${sql}"`], { encoding: "utf8" }); ok("(uji) waktu resi dimundurkan 30 jam", r0.status === 0, r0.stderr); }
     await k.goto(`${BASE}/app/tindak-lanjut`, { waitUntil: "networkidle" });
     const kartu = k.locator(".fcard", { hasText: antreNo });
-    ok("resi belum diantar ke gudang 6 jam muncul di antrean dengan nama dan nomor rapi", (await kartu.count()) === 1 && /Bu Antrean/.test(await kartu.innerText()) && /0813-1111-2222/.test(await kartu.innerText()), (await text(k)).slice(0, 300));
+    ok("resi belum diantar ke gudang 30 jam muncul di antrean dengan nama dan nomor rapi", (await kartu.count()) === 1 && /Bu Antrean/.test(await kartu.innerText()) && /0813-1111-2222/.test(await kartu.innerText()), (await text(k)).slice(0, 300));
     const wa = decodeURIComponent((await kartu.locator("a.wabtn").getAttribute("href")) || "");
     ok("tombol Chat: wa.me ke pengirim dengan pesan siap kirim", /^https:\/\/wa\.me\/6281311112222\?text=/.test(wa) && wa.includes(antreNo), wa);
     await k.screenshot({ path: `${OUT}/e2e-tindaklanjut.png` });
