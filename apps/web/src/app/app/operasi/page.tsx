@@ -17,7 +17,8 @@ const JALUR: Record<string, string> = { KONTAINER: "PIC Kontainer", CURAH: "PIC 
 
 /** Kepala Operasional: manifest siap kirim yang menunggu diserahkan ke PIC. PIC dipilih otomatis; cukup satu ketukan. */
 export default async function Operasi({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string }> }) {
-  await requireRole(["KEPALA_OPS", "SUPER_ADMIN", "OWNER"]);
+  const me = await requireRole(["KEPALA_OPS", "SUPER_ADMIN", "OWNER"]);
+  const bisaSerah = me.role !== "OWNER"; // Pemilik hanya memantau
   const sp = await searchParams;
   const q = await staffRpc<{ menunggu: Tunggu[]; diserahkan: Beres[] }>("ops_tugas_serah");
   const tunggu = q.data?.menunggu ?? [], beres = q.data?.diserahkan ?? [];
@@ -35,7 +36,9 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
             <article key={m.id} className="card stack" style={{ gap: 4 }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}><b>{m.kode}</b><span className="pill wait">{m.tujuanSj ? JALUR[m.tujuanSj] ?? m.tujuanSj : "PIC"}</span></div>
               <div className="muted">{m.asal ?? "-"} → {m.tujuan ?? "-"} · {MODA_LABEL[m.moda]} · {m.resi} resi{m.sealedAt ? ` · disegel ${tanggalWaktu(m.sealedAt)}` : ""}</div>
-              {m.picNama
+              {!bisaSerah
+                ? <p className="hint">{m.picNama ? `Akan diserahkan ke ${m.picNama}.` : "Belum ada PIC yang cocok."}</p>
+                : m.picNama
                 ? <form action={serahkanManifest}><input type="hidden" name="id" value={m.id} /><input type="hidden" name="pic" value={m.picId ?? ""} /><SubmitButton className="btn green" steps={["Menyerahkan…"]}><Icon name="swap" size={18} /> Serahkan ke {m.picNama}</SubmitButton></form>
                 : <p className="hint" role="status">Belum ada PIC {m.tujuanSj ? (JALUR[m.tujuanSj] ?? "").replace("PIC ", "") : ""} aktif di cabang ini. Minta Super Admin menambahkan akun PIC.</p>}
             </article>
