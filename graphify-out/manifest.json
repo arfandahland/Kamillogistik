@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/(publik)/karir/page.tsx": {
-    "mtime": 1795185811.1657841,
-    "seen": 1795186434.331849,
-    "ast_hash": "603f986fcd23ee6cf207cb3f8e40b1e1",
+    "mtime": 1796866922.236245,
+    "seen": 1796867033.8631647,
+    "ast_hash": "5e5f52f85826a085846d8251ed411a09",
     "semantic_hash": ""
   },
   "apps/web/src/app/(publik)/kebijakan-privasi/page.tsx": {
@@ -510,9 +510,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/sitemap.ts": {
-    "mtime": 1795214483.3892577,
-    "seen": 1795214549.5650752,
-    "ast_hash": "26f4f8695d09c1a89a86f2e776112651",
+    "mtime": 1796866922.2369761,
+    "seen": 1796867033.863637,
+    "ast_hash": "c51407a87a963aa636e001ba605091ef",
     "semantic_hash": ""
   },
   "apps/web/src/app/template.tsx": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "e2e/flow.cjs": {
-    "mtime": 1796865450.583423,
-    "seen": 1796865570.7126012,
-    "ast_hash": "d44d4558f8bd37a829244ef74395adb6",
+    "mtime": 1796866932.0935183,
+    "seen": 1796867033.86449,
+    "ast_hash": "91651364d02910ee12752ba3c226016b",
     "semantic_hash": ""
   },
   "e2e/kamera.cjs": {
@@ -10977,6 +10977,18 @@
     "mtime": 1796865450.583986,
     "seen": 1796865570.7128665,
     "ast_hash": "daf589dcf6e3f25519d92bcf759bc8bb",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/(publik)/karir/[slug]/page.tsx": {
+    "mtime": 1796866922.2001247,
+    "seen": 1796867033.863158,
+    "ast_hash": "0d3943cfa73011b6c7caca94a790556a",
+    "semantic_hash": ""
+  },
+  "apps/web/src/lib/lowongan.ts": {
+    "mtime": 1796866922.1959336,
+    "seen": 1796867033.8640044,
+    "ast_hash": "17771e15ee44029adf983f002e3e590d",
     "semantic_hash": ""
   },
   "package-lock.json": {
