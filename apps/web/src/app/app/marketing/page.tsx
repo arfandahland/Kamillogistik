@@ -24,9 +24,10 @@ export default async function Marketing({ searchParams }: { searchParams: Promis
   const sendiri = me.role === "MARKETING";
   const u = /^[0-9a-f-]{36}$/i.test(sp.u ?? "") ? sp.u! : null;
   if (!sendiri && !u) redirect("/app/marketing/laporan");
-  const [d, l] = await Promise.all([
+  const [d, l, pk] = await Promise.all([
     staffRpc<Dash>("marketing_dashboard", { p_user: u }),
     staffRpc<Resi[]>("marketing_resi_list", { p_user: u, p_limit: 300 }),
+    sendiri ? staffRpc<{ id: string; nama: string; omzet: number; resi: number; saya: boolean }[]>("marketing_peringkat") : Promise.resolve({ data: null }),
   ]);
   if (!d.data) return <main className="wrap"><div className="err" role="alert">{d.error ?? "Data marketing belum tersedia."}</div></main>;
   const x = d.data, rows = l.data ?? [];
@@ -58,6 +59,23 @@ export default async function Marketing({ searchParams }: { searchParams: Promis
           <ul className="plain">{x.pelanggan.map((p) => <li key={p.nama}><b>{p.nama}</b> <span className="muted">{p.resi} resi · {rupiah(p.omzet)}</span></li>)}</ul>
         </section>
       )}
+      {pk.data && pk.data.length > 0 && (
+        <section className="card stack" aria-label="Peringkat marketing bulan ini"><h2 style={{ margin: 0 }}>Peringkat bulan ini</h2>
+          <ol className="plain">{pk.data.map((m, i) => <li key={m.id}><b>{i + 1}. {m.nama}{m.saya ? " (Anda)" : ""}</b> <span className="muted">{rupiah(m.omzet)} · {m.resi} resi</span></li>)}</ol>
+        </section>
+      )}
+      {(() => {
+        const tagih = rows.filter((r) => r.invoiceStatus === "UNPAID" || r.invoiceStatus === "PARTIAL");
+        if (!tagih.length) return null;
+        const per = new Map<string, { n: number; total: number }>();
+        tagih.forEach((r) => { const v = per.get(r.pelanggan) ?? { n: 0, total: 0 }; v.n += 1; v.total += Number(r.total ?? 0); per.set(r.pelanggan, v); });
+        return (
+          <section className="card stack" aria-label="Tagihan pelanggan saya"><h2 style={{ margin: 0 }}>Tagihan pelanggan saya</h2>
+            <p className="muted" style={{ margin: 0 }}>Pelanggan Anda yang belum lunas. Ingatkan mereka agar barang lancar.</p>
+            <ul className="plain">{[...per.entries()].map(([nama, v]) => <li key={nama}><b>{nama}</b> <span className="muted">{v.n} resi · {rupiah(v.total)}</span></li>)}</ul>
+          </section>
+        );
+      })()}
       <h2 style={{ margin: "8px 0 0" }}>Resi yang ditangani</h2>
       <BatasData n={rows.length} batas={300} satuan="resi" />
       {rows.length === 0 ? <p className="muted">Belum ada resi. Kasir akan memilih nama Anda saat membuat resi pelanggan Anda.</p> : (

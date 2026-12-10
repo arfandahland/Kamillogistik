@@ -2239,6 +2239,27 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     if (dp && dp.loggedIn) { await dp.page.goto(`${BASE}/app/depo/masuk`, { waitUntil: "networkidle" }); ok("BA4 PIC (Admin depo) membuka Barang akan tiba tanpa galat", /Barang akan tiba/.test(await dp.page.locator("main").innerText())); await dp.ctx.close(); }
   } catch (e) { ok("BA pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
+  // [BB] Marketing: prospek, penawaran WhatsApp, peringkat
+  try {
+    const mk = await login(browser, "mkt@uji.id", PASS, { width: 390, height: 844 });
+    await mk.page.goto(`${BASE}/app/marketing/prospek`, { waitUntil: "networkidle" });
+    ok("BB1 halaman Prospek terbuka untuk Marketing", /Prospek dan tindak lanjut/.test(await mk.page.locator("main").innerText()));
+    await mk.page.fill("#p-nama", "Toko Uji Prospek"); await mk.page.fill("#p-hp", "081234567890");
+    await mk.page.click("button:has-text('Simpan prospek')"); await mk.page.waitForLoadState("networkidle");
+    ok("BB2 prospek baru tersimpan dan tampil", /Toko Uji Prospek/.test(await mk.page.locator("main").innerText()));
+    await mk.page.goto(`${BASE}/app/marketing/penawaran`, { waitUntil: "networkidle" });
+    await mk.page.fill("#w-hp", "081234567890");
+    const href = await mk.page.locator("a:has-text('Kirim penawaran lewat WhatsApp')").getAttribute("href");
+    ok("BB3 tautan WhatsApp penawaran terbentuk dengan nomor 62", /^https:\/\/wa\.me\/6281234567890\?text=/.test(href || ""), href || "");
+    await mk.page.goto(`${BASE}/app/marketing`, { waitUntil: "networkidle" });
+    ok("BB4 beranda Marketing memuat peringkat bulan ini", /Peringkat bulan ini/.test(await mk.page.locator("main").innerText()));
+    await mk.ctx.close();
+    const kc = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
+    await kc.page.goto(`${BASE}/app/marketing/prospek`, { waitUntil: "networkidle" });
+    ok("BB5 Kasir tidak bisa membuka Prospek", !/\/app\/marketing\/prospek/.test(kc.page.url()), kc.page.url());
+    await kc.ctx.close();
+  } catch (e) { ok("BB pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
+
   // [AY] Fitur dari audit: Kasir menimbang, peringatan prioritas, halaman Kendala (barang tertinggal), tab Terusan
   try {
     const ky = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
