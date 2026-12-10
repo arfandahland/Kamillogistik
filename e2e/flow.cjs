@@ -1116,7 +1116,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const mg = await login(browser, "manajer@uji.id", PASS, { width: 390, height: 844 });
     ok("Y1 Manajer Gudang bisa masuk", mg.loggedIn);
     const p = mg.page; await p.goto(`${BASE}/app`, { waitUntil: "networkidle" }); await p.waitForTimeout(700);
-    ok("Y2 beranda menampilkan 9 kartu dashboard (tanpa piutang) dan satu judul utama", (await p.locator(".hubcard").count()) === 9 && (await p.locator("h1").count()) === 1);
+    ok("Y2 beranda menampilkan 8 kartu dashboard (tanpa piutang dan tanpa pesanan jemput) dan satu judul utama", (await p.locator(".hubcard").count()) === 8 && (await p.locator("h1").count()) === 1);
     ok("AN1 beranda cabang menampilkan 4 kartu arah barang (akan masuk, di cabang ini, sudah keluar, selesai)", (await p.locator(".arahkartu").count()) === 4 && /Akan masuk/.test(await p.locator(".arahbar").innerText()) && /Sudah keluar/.test(await p.locator(".arahbar").innerText()));
     await p.locator(".arahkartu.masuk").click();
     await p.waitForURL(/a=MASUK/, { timeout: 25000 }).catch(async () => { await p.goto(`${BASE}/app?a=MASUK`, { waitUntil: "load" }); }); // klik sesekali tertahan prefetch yang dibatalkan di peramban uji; isi halaman tetap diuji
