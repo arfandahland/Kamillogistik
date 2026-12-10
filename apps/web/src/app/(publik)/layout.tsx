@@ -42,7 +42,7 @@ export default async function PublikLayout({ children }: { children: React.React
           <img src="/logo-sm.webp" width="220" height="175" alt="Kamil Logistik" />
           <p>{BRAND.tagline}</p>
           <nav aria-label="Tautan cepat"><Link href="/ongkir">Hitung ongkir</Link><Link href="/lacak">Cek resi</Link><Link href="/ekspedisi">Rute dan tarif</Link><Link href="/panduan">Panduan</Link><Link href="/layanan">Layanan</Link><Link href="/tentang">Tentang</Link><Link href="/jemput">Pesan jemput</Link><Link href="/klaim">Klaim</Link><Link href="/kontak">Kontak</Link><Link href="/mitra">Jadi mitra</Link><Link href="/karir">Karir</Link><Link href="/jadwal">Jadwal</Link><Link href="/peta-situs">Peta situs</Link><Link href="/syarat">Syarat</Link><Link href="/kebijakan-privasi">Privasi</Link><Link href="/masuk">Masuk petugas</Link></nav>
-          {wil.length > 0 && <nav aria-label="Tujuan pengiriman" className="footwil"><b>Ekspedisi ke:</b> {wil.map((k) => <Link key={k.wilayah.slug} href={`/ekspedisi-ke-${k.wilayah.slug}`}>{k.wilayah.nama}</Link>)}</nav>}
+          {wil.length > 0 && <nav aria-label="Tujuan pengiriman" className="footwil"><b>Ekspedisi ke:</b> {wil.map((k) => <Link key={k.wilayah.slug} href={`/ekspedisi-ke-${k.wilayah.slug}`}>{k.wilayah.nama}</Link>)}{["Sumatera", "Jawa", "Kalimantan", "Bali dan Nusa Tenggara"].map((n) => <Link key={n} href="/ongkir">{n}</Link>)}</nav>}
           <nav aria-label="Panduan populer" className="footwil"><b>Panduan populer:</b> {POPULER.map(([slug, t]) => <Link key={slug} href={`/panduan/${slug}`}>{t}</Link>)}</nav>
           <div className="footco">
             <b>{PERUSAHAAN.namaHukum}</b>
