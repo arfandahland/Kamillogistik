@@ -2230,6 +2230,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
   // [BA] Alur peran baru: Kepala Operasional menyerahkan manifest ke PIC; PIC melihat; Kasir tidak menimbang
   try {
     const op = await login(browser, "ops@uji.id", PASS, { width: 1366, height: 900 });
+    await op.page.goto(`${BASE}/app`, { waitUntil: "networkidle" });
     ok("BA1 Kepala Operasional masuk dan diarahkan ke Tugas operasional", op.loggedIn && /\/app\/operasi/.test(op.page.url()), op.page.url());
     const t = await op.page.locator("main").innerText();
     ok("BA2 halaman Tugas operasional memuat judul dan penghitung manifest", /Tugas operasional/.test(t) && /Menunggu diserahkan/.test(t), t.slice(0, 200));
@@ -2245,7 +2246,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await mk.page.goto(`${BASE}/app/marketing/prospek`, { waitUntil: "networkidle" });
     ok("BB1 halaman Prospek terbuka untuk Marketing", /Prospek dan tindak lanjut/.test(await mk.page.locator("main").innerText()));
     await mk.page.fill("#p-nama", "Toko Uji Prospek"); await mk.page.fill("#p-hp", "081234567890");
-    await mk.page.click("button:has-text('Simpan prospek')"); await mk.page.waitForLoadState("networkidle");
+    await mk.page.click("button:has-text('Simpan prospek')"); await mk.page.waitForURL(/prospek\?(ok|e)=/, { timeout: 15000 }).catch(() => {}); await mk.page.waitForLoadState("networkidle");
     ok("BB2 prospek baru tersimpan dan tampil", /Toko Uji Prospek/.test(await mk.page.locator("main").innerText()));
     await mk.page.goto(`${BASE}/app/marketing/penawaran`, { waitUntil: "networkidle" });
     await mk.page.fill("#w-hp", "081234567890");
