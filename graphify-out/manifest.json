@@ -11069,6 +11069,12 @@
     "ast_hash": "08f29cc7cc849e0f6ae839fad1a70b51",
     "semantic_hash": ""
   },
+  "docs/ANALISIS-BATASAN-PERAN.md": {
+    "mtime": 1796882226.6633153,
+    "seen": 1796882231.0663755,
+    "ast_hash": "2db2a0f786ffabc70bbe4f83fab1937e",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
     "mtime": 1796811187.0815089,
     "seen": 1796811328.2655303,
