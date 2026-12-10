@@ -5,13 +5,13 @@
 export type Petugas = { id: string; name: string; role: string; branchName: string | null };
 type Aturan = { peran: string[]; di: "asal" | "tujuan" };
 const ATURAN: Record<string, Aturan> = {
-  CREATED: { peran: ["WAREHOUSE", "HUB_MANAGER"], di: "asal" },
-  PICKED_UP: { peran: ["WAREHOUSE", "HUB_MANAGER"], di: "asal" },
-  AT_ORIGIN_HUB: { peran: ["HUB_MANAGER", "WAREHOUSE"], di: "asal" },
+  CREATED: { peran: ["HUB_MANAGER"], di: "asal" },
+  PICKED_UP: { peran: ["HUB_MANAGER"], di: "asal" },
+  AT_ORIGIN_HUB: { peran: ["HUB_MANAGER"], di: "asal" },
   SORTED_INVOICED: { peran: ["HUB_MANAGER", "DEPO"], di: "asal" },
   LOADED: { peran: ["DEPO", "HUB_MANAGER"], di: "asal" },
-  IN_TRANSIT_SEA: { peran: ["HUB_MANAGER", "WAREHOUSE"], di: "tujuan" },
-  ARRIVED_DEST_PORT: { peran: ["HUB_MANAGER", "WAREHOUSE"], di: "tujuan" },
+  IN_TRANSIT_SEA: { peran: ["HUB_MANAGER"], di: "tujuan" },
+  ARRIVED_DEST_PORT: { peran: ["HUB_MANAGER"], di: "tujuan" },
   AT_DEST_HUB: { peran: ["DRIVER"], di: "tujuan" },
 };
 const cocok = (cabang: string | null, kota: string) => !!cabang && cabang.toLowerCase().includes(kota.toLowerCase());

@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Resi Terlambat" };
 type Row = { id: string; resiNo: string; status: string; pengirim: string; penerima: string; asal: string; tujuan: string; manifest: string; moda: string; eta: string; telatHari: number };
 
 export default async function Terlambat({ searchParams }: { searchParams: Promise<{ hal?: string; min?: string }> }) {
-  await requireRole(["SUPER_ADMIN", "OWNER", "HUB_MANAGER", "WAREHOUSE", "MITRA_POS", "CS_SALES"]);
+  await requireRole(["SUPER_ADMIN", "OWNER", "HUB_MANAGER", "MITRA_POS", "CS_SALES"]);
   const sp = await searchParams;
   const r = await staffRpc<Row[]>("shipment_late_list");
   const semua = r.data ?? [];

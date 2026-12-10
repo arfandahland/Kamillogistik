@@ -97,7 +97,7 @@ Tidak ada peran PIC Pelabuhan tersendiri. PIC Pelabuhan adalah Admin Depo (peran
 
 ## Keputusan audit 11 poin (arahan pemilik, 9 Des 2026)
 - Berat barang tidak ada di form resi. Petugas gudang menyampaikan hasil timbang ke Kasir cabang pengirim, lalu Kasir melengkapi berat dan volume (migrasi 119: Kasir boleh `measure_*`). Depo memakai berat volume.
-- Staf Gudang dihentikan: akun baru tidak bisa dibuat (`PERAN_BARU`). Peran `WAREHOUSE` masih ada di DB dan uji untuk akun lama. UTANG: pindahkan atau nonaktifkan akun lama (tindakan pemilik), lalu hapus peran dari fungsi, menu, dan fixture e2e.
+- Staf Gudang dihentikan (migrasi 122, BELUM dipasang ke produksi): staf gudang cukup melapor ke Kepala gudang (HUB_MANAGER); Kepala gudang yang mengisi berat dan volume rinci, dan datanya otomatis terlihat Kasir cabang pengirim (Kasir juga tetap bisa menimbang). Migrasi 122 hanya menonaktifkan akun WAREHOUSE lama (status INACTIVE + banned); tidak ada akun dihapus dan peran tidak diubah. Kode, menu, dan layar Staf Gudang sudah dihapus dari web dan core; fixture e2e gudang@uji.id dan gudang.mks@uji.id kini Kepala gudang. UTANG kecil: nilai WAREHOUSE masih ada di CHECK dan fungsi DB lama (tak terpakai, aman).
 - Flag Wajib TTD Disclaimer di POD bila asuransi ditolak atau packing kayu ditolak. Peringatan prioritas (bypass PIC, barang tertinggal) tampil sebagai banner untuk Kasir dan Kepala gudang.
 - Auto-ETA 5 sampai 10 hari saat manifest berangkat tanpa ETA. Barang tertinggal saat bongkar ditandai, diberi peringatan ke cabang asal, dan dijadwal ulang oleh Kasir.
 - Terusan: armada sendiri atau mitra ekspedisi (nama, resi mitra, foto serah terima wajib).

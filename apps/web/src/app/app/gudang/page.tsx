@@ -22,7 +22,7 @@ type Papan = {
 
 /** Papan gudang: kartu per gudang, dua tab (Pending Penempatan, QC Tujuan). Admin Depo (PIC Pelabuhan) melihat pending dengan tombol bypass. */
 export default async function Gudang({ searchParams }: { searchParams: Promise<{ tab?: string; ok?: string; e?: string }> }) {
-  const me = await requireRole(["HUB_MANAGER", "WAREHOUSE", "DEPO"]);
+  const me = await requireRole(["HUB_MANAGER", "DEPO"]);
   const sp = await searchParams;
   const bisaTempatkan = me.role !== "DEPO";
   const tab = sp.tab === "qc" && bisaTempatkan ? "qc" : sp.tab === "terusan" && bisaTempatkan ? "terusan" : "placement";

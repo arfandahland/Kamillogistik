@@ -36,7 +36,7 @@ const BAYARTUJ: PusatItem = { href: "/app/bayar-tujuan", icon: "check", t: "Baya
 const GUDANG: PusatItem = { href: "/app/gudang", icon: "layers", t: "Penempatan dan QC", d: "Tempatkan resi ke Gudang 1 atau 2, lalu periksa kondisi barang." };
 const SORTIR: PusatItem = { href: "/app/sortir", icon: "flip", t: "Sortir tujuan akhir", d: "Resi dikelompokkan per kabupaten atau kota tujuan akhir." };
 
-export const PERAN_PUSAT = ["MITRA_POS", "DEPO", "DISPATCHER", "HUB_MANAGER", "WAREHOUSE", "DRIVER", "CONTAINER_DRIVER", "CS_SALES", "FINANCE", "FINANCE_CABANG", "HRD", "MV", "MV_MASTER", "SUPER_ADMIN", "OWNER"];
+export const PERAN_PUSAT = ["MITRA_POS", "DEPO", "DISPATCHER", "HUB_MANAGER", "DRIVER", "CONTAINER_DRIVER", "CS_SALES", "FINANCE", "FINANCE_CABANG", "HRD", "MV", "MV_MASTER", "SUPER_ADMIN", "OWNER"];
 
 /** Daftar halaman Pemilik dan Super Admin. */
 const KELOLA: Record<string, PusatItem> = Object.fromEntries([
@@ -108,9 +108,6 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
     case "HUB_MANAGER": return { judul: "Pusat Gudang", sapa: "Muatan, masalah, dan pelanggan cabang Anda.", grup: [
       G("gudang", "Gudang", "Muatan dan barang", "Penimbangan, sortir, dan pencarian.", "layers", [TIMBANG, GUDANG, SORTIR, CARI]),
       G("masalah", "Masalah", "Masalah dan pelanggan", "Yang perlu ditindaklanjuti hari ini.", "alert", [KENDALA, TERLAMBAT, DIHUBUNGI, JEMPUT]), AKUN] };
-    case "WAREHOUSE": return { judul: "Pusat Gudang", sapa: "Kerja harian petugas gudang.", grup: [
-      G("gudang", "Gudang", "Kerja gudang", "Sortir dan pencarian barang.", "box", [GUDANG, SORTIR, CARI]),
-      G("masalah", "Masalah", "Masalah dan pelanggan", "Laporkan dan pantau.", "alert", [KENDALA, TERLAMBAT, DIHUBUNGI]), AKUN] };
     case "DRIVER": return { judul: "Pusat Kurir", sapa: "Tugas jemput dan antar Anda.", grup: [
       G("lain", "Lainnya", "Setoran", "Setoran COD dari penerima. Kendala dilaporkan dari kartu resi.", "grid", [CODM]), AKUN] };
     case "CONTAINER_DRIVER": return { judul: "Pusat Sopir", sapa: "Muatan yang Anda bawa.", grup: [

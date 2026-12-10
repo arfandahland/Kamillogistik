@@ -304,7 +304,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("sesudah ditimbang: tidak ada tombol muat per resi, diarahkan ke manifest", (await p.getByRole("button", { name: "Barang sudah dimuat ke kontainer" }).count()) === 0 && /Masukkan ke manifest/.test(await text(p)));
 
     console.log("\n[E2] Manifest: buat, isi, segel, serah terima");
-    ok("AL4 staf gudang tidak punya tombol Buat manifest (hanya Kepala gudang)", (await (async () => { await p.goto(`${BASE}/app/manifest`, { waitUntil: "networkidle" }); return p.getByRole("link", { name: /Buat manifest/ }).count(); })()) === 0);
+    ok("AL4 Kepala gudang tidak punya tombol Buat manifest (hanya Kepala gudang)", (await (async () => { await p.goto(`${BASE}/app/manifest`, { waitUntil: "networkidle" }); return p.getByRole("link", { name: /Buat manifest/ }).count(); })()) === 0);
     {
       const ks = await login(browser, "kasir@uji.id"); const p = ks.page;
     ok("AR3 Kepala gudang tidak bisa membuat manifest (hanya Kasir): halaman Buat manifest dialihkan", await (async () => { const kg = await login(browser, "manajer@uji.id"); await kg.page.goto(`${BASE}/app/manifest/baru`, { waitUntil: "networkidle" }); const dialih = !/manifest\/baru/.test(kg.page.url()); await kg.ctx.close(); return dialih; })());
@@ -360,7 +360,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     r = await act(p, p.getByRole("button", { name: /Kapal sudah sandar di Makassar/ }));
     ok("kapal sandar di pelabuhan tujuan", r.ok && /sudah tiba/.test(r.ok), JSON.stringify(r));
     await selectByText(p, "select[name=ke]", "Kepala Gudang Makassar");
-    ok("AJ2 serah terima saat tiba hanya menawarkan Kepala gudang tujuan", !(await p.locator("select[name=ke] option, select[name=ke_lain] option").allTextContents()).some((t) => /^Gudang Makassar/.test(t)));
+    ok("AJ2 serah terima saat tiba menawarkan Kepala gudang tujuan", (await p.locator("select[name=ke] option, select[name=ke_lain] option").allTextContents()).some((t) => /Kepala Gudang Makassar/.test(t)));
     r = await act(p, p.getByRole("button", { name: "Serahkan manifest" }));
     ok("sopir menyerahkan manifest ke gudang Makassar", r.ok && /Menunggu penerima/.test(r.ok), JSON.stringify(r));
   }
@@ -1181,7 +1181,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await ks.ctx.close();
   }
 
-  console.log("\n[Z] Dashboard khusus tiap peran: Pemilik, Kasir, Kurir, Staf gudang, Sopir, Admin konten");
+  console.log("\n[Z] Dashboard khusus tiap peran: Pemilik, Kasir, Kurir, Sopir, Admin konten");
   {
     const cek = async (email, pass, label, jumlah, kata) => {
       const a = await login(browser, email, pass, { width: 390, height: 844 });
@@ -1195,7 +1195,6 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     };
     const kas = await cek("kasir@uji.id", PASS, "kasir", 2, ["Pesanan jemput baru", "Kas belum ditutup"]); if (kas) await kas.ctx.close();
     const kur = await cek("kurir@uji.id", PASS, "kurir", 3, ["Jemput barang", "Antar ke penerima", "Menunggu diterima"]); if (kur) await kur.ctx.close();
-    const gud = await cek("gudang@uji.id", PASS, "gudang", 3, ["Di gudang", "Antrean timbang"]); if (gud) await gud.ctx.close();
     const sop = await cek("sopir@uji.id", PASS, "sopir", 1, ["Muatan saya"]); if (sop) await sop.ctx.close();
     const kn = await cek("konten.uji@uji.id", "Sandi2026a", "konten", 2, ["Slider beranda", "Ulasan bagus"]); if (kn) await kn.ctx.close();
     const ow = await cek("owner@uji.id", "Pemilik2026x", "owner", 6, ["Pusat peringatan", "Proyeksi omzet bulan ini", "Perbandingan cabang", "Kesehatan sistem"]);
@@ -1380,7 +1379,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await kp.page.goto(`${BASE}/app/resi/${rno2}/cetak`, { waitUntil: "networkidle" });
     ok("AH2 Kasir bisa membuka halaman cetak label", /\/cetak/.test(kp.page.url()));
     await kp.ctx.close();
-    for (const [em, nm] of [["manajer@uji.id", "Kepala gudang"], ["gudang@uji.id", "Staf gudang"], ["kurir@uji.id", "Kurir"], ["cs@uji.id", "CS"]]) {
+    for (const [em, nm] of [["manajer@uji.id", "Kepala gudang"], ["gudang@uji.id", "Kepala gudang 2"], ["kurir@uji.id", "Kurir"], ["cs@uji.id", "CS"]]) {
       const x = await login(browser, em, PASS, { width: 390, height: 844 });
       await x.page.goto(`${BASE}/app/resi/${rno2}`, { waitUntil: "networkidle" }).catch(() => {});
       const adaTombol = (await x.page.getByRole("link", { name: /Cetak label/ }).count()) > 0;
@@ -1471,7 +1470,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await kasirY.ctx.close(); await mgx.ctx.close();
     const ow2 = await login(browser, "owner@uji.id", "Pemilik2026x", { width: 390, height: 844 });
     await ow2.page.goto(`${BASE}/app/mitra`, { waitUntil: "networkidle" });
-    ok("AI14 Pemilik memilih peran akun saat mendaftarkan mitra (Kasir, Kepala gudang, Petugas gudang)", (await ow2.page.locator("#akun_peran option").allTextContents()).join("|").includes("Kasir") && (await ow2.page.locator("#akun_peran option").count()) === 4);
+    ok("AI14 Pemilik memilih peran akun saat mendaftarkan mitra (Kasir atau Kepala gudang)", (await ow2.page.locator("#akun_peran option").allTextContents()).join("|").includes("Kasir") && (await ow2.page.locator("#akun_peran option").count()) === 3);
     await ow2.ctx.close();
 
     // Pre-booking antar sendiri dari website
@@ -1522,7 +1521,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await sa2.ctx.close();
     const gd = await login(browser, "gudang@uji.id");
     await gd.page.goto(`${BASE}/app/tagihan`, { waitUntil: "networkidle" });
-    ok("AK4 staf gudang tidak bisa membuka tagihan (dialihkan, bukan pesan galat)", !/\/app\/tagihan/.test(gd.page.url()) && !/tidak punya izin/.test(await text(gd.page)));
+    ok("AK4 Kepala gudang tidak bisa membuka tagihan (dialihkan, bukan pesan galat)", !/\/app\/tagihan/.test(gd.page.url()) && !/tidak punya izin/.test(await text(gd.page)));
     await gd.ctx.close();
   }
 
@@ -1847,7 +1846,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await ks.page.locator(".turx").click();
     ok("AP8 panduan bisa ditutup dengan tombol silang", (await ks.page.locator(".tur").count()) === 0);
     await ks.ctx.close();
-    for (const [email, pass, sapa, awal] of [["mv.jkt@uji.id", "Sandi2026a", "Selamat datang, MV", "/app/mv"], ["finance@uji.id", PASS, "Selamat datang, Finance", "/app/keuangan"], ["gudang@uji.id", PASS, "Selamat datang, Petugas gudang", "/app"], ["manajer@uji.id", PASS, "Selamat datang, Kepala gudang", "/app"]]) {
+    for (const [email, pass, sapa, awal] of [["mv.jkt@uji.id", "Sandi2026a", "Selamat datang, MV", "/app/mv"], ["finance@uji.id", PASS, "Selamat datang, Finance", "/app/keuangan"], ["gudang@uji.id", PASS, "Selamat datang, Kepala gudang", "/app"], ["manajer@uji.id", PASS, "Selamat datang, Kepala gudang", "/app"]]) {
       const u = await login(browser, email, pass, { width: 390, height: 844 });
       await u.page.goto(`${BASE}${awal}?tur=1`, { waitUntil: "load" }); await u.page.waitForURL(/\/app/, { timeout: 45000 }).catch(() => {});
       await u.page.waitForSelector(".tur", { timeout: 12000 }).catch(() => {});
@@ -1858,7 +1857,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
 
   console.log("\n[AK5] Setiap tautan menu tiap peran dapat dibuka (tidak ditolak, tidak dialihkan)");
   {
-    const akunMenu = [["owner@uji.id", "Pemilik", "Pemilik2026x"], ["manajer@uji.id", "Kepala gudang"], ["kasir@uji.id", "Kasir"], ["gudang@uji.id", "Staf gudang"], ["kurir@uji.id", "Kurir"], ["sopir@uji.id", "Sopir"],
+    const akunMenu = [["owner@uji.id", "Pemilik", "Pemilik2026x"], ["manajer@uji.id", "Kepala gudang"], ["kasir@uji.id", "Kasir"], ["gudang@uji.id", "Kepala gudang 2"], ["kurir@uji.id", "Kurir"], ["sopir@uji.id", "Sopir"],
       ["finance@uji.id", "Finance"], ["hrd.uji@uji.id", "HRD", "Sandi2026a"], ["cs@uji.id", "CS"], ["mv.jkt@uji.id", "MV", "Sandi2026a"], ["mv.master@uji.id", "MV Master", "Sandi2026a"], ["konten.uji@uji.id", "Konten", "Sandi2026a"]];
     for (const [em, nama, pw] of akunMenu) {
       const s = await login(browser, em, pw || PASS);
@@ -2074,7 +2073,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await ow2.ctx.close();
     const kh = await login(browser, "gudang@uji.id", PASS, { width: 390, height: 844 });
     await kh.page.goto(`${BASE}/app/hapus-resi`, { waitUntil: "networkidle" });
-    ok("AS9 Staf gudang tidak bisa membuka Hapus resi", !/Hapus resi/.test(await kh.page.locator("h1").first().innerText().catch(() => "")));
+    ok("AS9 Kepala gudang tidak bisa membuka Hapus resi", !/Hapus resi/.test(await kh.page.locator("h1").first().innerText().catch(() => "")));
     await kh.ctx.close();
   } catch (e) { ok("AS pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 

@@ -50,9 +50,8 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
     : [
         { href: "/app", label: "Beranda", icon: "home" },
         ...(me.role === "MITRA_POS" ? [{ href: "/app/baru", label: "Resi baru", icon: "plus" }] : []),
-        ...(me.role === "WAREHOUSE" ? [{ href: "/app/timbang", label: "Timbang", icon: "scale" }] : []),
-        ...(["MITRA_POS", "HUB_MANAGER", "WAREHOUSE"].includes(me.role) ? [{ href: "/app/arus", label: "Arus", icon: "ship" }] : []),
-        ...(["MITRA_POS", "HUB_MANAGER", "WAREHOUSE", "CONTAINER_DRIVER"].includes(me.role) ? [{ href: "/app/manifest", label: "Manifest", icon: "layers" }] : []),
+        ...(["MITRA_POS", "HUB_MANAGER"].includes(me.role) ? [{ href: "/app/arus", label: "Arus", icon: "ship" }] : []),
+        ...(["MITRA_POS", "HUB_MANAGER", "CONTAINER_DRIVER"].includes(me.role) ? [{ href: "/app/manifest", label: "Manifest", icon: "layers" }] : []),
         { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true },
         { href: "/app/serah", label: "Serah", icon: "swap", badge: pending },
       ];

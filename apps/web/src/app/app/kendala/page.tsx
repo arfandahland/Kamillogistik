@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Kendala Pengiriman" };
 type Row = { id: string; shipmentId: string; resiNo: string; status: string; kind: string; label: string; issueStatus: "OPEN" | "RESOLVED"; note: string; openedBy: string | null; openedAt: string; resolutionNote: string | null; origin: string; dest: string; jam: number };
 
 export default async function Kendala({ searchParams }: { searchParams: Promise<{ s?: string; hal?: string; ok?: string; e?: string }> }) {
-  await requireRole(["SUPER_ADMIN","OWNER","HUB_MANAGER","WAREHOUSE","MITRA_POS","KEPALA_CABANG"]);
+  await requireRole(["SUPER_ADMIN","OWNER","HUB_MANAGER","MITRA_POS","KEPALA_CABANG"]);
   const sp = await searchParams;
   const tab = sp.s === "selesai" ? "RESOLVED" : "OPEN";
   const [r, lain] = await Promise.all([staffRpc<Row[]>("issue_list", { p_status: tab }), staffRpc<Row[]>("issue_list", { p_status: tab === "OPEN" ? "RESOLVED" : "OPEN" })]);

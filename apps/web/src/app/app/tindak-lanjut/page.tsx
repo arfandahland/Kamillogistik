@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Perlu Dihubungi" };
 const KINDS = Object.keys(FOLLOWUP_LABEL) as FollowupKind[];
 
 export default async function TindakLanjut({ searchParams }: { searchParams: Promise<{ hal?: string; k?: string }> }) {
-  await requireRole(["SUPER_ADMIN","OWNER","HUB_MANAGER","MITRA_POS","WAREHOUSE","CS_SALES"]);
+  await requireRole(["SUPER_ADMIN","OWNER","HUB_MANAGER","MITRA_POS","CS_SALES"]);
   const sp = await searchParams;
   const [me, q] = await Promise.all([getMe(), staffRpc<{ count: number; items: FollowupItem[] }>("followup_queue")]);
   const kind = KINDS.find((k) => k === sp.k);
@@ -30,7 +30,7 @@ export default async function TindakLanjut({ searchParams }: { searchParams: Pro
       {q.error && <div className="err">{q.error}</div>}
       <div className="fchips" role="tablist" aria-label="Jenis">
         <Link href="/app/tindak-lanjut" className={`fchip ${!kind ? "on" : ""}`}>Semua <b>{q.data?.count ?? 0}</b></Link>
-        {KINDS.filter((k) => me.data?.role === "WAREHOUSE" ? k !== "TAGIHAN" : true).map((k) => (
+        {KINDS.filter((k) => true).map((k) => (
           <Link key={k} href={`/app/tindak-lanjut?k=${k}`} className={`fchip ${kind === k ? "on" : ""}`}>{FOLLOWUP_LABEL[k].title}{n(k) ? <b>{n(k)}</b> : null}</Link>
         ))}
         <Link href="/app/terlambat" className="fchip">Terlambat</Link>

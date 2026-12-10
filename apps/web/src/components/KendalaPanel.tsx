@@ -9,7 +9,7 @@ const JENIS: [string, string][] = [["SALAH_SORTIR", "Salah sortir (masuk rak ata
 
 /** Kendala pengiriman pada halaman satu resi. (Fitur transit antar gudang disembunyikan: tidak dipakai di alur kerja saat ini.) */
 export default async function KendalaPanel({ shipmentId, role, status }: { shipmentId: string; role: string; status: string }) {
-  const lapor = ["HUB_MANAGER", "WAREHOUSE", "DRIVER", "CONTAINER_DRIVER", "DEPO"].includes(role) && status !== "DELIVERED" && status !== "CANCELLED";
+  const lapor = ["HUB_MANAGER", "DRIVER", "CONTAINER_DRIVER", "DEPO"].includes(role) && status !== "DELIVERED" && status !== "CANCELLED";
   const iss = await staffRpc<Issue[]>("issue_for_shipment", { p_id: shipmentId });
   const list = iss.data ?? [];
   const kepala = role === "HUB_MANAGER";

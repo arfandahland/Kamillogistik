@@ -14,8 +14,8 @@ export async function cariKode(kode: string): Promise<HasilCari> {
   const r = await staffRpc<{ id: string; resiNo: string; status: AnyStatus; item: string | null }>("staff_find_shipment", { p_code: k });
   if (r.error || !r.data) return { ok: false, error: r.error ?? "Kode tidak dikenali." };
   const item = r.data.item ? ` · barang ${Number(r.data.item.split("-").pop())}` : "";
-  // Staf gudang yang memindai satu barang di gudang asal langsung dibawa ke layar timbang.
-  if (r.data.item && r.data.status === "AT_ORIGIN_HUB" && (await getMe()).data?.role === "WAREHOUSE") {
+  // Kepala gudang yang memindai satu barang di gudang asal langsung dibawa ke layar timbang.
+  if (r.data.item && r.data.status === "AT_ORIGIN_HUB" && (await getMe()).data?.role === "HUB_MANAGER") {
     return { ok: true, judul: r.data.resiNo, sub: `${statusLabel(r.data.status)}${item} · timbang sekarang`, href: `/app/timbang?kode=${encodeURIComponent(k)}` };
   }
   return { ok: true, judul: r.data.resiNo, sub: `${statusLabel(r.data.status)}${item}`, href: `/app/resi/${r.data.id}` };

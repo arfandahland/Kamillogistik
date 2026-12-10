@@ -12,18 +12,18 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/absen/tinjau` | ✔ | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/akun` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/armada` | ✔ | ✔ |  |  |  |  |  | ✔ |  | ✔ |  |  |  |  |  |  |  |  |
-| `/app/arus` |  |  |  |  |  | ✔ |  |  |  | ✔ | ✔ |  |  | ✔ |  |  |  | memakai PERAN_ARUS |
+| `/app/arus` |  |  |  |  |  | ✔ |  |  |  | ✔ | ✔ |  |  |  |  |  |  | memakai PERAN_ARUS |
 | `/app/baru` |  |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  | pagar redirect: CAN_CREATE_ORDER |
 | `/app/bayar-tujuan` | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/calon-mitra` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `/app/cari` | ✔ | ✔ |  | ✔ |  |  | ✔ |  |  | ✔ | ✔ | ✔ |  | ✔ | ✔ | ✔ | ✔ | memakai PERAN_CARI |
+| `/app/cari` | ✔ | ✔ |  | ✔ |  |  | ✔ |  |  | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | memakai PERAN_CARI |
 | `/app/catatan` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/cod` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  | ✔ |  | ✔ |  |  |  |  |  |
 | `/app/dari-depo` | ✔ | ✔ |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |
 | `/app/depo/langsung` | ✔ | ✔ |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |
 | `/app/depo/masuk` | ✔ | ✔ |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |
 | `/app/depo/muat` | ✔ | ✔ |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |
-| `/app/gudang` |  |  |  |  |  |  |  |  |  | ✔ |  | ✔ |  | ✔ |  |  |  |  |
+| `/app/gudang` |  |  |  |  |  |  |  |  |  | ✔ |  | ✔ |  |  |  |  |  |  |
 | `/app/hapus-resi` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/harga-publik` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/jemput` | ✔ |  |  |  |  |  | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |  |  |  |
@@ -31,7 +31,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/karyawan` | ✔ | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/kas` | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |
 | `/app/kelola` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
-| `/app/kendala` | ✔ | ✔ |  |  |  | ✔ |  |  |  | ✔ | ✔ |  |  | ✔ |  |  |  |  |
+| `/app/kendala` | ✔ | ✔ |  |  |  | ✔ |  |  |  | ✔ | ✔ |  |  |  |  |  |  |  |
 | `/app/keputusan` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/keuangan/belum-ditagih` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/keuangan/input-absen` | ✔ | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -54,7 +54,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/manifest/[id]/surat-jalan` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/manifest/baru` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/manifest/jadwal` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
-| `/app/manifest` | ✔ | ✔ |  |  |  |  |  |  |  | ✔ | ✔ | ✔ |  | ✔ | ✔ | ✔ | ✔ |  |
+| `/app/manifest` | ✔ | ✔ |  |  |  |  |  |  |  | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ |  |
 | `/app/margin/[id]` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/margin` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/marketing/laporan` | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -74,8 +74,8 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/pengaturan` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/peta` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/petugas` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `/app/pindai` |  |  |  |  |  |  |  |  |  | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  |
-| `/app/pusat` | ✔ | ✔ | ✔ | ✔ | ✔ |  | ✔ | ✔ |  | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | memakai PERAN_PUSAT |
+| `/app/pindai` |  |  |  |  |  |  |  |  |  | ✔ | ✔ | ✔ |  |  | ✔ |  |  |  |
+| `/app/pusat` | ✔ | ✔ | ✔ | ✔ | ✔ |  | ✔ | ✔ |  | ✔ | ✔ | ✔ | ✔ |  | ✔ | ✔ | ✔ | memakai PERAN_PUSAT |
 | `/app/rekrutmen` | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/resi/[id]/cetak` |  |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  | pagar redirect: CAN_PRINT_LABEL |
 | `/app/resi/[id]` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
@@ -84,15 +84,15 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/rute-hub` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/sandi` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/semua` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | pagar redirect: OWNER_VIEW |
-| `/app/serah` |  |  |  |  |  |  |  |  |  | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  |  |
+| `/app/serah` |  |  |  |  |  |  |  |  |  | ✔ | ✔ |  | ✔ |  | ✔ |  |  |  |
 | `/app/sortir` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/tagihan/[id]` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/tagihan` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/tarif` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/tarif/riwayat` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `/app/terlambat` | ✔ | ✔ |  |  |  |  | ✔ |  |  | ✔ | ✔ |  |  | ✔ |  |  |  |  |
-| `/app/timbang` |  |  |  |  |  |  |  |  |  | ✔ | ✔ | ✔ |  | ✔ |  |  |  |  |
-| `/app/tindak-lanjut` | ✔ | ✔ |  |  |  |  | ✔ |  |  | ✔ | ✔ |  |  | ✔ |  |  |  |  |
+| `/app/terlambat` | ✔ | ✔ |  |  |  |  | ✔ |  |  | ✔ | ✔ |  |  |  |  |  |  |  |
+| `/app/timbang` |  |  |  |  |  |  |  |  |  | ✔ | ✔ | ✔ |  |  |  |  |  |  |
+| `/app/tindak-lanjut` | ✔ | ✔ |  |  |  |  | ✔ |  |  | ✔ | ✔ |  |  |  |  |  |  |  |
 | `/app/tugas` |  |  |  |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |
 
 `·` = tidak ada pagar di halaman.

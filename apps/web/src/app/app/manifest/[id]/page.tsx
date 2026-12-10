@@ -36,7 +36,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   const [me, r] = await Promise.all([getMe(), staffRpc<M>("manifest_get", { p_id: id })]);
   if (r.error || !r.data || !me.data) return <main className="wrap section stack"><BackLink href="/app/manifest" /><div className="err">{r.error ?? "Manifest tidak ditemukan."}</div></main>;
   const m = r.data, role = me.data.role, bn = me.data.branchName;
-  const wh = role === "WAREHOUSE" || role === "HUB_MANAGER";
+  const wh = role === "HUB_MANAGER";
   const kepala = role === "HUB_MANAGER"; // serah ke sopir dan serah terima di tujuan adalah tugas Kepala gudang
   const kasirAsal = role === "MITRA_POS" && bn === m.origin.name; // isi, data pengangkutan, dan segel manifest ditentukan Kasir cabang asal
   const jadwalPilihan = kasirAsal && m.mode === "LAUT" && ["OPEN", "SEALED"].includes(m.status) ? ((await staffRpc<JadwalRow[]>("jadwal_kapal_list", { p_scope: "AKTIF" })).data ?? []).filter((x) => x.status === "OPEN" && x.asalKode === m.origin.code && x.tujuanKode === m.dest.code || x.id === m.scheduleId) : [];
@@ -282,7 +282,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             <SubmitButton steps={["Memeriksa resi…", "Menyerahkan semua resi…"]}>Serahkan semua ke kurir</SubmitButton>
           </form>
         )}
-        {m.status === "UNLOADED" && (role === "HUB_MANAGER" || role === "WAREHOUSE" || OWNER_VIEW.includes(role) || role === "FINANCE") && (
+        {m.status === "UNLOADED" && (role === "HUB_MANAGER" || OWNER_VIEW.includes(role) || role === "FINANCE") && (
           <Link href={`/app/manifest/${m.id}/berita-acara`} className="btn ghost">Berita Acara Bongkar (cetak)</Link>
         )}
 

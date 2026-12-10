@@ -27,14 +27,6 @@ export const TUR: Record<string, LangkahTur[]> = {
     { judul: "Salah input? Revisi atau batalkan", teks: "Buka resi, pilih Ubah data atau Batalkan resi dengan alasan. Semua perubahan tercatat riwayatnya." },
     AKUN,
   ],
-  WAREHOUSE: [
-    { judul: "Selamat datang, Petugas gudang", teks: "Tugas Anda menimbang barang, menambah barang, dan membongkar muatan. Ikuti langkah singkat ini." },
-    { judul: "Barang yang ada di gudang Anda", teks: "Kartu Akan masuk, Di cabang ini, Sudah keluar, dan Selesai memisahkan barang sesuai arahnya, jadi tidak tercampur.", sasaran: [".arahbar"] },
-    { judul: "Timbang per barang", teks: "Pindai barcode tiap barang, isi berat dan ukurannya, lalu simpan. Resi otomatis menjadi Sudah ditimbang setelah semua barang terisi.", sasaran: ["a[href='/app/timbang']"], tuju: { href: "/app/timbang", label: "Buka Timbang" } },
-    PINDAI,
-    { judul: "Serah terima", teks: "Barang berpindah tangan dengan konfirmasi dua pihak. Terima barang di menu Serah terima.", sasaran: ["a[href='/app/serah']"] },
-    AKUN,
-  ],
   HUB_MANAGER: [
     { judul: "Selamat datang, Kepala gudang", teks: "Anda memegang gudang cabang: manifest, serah terima, dan kendala. Ikuti langkah singkat ini." },
     { judul: "Barang terpisah menurut arah", teks: "Empat kartu ini memisahkan resi: Akan masuk, Di cabang ini, Sudah keluar, dan Selesai. Sentuh kartu untuk menyaring daftar.", sasaran: [".arahbar"] },

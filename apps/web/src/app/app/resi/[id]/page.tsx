@@ -55,7 +55,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
   const s = d.data;
   const role = me.data.role as Actor;
   const invId = s.invoice && SEES_MONEY.includes(role) ? (await staffRpc<{ id: string }[]>("staff_list_invoices", { p_q: s.resiNo, p_limit: 1 })).data?.[0]?.id : undefined;
-  const uangRole = ["MITRA_POS", "FINANCE_CABANG", "FINANCE", "SUPER_ADMIN", "OWNER", "HUB_MANAGER", "DRIVER", "WAREHOUSE", "CS_SALES", "DEPO", "DISPATCHER"].includes(role as string);
+  const uangRole = ["MITRA_POS", "FINANCE_CABANG", "FINANCE", "SUPER_ADMIN", "OWNER", "HUB_MANAGER", "DRIVER", "CS_SALES", "DEPO", "DISPATCHER"].includes(role as string);
   const bayar = uangRole ? (await staffRpc<PayInfo>("shipment_pay_info", { p_id: id })).data : null;
   const klaimResi = ["MITRA_POS", "FINANCE", "SUPER_ADMIN", "OWNER", "CS_SALES"].includes(role as string) ? (await staffRpc<{ kode: string; jenis: string; status: string; at: string }[]>("shipment_claims", { p_id: id })).data ?? [] : [];
   const mktNama = (await staffRpc<Record<string, string>>("marketing_nama_resi", { p_ids: [id] })).data?.[id] ?? null;
@@ -152,16 +152,16 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
           )
         )}
 
-        {atMine && ["AT_ORIGIN_HUB", "SORTED_INVOICED"].includes(s.status) && !s.manifest && ["WAREHOUSE", "HUB_MANAGER"].includes(role) && (() => {
+        {atMine && ["AT_ORIGIN_HUB", "SORTED_INVOICED"].includes(s.status) && !s.manifest && ["HUB_MANAGER"].includes(role) && (() => {
           const sudah = s.items.filter((x) => x.weightKg != null).length;
           const belum = s.items.find((x) => x.weightKg == null) ?? s.items[0];
           return (
             <div className="card">
               <h2>{s.status === "SORTED_INVOICED" ? "Perbaiki data timbang" : "Timbang barang"}</h2>
               <p className="muted" style={{ marginTop: 0 }}>{sudah} dari {s.items.length} barang sudah ditimbang. Pindai barcode tiap barang, isi berat dan ukurannya. Resi otomatis Sudah ditimbang bila semua barang tercatat.</p>
-              {role === "WAREHOUSE" && belum
+              {role === "HUB_MANAGER" && belum
                 ? <Link className="btn" href={`/app/timbang?kode=${encodeURIComponent(belum.barcode)}`}><Icon name="scan" size={20} /> {sudah === 0 ? "Mulai menimbang" : s.status === "SORTED_INVOICED" ? "Perbaiki data timbang" : "Lanjut menimbang"}</Link>
-                : <p className="hint" style={{ margin: 0 }}>Penimbangan dilakukan staf gudang dengan memindai barcode barang.</p>}
+                : <p className="hint" style={{ margin: 0 }}>Penimbangan dilakukan Kepala gudang dengan memindai barcode barang.</p>}
             </div>
           );
         })()}
@@ -225,7 +225,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
         )}
         {action?.kind === "pod" && <PodForm id={s.id} action={catatTerima} defaultName={s.receiverName} disclaimer={s.details?.extra?.asuransi === false || s.details?.extra?.packingKayu === "TOLAK"} />}
 
-        {atMine && ["ARRIVED_DEST_PORT", "AT_DEST_HUB", "OUT_FOR_DELIVERY"].includes(s.status) && ["WAREHOUSE", "HUB_MANAGER", "DRIVER"].includes(role ?? "") && !s.inspections.some((i) => i.stage === "DEST_HUB") && (
+        {atMine && ["ARRIVED_DEST_PORT", "AT_DEST_HUB", "OUT_FOR_DELIVERY"].includes(s.status) && ["HUB_MANAGER", "DRIVER"].includes(role ?? "") && !s.inspections.some((i) => i.stage === "DEST_HUB") && (
           <details className="card destlapor"><summary><Icon name="camera" size={20} /> Laporkan kondisi barang di sini</summary>
             <KondisiForm id={s.id} stage="DEST_HUB" action={periksa} pieces={s.items.length} title="Kondisi barang di kota tujuan" hint="Isi bila ada kerusakan, atau sebagai bukti barang tiba dengan baik. Foto boleh kosong kalau kondisinya baik." button="Simpan laporan kondisi" />
           </details>

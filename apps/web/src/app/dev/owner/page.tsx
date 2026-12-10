@@ -15,7 +15,7 @@ function sample(): Data {
     kpi: { totalResi: 118, aktif: 31, delivered: 84, cancelled: 3, newInPeriod: 112, newPrev: 90, deliveredInPeriod: 78, deliveredPrev: 60, revenue: 46_800_000, revenuePrev: 38_000_000, unpaid: 9_400_000, overdue: 2_100_000, avgInvoice: 418_000, avgDeliveryDays: 6.8 },
     daily, pipeline: [st("CREATED", 3), st("PICKED_UP", 2), st("AT_ORIGIN_HUB", 6), st("SORTED_INVOICED", 4), st("LOADED", 3), st("IN_TRANSIT_SEA", 8), st("ARRIVED_DEST_PORT", 1), st("AT_DEST_HUB", 2), st("OUT_FOR_DELIVERY", 2), st("DELIVERED", 84)],
     routes: [{ route: "Jakarta → Makassar", n: 68, revenue: 31_000_000 }, { route: "Makassar → Jakarta", n: 24, revenue: 9_500_000 }, { route: "Makassar → Morowali", n: 20, revenue: 6_300_000 }],
-    staff: [{ name: "Sari (Gudang)", role: "WAREHOUSE", actions: 64 }, { name: "Budi (Kurir)", role: "DRIVER", actions: 51 }, { name: "Andi (Kontainer)", role: "CONTAINER_DRIVER", actions: 22 }],
+    staff: [{ name: "Sari (Gudang)", role: "HUB_MANAGER", actions: 64 }, { name: "Budi (Kurir)", role: "DRIVER", actions: 51 }, { name: "Andi (Kontainer)", role: "CONTAINER_DRIVER", actions: 22 }],
     alerts: [
       { code: "OVERDUE", level: "danger", title: "Tagihan lewat jatuh tempo, belum dibayar", count: 4, amount: 2_100_000, items: [] },
       { code: "CREATED", level: "danger", title: "Belum dijemput lebih dari 24 jam", count: 2, items: [{ id: "1", resiNo: "KLX-2611-000131" }, { id: "2", resiNo: "KLX-2611-000134" }] },

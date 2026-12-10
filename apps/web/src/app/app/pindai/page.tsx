@@ -7,7 +7,7 @@ import BackLink from "@/components/BackLink";
 export const metadata: Metadata = { title: "Pindai Barang" };
 
 export default async function Pindai() {
-  await requireRole(["HUB_MANAGER","WAREHOUSE","CONTAINER_DRIVER","MITRA_POS","DEPO"]);
+  await requireRole(["HUB_MANAGER","CONTAINER_DRIVER","MITRA_POS","DEPO"]);
   return (
     <main className="wrap narrow section stack">
       <BackLink />
