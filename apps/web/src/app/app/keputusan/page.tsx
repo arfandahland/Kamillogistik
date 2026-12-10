@@ -24,7 +24,6 @@ export default async function Keputusan() {
     { n: p.mengendap, judul: "Resi mengendap", ket: "Resi yang lama tidak berpindah tahap.", href: "/app/terlambat", ikon: "clock" },
     { n: p.serahMacet, judul: "Serah terima macet", ket: "Serah terima yang menunggu konfirmasi terlalu lama.", href: "/app/serah", ikon: "swap" },
     { n: p.selisih, judul: "Selisih muatan", ket: "Barang kurang atau tidak sesuai saat bongkar.", href: "/app/manifest", ikon: "layers" },
-    { n: p.jemputBaru, judul: "Pesanan jemput belum diproses", ket: "Pesanan dari situs yang belum dihubungi atau ditugaskan.", href: "/app/jemput", ikon: "truck" },
     { n: p.lamaranBaru, judul: "Lamaran kerja baru", ket: "Pelamar yang belum dihubungi HRD.", href: "/app/lamaran", ikon: "users" },
     { n: p.calonMitra, judul: "Calon mitra baru", ket: "Pendaftar mitra yang belum dihubungi.", href: "/app/calon-mitra", ikon: "store" },
   ].filter((b) => b.n > 0) : [];

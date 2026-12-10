@@ -15,7 +15,6 @@ const LANGSUNG: { href: string; label: string; exact?: boolean }[] = [
 /** Pulau/wilayah yang dilayani tetapi belum punya halaman tarif per kota: arahkan ke kalkulator. */
 const NUSANTARA = ["Sumatera", "Jawa", "Kalimantan", "Bali dan Nusa Tenggara"];
 const PERUSAHAAN = [
-  { href: "/jemput", label: "Pesan jemput", ket: "Barang dijemput ke alamat Anda", icon: "truck", baru: true },
   { href: "/klaim", label: "Klaim dan keluhan", ket: "Lapor barang rusak atau hilang", icon: "shield" },
   { href: "/kontak", label: "Kontak dan alamat", ket: "Jakarta, Makassar, Surabaya", icon: "phone" },
   { href: "/karir", label: "Karir", ket: "Lowongan sedang dibuka", icon: "users", baru: true },
@@ -90,7 +89,6 @@ export default function SiteNav({ wilayah }: { wilayah: WilNav[] }) {
             </div>
           </nav>
           <div className="navact">
-            <Link href="/jemput" className="nav jemputbtn"><Icon name="truck" size={18} /> <span>Pesan jemput</span></Link>
             <Link href="/mitra" className="nav mitrabtn"><Icon name="store" size={18} /> <span>Jadi mitra</span></Link>
             <Link href="/masuk" className="nav masukbtn"><Icon name="lock" size={18} /> Masuk</Link>
             <button type="button" className={`burger ${sheet ? "buka" : ""}`} aria-label={sheet ? "Tutup menu" : "Buka menu"} aria-expanded={sheet} onClick={() => setSheet((v) => !v)}><span className="bars" aria-hidden="true"><i /><i /><i /></span></button>
@@ -106,7 +104,6 @@ export default function SiteNav({ wilayah }: { wilayah: WilNav[] }) {
             <div className="mgrid">
               <Link href="/lacak"><Icon name="search" size={22} />Cek resi</Link>
               <Link href="/ongkir"><Icon name="calc" size={22} />Hitung ongkir</Link>
-              <Link href="/jemput"><Icon name="truck" size={22} />Pesan jemput</Link>
               <Link href="/ekspedisi"><Icon name="tag" size={22} />Rute dan tarif</Link>
               <Link href="/tentang"><Icon name="building" size={22} />Tentang kami</Link>
             </div>

@@ -30,9 +30,7 @@ export async function buatResi(fd: FormData) {
   const kendaraan = kategori === "UMUM" ? {} : { kategori, ...Object.fromEntries(["jenis", "merek", "nopol", "rangka", "mesin", "stnk", "bpkb", "catatan"].map((k) => [k, kd(k)]).filter(([, v]) => v)) };
   if (kategori !== "UMUM" && !kd("jenis")) redirect(`/app/baru?e=${encodeURIComponent(kategori === "ALAT_BERAT" ? "Isi jenis alat berat, misalnya excavator." : "Isi jenis kendaraan, misalnya motor.")}`);
   const isiBarang = kategori === "UMUM" ? String(fd.get("isi") ?? "").trim() : [kd("jenis"), kd("merek")].filter(Boolean).join(" ");
-  const jemput = /^[0-9a-f-]{36}$/i.test(String(fd.get("jemput") ?? "")) ? String(fd.get("jemput")) : null;
-  const { data, error } = await staffRpc<{ id: string }>(jemput ? "create_shipment_from_pickup" : "create_shipment_full", {
-    ...(jemput ? { p_request: jemput } : {}),
+  const { data, error } = await staffRpc<{ id: string }>("create_shipment_full", {
     p_dest_id: /^[0-9a-f-]{36}$/i.test(String(fd.get("tujuan") ?? "")) ? String(fd.get("tujuan")) : null,
     p_mode: ["LAUT", "UDARA", "DARAT"].includes(String(fd.get("moda"))) ? String(fd.get("moda")) : "LAUT",
     p_sender_name: String(fd.get("pengirim") ?? ""),
@@ -44,7 +42,8 @@ export async function buatResi(fd: FormData) {
     p_piece_count: Number(fd.get("jumlah") ?? 1) || 1,
     p_condition_note: String(fd.get("catatan") ?? "") || null,
     p_client_ref: /^[0-9a-f-]{36}$/i.test(String(fd.get("ref") ?? "")) ? String(fd.get("ref")) : null,
-    ...(jemput ? {} : { p_pickup_type: fd.get("masuk") === "DROPOFF" ? "DROPOFF" : "PICKUP", p_pickup_address: String(fd.get("alamat_jemput") ?? "").trim() || null }),
+    // Resi dicatat setelah barang ada (di depo atau gudang), jadi selalu tanpa penjemputan.
+    p_pickup_type: "DROPOFF",
     p_company_id: fd.get("jenis") === "B2B" && /^[0-9a-f-]{36}$/i.test(String(fd.get("company") ?? "")) ? String(fd.get("company")) : null,
     p_vehicle: kategori !== "UMUM" ? kendaraan : null,
     p_details: {
@@ -53,7 +52,7 @@ export async function buatResi(fd: FormData) {
       packaging: kategori === "UMUM" ? String(fd.get("kemasan") ?? "").trim() : "",
       fragile: fd.get("rapuh") === "on",
       extra: {
-        jadwalJemput: String(fd.get("jadwal") ?? "").trim(), waktuJemput: String(fd.get("waktu") ?? ""), asuransi: fd.get("asuransi") === "ya" ? true : fd.get("asuransi") === "tidak" ? false : undefined,
+        asuransi: fd.get("asuransi") === "ya" ? true : fd.get("asuransi") === "tidak" ? false : undefined,
         packingKayu: String(fd.get("packing") ?? ""), ketentuanVer: KETENTUAN_AKTIF, ketentuanSetuju: fd.get("setuju") === "on",
         caraBayar: String(fd.get("bayar") ?? ""), refPelanggan: String(fd.get("refpel") ?? "").trim(),
         ...(fd.get("sj") === "ya" ? { suratJalanKembali: true } : fd.get("sj") === "tidak" ? { suratJalanKembali: false } : {}),

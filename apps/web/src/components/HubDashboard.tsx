@@ -81,13 +81,6 @@ export default function HubDashboard({ d, pesanOwner }: { d: HubData; pesanOwner
           {d.serah.length === 0 ? <p className="muted">Semua serah terima sudah diterima.</p> : <ul className="rows">{d.serah.map((s) => <li key={s.id}><Link href={`/app/resi/${s.shipmentId}`}><b>{s.resiNo}</b><small>{s.dari} → {s.ke}</small></Link><span className="age">{jam(s.jam)}</span></li>)}</ul>}
         </article>
 
-        {/* 8. Pesanan jemput */}
-        <article className={`card hubcard ${d.jemput.baru ? "flag" : ""}`}>
-          <header><span className="hi warm"><Icon name="truck" size={20} /></span><h2>Pesanan jemput website</h2></header>
-          <p style={{ margin: 0 }}><b className="big">{d.jemput.baru}</b><small className="muted"> belum diproses{d.jemput.baru ? ` · tertua ${jam(d.jemput.tertuaJam)}` : ""}</small></p>
-          <Link href="/app/jemput" className="btn ghost sm" style={{ marginTop: 8 }}>Buka pesanan jemput</Link>
-        </article>
-
         {/* 4. Agenda manifest */}
         <article className="card hubcard span2">
           <header><span className="hi"><Icon name="ship" size={20} /></span><h2>Agenda manifest</h2><Link href="/app/manifest" className="more">Semua</Link></header>

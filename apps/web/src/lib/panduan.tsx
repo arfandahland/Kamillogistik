@@ -376,7 +376,7 @@ export const ARTIKEL: Artikel[] = [
       </ol>
       <h2>Saat kendaraan tiba</h2>
       <p>Periksa kendaraan dan bandingkan dengan foto awal sebelum menandatangani bukti terima. Bila ada kerusakan, sampaikan saat itu juga dan laporkan lewat halaman <Link href="/klaim">Klaim dan keluhan</Link> agar bisa dicocokkan dengan foto kondisi yang tersimpan.</p>
-      <p>Kebutuhan lengkap ada di halaman layanan <Link href="/layanan/kirim-kendaraan">kirim kendaraan</Link>. Untuk meminta dijemput, gunakan <Link href="/jemput">Pesan jemput</Link>.</p>
+      <p>Kebutuhan lengkap ada di halaman layanan <Link href="/layanan/kirim-kendaraan">kirim kendaraan</Link>. Untuk memulai pengiriman, hubungi kami lewat <Link href="/kontak">halaman kontak</Link>.</p>
     </>),
   },
   {
@@ -491,7 +491,7 @@ export const ARTIKEL: Artikel[] = [
       <p>Jakarta dan Surabaya adalah pintu keluar utama barang dari Jawa ke pulau lain. Kamil Logistik memiliki gudang di kedua kota ini, serta di Makassar, sehingga barang dapat dihubungkan ke berbagai pulau.</p>
       <h2>Alur pengiriman</h2>
       <ol>
-        <li><b>Hubungi atau minta jemput.</b> Gunakan <Link href="/jemput">pesan jemput online</Link> atau antar sendiri ke gudang.</li>
+        <li><b>Hubungi kami dan antar barang.</b> Hubungi lewat <Link href="/kontak">halaman kontak</Link>, lalu antar barang ke gudang atau depo terdekat.</li>
         <li><b>Barang ditimbang.</b> Per barang, sehingga berat tertagih jelas.</li>
         <li><b>Resi dan invoice diterbitkan.</b> Anda menerima nomor resi untuk dilacak.</li>
         <li><b>Diangkut lewat laut atau udara</b> sesuai layanan yang dipilih, lalu sampai di gudang tujuan.</li>

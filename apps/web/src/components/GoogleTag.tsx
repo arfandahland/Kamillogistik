@@ -28,7 +28,6 @@ export default function GoogleTag({ id }: { id: string }) {
       else if (h.startsWith("/ongkir")) push({ event: "klik_hitung_ongkir", halaman: location.pathname });
       else if (h.startsWith("/lacak")) push({ event: "klik_cek_resi", halaman: location.pathname });
       else if (h.startsWith("/mitra")) push({ event: "klik_jadi_mitra", halaman: location.pathname });
-      else if (h.startsWith("/jemput")) push({ event: "klik_minta_jemput", halaman: location.pathname });
     };
     const onSubmit = (e: Event) => {
       const f = e.target as HTMLFormElement | null;

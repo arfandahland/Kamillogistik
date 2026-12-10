@@ -34,15 +34,13 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
     : me.role === "KEPALA_CABANG"
     ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/arus", label: "Arus", icon: "ship" }, { href: "/app/kendala", label: "Kendala", icon: "alert" }, { href: "/app/marketing/laporan", label: "Marketing", icon: "users", also: ["/app/marketing"] }]
     : me.role === "KEPALA_OPS"
-    ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/akun", label: "Akun", icon: "user" }]
-    : me.role === "DISPATCHER"
-    ? [{ href: "/app/armada", label: "Armada", icon: "truck" }, { href: "/app/jemput", label: "Jemput", icon: "box" }]
+    ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/armada", label: "Armada", icon: "truck" }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : me.role === "DRIVER"
     ? [{ href: "/app", label: "Tugas", icon: "box", also: ["/app/tugas"] }, { href: "/app/serah", label: "Serah", icon: "swap", badge: pending }]
     : me.role === "DEPO"
     ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/depo/masuk", label: "Akan tiba", icon: "down" }, { href: "/app/depo/muat", label: "Muat", icon: "box" }, { href: "/app/depo/langsung", label: "Langsung", icon: "plus" }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }]
     : me.role === "CS_SALES"
-    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/jemput", label: "Jemput", icon: "truck" }, { href: "/app/klaim", label: "Klaim", icon: "shield" }]
+    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/klaim", label: "Klaim", icon: "shield" }]
     : me.role === "MV" || me.role === "MV_MASTER"
     ? [{ href: "/app/mv", label: "Beranda", icon: "home" }, { href: "/app/mv/alokasi", label: "Alokasi", icon: "truck", also: ["/app/mv/vendor"] }, { href: "/app/mv/tracking", label: "Pantau", icon: "pin" }, { href: "/app/mv/sj", label: "SJ", icon: "file", also: ["/app/mv/tanda-terima"] }]
     : owner

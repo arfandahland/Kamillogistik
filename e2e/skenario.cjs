@@ -74,7 +74,7 @@ async function direction(browser, cfg, accounts) {
     ok(`[${cfg.key}] rute ${cfg.routeText} tersedia di form`, await pick(p, "#rute", cfg.routeText));
     await p.fill("#pengirim", cfg.sender); await p.fill("#hp_pengirim", "081234567890");
     await p.fill("#penerima", cfg.receiver); await p.fill("#hp_penerima", "082233445566"); await p.fill("#alamat", cfg.address);
-    if (cfg.dropoff) await p.getByText("Diantar sendiri").click(); else await p.fill("#alamat_jemput", cfg.pickupAddr);
+    /* resi dicatat setelah barang ada: tanpa pilihan jemput */
     await p.fill("#jumlah", "2");
     await isiWilayah(p);
     const r = await act(p, p.getByRole("button", { name: "Buat resi" }));

@@ -14,16 +14,10 @@ export const TUR: Record<string, LangkahTur[]> = {
     { judul: "Barang langsung ke depo", teks: "Bila barang datang langsung, catat data awalnya di Langsung. Catatan otomatis diteruskan ke Kasir yang membuat resinya." },
     { judul: "Selisih muatan", teks: "Di rincian manifest, catat barang yang kurang (dengan catatan detail) atau barang fisik yang belum terdata. Tidak perlu membuat resi baru." },
   ],
-  DISPATCHER: [
-    { judul: "Selamat datang, Dispatcher", teks: "Anda mengoordinasi kurir dan jemputan. Anda tidak membuat resi dan tidak menyentuh uang." },
-    { judul: "Armada", teks: "Armada menunjukkan kurir yang bebas dan yang sedang bertugas, serta jemputan yang belum ditugaskan atau terlewat." },
-    { judul: "Tugaskan jemputan", teks: "Buka Jemput, pilih kurir, tanggal, dan zona. Kurir langsung melihatnya di menu Tugas. Setiap penugasan tercatat." },
-  ],
   MITRA_POS: [
     { judul: "Selamat datang, Kasir", teks: "Anda satu-satunya yang membuat resi dan mencetak label. Ikuti langkah singkat ini, hanya beberapa detik." },
     { judul: "Buat resi baru", teks: "Isi pengirim, penerima, alamat tujuan sampai kelurahan, isi barang, lalu pilih cara barang masuk. Setelah jadi, cetak label barcode dan tempel di barang.", sasaran: ["a[href='/app/baru']"], tuju: { href: "/app/baru", label: "Buat resi" } },
     { judul: "Harga dan tagihan", teks: "Harga diisi manual oleh Kasir setelah barang ditimbang gudang. Invoice terbit dari resi, dan pembayaran dicatat di menu Tagihan.", sasaran: ["a[href='/app/tagihan']"] },
-    { judul: "Pesanan jemput dari website", teks: "Pelanggan yang minta dijemput lewat website masuk ke sini. Hubungi lewat WhatsApp, lalu buat resinya setelah barang diterima.", sasaran: ["a[href='/app/jemput']"] },
     { judul: "Salah input? Revisi atau batalkan", teks: "Buka resi, pilih Ubah data atau Batalkan resi dengan alasan. Semua perubahan tercatat riwayatnya." },
     AKUN,
   ],
@@ -37,7 +31,7 @@ export const TUR: Record<string, LangkahTur[]> = {
   ],
   DRIVER: [
     { judul: "Selamat datang, Driver", teks: "Anda menjemput barang dari pengirim dan mengantarnya ke penerima. Ikuti langkah singkat ini." },
-    { judul: "Tugas muncul otomatis", teks: "Begitu Kasir menerbitkan resi dengan cara masuk dijemput, tugasnya langsung tampil di Beranda. Ketuk Ambil tugas supaya driver lain tidak menjemput barang yang sama.", sasaran: ["a[href='/app']"] },
+    { judul: "Tugas muncul otomatis", teks: "Bila ada tugas penjemputan yang sudah ditetapkan, tugasnya tampil di Beranda. Ketuk Ambil tugas supaya driver lain tidak menjemput barang yang sama.", sasaran: ["a[href='/app']"] },
     { judul: "Jemput dan serahkan", teks: "Di rumah pengirim, buka resinya lalu catat kondisi barang. Sesudah itu antar ke gudang dan serahkan lewat menu Serah.", sasaran: ["a[href='/app/serah']"] },
     { judul: "Bukti terima", teks: "Saat barang sampai ke penerima, buka resinya, isi kondisi barang, foto, dan tanda tangan penerima. Wajib agar tidak jadi masalah di kemudian hari." },
     AKUN,
@@ -57,6 +51,7 @@ export const TUR: Record<string, LangkahTur[]> = {
   KEPALA_OPS: [
     { judul: "Selamat datang, Kepala Operasional", teks: "Anda memimpin operasional gudang: memilih dan menyerahkan manifest siap kirim ke PIC Kontainer atau PIC Curah." },
     { judul: "Tugas serah manifest", teks: "Manifest yang sudah disegel muncul di Tugas. Sistem memilih PIC yang cocok otomatis; cukup ketuk Serahkan.", sasaran: ["a[href='/app/operasi']"] },
+    { judul: "Armada", teks: "Di Armada, lihat kurir yang bebas atau bertugas. Resi kini dicatat Kasir setelah barang ada, jadi tidak ada lagi pesanan jemput dari website." },
     AKUN,
   ],
   FINANCE_CABANG: [
@@ -75,7 +70,7 @@ export const TUR: Record<string, LangkahTur[]> = {
   CS_SALES: [
     { judul: "Selamat datang, CS dan Sales", teks: "Anda memantau resi cabang dan mengabari pelanggan." },
     { judul: "Perlu dihubungi", teks: "Daftar pelanggan yang menunggu kabar. Ketuk Chat, pesan WhatsApp sudah terisi, tinggal kirim.", sasaran: ["a[href='/app/tindak-lanjut']"], tuju: { href: "/app/tindak-lanjut", label: "Buka daftar" } },
-    { judul: "Pesanan jemput dan klaim", teks: "Pesanan jemput dari website dan keluhan pelanggan dikelola di sini.", sasaran: ["a[href='/app/jemput']", "a[href='/app/klaim']"] },
+    { judul: "Klaim", teks: "Keluhan pelanggan dikelola di sini.", sasaran: ["a[href='/app/klaim']"] },
     { judul: "Cari resi", teks: "Cari berdasarkan nomor resi, nama, atau nomor HP.", sasaran: ["a[href='/app/cari']"] },
     AKUN,
   ],

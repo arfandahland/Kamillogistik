@@ -47,7 +47,6 @@ export default async function Pusat({ searchParams }: { searchParams: Promise<{ 
     adaKendala ? staffRpc<number>("issue_count") : null,
   ]);
   if (fu?.data) angka.push({ ikon: "chat", n: Number(fu.data.count ?? 0), l: "Perlu dihubungi", href: "/app/tindak-lanjut", warm: Number(fu.data.count ?? 0) > 0 });
-  if (kas?.data) angka.push({ ikon: "truck", n: Number(kas.data.jemputBaru ?? 0), l: "Jemput baru", href: "/app/jemput", warm: Number(kas.data.jemputBaru ?? 0) > 0 });
   if (pend?.data) angka.push({ ikon: "swap", n: pend.data.length, l: "Menunggu diterima", href: "/app/serah", warm: pend.data.length > 0 });
   if (kn?.data != null) angka.push({ ikon: "alert", n: Number(kn.data), l: "Kendala terbuka", href: "/app/kendala", warm: Number(kn.data) > 0 });
 

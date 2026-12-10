@@ -1,23 +1,23 @@
 \set ON_ERROR_STOP on
--- 101: Dispatcher dan penugasan jemput (Kasir/Dispatcher menugaskan, Kurir menjalankan, jejak tercatat).
+-- 101 dan 127: penugasan jemput (Kasir/Kepala Operasional menugaskan, Kurir menjalankan, jejak tercatat). Dispatcher ditiadakan.
 RESET ROLE;
 SELECT set_config('t.sub', (SELECT id::text FROM public.branches_partners WHERE code = 'SUB'), false);
 SELECT t.as_user('00000000-0000-0000-0000-000000000001');
 DO $$ BEGIN
-  PERFORM set_config('t.disp', (public.owner_create_staff('disp.sub@uji.id','Dispatcher Surabaya','DISPATCHER',current_setting('t.sub')::uuid,'Sandi1234'))->>'userId', false);
+  PERFORM set_config('t.disp', (public.owner_create_staff('disp.sub@uji.id','Kepala Ops Surabaya','KEPALA_OPS',current_setting('t.sub')::uuid,'Sandi1234'))->>'userId', false);
   PERFORM set_config('t.kur', (public.owner_create_staff('kurir.sub@uji.id','Kurir Surabaya','DRIVER',current_setting('t.sub')::uuid,'Sandi1234'))->>'userId', false);
   PERFORM set_config('t.kur2', (public.owner_create_staff('kurir2.sub@uji.id','Kurir Dua','DRIVER',current_setting('t.sub')::uuid,'Sandi1234'))->>'userId', false);
   PERFORM set_config('t.ksb', (public.owner_create_staff('kasir.jmp@uji.id','Kasir Jemput','MITRA_POS',current_setting('t.sub')::uuid,'Sandi1234'))->>'userId', false);
 END $$;
-SELECT t.as_anon();
+RESET ROLE;
 DO $$ BEGIN PERFORM public.public_pickup_request('Rina Wati','081200000777','Surabaya','Jl. Basuki Rahmat 10','Makassar','DARAT','Kardus pakaian',12,NULL,'Telepon dulu'); END $$;
 RESET ROLE;
 SELECT set_config('t.pk', (SELECT id::text FROM public.pickup_requests ORDER BY created_at DESC LIMIT 1), false);
--- Dispatcher: melihat jemputan dan armada, menugaskan; tidak menyentuh resi atau keuangan
+-- Kepala Operasional: melihat jemputan dan armada, menugaskan; tidak menyentuh resi atau keuangan
 SELECT t.as_user(current_setting('t.disp')::uuid);
 DO $$ BEGIN
-  ASSERT public.staff_pickups() IS NOT NULL, 'dispatcher melihat jemputan';
-  ASSERT public.staff_fleet() IS NOT NULL, 'dispatcher melihat armada';
+  ASSERT public.staff_pickups() IS NOT NULL, 'kepala ops melihat jemputan';
+  ASSERT public.staff_fleet() IS NOT NULL, 'kepala ops melihat armada';
   PERFORM public.staff_pickup_assign(current_setting('t.pk')::uuid, current_setting('t.kur')::uuid, current_date + 1, 'Surabaya Timur', 'Bawa timbangan');
   ASSERT jsonb_array_length(public.staff_pickup_events(current_setting('t.pk')::uuid)) >= 1, 'jejak penugasan tercatat';
 END $$;
@@ -48,5 +48,9 @@ SELECT t.as_user(current_setting('t.disp')::uuid);
 SELECT t.fails($$select public.staff_claims()$$, 'izin');
 SELECT t.as_user(current_setting('t.kur')::uuid);
 SELECT t.fails($$select public.staff_fleet()$$, 'izin');
+RESET ROLE;
+-- Peran Dispatcher sudah ditiadakan: akun baru dengan peran itu ditolak
+SELECT t.as_user('00000000-0000-0000-0000-000000000001');
+SELECT t.fails($$select public.owner_create_staff('disp.lama@uji.id','Dispatcher Lama','DISPATCHER',current_setting('t.sub')::uuid,'Sandi1234')$$, 'tidak dikenal');
 RESET ROLE;
 SELECT 'dispatcher OK' AS hasil;
