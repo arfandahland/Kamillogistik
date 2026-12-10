@@ -2376,8 +2376,15 @@ body:not(:has(.appshell)) { background: radial-gradient(90% 40% at 100% 0%, rgba
 body:not(:has(.appshell)) .card { border: 1px solid rgba(15, 23, 42, .08); border-top-color: rgba(255, 255, 255, .9); box-shadow: 0 1px 2px rgba(7, 47, 41, .05), 0 10px 26px rgba(7, 47, 41, .07); background: rgba(255, 255, 255, .86); }
 body:not(:has(.appshell)) h1, body:not(:has(.appshell)) h2 { letter-spacing: -.025em; }
 body:not(:has(.appshell)) .btn:not(.ghost):not(.green) { background: linear-gradient(135deg, #3fd9b6 0%, #14a58a 100%); color: #04251f; border-color: transparent; box-shadow: 0 8px 22px rgba(20, 165, 138, .32); }
-body:not(:has(.appshell)) .btn.ghost { background: rgba(255, 255, 255, .7); border: 1.5px solid rgba(15, 106, 91, .22); }
-body:not(:has(.appshell)) .hero { background: radial-gradient(120% 90% at 88% -10%, rgba(120, 245, 220, .55), transparent 58%), linear-gradient(135deg, #0e6a5b 0%, #12907c 55%, #25b79b 100%); }
+body:not(:has(.appshell)) .btn.ghost { background: rgba(255, 255, 255, .7); border: 1.5px solid rgba(15, 106, 91, .22); color: var(--teal-700); }
+body:not(:has(.appshell)) .hero { background: radial-gradient(120% 90% at 88% -10%, rgba(120, 245, 220, .2), transparent 58%), linear-gradient(135deg, var(--teal-800) 0%, var(--teal-700) 55%, #12806c 100%); }
+/* Keterbacaan hero (komputer): latar cukup gelap agar teks putih lolos kontras 4.5:1 */
+body:not(:has(.appshell)) .hero p { color: #eafaf6; }
+body:not(:has(.appshell)) .hero .badge { background: rgba(4, 35, 30, .55); border-color: rgba(255, 210, 63, .55); }
+body:not(:has(.appshell)) .hero .btn.ghostlight { background: rgba(4, 35, 30, .35); border-color: rgba(200, 248, 240, .6); color: #fff; }
+/* Keterangan di atas foto bukti pengiriman: bayangan gelap di belakang huruf */
+.bs-live { background: rgba(4, 32, 28, .6); border-color: rgba(255, 255, 255, .45); }
+.bs-cap { text-shadow: 0 1px 3px rgba(4, 32, 28, .85); }
 body:not(:has(.appshell)) table.tkartu thead th { background: #e8f6f1; color: #355d55; }
 body:not(:has(.appshell)) table.tkartu td, body:not(:has(.appshell)) table.tkartu th { border-bottom: 1px solid rgba(15, 23, 42, .07); }
 @media (max-width: 767px) { body:not(:has(.appshell)) table.tkartu tr { background: rgba(255, 255, 255, .9); border-color: rgba(15, 23, 42, .08); } }
