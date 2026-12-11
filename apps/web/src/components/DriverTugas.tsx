@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Daftar from "@/components/Daftar";
 import Icon from "@/components/Icon";
 import StatRow from "@/components/StatRow";
 import TugasKartu, { type Tugas } from "@/components/TugasKartu";
@@ -18,7 +19,7 @@ const WAKTU: Record<string, string> = { PAGI: "pagi", SIANG: "siang", SORE: "sor
 const tgl = (s: string | null) => (s ? new Date(s + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long" }) : "Tanpa jadwal");
 
 /** Beranda Driver: hanya tugas. Resi baru dengan cara masuk "dijemput" muncul sendiri di sini. */
-export default function DriverTugas({ d, pesanan, galat, ok }: { d: DriverTugasData; pesanan: Tugas[]; galat?: string | null; ok?: string }) {
+export default function DriverTugas({ d, pesanan, galat, ok, tab = "jemput", hal }: { d: DriverTugasData; pesanan: Tugas[]; galat?: string | null; ok?: string; tab?: string; hal?: string }) {
   const jemputSaya = d.jemput.filter((j) => j.saya);
   const jemputBebas = d.jemput.filter((j) => !j.saya);
   return (
@@ -30,10 +31,15 @@ export default function DriverTugas({ d, pesanan, galat, ok }: { d: DriverTugasD
         { ikon: "truck", n: d.antar.length, label: "Antar ke penerima" },
         { ikon: "swap", n: d.menunggu, label: "Menunggu diterima", href: "/app/serah", warm: d.menunggu > 0, sub: d.menunggu > 0 ? "Ketuk untuk terima" : undefined },
       ]} />
+      <nav className="chips kapsul" aria-label="Jenis tugas">
+        {[{ k: "jemput", t: "Jemput barang", n: d.jemput.length + pesanan.length }, { k: "gudang", t: "Sudah dijemput", n: d.keGudang.length }, { k: "antar", t: "Antar ke penerima", n: d.antar.length }].map((x) => (
+          <Link key={x.k} href={`/app?t=${x.k}`} className={`chip ${tab === x.k ? "on" : ""}`} aria-current={tab === x.k ? "page" : undefined}>{x.t} <span className="pill">{x.n}</span></Link>
+        ))}
+      </nav>
       {ok && <div className="ok" role="status">{ok}</div>}
       {galat && <div className="err" role="alert">{galat}</div>}
 
-      <div className="card hubcard stack" style={{ gap: 8 }}>
+      {tab === "jemput" && <div className="card hubcard stack" style={{ gap: 8 }}>
         <h2 style={{ margin: 0 }}>Jemput barang</h2>
         <p className="muted small" style={{ margin: 0 }}>Muncul otomatis begitu Kasir menerbitkan resi dengan cara masuk dijemput. Ketuk Ambil tugas agar driver lain tidak menjemput barang yang sama.</p>
         {d.jemput.length === 0 && pesanan.length === 0 && <p className="muted" style={{ margin: 0 }}>Belum ada barang yang perlu dijemput.</p>}
@@ -58,22 +64,22 @@ export default function DriverTugas({ d, pesanan, galat, ok }: { d: DriverTugasD
           </article>); })}
         {pesanan.length > 0 && <h3 style={{ margin: "6px 0 0" }}>Pesanan jemput dari pelanggan</h3>}
         {pesanan.map((t) => <TugasKartu key={t.id} t={t} />)}
-      </div>
+      </div>}
 
-      <div className="card hubcard stack" style={{ gap: 6 }}>
+      {tab === "gudang" && <div className="card hubcard stack" style={{ gap: 6 }}>
         <h2 style={{ margin: 0 }}>Barang yang sudah dijemput</h2>
-        <p className="muted small" style={{ margin: 0 }}>Antar ke gudang cabang, lalu serahkan lewat menu Serah.</p>
-        {d.keGudang.length === 0 ? <p className="muted" style={{ margin: 0 }}>Tidak ada.</p> : <ul className="rows">{d.keGudang.map((r) => <li key={r.id}><Link href={`/app/resi/${r.id}`}><b>{r.resiNo}</b><small>{r.pengirim} · dari {r.asal}</small></Link></li>)}</ul>}
-      </div>
+        <p className="muted small" style={{ margin: 0 }}>Antar ke gudang cabang, lalu serahkan lewat tombol Serah ke gudang di halaman resi.</p>
+        {d.keGudang.length === 0 ? <p className="muted" style={{ margin: 0 }}>Tidak ada.</p> : <Daftar tag="ul" kelas="rows" p={hal} path="/app" params={{ t: "gudang" }} satuan="resi" ukuran={8} tanpaCari tanpaSaring items={d.keGudang.map((r) => <li key={r.id}><Link href={`/app/resi/${r.id}`}><b>{r.resiNo}</b><small>{r.pengirim} · dari {r.asal}</small></Link></li>)} />}
+      </div>}
 
-      <div className="card hubcard stack" style={{ gap: 6 }}>
+      {tab === "antar" && <div className="card hubcard stack" style={{ gap: 6 }}>
         <h2 style={{ margin: 0 }}>Antar ke penerima</h2>
         <p className="muted small" style={{ margin: 0 }}>Setelah barang sampai, buka resi lalu isi bukti terima (foto, tanda tangan, kondisi barang).</p>
-        {d.antar.length === 0 ? <p className="muted" style={{ margin: 0 }}>Tidak ada barang yang sedang diantar.</p> : <ul className="rows">{d.antar.map((r) => { const w = waNumber(r.hpPenerima ?? ""); return (
+        {d.antar.length === 0 ? <p className="muted" style={{ margin: 0 }}>Tidak ada barang yang sedang diantar.</p> : <Daftar tag="ul" kelas="rows" p={hal} path="/app" params={{ t: "antar" }} satuan="resi" ukuran={8} tanpaCari tanpaSaring items={d.antar.map((r) => { const w = waNumber(r.hpPenerima ?? ""); return (
           <li key={r.id}><Link href={`/app/resi/${r.id}`}><b>{r.resiNo}{r.cod ? " · COD" : ""}</b><small>{r.penerima}{r.alamat ? ` · ${r.alamat}` : ""}</small></Link>
             {r.alamat && <a className="mini" href={peta(r.alamat)} target="_blank" rel="noopener noreferrer" aria-label={`Buka peta ${r.resiNo}`}><Icon name="pin" size={16} /></a>}
-            {w && <a className="mini" href={`https://wa.me/${w}?text=${encodeURIComponent(`Halo ${r.penerima.split(" ")[0]}, driver Kamil Logistik membawa kiriman resi ${r.resiNo}. Boleh dipastikan Anda ada di lokasi?`)}`} target="_blank" rel="noopener noreferrer" aria-label={`Chat penerima ${r.resiNo}`}><Icon name="chat" size={16} /></a>}</li>); })}</ul>}
-      </div>
+            {w && <a className="mini" href={`https://wa.me/${w}?text=${encodeURIComponent(`Halo ${r.penerima.split(" ")[0]}, driver Kamil Logistik membawa kiriman resi ${r.resiNo}. Boleh dipastikan Anda ada di lokasi?`)}`} target="_blank" rel="noopener noreferrer" aria-label={`Chat penerima ${r.resiNo}`}><Icon name="chat" size={16} /></a>}</li>); })} />}
+      </div>}
     </section>
   );
 }
