@@ -139,3 +139,9 @@ Tidak ada peran PIC Pelabuhan tersendiri. PIC Pelabuhan adalah Admin Depo (peran
 - **Kepala Operasional:** menugaskan manifest ke Driver tertentu, melihat beban tiap Driver, mengalihkan, dan peringatan resi mengendap lebih dari 3 hari (migrasi 134). Driver melihat manifest yang ditugaskan di berandanya.
 - **PIC Depo:** daftar Siap muat dan Langsung ringkas berhalaman.
 - **Utang:** release gate Keuangan Cabang/MV sebelum berangkat, gerbang pengantaran akhir (Lunas/COD/ACC), e-Surat Jalan ber-QR, rekap Driver, input Berat Volume dan Berat Kontainer di Depo Langsung, alat bantu Depo baru (Seal Tracker, Monitoring CBM, Stuffing/Stripping Log). 8 tes unit `packages/core` era Staf gudang masih gagal (lama).
+
+## Gerbang bayar dan rilis jadi tanda, plus Driver/PIC (Des 2026, migrasi 135 dan 136)
+- Keputusan pemilik: gerbang bayar sebelum antar akhir dan gerbang rilis sebelum kapal berangkat TIDAK mengunci; hanya tanda atau peringatan ("Belum bayar, tagih"). Fleksibel, ditagih belakangan (`_gate_bayar` tidak lagi menolak; migrasi 135).
+- Driver: Riwayat (`/app/riwayat`, RPC `driver_riwayat`, migrasi 136), tombol Lapor kendala dari kartu tugas, tautan Surat Jalan QR pada manifest yang ditugaskan.
+- PIC/Depo: beranda hanya menampilkan manifest yang diserahkan Kepala Operasional; "Akan tiba" berupa daftar ringkas berhalaman.
+- Ditunda atas arahan pemilik: Seal Tracker, Monitoring CBM/berat kontainer, Stuffing/Stripping Log, penghapusan alat lama Depo. Belum jelas gunanya; dikerjakan bila ada kebutuhan nyata.

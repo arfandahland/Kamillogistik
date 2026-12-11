@@ -224,7 +224,8 @@ export type DepoData = {
   siapMuat: number; diDepo: number; manifestTerbuka: { id: string; code: string; status: string; kota: string }[];
   hariIni: { langkah: number; diterima: number; diukur: number }; tren: { d: string; n: number }[];
 };
-export function DepoDash({ d }: { d: DepoData }) {
+export type DepoDariOps = { id: string; kode: string; tujuan: string | null; resi: number };
+export function DepoDash({ d, dariOps = [] }: { d: DepoData; dariOps?: DepoDariOps[] }) {
   return (
     <section className="hub stack wrap" aria-label="Dashboard admin depo">
       <h1 className="sr-only">Dashboard admin depo {d.cabang}</h1>
@@ -235,11 +236,8 @@ export function DepoDash({ d }: { d: DepoData }) {
         { ikon: "alert", n: d.selisihTerbuka, label: "Selisih muatan terbuka", href: "/app/manifest", warm: d.selisihTerbuka > 0 },
       ]} />
       <div className="hubgrid">
-        <Kartu ikon="down" judul="Barang menunggu diterima" flag={d.menungguTerima.length > 0} aksi={<span className="pill">{d.menungguTerima.length}</span>}>
-          {d.menungguTerima.length === 0 ? <Kosong t="Tidak ada barang yang menunggu diterima." /> : <Potong tag="ul" kelas="rows" batas={5} items={d.menungguTerima.map((r) => <li key={r.id}><Link href={`/app/resi/${r.id}`}><b>{r.resiNo}</b><small>{r.pengirim} · {r.jam} jam lalu</small></Link></li>)} />}
-        </Kartu>
-        <Kartu ikon="scale" judul="Barang menunggu diukur" flag={d.menungguUkur.length > 0} aksi={<span className="pill">{d.menungguUkur.length}</span>}>
-          {d.menungguUkur.length === 0 ? <Kosong t="Semua barang yang diterima sudah diukur." /> : <Potong tag="ul" kelas="rows" batas={5} items={d.menungguUkur.map((r) => <li key={r.id}><Link href={`/app/resi/${r.id}`}><b>{r.resiNo}</b><small>{r.pengirim} · {r.jam} jam lalu</small></Link></li>)} />}
+        <Kartu ikon="truck" judul="Siap dikirim dari Kepala Operasional" flag={dariOps.length > 0} aksi={<span className="pill">{dariOps.length}</span>}>
+          {dariOps.length === 0 ? <Kosong t="Belum ada manifest yang diserahkan Kepala Operasional kepada Anda." /> : <Potong tag="ul" kelas="rows" batas={5} items={dariOps.map((m) => <li key={m.id}><Link href={`/app/manifest/${m.id}`}><b>{m.kode}</b><small>ke {m.tujuan ?? "-"} · {m.resi} resi</small></Link></li>)} />}
         </Kartu>
         <Kartu ikon="ship" judul="Manifest sedang disiapkan" lipat>{d.manifestTerbuka.length === 0 ? <Kosong t="Belum ada manifest yang disiapkan." /> : <Potong tag="ul" kelas="rows" batas={5} items={d.manifestTerbuka.map((m) => <li key={m.id}><Link href={`/app/manifest/${m.id}`}><b>{m.code}</b><small>ke {m.kota} · {m.status === "SEALED" ? "Segel terpasang" : "Terbuka"}</small></Link></li>)} />}</Kartu>
       </div>
