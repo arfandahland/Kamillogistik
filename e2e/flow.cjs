@@ -201,7 +201,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       await pg2.keyboard.press("Escape");
       ok("AQ3c laci kaca tertutup dengan tombol Esc", (await pg2.locator("[role=dialog]").count()) === 0);
       const tb = await pg2.locator(".tabbar").innerText();
-      ok("AQ4 menu bawah Kasir: Beranda, Resi baru, Manifest, Pindai, Pusat, Serah (tanpa Tagihan: invoice hanya Finance Pusat)", ["Beranda", "Resi baru", "Manifest", "Pindai", "Lainnya", "Serah"].every((x) => tb.includes(x)) && !tb.includes("Tagihan"), tb.replace(/\n/g, " "));
+      ok("AQ4 menu bawah Kasir: Beranda, Resi baru, Manifest, Lainnya, Serah (tanpa Pindai dan tanpa Tagihan: invoice hanya Finance Pusat)", ["Beranda", "Resi baru", "Manifest", "Lainnya", "Serah"].every((x) => tb.includes(x)) && !tb.includes("Tagihan") && !tb.includes("Pindai"), tb.replace(/\n/g, " "));
       await pg2.goto(`${BASE}/app`, { waitUntil: "networkidle" });
       ok("AQ5 beranda Kasir tanpa dropdown: semua kartu terbuka; kartu Kas belum ditutup ada, kartu Pelanggan langganan dibuang", (await pg2.locator("details.ringkas:not([open])").count()) === 0 && (await pg2.locator(".hubcard").count()) >= 2 && /kas belum ditutup/i.test((await pg2.locator("h2").allInnerTexts()).join("|")) && !/pelanggan langganan/i.test(await pg2.locator("main").innerText()));
       await pg2.close(); }
