@@ -69,11 +69,10 @@ SELECT t.fails($$select public.advance_shipment((select v::uuid from t.state whe
 RESET ROLE;
 DO $$ DECLARE s record; BEGIN
   SELECT * INTO s FROM shipments;
-  ASSERT s.resi_no ~ '^KML-JKT-MKS-LJ-[0-9]{6}-[0-9]{4}-0001-[A-Z]{2}$', 'format resi: ' || s.resi_no;
-  ASSERT split_part(s.resi_no, '-', 8) = public.resi_check(substr(s.resi_no, 1, length(s.resi_no) - 3)), 'huruf pemeriksa sesuai';
+  ASSERT s.resi_no ~ '^KML-JKT-MKS-[0-9]{6}-0001$', 'format resi: ' || s.resi_no;
   ASSERT s.status = 'CREATED' AND s.current_holder_user_id IS NULL, 'awal CREATED tanpa pemegang';
   ASSERT (SELECT count(*) FROM shipment_items) = 2, 'dua barang';
-  ASSERT (SELECT string_agg(barcode, ',' ORDER BY barcode) FROM shipment_items) ~ '-[A-Z]{2}-01,KML-.*-[A-Z]{2}-02$', 'barcode per barang';
+  ASSERT (SELECT string_agg(barcode, ',' ORDER BY barcode) FROM shipment_items) ~ '-0001-01,KML-.*-0001-02$', 'barcode per barang';
 END $$;
 
 -- ---------- Driver menjemput ----------

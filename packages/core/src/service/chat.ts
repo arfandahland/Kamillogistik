@@ -80,7 +80,7 @@ export async function jawab(deps: ChatDeps, pesan: string, ctxIn: ChatCtx = {}):
   if (token) {
     const { resi } = splitItem(normalizeResi(token));
     const p = parseResi(resi);
-    if (!p) return { text: "Kode resi itu tidak valid. Huruf pemeriksa di ujung kode tidak cocok, kemungkinan ada salah ketik. Periksa lagi atau salin dari struk.", chips: ["Cara membaca kode resi", "Hitung ongkir"], actions: [{ label: "Cek resi manual", href: "/lacak" }] };
+    if (!p) return { text: "Kode resi itu tidak valid, kemungkinan ada salah ketik. Contoh yang benar: KML-JKT-MKS-261118-0007. Periksa lagi atau salin dari struk.", chips: ["Cara membaca kode resi", "Hitung ongkir"], actions: [{ label: "Cek resi manual", href: "/lacak" }] };
     const s = await deps.track(resi);
     if (!s) return { text: `Resi ${resi} belum ditemukan. Mungkin baru dibuat atau salah salin. Coba lagi beberapa menit, atau tanyakan tim kami.`, actions: [wa(`Halo, saya cek resi ${resi} tapi belum ditemukan.`)] };
     const eta = s.eta ? ` Perkiraan tiba ${new Date(s.eta).toLocaleDateString("id-ID", { day: "numeric", month: "long" })}.` : "";
@@ -140,7 +140,7 @@ export async function jawab(deps: ChatDeps, pesan: string, ctxIn: ChatCtx = {}):
     return { text: "Kirim nomor resi di sini, atau buka halaman Cek Resi. Anda juga bisa memindai QR di struk dengan kamera. Contoh kode: KML-MKS-JKT-LJ-261118-1432-0007-UC", actions: [{ label: "Cek resi", href: "/lacak" }], chips: ["Cara membaca kode resi"] };
   }
   if (has(t, "arti kode", "baca kode", "kode resi", "format resi", "nomor resi")) {
-    return { text: "Kode resi bisa dibaca: KML-MKS-JKT-LJ-261118-1432-0007-UC\n• MKS → JKT: asal dan tujuan\n• L = laut (U udara, D darat), J = dijemput (A = diantar sendiri)\n• 261118 tanggal, 1432 jam (WITA), 0007 urutan hari itu\n• PK huruf pemeriksa anti salah ketik", actions: [{ label: "Cek resi", href: "/lacak" }] };
+    return { text: "Kode resi bisa dibaca: KML-MKS-JKT-261118-0007\n• MKS → JKT: asal dan tujuan\n• 261118 tanggal (18-11-2026)\n• 0007 urutan resi hari itu dari kota asal", actions: [{ label: "Cek resi", href: "/lacak" }] };
   }
   if (has(t, "jemput", "antar sendiri", "diantar sendiri", "drop", "datang ke gudang", "antar ke gudang")) {
     return { text: "Ada dua cara:\n• Dijemput: kurir kami mengambil barang ke alamat Anda.\n• Diantar sendiri: Anda membawa barang ke gudang kami, tanpa biaya jemput.\nKasir akan menanyakan pilihannya saat membuat resi.", chips: ["Hitung ongkir", "Cara pembayaran"], actions: [wa("Halo, saya mau kirim barang. Bisa dijemput?")] };

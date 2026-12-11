@@ -1,5 +1,9 @@
 /**
- * Kode resi yang bisa DIBACA manusia. Contoh: KML-MKS-JKT-LJ-261118-1432-0007-PK
+ * Kode resi BARU (pendek): KML-MKS-JKT-261118-0007
+ *   KML merek · MKS asal · JKT tujuan · 261118 tanggal 18-11-2026 · 0007 urutan resi hari itu dari kota asal.
+ * Moda dan cara barang masuk tidak lagi ada di kode; keduanya tersimpan di data resi.
+ *
+ * Kode resi LAMA (panjang, tetap sah). Contoh: KML-MKS-JKT-LJ-261118-1432-0007-PK
  *
  *   KML     merek Kamil Logistik (resi lama berawalan KLX tetap sah)
  *   MKS     kota/gudang asal            JKT   kota/gudang tujuan
@@ -45,25 +49,38 @@ export function witaParts(d: Date) {
   return { yy: p(t.getUTCFullYear() % 100), mm: p(t.getUTCMonth() + 1), dd: p(t.getUTCDate()), hh: p(t.getUTCHours()), mi: p(t.getUTCMinutes()) };
 }
 
-export type ResiInput = { origin: string; dest: string; moda: Moda; masuk: CaraMasuk; at: Date; seq: number };
+export type ResiInput = { origin: string; dest: string; at: Date; seq: number; moda?: Moda; masuk?: CaraMasuk };
 
+/** Resi baru (pendek). Moda dan cara masuk diterima agar pemanggil lama tetap jalan, tetapi tidak dipakai. */
 export function formatResi(i: ResiInput): string {
   if (!Number.isInteger(i.seq) || i.seq < 1) throw new RangeError("urutan harus bilangan bulat >= 1");
   const w = witaParts(i.at);
-  const body = `${RESI_PREFIX}-${i.origin.toUpperCase()}-${i.dest.toUpperCase()}-${MODA_KODE[i.moda]}${MASUK_KODE[i.masuk]}-${w.yy}${w.mm}${w.dd}-${w.hh}${w.mi}-${String(i.seq).padStart(4, "0")}`;
-  return `${body}-${resiCheck(body)}`;
+  return `${RESI_PREFIX}-${i.origin.toUpperCase()}-${i.dest.toUpperCase()}-${w.yy}${w.mm}${w.dd}-${String(i.seq).padStart(4, "0")}`;
 }
 
-const RE = /^(KML|KLX)-([A-Z]{2,5})-([A-Z]{2,5})-([LDU])([JA])-(\d{2})(\d{2})(\d{2})-(\d{2})(\d{2})-(\d{4,5})-([A-Z]{2})(?:-(\d{2,3}))?$/;
+/** Format lama (panjang, ada huruf pemeriksa) dan format baru (pendek). */
+const RE_LAMA = /^(KML|KLX)-([A-Z]{2,5})-([A-Z]{2,5})-([LDU])([JA])-(\d{2})(\d{2})(\d{2})-(\d{2})(\d{2})-(\d{4,5})-([A-Z]{2})(?:-(\d{2,3}))?$/;
+
+const RE_BARU = /^(KML|KLX)-([A-Z0-9]{2,6})-([A-Z0-9]{2,6})-(\d{2})(\d{2})(\d{2})-(\d{4,5})(?:-(\d{2,3}))?$/;
 
 export type ResiParsed = {
-  resi: string; origin: string; dest: string; moda: Moda; masuk: CaraMasuk;
-  tanggal: { yy: number; mm: number; dd: number }; jam: { hh: number; mi: number }; seq: number; item: number | null;
+  resi: string; origin: string; dest: string; moda: Moda | null; masuk: CaraMasuk | null;
+  tanggal: { yy: number; mm: number; dd: number }; jam: { hh: number; mi: number } | null; seq: number; item: number | null; baru: boolean;
 };
 
-/** Urai kode resi (atau kode barang "...-01"). Null bila bentuknya salah atau huruf pemeriksanya tidak cocok. */
+/** Urai kode resi (atau kode barang "...-01"), format baru maupun lama. Null bila bentuknya salah (format lama: juga bila huruf pemeriksa tidak cocok). */
 export function parseResi(raw: string): ResiParsed | null {
-  const m = RE.exec(normalizeResi(raw));
+  const n = normalizeResi(raw);
+  const b = RE_BARU.exec(n);
+  if (b) {
+    const mm = Number(b[5]), dd = Number(b[6]);
+    if (mm < 1 || mm > 12 || dd < 1 || dd > 31) return null;
+    return {
+      resi: `${b[1]}-${b[2]}-${b[3]}-${b[4]}${b[5]}${b[6]}-${b[7]}`, origin: b[2]!, dest: b[3]!, moda: null, masuk: null,
+      tanggal: { yy: Number(b[4]), mm, dd }, jam: null, seq: Number(b[7]), item: b[8] ? Number(b[8]) : null, baru: true,
+    };
+  }
+  const m = RE_LAMA.exec(n);
   if (!m) return null;
   const body = `${m[1]}-${m[2]}-${m[3]}-${m[4]}${m[5]}-${m[6]}${m[7]}${m[8]}-${m[9]}${m[10]}-${m[11]}`;
   if (resiCheck(body) !== m[12]) return null;
@@ -72,7 +89,7 @@ export function parseResi(raw: string): ResiParsed | null {
   if (mm < 1 || mm > 12 || dd < 1 || dd > 31 || hh > 23 || mi > 59) return null;
   return {
     resi: `${body}-${m[12]}`, origin: m[2]!, dest: m[3]!, moda, masuk: m[5] === "J" ? "PICKUP" : "DROPOFF",
-    tanggal: { yy: Number(m[6]), mm, dd }, jam: { hh, mi }, seq: Number(m[11]), item: m[13] ? Number(m[13]) : null,
+    tanggal: { yy: Number(m[6]), mm, dd }, jam: { hh, mi }, seq: Number(m[11]), item: m[13] ? Number(m[13]) : null, baru: false,
   };
 }
 
@@ -88,6 +105,10 @@ export function normalizeResi(input: string): string {
     // salinan dari chat sering kehilangan tanda hubung; hanya terima asal/tujuan 3 huruf
     const c = /^(KML|KLX)([A-Z]{3})([A-Z]{3})([LDU][JA])(\d{6})(\d{4})(\d{4,5})([A-Z]{2})(\d{2,3})?$/.exec(s);
     if (c) s = [c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8], c[9]].filter(Boolean).join("-");
+    else {
+      const d = /^(KML|KLX)([A-Z]{3})([A-Z]{3})(\d{6})(\d{4,5})(\d{2,3})?$/.exec(s);
+      if (d) s = [d[1], d[2], d[3], d[4], d[5], d[6]].filter(Boolean).join("-");
+    }
   }
   return s;
 }
@@ -104,13 +125,21 @@ const BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "O
 export function explainResi(p: ResiParsed, kota: (code: string) => string = (c) => c) {
   const pad = (n: number) => String(n).padStart(2, "0");
   const parts = p.resi.split("-");
+  const tgl = `Tanggal ${p.tanggal.dd} ${BULAN[p.tanggal.mm - 1]} 20${pad(p.tanggal.yy)}`;
+  if (p.baru) return [
+    { kode: parts[0]!, arti: "Kamil Logistik Express" },
+    { kode: parts[1]!, arti: `Asal: ${kota(p.origin)}` },
+    { kode: parts[2]!, arti: `Tujuan: ${kota(p.dest)}` },
+    { kode: parts[3]!, arti: tgl },
+    { kode: parts[4]!, arti: `Urutan ke-${p.seq} hari itu` },
+  ];
   return [
     { kode: parts[0]!, arti: "Kamil Logistik Express" },
     { kode: parts[1]!, arti: `Asal: ${kota(p.origin)}` },
     { kode: parts[2]!, arti: `Tujuan: ${kota(p.dest)}` },
-    { kode: parts[3]!, arti: `${MODA_LABEL[p.moda]} · ${MASUK_LABEL[p.masuk]}` },
-    { kode: parts[4]!, arti: `Tanggal ${p.tanggal.dd} ${BULAN[p.tanggal.mm - 1]} 20${pad(p.tanggal.yy)}` },
-    { kode: parts[5]!, arti: `Jam ${pad(p.jam.hh)}.${pad(p.jam.mi)} WITA` },
+    { kode: parts[3]!, arti: `${MODA_LABEL[p.moda!]} · ${MASUK_LABEL[p.masuk!]}` },
+    { kode: parts[4]!, arti: tgl },
+    { kode: parts[5]!, arti: `Jam ${pad(p.jam!.hh)}.${pad(p.jam!.mi)} WITA` },
     { kode: parts[6]!, arti: `Urutan ke-${p.seq} hari itu` },
     { kode: parts[7]!, arti: "Huruf pemeriksa" },
   ];

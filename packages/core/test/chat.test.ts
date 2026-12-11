@@ -46,7 +46,7 @@ describe("asisten tanya-jawab", () => {
     const kode = (await repo.listRoutes(), "KLX-JKT-MKS-LJ-261114-1015-0002-" + "");
     const demo = await (async () => { for (const r of ["KLX-JKT-MKS-LJ-261112-0830-0001"]) return r; })();
     void kode; void demo;
-    const dikenal = (await import("../src")).formatResi({ origin: "JKT", dest: "MKS", moda: "LAUT", masuk: "PICKUP", at: new Date(Date.UTC(2026, 10, 12, 0, 30)), seq: 1 });
+    const dikenal = "KML-JKT-MKS-LJ-261112-0830-0001-NW";
     const r = await tanya(`tolong cek resi ${dikenal.toLowerCase()} dong`);
     expect(r.text).toMatch(/Status:/);
     expect(r.actions?.[0]?.href).toContain("/lacak/");

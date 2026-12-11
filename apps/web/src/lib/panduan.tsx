@@ -150,7 +150,7 @@ export const ARTIKEL: Artikel[] = [
       <ol>
         <li><b>Cek perkiraan ongkir</b> di <Link href="/ongkir">kalkulator</Link>. Pilih kota asal dan tujuan, isi berat dan ukuran. Misalnya Jakarta ke Makassar mulai {harga(pairs, "ekspedisi-jakarta-makassar")}.</li>
         <li><b>Hubungi tim</b> lewat WhatsApp atau datang ke gerai mitra. Sebutkan isi barang, jumlah, dan alamat penerima.</li>
-        <li><b>Barang dijemput atau diantar ke gerai</b>. Kasir membuat resi dan Anda menerima nomor resi (contoh KML-JKT-MKS-LJ-261112-0830-0001-NW).</li>
+        <li><b>Barang dijemput atau diantar ke gerai</b>. Kasir membuat resi dan Anda menerima nomor resi (contoh KML-JKT-MKS-261112-0001).</li>
         <li><b>Barang ditimbang di gudang</b>. Ongkir pasti dihitung dari berat atau ukuran sebenarnya, lalu Anda menerima <b>invoice resmi</b> yang bisa dibuka lewat tautan.</li>
         <li><b>Bayar lewat transfer atau tunai</b>. Cantumkan nomor invoice di berita transfer dan kirim bukti ke WhatsApp. Kasir mencatat setelah dana masuk.</li>
         <li><b>Pantau perjalanan</b> di <Link href="/lacak">Cek Resi</Link> kapan saja, tanpa login.</li>
@@ -176,7 +176,7 @@ export const ARTIKEL: Artikel[] = [
       <h2>Cara melacak</h2>
       <ol>
         <li>Buka halaman <Link href="/lacak">Cek Resi</Link>.</li>
-        <li>Masukkan nomor resi, bentuknya seperti <b>KML-JKT-MKS-LJ-261112-0830-0001-NW</b>.</li>
+        <li>Masukkan nomor resi, bentuknya seperti <b>KML-JKT-MKS-261112-0001</b>.</li>
         <li>Tekan <b>Cek posisi barang</b>. Perjalanan barang tampil berurutan lengkap dengan waktu dan lokasinya.</li>
       </ol>
       <h2>Arti tiap status</h2>
@@ -303,25 +303,22 @@ export const ARTIKEL: Artikel[] = [
     slug: "cara-membaca-kode-resi-kamil-logistik",
     title: "Cara Membaca Kode Resi Kamil Logistik (KML-…)",
     heading: "Cara membaca kode resi Kamil Logistik: arti setiap bagian",
-    description: "Kode resi Kamil Logistik bisa dibaca manusia: kota asal, tujuan, jalur, cara barang masuk, tanggal, jam, urutan, dan huruf pemeriksa. Contoh dan cara mengeceknya.",
+    description: "Kode resi Kamil Logistik bisa dibaca manusia: kota asal, tujuan, tanggal, dan urutan. Contoh dan cara mengeceknya.",
     updated: "2026-11-19",
     body: () => (<>
-      <p>Nomor resi Kamil Logistik dirancang agar mudah dibaca oleh pelanggan dan petugas. Contohnya: <code>KML-MKS-JKT-LJ-261118-1432-0007-UC</code>.</p>
+      <p>Nomor resi Kamil Logistik dirancang agar mudah dibaca oleh pelanggan dan petugas. Contohnya: <code>KML-MKS-JKT-261118-0007</code>.</p>
       <h2>Arti tiap bagian</h2>
       <ul>
-        <li><b>KML</b>: tanda Kamil Logistik (resi lama berawalan KLX tetap sah).</li>
+        <li><b>KML</b>: tanda Kamil Logistik (resi lama yang lebih panjang tetap sah dan tetap bisa dilacak).</li>
         <li><b>MKS</b>: kode kota asal (di contoh, Makassar).</li>
         <li><b>JKT</b>: kode kota tujuan (Jakarta).</li>
-        <li><b>LJ</b>: dua huruf. Huruf pertama adalah jalur: <b>L</b> laut, <b>U</b> udara, <b>D</b> darat. Huruf kedua adalah cara barang masuk: <b>J</b> dijemput kurir, <b>A</b> diantar sendiri ke gudang.</li>
         <li><b>261118</b>: tanggal pembuatan resi (tahun-bulan-hari, yaitu 18 November 2026).</li>
-        <li><b>1432</b>: jam pembuatan (14.32 WITA).</li>
         <li><b>0007</b>: nomor urut resi pada hari itu di kota asal.</li>
-        <li><b>VP</b>: dua huruf pemeriksa. Bila ada satu karakter yang salah ketik, sistem langsung tahu kode itu tidak valid.</li>
       </ul>
       <p>Setiap barang dalam satu resi punya kode sendiri dengan tambahan <code>-01</code>, <code>-02</code>, dan seterusnya, yang tercetak sebagai barcode dan QR di label.</p>
       <h2>Cara melacak</h2>
       <p>Masukkan kode lengkap di <Link href="/lacak">halaman cek resi</Link>, atau pindai QR di struk dengan kamera HP. Huruf kecil dan spasi tidak masalah, sistem merapikannya otomatis.</p>
-      <p>Bila kode tidak ditemukan, periksa lagi dua huruf terakhir dan nomor urutnya. Masih bingung? Tekan tombol bantuan di pojok kanan bawah dan pilih Chat WhatsApp.</p>
+      <p>Bila kode tidak ditemukan, periksa lagi tanggal dan nomor urutnya. Masih bingung? Tekan tombol bantuan di pojok kanan bawah dan pilih Chat WhatsApp.</p>
     </>),
   },
   {
