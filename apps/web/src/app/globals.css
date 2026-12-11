@@ -2979,3 +2979,11 @@ body .rbform .rbaksi .btn, body .rbform .rbaksi button { width: 100%; min-height
 .pgaksi .btn { justify-content: center; min-height: 48px; }
 @media (min-width: 720px) { .pgaksi { width: auto; grid-template-columns: auto auto; } }
 body:has(.appshell) .mlist .mrow { align-items: center; gap: 12px; }
+
+/* ===== Ringan di HP (arahan pemilik, Des 2026): tanpa blur kaca dan tanpa animasi tak berujung di aplikasi petugas ===== */
+@media (max-width: 900px) {
+  body:has(.appshell) *, body:has(.appshell) *::before, body:has(.appshell) *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  body:has(.appshell) .bs-blob, body:has(.appshell) .ticker .track { animation: none !important; filter: none !important; }
+  body:has(.appshell) :is(.ilfloat, .ilwave, .ildash, .ilslide, .illaser, .rline u, .live i, .feed li .fd, .dialmain::after, .mapsvg .ring, .sdots i.now, .tl li.now .dot, .sstep.now .snode) { animation: none !important; }
+  body:has(.appshell) .rv { transition-duration: .2s; }
+}

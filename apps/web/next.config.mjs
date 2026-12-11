@@ -3,7 +3,8 @@ export default {
   distDir: process.env.NEXT_DIST_DIR || ".next", // folder build terpisah untuk pratinjau (tanpa mengganggu build yang sedang dipakai uji)
   transpilePackages: ["@kamil/core"],
   poweredByHeader: false,
-  experimental: { serverActions: { bodySizeLimit: "2mb" } },
+  // staleTimes: halaman yang baru dibuka/diprefetch dipakai ulang beberapa detik, jadi pindah menu terasa instan (aksi simpan tetap menyegarkan datanya).
+  experimental: { serverActions: { bodySizeLimit: "2mb" }, staleTimes: { dynamic: 30, static: 60 } },
   async headers() {
     // Aplikasi tidak memanggil layanan luar dari peramban (semua lewat server). Satu-satunya pengecualian adalah
     // Google Tag Manager dan Google Analytics, yang hanya dimuat di halaman publik (lihat components/GoogleTag.tsx).

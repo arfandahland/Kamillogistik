@@ -16,7 +16,7 @@ function IsiTab({ tabs, variant, g }: { tabs: Tab[]; variant: "app" | "pub"; g: 
   return (
     <nav ref={nav} className={`tabbar ${variant} ${tabs.length > 5 ? "many" : ""} ${tabs.length > 7 ? "scroll" : ""}`} aria-label="Menu utama">
       {tabs.map((t) => (
-        <Link key={t.href} href={t.href} className={`tab ${active(t) ? "on" : ""} ${t.featured ? "featured" : ""}`} aria-current={active(t) ? "page" : undefined}>
+        <Link key={t.href} href={t.href} prefetch className={`tab ${active(t) ? "on" : ""} ${t.featured ? "featured" : ""}`} aria-current={active(t) ? "page" : undefined}>
           <span className="ti"><Icon name={t.icon} size={22} /></span>
           {t.label}
           {t.badge ? <span className="dotbadge" aria-label={`${t.badge} menunggu`}>{t.badge}</span> : null}
