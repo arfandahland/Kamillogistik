@@ -2961,3 +2961,21 @@ body:has(.appshell) .seg :is(a, button).on { background: #059669; color: #fff; b
   .rblangkah .small { white-space: nowrap; }
 }
 @media (min-width: 900px) { body:has(.appshell) .stats.dash.tiga { grid-template-columns: repeat(3, minmax(0, 1fr)); } body:has(.appshell) .stats.dash.tiga > :nth-child(3) { grid-column: auto; } }
+
+/* ===== Form resi: SATU form, satu kartu, bagian bertingkat (menimpa tata letak dua kolom lama) ===== */
+body .rbform { display: block; max-width: 980px; margin-inline: auto; }
+body .rbsatu { display: grid; gap: 0; padding: 0; overflow: hidden; }
+body .rbsatu > .rbsek { display: grid !important; gap: 14px; padding: 22px; border: 0; border-radius: 0; box-shadow: none; background: transparent; animation: none; scroll-margin-top: 80px; }
+body .rbsatu > .rbsek + .rbsek { border-top: 1px solid var(--line); }
+body .rbsatu > .rbsek:nth-child(even) { background: color-mix(in srgb, var(--teal, #0d9488) 4%, transparent); }
+body .rbsatu .tbjudul { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+body .rbsatu .rbrow, body .rbsatu .rbgrid, body .rbsatu .wilayah { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { body .rbsatu > .rbsek { padding: 16px; } body .rbsatu .rbrow, body .rbsatu .rbgrid, body .rbsatu .wilayah { grid-template-columns: minmax(0, 1fr); } }
+body .rbform .rbaksi { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 6; margin-top: 14px; padding: 10px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 -8px 24px -12px rgba(5, 38, 31, .35); }
+body .rbform .rbaksi .btn, body .rbform .rbaksi button { width: 100%; min-height: 52px; justify-content: center; }
+@media (min-width: 900px) { body .rbform .rbaksi { bottom: 12px; } .sembunyi-hp { display: block; } }
+@media (min-width: 700px) { body .rbsatu > #b1 { grid-template-columns: repeat(2, minmax(0, 1fr)); } body .rbsatu > #b1 > :not(.rbf) { grid-column: 1 / -1; } }
+.pgaksi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.pgaksi .btn { justify-content: center; min-height: 48px; }
+@media (min-width: 720px) { .pgaksi { width: auto; grid-template-columns: auto auto; } }
+body:has(.appshell) .mlist .mrow { align-items: center; gap: 12px; }

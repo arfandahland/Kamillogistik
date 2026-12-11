@@ -171,16 +171,12 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
 
   console.log("\n[C] Kasir Jakarta membuat resi");
   const kasir = await login(browser, "kasir@uji.id");
-    { // Form resi di HP tampil satu bagian demi satu bagian (balon geser); semua bagian tetap ada di halaman
+    { // Form resi: satu form dalam satu kartu, lima bagian berurutan 1 sampai 5
       const bl = await browser.newContext({ viewport: { width: 390, height: 844 }, storageState: await kasir.ctx.storageState() }); const bp = await bl.newPage();
-      await bp.goto(`${BASE}/app/baru?balon=1`, { waitUntil: "networkidle" }); await bp.waitForTimeout(400);
-      ok("BL1 form resi HP: hanya satu bagian tampil, ada tombol Lanjut", (await bp.locator(".rbsek:visible").count()) === 1 && (await bp.locator(".rblangkah .btn.green").isVisible()));
-      await bp.click(".rblangkah .btn.green"); await bp.waitForTimeout(300);
-      ok("BL2 Lanjut membuka bagian 2 (Pengirim)", /Pengirim/.test(await bp.locator(".rbsek:visible h2").innerText()));
-      await bp.click(".rbnav a:nth-child(5)"); await bp.waitForTimeout(300);
-      ok("BL3 bagian terakhir menampilkan tombol Buat resi", (await bp.locator(".rbaksi:visible").count()) === 1);
-      await bp.click(".rbaksi button"); await bp.waitForTimeout(400);
-      ok("BL4 isian wajib kosong membuka bagian yang bersangkutan", (await bp.locator(".rbsek:visible").count()) === 1 && !/Jadwal/.test(await bp.locator(".rbsek:visible h2").innerText()));
+      await bp.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
+      const jd = await bp.locator(".rbsatu > .rbsek h2").allInnerTexts();
+      ok("BL1 form resi: satu kartu berisi lima bagian berurutan", (await bp.locator("form.rbform").count()) === 1 && jd.length === 5 && jd.every((t, i) => t.trim().startsWith(String(i + 1))), JSON.stringify(jd));
+      ok("BL2 semua bagian terlihat sekaligus dan tombol Buat resi ada", (await bp.locator(".rbsatu > .rbsek:visible").count()) === 5 && (await bp.getByRole("button", { name: "Buat resi" }).isVisible()));
       await bl.close();
     }
   ok("kasir berhasil masuk", kasir.loggedIn);

@@ -31,8 +31,7 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
       <BackLink />
       <div className="pghead">
         <div><h1>Manifest</h1><p className="muted">Satu manifest = satu muatan (kontainer, pesawat, atau truk) ke satu kota tujuan.</p></div>
-        {bisaBuat && <Link href="/app/manifest/baru" className="btn shine"><Icon name="plus" size={20} /> Buat manifest</Link>}
-        {bisaBuat && <Link href="/app/manifest/jadwal" className="btn ghost"><Icon name="ship" size={20} /> Jadwal kapal</Link>}
+        {bisaBuat && <div className="pgaksi"><Link href="/app/manifest/baru" className="btn shine"><Icon name="plus" size={20} /> Buat manifest</Link><Link href="/app/manifest/jadwal" className="btn ghost"><Icon name="ship" size={20} /> Jadwal kapal</Link></div>}
       </div>
       {sp.e && <div className="err">{sp.e}</div>}
       {siap.length > 0 && (

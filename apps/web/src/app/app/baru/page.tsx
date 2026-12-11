@@ -11,7 +11,6 @@ import JenisKiriman from "@/components/JenisKiriman";
 import MetodeBayar from "@/components/MetodeBayar";
 import RincianBarang from "@/components/RincianBarang";
 import SuratJalanField from "@/components/SuratJalanField";
-import RbLangkah from "@/components/RbLangkah";
 import MarketingField from "@/components/MarketingField";
 import { randomUUID } from "node:crypto";
 import { buatResi } from "../actions";
@@ -44,7 +43,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
       <header className="pghead">
         <div><h1>Buat resi baru</h1><p className="muted">Catat resi setelah barangnya ada, di depo atau di gudang. Isi lima bagian dari atas ke bawah; tombol Buat resi ada di paling bawah.</p></div>
       </header>
-      {kd && <div className="sembunyi-hp"><StatRow items={[
+      {kd && <div><StatRow items={[
         { ikon: "box", n: kd.hariIni.resi, label: "Resi dibuat hari ini" },
         { ikon: "cash", n: rupiah(kd.hariIni.tunai + kd.hariIni.transfer).replace("Rp", ""), label: "Uang masuk hari ini (Rp)" },
         { ikon: "lock", n: kd.belumTutup.jumlah, label: "Pembayaran belum ditutup", href: "/app/kas", warm: kd.belumTutup.jumlah > 0 },
@@ -53,13 +52,12 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
       {e && <div className="err" role="alert">{e}</div>}
       {tujuan.length === 0 ? <section className="card"><p className="muted" style={{ margin: 0 }}>Belum ada gudang tujuan yang aktif. Hubungi pemilik.</p></section> : (
         <form className="rbform" action={buatResi}>
-          <nav className="rbnav" aria-label="Loncat ke bagian">{[["b1", "Rute"], ["b2", "Pengirim"], ["b3", "Penerima"], ["b4", "Barang"], ["b5", "Bayar"]].map(([h, t], i) => <a key={h} href={`#${h}`}><span>{i + 1}</span>{t}</a>)}</nav>
           <input type="hidden" name="ref" value={randomUUID()} />
           <input type="hidden" name="masuk" value="DROPOFF" />
           {dep && <input type="hidden" name="depo" value={dep.id} />}
           {/* Dua kolom seimbang di komputer: kiri Rute + Penerima, kanan Pengirim + Barang + Pembayaran. Di HP urutan tetap 1 sampai 5 (CSS order). */}
-          <div className="rbkol">
-            <section className="card rbsek" id="b1">
+          <div className="card rbsatu">
+            <section className="rbsek rbblok" id="b1">
               <h2 className="tbjudul"><span className="tbno">1</span> Rute dan cara masuk</h2>
               <div className="rbrow r32">
                 <div className="rbf">
@@ -75,8 +73,13 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
                 </div>
               </div>
             </section>
-
-            <section className="card rbsek" id="b3">
+            <section className="rbsek rbblok" id="b2">
+              <h2 className="tbjudul"><span className="tbno">2</span> Pengirim</h2>
+              <PelangganField perusahaan={perusahaan} />
+              <PengirimLangganan nama="" hp="" />
+              <p className="hint">Wajib diisi dan benar. Dipakai untuk kabar pengiriman dan tagihan lewat WhatsApp.</p>
+            </section>
+            <section className="rbsek rbblok" id="b3">
               <h2 className="tbjudul"><span className="tbno">3</span> Penerima dan alamat</h2>
               <div className="rbrow r23">
                 <div className="rbf">
@@ -95,17 +98,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
               </div>
               <WilayahField />
             </section>
-          </div>
-
-          <div className="rbkol">
-            <section className="card rbsek" id="b2">
-              <h2 className="tbjudul"><span className="tbno">2</span> Pengirim</h2>
-              <PelangganField perusahaan={perusahaan} />
-              <PengirimLangganan nama="" hp="" />
-              <p className="hint">Wajib diisi dan benar. Dipakai untuk kabar pengiriman dan tagihan lewat WhatsApp.</p>
-            </section>
-
-            <section className="card rbsek" id="b4">
+            <section className="rbsek rbblok" id="b4">
               <h2 className="tbjudul"><span className="tbno">4</span> Barang</h2>
               <JenisKiriman umum={<>
               <div className="rbf">
@@ -174,8 +167,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
               </div>
               <p className="hint">Berat dan ukuran bukan tugas Kasir: untuk barang umum, petugas gudang mencatatnya dengan memindai barcode tiap barang. Harga diisi Kasir saat membuat invoice. Data ini ikut terbaca semua petugas yang memproses resi.</p>
             </section>
-
-            <section className="card rbsek" id="b5">
+            <section className="rbsek rbblok" id="b5">
               <h2 className="tbjudul"><span className="tbno">5</span> Jadwal dan pembayaran</h2>
               <div className="rbrow">
                 <div className="rbf">
@@ -195,7 +187,6 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
             </section>
           </div>
 
-          <RbLangkah jumlah={5} />
           <div className="tbaksi rbaksi">
             <SubmitButton steps={["Memeriksa data…", "Membuat nomor resi…", "Menyiapkan barang…", "Menyimpan resi…"]}>Buat resi</SubmitButton>
           </div>
