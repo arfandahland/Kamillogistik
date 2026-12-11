@@ -139,6 +139,16 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
                   <label className="kchip"><input type="radio" name="packing" value="TOLAK" /> Pelanggan menolak</label>
                   <label className="kchip"><input type="radio" name="packing" value="TIDAK_PERLU" /> Tidak perlu</label>
                 </div>
+                <details className="rbopsi">
+                  <summary>Tambahan packing kayu (opsional)</summary>
+                  <div className="rbrow">
+                    <div className="rbf"><label className="f" htmlFor="pk_jenis">Jenis packing</label>
+                      <select id="pk_jenis" name="packing_jenis" defaultValue=""><option value="">Pilih jenis (boleh kosong)</option><option>Peti kayu penuh</option><option>Kerangka kayu (crate)</option><option>Palet kayu</option><option>Kayu dan bubble wrap</option><option>Sudut dan sisi saja</option><option>Lainnya</option></select></div>
+                    <div className="rbf"><label className="f" htmlFor="pk_biaya">Biaya packing, Rp</label><input id="pk_biaya" name="packing_biaya" inputMode="numeric" placeholder="Masuk ke Biaya lain-lain" /></div>
+                  </div>
+                  <div className="rbf"><label className="f" htmlFor="pk_ket">Keterangan tambahan</label><input id="pk_ket" name="packing_ket" maxLength={120} placeholder="Contoh: ukuran peti 120x80x60, barang pecah belah" /></div>
+                  <p className="hint" style={{ margin: 0 }}>Hanya dipakai bila pelanggan memilih Pakai packing kayu. Biayanya otomatis ikut ke tagihan, dan keterangannya ikut tercatat di catatan kondisi barang.</p>
+                </details>
                 <div className="kchips" role="radiogroup" aria-label="Asuransi">
                   <span className="f">Asuransi</span>
                   <label className="kchip"><input type="radio" name="asuransi" value="ya" required /> Pakai asuransi</label>

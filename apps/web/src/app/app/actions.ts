@@ -29,6 +29,12 @@ export async function buatResi(fd: FormData) {
   const kategori = ["KENDARAAN", "ALAT_BERAT"].includes(String(fd.get("kategori"))) ? String(fd.get("kategori")) : "UMUM";
   const kendaraan = kategori === "UMUM" ? {} : { kategori, ...Object.fromEntries(["jenis", "merek", "nopol", "rangka", "mesin", "stnk", "bpkb", "catatan"].map((k) => [k, kd(k)]).filter(([, v]) => v)) };
   if (kategori !== "UMUM" && !kd("jenis")) redirect(`/app/baru?e=${encodeURIComponent(kategori === "ALAT_BERAT" ? "Isi jenis alat berat, misalnya excavator." : "Isi jenis kendaraan, misalnya motor.")}`);
+  // Tambahan penawaran packing kayu (opsional): biaya masuk ke Biaya lain-lain, jenis dan keterangan masuk ke catatan kondisi barang.
+  const pkYa = String(fd.get("packing") ?? "") === "YA";
+  const pkJenis = pkYa ? String(fd.get("packing_jenis") ?? "").trim().slice(0, 60) : "", pkKet = pkYa ? String(fd.get("packing_ket") ?? "").trim().slice(0, 120) : "";
+  const pkBiaya = pkYa ? Math.round(Number(String(fd.get("packing_biaya") ?? "").replace(/\D/g, "")) || 0) : 0;
+  const packingBiaya = pkBiaya > 0 ? [{ ket: `Packing kayu${pkJenis ? ` (${pkJenis})` : ""}`.slice(0, 80), jumlah: pkBiaya }] : [];
+  const catatanPacking = [pkJenis && `Jenis: ${pkJenis}`, pkKet].filter(Boolean).join(". ");
   const isiBarang = kategori === "UMUM" ? String(fd.get("isi") ?? "").trim() : [kd("jenis"), kd("merek")].filter(Boolean).join(" ");
   const { data, error } = await staffRpc<{ id: string }>("create_shipment_full", {
     p_dest_id: /^[0-9a-f-]{36}$/i.test(String(fd.get("tujuan") ?? "")) ? String(fd.get("tujuan")) : null,
@@ -40,7 +46,7 @@ export async function buatResi(fd: FormData) {
     p_receiver_address: String(fd.get("alamat") ?? ""),
     p_area: area,
     p_piece_count: Number(fd.get("jumlah") ?? 1) || 1,
-    p_condition_note: String(fd.get("catatan") ?? "") || null,
+    p_condition_note: [String(fd.get("catatan") ?? "").trim(), catatanPacking && `Packing kayu: ${catatanPacking}`].filter(Boolean).join(" | ") || null,
     p_client_ref: /^[0-9a-f-]{36}$/i.test(String(fd.get("ref") ?? "")) ? String(fd.get("ref")) : null,
     // Resi dicatat setelah barang ada (di depo atau gudang), jadi selalu tanpa penjemputan.
     p_pickup_type: "DROPOFF",
@@ -56,7 +62,7 @@ export async function buatResi(fd: FormData) {
         packingKayu: String(fd.get("packing") ?? ""), ketentuanVer: KETENTUAN_AKTIF, ketentuanSetuju: fd.get("setuju") === "on",
         caraBayar: String(fd.get("bayar") ?? ""), refPelanggan: String(fd.get("refpel") ?? "").trim(),
         ...(fd.get("sj") === "ya" ? { suratJalanKembali: true } : fd.get("sj") === "tidak" ? { suratJalanKembali: false } : {}),
-        biayaLain: fd.getAll("bl_ket").map((k, i) => ({ ket: String(k ?? "").trim().slice(0, 80), jumlah: Math.round(Number(String(fd.getAll("bl_jml")[i] ?? "").replace(/\D/g, "")) || 0) })).filter((b) => b.ket && b.jumlah > 0 && b.jumlah <= 1e9).slice(0, 8),
+        biayaLain: [...packingBiaya, ...fd.getAll("bl_ket").map((k, i) => ({ ket: String(k ?? "").trim().slice(0, 80), jumlah: Math.round(Number(String(fd.getAll("bl_jml")[i] ?? "").replace(/\D/g, "")) || 0) }))].map((b) => b).filter((b) => b.ket && b.jumlah > 0 && b.jumlah <= 1e9).slice(0, 8),
         rincian: kategori !== "UMUM" ? [] : fd.getAll("rin_nama").map((n, i) => ({ nama: String(n ?? "").trim(), qty: Number(fd.getAll("rin_qty")[i] ?? 0) || 0 })).filter((r) => r.nama || r.qty),
       },
     },
