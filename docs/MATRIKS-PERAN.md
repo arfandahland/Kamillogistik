@@ -1,6 +1,6 @@
 # Matriks peran × halaman
 
-Dibuat otomatis dari kode pada 2026-12-10 oleh `tools/matriks-peran.py`. Jangan diedit tangan; jalankan ulang skripnya setelah mengubah `requireRole`.
+Dibuat otomatis dari kode pada 2026-12-11 oleh `tools/matriks-peran.py`. Jangan diedit tangan; jalankan ulang skripnya setelah mengubah `requireRole`.
 
 Ini pagar di tingkat halaman. Izin sebenarnya dijaga lagi di database: tiap fungsi RPC memanggil `require_role(...)` dan tabel dilindungi RLS. Pemilik (OWNER) hanya memantau; pengelolaan ada di Super Admin.
 
@@ -26,7 +26,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/gudang` |  |  |  |  |  |  |  |  | ✔ |  | ✔ |  |  |  |  |  |  |  |  |
 | `/app/hapus-resi` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/harga-publik` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `/app/jemput` | ✔ |  |  |  |  |  | ✔ |  | ✔ | ✔ |  |  |  |  | ✔ |  |  |  |  |
+| `/app/jemput` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/karyawan/cabang` | ✔ | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/karyawan` | ✔ | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/kas` | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |
