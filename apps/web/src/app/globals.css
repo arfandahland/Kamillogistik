@@ -3076,3 +3076,9 @@ body:has(.appshell) main :where(.card, .mrow, .mk, .mr, .ms, .row, .item, .kcard
 body:has(.appshell) main :where(.card, .mrow, .row, .kcard, .item) :where(b, strong, small, span, p, a, li, h1, h2, h3, h4, dd, dt, label, em) { overflow-wrap: anywhere; }
 body:has(.appshell) main :where(img, video, canvas, iframe, svg) { max-width: 100%; }
 body:has(.appshell) main :where(pre, code) { max-width: 100%; overflow-x: auto; }
+
+/* ANTI-TERPOTONG tahap 2: teks panjang tanpa spasi (nama, kode, email, alamat) memecah baris, bukan melebarkan kartu. Tabel dikecualikan agar kolomnya tidak remuk. */
+body:has(.appshell) :where(main, .appmain) :where(div, span, b, strong, small, p, a, li, dd, dt, em, label, h1, h2, h3, h4, summary, button) { overflow-wrap: anywhere; }
+body:has(.appshell) :where(main, .appmain) :where(.pill, .chip, .btn, .tab, button, .stat, .kcard) { min-width: 0; max-width: 100%; }
+body:has(.appshell) :where(main, .appmain) :where(.stats, .kh-grid, .arus-list, .hp-grid, .mvlist, .brs, .posrow, .toprow, .meta, .pghead) { min-width: 0; }
+body:has(.appshell) :where(main, .appmain) :where(.stats, .kh-grid, .arus-list, .mvlist) > * { min-width: 0; }
