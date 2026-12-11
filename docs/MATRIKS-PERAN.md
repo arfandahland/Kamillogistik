@@ -85,6 +85,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/resi/[id]` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/resi/[id]/pod` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/ringkasan` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `/app/riwayat` |  |  |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |
 | `/app/rute-hub` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/sandi` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/semua` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | pagar redirect: OWNER_VIEW |

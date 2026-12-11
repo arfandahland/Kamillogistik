@@ -34,20 +34,11 @@ export default async function DepoMasuk({ searchParams }: { searchParams: Promis
           ))}
         </section>
       )}
-      <Daftar p={sp.hal} path="/app/depo/masuk" satuan="manifest" kelas="stagger fstack" items={list.map((m) => (
-          <article key={m.id} className="card stack" style={{ gap: 4 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}><b>{m.code}</b><span className={`pill ${m.siapBongkar ? "wait" : "go"}`}>{m.siapBongkar ? "Sudah tiba, siap dibongkar" : MANIFEST_STATUS_LABEL[m.status as keyof typeof MANIFEST_STATUS_LABEL] ?? m.status}</span></div>
-            <div className="muted">{m.asal} → {m.tujuan} · {MODA_LABEL[m.mode]} · {m.resi} resi · {m.koli} koli</div>
-            <dl className="kv" style={{ margin: 0 }}>
-              <dt>Nomor kontainer</dt><dd>{m.kontainer ?? <span className="muted">belum diisi</span>}</dd>
-              <dt>Kode segel</dt><dd>{m.segel ?? <span className="muted">belum diisi</span>}</dd>
-              {m.voyage && (<><dt>Voyage</dt><dd>{m.voyage}</dd></>)}
-              {m.pengangkut && (<><dt>Pengangkut</dt><dd>{m.pengangkut}</dd></>)}
-              <dt>Perkiraan tiba</dt><dd>{m.eta ? tanggalWaktu(m.eta) : "belum diisi"}</dd>
-            </dl>
-            {m.selisihTerbuka > 0 && <span className="pill wait">{m.selisihTerbuka} selisih terbuka</span>}
-            <Link className="btn" href={`/app/manifest/${m.id}`}>Buka rincian dan validasi fisik</Link>
-          </article>
+      <Daftar p={sp.hal} path="/app/depo/masuk" satuan="manifest" ukuran={8} tag="ul" kelas="crows" items={list.map((m) => (
+          <li key={m.id} className="crow"><Link href={`/app/manifest/${m.id}`} className="rowlink">
+            <b>{m.code}</b> <span className={`pill ${m.siapBongkar ? "wait" : "go"}`}>{m.siapBongkar ? "Siap dibongkar" : MANIFEST_STATUS_LABEL[m.status as keyof typeof MANIFEST_STATUS_LABEL] ?? m.status}</span>{m.selisihTerbuka > 0 && <span className="pill wait" style={{ marginLeft: 6 }}>{m.selisihTerbuka} selisih</span>}
+            <span className="muted"> {m.asal} → {m.tujuan} · {MODA_LABEL[m.mode]} · {m.resi} resi · {m.koli} koli · Kontainer {m.kontainer ?? "-"} · Segel {m.segel ?? "-"}{m.voyage ? ` · Voyage ${m.voyage}` : ""} · ETA {m.eta ? tanggalWaktu(m.eta) : "-"}</span>
+          </Link></li>
         ))} />
       {list.length === 0 && !q.error && <div className="card kosong-kartu"><span className="kosong-ik"><Icon name="ship" size={28} /></span><b>Belum ada manifest menuju depo ini</b><p className="muted" style={{ margin: "4px 0 0" }}>Manifest muncul di sini setelah disegel di kota asal.</p></div>}
     </main>

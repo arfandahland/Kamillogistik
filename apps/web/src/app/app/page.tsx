@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import BatasData from "@/components/BatasData";
 import { CAN_CREATE_ORDER, OWNER_VIEW, STATUS_GROUPS, type OwnerDashboard as OwnerData } from "@kamil/core";
 import OwnerDashboard from "@/components/OwnerDashboard";
-import { KacabDash, type KacabData, type KacabHadir, type KacabTim, OwnerInsights, KasirDash, SopirDash, DepoDash, type DepoData, type OwnerInsight, type KasirData, type SopirData } from "@/components/PeranDashboard";
+import { KacabDash, type KacabData, type KacabHadir, type KacabTim, OwnerInsights, KasirDash, SopirDash, DepoDash, type DepoData, type DepoDariOps, type OwnerInsight, type KasirData, type SopirData } from "@/components/PeranDashboard";
 import HubDashboard, { type HubData } from "@/components/HubDashboard";
 import Link from "next/link";
 import Icon from "@/components/Icon";
@@ -50,7 +50,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   const q = (sp.q ?? "").trim();
   const hasQueue = peran !== undefined && ["MITRA_POS", "CS_SALES"].includes(peran);
   // Semua panggilan database dijalankan bersamaan (satu putaran), bukan berurutan.
-  const [me, list, pend, fq, hub, kas, kur, sop, kn, dep, dpi, srt] = await Promise.all([
+  const [me, list, pend, fq, hub, kas, kur, sop, kn, dep, dpi, srt, dop] = await Promise.all([
     getMe(),
     staffRpc<Row[]>("staff_list_shipments", { p_q: q || null, p_limit: 300 }),
     getPending() as Promise<{ data: Pending[] | null; error: string | null }>,
@@ -63,6 +63,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
     peran === "DEPO" ? staffRpc<DepoData>("depo_dashboard") : Promise.resolve(null),
     peran === "MITRA_POS" ? staffRpc<{ counts: Record<string, number> }>("depo_intake_list", { p_status: "BARU" }) : Promise.resolve(null),
     peran === "HUB_MANAGER" ? staffRpc<unknown[]>("hub_sort_board") : Promise.resolve(null),
+    peran === "DEPO" ? staffRpc<DepoDariOps[]>("pic_manifest_saya") : Promise.resolve(null),
   ]);
   const dariDepo = Number(dpi?.data?.counts?.BARU ?? 0);
   const punyaDash = !!(hub?.data || kas?.data || sop?.data || dep?.data);
@@ -75,12 +76,12 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
     <>
     <PerluTindak items={[{ n: peran === "HUB_MANAGER" ? 0 : Number(kn?.data ?? 0), t: "kendala pengiriman terbuka", href: "/app/kendala" }, { n: dariDepo, t: "barang dari depo menunggu resi", href: "/app/dari-depo" }]} />
     {hub?.data && <div className="wrap hubwrap"><HubDashboard d={hub.data} kendala={Number(kn?.data ?? 0)} transit={(srt?.data ?? []).length} /></div>}
-    {kas?.data && <KasirDash d={kas.data} />}{sop?.data && <SopirDash d={sop.data} />}{dep?.data && <DepoDash d={dep.data} />}
+    {kas?.data && <KasirDash d={kas.data} />}{sop?.data && <SopirDash d={sop.data} />}{dep?.data && <DepoDash d={dep.data} dariOps={dop?.data ?? []} />}
     {hub?.error && <div className="wrap"><div className="err">{hub.error}</div></div>}
     <StaffHome rows={pg.tampil} pager={<><BatasData n={all.length} batas={300} satuan="resi" /><Pager h={pg} path="/app" params={{ s: tab !== "aktif" ? tab : "", q, a: arahSel }} satuan="resi" /></>} pending={pend.data ?? []}
       stats={{ aktif: all.filter((r) => aktif.includes(r.status)).length, menunggu: (pend.data ?? []).length,
         selesai: all.filter((r) => r.status === "DELIVERED").length, dipegang: all.filter((r) => r.mine).length }}
-      followup={fq?.data ? fq.data.count : null} tab={tab} q={q} canCreate={!!me.data && CAN_CREATE_ORDER.includes(me.data.role)} error={list.error} arah={{ semua: all, sel: arahSel, href: arahHref }} hubMode={punyaDash} hideStats={punyaDash || peran === "CS_SALES"} title={peran === "CS_SALES" ? "Resi cabang" : punyaDash ? "Daftar resi" : "Tugas hari ini"} hideList={peran === "CONTAINER_DRIVER" || peran === "HUB_MANAGER"} />
+      followup={fq?.data ? fq.data.count : null} tab={tab} q={q} canCreate={!!me.data && CAN_CREATE_ORDER.includes(me.data.role)} error={list.error} arah={{ semua: all, sel: arahSel, href: arahHref }} hubMode={punyaDash} hideStats={punyaDash || peran === "CS_SALES"} title={peran === "CS_SALES" ? "Resi cabang" : punyaDash ? "Daftar resi" : "Tugas hari ini"} hideList={peran === "CONTAINER_DRIVER" || peran === "HUB_MANAGER" || peran === "DEPO"} />
     </>
   );
 }
