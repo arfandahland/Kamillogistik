@@ -83,7 +83,7 @@ SELECT t.as_user('00000000-0000-0000-0000-000000000004');
 SELECT t.fails($$select public.manifest_depart(current_setting('t.m')::uuid)$$, 'izin');
 SELECT t.fails($$select public.manifest_handover_start(current_setting('t.m')::uuid, '00000000-0000-0000-0000-000000000005')$$, 'pemegang');   -- staf gudang bukan pemegang
 SELECT t.as_user('00000000-0000-0000-0000-00000000000f');   -- Kepala gudang asal menyerahkan manifest bersegel Kasir
-SELECT t.fails($$select public.manifest_handover_start(current_setting('t.m')::uuid, '00000000-0000-0000-0000-000000000003')$$, 'sopir');
+SELECT t.fails($$select public.manifest_handover_start(current_setting('t.m')::uuid, '00000000-0000-0000-0000-000000000004')$$, 'sopir');
 DO $$ BEGIN
   ASSERT (public.manifest_handover_start(current_setting('t.m')::uuid, '00000000-0000-0000-0000-000000000005')->>'resi')::int = 2, 'serah terima dimulai untuk 2 resi';
 END $$;
@@ -171,8 +171,8 @@ DO $$ BEGIN
   ASSERT (public.manifest_find(lower(current_setting('t.mcode')))->>'id') = current_setting('t.m'), 'cari manifest lewat kode';
 END $$;
 SELECT t.fails($$select public.manifest_find('MNF-JKT-MKS-L-000000-0000-99-X')$$, 'tidak dikenali');
-SELECT t.as_user('00000000-0000-0000-0000-000000000003');   -- kurir tidak punya akses manifest
-SELECT t.fails($$select public.manifest_list()$$, 'izin');
+SELECT t.as_user('00000000-0000-0000-0000-000000000003');   -- Driver (gabungan kurir dan sopir kontainer, migrasi 133) boleh melihat daftar manifest
+DO $$ BEGIN PERFORM public.manifest_list(); END $$;
 RESET ROLE;
 DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tracking_logs WHERE shipment_id = current_setting('t.a')::uuid AND note LIKE '%' || current_setting('t.mcode') || '%') >= 3, 'riwayat resi mencatat kode manifest di tiap tahap';
