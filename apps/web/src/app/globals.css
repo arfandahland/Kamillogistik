@@ -3127,3 +3127,12 @@ body:has(.appshell) main section.stack:not(.card) { box-shadow: none !important;
   .mrow .mr > span { font-weight: 700; }
 }
 .crows > .crow .pill { white-space: nowrap; }
+
+/* Baris manifest di HP: bertingkat (ikon+kode / rute / status); menimpa .mlist a { display:flex } */
+@media (max-width: 767px) {
+  body:has(.appshell) .mlist a.mrow { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 6px 12px; align-items: start; padding: 12px; }
+  body:has(.appshell) .mlist a.mrow > :first-child:not(.mk) { grid-column: 1; grid-row: 1; margin-top: 2px; }
+  body:has(.appshell) .mlist a.mrow .mk { grid-column: 2; grid-row: 1; }
+  body:has(.appshell) .mlist a.mrow .mr { grid-column: 1 / -1; padding-top: 8px; border-top: 1px dashed rgba(15, 100, 85, .2); }
+  body:has(.appshell) .mlist a.mrow .ms { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; text-align: left; }
+}
