@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/baru/page.tsx": {
-    "mtime": 1796952629.3646822,
-    "seen": 1796952817.4128366,
-    "ast_hash": "b5da254f5892d5567c93ed90439462b9",
+    "mtime": 1796955611.1817594,
+    "seen": 1796956155.362771,
+    "ast_hash": "0d71806deb26817aa6e60e1bb87b457d",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/cari/page.tsx": {
@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/manifest/page.tsx": {
-    "mtime": 1796889520.018161,
-    "seen": 1796889833.7828803,
-    "ast_hash": "f854de820caa8aa05a4ff520a1e55216",
+    "mtime": 1796956064.93301,
+    "seen": 1796956155.3628857,
+    "ast_hash": "4726427a6f0a80bf96f9ceefb3172f13",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/mitra/page.tsx": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "e2e/flow.cjs": {
-    "mtime": 1796953022.1806405,
-    "seen": 1796953123.7351375,
-    "ast_hash": "8815eec2d6b841c33995101d5f5c21bf",
+    "mtime": 1796955620.9976451,
+    "seen": 1796956155.3636389,
+    "ast_hash": "d63a44d1c7392f85faec91f4ce36a24a",
     "semantic_hash": ""
   },
   "e2e/kamera.cjs": {
@@ -11103,12 +11103,6 @@
     "mtime": 1796952123.7556384,
     "seen": 1796952598.2262027,
     "ast_hash": "7ec8fe7c92667906a0010ca2cdf66184",
-    "semantic_hash": ""
-  },
-  "apps/web/src/components/RbLangkah.tsx": {
-    "mtime": 1796952651.1513565,
-    "seen": 1796952817.4132838,
-    "ast_hash": "e238d2c6c496aee6688993d24ae10255",
     "semantic_hash": ""
   },
   "db/migrations/130_resi_pendek.sql": {

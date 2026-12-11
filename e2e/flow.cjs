@@ -174,7 +174,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     { // Form resi: satu form dalam satu kartu, lima bagian berurutan 1 sampai 5
       const bl = await browser.newContext({ viewport: { width: 390, height: 844 }, storageState: await kasir.ctx.storageState() }); const bp = await bl.newPage();
       await bp.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
-      const jd = await bp.locator(".rbsatu > .rbsek h2").allInnerTexts();
+      const jd = (await bp.locator(".rbsatu > .rbsek h2").allTextContents()).map((t) => t.trim());
       ok("BL1 form resi: satu kartu berisi lima bagian berurutan", (await bp.locator("form.rbform").count()) === 1 && jd.length === 5 && jd.every((t, i) => t.trim().startsWith(String(i + 1))), JSON.stringify(jd));
       ok("BL2 semua bagian terlihat sekaligus dan tombol Buat resi ada", (await bp.locator(".rbsatu > .rbsek:visible").count()) === 5 && (await bp.getByRole("button", { name: "Buat resi" }).isVisible()));
       await bl.close();
