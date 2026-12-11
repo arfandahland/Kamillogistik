@@ -8,6 +8,7 @@ import SubmitButton from "@/components/SubmitButton";
 import TombolPanduan from "@/components/TombolPanduan";
 import { keluar } from "../actions";
 import { ubahProfil } from "./actions";
+import { grupPusat } from "@/lib/pusat";
 
 export const metadata: Metadata = { title: "Akun Saya" };
 
@@ -65,6 +66,13 @@ export default async function Akun({ searchParams }: { searchParams: Promise<{ e
               <SubmitButton className="btn green" steps={["Menyimpan profil…"]}>Simpan profil</SubmitButton>
             </form>
           </div>
+
+          {(() => { const pp = grupPusat(me.role); const item = pp.grup.flatMap((g) => g.items).filter((i) => i.href !== "/app/akun"); return item.length ? (
+            <section className="card" aria-labelledby="h-tugas">
+              <h2 className="cardh" id="h-tugas">Panduan singkat peran Anda</h2>
+              <p className="muted small" style={{ marginTop: -4 }}>{pp.sapa}</p>
+              <ul className="rows">{item.map((i) => <li key={i.href}><Link href={i.href}><b>{i.t}</b><small>{i.d}</small></Link></li>)}</ul>
+            </section>) : null; })()}
 
           {absen && <AbsenKartu />}
 
