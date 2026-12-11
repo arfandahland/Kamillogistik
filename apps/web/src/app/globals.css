@@ -2357,7 +2357,7 @@ body:has(.appshell) .mdlx { background: rgba(255, 255, 255, .1); color: var(--in
 table.tkartu { border-collapse: separate; border-spacing: 0; width: 100%; }
 table.tkartu thead th { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--card) 96%, #fff 0%); font-size: 12px; font-weight: 650; text-transform: none; color: var(--muted); }
 body:has(.appshell) table.tkartu thead th { background: #0d4a40; }
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   table.tkartu, table.tkartu tbody, table.tkartu tr, table.tkartu td { display: block; width: 100%; min-width: 0 !important; }
   table.tkartu thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   table.tkartu tr { margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--line); border-top-color: rgba(255, 255, 255, .2); border-radius: 16px; background: var(--glass, var(--card)); }
