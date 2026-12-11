@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MODA_LABEL } from "@kamil/core";
 import PrintButton from "@/components/PrintButton";
+import KopDok from "@/components/KopDok";
 import Icon from "@/components/Icon";
 import { qrSvg } from "@/lib/barcode";
 import { BarDok, QrDok } from "@/components/KodeDok";
@@ -42,6 +43,7 @@ export default async function SuratJalan({ params }: { params: Promise<{ id: str
         <p className="small" style={{ margin: 0 }}>Tunjukkan layar ini ke petugas. Petugas memindai QR untuk membuka manifest.</p>
       </section>
       <article className="docprint">
+        <KopDok />
         {m.sjTujuan && <p style={{ margin: "0 0 8px", fontWeight: 700 }}>Diserahkan ke: {m.sjTujuan === "CURAH" ? "PIC Curah" : "PIC Kontainer"} (gudang pengirim)</p>}
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "start" }}>
           <div>

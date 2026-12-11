@@ -382,6 +382,21 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await p.goto(`${BASE}/app/manifest/${manifestId}/berita-acara`, { waitUntil: "networkidle" });
     const ba = await text(p);
     ok("AJ1 Berita Acara Bongkar memuat kode manifest, hitungan cocok, dan resi", /BERITA ACARA BONGKAR/.test(ba) && /diterima 2 \(cocok\)/.test(ba) && ba.includes(resiNo), ba.slice(0, 200));
+    // Unduh dokumen: gambar (PNG) dan Excel dengan kop + logo Kamil
+    ok("dokumen memuat kop Kamil (logo + nama usaha)", (await p.locator(".docprint .dok-kop img.dok-logo").count()) === 1 && /CV Kamil Logistik Express/.test(await p.locator(".dok-kop").innerText()));
+    {
+      const dp = p.waitForEvent("download", { timeout: 30000 });
+      await p.getByRole("button", { name: /Unduh gambar/ }).click();
+      const d1 = await dp; const f1 = await d1.path();
+      const b1 = require("fs").readFileSync(f1);
+      ok("unduh gambar: berkas PNG sah dan tidak kosong", /\.png$/.test(d1.suggestedFilename()) && b1.slice(1, 4).toString() === "PNG" && b1.length > 8000, `${d1.suggestedFilename()} ${b1.length}`);
+      const dx = p.waitForEvent("download", { timeout: 30000 });
+      await p.getByRole("button", { name: /Unduh Excel/ }).click();
+      const d2 = await dx; const f2 = await d2.path();
+      const b2 = require("fs").readFileSync(f2);
+      const zipTxt = require("child_process").execSync(`unzip -p ${f2} xl/sharedStrings.xml xl/worksheets/sheet1.xml | head -c 200000`).toString();
+      ok("unduh Excel: .xlsx sah memuat kop, kode manifest, dan logo", /\.xlsx$/.test(d2.suggestedFilename()) && b2.slice(0, 2).toString() === "PK" && /Kamil Logistik Express/.test(zipTxt) && /BERITA ACARA/.test(zipTxt) && /media\/image/.test(require("child_process").execSync(`unzip -l ${f2}`).toString()), d2.suggestedFilename());
+    }
     await p.goto(`${BASE}/app/sortir`, { waitUntil: "networkidle" });
     ok("AJ3 papan sortir mengelompokkan resi menurut kabupaten/kota tujuan akhir", /Sortir tujuan akhir/.test(await text(p)) && /Kota Makassar/.test(await text(p)) && (await p.locator("a[href*='/app/resi/']").count()) >= 1);
     await p.goto(`${BASE}/app/resi/${resiId}`, { waitUntil: "networkidle" });

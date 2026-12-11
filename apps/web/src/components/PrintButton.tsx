@@ -1,5 +1,25 @@
 "use client";
+import { useState } from "react";
 import Icon from "./Icon";
-export default function PrintButton({ label = "Cetak" }: { label?: string }) {
-  return <button type="button" className="btn shine" onClick={() => window.print()}><Icon name="print" size={20} /> {label}</button>;
+import { unduhGambar, unduhExcel } from "@/lib/unduhDok";
+
+/** Cetak, serta unduh dokumen sebagai gambar (PNG) dan Excel (.xlsx) lengkap dengan logo dan kop Kamil Logistik. */
+export default function PrintButton({ label = "Cetak", unduh = true }: { label?: string; unduh?: boolean }) {
+  const [sibuk, setSibuk] = useState<"" | "png" | "xlsx">("");
+  const [err, setErr] = useState("");
+  const jalan = async (j: "png" | "xlsx") => {
+    setSibuk(j); setErr("");
+    try { await (j === "png" ? unduhGambar() : unduhExcel()); } catch { setErr("Gagal membuat berkas. Coba lagi."); }
+    setSibuk("");
+  };
+  return (
+    <>
+      <button type="button" className="btn shine" onClick={() => window.print()}><Icon name="print" size={20} /> {label}</button>
+      {unduh && <>
+        <button type="button" className="btn ghost" disabled={!!sibuk} onClick={() => jalan("png")}><Icon name="file" size={20} /> {sibuk === "png" ? "Membuat gambar…" : "Unduh gambar"}</button>
+        <button type="button" className="btn ghost" disabled={!!sibuk} onClick={() => jalan("xlsx")}><Icon name="file" size={20} /> {sibuk === "xlsx" ? "Membuat Excel…" : "Unduh Excel"}</button>
+      </>}
+      {err && <span className="err" role="alert">{err}</span>}
+    </>
+  );
 }

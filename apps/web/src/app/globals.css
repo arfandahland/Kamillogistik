@@ -3059,3 +3059,10 @@ body .rbform .rbaksi .btn, body .rbform .rbaksi button { width: auto; min-width:
   .docprint .dok-resi th:last-child, .docprint .dok-resi td:last-child { width: 9mm; text-align: center; }
   .docprint h1 { font-size: 15pt; }
 }
+
+/* KOP SURAT: logo dan identitas Kamil Logistik di semua dokumen cetak/unduh */
+.dok-kop { display: flex; align-items: center; gap: 12px; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 2px solid #0d5246; }
+.dok-kop .dok-logo { width: 24mm; height: auto; flex: none; object-fit: contain; background: #0b4d42; border-radius: 10px; padding: 4px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.dok-kop-teks { display: flex; flex-direction: column; gap: 1px; font-size: 11px; color: #333; line-height: 1.3; }
+.dok-kop-nama { font-size: 15px; color: #0d5246; letter-spacing: .01em; }
+@media print { .dok-kop .dok-logo { width: 22mm; } .dok-kop-teks { font-size: 8.5pt; } .dok-kop-nama { font-size: 12pt; } }
