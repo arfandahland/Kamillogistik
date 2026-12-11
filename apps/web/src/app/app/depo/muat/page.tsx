@@ -25,12 +25,12 @@ export default async function DepoMuat({ searchParams }: { searchParams: Promise
       <p className="muted" style={{ marginTop: -6 }}>Barang yang sudah ditimbang dan dinyatakan siap kirim oleh gudang. Cocokkan fisiknya saat dimuat ke kontainer; bila ada yang kurang atau berlebih, catat di manifest.</p>
       {q.error && <div className="err" role="alert">{q.error}</div>}
       {(q.data?.manifest ?? []).length > 0 && (
-        <section className="stack" style={{ gap: 6 }} aria-label="Manifest yang sedang disiapkan">
+        <section className="card stack" style={{ gap: 8 }} aria-label="Manifest yang sedang disiapkan">
           <h2 style={{ margin: 0 }}>Manifest yang sedang disiapkan</h2>
           <Daftar p={sp.hm} param="hm" path="/app/depo/muat" params={{ hal: sp.hal }} tag="ul" kelas="crows" satuan="manifest" ukuran={5} tanpaSaring items={q.data!.manifest.map((m) => <li key={m.id} className="crow"><Link href={`/app/manifest/${m.id}`} className="rowlink"><b>{m.code}</b> <span className="muted">→ {m.tujuan} · {m.resi} resi{m.kontainer ? ` · ${m.kontainer}` : ""}{m.segel ? ` · segel ${m.segel}` : ""}</span>{m.selisihTerbuka > 0 && <span className="pill wait" style={{ marginLeft: 6 }}>{m.selisihTerbuka} selisih</span>}</Link></li>)} />
         </section>)}
       {siap.length > 0 && (
-        <section className="stack" style={{ gap: 6 }} aria-label="Barang siap muat">
+        <section className="card stack" style={{ gap: 8 }} aria-label="Barang siap muat">
           <h2 style={{ margin: 0 }}>Siap dimuat <span className="muted">· {siap.length} resi · {Object.keys(per).length} tujuan</span></h2>
           <Daftar p={sp.hal} path="/app/depo/muat" params={{ hm: sp.hm }} tag="ul" kelas="crows" satuan="resi" ukuran={12} items={siap.map((r) => <li key={r.id} className="crow"><Link href={`/app/resi/${r.id}`} className="rowlink"><b>{r.resiNo}</b> <span className="pill go">{r.tujuan}</span> <span className="muted">{r.pengirim} → {r.penerima} · {r.koli} koli · {Number(r.kg)} kg{r.manifest ? ` · di ${r.manifest}` : " · belum masuk manifest"}</span></Link></li>)} />
         </section>)}
