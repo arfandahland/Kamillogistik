@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PrintButton from "@/components/PrintButton";
+import KopDok from "@/components/KopDok";
 import BackLink from "@/components/BackLink";
 import MvPesan from "@/components/MvPesan";
 import { requireRole } from "@/lib/auth";
@@ -24,6 +25,7 @@ export default async function TandaTerima({ params, searchParams }: { params: Pr
       <MvPesan ok={sp.ok} />
       <div className="noprint resiact"><PrintButton label="Cetak tanda terima" /></div>
       <article className="docprint">
+        <KopDok />
         <h1>{terima ? "TANDA TERIMA SURAT JALAN BALIK" : "TANDA SERAH TERIMA SURAT JALAN KE FINANCE"}</h1>
         <b style={{ fontFamily: "ui-monospace, Menlo, monospace", wordBreak: "break-all" }}>{t.number}</b>
         <div style={{ marginTop: 6, fontSize: 13 }}>Kamil Logistik Express · Divisi MV</div>

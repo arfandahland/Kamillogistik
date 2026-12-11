@@ -90,7 +90,7 @@ export default async function LaporanPemilik({ searchParams }: { searchParams: P
         <p className="muted" style={{ marginTop: -4 }}>Sesuai periode di atas. Setiap unduhan tercatat di catatan aktivitas.</p>
         <div className="stack">{EKSPOR.map((e) => <a key={e.jenis} className="btn ghost" href={`/app/ekspor/${e.jenis}${qs}`} style={{ justifyContent: "space-between" }}><span>{e.label}<small style={{ display: "block", fontWeight: 500, opacity: .75 }}>{e.ket}</small></span><span aria-hidden="true">⬇</span></a>)}</div>
       </section>
-      <p><PrintButton /></p>
+      <p><PrintButton unduh={false} /></p>
     </main>
   );
 }

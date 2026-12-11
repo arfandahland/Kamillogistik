@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MODA_LABEL } from "@kamil/core";
 import PrintButton from "@/components/PrintButton";
+import KopDok from "@/components/KopDok";
 import Icon from "@/components/Icon";
 import { tanggalWaktu } from "@/lib/brand";
 import { staffRpc } from "@/lib/supabase/server";
@@ -26,6 +27,7 @@ export default async function BeritaAcara({ params }: { params: Promise<{ id: st
       <BackLink href={`/app/manifest/${id}`} ke="manifest" />
       <div className="noprint resiact"><PrintButton label="Cetak berita acara" /></div>
       <article className="docprint">
+        <KopDok />
         <h1>BERITA ACARA BONGKAR · {MODA_LABEL[b.mode].toUpperCase()}</h1>
         <b style={{ fontFamily: "ui-monospace, Menlo, monospace", wordBreak: "break-all" }}>{b.code}</b>
         <div style={{ margin: "6px 0", fontSize: 13 }}>Kamil Logistik Express</div>

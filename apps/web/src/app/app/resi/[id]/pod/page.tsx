@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MODA_LABEL } from "@kamil/core";
 import PrintButton from "@/components/PrintButton";
+import KopDok from "@/components/KopDok";
 import BackLink from "@/components/BackLink";
 import { BarDok, QrDok } from "@/components/KodeDok";
 import { tanggalWaktu, rupiah } from "@/lib/brand";
@@ -38,6 +39,7 @@ export default async function PodCetak({ params }: { params: Promise<{ id: strin
       {!lengkap && <div className="err" role="alert">Pilihan packing kayu dan asuransi belum tercatat di resi ini. Lengkapi dulu di halaman detail resi, supaya POD memuat pilihan pelanggan.</div>}
       <div className="noprint resiact"><PrintButton label="Cetak POD" /></div>
       <article className="docprint podcetak">
+        <KopDok />
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "start" }}>
           <div>
             <h1>PROOF OF DELIVERY · SURAT SERAH TERIMA BARANG</h1>

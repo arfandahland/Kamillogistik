@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MANIFEST_STATUS_LABEL, MODA_LABEL } from "@kamil/core";
 import PrintButton from "@/components/PrintButton";
+import KopDok from "@/components/KopDok";
 import Icon from "@/components/Icon";
 import { BarDok, QrDok } from "@/components/KodeDok";
 import { tanggalWaktu } from "@/lib/brand";
@@ -26,6 +27,7 @@ export default async function CetakManifest({ params }: { params: Promise<{ id: 
       <BackLink href={`/app/manifest/${id}`} ke="manifest" />
       <div className="noprint resiact"><PrintButton label="Cetak manifest" /></div>
       <article className="docprint">
+        <KopDok />
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "start" }}>
           <div>
             <h1>MANIFEST MUATAN · {MODA_LABEL[m.mode].toUpperCase()}</h1>
