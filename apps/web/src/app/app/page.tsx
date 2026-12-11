@@ -8,7 +8,7 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import Pager from "@/components/Pager";
 import { halamanDari } from "@/lib/halaman";
-import DriverTugas, { type DriverTugasData } from "@/components/DriverTugas";
+import DriverTugas, { type DriverTugasData, type ManifestSaya } from "@/components/DriverTugas";
 import type { Tugas } from "@/components/TugasKartu";
 import StaffHome, { TABS, type Pending, type Row } from "@/components/StaffHome";
 import { staffRpc, getMe, getPending } from "@/lib/supabase/server";
@@ -41,8 +41,8 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
     return <><KendalaBadge n={Number(kn.data ?? 0)} /><OwnerDashboard initial={o.data} initialError={o.error} sisip={ins.data ? <OwnerInsights d={ins.data} /> : null} /></>;
   }
   if (who?.role === "DRIVER") {
-    const [t, p] = await Promise.all([staffRpc<DriverTugasData>("driver_tugas"), staffRpc<Tugas[]>("staff_my_pickups")]);
-    return <>{t.data ? <DriverTugas d={t.data} pesanan={p.data ?? []} galat={sp.e ?? t.error ?? p.error} ok={sp.ok} tab={["jemput", "gudang", "antar"].includes(sp.t ?? "") ? sp.t : "jemput"} hal={sp.hal} /> : <main className="wrap"><div className="err" role="alert">{t.error ?? "Tugas belum tersedia."}</div></main>}</>;
+    const [t, p, mf] = await Promise.all([staffRpc<DriverTugasData>("driver_tugas"), staffRpc<Tugas[]>("staff_my_pickups"), staffRpc<ManifestSaya[]>("driver_manifest_saya")]);
+    return <>{t.data ? <DriverTugas d={t.data} pesanan={p.data ?? []} manifest={mf.data ?? []} galat={sp.e ?? t.error ?? p.error} ok={sp.ok} tab={["jemput", "gudang", "antar"].includes(sp.t ?? "") ? sp.t : "jemput"} hal={sp.hal} /> : <main className="wrap"><div className="err" role="alert">{t.error ?? "Tugas belum tersedia."}</div></main>}</>;
   }
   const peran = who?.role;
   const arahSel = ["MASUK", "DI_SINI", "KELUAR", "SELESAI"].includes(sp.a ?? "") ? (sp.a as string) : "";
