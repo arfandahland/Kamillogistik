@@ -185,7 +185,8 @@ export type KacabData = {
   tren: { tgl: string; resi: number }[]; petugas: { nama: string; peran: string; resi: number }[];
 };
 export type KacabHadir = { wajib: number; hadir: number; belum: number; belumLewatJam: number; menungguTinjau: number; daftarBelum: { nama: string; posisi?: string; position?: string }[] };
-export function KacabDash({ d, h }: { d: KacabData; h: KacabHadir | null }) {
+export type KacabTim = { nama: string; role: string; hariIni: number; minggu: number };
+export function KacabDash({ d, h, tim = [] }: { d: KacabData; h: KacabHadir | null; tim?: KacabTim[] }) {
   return (
     <section className="hub stack wrap" aria-label="Dashboard kepala cabang">
       <h1 className="sr-only">Dashboard kepala cabang {d.cabang}</h1>
@@ -209,6 +210,7 @@ export function KacabDash({ d, h }: { d: KacabData; h: KacabHadir | null }) {
         <Kartu ikon="cash" judul="Tagihan cabang" lipat><dl className="infogrid tiga"><div><dt>Diterbitkan</dt><dd>{rupiah(d.tagihan.diterbitkan)}</dd></div><div><dt>Belum lunas</dt><dd>{rupiah(d.tagihan.belumLunas)}</dd></div></dl></Kartu>
         <Kartu ikon="lock" judul="Kas cabang" lipat flag={d.kas.selisihJumlah > 0}><dl className="infogrid tiga"><div><dt>Tutup kas hari ini</dt><dd>{d.kas.tutupHariIni}x</dd></div><div><dt>Selisih kas</dt><dd>{rupiah(d.kas.selisih)}</dd></div></dl>
           {d.kas.selisihJumlah > 0 && <p className="hint" style={{ margin: 0 }}>{d.kas.selisihJumlah} penutupan kas ada selisih.</p>}</Kartu>
+        <Kartu ikon="users" judul="Kinerja tim cabang" lipat>{tim.length === 0 ? <Kosong t="Belum ada petugas lain di cabang ini." /> : <Potong tag="ul" kelas="rows tim" batas={6} items={tim.map((t) => <li key={t.nama + t.role}><span><b>{t.nama}</b><small>{PERAN[t.role] ?? t.role}</small></span><span className="num"><b>{t.hariIni}</b><small>hari ini</small></span><span className="num"><b>{t.minggu}</b><small>7 hari</small></span></li>)} />}</Kartu>
         <Kartu ikon="users" judul="Resi dibuat per petugas" lipat>{d.petugas.length === 0 ? <Kosong t="Belum ada resi pada periode ini." /> : <HBars items={d.petugas.map((x) => ({ label: x.nama, value: x.resi }))} satuan="resi" empty="Belum ada data." />}</Kartu>
       </div>
     </section>
