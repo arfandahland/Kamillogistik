@@ -3021,3 +3021,28 @@ body .rbform .rbaksi .btn, body .rbform .rbaksi button { width: auto; min-width:
 .chips.kapsul { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
 .chips.kapsul::-webkit-scrollbar { display: none; }
 .chips.kapsul .chip { white-space: nowrap; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+
+/* ===== DOKUMEN CETAK / PDF (manifest, surat jalan, BA, POD): satu gaya, ukuran kode tetap ===== */
+.dok-qr { width: 26mm; height: 26mm; background: #fff; flex: none; }
+.dok-bar { width: 100%; max-width: 120mm; height: 13mm; background: #fff; margin: 6px 0; }
+.docprint { font-family: Arial, Helvetica, sans-serif; line-height: 1.35; }
+.docprint h1 { margin: 0 0 4px; letter-spacing: .02em; }
+.docprint table { page-break-inside: auto; }
+.docprint thead { display: table-header-group; }
+.docprint tr, .docprint .sign, .docprint .dok-qr, .docprint .dok-bar { break-inside: avoid; page-break-inside: avoid; }
+.docprint .dok-resi th { background: #e9edf0; font-size: 12px; }
+.docprint .dok-resi td.sub { padding-left: 18px; font-size: 11.5px; border-top: 1px dotted #888; }
+.docprint .dok-resi tr.hd td { background: #f3f5f7; font-weight: 700; border-top: 1.5px solid #333; }
+.docprint .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.docprint .mono { font-family: ui-monospace, Menlo, Consolas, monospace; word-break: break-all; }
+@media print {
+  @page { size: A4; margin: 12mm; }
+  html, body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Dokumen mengalir normal agar daftar panjang terbagi rapi per halaman (tanpa posisi absolut dan tanpa ruang kosong) */
+  body:has(.docprint) * { visibility: visible !important; }
+  body:has(.docprint) .topbar, body:has(.docprint) .tabbar, body:has(.docprint) .sidebar, body:has(.docprint) .shead, body:has(.docprint) .dtop, body:has(.docprint) .pwabar, body:has(.docprint) .wa-fab, body:has(.docprint) .noprint, body:has(.docprint) .chatfab, body:has(.docprint) .backlink, body:has(.docprint) .dial { display: none !important; }
+  body:has(.docprint) .appshell { display: block !important; }
+  body:has(.docprint) .has-tabbar, body:has(.docprint) main, body:has(.docprint) .wrap, body:has(.docprint) .section { padding: 0 !important; margin: 0 !important; max-width: none !important; width: auto !important; }
+  body:has(.docprint) .docprint { position: static !important; border: 0; padding: 0; width: 100%; font-size: 11.5pt; }
+  .docprint table { font-size: 10.5pt; }
+}

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { MANIFEST_STATUS_LABEL, MODA_LABEL } from "@kamil/core";
 import PrintButton from "@/components/PrintButton";
 import Icon from "@/components/Icon";
-import { barcodeSvg, qrSvg } from "@/lib/barcode";
+import { BarDok, QrDok } from "@/components/KodeDok";
 import { tanggalWaktu } from "@/lib/brand";
 import { staffRpc } from "@/lib/supabase/server";
 import BackLink from "@/components/BackLink";
@@ -32,18 +32,23 @@ export default async function CetakManifest({ params }: { params: Promise<{ id: 
             <b style={{ fontFamily: "ui-monospace, Menlo, monospace", wordBreak: "break-all" }}>{m.code}</b>
             <div style={{ marginTop: 6, fontSize: 13 }}>Kamil Logistik Express · {MANIFEST_STATUS_LABEL[m.status]}</div>
           </div>
-          <div style={{ width: 90 }} dangerouslySetInnerHTML={{ __html: qrSvg(m.code) }} />
+          <QrDok kode={m.code} />
         </div>
-        <div style={{ margin: "8px 0" }} dangerouslySetInnerHTML={{ __html: barcodeSvg(m.code).replace("<svg ", '<svg style="width:100%;height:48px" preserveAspectRatio="none" ') }} />
+        <BarDok kode={m.code} />
         <table><tbody>
           <tr><th>Asal</th><td>{m.origin.name} ({m.origin.city})</td><th>Tujuan</th><td>{m.dest.name} ({m.dest.city})</td></tr>
           <tr><th>Kontainer / AWB</th><td>{m.container ?? "-"}</td><th>{m.mode === "UDARA" ? "Penerbangan" : m.mode === "DARAT" ? "Truk" : "Kapal"}</th><td>{m.carrier ?? "-"}</td></tr>
           <tr><th>Nomor segel</th><td>{m.seal ?? "-"}</td><th>Berangkat / tiba</th><td>{m.departureAt ? tanggalWaktu(m.departureAt) : "-"} / {m.eta ? tanggalWaktu(m.eta) : "-"}</td></tr>
         </tbody></table>
-        <table><thead><tr><th>No</th><th>Kode resi</th><th>Penerima</th><th>Barang</th><th>Berat</th><th>Kubikasi</th><th>✓</th></tr></thead>
-          <tbody>{m.shipments.map((s, i) => (
-            <tr key={s.id}><td>{i + 1}</td><td style={{ fontFamily: "ui-monospace, Menlo, monospace", fontSize: 11.5, wordBreak: "break-all" }}>{s.resiNo}</td><td>{s.receiver}</td><td>{s.items.length}</td><td>{s.basis === "M3" ? "-" : `${Number(s.items.reduce((a, it) => a + Number(it.kg ?? 0), 0)).toLocaleString("id-ID")} kg`}</td><td>{Number(s.items.reduce((a, it) => a + Number(it.cbm ?? 0), 0)).toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³</td><td>☐</td></tr>))}
-            <tr><th colSpan={3}>Total</th><th>{m.totals.items}</th><th>{Number(m.totals.kg).toLocaleString("id-ID")} kg</th><th>{Number(m.totals.cbm ?? 0).toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³</th><th /></tr></tbody></table>
+        <table className="dok-resi"><thead><tr><th>No</th><th>Kode resi / kode barang</th><th>Penerima</th><th className="num">Koli</th><th className="num">Berat</th><th className="num">Kubikasi</th><th>Cek</th></tr></thead>
+          <tbody>{m.shipments.map((s, i) => {
+            const kg = s.items.reduce((a, it) => a + Number(it.kg ?? 0), 0), cbm = s.items.reduce((a, it) => a + Number(it.cbm ?? 0), 0);
+            return [
+              <tr key={s.id} className="hd"><td>{i + 1}</td><td className="mono">{s.resiNo}</td><td>{s.receiver}</td><td className="num">{s.items.length}</td><td className="num">{s.basis === "M3" ? "-" : `${kg.toLocaleString("id-ID")} kg`}</td><td className="num">{cbm.toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³</td><td>☐</td></tr>,
+              ...s.items.map((it, j) => <tr key={`${s.id}-${j}`}><td className="sub" /><td className="sub mono" colSpan={2}>{it.barcode}</td><td className="sub num">1</td><td className="sub num">{s.basis === "M3" || it.kg == null ? "-" : `${Number(it.kg).toLocaleString("id-ID")} kg`}</td><td className="sub num">{Number(it.cbm ?? 0).toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³</td><td className="sub">☐</td></tr>),
+            ];
+          })}
+            <tr><th colSpan={3}>Total ({m.totals.resi} resi)</th><th className="num">{m.totals.items}</th><th className="num">{Number(m.totals.kg).toLocaleString("id-ID")} kg</th><th className="num">{Number(m.totals.cbm ?? 0).toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³</th><th /></tr></tbody></table>
         <div className="sign"><div>Gudang asal<br /><small>nama dan tanda tangan</small></div><div>Sopir / pengangkut<br /><small>nama dan tanda tangan</small></div><div>Gudang tujuan<br /><small>nama dan tanda tangan</small></div></div>
         <p style={{ fontSize: 11, marginTop: 10 }}>Dicetak dari aplikasi Kamil Logistik. Pindai QR di atas untuk membuka manifest ini.</p>
       </article>

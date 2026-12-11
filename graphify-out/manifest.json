@@ -330,9 +330,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/page.tsx": {
-    "mtime": 1796978052.7413542,
-    "seen": 1796978128.788814,
-    "ast_hash": "06a54f1c4d045e7f922fcbbff2b798e1",
+    "mtime": 1796982138.0321844,
+    "seen": 1796982226.2254715,
+    "ast_hash": "b7c077125fd23412c05b8f805ca455ce",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/pengaturan/page.tsx": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/StaffShell.tsx": {
-    "mtime": 1796971847.4925787,
-    "seen": 1796971879.28373,
-    "ast_hash": "f123bae7ced3bbb859f65354b793be4a",
+    "mtime": 1796982119.7109604,
+    "seen": 1796982226.2318904,
+    "ast_hash": "39f48e2c9843d7bbae7ff08ffac1bf51",
     "semantic_hash": ""
   },
   "apps/web/src/components/SubmitButton.tsx": {
@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1796979494.6269474,
-    "seen": 1796979643.819755,
-    "ast_hash": "60bb624b18910bbf70c0c34caa02b649",
+    "mtime": 1796982119.5873213,
+    "seen": 1796982226.2414396,
+    "ast_hash": "00c9b0b4c65c739e58adf418c7d1721c",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1796979494.6293766,
-    "seen": 1796979643.8203423,
-    "ast_hash": "1d9d3db1a036494e3c1bc4dd75447d54",
+    "mtime": 1796982119.5903804,
+    "seen": 1796982226.2421527,
+    "ast_hash": "e23ba2237e95dbc80c8788cf63e93418",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
@@ -1908,9 +1908,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/PeranDashboard.tsx": {
-    "mtime": 1796973879.0955017,
-    "seen": 1796973919.7199435,
-    "ast_hash": "46f7807c41404f891ee245c886af5cb3",
+    "mtime": 1796982148.117595,
+    "seen": 1796982226.2310064,
+    "ast_hash": "06ddabe12eef98fc79c5a6b9c1e8f1f4",
     "semantic_hash": ""
   },
   "apps/web/src/components/TargetForm.tsx": {
@@ -9624,9 +9624,9 @@
     "semantic_hash": ""
   },
   "db/test/tiba_vendor.sql": {
-    "mtime": 1796715416.0624933,
-    "seen": 1796876597.3373904,
-    "ast_hash": "",
+    "mtime": 1796980403.9593303,
+    "seen": 1796982226.2416477,
+    "ast_hash": "03494f0d7cafe3deba165bd098c32fa8",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/cod/actions.ts": {
@@ -9864,15 +9864,15 @@
     "semantic_hash": ""
   },
   "docs/KEPUTUSAN-DAN-UTANG.md": {
-    "mtime": 1796979255.8647628,
-    "seen": 1796979260.6704886,
-    "ast_hash": "968af6a18b913c80a51bf017f983bafd",
+    "mtime": 1796982219.6911736,
+    "seen": 1796982226.2451625,
+    "ast_hash": "16789b3478a8fe75f9b215238adc5701",
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
-    "mtime": 1796979248.2781954,
-    "seen": 1796979260.6704936,
-    "ast_hash": "c99a3d27784425407bddd1a795c5aa1c",
+    "mtime": 1796982219.7837796,
+    "seen": 1796982226.245243,
+    "ast_hash": "661863bcd170e301d729bc7f3dca1e61",
     "semantic_hash": ""
   },
   "docs/PETA-ARSITEKTUR.md": {
@@ -9984,9 +9984,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/depo/masuk/page.tsx": {
-    "mtime": 1796884671.0465064,
-    "seen": 1796884719.9123294,
-    "ast_hash": "6b390df0d7b4c40fb627b50ab6ae465d",
+    "mtime": 1796982157.5367255,
+    "seen": 1796982226.2214549,
+    "ast_hash": "f4e1c47ba879493de16abc4018b865c5",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/depo/muat/page.tsx": {
@@ -10272,9 +10272,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/DriverTugas.tsx": {
-    "mtime": 1796978052.7410486,
-    "seen": 1796978128.7909033,
-    "ast_hash": "a5cce6a5ebfd0fc2d65151587d6e5d21",
+    "mtime": 1796982123.1669378,
+    "seen": 1796982226.228748,
+    "ast_hash": "a6ab3fcab34ef74b989cb29cbd1133da",
     "semantic_hash": ""
   },
   "db/migrations/111_jadwal_kapal_pod.sql": {
@@ -11139,6 +11139,12 @@
     "mtime": 1796979494.6252315,
     "seen": 1796980440.8115418,
     "ast_hash": "565883b37b564c5c0acfb514b54c1bee",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/app/riwayat/page.tsx": {
+    "mtime": 1796982119.5959895,
+    "seen": 1796982226.226205,
+    "ast_hash": "caa2dcd53af25dea99e3f6c6fcfe6f97",
     "semantic_hash": ""
   },
   "package-lock.json": {
