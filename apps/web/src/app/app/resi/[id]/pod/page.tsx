@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { MODA_LABEL } from "@kamil/core";
 import PrintButton from "@/components/PrintButton";
 import BackLink from "@/components/BackLink";
-import { barcodeSvg, qrSvg } from "@/lib/barcode";
+import { BarDok, QrDok } from "@/components/KodeDok";
 import { tanggalWaktu, rupiah } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import { BATAS_GANTI_RUGI_TANPA_ASURANSI, ketentuanVer, LABEL_PACKING } from "@/lib/ketentuan";
@@ -44,9 +44,9 @@ export default async function PodCetak({ params }: { params: Promise<{ id: strin
             <b style={{ fontFamily: "ui-monospace, Menlo, monospace", wordBreak: "break-all" }}>{d.resiNo}</b>
             <div style={{ marginTop: 4, fontSize: 13 }}>Kamil Logistik Express · {MODA_LABEL[d.mode]} · dibuat {tanggalWaktu(d.dibuat)}</div>
           </div>
-          <div style={{ width: 84 }} dangerouslySetInnerHTML={{ __html: qrSvg(d.resiNo) }} />
+          <QrDok kode={d.resiNo} />
         </div>
-        <div style={{ margin: "6px 0" }} dangerouslySetInnerHTML={{ __html: barcodeSvg(d.resiNo).replace("<svg ", '<svg style="width:100%;height:40px" preserveAspectRatio="none" ') }} />
+        <BarDok kode={d.resiNo} />
 
         <table><tbody>
           <tr><th>Asal</th><td>{d.asal.nama} ({d.asal.kota})</td><th>Tujuan</th><td>{d.tujuan.nama} ({d.tujuan.kota})</td></tr>

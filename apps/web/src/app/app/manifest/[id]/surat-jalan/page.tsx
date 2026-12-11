@@ -5,7 +5,8 @@ import Link from "next/link";
 import { MODA_LABEL } from "@kamil/core";
 import PrintButton from "@/components/PrintButton";
 import Icon from "@/components/Icon";
-import { barcodeSvg, qrSvg } from "@/lib/barcode";
+import { qrSvg } from "@/lib/barcode";
+import { BarDok, QrDok } from "@/components/KodeDok";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { staffRpc } from "@/lib/supabase/server";
 import BackLink from "@/components/BackLink";
@@ -48,9 +49,9 @@ export default async function SuratJalan({ params }: { params: Promise<{ id: str
             <b style={{ fontFamily: "ui-monospace, Menlo, monospace", wordBreak: "break-all" }}>{m.code}</b>
             <div style={{ marginTop: 6, fontSize: 13 }}>Kamil Logistik Express</div>
           </div>
-          <div style={{ width: 90 }} dangerouslySetInnerHTML={{ __html: qrSvg(m.code) }} />
+          <QrDok kode={m.code} />
         </div>
-        <div style={{ margin: "8px 0" }} dangerouslySetInnerHTML={{ __html: barcodeSvg(m.code).replace("<svg ", '<svg style="width:100%;height:48px" preserveAspectRatio="none" ') }} />
+        <BarDok kode={m.code} />
         <table><tbody>
           <tr><th>Asal</th><td>{m.origin.name} ({m.origin.city})</td><th>Tujuan</th><td>{m.dest.name} ({m.dest.city})</td></tr>
           <tr><th>{alat}</th><td>{m.carrier ?? "-"}</td><th>Nomor voyage</th><td>{m.voyage ?? "-"}</td></tr>
