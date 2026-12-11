@@ -41,7 +41,7 @@ export default async function SuratJalan({ params }: { params: Promise<{ id: str
         <div className="small">Perkiraan tiba {m.eta ? tanggalWaktu(m.eta) : "-"}</div>
         <p className="small" style={{ margin: 0 }}>Tunjukkan layar ini ke petugas. Petugas memindai QR untuk membuka manifest.</p>
       </section>
-      <article className="docprint">
+      <article className="docprint lanskap">
         {m.sjTujuan && <p style={{ margin: "0 0 8px", fontWeight: 700 }}>Diserahkan ke: {m.sjTujuan === "CURAH" ? "PIC Curah" : "PIC Kontainer"} (gudang pengirim)</p>}
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "start" }}>
           <div>

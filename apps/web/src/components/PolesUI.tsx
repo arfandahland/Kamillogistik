@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
  * Hanya menambah class dan atribut data-label; tidak ada teks atau elemen yang dihapus.
  */
 const ANGKA = /^(?:Rp\.?\s?)?-?[\d][\d.,:\s/-]*(?:\s?(?:kg|m3|m³|koli|pcs|unit|%|hari|jam))?$/i;
-const LEWATI = ".printonly, .inv-lines, .contoh, .dtable, [data-noresp]";
+const LEWATI = ".printonly, .inv-lines, .contoh, .dtable, .docprint, [data-noresp]";
 
 function rapikan(akar: ParentNode) {
   akar.querySelectorAll<HTMLTableElement>("main table, .tkartu-akar table").forEach((t) => {
