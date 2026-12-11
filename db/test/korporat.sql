@@ -155,8 +155,10 @@ RESET ROLE;
 DO $$ BEGIN ASSERT (SELECT billing_rule = 'SEBELUM_DOORING' AND due_date IS NULL FROM invoices WHERE shipment_id = current_setting('t.rfin')::uuid), 'invoice Finance retail tanpa jatuh tempo'; END $$;
 -- gerbang dooring: belum lunas ditolak, setelah lunas boleh diantar, COD dikecualikan
 SELECT t.as_user('00000000-0000-0000-0000-000000000001');
-SELECT t.fails($$select public.advance_shipment(current_setting('t.rfin')::uuid, 'OUT_FOR_DELIVERY')$$, 'terkunci');
+-- Migrasi 135: belum lunas hanya diberi tanda; pengantaran tidak dikunci.
+DO $$ BEGIN ASSERT public.advance_shipment(current_setting('t.rfin')::uuid, 'OUT_FOR_DELIVERY')->>'status' = 'OUT_FOR_DELIVERY', 'belum lunas tidak mengunci pengantaran'; END $$;
 RESET ROLE;
+UPDATE public.shipments SET status = 'AT_DEST_HUB' WHERE id = current_setting('t.rfin')::uuid;
 SELECT set_config('t.ifin', (SELECT id::text FROM public.invoices WHERE shipment_id = current_setting('t.rfin')::uuid), false);
 SELECT t.as_user(current_setting('t.finp')::uuid);
 DO $$ BEGIN PERFORM public.record_payment(current_setting('t.ifin')::uuid, 'TRANSFER', 120000, 'TRF-1'); END $$;

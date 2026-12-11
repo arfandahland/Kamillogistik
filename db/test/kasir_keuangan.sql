@@ -78,7 +78,11 @@ SELECT t.fails($$select public.invoice_detail(current_setting('t.inv1')::uuid)$$
 RESET ROLE;
 UPDATE public.shipments SET status = 'AT_DEST_HUB' WHERE id IN (current_setting('t.r1')::uuid, current_setting('t.rcod')::uuid);
 SELECT t.as_user('00000000-0000-0000-0000-000000000001');
-SELECT t.fails($$select public.advance_shipment(current_setting('t.r1')::uuid, 'OUT_FOR_DELIVERY')$$, 'terkunci');
+-- Migrasi 135: belum lunas hanya diberi tanda, tidak lagi mengunci pengantaran.
+DO $$ BEGIN ASSERT public.advance_shipment(current_setting('t.r1')::uuid, 'OUT_FOR_DELIVERY')->>'status' = 'OUT_FOR_DELIVERY', 'belum lunas tidak mengunci pengantaran'; END $$;
+RESET ROLE;
+UPDATE public.shipments SET status = 'AT_DEST_HUB' WHERE id = current_setting('t.r1')::uuid;
+SELECT t.as_user('00000000-0000-0000-0000-000000000001');
 DO $$ BEGIN ASSERT public.advance_shipment(current_setting('t.rcod')::uuid, 'OUT_FOR_DELIVERY')->>'status' = 'OUT_FOR_DELIVERY', 'COD dikecualikan dari gerbang bayar'; END $$;
 -- Admin Keuangan cabang lain tidak boleh; cabang tujuan boleh
 SELECT t.as_user(current_setting('t.fs')::uuid);

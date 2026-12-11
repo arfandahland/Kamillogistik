@@ -180,7 +180,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
             {bayar.gerbang && (
               <div className="row" style={{ gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                 <span className={`pill ${bayar.sudahBayar ? "ok" : "bad"}`}>{bayar.sudahBayar ? "Sudah bayar" : "Belum bayar"}</span>
-                <span className="muted small">{bayar.sudahBayar ? "Barang boleh diserahkan ke penerima." : "Barang terkunci: belum boleh diantar ke penerima sampai Admin Keuangan cabang tujuan menandai Sudah Bayar."}</span>
+                <span className="muted small">{bayar.sudahBayar ? "Pembayaran sudah dikonfirmasi." : "Belum lunas: tetap boleh diantar, tagih pembayarannya (Admin Keuangan cabang tujuan menandai Sudah Bayar bila sudah diterima)."}</span>
               </div>
             )}
             {bayar.konfirmasi && <p className="muted small" style={{ margin: 0 }}>Dikonfirmasi {bayar.konfirmasi.oleh ?? "Admin Keuangan"} · {METODE_BAYAR[bayar.konfirmasi.metode] ?? bayar.konfirmasi.metode}{bayar.konfirmasi.jumlah ? ` ${rupiah(bayar.konfirmasi.jumlah)}` : ""} · {tanggalWaktu(bayar.konfirmasi.at)}{bayar.konfirmasi.catatan ? ` · ${bayar.konfirmasi.catatan}` : ""}</p>}
