@@ -3111,3 +3111,6 @@ body:has(.appshell) :where(main, .appmain) :where(svg, img, canvas, .ico, .btn, 
 .crow .ck { flex: 1 1 200px; min-width: 0; display: grid; gap: 2px; } .crow .ck b { font-family: var(--mono, ui-monospace, monospace); overflow-wrap: anywhere; } .crow .ck small { color: var(--muted); overflow-wrap: anywhere; }
 .crow .cm { flex: 0 1 auto; min-width: 0; display: grid; gap: 2px; text-align: right; } .crow .cm small { color: var(--muted); }
 @media (max-width: 600px) { .crow .cm { text-align: left; flex: 1 1 100%; } }
+.arus-atas { flex-wrap: wrap; } .arus-atas .arus-tag { white-space: normal; }
+.hubcard > header, .hubgrid article.card > header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; overflow-wrap: anywhere; }
+.rk-isi .rows li { flex-wrap: wrap; } .rk-isi .rows li .num { flex: none; max-width: 100%; overflow-wrap: anywhere; }

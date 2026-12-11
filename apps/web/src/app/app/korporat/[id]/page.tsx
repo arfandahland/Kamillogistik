@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import PrintButton from "@/components/PrintButton";
+import KopDok from "@/components/KopDok";
 import SubmitButton from "@/components/SubmitButton";
 import { requireOwner } from "@/lib/auth";
 import { rupiah, tanggal } from "@/lib/brand";
@@ -36,6 +37,7 @@ export default async function KorporatDetail({ params, searchParams }: { params:
       <div className="noprint"><Link href="/app/korporat" className="btn ghost"><Icon name="back" size={20} /> Semua pelanggan korporat</Link></div>
 
       <section className="card docprint-card">
+        <KopDok />
         <h1 style={{ marginBottom: 2 }}>{c.name}</h1>
         <p className="muted" style={{ margin: 0 }}>{[c.contact, c.phone, c.email].filter(Boolean).join(" · ") || "Kontak belum diisi"}</p>
         <div className="kcards" style={{ marginTop: 14 }}>

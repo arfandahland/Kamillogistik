@@ -14,13 +14,13 @@ describe("dua cara barang masuk", () => {
     expect(s).not.toContain("PICKED_UP");
   });
   it("tombol langkah: gudang menerima barang antaran pelanggan, kurir tidak punya tugas", () => {
-    expect(nextAction("WAREHOUSE", "CREATED", "DROPOFF")).toMatchObject({ kind: "advance", to: "AT_ORIGIN_HUB" });
+    expect(nextAction("HUB_MANAGER", "CREATED", "DROPOFF")).toMatchObject({ kind: "advance", to: "AT_ORIGIN_HUB" });
     expect(nextAction("DRIVER", "CREATED", "DROPOFF")).toBeNull();
     expect(nextAction("DRIVER", "CREATED", "PICKUP")).toMatchObject({ to: "PICKED_UP" });
   });
   it("validasi: barang antaran sendiri tidak boleh dicatat 'dijemput'", () => {
     expect(validateTransition("CREATED", "PICKED_UP", "DRIVER", { masuk: "DROPOFF" }).ok).toBe(false);
-    expect(validateTransition("CREATED", "AT_ORIGIN_HUB", "WAREHOUSE", { masuk: "DROPOFF" }).ok).toBe(true);
+    expect(validateTransition("CREATED", "AT_ORIGIN_HUB", "HUB_MANAGER", { masuk: "DROPOFF" }).ok).toBe(true);
   });
 });
 
