@@ -8742,9 +8742,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/StatRow.tsx": {
-    "mtime": 1796971087.0415435,
-    "seen": 1796971253.012086,
-    "ast_hash": "797a3f719447a713f0cae93dcadeec6e",
+    "mtime": 1796975842.2404683,
+    "seen": 1796975853.6274054,
+    "ast_hash": "ea25756be07bac163f459efd3353ccf4",
     "semantic_hash": ""
   },
   "apps/web/src/components/BackLink.tsx": {

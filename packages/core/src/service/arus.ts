@@ -49,8 +49,8 @@ export function aksiBerikut(status: AnyStatus, masuk: "PICKUP" | "DROPOFF" = "PI
     case "PICKED_UP": return { teks: "Gudang asal menerima dan memeriksa barang", peran: ["HUB_MANAGER"], lokasi: "asal" };
     case "AT_ORIGIN_HUB": return { teks: "Gudang asal menimbang tiap barang", peran: ["HUB_MANAGER"], lokasi: "asal" };
     case "SORTED_INVOICED": return { teks: "Kasir menagih dan menyusun manifest, gudang memuat", peran: ["MITRA_POS", "HUB_MANAGER"], lokasi: "asal" };
-    case "LOADED": return { teks: "Kepala gudang menyerahkan manifest ke sopir, lalu berangkat", peran: ["HUB_MANAGER", "CONTAINER_DRIVER"], lokasi: "asal" };
-    case "IN_TRANSIT_SEA": return { teks: "Dalam perjalanan, menunggu tiba di kota tujuan", peran: ["CONTAINER_DRIVER"], lokasi: "jalan" };
+    case "LOADED": return { teks: "Kepala gudang menyerahkan manifest ke sopir, lalu berangkat", peran: ["HUB_MANAGER", "CONTAINER_DRIVER", "DRIVER"], lokasi: "asal" };
+    case "IN_TRANSIT_SEA": return { teks: "Dalam perjalanan, menunggu tiba di kota tujuan", peran: ["CONTAINER_DRIVER", "DRIVER"], lokasi: "jalan" };
     case "ARRIVED_DEST_PORT": return { teks: "Gudang tujuan membongkar dan menerima", peran: ["HUB_MANAGER"], lokasi: "tujuan" };
     case "AT_DEST_HUB": return { teks: "Kurir tujuan mengantar ke penerima", peran: ["DRIVER", "HUB_MANAGER"], lokasi: "tujuan" };
     case "OUT_FOR_DELIVERY": return { teks: "Kurir menyerahkan ke penerima", peran: ["DRIVER", "HUB_MANAGER"], lokasi: "tujuan" };

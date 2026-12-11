@@ -104,7 +104,7 @@ DO $$ BEGIN PERFORM public.manifest_seal(current_setting('t.mk')::uuid, 'SEG-K01
 SELECT t.as_user('00000000-0000-0000-0000-00000000000c');
 SELECT t.fails($$select public.manifest_revise_eta(current_setting('t.mk')::uuid, now() + interval '9 days', 'ok')$$, 'alasan');
 SELECT t.as_user('00000000-0000-0000-0000-000000000003');   -- kurir bukan pihak manifest
-SELECT t.fails($$select public.manifest_revise_eta(current_setting('t.mk')::uuid, now() + interval '9 days', 'cuaca buruk')$$, 'izin');
+SELECT t.fails($$select public.manifest_revise_eta(current_setting('t.mk')::uuid, now() + interval '9 days', 'cuaca buruk')$$, 'bukan tugas Anda');
 SELECT t.as_user('00000000-0000-0000-0000-00000000000c');
 DO $$ BEGIN
   PERFORM public.manifest_handover_start(current_setting('t.mk')::uuid, '00000000-0000-0000-0000-000000000005');
@@ -218,7 +218,7 @@ UPDATE manifests SET status = 'SEALED', holder_user_id = '00000000-0000-0000-000
   WHERE id = (SELECT id FROM manifests WHERE origin_id = (SELECT id FROM branches_partners WHERE code='JKT') AND status = 'UNLOADED' ORDER BY created_at LIMIT 1);
 SELECT set_config('t.mv', (SELECT id::text FROM manifests WHERE origin_id = (SELECT id FROM branches_partners WHERE code='JKT') AND status = 'SEALED' ORDER BY created_at LIMIT 1), false);
 SELECT t.as_user('00000000-0000-0000-0000-000000000003');   -- kurir tidak berhak
-SELECT t.fails($$select public.manifest_voyage_set(current_setting('t.mv')::uuid, 'V-12', 'Tanjung Priok', 'Soekarno-Hatta Makassar')$$, 'izin');
+SELECT t.fails($$select public.manifest_voyage_set(current_setting('t.mv')::uuid, 'V-12', 'Tanjung Priok', 'Soekarno-Hatta Makassar')$$, 'tugas Anda');
 SELECT t.as_user('00000000-0000-0000-0000-00000000000c');   -- Kepala gudang tidak lagi menentukan data voyage
 SELECT t.fails($$select public.manifest_voyage_set(current_setting('t.mv')::uuid, 'V-12', 'Tanjung Priok', 'Makassar')$$, 'izin');
 SELECT t.as_user('00000000-0000-0000-0000-000000000010');   -- Kasir Makassar bukan cabang asal
@@ -233,7 +233,7 @@ SELECT 'voyage OK' AS hasil;
 
 -- ================= EKSPOR MANIFEST (040) =================
 SELECT t.as_user('00000000-0000-0000-0000-000000000003');   -- kurir tidak berhak
-SELECT t.fails($$select public.manifest_export(current_setting('t.mv')::uuid)$$, 'izin');
+SELECT t.fails($$select public.manifest_export(current_setting('t.mv')::uuid)$$, 'tugas Anda');
 SELECT t.as_user('00000000-0000-0000-0000-000000000010');   -- Kasir cabang lain tidak melihat manifest ini
 SELECT t.fails($$select public.manifest_export(current_setting('t.mv')::uuid)$$, 'bukan tugas');
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');   -- Kasir cabang asal boleh mengekspor

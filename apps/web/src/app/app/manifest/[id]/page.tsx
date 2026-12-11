@@ -44,7 +44,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   const kasirAsal = role === "MITRA_POS" && bn === m.origin.name; // isi, data pengangkutan, dan segel manifest ditentukan Kasir cabang asal
   const jadwalPilihan = kasirAsal && m.mode === "LAUT" && ["OPEN", "SEALED"].includes(m.status) ? ((await staffRpc<JadwalRow[]>("jadwal_kapal_list", { p_scope: "AKTIF" })).data ?? []).filter((x) => x.status === "OPEN" && x.asalKode === m.origin.code && x.tujuanKode === m.dest.code || x.id === m.scheduleId) : [];
   const atOrigin = wh && bn === m.origin.name, atDest = wh && bn === m.dest.name;
-  const sopir = role === "CONTAINER_DRIVER" || role === "HUB_MANAGER";
+  const sopir = role === "CONTAINER_DRIVER" || role === "DRIVER" || role === "HUB_MANAGER";
   const mvRole = (role as string) === "MV"; // pengendali jadwal pengangkutan, boleh menekan Berangkat
   const cur = STEPS.indexOf(m.status);
   const modaIcon = m.mode === "UDARA" ? "plane" : m.mode === "DARAT" ? "truck" : "ship";
@@ -54,7 +54,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
     m.status === "OPEN" && kasirAsal ? staffRpc<Cand[]>("manifest_candidates", { p_id: id }).then((x) => x.data ?? []) : Promise.resolve([] as Cand[]),
     (m.status === "SEALED" && atOrigin && kepala && (m.iAmHolder || !m.holder) && !m.pendingTo) || (m.status === "ARRIVED" && sopir && m.iAmHolder && !m.pendingTo) || (m.status === "UNLOADED" && atDest) ? staffRpc<Dir>("staff_directory").then((x) => x.data ?? []) : Promise.resolve([] as Dir),
   ]);
-  const sopirList = dir.filter((u) => u.role === "CONTAINER_DRIVER");
+  const sopirList = dir.filter((u) => u.role === "CONTAINER_DRIVER" || u.role === "DRIVER");
   const gudangTujuan = dir.filter((u) => u.role === "HUB_MANAGER" && u.branchName === m.dest.name);
   const bongkar = m.status === "ARRIVED" && atDest && !m.pendingTo; // gudang tujuan membongkar langsung, tanpa syarat serah terima dari sopir
   const kurang = m.totals.items - m.totals.scanned;
@@ -222,7 +222,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
           <ReconPanel manifestId={m.id} recon={m.recon ?? []} resi={m.shipments.map((x) => ({ id: x.id, resiNo: x.resiNo }))} bisaCatat={["DEPO", "MITRA_POS", "SUPER_ADMIN"].includes(role)} bisaTutup={["MITRA_POS", "HUB_MANAGER", "SUPER_ADMIN"].includes(role)} terkunci={m.status === "UNLOADED"} />)}
         {((role === "HUB_MANAGER" && atOrigin) || kasirAsal || mvRole) && <BiayaManifest manifestId={m.id} kembali={`/app/manifest/${m.id}`} peran={role as string} />}
 
-        {((kasirAsal && (m.status === "OPEN" || m.status === "SEALED")) || (role === "CONTAINER_DRIVER" && m.iAmHolder && (m.status === "SEALED" || m.status === "IN_TRANSIT"))) && (
+        {((kasirAsal && (m.status === "OPEN" || m.status === "SEALED")) || ((role === "CONTAINER_DRIVER" || role === "DRIVER") && m.iAmHolder && (m.status === "SEALED" || m.status === "IN_TRANSIT"))) && (
           <form action={isiVoyage} className="card rbsek">
             <h2 className="cardh">Voyage dan pelabuhan</h2><input type="hidden" name="id" value={m.id} />
             {m.scheduleId ? <input type="hidden" name="voyage" value={m.voyage ?? ""} /> : (
@@ -234,7 +234,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
           </form>
         )}
 
-        {m.mode !== "LAUT" && ((kasirAsal && (m.status === "OPEN" || m.status === "SEALED")) || (role === "CONTAINER_DRIVER" && m.iAmHolder && (m.status === "SEALED" || m.status === "IN_TRANSIT"))) && (
+        {m.mode !== "LAUT" && ((kasirAsal && (m.status === "OPEN" || m.status === "SEALED")) || ((role === "CONTAINER_DRIVER" || role === "DRIVER") && m.iAmHolder && (m.status === "SEALED" || m.status === "IN_TRANSIT"))) && (
           <form action={isiModa} className="card rbsek">
             <h2 className="cardh">{m.mode === "DARAT" ? "Data angkutan darat" : "Data penerbangan"}</h2><input type="hidden" name="id" value={m.id} />
             {m.mode === "DARAT" ? (<>
