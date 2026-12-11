@@ -3066,3 +3066,32 @@ body .rbform .rbaksi .btn, body .rbform .rbaksi button { width: auto; min-width:
 .dok-kop-teks { display: flex; flex-direction: column; gap: 1px; font-size: 11px; color: #333; line-height: 1.3; }
 .dok-kop-nama { font-size: 15px; color: #0d5246; letter-spacing: .01em; }
 @media print { .dok-kop .dok-logo { width: 22mm; } .dok-kop-teks { font-size: 8.5pt; } .dok-kop-nama { font-size: 12pt; } }
+
+/* ANTI-TERPOTONG (arahan pemilik, Des 2026): isi kartu/daftar tidak boleh melebihi lebar layar. Zero-specificity (:where) agar tidak menimpa gaya khusus. */
+:where(.mlist, .rows, .rlist, .crows, .mvlist, .shiplist, .mvrute, .feed, .cand, .alerts, .stack, .fstack) > * { min-width: 0; max-width: 100%; }
+:where(.dp-w) > * { min-width: 0; max-width: 100%; }
+.mlist { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .mlist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+body:has(.appshell) main :where(.card, .mrow, .mk, .mr, .ms, .row, .item, .kcard, .pill) { min-width: 0; }
+body:has(.appshell) main :where(.card, .mrow, .row, .kcard, .item) :where(b, strong, small, span, p, a, li, h1, h2, h3, h4, dd, dt, label, em) { overflow-wrap: anywhere; }
+body:has(.appshell) main :where(img, video, canvas, iframe, svg) { max-width: 100%; }
+body:has(.appshell) main :where(pre, code) { max-width: 100%; overflow-x: auto; }
+
+/* ANTI-TERPOTONG tahap 2: teks panjang tanpa spasi (nama, kode, email, alamat) memecah baris, bukan melebarkan kartu. Tabel dikecualikan agar kolomnya tidak remuk. */
+body:has(.appshell) :where(main, .appmain) :where(div, span, b, strong, small, p, a, li, dd, dt, em, label, h1, h2, h3, h4, summary, button) { overflow-wrap: anywhere; }
+body:has(.appshell) :where(main, .appmain) :where(.pill, .chip, .btn, .tab, button, .stat, .kcard) { min-width: 0; max-width: 100%; }
+body:has(.appshell) :where(main, .appmain) :where(.stats, .kh-grid, .arus-list, .hp-grid, .mvlist, .brs, .posrow, .toprow, .meta, .pghead) { min-width: 0; }
+body:has(.appshell) :where(main, .appmain) :where(.stats, .kh-grid, .arus-list, .mvlist) > * { min-width: 0; }
+
+/* ANTI-TERPOTONG tahap 3: kolom grid/flex boleh menyusut (min-width: 0) sehingga isi panjang tidak melebarkan kartu melewati layar. Ikon, tombol, dan label status tetap utuh. */
+body:has(.appshell) :where(main, .appmain) :where(div, section, article, form, details, summary, ul, ol, li, header, footer, span, small, b, strong, p, a, label, dl, dd, dt) { min-width: 0; }
+body:has(.appshell) :where(main, .appmain) :where(svg, img, canvas, .ico, .btn, .pill, .chip, .badge, input, select, textarea, button) { flex-shrink: 0; }
+@media (max-width: 600px) {
+  body:has(.appshell) :where(main, .appmain) :where(.no, .mono, .toprow b, .lcode) { white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* ANTI-TERPOTONG tahap 4: header aplikasi (nama panjang tidak boleh mendorong avatar keluar layar) dan tabel rincian invoice */
+.shead .wrap > div:first-child { min-width: 0; flex: 1 1 auto; }
+.shead b.nm, .shead small { overflow-wrap: anywhere; }
+.shead .hdract { flex: none; }
+@media screen { .inv-sheet { max-width: 100%; overflow-x: auto; } .inv-lines { max-width: 100%; } .inv-lines td, .inv-lines th { overflow-wrap: anywhere; } }
