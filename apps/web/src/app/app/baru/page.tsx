@@ -11,6 +11,7 @@ import JenisKiriman from "@/components/JenisKiriman";
 import MetodeBayar from "@/components/MetodeBayar";
 import RincianBarang from "@/components/RincianBarang";
 import SuratJalanField from "@/components/SuratJalanField";
+import RbLangkah from "@/components/RbLangkah";
 import MarketingField from "@/components/MarketingField";
 import { randomUUID } from "node:crypto";
 import { buatResi } from "../actions";
@@ -43,11 +44,11 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
       <header className="pghead">
         <div><h1>Buat resi baru</h1><p className="muted">Catat resi setelah barangnya ada, di depo atau di gudang. Isi lima bagian dari atas ke bawah; tombol Buat resi ada di paling bawah.</p></div>
       </header>
-      {kd && <StatRow items={[
+      {kd && <div className="sembunyi-hp"><StatRow items={[
         { ikon: "box", n: kd.hariIni.resi, label: "Resi dibuat hari ini" },
         { ikon: "cash", n: rupiah(kd.hariIni.tunai + kd.hariIni.transfer).replace("Rp", ""), label: "Uang masuk hari ini (Rp)" },
         { ikon: "lock", n: kd.belumTutup.jumlah, label: "Pembayaran belum ditutup", href: "/app/kas", warm: kd.belumTutup.jumlah > 0 },
-      ]} />}
+      ]} /></div>}
       {dep && <div className="banner"><b>Dari catatan depo {dep.code}</b><p style={{ margin: "4px 0 0" }}>{dep.barang} · {dep.qty} koli{dep.beratKg != null ? ` · ± ${dep.beratKg} kg` : ""}. Pengirim: {dep.pengirim}{dep.hpPengirim ? ` (${dep.hpPengirim})` : ""}. Penerima: {dep.penerima ?? "belum diisi"}{dep.hpPenerima ? ` (${dep.hpPenerima})` : ""}{dep.tujuan ? `, tujuan ${dep.tujuan}` : ""}{dep.kontainer ? `, kontainer ${dep.kontainer}` : ""}.{dep.catatan ? ` Catatan: ${dep.catatan}` : ""} Setelah resi dibuat, catatan ini otomatis terhubung.</p></div>}
       {e && <div className="err" role="alert">{e}</div>}
       {tujuan.length === 0 ? <section className="card"><p className="muted" style={{ margin: 0 }}>Belum ada gudang tujuan yang aktif. Hubungi pemilik.</p></section> : (
@@ -194,6 +195,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
             </section>
           </div>
 
+          <RbLangkah jumlah={5} />
           <div className="tbaksi rbaksi">
             <SubmitButton steps={["Memeriksa data…", "Membuat nomor resi…", "Menyiapkan barang…", "Menyimpan resi…"]}>Buat resi</SubmitButton>
           </div>
