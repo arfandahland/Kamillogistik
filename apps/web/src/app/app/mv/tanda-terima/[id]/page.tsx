@@ -23,7 +23,7 @@ export default async function TandaTerima({ params, searchParams }: { params: Pr
       <BackLink href={kembali} ke="daftar SJ" />
       <MvPesan ok={sp.ok} />
       <div className="noprint resiact"><PrintButton label="Cetak tanda terima" /></div>
-      <article className="docprint lanskap">
+      <article className="docprint">
         <h1>{terima ? "TANDA TERIMA SURAT JALAN BALIK" : "TANDA SERAH TERIMA SURAT JALAN KE FINANCE"}</h1>
         <b style={{ fontFamily: "ui-monospace, Menlo, monospace", wordBreak: "break-all" }}>{t.number}</b>
         <div style={{ marginTop: 6, fontSize: 13 }}>Kamil Logistik Express · Divisi MV</div>
