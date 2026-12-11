@@ -29,13 +29,13 @@ export default function FollowupCard({ item, siteUrl, canMark }: { item: Followu
         <p className="fdone"><Icon name="check" size={18} /> Sudah dihubungi{item.contactedAt ? "" : " barusan"}. Muncul lagi bila belum beres.</p>
       ) : chat ? (
         <div className="fact">
-          <a className="btn wabtn" href={chat} target="_blank" rel="noopener noreferrer" onClick={canMark ? mark : undefined}><Icon name="chat" size={20} /> Chat</a>
-          <a className="btn ghost" href={telLink(item.phone!)} onClick={canMark ? mark : undefined} aria-label="Telepon"><Icon name="phone" size={20} /> Telepon</a>
+          <a className="btn wabtn" href={chat} target="_blank" rel="noopener noreferrer" onClick={canMark ? mark : undefined}><Icon name="chat" size={20} /> Chat WhatsApp</a>
+          <a className="btn ghost ikon" href={telLink(item.phone!)} onClick={canMark ? mark : undefined} aria-label="Telepon" title="Telepon"><Icon name="phone" size={20} /></a>
         </div>
       ) : (
         <p className="fnone"><Icon name="alert" size={18} /> Nomor HP belum ada atau tidak valid. <Link href={`/app/resi/${item.shipmentId}`}>Buka resi</Link></p>
       )}
-      {canMark && !done && <button type="button" className="flink" onClick={mark} disabled={pending}>{pending ? "Mencatat…" : "Tandai sudah dihubungi"}</button>}
+      {canMark && !done && chat && <p className="fhint">Dicatat otomatis saat Anda menekan Chat atau Telepon{pending ? " …" : ""}.</p>}
       {err && <p className="err" role="alert">{err}</p>}
     </article>
   );

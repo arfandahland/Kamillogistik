@@ -6,6 +6,7 @@ import { rupiah, tanggalWaktu } from "@/lib/brand";
 import BackLink from "@/components/BackLink";
 import SubmitButton from "@/components/SubmitButton";
 import StatRow from "@/components/StatRow";
+import Daftar from "@/components/Daftar";
 import { tutupKas, cocokkanKas, selisihKas } from "./actions";
 
 export const metadata: Metadata = { title: "Tutup Kas" };
@@ -14,7 +15,7 @@ type Tutup = { id: string; cabang: string; tanggal: string; tutupAt: string; kas
 const ST: Record<string, string> = { TERKUNCI: "Menunggu dicocokkan", DICOCOKKAN: "Sudah cocok", SELISIH: "Ada selisih" };
 const PILL: Record<string, string> = { TERKUNCI: "wait", DICOCOKKAN: "ok", SELISIH: "bad" };
 
-export default async function Kas({ searchParams }: { searchParams: Promise<{ s?: string; ok?: string; e?: string }> }) {
+export default async function Kas({ searchParams }: { searchParams: Promise<{ s?: string; ok?: string; e?: string; hal?: string }> }) {
   const me = await requireRole(["MITRA_POS", "FINANCE_CABANG", "FINANCE", "SUPER_ADMIN", "OWNER"]);
   const sp = await searchParams;
   const kasir = me.role === "MITRA_POS" || me.role === "FINANCE_CABANG";
@@ -40,7 +41,7 @@ export default async function Kas({ searchParams }: { searchParams: Promise<{ s?
             <b>Tutup kas sekarang</b>
             {t.data.rincian.length === 0 ? <p className="muted">Belum ada pembayaran baru untuk ditutup.</p> : (
               <>
-                <div className="stack" style={{ gap: 4 }}>{t.data.rincian.map((x, i) => <div key={i} className="row small" style={{ justifyContent: "space-between", gap: 8 }}><span>{x.resiNo ?? "—"} · {x.metode === "TUNAI" ? "Tunai" : "Transfer"}{x.referensi ? ` · ${x.referensi}` : ""}</span><b className="mono">{rupiah(x.jumlah)}</b></div>)}</div>
+                <Daftar param="rh" path="/app/kas" params={{ s: sp.s }} satuan="pembayaran" ukuran={8} tanpaCari tanpaSaring kelas="stack kasrinci" items={t.data.rincian.map((x, i) => <div key={i} className="row small kasbaris" style={{ justifyContent: "space-between", gap: 8 }}><span>{x.resiNo ?? "—"} · <span className="pill">{x.metode === "TUNAI" ? "Tunai" : "Transfer"}</span>{x.referensi ? ` · ${x.referensi}` : ""}</span><b className="mono">{rupiah(x.jumlah)}</b></div>)} />
                 <form action={tutupKas} className="stack">
                   <div className="rbrow dua">
                     <div className="rbf"><label className="f" htmlFor="dihitung">Uang tunai yang Anda hitung (Rp)</label><input id="dihitung" name="dihitung" inputMode="numeric" required defaultValue={t.data.tunai} /></div>
@@ -54,9 +55,9 @@ export default async function Kas({ searchParams }: { searchParams: Promise<{ s?
         </>
       )}
       {cocok && <StatRow items={[{ ikon: "clock", n: c.TERKUNCI ?? 0, label: "Menunggu dicocokkan", warm: (c.TERKUNCI ?? 0) > 0 }, { ikon: "alert", n: c.SELISIH ?? 0, label: "Ada selisih", warm: (c.SELISIH ?? 0) > 0 }]} />}
-      <div className="chips">{[["", "Semua"], ...Object.entries(ST)].map(([k, v]) => <Link key={k || "semua"} className={`chip${(status ?? "") === k ? " on" : ""}`} href={k ? `/app/kas?s=${k}` : "/app/kas"}>{v}</Link>)}</div>
+      {!kasir && <div className="chips">{[["", "Semua"], ...Object.entries(ST)].map(([k, v]) => <Link key={k || "semua"} className={`chip${(status ?? "") === k ? " on" : ""}`} href={k ? `/app/kas?s=${k}` : "/app/kas"}>{v}</Link>)}</div>}
       {rows.length === 0 && <div className="card muted">Belum ada penutupan kas.</div>}
-      {rows.map((k) => (
+      <Daftar p={sp.hal} path="/app/kas" params={{ s: sp.s }} satuan="penutupan kas" ukuran={10} kelas="stack" items={rows.map((k) => (
         <div key={k.id} className="card stack">
           <div className="row" style={{ justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
             <div><b>{k.cabang} · {k.tanggal}</b><div className="muted small">{k.kasir} · {k.transaksi} pembayaran · ditutup {tanggalWaktu(k.tutupAt)}</div></div>
@@ -78,7 +79,7 @@ export default async function Kas({ searchParams }: { searchParams: Promise<{ s?
             </form>
           )}
         </div>
-      ))}
+      ))} />
     </main>
   );
 }

@@ -29,8 +29,8 @@ const hariLokal = (selisih: number): string => { const d = new Date(); d.setDate
 const AMBANG_CARI = 6;   // kolom cari baru muncul bila baris cukup banyak
 const MAKS_SARING = 8;   // saringan status ditampilkan bila ragamnya 2 sampai 8
 
-export default function Daftar({ items, p, path, params = {}, kelas = "", tag = "div", satuan = "data", ukuran = UKURAN_HALAMAN, param = "hal", tanpaCari = false }: {
-  items: ReactNode[]; p?: string; path: string; params?: Record<string, string | undefined | null>; kelas?: string; tag?: "div" | "ul"; satuan?: string; ukuran?: number; param?: string; tanpaCari?: boolean;
+export default function Daftar({ items, p, path, params = {}, kelas = "", tag = "div", satuan = "data", ukuran = UKURAN_HALAMAN, param = "hal", tanpaCari = false, tanpaSaring = false }: {
+  items: ReactNode[]; p?: string; path: string; params?: Record<string, string | undefined | null>; kelas?: string; tag?: "div" | "ul"; satuan?: string; ukuran?: number; param?: string; tanpaSaring?: boolean; tanpaCari?: boolean;
 }) {
   const T = tag;
   const sp = useSearchParams();
@@ -74,7 +74,7 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
     label.forEach((l, i) => { if (l && (teks ? kata.every((w) => (w.startsWith("-") ? !(teks[i] ?? "").includes(w.slice(1)) : (teks[i] ?? "").includes(w) || digit(teks[i] ?? "").includes(digit(w)))) : true)) m.set(l, (m.get(l) ?? 0) + 1); });
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   }, [label, teks, kata]);
-  const tampilSaring = bisaCari && ragam.length >= 2 && ragam.length <= MAKS_SARING;
+  const tampilSaring = !tanpaSaring && bisaCari && ragam.length >= 2 && ragam.length <= MAKS_SARING;
 
   const idx = useMemo(() => cocok.map((c, i) => (c ? i : -1)).filter((i) => i >= 0), [cocok]);
   const h = halamanDari(idx, hal, ukuran);

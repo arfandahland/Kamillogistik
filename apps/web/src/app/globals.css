@@ -2921,3 +2921,23 @@ body:has(.appshell) .shead small { color: rgba(255, 255, 255, .92); }
 body:has(.appshell) .seg { background: #f1f5f9; }
 body:has(.appshell) .seg :is(a, button) { color: #334155; }
 body:has(.appshell) .seg :is(a, button).on { background: #059669; color: #fff; box-shadow: 0 1px 2px rgba(5, 150, 105, .3); }
+
+/* ===== Poles Kasir (Des 2026): pemilih marketing, opsi packing, pilih jenis, tindak lanjut ===== */
+.mktfield { position: relative; }
+.mktbtn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--fg, inherit); font: inherit; text-align: left; cursor: pointer; }
+.mktpop { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); padding: 8px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm, 0 12px 32px rgba(0,0,0,.25)); }
+.mktcari { width: 100%; min-height: 44px; margin-bottom: 6px; }
+.mktlist { list-style: none; margin: 0; padding: 0; max-height: 240px; overflow: auto; display: grid; gap: 2px; }
+.mktlist button { width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; min-height: 44px; }
+.mktlist button:hover, .mktlist button:focus-visible, .mktlist button[aria-selected="true"] { background: color-mix(in srgb, var(--teal, #0d9488) 14%, transparent); }
+.mktkosong { padding: 10px 12px; color: var(--muted); font-size: 14px; }
+.rbopsi { margin-top: 10px; border: 1px dashed var(--line); border-radius: 14px; padding: 10px 12px; }
+.rbopsi > summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; align-items: center; }
+.rbopsi[open] > summary { margin-bottom: 10px; }
+.pilihjenis { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pilihjenis select { flex: 1 1 220px; min-height: 46px; }
+.followpage .fact { grid-template-columns: 1fr auto; }
+.fhint { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+.btn.ikon { min-width: 48px; padding-inline: 12px; }
+.kasbaris { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.kasbaris:last-child { border-bottom: 0; }
