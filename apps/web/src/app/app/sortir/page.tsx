@@ -4,13 +4,15 @@ import { redirect } from "next/navigation";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import Icon from "@/components/Icon";
 import BackLink from "@/components/BackLink";
+import Daftar from "@/components/Daftar";
 
 export const metadata: Metadata = { title: "Sortir Tujuan Akhir" };
 export const dynamic = "force-dynamic";
 type R = { id: string; resiNo: string; receiver: string; mode: string; province: string; regency: string; district: string | null; village: string | null; items: number; legs: number };
 
 /** Papan sortir: barang yang sudah dibongkar di gudang ini, dikelompokkan menurut kabupaten/kota tujuan akhir penerima. */
-export default async function Sortir() {
+export default async function Sortir({ searchParams }: { searchParams: Promise<{ hal?: string }> }) {
+  const sp = await searchParams;
   const me = (await getMe()).data;
   if (!me || !["HUB_MANAGER"].includes(me.role)) redirect("/app");
   const r = await staffRpc<R[]>("hub_sort_board");
@@ -24,7 +26,7 @@ export default async function Sortir() {
       <p className="muted" style={{ margin: 0 }}>Barang yang sudah dibongkar di gudang ini, dikelompokkan menurut kabupaten atau kota penerima. Buka resi untuk meneruskannya ke gudang lain bila tujuan akhir masih jauh, atau antar lewat kurir bila dekat.</p>
       {r.error && <div className="err">{r.error}</div>}
       {!r.error && rows.length === 0 && <div className="card kosong-kartu"><span className="kosong-ik"><Icon name="check" size={28} /></span><b>Semua barang sudah disortir</b><p className="muted" style={{ margin: "4px 0 0" }}>Belum ada barang yang menunggu disortir.</p></div>}
-      {[...grup.entries()].map(([k, list]) => (
+      <Daftar p={sp.hal} path="/app/sortir" satuan="wilayah" kelas="stack" ukuran={6} items={[...grup.entries()].map(([k, list]) => (
         <section key={k} className="card">
           <h2 style={{ marginTop: 0 }}><Icon name="pin" size={18} /> {k} <span className="muted">· {list.length} resi</span></h2>
           <div className="stack">
@@ -35,7 +37,7 @@ export default async function Sortir() {
             ))}
           </div>
         </section>
-      ))}
+      ))} />
     </main>
   );
 }

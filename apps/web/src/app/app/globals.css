@@ -1,0 +1,19 @@
+
+/* Alur terpadu gudang: langkah + daftar ringkas */
+.alurstep { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.alurstep li { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); color: var(--ink); }
+.alurstep li span { grid-row: span 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--teal-soft, rgba(16, 185, 129, .12)); color: var(--teal-700, #0f766e); }
+.alurstep b { font-size: 13px; } .alurstep small { color: var(--muted); font-size: 11.5px; font-weight: 600; }
+@media (max-width: 640px) { .alurstep { grid-template-columns: 1fr; } }
+.crows { display: grid; gap: 6px; }
+.crow { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 10px 14px; border-radius: 12px; color: var(--ink); text-decoration: none; }
+.crow .ck, .crow .cm { display: flex; flex-direction: column; min-width: 0; }
+.crow b { font-family: var(--mono); font-size: 14px; color: var(--ink); overflow-wrap: anywhere; } .crow small { color: var(--muted); font-weight: 600; font-size: 12px; }
+@media (max-width: 640px) { .crow { grid-template-columns: minmax(0, 1fr) auto; } .crow .cm { grid-column: 1 / 3; } }
+
+/* Daftar resi ringkas (Cari, Kendala, Arus): satu baris padat, bukan kartu besar */
+body:has(.appshell) .rlist .card.resi { padding: 8px 12px; gap: 10px; min-height: 0; }
+body:has(.appshell) .rlist .card.resi .ic { width: 34px; height: 34px; flex: 0 0 34px; }
+body:has(.appshell) .rlist .card.resi .ic svg { width: 18px; height: 18px; }
+body:has(.appshell) .rlist .card.resi .meta small { font-size: 12px; line-height: 1.35; }
+body:has(.appshell) .rlist .card.resi .prog { display: none !important; }

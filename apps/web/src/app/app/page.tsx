@@ -48,9 +48,9 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   const arahSel = ["MASUK", "DI_SINI", "KELUAR", "SELESAI"].includes(sp.a ?? "") ? (sp.a as string) : "";
   const tab = TABS.find((t) => t.k === sp.s)?.k ?? (arahSel ? "semua" : "aktif");
   const q = (sp.q ?? "").trim();
-  const hasQueue = peran !== undefined && ["HUB_MANAGER", "MITRA_POS", "CS_SALES"].includes(peran);
+  const hasQueue = peran !== undefined && ["MITRA_POS", "CS_SALES"].includes(peran);
   // Semua panggilan database dijalankan bersamaan (satu putaran), bukan berurutan.
-  const [me, list, pend, fq, hub, kas, kur, sop, kn, dep, dpi] = await Promise.all([
+  const [me, list, pend, fq, hub, kas, kur, sop, kn, dep, dpi, srt] = await Promise.all([
     getMe(),
     staffRpc<Row[]>("staff_list_shipments", { p_q: q || null, p_limit: 300 }),
     getPending() as Promise<{ data: Pending[] | null; error: string | null }>,
@@ -62,6 +62,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
     peran === "HUB_MANAGER" ? staffRpc<number>("issue_count") : Promise.resolve(null),
     peran === "DEPO" ? staffRpc<DepoData>("depo_dashboard") : Promise.resolve(null),
     peran === "MITRA_POS" ? staffRpc<{ counts: Record<string, number> }>("depo_intake_list", { p_status: "BARU" }) : Promise.resolve(null),
+    peran === "HUB_MANAGER" ? staffRpc<unknown[]>("hub_sort_board") : Promise.resolve(null),
   ]);
   const dariDepo = Number(dpi?.data?.counts?.BARU ?? 0);
   const punyaDash = !!(hub?.data || kas?.data || sop?.data || dep?.data);
@@ -72,8 +73,8 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   const arahHref = (k: string) => `/app?${new URLSearchParams({ ...(k ? { a: k } : {}), ...(sp.s ? { s: sp.s } : {}), ...(q ? { q } : {}) })}`;
   return (
     <>
-    <PerluTindak items={[{ n: Number(kn?.data ?? 0), t: "kendala pengiriman terbuka", href: "/app/kendala" }, { n: dariDepo, t: "barang dari depo menunggu resi", href: "/app/dari-depo" }]} />
-    {hub?.data && <div className="wrap hubwrap"><HubDashboard d={hub.data} /></div>}
+    <PerluTindak items={[{ n: peran === "HUB_MANAGER" ? 0 : Number(kn?.data ?? 0), t: "kendala pengiriman terbuka", href: "/app/kendala" }, { n: dariDepo, t: "barang dari depo menunggu resi", href: "/app/dari-depo" }]} />
+    {hub?.data && <div className="wrap hubwrap"><HubDashboard d={hub.data} kendala={Number(kn?.data ?? 0)} transit={(srt?.data ?? []).length} /></div>}
     {kas?.data && <KasirDash d={kas.data} />}{sop?.data && <SopirDash d={sop.data} />}{dep?.data && <DepoDash d={dep.data} />}
     {hub?.error && <div className="wrap"><div className="err">{hub.error}</div></div>}
     <StaffHome rows={pg.tampil} pager={<><BatasData n={all.length} batas={300} satuan="resi" /><Pager h={pg} path="/app" params={{ s: tab !== "aktif" ? tab : "", q, a: arahSel }} satuan="resi" /></>} pending={pend.data ?? []}
