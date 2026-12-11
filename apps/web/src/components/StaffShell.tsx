@@ -51,7 +51,7 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
         { href: "/app", label: "Beranda", icon: "home" },
         ...(me.role === "MITRA_POS" ? [{ href: "/app/baru", label: "Resi baru", icon: "plus" }] : []),
         ...(["MITRA_POS", "HUB_MANAGER", "CONTAINER_DRIVER"].includes(me.role) ? [{ href: "/app/manifest", label: "Manifest", icon: "layers" }] : []),
-        { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true },
+        ...(me.role !== "MITRA_POS" ? [{ href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }] : []),
         { href: "/app/serah", label: "Serah", icon: "swap", badge: pending },
       ];
   const klaim = lurus.flatMap((t) => [t.href, ...(t.also ?? [])]);

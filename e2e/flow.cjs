@@ -201,7 +201,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       await pg2.keyboard.press("Escape");
       ok("AQ3c laci kaca tertutup dengan tombol Esc", (await pg2.locator("[role=dialog]").count()) === 0);
       const tb = await pg2.locator(".tabbar").innerText();
-      ok("AQ4 menu bawah Kasir: Beranda, Resi baru, Manifest, Pindai, Pusat, Serah (tanpa Tagihan: invoice hanya Finance Pusat)", ["Beranda", "Resi baru", "Manifest", "Pindai", "Lainnya", "Serah"].every((x) => tb.includes(x)) && !tb.includes("Tagihan"), tb.replace(/\n/g, " "));
+      ok("AQ4 menu bawah Kasir: Beranda, Resi baru, Manifest, Lainnya, Serah (tanpa Pindai dan tanpa Tagihan: invoice hanya Finance Pusat)", ["Beranda", "Resi baru", "Manifest", "Lainnya", "Serah"].every((x) => tb.includes(x)) && !tb.includes("Tagihan") && !tb.includes("Pindai"), tb.replace(/\n/g, " "));
       await pg2.goto(`${BASE}/app`, { waitUntil: "networkidle" });
       ok("AQ5 beranda Kasir tanpa dropdown: semua kartu terbuka; kartu Kas belum ditutup ada, kartu Pelanggan langganan dibuang", (await pg2.locator("details.ringkas:not([open])").count()) === 0 && (await pg2.locator(".hubcard").count()) >= 2 && /kas belum ditutup/i.test((await pg2.locator("h2").allInnerTexts()).join("|")) && !/pelanggan langganan/i.test(await pg2.locator("main").innerText()));
       await pg2.close(); }
@@ -1140,9 +1140,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const md = await login(browser, "manajer@uji.id", PASS, { width: 1366, height: 900 });
     await md.page.goto(`${BASE}/app`, { waitUntil: "networkidle" }); await md.page.waitForTimeout(700);
     await noOverflow(md.page, "Dashboard Manajer Gudang (desktop)");
-    const kolom = await md.page.$$eval(".dtable th", (t) => t.filter((x) => x.offsetParent !== null).length);
-    const tabel = await md.page.locator(".dtable").boundingBox(); const kartu = await md.page.locator(".dtable table").boundingBox();
-    ok("Y9 tabel resi di desktop memuat kolom status tanpa terpotong", kolom >= 4 && (!tabel || !kartu || kartu.width <= tabel.width + 2), `${kolom} kolom, tabel ${kartu && kartu.width} / kartu ${tabel && tabel.width}`);
+    ok("Y9 desktop Kepala gudang: beranda tanpa tabel resi, kartu Perlu tindakan dan Agenda manifest tampil", (await md.page.locator(".dtable").count()) === 0 && (await md.page.locator(".hubcard h2", { hasText: "Perlu tindakan" }).count()) === 1 && (await md.page.locator(".hubcard h2", { hasText: "Agenda manifest" }).count()) === 1);
     await md.ctx.close();
     const ks = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
     await ks.page.goto(`${BASE}/app`, { waitUntil: "networkidle" });
