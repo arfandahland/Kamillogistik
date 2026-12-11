@@ -3095,3 +3095,19 @@ body:has(.appshell) :where(main, .appmain) :where(svg, img, canvas, .ico, .btn, 
 .shead b.nm, .shead small { overflow-wrap: anywhere; }
 .shead .hdract { flex: none; }
 @media screen { .inv-sheet { max-width: 100%; overflow-x: auto; } .inv-lines { max-width: 100%; } .inv-lines td, .inv-lines th { overflow-wrap: anywhere; } }
+
+/* DAFTAR BARIS (crows): daftar resi/manifest di Depo, Pindai, Operasi. Satu baris = satu kartu, kode di atas, rincian di bawah, tanpa titik daftar dan tanpa garis bawah. */
+.crows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@media (min-width: 1100px) { .crows { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.crows > .crow { margin: 0; padding: 0; min-width: 0; border-radius: 14px; background: var(--teal-soft); border: 1px solid rgba(255, 255, 255, .6); transition: transform .15s ease, box-shadow .15s ease; }
+.crows > .crow:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(6, 44, 38, .10); }
+.crow > .rowlink { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; color: inherit; text-decoration: none; min-width: 0; }
+.crow > .rowlink b { font-family: var(--mono, ui-monospace, monospace); font-size: 14.5px; font-weight: 800; letter-spacing: .01em; overflow-wrap: anywhere; min-width: 0; }
+.crow > .rowlink .pill { flex: none; }
+.crow > .rowlink > .muted { flex: 1 1 100%; min-width: 0; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.crow > .rowlink:focus-visible { outline: 2px solid #0f766e; outline-offset: -2px; border-radius: 14px; }
+/* Varian baris kartu (Pindai): kode di kiri, angka di tengah, status di kanan; di HP menumpuk */
+.crows > a.crow.card { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 12px; color: inherit; text-decoration: none; }
+.crow .ck { flex: 1 1 200px; min-width: 0; display: grid; gap: 2px; } .crow .ck b { font-family: var(--mono, ui-monospace, monospace); overflow-wrap: anywhere; } .crow .ck small { color: var(--muted); overflow-wrap: anywhere; }
+.crow .cm { flex: 0 1 auto; min-width: 0; display: grid; gap: 2px; text-align: right; } .crow .cm small { color: var(--muted); }
+@media (max-width: 600px) { .crow .cm { text-align: left; flex: 1 1 100%; } }
