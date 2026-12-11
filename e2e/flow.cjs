@@ -260,7 +260,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await p.waitForFunction(() => /bukan tugas|tidak dikenali/i.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
     ok("pindai manual: kode yang tidak ada ditolak dengan pesan awam", /tidak dikenali|bukan tugas/i.test(await text(p)));
     await p.screenshot({ path: `${OUT}/e2e-pindai.png` });
-    ok("menu bawah: tombol Pindai menonjol di tengah", (await p.locator(".tabbar .tab.featured").count()) === 1);
+    ok("menu bawah Kasir: tanpa tombol Pindai menonjol", (await p.locator(".tabbar .tab.featured").count()) === 0);
   }
 
   console.log("\n[D] Barang sudah ada di gudang: tidak ada tugas jemput lagi");
@@ -576,7 +576,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await k.fill("#isi", "Barang uji"); await k.fill("#pengirim", "PT Sinar Jaya"); await k.fill("#hp_pengirim", "0811 2223 334"); await k.fill("#penerima", "Gudang Penerima"); await k.fill("#hp_penerima", "0812-9988-7766"); await k.fill("#alamat", "Jl. Tol Reformasi, Makassar"); await k.fill("#jumlah", "1");
     await isiWilayah(k);
     r = await act(k, k.getByRole("button", { name: "Buat resi" }));
-    ok("resi korporat dibuat; kode memuat LA (antar sendiri)", r.ok && /-LA-/.test(await k.locator("h1.resicode").innerText()), JSON.stringify(r));
+    ok("resi korporat dibuat; kode resi pendek", r.ok && /^KML-JKT-MKS-\d{6}-\d{4}$/.test((await k.locator("h1.resicode").innerText()).trim()), JSON.stringify(r));
     ok("detail resi menampilkan nama perusahaan", /PT Sinar Jaya/.test(await k.locator(".tag.corp").innerText().catch(() => "")));
     const korId = k.url().match(/resi\/([0-9a-f-]+)/)?.[1];
     const g = gudang.page;
@@ -633,9 +633,9 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const wa = decodeURIComponent((await kartu.locator("a.wabtn").getAttribute("href")) || "");
     ok("tombol Chat: wa.me ke pengirim dengan pesan siap kirim", /^https:\/\/wa\.me\/6281311112222\?text=/.test(wa) && wa.includes(antreNo), wa);
     await k.screenshot({ path: `${OUT}/e2e-tindaklanjut.png` });
-    await kartu.getByRole("button", { name: "Tandai sudah dihubungi" }).click();
+    { const pop = k.context().waitForEvent("page", { timeout: 8000 }).catch(() => null); await kartu.locator("a.wabtn").click(); const pg2 = await pop; if (pg2) await pg2.close().catch(() => {}); }
     await k.waitForSelector(".fcard.done", { timeout: 15000 }).catch(() => {});
-    ok("tandai sudah dihubungi: kartu berubah selesai", (await k.locator(".fcard.done", { hasText: antreNo }).count()) === 1);
+    ok("menekan Chat otomatis mencatat sudah dihubungi: kartu berubah selesai", (await k.locator(".fcard.done", { hasText: antreNo }).count()) === 1);
     await k.reload({ waitUntil: "networkidle" });
     ok("setelah dimuat ulang tetap tercatat dihubungi (masuk 'Sudah dihubungi')", (await k.locator(".fdonebox .fcard", { hasText: antreNo }).count()) === 1);
     // pencarian cepat
