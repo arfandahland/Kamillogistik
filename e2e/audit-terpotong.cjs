@@ -52,6 +52,7 @@ const deteksi = () => {
       }
       for (const u of set) {
         await p.goto(BASE + u, { waitUntil: "networkidle", timeout: 30000 }).catch(() => {}); await p.waitForTimeout(350);
+        if (process.env.STRES) await p.evaluate(() => { document.querySelectorAll('b,small,span,td,p,a,li,dd,h1,h2,h3,label').forEach((e) => { if (e.children.length === 0 && e.textContent.trim().length > 2 && !e.closest('svg,script,style,textarea,select,option,.tabbar,.ticker')) e.textContent += 'XXXXXXXXXXXXXXXXXXXXXXXXXXXX'; }); });
         const t = await p.evaluate(deteksi).catch((e) => [{ jenis: "galat", sel: "", info: String(e) }]);
         semua.push({ email, w, url: u, temuan: t });
         if (t.length) await p.screenshot({ path: `${OUT}/${slug(email)}_${w}_${slug(u)}.png` }).catch(() => {});
