@@ -193,15 +193,15 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("penanda tahap: Tahap 1 dari 9 (resi dicatat setelah barang ada)", /Tahap 1 dari 9/.test(await text(p)));
     ok("AQ2 data awal lengkap tampil di detail resi: asuransi, rencana bayar, referensi", /Pakai asuransi/.test(await text(p)) && /COD/.test(await text(p)) && /PO-7788/.test(await text(p)));
     { const pg2 = await kasir.ctx.newPage();
-      await pg2.goto(`${BASE}/app/pusat?g=kontak`, { waitUntil: "networkidle" });
+      await pg2.goto(`${BASE}/app/pusat?g=lain`, { waitUntil: "networkidle" });
       const pt = await pg2.locator("main").innerText();
-      ok("AQ3 Kelompok Pelanggan Kasir: Perlu dihubungi dan kolom Cari resi", /pusat kasir/i.test(pt) && /Pelanggan/.test(pt) && /Perlu dihubungi/.test(pt) && (await pg2.locator("form[action='/app/cari'] input[name=q]").count()) === 1);
+      ok("AQ3 Kelompok Pelanggan Kasir: Perlu dihubungi dan kolom Cari resi", /pusat kasir/i.test(pt) && /Pelanggan, kas, dan masalah/.test(pt) && /Perlu dihubungi/.test(pt) && (await pg2.locator("form[action='/app/cari'] input[name=q]").count()) === 1);
       await pg2.getByRole("button", { name: /Perlu dihubungi/ }).click();
       ok("AQ3b menu berfilter membuka laci kaca: tombol halaman penuh dan pilihan cepat memakai halaman yang sudah ada", (await pg2.locator("[role=dialog] a[href='/app/tindak-lanjut']").count()) === 1 && (await pg2.locator("[role=dialog] a[href='/app/tindak-lanjut?k=ANTAR']").count()) === 1);
       await pg2.keyboard.press("Escape");
       ok("AQ3c laci kaca tertutup dengan tombol Esc", (await pg2.locator("[role=dialog]").count()) === 0);
       const tb = await pg2.locator(".tabbar").innerText();
-      ok("AQ4 menu bawah Kasir: Beranda, Resi baru, Manifest, Pindai, Pusat, Serah (tanpa Tagihan: invoice hanya Finance Pusat)", ["Beranda", "Resi baru", "Manifest", "Pindai", "Pusat", "Serah"].every((x) => tb.includes(x)) && !tb.includes("Tagihan"), tb.replace(/\n/g, " "));
+      ok("AQ4 menu bawah Kasir: Beranda, Resi baru, Manifest, Pindai, Pusat, Serah (tanpa Tagihan: invoice hanya Finance Pusat)", ["Beranda", "Resi baru", "Manifest", "Pindai", "Lainnya", "Serah"].every((x) => tb.includes(x)) && !tb.includes("Tagihan"), tb.replace(/\n/g, " "));
       await pg2.goto(`${BASE}/app`, { waitUntil: "networkidle" });
       ok("AQ5 beranda Kasir tanpa dropdown: semua kartu terbuka; kartu Kas belum ditutup ada, kartu Pelanggan langganan dibuang", (await pg2.locator("details.ringkas:not([open])").count()) === 0 && (await pg2.locator(".hubcard").count()) >= 2 && /kas belum ditutup/i.test((await pg2.locator("h2").allInnerTexts()).join("|")) && !/pelanggan langganan/i.test(await pg2.locator("main").innerText()));
       await pg2.close(); }
@@ -1971,7 +1971,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("AS1 Menu bawah Kasir maksimal 7 tombol dan muat tanpa digeser", fitK.n <= 7 && fitK.sw <= fitK.cw + 1, JSON.stringify(fitK));
     await ks.page.goto(`${BASE}/app/hapus-resi`, { waitUntil: "networkidle" });
     ok("AS1b Kasir tidak bisa membuka Hapus resi (hanya membatalkan resi)", (await ks.page.locator(".hps-row").count()) === 0 && !/Hapus resi/.test(await ks.page.locator("h1").first().innerText().catch(() => "")));
-    await ks.page.goto(`${BASE}/app/pusat?g=kontak`, { waitUntil: "networkidle" });
+    await ks.page.goto(`${BASE}/app/pusat?g=lain`, { waitUntil: "networkidle" });
     ok("AS1c Menu Pusat Kasir tidak lagi memuat Hapus resi", (await ks.page.locator("a[href='/app/hapus-resi'], button:has-text('Hapus resi')").count()) === 0);
     await ks.ctx.close();
     const sa3 = await login(browser, "owner@uji.id", "Pemilik2026x", { width: 390, height: 844 });
