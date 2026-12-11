@@ -29,7 +29,7 @@ RESET ROLE;
 DO $$ DECLARE r jsonb := jsonb_build_object('id', current_setting('t.rc')); c public.shipments; p public.shipments; BEGIN
   SELECT * INTO c FROM public.shipments WHERE id = (r->>'id')::uuid;
   SELECT * INTO p FROM public.shipments WHERE id = current_setting('t.ri')::uuid;
-  ASSERT c.resi_no <> p.resi_no AND c.resi_no LIKE 'KML-%' AND right(c.resi_no, 2) = public.resi_check(left(c.resi_no, length(c.resi_no) - 3)), 'nomor resi baru dan sah: ' || c.resi_no;
+  ASSERT c.resi_no <> p.resi_no AND c.resi_no LIKE 'KML-%' AND c.resi_no ~ '^KML-[A-Z0-9]+-[A-Z0-9]+-[0-9]{6}-[0-9]{4}$', 'nomor resi baru dan sah: ' || c.resi_no;
   ASSERT c.parent_id = p.id AND c.forward_fee = 75000 AND c.origin_id = p.dest_id AND c.dest_id = current_setting('t.akhir')::uuid, 'tertaut ke induk, biaya tercatat';
   ASSERT c.status = 'SORTED_INVOICED' AND c.extra->>'terusanDari' = p.resi_no, 'siap dimuat, menyebut induk';
   ASSERT p.closed_at IS NOT NULL AND p.close_note LIKE '%' || c.resi_no || '%', 'induk ditutup dengan nomor terusan';

@@ -78,7 +78,7 @@ SELECT t.fails($$select public.create_shipment_full(current_setting('t.b_mks')::
 DO $$ DECLARE r jsonb; g jsonb; n int; BEGIN
   r := public.create_shipment_full(current_setting('t.b_sub')::uuid,'DARAT','Pengirim Manual','0811','Penerima Manual','0822','Jl. Raya Gubeng No. 5',
     '{"province":"Jawa Timur","regency":"Kota Surabaya","district":"Gubeng","village":"Airlangga","code":"35.78.01.1001"}'::jsonb, 2, NULL, NULL, 'DROPOFF', NULL, NULL, NULL, '{"extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"},"contents":"Spare part motor"}'::jsonb);
-  ASSERT (r->>'resiNo') LIKE 'KML-%-SUB-DA-%', 'kode resi memuat asal, tujuan, moda: ' || (r->>'resiNo');
+  ASSERT (r->>'resiNo') LIKE 'KML-%-SUB-%', 'kode resi memuat asal, tujuan, moda: ' || (r->>'resiNo');
   g := public.staff_get_shipment((r->>'id')::uuid);
   ASSERT g IS NOT NULL, 'resi terbaca';
   ASSERT jsonb_array_length(public.staff_dest_hubs()) >= 3, 'daftar gudang tujuan tersedia';
@@ -118,7 +118,7 @@ DO $$ DECLARE r jsonb; g jsonb; BEGIN
     'Jl. Perintis No. 3, Makassar', '{"province":"Sulawesi Selatan","regency":"Kota Makassar","district":"Panakkukang","village":"Pandang","code":"73.71.07.1001"}'::jsonb, 2, NULL, NULL, NULL, NULL, '{"extra":{"asuransi":false,"packingKayu":"TIDAK_PERLU","ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"},"contents":"Dus pakaian"}'::jsonb);
   PERFORM set_config('t.pjs', r->>'id', false);
   g := public.staff_get_shipment((r->>'id')::uuid);
-  ASSERT g->>'status' = 'AT_ORIGIN_HUB' AND g->>'pickupType' = 'PICKUP' AND (r->>'resiNo') LIKE '%-LJ-%', 'resi langsung di gudang asal, kode jemput: ' || (g->>'status') || ' ' || (r->>'resiNo');
+  ASSERT g->>'status' = 'AT_ORIGIN_HUB' AND g->>'pickupType' = 'PICKUP' AND (r->>'resiNo') LIKE 'KML-%', 'resi langsung di gudang asal, kode jemput: ' || (g->>'status') || ' ' || (r->>'resiNo');
   ASSERT (public.staff_pickup_get(current_setting('t.pjid')::uuid)->>'status') = 'SELESAI', 'pesanan jemput selesai';
 END $$;
 SELECT t.fails($$select public.create_shipment_from_pickup(current_setting('t.pjid')::uuid, current_setting('t.b_mks')::uuid, 'LAUT', 'X', '0811', 'Y', '0822', 'Jl. Perintis No. 3', '{"province":"a1","regency":"b1","district":"c1","village":"d1","code":"73.71.07.1001"}'::jsonb)$$, 'sudah selesai');

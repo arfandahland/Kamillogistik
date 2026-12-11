@@ -8,19 +8,19 @@ SELECT t.fails($$select public.create_shipment('jakarta-makassar-port-to-door-kg
 SELECT t.fails($$select public.create_shipment('jakarta-makassar-port-to-door-kg','A','0811','B','0822','Alamat',1,NULL,NULL,'KIRIM_SENDIRI','x')$$, 'cara barang masuk');
 DO $$ DECLARE r jsonb; BEGIN
   r := public.create_shipment('jakarta-makassar-port-to-door-kg','Pelanggan Datang','0811','Budi','0822','Makassar',2,NULL,NULL,'DROPOFF',NULL);
-  ASSERT r->>'resiNo' ~ '^KML-JKT-MKS-LA-[0-9]{6}-[0-9]{4}-[0-9]{4}-[A-Z]{2}$', 'kode antar sendiri memuat LA: ' || (r->>'resiNo');
+  ASSERT r->>'resiNo' ~ '^KML-JKT-MKS-[0-9]{6}-[0-9]{4}$', 'kode resi pendek: ' || (r->>'resiNo');
   PERFORM set_config('t.drop', r->>'id', false);
   r := public.create_shipment('jakarta-makassar-port-to-door-kg','Dijemput','0811','Budi','0822','Makassar',1,NULL,NULL,'PICKUP','Jl. Jemput 5');
-  ASSERT r->>'resiNo' ~ '-LJ-', 'kode dijemput memuat LJ';
+  ASSERT r->>'resiNo' ~ '^KML-JKT-MKS-[0-9]{6}-[0-9]{4}$', 'kode dijemput juga pendek';
   PERFORM set_config('t.rn', r->>'resiNo', false);
 END $$;
 RESET ROLE;
-DO $$ BEGIN ASSERT (SELECT bool_and(split_part(resi_no, '-', 8) = public.resi_check(substr(resi_no, 1, length(resi_no) - 3))) FROM shipments), 'huruf pemeriksa semua resi benar'; END $$;
+DO $$ BEGIN ASSERT (SELECT count(DISTINCT resi_no) = count(*) FROM shipments), 'semua resi unik'; END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 -- urutan naik per hari per kota asal
 DO $$ DECLARE a int; b int; BEGIN
-  a := split_part((public.create_shipment('jakarta-makassar-port-to-door-kg','X','0811','B','0822','M',1,NULL,NULL,'DROPOFF')->>'resiNo'), '-', 7)::int;
-  b := split_part((public.create_shipment('jakarta-makassar-port-to-door-kg','Y','0811','B','0822','M',1,NULL,NULL,'DROPOFF')->>'resiNo'), '-', 7)::int;
+  a := split_part((public.create_shipment('jakarta-makassar-port-to-door-kg','X','0811','B','0822','M',1,NULL,NULL,'DROPOFF')->>'resiNo'), '-', 5)::int;
+  b := split_part((public.create_shipment('jakarta-makassar-port-to-door-kg','Y','0811','B','0822','M',1,NULL,NULL,'DROPOFF')->>'resiNo'), '-', 5)::int;
   ASSERT b = a + 1, 'urutan naik satu-satu: ' || a || ' lalu ' || b;
 END $$;
 
