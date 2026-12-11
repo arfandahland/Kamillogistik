@@ -17,15 +17,15 @@ describe("arus barang", () => {
   it("Jakarta ke Makassar: Kasir Jakarta tidak punya giliran sesudah barang berangkat, Makassar membongkar", () => {
     expect(giliran("KELUAR", "SORTED_INVOICED", "MITRA_POS").milikAnda).toBe(true);
     expect(giliran("KELUAR", "IN_TRANSIT_SEA", "HUB_MANAGER").ditanganiOleh).toBe("Sedang di perjalanan");
-    const g = giliran("KELUAR", "ARRIVED_DEST_PORT", "WAREHOUSE", "PICKUP", "Makassar");
+    const g = giliran("KELUAR", "ARRIVED_DEST_PORT", "HUB_MANAGER", "PICKUP", "Makassar");
     expect(g.milikAnda).toBe(false); expect(g.ditanganiOleh).toBe("Ditangani cabang tujuan (Makassar)");
-    expect(giliran("MASUK", "ARRIVED_DEST_PORT", "WAREHOUSE").milikAnda).toBe(true);
-    expect(giliran("MASUK", "AT_ORIGIN_HUB", "WAREHOUSE").milikAnda).toBe(false);
+    expect(giliran("MASUK", "ARRIVED_DEST_PORT", "HUB_MANAGER").milikAnda).toBe(true);
+    expect(giliran("MASUK", "AT_ORIGIN_HUB", "HUB_MANAGER").milikAnda).toBe(false);
   });
   it("barang diantar sendiri: tahap pertama diterima gudang, bukan dijemput kurir", () => {
-    expect(aksiBerikut("CREATED", "DROPOFF")?.peran).toContain("WAREHOUSE");
+    expect(aksiBerikut("CREATED", "DROPOFF")?.peran).toContain("HUB_MANAGER");
     expect(aksiBerikut("CREATED", "PICKUP")?.peran).toContain("DRIVER");
-    expect(giliran("KELUAR", "CREATED", "WAREHOUSE", "DROPOFF").berikutStatus).toBe("AT_ORIGIN_HUB");
+    expect(giliran("KELUAR", "CREATED", "HUB_MANAGER", "DROPOFF").berikutStatus).toBe("AT_ORIGIN_HUB");
   });
   it("resi selesai tidak punya langkah berikutnya", () => { expect(giliran("MASUK", "DELIVERED", "HUB_MANAGER").berikut).toBeNull(); });
   it("hitung per fase memisahkan keluar dan masuk", () => {

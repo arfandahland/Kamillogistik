@@ -17,10 +17,10 @@ describe("kode manifest", () => {
     expect(isManifestCode("KML-MKS-JKT-LJ-261118-1432-0007-P")).toBe(false);
   });
   it("langkah muat sampai bongkar mengarah ke manifest, bukan tombol per resi", () => {
-    expect(nextAction("WAREHOUSE", "SORTED_INVOICED")).toMatchObject({ kind: "manifest" });
+    expect(nextAction("HUB_MANAGER", "SORTED_INVOICED")).toMatchObject({ kind: "manifest" });
     expect(nextAction("CONTAINER_DRIVER", "LOADED")).toMatchObject({ kind: "manifest" });
     expect(nextAction("CONTAINER_DRIVER", "IN_TRANSIT_SEA")).toMatchObject({ kind: "manifest" });
-    expect(nextAction("WAREHOUSE", "ARRIVED_DEST_PORT")).toMatchObject({ kind: "manifest" });
+    expect(nextAction("HUB_MANAGER", "ARRIVED_DEST_PORT")).toMatchObject({ kind: "manifest" });
     expect(nextAction("DRIVER", "AT_DEST_HUB")).toMatchObject({ kind: "advance", to: "OUT_FOR_DELIVERY" });
   });
 });

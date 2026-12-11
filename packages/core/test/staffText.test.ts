@@ -7,8 +7,8 @@ describe("tombol langkah berikutnya", () => {
     expect(a).toMatchObject({ kind: "advance", to: "PICKED_UP", label: "Barang sudah saya jemput" });
   });
   it("petugas gudang: terima → timbang", () => {
-    expect(nextAction("WAREHOUSE", "PICKED_UP")).toMatchObject({ kind: "advance", to: "AT_ORIGIN_HUB" });
-    expect(nextAction("WAREHOUSE", "AT_ORIGIN_HUB")).toEqual({ kind: "measure" });
+    expect(nextAction("HUB_MANAGER", "PICKED_UP")).toMatchObject({ kind: "advance", to: "AT_ORIGIN_HUB" });
+    expect(nextAction("HUB_MANAGER", "AT_ORIGIN_HUB")).toEqual({ kind: "measure" });
   });
   it("kurir antar → bukti terima", () => {
     expect(nextAction("DRIVER", "AT_DEST_HUB")).toMatchObject({ to: "OUT_FOR_DELIVERY" });
@@ -17,7 +17,7 @@ describe("tombol langkah berikutnya", () => {
   it("bukan giliran peran ini → tidak ada tombol", () => {
     expect(nextAction("MITRA_POS", "CREATED")).toBeNull();
     expect(nextAction("DRIVER", "PICKED_UP")).toBeNull();
-    expect(nextAction("WAREHOUSE", "DELIVERED")).toBeNull();
+    expect(nextAction("HUB_MANAGER", "DELIVERED")).toBeNull();
     expect(nextAction("DRIVER", "CANCELLED")).toBeNull();
   });
   it("semua teks awam, tanpa istilah teknis", () => {

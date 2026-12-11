@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import LaporanCharts, { type DataLaporan } from "@/components/LaporanCharts";
 import PrintButton from "@/components/PrintButton";
+import KopDok from "@/components/KopDok";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
 import { rupiah, tanggal, tanggalWita } from "@/lib/brand";
@@ -52,7 +53,9 @@ export default async function LaporanPemilik({ searchParams }: { searchParams: P
         <button className="btn sm">Tampilkan</button>
       </form>
       {r.error && <div className="err">{r.error}</div>}
-      {k && r.data && <>
+      {k && r.data && <div className="docprint-card stack">
+        <KopDok />
+        <h2 style={{ margin: 0 }}>Laporan periode {tanggal(dari)} sampai {tanggal(sampai)}</h2>
         <div className="stats" style={{ marginTop: 12 }}>
           <div className="stat"><b>{k.resiBaru}</b><span>Resi dibuat</span></div>
           <div className="stat dx"><b>{k.terkirim}</b><span>Barang sampai</span></div>
@@ -84,13 +87,13 @@ export default async function LaporanPemilik({ searchParams }: { searchParams: P
           {k.klaimTerbuka > 0 && <p style={{ margin: "8px 0 0" }}><Link className="btn ghost" href="/app/klaim">Buka daftar klaim</Link></p>}
         </section>
         <LaporanCharts d={r.data} />
-      </>}
+      </div>}
       <section className="card">
         <h2 style={{ marginTop: 0 }}>Unduh untuk pembukuan (Excel/CSV)</h2>
         <p className="muted" style={{ marginTop: -4 }}>Sesuai periode di atas. Setiap unduhan tercatat di catatan aktivitas.</p>
         <div className="stack">{EKSPOR.map((e) => <a key={e.jenis} className="btn ghost" href={`/app/ekspor/${e.jenis}${qs}`} style={{ justifyContent: "space-between" }}><span>{e.label}<small style={{ display: "block", fontWeight: 500, opacity: .75 }}>{e.ket}</small></span><span aria-hidden="true">⬇</span></a>)}</div>
       </section>
-      <p><PrintButton unduh={false} /></p>
+      <p><PrintButton /></p>
     </main>
   );
 }

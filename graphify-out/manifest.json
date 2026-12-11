@@ -252,9 +252,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/korporat/[id]/page.tsx": {
-    "mtime": 1795526304.540757,
-    "seen": 1795526330.9997401,
-    "ast_hash": "a4532d48205990d0c2992a0d30c23b3c",
+    "mtime": 1797030482.3210204,
+    "seen": 1797030510.8142362,
+    "ast_hash": "bee28abd2ad09256ff67707bd543174c",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/korporat/actions.ts": {
@@ -1110,15 +1110,15 @@
     "semantic_hash": ""
   },
   "packages/core/test/manifest.test.ts": {
-    "mtime": 1795240924.0599785,
-    "seen": 1795243225.5907478,
-    "ast_hash": "e8358551eb8b3f65eae3ee148c7e31ac",
+    "mtime": 1797030461.889701,
+    "seen": 1797030510.8151584,
+    "ast_hash": "c25459adf024065902da7d5705d455ed",
     "semantic_hash": ""
   },
   "packages/core/test/masuk.test.ts": {
-    "mtime": 1794982727.795112,
-    "seen": 1795104170.440511,
-    "ast_hash": "1a6e167bacbdb0c55e3979235df44242",
+    "mtime": 1797030461.8905602,
+    "seen": 1797030510.8151596,
+    "ast_hash": "5efae4d221cff64a68106a33b187fd09",
     "semantic_hash": ""
   },
   "packages/core/test/owner.test.ts": {
@@ -1164,15 +1164,15 @@
     "semantic_hash": ""
   },
   "packages/core/test/staffText.test.ts": {
-    "mtime": 1794960430.3642013,
-    "seen": 1795104170.4405184,
-    "ast_hash": "c69c580148e67d91ce0e38ec2cd719e0",
+    "mtime": 1797030461.8908842,
+    "seen": 1797030510.8151686,
+    "ast_hash": "2a2737b21e78fac75c4e31dffbe15c29",
     "semantic_hash": ""
   },
   "packages/core/test/status.test.ts": {
-    "mtime": 1794982468.2046075,
-    "seen": 1795104170.440519,
-    "ast_hash": "a3f2d93362bbf0fc016f9d115d39f57a",
+    "mtime": 1797030468.2964516,
+    "seen": 1797030510.8151696,
+    "ast_hash": "2ee775804abf1cb2e49374c806f4100f",
     "semantic_hash": ""
   },
   "packages/core/test/tariff.test.ts": {
@@ -1824,9 +1824,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/laporan/page.tsx": {
-    "mtime": 1796998559.8716567,
-    "seen": 1796998884.3274138,
-    "ast_hash": "ee9fd6c2f681e6c66676ec2ecb4855b0",
+    "mtime": 1797030482.3204243,
+    "seen": 1797030510.8142476,
+    "ast_hash": "ec4b88a8e1726ba94e71f27862c3a90a",
     "semantic_hash": ""
   },
   "apps/web/src/components/AngkaHitung.tsx": {
@@ -9210,9 +9210,9 @@
     "semantic_hash": ""
   },
   "packages/core/test/arus.test.ts": {
-    "mtime": 1795479691.3456519,
-    "seen": 1795479962.6614892,
-    "ast_hash": "1edcce99da0fb8f33e623e441991e7de",
+    "mtime": 1797030461.8929536,
+    "seen": 1797030510.815153,
+    "ast_hash": "a70e3972865005b5f3c2381fab11bfc1",
     "semantic_hash": ""
   },
   "apps/web/src/components/Daftar.tsx": {

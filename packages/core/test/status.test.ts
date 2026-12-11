@@ -10,19 +10,19 @@ describe("validateTransition", () => {
     expect(validateTransition("CREATED", "PICKED_UP", "DRIVER")).toEqual({ ok: true, to: "PICKED_UP" });
   });
   it("menolak loncat status", () => {
-    const r = validateTransition("CREATED", "AT_ORIGIN_HUB", "WAREHOUSE");
+    const r = validateTransition("CREATED", "AT_ORIGIN_HUB", "HUB_MANAGER");
     expect(r.ok).toBe(false);
   });
   it("menolak mundur", () => {
     expect(validateTransition("LOADED", "PICKED_UP", "DRIVER").ok).toBe(false);
   });
   it("menolak peran yang salah", () => {
-    const r = validateTransition("CREATED", "PICKED_UP", "WAREHOUSE");
+    const r = validateTransition("CREATED", "PICKED_UP", "MITRA_POS");
     expect(r.ok).toBe(false);
   });
   it("invoice tidak terbit sebelum diukur", () => {
-    expect(validateTransition("AT_ORIGIN_HUB", "SORTED_INVOICED", "WAREHOUSE").ok).toBe(false);
-    expect(validateTransition("AT_ORIGIN_HUB", "SORTED_INVOICED", "WAREHOUSE", { measured: true }).ok).toBe(true);
+    expect(validateTransition("AT_ORIGIN_HUB", "SORTED_INVOICED", "HUB_MANAGER").ok).toBe(false);
+    expect(validateTransition("AT_ORIGIN_HUB", "SORTED_INVOICED", "HUB_MANAGER", { measured: true }).ok).toBe(true);
   });
   it("tidak boleh berangkat antar bila ada selisih koli terbuka", () => {
     const r = validateTransition("AT_DEST_HUB", "OUT_FOR_DELIVERY", "DRIVER", { openDiscrepancy: true });
@@ -82,7 +82,7 @@ describe("hak ubah status", () => {
   it("sama dengan aturan di database", () => {
     expect(canSetStatus("DRIVER", "PICKED_UP")).toBe(true);
     expect(canSetStatus("DRIVER", "AT_ORIGIN_HUB")).toBe(false);
-    expect(canSetStatus("WAREHOUSE", "AT_ORIGIN_HUB")).toBe(true);
+    expect(canSetStatus("HUB_MANAGER", "AT_ORIGIN_HUB")).toBe(true);
     expect(canSetStatus("CONTAINER_DRIVER", "IN_TRANSIT_SEA")).toBe(true);
     expect(canSetStatus("MITRA_POS", "PICKED_UP")).toBe(false);
     expect(canSetStatus("SUPER_ADMIN", "LOADED")).toBe(true);
