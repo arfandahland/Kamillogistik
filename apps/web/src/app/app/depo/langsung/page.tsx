@@ -1,5 +1,6 @@
 import FotoDokumen from "@/components/FotoDokumen";
 import BypassOffline from "@/components/BypassOffline";
+import Daftar from "@/components/Daftar";
 import type { Metadata } from "next";
 import Icon from "@/components/Icon";
 import BackLink from "@/components/BackLink";
@@ -12,7 +13,7 @@ import CatatanDepoKartu, { type Catatan } from "@/components/CatatanDepoKartu";
 export const metadata: Metadata = { title: "Barang Langsung ke Depo" };
 
 /** Kondisi C (bypass): barang datang langsung ke depo. Admin depo hanya mencatat data awal; Kasir yang membuat resi dan harga. */
-export default async function DepoLangsung({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string }> }) {
+export default async function DepoLangsung({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string; hal?: string }> }) {
   const me = await requireRole(["DEPO", "SUPER_ADMIN", "OWNER"]); const sp = await searchParams;
   const q = await staffRpc<{ counts: Record<string, number>; items: Catatan[] }>("depo_intake_list");
   const bisaCatat = me.role === "DEPO";
@@ -42,7 +43,7 @@ export default async function DepoLangsung({ searchParams }: { searchParams: Pro
           </form>
         </details>)}
       <div className="stagger fstack">
-        {(q.data?.items ?? []).map((c) => <CatatanDepoKartu key={c.id} c={c} peran={me.role} />)}
+        {(q.data?.items ?? []).length > 0 && <Daftar p={sp.hal} path="/app/depo/langsung" satuan="catatan" kelas="stagger fstack" ukuran={8} items={(q.data?.items ?? []).map((c) => <CatatanDepoKartu key={c.id} c={c} peran={me.role} />)} />}
         {(q.data?.items ?? []).length === 0 && !q.error && <div className="card kosong-kartu"><span className="kosong-ik"><Icon name="box" size={28} /></span><b>Belum ada catatan</b></div>}
       </div>
     </main>
