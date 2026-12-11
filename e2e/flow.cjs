@@ -1127,7 +1127,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const mg = await login(browser, "manajer@uji.id", PASS, { width: 390, height: 844 });
     ok("Y1 Manajer Gudang bisa masuk", mg.loggedIn);
     const p = mg.page; await p.goto(`${BASE}/app`, { waitUntil: "networkidle" }); await p.waitForTimeout(700);
-    ok("Y2 beranda Kepala gudang menampilkan 5 kartu (perlu tindakan, agenda, papan gudang, kinerja tim, laporan shift) dan satu judul utama", (await p.locator(".hubcard").count()) === 5 && (await p.locator("h1").count()) === 1);
+    ok("Y2 beranda Kepala gudang menampilkan 6 kartu angka, papan gudang, laporan shift (tanpa kinerja tim) dan satu judul utama", (await p.locator(".stats.dash.enam a").count()) === 6 && (await p.locator("h2", { hasText: "Kinerja tim gudang" }).count()) === 0 && (await p.locator(".hubcard.shift").count()) === 1 && (await p.locator("h1").count()) === 1);
     ok("AN1 beranda Kepala gudang tanpa daftar resi dan tanpa kartu arah (arus ada di menu Gudang), kartu Perlu tindakan ada", (await p.locator(".arahkartu").count()) === 0 && (await p.locator("a.card.resi").count()) === 0 && (await p.locator(".hubcard h2", { hasText: "Perlu tindakan" }).count()) === 1 && (await p.locator("h2", { hasText: /Target hari ini|Barang mengendap|Serah terima macet/ }).count()) === 0);
     await p.goto(`${BASE}/app/arus`, { waitUntil: "networkidle" });
     ok("AN2 halaman Arus tetap bisa dibuka Kepala gudang dari menu Gudang", (await p.locator("main h1").count()) >= 1 && (await p.locator(".err").count()) === 0);
@@ -1135,7 +1135,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const kepala = await p.locator(".hubhead").innerText();
     ok("Y3 dashboard terkunci ke Gudang Jakarta dan menampilkan status perhatian", /Gudang Jakarta/.test(kepala) && /(terkendali|perlu perhatian)/.test(kepala), kepala.replace(/\n/g, " "));
     const aksi = await p.$$eval(".tabbar a", (as) => as.map((a) => a.getAttribute("href")));
-    ok("Y4 menu bawah Kepala gudang: Manifest, Pindai, Serah dan Gudang; tanpa Arus, tanpa Masalah, tanpa Resi baru, tanpa tombol pintas ganda di beranda", ["/app/manifest", "/app/pindai", "/app/serah"].every((h) => aksi.includes(h)) && !aksi.includes("/app/arus") && !aksi.includes("/app/baru") && (await p.locator(".hubquick").count()) === 0, aksi.join(","));
+    ok("Y4 menu bawah Kepala gudang: Manifest, Pindai dan Gudang; tanpa Serah, tanpa Arus, tanpa Masalah, tanpa Resi baru, tanpa tombol pintas ganda di beranda", ["/app/manifest", "/app/pindai"].every((h) => aksi.includes(h)) && !aksi.includes("/app/serah") && !aksi.includes("/app/arus") && !aksi.includes("/app/baru") && (await p.locator(".hubquick").count()) === 0, aksi.join(","));
     ok("AD1 dashboard kepala gudang tidak punya tombol Buat resi (resi satu pintu di kasir)", (await p.locator("a[href='/app/baru']").count()) === 0);
     const wa = await p.locator(".shift a.btn").getAttribute("href"); const pesan = decodeURIComponent(wa || "");
     ok("Y5 laporan akhir shift: pesan WhatsApp berisi ringkasan cabang dan angka hari ini", /Ringkasan shift Gudang Jakarta/.test(pesan) && /Resi baru: \d+/.test(pesan) && /Piutang cabang: Rp/.test(pesan), pesan.slice(0, 80));
@@ -1171,7 +1171,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       return a;
     };
     const kas = await cek("kasir@uji.id", PASS, "kasir", 2, ["Kas belum ditutup"]); if (kas) await kas.ctx.close();
-    const kur = await cek("kurir@uji.id", PASS, "kurir", 3, ["Jemput barang", "Antar ke penerima", "Menunggu diterima"]); if (kur) await kur.ctx.close();
+    const kur = await cek("kurir@uji.id", PASS, "kurir", 0, ["Jemput", "Antar"]); if (kur) await kur.ctx.close();
     const sop = await cek("sopir@uji.id", PASS, "sopir", 1, ["Muatan saya"]); if (sop) await sop.ctx.close();
     const kn = await cek("konten.uji@uji.id", "Sandi2026a", "konten", 2, ["Slider beranda", "Ulasan bagus"]); if (kn) await kn.ctx.close();
     const ow = await cek("owner@uji.id", "Pemilik2026x", "owner", 6, ["Pusat peringatan", "Proyeksi omzet bulan ini", "Perbandingan cabang", "Kesehatan sistem"]);
@@ -1272,7 +1272,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const kt = await mg.page.locator("main").innerText();
     ok("AE10 kendala dilaporkan dan tampil terbuka di halaman resi", /Kendala dilaporkan/.test(kt) && /Terbuka/.test(kt) && /ditahan/.test(kt), kt.slice(0, 160));
     await mg.page.goto(`${BASE}/app`, { waitUntil: "networkidle" });
-    ok("AE11 beranda kepala gudang menampilkan penanda kendala terbuka", (await mg.page.locator(".homebadge a[href='/app/kendala']").count()) === 1);
+    ok("AE11 beranda kepala gudang menampilkan penanda kendala terbuka", (await mg.page.locator(".stats a[href='/app/kendala']").count()) === 1);
     await mg.page.goto(`${BASE}/app/kendala`, { waitUntil: "networkidle" });
     ok("AE12 daftar kendala memuat resi tersebut", (await mg.page.locator("main").innerText()).includes(rno)); await noOverflow(mg.page, "Daftar kendala (HP)");
     const pub = await fetch(`${BASE}/lacak/${rno}`); const pubt = await pub.text();
