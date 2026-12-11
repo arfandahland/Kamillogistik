@@ -3114,3 +3114,16 @@ body:has(.appshell) :where(main, .appmain) :where(svg, img, canvas, .ico, .btn, 
 .arus-atas { flex-wrap: wrap; } .arus-atas .arus-tag { white-space: normal; }
 .hubcard > header, .hubgrid article.card > header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; overflow-wrap: anywhere; }
 .rk-isi .rows li { flex-wrap: wrap; } .rk-isi .rows li .num { flex: none; max-width: 100%; overflow-wrap: anywhere; }
+
+/* HP: bagian polos (section.stack tanpa kartu) tidak diberi bayangan; baris manifest ditumpuk rapi (ikon + kode, lalu rute, lalu status) */
+body:has(.appshell) main section.stack:not(.card) { box-shadow: none !important; background: transparent; }
+@media (max-width: 767px) {
+  .mrow { grid-template-columns: 28px minmax(0, 1fr); gap: 6px 12px; align-items: start; padding: 12px; }
+  .mrow > .ico, .mrow > svg { grid-row: 1; grid-column: 1; margin-top: 2px; }
+  .mrow .mk { grid-column: 2; }
+  .mrow .mr { grid-column: 2; padding-top: 6px; border-top: 1px dashed rgba(15, 100, 85, .2); }
+  .mrow .ms { grid-column: 2; align-items: flex-start; text-align: left; }
+  .mrow .mk b { font-size: 14.5px; }
+  .mrow .mr > span { font-weight: 700; }
+}
+.crows > .crow .pill { white-space: nowrap; }
