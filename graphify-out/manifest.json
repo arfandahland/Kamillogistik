@@ -9864,15 +9864,15 @@
     "semantic_hash": ""
   },
   "docs/KEPUTUSAN-DAN-UTANG.md": {
-    "mtime": 1796957365.2696145,
-    "seen": 1796957454.5822127,
-    "ast_hash": "d6236565005959eeffde002c2578f5a7",
+    "mtime": 1796979255.8647628,
+    "seen": 1796979260.6704886,
+    "ast_hash": "968af6a18b913c80a51bf017f983bafd",
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
-    "mtime": 1796948899.164436,
-    "seen": 1796949028.034982,
-    "ast_hash": "c4f4aff3e1f083a23252fe33c04585a7",
+    "mtime": 1796979248.2781954,
+    "seen": 1796979260.6704936,
+    "ast_hash": "c99a3d27784425407bddd1a795c5aa1c",
     "semantic_hash": ""
   },
   "docs/PETA-ARSITEKTUR.md": {
@@ -11127,6 +11127,12 @@
     "mtime": 1796976661.5202174,
     "seen": 1796978128.7974768,
     "ast_hash": "cdaca83cdb78d3dba446545727df6ce1",
+    "semantic_hash": ""
+  },
+  "db/migrations/134_ops_tugaskan_driver.sql": {
+    "mtime": 1796978025.2779346,
+    "seen": 1796979260.6702557,
+    "ast_hash": "3adfb6bbbb7486e81d6dc20161a07600",
     "semantic_hash": ""
   },
   "package-lock.json": {
