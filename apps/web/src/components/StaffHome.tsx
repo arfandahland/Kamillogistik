@@ -69,7 +69,7 @@ export default function StaffHome({ rows, stats, pending, tab, q, canCreate, err
           {hideStats && !hubMode
             ? <div className="pghead"><div><h1>{title}</h1><p className="muted">Semua resi dari seluruh cabang. Ketuk satu resi untuk melihat rinciannya.</p></div></div>
             : <h2>{title}</h2>}
-          {arah && arah.semua.some((r) => r.posisi) && <ArahKartu rows={arah.semua} sel={arah.sel} href={arah.href} />}
+          {arah && (hubMode || arah.semua.some((r) => r.posisi)) && <ArahKartu rows={arah.semua} sel={arah.sel} href={arah.href} />}
           <form className="card searchcard">
             <Icon name="search" size={20} className="ico sicon" />
             <input name="q" defaultValue={q} placeholder="Cari nomor resi atau nama" enterKeyHint="search" aria-label="Cari" />

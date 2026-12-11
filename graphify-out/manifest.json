@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/baru/page.tsx": {
-    "mtime": 1796951795.90605,
-    "seen": 1796952068.4598713,
-    "ast_hash": "0b021e80068cd16a1711da930336db1f",
+    "mtime": 1796952576.5467305,
+    "seen": 1796952598.2106805,
+    "ast_hash": "21b226ba3791f5fc3b420c2c2bd56e5a",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/cari/page.tsx": {
@@ -366,9 +366,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/resi/[id]/cetak/page.tsx": {
-    "mtime": 1795306700.004369,
-    "seen": 1795307707.7703195,
-    "ast_hash": "9646505755337de724aa9ba48e4f9bd2",
+    "mtime": 1796952437.359712,
+    "seen": 1796952598.2156982,
+    "ast_hash": "8ec43d7f1e3a981a8b8dfb485a55ec8c",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/resi/[id]/loading.tsx": {
@@ -684,9 +684,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/Pemindai.tsx": {
-    "mtime": 1795325944.4107823,
-    "seen": 1795326025.6685574,
-    "ast_hash": "33a03a7b1001d970b181dc2583aa9c30",
+    "mtime": 1796952463.4648921,
+    "seen": 1796952598.2197227,
+    "ast_hash": "7ce008d090bbaae89ad0fcc60517d8ba",
     "semantic_hash": ""
   },
   "apps/web/src/components/PemindaiLoader.tsx": {
@@ -822,9 +822,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/lib/panduan.tsx": {
-    "mtime": 1796937736.4139278,
-    "seen": 1796937997.15626,
-    "ast_hash": "0b709002d4320840b31e2765f5edac86",
+    "mtime": 1796952463.4657052,
+    "seen": 1796952598.2217574,
+    "ast_hash": "cc07453a3a6a4ff6675fd65dc6b57799",
     "semantic_hash": ""
   },
   "apps/web/src/lib/publicRpc.ts": {
@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1796952126.106277,
-    "seen": 1796952188.2047951,
-    "ast_hash": "65ca7955aefa1330beb35252125683d4",
+    "mtime": 1796952437.359712,
+    "seen": 1796952598.227427,
+    "ast_hash": "1bffcfe5841a77c6464ec0cd9170d4e9",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "e2e/flow.cjs": {
-    "mtime": 1796951976.3879201,
-    "seen": 1796952068.4610083,
-    "ast_hash": "36eec08e0a5530fc5eaaf56c93292f24",
+    "mtime": 1796952463.4675646,
+    "seen": 1796952598.227818,
+    "ast_hash": "6961d96314a0bab22c648b970165a873",
     "semantic_hash": ""
   },
   "e2e/kamera.cjs": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1796952126.108313,
-    "seen": 1796952188.2053788,
-    "ast_hash": "025f0fc145fc16302cd6c4c665d46fcd",
+    "mtime": 1796952437.359712,
+    "seen": 1796952598.2278957,
+    "ast_hash": "3ab5098183daef7de0ff4da4a1dc4954",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
@@ -1008,21 +1008,21 @@
     "semantic_hash": ""
   },
   "packages/core/src/resi.ts": {
-    "mtime": 1795240885.6940017,
-    "seen": 1795243225.5904834,
-    "ast_hash": "505e0c6fa41bbc629393fd83cec01190",
+    "mtime": 1796952437.359712,
+    "seen": 1796952598.2281134,
+    "ast_hash": "f5c37f7d2918178db994a54cf550b5b3",
     "semantic_hash": ""
   },
   "packages/core/src/service/chat.ts": {
-    "mtime": 1795240897.3174894,
-    "seen": 1795243225.5904856,
-    "ast_hash": "8a4a058706fcafc6c6884596861d8884",
+    "mtime": 1796952437.359712,
+    "seen": 1796952598.2281444,
+    "ast_hash": "bff21f93f1e4cb0c898b594b0e9abd5b",
     "semantic_hash": ""
   },
   "packages/core/src/service/handlers.ts": {
-    "mtime": 1796126593.9949768,
-    "seen": 1796127238.138509,
-    "ast_hash": "415c2b6b4fc582e121591d45f88394b4",
+    "mtime": 1796952437.359712,
+    "seen": 1796952598.2281716,
+    "ast_hash": "2e0eee847564b33b327b7dce3fce69e6",
     "semantic_hash": ""
   },
   "packages/core/src/service/karir.ts": {
@@ -1092,9 +1092,9 @@
     "semantic_hash": ""
   },
   "packages/core/test/chat.test.ts": {
-    "mtime": 1795240924.059308,
-    "seen": 1795243225.5907226,
-    "ast_hash": "a2d982002975781c894eb47abe556e8f",
+    "mtime": 1796952448.6137037,
+    "seen": 1796952598.2284532,
+    "ast_hash": "c7384ee2f382a7eeada49b4dbd9f7326",
     "semantic_hash": ""
   },
   "packages/core/test/followup.test.ts": {
@@ -1140,9 +1140,9 @@
     "semantic_hash": ""
   },
   "packages/core/test/resi.test.ts": {
-    "mtime": 1795240915.1772163,
-    "seen": 1795243225.5908356,
-    "ast_hash": "3f49f0afdfb8a59ae40ecede15a16fde",
+    "mtime": 1796952448.620357,
+    "seen": 1796952598.2286377,
+    "ast_hash": "2f5b5727a0a6e7cda5115598e204cc22",
     "semantic_hash": ""
   },
   "packages/core/test/seo.test.ts": {
@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795240924.0626512,
-    "seen": 1795243225.5910215,
-    "ast_hash": "35aee934ab82198781decb5ffe5593f3",
+    "mtime": 1796952463.4660146,
+    "seen": 1796952598.2303016,
+    "ast_hash": "bf506dfda9e7c91bb2fb91b9e47fb8c6",
     "semantic_hash": ""
   },
   "docs/ARSITEKTUR.md": {
@@ -1478,7 +1478,7 @@
   "db/test/kode_resi.sql": {
     "mtime": 1795241062.9384477,
     "seen": 1796876597.33733,
-    "ast_hash": "5b1e3ef5889dd79e1ead9cb5f85493ae",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "db/test/konten.sql": {
@@ -1550,7 +1550,7 @@
   "db/test/staff_flow.sql": {
     "mtime": 1796637281.0526352,
     "seen": 1796876597.3373835,
-    "ast_hash": "eb34da50de24726ea44af00de6d36ccc",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "db/test/tindak_lanjut.sql": {
@@ -8618,7 +8618,7 @@
   "db/test/revisi_resi.sql": {
     "mtime": 1796937793.9956913,
     "seen": 1796938131.2673182,
-    "ast_hash": "a6a51edf9c9464f72411ad4c5b72f3b1",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "apps/web/src/components/TutupResiPanel.tsx": {
@@ -10148,7 +10148,7 @@
   "db/test/resi_terusan.sql": {
     "mtime": 1796715416.0624933,
     "seen": 1796876597.337372,
-    "ast_hash": "e10e9401730d29dda794672243c8805c",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "docs/video/naskah-narasi.json": {
@@ -11097,6 +11097,12 @@
     "mtime": 1796951821.500983,
     "seen": 1796952068.4602644,
     "ast_hash": "fe78bf35284465edb5c5038ebb0ad34e",
+    "semantic_hash": ""
+  },
+  "db/migrations/129_cari_resi_tanpa_strip.sql": {
+    "mtime": 1796952123.7556384,
+    "seen": 1796952598.2262027,
+    "ast_hash": "7ec8fe7c92667906a0010ca2cdf66184",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -171,6 +171,18 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
 
   console.log("\n[C] Kasir Jakarta membuat resi");
   const kasir = await login(browser, "kasir@uji.id");
+    { // Form resi di HP tampil satu bagian demi satu bagian (balon geser); semua bagian tetap ada di halaman
+      const bl = await browser.newContext({ viewport: { width: 390, height: 844 }, storageState: await kasir.ctx.storageState() }); const bp = await bl.newPage();
+      await bp.goto(`${BASE}/app/baru?balon=1`, { waitUntil: "networkidle" }); await bp.waitForTimeout(400);
+      ok("BL1 form resi HP: hanya satu bagian tampil, ada tombol Lanjut", (await bp.locator(".rbsek:visible").count()) === 1 && (await bp.locator(".rblangkah .btn.green").isVisible()));
+      await bp.click(".rblangkah .btn.green"); await bp.waitForTimeout(300);
+      ok("BL2 Lanjut membuka bagian 2 (Pengirim)", /Pengirim/.test(await bp.locator(".rbsek:visible h2").innerText()));
+      await bp.click(".rbnav a:nth-child(5)"); await bp.waitForTimeout(300);
+      ok("BL3 bagian terakhir menampilkan tombol Buat resi", (await bp.locator(".rbaksi:visible").count()) === 1);
+      await bp.click(".rbaksi button"); await bp.waitForTimeout(400);
+      ok("BL4 isian wajib kosong membuka bagian yang bersangkutan", (await bp.locator(".rbsek:visible").count()) === 1 && !/Jadwal/.test(await bp.locator(".rbsek:visible h2").innerText()));
+      await bl.close();
+    }
   ok("kasir berhasil masuk", kasir.loggedIn);
   {
     const p = kasir.page;

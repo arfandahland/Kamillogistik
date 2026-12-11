@@ -2941,3 +2941,23 @@ body:has(.appshell) .seg :is(a, button).on { background: #059669; color: #fff; b
 .btn.ikon { min-width: 48px; padding-inline: 12px; }
 .kasbaris { padding: 6px 0; border-bottom: 1px solid var(--line); }
 .kasbaris:last-child { border-bottom: 0; }
+
+/* ===== Form resi di HP: satu bagian sekali tampil (balon geser) ===== */
+.rblangkah { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0; }
+.rblangkah[hidden] { display: none; }
+.rblangkah .btn { min-height: 48px; min-width: 104px; justify-content: center; }
+@keyframes rbgeser { from { opacity: 0; transform: translateX(28px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (max-width: 899px) {
+  .rbform[data-balon] .rbsek:not(.aktif) { display: none; }
+  .rbform[data-balon] .rbsek.aktif { animation: rbgeser .28s var(--ease, ease-out); }
+  .rbform[data-balon][data-akhir="false"] .rbaksi { display: none; }
+  .rbnav a.on { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .rbnav a.on span { background: #fff; color: var(--teal); }
+}
+@media (prefers-reduced-motion: reduce) { .rbform[data-balon] .rbsek.aktif { animation: none; } }
+@media (max-width: 899px) {
+  .sembunyi-hp { display: none; }
+  body:has(.appshell) .rbnav a.on, .rbform .rbnav a.on { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .rblangkah .small { white-space: nowrap; }
+}
+@media (min-width: 900px) { body:has(.appshell) .stats.dash.tiga { grid-template-columns: repeat(3, minmax(0, 1fr)); } body:has(.appshell) .stats.dash.tiga > :nth-child(3) { grid-column: auto; } }
