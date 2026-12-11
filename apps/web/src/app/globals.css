@@ -3046,3 +3046,7 @@ body .rbform .rbaksi .btn, body .rbform .rbaksi button { width: auto; min-width:
   body:has(.docprint) .docprint { position: static !important; border: 0; padding: 0; width: 100%; font-size: 11.5pt; }
   .docprint table { font-size: 10.5pt; }
 }
+/* Manifest dan surat jalan dicetak lanskap: tabel lebar tetap berbentuk tabel (tidak berubah jadi kartu) dan hemat kertas */
+.docprint.lanskap { page: dok-lanskap; }
+@page dok-lanskap { size: A4 landscape; margin: 10mm; }
+@media print { .docprint table.tkartu, .docprint table.tkartu tbody, .docprint table.tkartu tr, .docprint table.tkartu td { display: revert !important; } }
