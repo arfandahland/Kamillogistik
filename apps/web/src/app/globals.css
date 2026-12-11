@@ -3082,3 +3082,10 @@ body:has(.appshell) :where(main, .appmain) :where(div, span, b, strong, small, p
 body:has(.appshell) :where(main, .appmain) :where(.pill, .chip, .btn, .tab, button, .stat, .kcard) { min-width: 0; max-width: 100%; }
 body:has(.appshell) :where(main, .appmain) :where(.stats, .kh-grid, .arus-list, .hp-grid, .mvlist, .brs, .posrow, .toprow, .meta, .pghead) { min-width: 0; }
 body:has(.appshell) :where(main, .appmain) :where(.stats, .kh-grid, .arus-list, .mvlist) > * { min-width: 0; }
+
+/* ANTI-TERPOTONG tahap 3: kolom grid/flex boleh menyusut (min-width: 0) sehingga isi panjang tidak melebarkan kartu melewati layar. Ikon, tombol, dan label status tetap utuh. */
+body:has(.appshell) :where(main, .appmain) :where(div, section, article, form, details, summary, ul, ol, li, header, footer, span, small, b, strong, p, a, label, dl, dd, dt) { min-width: 0; }
+body:has(.appshell) :where(main, .appmain) :where(svg, img, canvas, .ico, .btn, .pill, .chip, .badge, input, select, textarea, button) { flex-shrink: 0; }
+@media (max-width: 600px) {
+  body:has(.appshell) :where(main, .appmain) :where(.no, .mono, .toprow b, .lcode) { white-space: normal; overflow-wrap: anywhere; }
+}

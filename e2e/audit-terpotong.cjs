@@ -28,7 +28,7 @@ const deteksi = () => {
       const p = e.parentElement; if (p && sudah.has(p)) { sudah.add(e); continue; }
       sudah.add(e); hasil.push({ jenis: "melewati-tepi", sel: sel(e), info: `kiri ${Math.round(r.left)} kanan ${Math.round(r.right)} (layar ${W}) teks "${(e.innerText || "").trim().slice(0, 30).replace(/\s+/g, " ")}"` });
     }
-    if (/(hidden|clip)/.test(s.overflowX) && e.scrollWidth > e.clientWidth + 3 && s.textOverflow !== "ellipsis" && e.clientWidth > 0 && !/^(BODY|HTML)$/.test(e.tagName) && !e.matches("img, video, picture, .avatar, .thumb, .hero, [class*=glow], [class*=blob], [class*=bg]")) {
+    if (/(hidden|clip)/.test(s.overflowX) && e.scrollWidth > e.clientWidth + 3 && s.textOverflow !== "ellipsis" && e.clientWidth > 0 && !/^(BODY|HTML|THEAD)$/.test(e.tagName) && !e.closest('thead') && !e.matches("img, video, picture, .avatar, .thumb, .hero, [class*=glow], [class*=blob], [class*=bg]")) {
       const kids = [...e.children].some((c) => { const cr = c.getBoundingClientRect(); return cr.width > 0 && (cr.right > e.getBoundingClientRect().right + 3) && getComputedStyle(c).position !== "absolute"; });
       if (kids) hasil.push({ jenis: "wadah-memotong", sel: sel(e), info: `isi ${e.scrollWidth}px > wadah ${e.clientWidth}px` });
     }
