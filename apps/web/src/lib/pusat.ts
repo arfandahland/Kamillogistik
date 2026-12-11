@@ -87,8 +87,8 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
       const grup = [
         G("operasional", "Operasi", "Operasional harian", "Pantau muatan, pelanggan, dan masalah.", "truck", K("/app/keputusan", "/app/ringkasan", "/app/peta", "/app/semua", "/app/manifest", "/app/mv", "/app/tindak-lanjut", "/app/kendala", "/app/terlambat", "/app/jemput", "/app/klaim", "/app/cari")),
         G("uang", "Uang", "Uang dan laporan", "Pemasukan, piutang, margin, dan komisi.", "cash", K("/app/keuangan", "/app/keuangan/belum-ditagih", "/app/tagihan", "/app/kas", "/app/bayar-tujuan", "/app/laba-rugi", "/app/margin", "/app/marketing/laporan", "/app/keuangan/komisi", "/app/laporan")),
-        G("orang", "Orang", "Petugas dan pegawai", "Akun petugas, karyawan, absensi, dan kepegawaian.", "users", K("/app/petugas", "/app/karyawan", "/app/pegawai", "/app/keuangan/input-absen", "/app/keuangan/kehadiran", "/app/absen/qr", "/app/absen/tinjau")),
-        G("mitra", "Mitra", "Mitra, pelanggan, dan rekrutmen", "Gerai mitra, pelanggan korporat, calon mitra, dan lamaran kerja.", "store", K("/app/mitra", "/app/korporat", "/app/calon-mitra", "/app/rekrutmen", "/app/lamaran")),
+        G("orang", "Orang", "Petugas dan pegawai", "Akun petugas, karyawan, absensi, dan kepegawaian.", "users", K("/app/petugas", "/app/karyawan", "/app/pegawai", "/app/keuangan/kehadiran", "/app/absen/tinjau")),
+        G("mitra", "Mitra", "Mitra, pelanggan, dan rekrutmen", "Gerai mitra, pelanggan korporat, calon mitra, dan lamaran kerja.", "store", K("/app/mitra", "/app/korporat", "/app/calon-mitra", "/app/lamaran")),
         G("harga", "Harga", "Harga dan rute", "Tarif master Kasir, harga publik, riwayat perubahan, dan hub transit.", "tag", K("/app/tarif", "/app/harga-publik", "/app/tarif/riwayat", "/app/rute-hub")),
         G("sistem", "Sistem", "Website dan sistem", "Konten website, pengaturan, catatan aktivitas, dan pembersihan data.", "sliders", K("/app/konten", "/app/pengaturan", "/app/catatan", "/app/hapus-resi")),
         AKUN,
@@ -96,15 +96,13 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
       return { judul: "Kelola bisnis", sapa: "Semua pengaturan dikelompokkan menurut pekerjaannya. Setiap perubahan tercatat permanen.", grup };
     }
     case "MITRA_POS": return { judul: "Pusat Kasir", sapa: "Semua alat Kasir, dikelompokkan menurut pekerjaannya.", grup: [
-      G("kontak", "Kontak", "Pelanggan", "Jaga hubungan, jawab pertanyaan, dan pantau resi terlambat.", "users", [DIHUBUNGI, CARI]),
-      G("kas", "Kas", "Kas dan masalah", "Tutup kas harian, kendala resi cabang Anda, setoran COD (hanya baca), serta hasil timbang dari Kepala gudang (hanya lihat).", "cash", [KAS, KENDALA, CODM, DARIDEPO]), AKUN] };
+      G("lain", "Lainnya", "Pelanggan, kas, dan masalah", "Hubungi pelanggan, tutup kas harian, kendala resi cabang Anda, setoran COD (hanya baca), barang dari depo, dan arus barang cabang.", "grid", [DIHUBUNGI, CARI, KAS, KENDALA, CODM, DARIDEPO, ARUS]), AKUN] };
     case "FINANCE_CABANG": return { judul: "Pusat Keuangan Cabang", sapa: "Pembayaran barang di cabang tujuan dan tutup kas.", grup: [
       G("uang", "", "Uang cabang", "Validasi pembayaran dan tutup kas.", "cash", [BAYARTUJ, KAS, { href: "/app/marketing/laporan", icon: "users", t: "Laporan marketing", d: "Resi cabang Anda per marketing, lengkap dengan omzet." }]), AKUN] };
     case "DEPO": return { judul: "Pusat Depo", sapa: "Validasi fisik barang di kontainer, manifest, dan depo. Resi dibuat Kasir.", grup: [
       G("lain", "Lainnya", "Alat bantu depo", "Timbang dan cari resi. Kendala dilaporkan dari kartu resi.", "grid", [GUDANG, TIMBANG, CARI]), AKUN] };
-    case "HUB_MANAGER": return { judul: "Pusat Gudang", sapa: "Muatan, masalah, dan pelanggan cabang Anda.", grup: [
-      G("gudang", "Gudang", "Muatan dan barang", "Penimbangan, sortir, dan pencarian.", "layers", [TIMBANG, GUDANG, SORTIR, CARI]),
-      G("masalah", "Masalah", "Masalah dan pelanggan", "Yang perlu ditindaklanjuti hari ini.", "alert", [KENDALA, TERLAMBAT, DIHUBUNGI]), AKUN] };
+    case "HUB_MANAGER": return { judul: "Pusat Gudang", sapa: "Timbang, penempatan, sortir, dan kendala di gudang cabang Anda.", grup: [
+      G("gudang", "Gudang", "Barang di gudang", "Isi berat barang, tempatkan, sortir, dan tangani kendala.", "layers", [TIMBANG, GUDANG, SORTIR, KENDALA, ARUS, CARI]), AKUN] };
     case "DRIVER": return { judul: "Pusat Kurir", sapa: "Tugas jemput dan antar Anda.", grup: [
       G("lain", "Lainnya", "Setoran", "Setoran COD dari penerima. Kendala dilaporkan dari kartu resi.", "grid", [CODM]), AKUN] };
     case "CONTAINER_DRIVER": return { judul: "Pusat Sopir", sapa: "Muatan yang Anda bawa.", grup: [

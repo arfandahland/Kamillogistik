@@ -115,3 +115,10 @@ Tidak ada peran PIC Pelabuhan tersendiri. PIC Pelabuhan adalah Admin Depo (peran
 - Peran Dispatcher dihapus. Armada dan penugasan jemput dipegang Kepala Operasional (menu Tugas, Jemput, Armada, Akun). Kasir tetap boleh menugaskan jemput. Alur manifest (segel, serah ke sopir, berangkat) tidak berubah.
 - Akun baru berperan Dispatcher ditolak di database. Akun Dispatcher lama tidak diubah otomatis; Super Admin memindahkannya ke peran lain secara sadar.
 - Utang: nilai DISPATCHER masih ada di CHECK constraint `employee_profiles` dan `staff_invites` (dibiarkan agar data lama tidak rusak); hapus setelah tidak ada akun berperan itu.
+
+## Rapikan beranda per peran (arahan pemilik, 11 Des 2026)
+- Staf gudang sudah tidak ada. Kepala gudang yang mengisi berat barang (Timbang); hasilnya langsung terlihat di Kasir.
+- Gudang 1 dan 2 hanya ada di Makassar; cabang lain satu gudang. Penempatan dan QC serta Sortir tetap di menu Gudang.
+- Beranda Kepala gudang: empat angka (di gudang, diterima, dimuat, sampai ke penerima), satu kartu "Perlu tindakan" (barang mengendap, selisih manifest, serah terima macet), agenda manifest, lalu lipatan Lainnya (papan gudang, kinerja tim, laporan shift ke WhatsApp Pemilik yang dipertahankan untuk laporan harian tiap divisi). Target harian, tombol pintas ganda, dan daftar resi di bawah beranda dibuang.
+- Menu bawah Kepala gudang: Beranda, Manifest, Pindai, Serah, Gudang (Timbang, Penempatan dan QC, Sortir, Kendala, Arus, Cari). Arus Kasir pindah ke Pusat.
+- Berikutnya: PIC, CS, Owner/Super Admin (tumpang tindih Tarif, Karyawan/Pegawai/Absensi, laporan).
