@@ -13,3 +13,14 @@ export async function serahkanManifest(fd: FormData) {
   if (r.error || !r.data) redirect("/app/operasi?e=" + encodeURIComponent(r.error ?? "Gagal menyerahkan manifest."));
   redirect("/app/operasi?ok=" + encodeURIComponent(`Manifest ${r.data.kode} diserahkan ke ${r.data.picNama}.`));
 }
+
+/** Tugaskan (atau alihkan) manifest ke Driver tertentu. Driver kosong = cabut penugasan. */
+export async function tugaskanDriver(fd: FormData) {
+  const id = String(fd.get("id") ?? "");
+  const drv = String(fd.get("driver") ?? "");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) redirect("/app/operasi?e=" + encodeURIComponent("Manifest tidak valid."));
+  const r = await staffRpc<{ driverNama: string | null; kode: string }>("ops_tugaskan_driver", { p_manifest: id, p_driver: /^[0-9a-f-]{36}$/i.test(drv) ? drv : null });
+  revalidatePath("/app/operasi");
+  if (r.error || !r.data) redirect("/app/operasi?e=" + encodeURIComponent(r.error ?? "Gagal menugaskan driver."));
+  redirect("/app/operasi?ok=" + encodeURIComponent(r.data.driverNama ? `Manifest ${r.data.kode} ditugaskan ke ${r.data.driverNama}.` : `Penugasan manifest ${r.data.kode} dicabut.`));
+}

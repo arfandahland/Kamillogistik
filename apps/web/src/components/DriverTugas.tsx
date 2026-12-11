@@ -19,7 +19,8 @@ const WAKTU: Record<string, string> = { PAGI: "pagi", SIANG: "siang", SORE: "sor
 const tgl = (s: string | null) => (s ? new Date(s + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long" }) : "Tanpa jadwal");
 
 /** Beranda Driver: hanya tugas. Resi baru dengan cara masuk "dijemput" muncul sendiri di sini. */
-export default function DriverTugas({ d, pesanan, galat, ok, tab = "jemput", hal }: { d: DriverTugasData; pesanan: Tugas[]; galat?: string | null; ok?: string; tab?: string; hal?: string }) {
+export type ManifestSaya = { id: string; kode: string; moda: string; status: string; tujuan: string | null; at: string | null; resi: { id: string; resiNo: string }[] };
+export default function DriverTugas({ d, pesanan, manifest = [], galat, ok, tab = "jemput", hal }: { d: DriverTugasData; pesanan: Tugas[]; manifest?: ManifestSaya[]; galat?: string | null; ok?: string; tab?: string; hal?: string }) {
   const jemputSaya = d.jemput.filter((j) => j.saya);
   const jemputBebas = d.jemput.filter((j) => !j.saya);
   return (
@@ -39,6 +40,12 @@ export default function DriverTugas({ d, pesanan, galat, ok, tab = "jemput", hal
       {ok && <div className="ok" role="status">{ok}</div>}
       {galat && <div className="err" role="alert">{galat}</div>}
 
+      {manifest.length > 0 && (
+        <section className="card hubcard stack" style={{ gap: 6 }} aria-label="Manifest ditugaskan">
+          <h2 style={{ margin: 0 }}>Manifest ditugaskan kepada Anda</h2>
+          <ul className="rows">{manifest.map((m) => <li key={m.id}><span><b>{m.kode}</b><small>{m.tujuan ?? "-"} · {m.resi.length} resi</small></span><span className="pill go">{m.status === "IN_TRANSIT" ? "Berjalan" : "Siap berangkat"}</span></li>)}</ul>
+          <p className="muted small" style={{ margin: 0 }}>Kepala Operasional yang menugaskan. Resi di dalamnya: {manifest.flatMap((m) => m.resi).slice(0, 6).map((r) => r.resiNo).join(", ")}{manifest.reduce((a, m) => a + m.resi.length, 0) > 6 ? ", …" : ""}</p>
+        </section>)}
       {tab === "jemput" && <div className="card hubcard stack" style={{ gap: 8 }}>
         <h2 style={{ margin: 0 }}>Jemput barang</h2>
         <p className="muted small" style={{ margin: 0 }}>Muncul otomatis begitu Kasir menerbitkan resi dengan cara masuk dijemput. Ketuk Ambil tugas agar driver lain tidak menjemput barang yang sama.</p>
