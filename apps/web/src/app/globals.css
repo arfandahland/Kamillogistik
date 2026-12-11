@@ -3050,3 +3050,12 @@ body .rbform .rbaksi .btn, body .rbform .rbaksi button { width: auto; min-width:
 .docprint.lanskap { page: dok-lanskap; }
 @page dok-lanskap { size: A4 landscape; margin: 10mm; }
 @media print { .docprint table.tkartu, .docprint table.tkartu tbody, .docprint table.tkartu tr, .docprint table.tkartu td { display: revert !important; } }
+/* Cetak potret A4: daftar resi tetap berupa tabel daftar (bukan kartu), kolom dipadatkan agar muat */
+@media print {
+  .docprint table { font-size: 9pt; table-layout: auto; }
+  .docprint th, .docprint td { padding: 3px 5px; }
+  .docprint .mono { font-size: 8pt; word-break: break-all; }
+  .docprint .dok-resi th:nth-child(1), .docprint .dok-resi td:nth-child(1) { width: 7mm; }
+  .docprint .dok-resi th:last-child, .docprint .dok-resi td:last-child { width: 9mm; text-align: center; }
+  .docprint h1 { font-size: 15pt; }
+}

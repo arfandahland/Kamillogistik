@@ -25,7 +25,7 @@ export default async function CetakManifest({ params }: { params: Promise<{ id: 
     <main className="wrap section stack">
       <BackLink href={`/app/manifest/${id}`} ke="manifest" />
       <div className="noprint resiact"><PrintButton label="Cetak manifest" /></div>
-      <article className="docprint lanskap">
+      <article className="docprint">
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "start" }}>
           <div>
             <h1>MANIFEST MUATAN · {MODA_LABEL[m.mode].toUpperCase()}</h1>
