@@ -10,10 +10,13 @@ const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 export async function catatBarangLangsung(fd: FormData) {
   const qty = Number(str(fd, "qty")) || 1;
   const berat = str(fd, "berat") ? Number(str(fd, "berat").replace(",", ".")) : null;
+  const vol = str(fd, "volume").replace(",", "."), bk = str(fd, "beratKontainer").replace(",", ".");
+  const ukuran = [Number.isFinite(Number(vol)) && vol ? `Volume ${vol} m³` : "", Number.isFinite(Number(bk)) && bk ? `Berat kontainer ${bk} kg` : ""].filter(Boolean).join(" · ");
+  const catatan = [ukuran, str(fd, "catatan")].filter(Boolean).join(" | ").slice(0, 300);
   const { data, error } = await staffRpc<{ code: string }>("depo_intake_create", {
     p_sender: str(fd, "pengirim"), p_sender_phone: str(fd, "hpPengirim") || null, p_receiver: str(fd, "penerima") || null, p_receiver_phone: str(fd, "hpPenerima") || null,
     p_destination: str(fd, "tujuan") || null, p_item: str(fd, "barang"), p_qty: qty, p_weight: berat != null && Number.isFinite(berat) ? berat : null,
-    p_container: str(fd, "kontainer") || null, p_note: str(fd, "catatan") || null, p_photo: str(fd, "foto") || null,
+    p_container: str(fd, "kontainer") || null, p_note: catatan || null, p_photo: str(fd, "foto") || null,
   });
   revalidatePath("/app/depo/langsung"); revalidatePath("/app/dari-depo");
   if (error || !data) redirect(`/app/depo/langsung?e=${encodeURIComponent(error ?? "Catatan belum tersimpan")}`);

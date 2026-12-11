@@ -131,3 +131,11 @@ Tidak ada peran PIC Pelabuhan tersendiri. PIC Pelabuhan adalah Admin Depo (peran
 - Menu bawah Kasir: Beranda, Resi baru, Manifest, Lainnya (tanpa Serah). Tindak lanjut: satu tombol Chat WhatsApp yang otomatis mencatat "sudah dihubungi". Tutup kas, tindak lanjut, dan kendala memakai daftar pintar (cari, saring, halaman).
 - Kendala pengiriman: Kasir hanya memantau; melapor dan menyelesaikan tetap tugas Kepala gudang (RPC `issue_open`/`issue_resolve`).
 - Utang: 8 uji unit `packages/core` peninggalan era staf gudang masih gagal (sama sebelum perubahan ini).
+
+## Revisi menyeluruh Kepala gudang, Driver, Operasional, Depo (arahan pemilik, 11 Des 2026; migrasi 131 sampai 134)
+- **Kepala gudang:** beranda 6 kartu angka (Paket belum diproses, Stok siap kirim, Transit/sortir, Barang masuk, Barang keluar, Kendala) plus Papan gudang dan laporan shift. Serah Terima dihapus dari menu (Kasir, Kepala gudang, Driver). Pindai, timbang, dan penempatan dijadikan satu alur; "Stok belum siap" dari `hub_stok_belum_siap` (migrasi 131).
+- **Kinerja tim** dipindah dari Kepala gudang ke Kepala Cabang (`kacab_kinerja_tim`, migrasi 132). "Pelanggan perlu dihubungi" dihapus dari Kepala gudang.
+- **Driver:** Sopir Kontainer digabung ke Driver (migrasi 133). Semua fungsi yang mengizinkan CONTAINER_DRIVER kini mengizinkan DRIVER; akun lama dikonversi. Nilai CONTAINER_DRIVER tetap sah di CHECK untuk riwayat, tetapi tidak dipakai lagi. Beranda Driver: tab kapsul Jemput, Sudah dijemput, Antar.
+- **Kepala Operasional:** menugaskan manifest ke Driver tertentu, melihat beban tiap Driver, mengalihkan, dan peringatan resi mengendap lebih dari 3 hari (migrasi 134). Driver melihat manifest yang ditugaskan di berandanya.
+- **PIC Depo:** daftar Siap muat dan Langsung ringkas berhalaman.
+- **Utang:** release gate Keuangan Cabang/MV sebelum berangkat, gerbang pengantaran akhir (Lunas/COD/ACC), e-Surat Jalan ber-QR, rekap Driver, input Berat Volume dan Berat Kontainer di Depo Langsung, alat bantu Depo baru (Seal Tracker, Monitoring CBM, Stuffing/Stripping Log). 8 tes unit `packages/core` era Staf gudang masih gagal (lama).
