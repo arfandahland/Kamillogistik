@@ -122,3 +122,12 @@ Tidak ada peran PIC Pelabuhan tersendiri. PIC Pelabuhan adalah Admin Depo (peran
 - Beranda Kepala gudang: empat angka (di gudang, diterima, dimuat, sampai ke penerima), satu kartu "Perlu tindakan" (barang mengendap, selisih manifest, serah terima macet), agenda manifest, lalu lipatan Lainnya (papan gudang, kinerja tim, laporan shift ke WhatsApp Pemilik yang dipertahankan untuk laporan harian tiap divisi). Target harian, tombol pintas ganda, dan daftar resi di bawah beranda dibuang.
 - Menu bawah Kepala gudang: Beranda, Manifest, Pindai, Serah, Gudang (Timbang, Penempatan dan QC, Sortir, Kendala, Arus, Cari). Arus Kasir pindah ke Pusat.
 - Berikutnya: PIC, CS, Owner/Super Admin (tumpang tindih Tarif, Karyawan/Pegawai/Absensi, laporan).
+
+## Poles Kasir (arahan pemilik, 11 Des 2026; migrasi 129 dan 130)
+- Resi baru lebih pendek: `KML-<asal>-<tujuan>-<YYMMDD>-<urut4>` (tanpa huruf moda, jemput, jam, dan huruf cek). Resi lama (format panjang, KLX) tetap sah dan bisa dilacak. Kode manifest tidak berubah.
+- Pencarian resi, barcode, dan manifest mengabaikan tanda hubung (migrasi 129), jadi `KMLJKTMKS2612110001` tetap ketemu.
+- Form resi Kasir satu kartu bernomor 1 sampai 5 (Rute, Pengirim, Penerima, Barang, Jadwal dan pembayaran) dengan tombol "Buat resi" menempel di bawah. Tanpa wizard.
+- Marketing dipilih lewat kotak pilih yang bisa dicari. Packing kayu punya rincian opsional yang masuk biaya lain dan catatan kondisi.
+- Menu bawah Kasir: Beranda, Resi baru, Manifest, Lainnya (tanpa Serah). Tindak lanjut: satu tombol Chat WhatsApp yang otomatis mencatat "sudah dihubungi". Tutup kas, tindak lanjut, dan kendala memakai daftar pintar (cari, saring, halaman).
+- Kendala pengiriman: Kasir hanya memantau; melapor dan menyelesaikan tetap tugas Kepala gudang (RPC `issue_open`/`issue_resolve`).
+- Utang: 8 uji unit `packages/core` peninggalan era staf gudang masih gagal (sama sebelum perubahan ini).

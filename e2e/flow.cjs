@@ -1283,6 +1283,11 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("AE14 kendala bisa diselesaikan kepala gudang", /Kendala selesai/.test(await pesan(mg.page)));
     await mg.page.goto(`${BASE}/app/kendala?s=selesai`, { waitUntil: "networkidle" });
     ok("AE15 kendala yang selesai pindah ke tab Selesai", (await mg.page.locator("main").innerText()).includes(rno));
+    { const kq = await login(browser, "kasir@uji.id");
+      await kq.page.goto(`${BASE}/app/kendala?s=selesai`, { waitUntil: "networkidle" });
+      const kt2 = await kq.page.locator("main").innerText();
+      ok("AE15c Kasir bisa melihat daftar kendala (hanya pantau)", /Kendala pengiriman/.test(kt2) && kt2.includes(rno) && /Kepala gudang/.test(kt2));
+      await kq.ctx.close(); }
     await mg.page.goto(`${BASE}/app/resi/${rid}`, { waitUntil: "networkidle" });
     const jpg = await mg.page.screenshot({ type: "jpeg", quality: 40 });
     await mg.page.selectOption("#jenis-kendala", "RUSAK"); await mg.page.fill("#catatan-kendala", "Kardus penyok di sudut, isi aman");

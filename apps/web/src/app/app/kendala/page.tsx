@@ -19,6 +19,7 @@ export default async function Kendala({ searchParams }: { searchParams: Promise<
   const tab = sp.s === "selesai" ? "RESOLVED" : "OPEN";
   const [r, lain] = await Promise.all([staffRpc<Row[]>("issue_list", { p_status: tab }), staffRpc<Row[]>("issue_list", { p_status: tab === "OPEN" ? "RESOLVED" : "OPEN" })]);
   const tert = ["MITRA_POS", "HUB_MANAGER", "SUPER_ADMIN"].includes((await getMe()).data?.role ?? "") ? await staffRpc<{ id: string; resiNo: string; receiver: string; note: string | null; at: string; manifest: string | null }[]>("tertinggal_list") : null;
+  const kasir = (await getMe()).data?.role === "MITRA_POS";
   const rows = r.data ?? [];
   const terbuka = tab === "OPEN" ? rows : lain.data ?? [];
   const selesai = tab === "RESOLVED" ? rows : lain.data ?? [];
@@ -26,7 +27,7 @@ export default async function Kendala({ searchParams }: { searchParams: Promise<
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <BackLink />
-      <div className="pghead"><div><h1>Kendala pengiriman</h1><p className="muted">Salah sortir, barang rusak, gagal kirim, retur, dan barang ditahan. Selesaikan dari halaman resinya.</p></div></div>
+      <div className="pghead"><div><h1>Kendala pengiriman</h1><p className="muted">Salah sortir, barang rusak, gagal kirim, retur, dan barang ditahan. {kasir ? "Kasir memantau; kendala dilaporkan dan diselesaikan Kepala gudang." : "Selesaikan dari halaman resinya."}</p></div></div>
       <StatRow items={[
         { ikon: "alert", n: terbuka.length, label: "Kendala terbuka", warm: terbuka.length > 0, href: "/app/kendala" },
         { ikon: "clock", n: lama, label: "Terbuka lebih dari sehari", warm: lama > 0 },

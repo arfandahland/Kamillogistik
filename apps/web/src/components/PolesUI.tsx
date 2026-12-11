@@ -32,10 +32,13 @@ function rapikan(akar: ParentNode) {
 export default function PolesUI() {
   const path = usePathname();
   useEffect(() => {
-    rapikan(document);
+    // Dikerjakan saat peramban senggang dan hanya di dalam <main>, supaya klik dan gulir di HP tidak tersendat.
+    const senggang = (f: () => void) => ("requestIdleCallback" in window ? (window as any).requestIdleCallback(f, { timeout: 600 }) : setTimeout(f, 200));
+    senggang(() => rapikan(document));
     let t: ReturnType<typeof setTimeout> | undefined;
-    const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => rapikan(document), 140); });
-    mo.observe(document.body, { childList: true, subtree: true });
+    const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => senggang(() => rapikan(document)), 350); });
+    const akar = document.querySelector("main") ?? document.body;
+    mo.observe(akar, { childList: true, subtree: true });
     return () => { clearTimeout(t); mo.disconnect(); };
   }, [path]);
   return null;
