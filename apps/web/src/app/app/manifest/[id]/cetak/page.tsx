@@ -13,7 +13,7 @@ import BackLink from "@/components/BackLink";
 export const metadata: Metadata = { title: "Cetak Manifest" };
 export const dynamic = "force-dynamic";
 type M = { id: string; code: string; status: string; mode: "LAUT" | "DARAT" | "UDARA"; seal: string | null; container: string | null; carrier: string | null; departureAt: string | null; eta: string | null; createdAt: string;
-  origin: { city: string; name: string }; dest: { city: string; name: string }; shipments: { id: string; resiNo: string; receiver: string; basis?: string | null; items: { barcode: string; kg: number | null; cbm?: number }[] }[]; totals: { cbm?: number; resi: number; items: number; kg: number } };
+  origin: { city: string; name: string }; dest: { city: string; name: string }; shipments: { id: string; resiNo: string; receiver: string; sender?: string | null; isi?: string | null; basis?: string | null; items: { barcode: string; kg: number | null; cbm?: number }[] }[]; totals: { cbm?: number; resi: number; items: number; kg: number } };
 
 export default async function CetakManifest({ params }: { params: Promise<{ id: string }> }) {
   await requireRole(PERAN_MANIFEST);
@@ -40,15 +40,15 @@ export default async function CetakManifest({ params }: { params: Promise<{ id: 
           <tr><th>Kontainer / AWB</th><td>{m.container ?? "-"}</td><th>{m.mode === "UDARA" ? "Penerbangan" : m.mode === "DARAT" ? "Truk" : "Kapal"}</th><td>{m.carrier ?? "-"}</td></tr>
           <tr><th>Nomor segel</th><td>{m.seal ?? "-"}</td><th>Berangkat / tiba</th><td>{m.departureAt ? tanggalWaktu(m.departureAt) : "-"} / {m.eta ? tanggalWaktu(m.eta) : "-"}</td></tr>
         </tbody></table>
-        <table className="dok-resi"><thead><tr><th>No</th><th>Kode resi / kode barang</th><th>Penerima</th><th className="num">Koli</th><th className="num">Berat</th><th className="num">Kubikasi</th><th>Cek</th></tr></thead>
+        <table className="dok-resi"><thead><tr><th>No</th><th>Kode resi / kode barang</th><th>Pengirim → Penerima</th><th>Isi barang</th><th className="num">Koli</th><th className="num">Berat</th><th className="num">Kubikasi</th><th>Cek</th></tr></thead>
           <tbody>{m.shipments.map((s, i) => {
             const kg = s.items.reduce((a, it) => a + Number(it.kg ?? 0), 0), cbm = s.items.reduce((a, it) => a + Number(it.cbm ?? 0), 0);
             return [
-              <tr key={s.id} className="hd"><td>{i + 1}</td><td className="mono">{s.resiNo}</td><td>{s.receiver}</td><td className="num">{s.items.length}</td><td className="num">{s.basis === "M3" ? "-" : `${kg.toLocaleString("id-ID")} kg`}</td><td className="num">{cbm.toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³</td><td>☐</td></tr>,
-              ...s.items.map((it, j) => <tr key={`${s.id}-${j}`}><td className="sub" /><td className="sub mono" colSpan={2}>{it.barcode}</td><td className="sub num">1</td><td className="sub num">{s.basis === "M3" || it.kg == null ? "-" : `${Number(it.kg).toLocaleString("id-ID")} kg`}</td><td className="sub num">{Number(it.cbm ?? 0).toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³</td><td className="sub">☐</td></tr>),
+              <tr key={s.id} className="hd"><td>{i + 1}</td><td className="mono">{s.resiNo}</td><td>{s.sender ? `${s.sender} → ` : ""}{s.receiver}</td><td>{s.isi ?? "-"}</td><td className="num">{s.items.length}</td><td className="num">{s.basis === "M3" ? "-" : `${kg.toLocaleString("id-ID")} kg`}</td><td className="num">{cbm.toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³</td><td>☐</td></tr>,
+              ...s.items.map((it, j) => <tr key={`${s.id}-${j}`}><td className="sub" /><td className="sub mono" colSpan={3}>{it.barcode}</td><td className="sub num">1</td><td className="sub num">{s.basis === "M3" || it.kg == null ? "-" : `${Number(it.kg).toLocaleString("id-ID")} kg`}</td><td className="sub num">{Number(it.cbm ?? 0).toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³</td><td className="sub">☐</td></tr>),
             ];
           })}
-            <tr><th colSpan={3}>Total ({m.totals.resi} resi)</th><th className="num">{m.totals.items}</th><th className="num">{Number(m.totals.kg).toLocaleString("id-ID")} kg</th><th className="num">{Number(m.totals.cbm ?? 0).toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³</th><th /></tr></tbody></table>
+            <tr><th colSpan={4}>Total ({m.totals.resi} resi)</th><th className="num">{m.totals.items}</th><th className="num">{Number(m.totals.kg).toLocaleString("id-ID")} kg</th><th className="num">{Number(m.totals.cbm ?? 0).toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³</th><th /></tr></tbody></table>
         <div className="sign"><div>Gudang asal<br /><small>nama dan tanda tangan</small></div><div>Sopir / pengangkut<br /><small>nama dan tanda tangan</small></div><div>Gudang tujuan<br /><small>nama dan tanda tangan</small></div></div>
         <p style={{ fontSize: 11, marginTop: 10 }}>Dicetak dari aplikasi Kamil Logistik. Pindai QR di atas untuk membuka manifest ini.</p>
       </article>
