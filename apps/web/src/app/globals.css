@@ -3089,3 +3089,9 @@ body:has(.appshell) :where(main, .appmain) :where(svg, img, canvas, .ico, .btn, 
 @media (max-width: 600px) {
   body:has(.appshell) :where(main, .appmain) :where(.no, .mono, .toprow b, .lcode) { white-space: normal; overflow-wrap: anywhere; }
 }
+
+/* ANTI-TERPOTONG tahap 4: header aplikasi (nama panjang tidak boleh mendorong avatar keluar layar) dan tabel rincian invoice */
+.shead .wrap > div:first-child { min-width: 0; flex: 1 1 auto; }
+.shead b.nm, .shead small { overflow-wrap: anywhere; }
+.shead .hdract { flex: none; }
+@media screen { .inv-sheet { max-width: 100%; overflow-x: auto; } .inv-lines { max-width: 100%; } .inv-lines td, .inv-lines th { overflow-wrap: anywhere; } }

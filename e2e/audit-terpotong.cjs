@@ -46,7 +46,7 @@ const deteksi = () => {
       if (!/\/app/.test(p.url())) { semua.push({ email, w, url: "(masuk)", temuan: [{ jenis: "gagal-masuk", sel: "", info: "" }] }); await ctx.close(); continue; }
       const set = new Set(["/app"]); const antre = ["/app", "/app/pusat"];
       for (let i = 0; i < antre.length && set.size < +(process.env.MAXP || 60); i++) {
-        await p.goto(BASE + antre[i], { waitUntil: "domcontentloaded" }).catch(() => {}); await p.waitForTimeout(350);
+        await p.goto(BASE + antre[i], { waitUntil: "networkidle" }).catch(() => {}); await p.waitForTimeout(600);
         const hs = await p.$$eval("a[href^='/app']", (as) => as.map((a) => a.getAttribute("href").split("#")[0].split("?")[0]));
         for (const h of hs) if (!SKIP.test(h) && !set.has(h) && h.length < 60 && set.size < +(process.env.MAXP || 60)) { set.add(h); if (antre.length < 90) antre.push(h); }
       }
