@@ -1140,9 +1140,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const md = await login(browser, "manajer@uji.id", PASS, { width: 1366, height: 900 });
     await md.page.goto(`${BASE}/app`, { waitUntil: "networkidle" }); await md.page.waitForTimeout(700);
     await noOverflow(md.page, "Dashboard Manajer Gudang (desktop)");
-    const kolom = await md.page.$$eval(".dtable th", (t) => t.filter((x) => x.offsetParent !== null).length);
-    const tabel = await md.page.locator(".dtable").boundingBox(); const kartu = await md.page.locator(".dtable table").boundingBox();
-    ok("Y9 tabel resi di desktop memuat kolom status tanpa terpotong", kolom >= 4 && (!tabel || !kartu || kartu.width <= tabel.width + 2), `${kolom} kolom, tabel ${kartu && kartu.width} / kartu ${tabel && tabel.width}`);
+    ok("Y9 desktop Kepala gudang: beranda tanpa tabel resi, kartu Perlu tindakan dan Agenda manifest tampil", (await md.page.locator(".dtable").count()) === 0 && (await md.page.locator(".hubcard h2", { hasText: "Perlu tindakan" }).count()) === 1 && (await md.page.locator(".hubcard h2", { hasText: "Agenda manifest" }).count()) === 1);
     await md.ctx.close();
     const ks = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
     await ks.page.goto(`${BASE}/app`, { waitUntil: "networkidle" });
