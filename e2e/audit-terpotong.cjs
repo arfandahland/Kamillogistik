@@ -33,6 +33,12 @@ const deteksi = () => {
       if (kids) hasil.push({ jenis: "wadah-memotong", sel: sel(e), info: `isi ${e.scrollWidth}px > wadah ${e.clientWidth}px` });
     }
   }
+  // daftar mentah: ul/ol bertitik yang isinya tautan baris (tampak seperti HTML polos, bukan kartu)
+  for (const l of document.querySelectorAll("main ul, main ol, .appmain ul, .appmain ol")) {
+    if (!vis(l) || l.closest("article.prose, .prose, .docprint, .inv-sheet, nav, .tabbar")) continue;
+    const st = getComputedStyle(l).listStyleType; if (st === "none") continue;
+    if (l.querySelector(":scope > li > a, :scope > li > .rowlink")) hasil.push({ jenis: "daftar-mentah", sel: sel(l), info: `list-style ${st}, ${l.children.length} butir` });
+  }
   return hasil.slice(0, 40);
 };
 (async () => {
