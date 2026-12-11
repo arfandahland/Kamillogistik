@@ -2987,3 +2987,6 @@ body:has(.appshell) .mlist .mrow { align-items: center; gap: 12px; }
   body:has(.appshell) :is(.ilfloat, .ilwave, .ildash, .ilslide, .illaser, .rline u, .live i, .feed li .fd, .dialmain::after, .mapsvg .ring, .sdots i.now, .tl li.now .dot, .sstep.now .snode) { animation: none !important; }
   body:has(.appshell) .rv { transition-duration: .2s; }
 }
+
+/* Pita tindak lanjut di beranda: beri jarak dari kartu di atasnya */
+body:has(.appshell) .homebadge { margin-top: 14px; }
