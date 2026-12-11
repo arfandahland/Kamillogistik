@@ -2987,3 +2987,21 @@ body:has(.appshell) .mlist .mrow { align-items: center; gap: 12px; }
   body:has(.appshell) :is(.ilfloat, .ilwave, .ildash, .ilslide, .illaser, .rline u, .live i, .feed li .fd, .dialmain::after, .mapsvg .ring, .sdots i.now, .tl li.now .dot, .sstep.now .snode) { animation: none !important; }
   body:has(.appshell) .rv { transition-duration: .2s; }
 }
+
+/* Pita tindak lanjut di beranda: beri jarak dari kartu di atasnya */
+body:has(.appshell) .homebadge { margin-top: 14px; }
+
+/* Kontras manifest: kartu manifest memakai warna teks kartu, bukan warna menu */
+body:has(.appshell) .mlist a.card, body:has(.appshell) .mlist a.mrow { color: var(--ink); }
+body:has(.appshell) .mlist a.card small, body:has(.appshell) .mrow small { color: var(--muted); }
+body:has(.appshell) .mrow .mr > span, body:has(.appshell) .mrow .mk b { color: var(--ink); }
+
+/* Tombol "Buat resi": proporsional, tidak membentang selebar layar */
+body .rbform .rbaksi { display: flex; justify-content: flex-end; background: transparent; border: 0; box-shadow: none; padding: 8px 0; }
+body .rbform .rbaksi .btn, body .rbform .rbaksi button { width: auto; min-width: 200px; max-width: 320px; min-height: 48px; padding-inline: 28px; }
+@media (max-width: 640px) { body .rbform .rbaksi { justify-content: center; } body .rbform .rbaksi .btn, body .rbform .rbaksi button { width: min(100%, 300px); } }
+
+/* Akun dan panduan: kartu data tidak mengulang peran, aksi tersusun rapi */
+.akunaksi { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.akunaksi > * , .akunaksi .btn { width: 100%; justify-content: center; }
+.akungrid { align-items: start; }
