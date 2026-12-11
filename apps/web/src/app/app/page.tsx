@@ -22,7 +22,7 @@ function PerluTindak({ items }: { items: { n: number; t: string; href: string }[
 }
 const KendalaBadge = ({ n }: { n: number }) => <PerluTindak items={[{ n, t: "kendala pengiriman terbuka", href: "/app/kendala" }]} />;
 
-export default async function Beranda({ searchParams }: { searchParams: Promise<{ s?: string; q?: string; hal?: string; a?: string; e?: string; ok?: string }> }) {
+export default async function Beranda({ searchParams }: { searchParams: Promise<{ s?: string; q?: string; hal?: string; a?: string; e?: string; ok?: string; t?: string }> }) {
   const sp = await searchParams;
   const who = (await getMe()).data;
   if (who?.role === "HRD") redirect("/app/lamaran");
@@ -42,7 +42,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   }
   if (who?.role === "DRIVER") {
     const [t, p] = await Promise.all([staffRpc<DriverTugasData>("driver_tugas"), staffRpc<Tugas[]>("staff_my_pickups")]);
-    return <>{t.data ? <DriverTugas d={t.data} pesanan={p.data ?? []} galat={sp.e ?? t.error ?? p.error} ok={sp.ok} /> : <main className="wrap"><div className="err" role="alert">{t.error ?? "Tugas belum tersedia."}</div></main>}</>;
+    return <>{t.data ? <DriverTugas d={t.data} pesanan={p.data ?? []} galat={sp.e ?? t.error ?? p.error} ok={sp.ok} tab={["jemput", "gudang", "antar"].includes(sp.t ?? "") ? sp.t : "jemput"} hal={sp.hal} /> : <main className="wrap"><div className="err" role="alert">{t.error ?? "Tugas belum tersedia."}</div></main>}</>;
   }
   const peran = who?.role;
   const arahSel = ["MASUK", "DI_SINI", "KELUAR", "SELESAI"].includes(sp.a ?? "") ? (sp.a as string) : "";

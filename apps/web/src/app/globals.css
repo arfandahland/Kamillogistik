@@ -3016,3 +3016,8 @@ body .rbform .rbaksi .btn, body .rbform .rbaksi button { width: auto; min-width:
 .shiftgrid .si { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--card); color: var(--teal-700, #0f766e); }
 .shiftgrid b { font-family: var(--mono); font-size: 20px; color: var(--ink); }
 .shiftgrid small { color: var(--muted); font-weight: 700; font-size: 11.5px; }
+
+/* Menu kapsul tugas Driver (HP): satu baris yang bisa digeser, tanpa membungkus */
+.chips.kapsul { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding-bottom: 4px; scrollbar-width: none; }
+.chips.kapsul::-webkit-scrollbar { display: none; }
+.chips.kapsul .chip { white-space: nowrap; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }

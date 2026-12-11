@@ -52,7 +52,7 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
         ...(me.role === "MITRA_POS" ? [{ href: "/app/baru", label: "Resi baru", icon: "plus" }] : []),
         ...(["MITRA_POS", "HUB_MANAGER", "CONTAINER_DRIVER"].includes(me.role) ? [{ href: "/app/manifest", label: "Manifest", icon: "layers" }] : []),
         ...(me.role !== "MITRA_POS" ? [{ href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }] : []),
-        ...(!["MITRA_POS", "HUB_MANAGER"].includes(me.role) ? [{ href: "/app/serah", label: "Serah", icon: "swap", badge: pending }] : []),
+        ...(!["MITRA_POS", "HUB_MANAGER", "DRIVER"].includes(me.role) ? [{ href: "/app/serah", label: "Serah", icon: "swap", badge: pending }] : []),
       ];
   const klaim = lurus.flatMap((t) => [t.href, ...(t.also ?? [])]);
   // Menu bawah maksimal 7 tombol supaya muat di HP tanpa digeser. Bila lebih, tombol kerja dibatasi 6 dan sisanya dilipat jadi satu tombol "Pusat".
