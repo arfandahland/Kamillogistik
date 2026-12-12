@@ -288,7 +288,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await p.fill("#berat", "12"); await p.fill("input[name=l]", "40"); await p.fill("input[name=w]", "30"); await p.fill("input[name=h]", "20");
     r = await act(p, p.getByRole("button", { name: "Simpan dan timbang berikutnya" }));
     ok("gudang menyimpan data timbang dan diteruskan ke Kasir (otomatis Sudah ditimbang)", r.ok && /Semua 2 barang/.test(r.ok) && /22 kg/.test(r.ok), JSON.stringify(r));
-    dbq(`UPDATE shipments SET origin_qc_status = 'LOLOS', origin_qc_at = now() WHERE id = '${resiId}' AND origin_qc_status IS NULL;`); // jalur timbang lama belum lewat QC gudang: diloloskan agar bisa dimanifestkan
+    require("child_process").spawnSync("su", ["postgres", "-c", `psql -At -q -X -d ${require("fs").readFileSync(__dirname + "/.dbname", "utf8").trim()}`], { input: `UPDATE shipments SET origin_qc_status = 'LOLOS', origin_qc_at = now() WHERE id = '${resiId}' AND origin_qc_status IS NULL;`, encoding: "utf8" }); // jalur timbang lama belum lewat QC gudang: diloloskan agar bisa dimanifestkan
     const ridE = resiId;
     const invE = await invoiceKasir(browser, FIN, ridE, 22, 2800);
     ok("Finance Pusat menerbitkan invoice dengan harga manual: 22 kg ditagih minimal 30 kg x Rp2.800 = Rp84.000", invE.ok && /Rp84\.000/.test(invE.ok) && /INV-\d{4}-000001/.test(invE.ok), JSON.stringify(invE));
