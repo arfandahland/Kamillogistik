@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import StaffShell from "@/components/StaffShell";
 import AntreanOffline from "@/components/AntreanOffline";
 import PrioritasBanner from "@/components/PrioritasBanner";
-import { getMe, getPending } from "@/lib/supabase/server";
+import { getMe, getPending, staffRpc } from "@/lib/supabase/server";
+import PerluSelesai, { type Tertunda } from "@/components/PerluSelesai";
 
 export const metadata: Metadata = { title: "Aplikasi Petugas", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const [me, pend] = await Promise.all([getMe(), getPending()]);
+  const [me, pend, tt] = await Promise.all([getMe(), getPending(), staffRpc<Tertunda[]>("menu_tertunda")]);
+  const tertunda = Array.isArray(tt.data) ? tt.data : [];
   if (!me.data) {
     return (
       <main className="wrap section"><div className="card">
@@ -17,5 +19,5 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </div></main>
     );
   }
-  return <StaffShell me={me.data} pending={(pend.data ?? []).length}><PrioritasBanner aktif={["MITRA_POS", "HUB_MANAGER", "FINANCE", "OWNER", "SUPER_ADMIN"].includes(me.data.role)} />{children}<AntreanOffline /></StaffShell>;
+  return <StaffShell me={me.data} pending={(pend.data ?? []).length} tertunda={tertunda}><PerluSelesai items={tertunda} /><PrioritasBanner aktif={["MITRA_POS", "HUB_MANAGER", "FINANCE", "OWNER", "SUPER_ADMIN"].includes(me.data.role)} />{children}<AntreanOffline /></StaffShell>;
 }

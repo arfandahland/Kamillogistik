@@ -3136,3 +3136,27 @@ body:has(.appshell) main section.stack:not(.card) { box-shadow: none !important;
   body:has(.appshell) .mlist a.mrow .mr { grid-column: 1 / -1; padding-top: 8px; border-top: 1px dashed rgba(15, 100, 85, .2); }
   body:has(.appshell) .mlist a.mrow .ms { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; text-align: left; }
 }
+
+/* ===== Perlu diselesaikan (tugas menunggu di semua peran) ===== */
+.perlusel { margin-top: 10px; }
+.perlu-kartu { padding: 0; overflow: clip; border: 1px solid rgba(255, 190, 80, .55); }
+.perlu-kartu > summary { display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; list-style: none; }
+.perlu-kartu > summary::-webkit-details-marker { display: none; }
+.perlu-ik { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(255, 170, 50, .18); color: #b86a00; flex-shrink: 0; }
+.perlu-jd { display: grid; gap: 1px; min-width: 0; } .perlu-jd b { font-size: 15px; } .perlu-jd small { color: var(--muted); font-weight: 600; }
+.perlu-daftar { list-style: none; margin: 0; padding: 0 8px 8px; display: grid; gap: 6px; }
+.perlu-daftar a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(15, 100, 85, .07); text-decoration: none; color: inherit; }
+.perlu-n { min-width: 32px; height: 32px; padding: 0 8px; display: grid; place-items: center; border-radius: 99px; background: #e8920a; color: #fff; font-weight: 800; font-family: var(--mono); flex-shrink: 0; }
+.perlu-t { display: grid; gap: 1px; min-width: 0; flex: 1; } .perlu-t b { font-size: 14px; overflow-wrap: anywhere; } .perlu-t small { color: var(--muted); font-weight: 600; }
+
+/* Halaman Stok gudang */
+.stokstat { margin-top: 0 !important; }
+.stokstat .stat { text-decoration: none; color: inherit; padding: 13px 14px; border-radius: 18px; }
+.stokstat .stat b { font-size: 26px; font-family: var(--mono, inherit); }
+.stokgd { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.stokgd div { padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); display: grid; gap: 2px; }
+.stokgd small { color: var(--muted); }
+.chipn { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; margin-left: 8px; border-radius: 99px; background: rgba(127, 240, 207, .16); font-size: 12px; font-family: var(--mono, inherit); }
+.chip.on .chipn { background: rgba(255, 255, 255, .25); }
+.crow .ck small + small { display: block; }
+@media (max-width: 767px) { body:has(.perlusel) .appmain .stats { margin-top: 14px; } }

@@ -91,6 +91,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/semua` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | pagar redirect: OWNER_VIEW |
 | `/app/serah` |  |  |  |  |  |  |  |  | ✔ | ✔ |  | ✔ |  |  |  | ✔ |  |  |  |
 | `/app/sortir` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
+| `/app/stok` |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |  |
 | `/app/tagihan/[id]` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/tagihan` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/tarif` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
