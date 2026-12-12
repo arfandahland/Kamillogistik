@@ -172,3 +172,14 @@ Arahan pemilik: tugas satu peran tidak boleh muncul di peran lain (tanpa kerja g
 - **Kepala Gudang (HUB_MANAGER)**: terima/timbang/QC/penempatan/stok, selesaikan kendala, terima dan bongkar manifest di kota tujuan. Tidak lagi punya Armada, Berangkat, serah ke sopir, revisi ETA, biaya manifest.
 - **Kasir**: resi, manifest (isi/segel), kas. Dispatcher tidak dipakai.
 - Utang: `e2e/skenario.cjs` belum disesuaikan (tidak ada di run.sh); fungsi armada di DB masih menerima HUB_MANAGER (halaman sudah menutup).
+
+## QC sebelum manifest, kembali ke stok, Armada (12 Des 2026, mig 143; BELUM dipasang di produksi)
+- Resi hanya bisa masuk manifest bila `origin_qc_status = 'LOLOS'` (atau resi leg kedua/terusan). Resi kendaraan, alat berat, dan terusan otomatis LOLOS lewat trigger `_qc_otomatis_jalur_khusus`. Berlaku di `manifest_add`, `manifest_candidates`, `manifest_siap_muat`, `manifest_otomatis`.
+- Kendala RUSAK yang diselesaikan dengan LANJUT oleh Kepala Gudang mengembalikan QC jadi LOLOS, sehingga barang kembali ke stok siap kirim.
+- Resi lama yang ditimbang lewat jalur lama dan belum masuk manifest perlu diproses Kepala Gudang (QC) sebelum Kasir memanifestkannya.
+- `staff_fleet` (Armada) hanya Super Admin, Owner, Kepala Operasional.
+- Utang: satu definisi "siap kirim" (`_siap_kirim`) belum dipakai di `hub_dashboard`, `gudang_stok`, `ops_stok`, `menu_tertunda`.
+
+## Poles tampilan semua peran (12 Des 2026)
+- Audit tangkapan layar desktop 1440 dan HP 390 untuk Kasir, Finance, HRD, Kepala Gudang, Depo, Kurir, Sopir, CS, MV, Kepala Ops, Kepala Cabang, Super Admin (`e2e/audit-tampilan.cjs`, `WAIT` mengatur jeda sebelum foto; akun uji harus ada di database uji).
+- Perbaikan di akhir `globals.css` (bagian UI1): satu kartu pada form resi, pemilih (dropdown) 48px rata kiri, chip dan segmen terpilih berteks putih, tombol aksi turun baris rapi, kartu angka lima baris satu di komputer, rentang tanggal dua kolom, halaman Tugas Kepala Ops dua kolom, menu samping memudar di ujung bawah, label peran di header tanpa tanda kurung.

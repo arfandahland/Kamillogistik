@@ -116,7 +116,7 @@ DO $$ DECLARE a jsonb; b jsonb; BEGIN
   PERFORM set_config('t.rb2b2', a->>'id', false); PERFORM set_config('t.rret2', b->>'id', false);
 END $$;
 RESET ROLE;
-UPDATE shipments SET status = 'SORTED_INVOICED' WHERE id IN (current_setting('t.rb2b2')::uuid, current_setting('t.rret2')::uuid);
+UPDATE shipments SET origin_qc_status = 'LOLOS', status = 'SORTED_INVOICED' WHERE id IN (current_setting('t.rb2b2')::uuid, current_setting('t.rret2')::uuid);
 UPDATE shipment_items SET weight_kg = 40 WHERE shipment_id IN (current_setting('t.rb2b2')::uuid, current_setting('t.rret2')::uuid);
 SELECT t.as_user(current_setting('t.fin0')::uuid);
 SELECT public.invoice_issue(current_setting('t.rb2b2')::uuid, 'KG', 40, 2000);

@@ -26,7 +26,16 @@ SELECT t.as_user(current_setting('t.ka')::uuid);
 SELECT t.fails($$select public.manifest_otomatis('MKS','LAUT')$$, 'Belum ada resi');
 DO $$ BEGIN ASSERT jsonb_array_length(public.manifest_siap_muat()) = 0, 'belum ada yang siap muat'; END $$;
 RESET ROLE;
+-- Jalur lama: sudah SORTED_INVOICED tetapi belum lolos pemeriksaan gudang asal: tidak boleh masuk manifest
 UPDATE public.shipments SET status = 'SORTED_INVOICED' WHERE id IN (current_setting('t.r1')::uuid, current_setting('t.r2')::uuid);
+SELECT t.as_user(current_setting('t.ka')::uuid);
+DO $$ BEGIN ASSERT jsonb_array_length(public.manifest_siap_muat()) = 0, 'tanpa QC lolos belum siap muat'; END $$;
+SELECT t.fails($$select public.manifest_otomatis('MKS','LAUT')$$, 'Belum ada resi');
+RESET ROLE;
+-- Kendala rusak selesai LANJUT mengembalikan QC jadi LOLOS
+UPDATE public.shipments SET origin_qc_status = 'RUSAK' WHERE id = current_setting('t.r1')::uuid;
+UPDATE public.shipments SET origin_qc_status = 'LOLOS' WHERE id = current_setting('t.r1')::uuid;
+UPDATE public.shipments SET origin_qc_status = 'LOLOS' WHERE id = current_setting('t.r2')::uuid;
 SELECT t.as_user(current_setting('t.ka')::uuid);
 DO $$ DECLARE g jsonb; r jsonb; BEGIN
   g := public.manifest_siap_muat();

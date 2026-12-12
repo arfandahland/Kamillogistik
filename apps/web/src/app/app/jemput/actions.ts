@@ -26,21 +26,6 @@ export async function catatJemput(fd: FormData) {
 }
 
 const UUID = /^[0-9a-f-]{36}$/i;
-/** Kasir atau Dispatcher menugaskan kurir (dan boleh memindahkan ke kurir lain). Tercatat di jejak penugasan. */
-export async function tugaskanJemput(id: string, kurir: string, tanggal: string, zona: string, catatan: string): Promise<{ ok: boolean; error?: string }> {
-  if (!UUID.test(id) || !UUID.test(kurir)) return { ok: false, error: "Pilih kurir terlebih dahulu." };
-  const { error } = await staffRpc("staff_pickup_assign", { p_id: id, p_courier: kurir, p_date: /^\d{4}-\d{2}-\d{2}$/.test(tanggal) ? tanggal : null, p_zone: zona.slice(0, 60) || null, p_note: catatan.slice(0, 300) || null });
-  if (error) return { ok: false, error };
-  revalidatePath("/app/jemput"); revalidatePath("/app/armada");
-  return { ok: true };
-}
-export async function batalTugasJemput(id: string, catatan: string): Promise<{ ok: boolean; error?: string }> {
-  if (!UUID.test(id)) return { ok: false, error: "Data tidak valid." };
-  const { error } = await staffRpc("staff_pickup_unassign", { p_id: id, p_note: catatan.slice(0, 300) || null });
-  if (error) return { ok: false, error };
-  revalidatePath("/app/jemput"); revalidatePath("/app/armada");
-  return { ok: true };
-}
 /** Kurir melapor hasil tugas jemputnya: DIJEMPUT atau GAGAL (alasan wajib). */
 export async function laporTugasJemput(id: string, aksi: "DIJEMPUT" | "GAGAL", catatan: string): Promise<{ ok: boolean; error?: string }> {
   if (!UUID.test(id) || !["DIJEMPUT", "GAGAL"].includes(aksi)) return { ok: false, error: "Data tidak valid." };

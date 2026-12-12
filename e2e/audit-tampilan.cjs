@@ -20,9 +20,10 @@ const AKUN = {
   mv_master: ["mvmaster@uji.id", "Test1234"],
   konten: ["konten@uji.id", "Test1234"],
   dispatcher: ["dispatcher@uji.id", "Test1234"],
-  kepala_ops: ["kepops@uji.id", "Test1234"],
+  kepala_ops: ["ops@uji.id", "Test1234"],
   kepala_cabang: ["kepcab@uji.id", "Test1234"],
-  marketing: ["marketing@uji.id", "Test1234"],
+  finance_cabang: ["fincab@uji.id", "Test1234"],
+  marketing: ["mkt@uji.id", "Test1234"],
 };
 const PILIH = (process.env.ROLES || Object.keys(AKUN).join(",")).split(",");
 const VP = [["desktop", { width: 1440, height: 900 }], ["hp", { width: 390, height: 844 }]];
@@ -69,7 +70,7 @@ async function ukur(page, hp) {
       }
       for (const h of [...tautan].slice(0, 45)) {
         galat.length = 0;
-        await p.goto(BASE + h, { waitUntil: "networkidle" }).catch(() => {}); await p.waitForTimeout(250);
+        await p.goto(BASE + h, { waitUntil: "networkidle" }).catch(() => {}); await p.waitForTimeout(Number(process.env.WAIT || 900));
         const slug = h.replace(/^\/app\/?/, "").replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "") || "beranda";
         const berkas = `${OUT}/${nama}-${vpn}-${slug}.png`;
         // tangkapan seukuran layar sambil menggulir (latar gradien hanya menutupi layar, jadi fullPage menyesatkan)

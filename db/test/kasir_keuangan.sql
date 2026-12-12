@@ -35,7 +35,7 @@ DO $$ DECLARE a jsonb; b jsonb; c jsonb; BEGIN
 END $$;
 RESET ROLE;
 UPDATE public.shipment_items SET weight_kg = 40 WHERE shipment_id IN (current_setting('t.r1')::uuid, current_setting('t.rcod')::uuid);
-UPDATE public.shipments SET status = 'SORTED_INVOICED' WHERE id IN (current_setting('t.r1')::uuid, current_setting('t.rcod')::uuid);
+UPDATE public.shipments SET origin_qc_status = 'LOLOS', status = 'SORTED_INVOICED' WHERE id IN (current_setting('t.r1')::uuid, current_setting('t.rcod')::uuid);
 
 -- ---------- B. Invoice hanya Finance Pusat ----------
 SELECT t.as_user(current_setting('t.kj')::uuid);

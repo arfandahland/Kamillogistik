@@ -20,7 +20,7 @@ DO $$ DECLARE a jsonb; b jsonb; c jsonb; BEGIN
   PERFORM set_config('t.rk1', a->>'resiNo', false); PERFORM set_config('t.rk2', b->>'resiNo', false); PERFORM set_config('t.rk3', c->>'resiNo', false);
 END $$;
 RESET ROLE;
-UPDATE shipments SET status = 'SORTED_INVOICED', current_holder_user_id = '00000000-0000-0000-0000-00000000000c'
+UPDATE shipments SET origin_qc_status = 'LOLOS', status = 'SORTED_INVOICED', current_holder_user_id = '00000000-0000-0000-0000-00000000000c'
  WHERE id IN (current_setting('t.k1')::uuid, current_setting('t.k2')::uuid, current_setting('t.k3')::uuid);
 UPDATE shipment_items SET weight_kg = 5 WHERE shipment_id IN (current_setting('t.k1')::uuid, current_setting('t.k2')::uuid, current_setting('t.k3')::uuid);
 
@@ -192,7 +192,7 @@ SELECT 'kendala_transit OK' AS hasil;
 
 -- ================= FOTO KENDALA (032) =================
 RESET ROLE;
-UPDATE shipments SET status = 'SORTED_INVOICED', current_holder_user_id = '00000000-0000-0000-0000-00000000000c', manifest_id = NULL WHERE id = current_setting('t.k1')::uuid;
+UPDATE shipments SET origin_qc_status = 'LOLOS', status = 'SORTED_INVOICED', current_holder_user_id = '00000000-0000-0000-0000-00000000000c', manifest_id = NULL WHERE id = current_setting('t.k1')::uuid;
 SELECT t.as_user('00000000-0000-0000-0000-00000000000c');
 SELECT t.fails($$select public.issue_open(current_setting('t.k1')::uuid, 'RUSAK', 'kardus penyok', '["data:image/png;base64,AAAA"]'::jsonb)$$, 'JPEG');
 SELECT t.fails($$select public.issue_open(current_setting('t.k1')::uuid, 'RUSAK', 'kardus penyok', '["data:image/jpeg;base64,AA","data:image/jpeg;base64,AA","data:image/jpeg;base64,AA","data:image/jpeg;base64,AA"]'::jsonb)$$, 'paling banyak 3');
