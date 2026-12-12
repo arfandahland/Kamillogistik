@@ -15,9 +15,6 @@ import MarketingField from "@/components/MarketingField";
 import { randomUUID } from "node:crypto";
 import { buatResi } from "../actions";
 import BackLink from "@/components/BackLink";
-import StatRow from "@/components/StatRow";
-import { rupiah } from "@/lib/brand";
-import type { KasirData } from "@/components/PeranDashboard";
 
 export const metadata: Metadata = { title: "Buat Resi Baru" };
 
@@ -25,13 +22,11 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
   const { e, depo } = await searchParams;
   const me = (await getMe()).data;
   if (!me || !CAN_CREATE_ORDER.includes(me.role)) redirect("/app");
-  const [tujuanR, perR, mktR, kasR] = await Promise.all([
+  const [tujuanR, perR, mktR] = await Promise.all([
     staffRpc<{ id: string; name: string; city: string }[]>("staff_dest_hubs"),
     staffRpc<{ id: string; name: string; top: number }[]>("staff_list_customers"),
     staffRpc<{ id: string; nama: string }[]>("marketing_list"),
-    me.role === "MITRA_POS" ? staffRpc<KasirData>("kasir_dashboard") : Promise.resolve(null),
   ]);
-  const kd = kasR?.data ?? null;
   const tujuan = tujuanR.data ?? [], perusahaan = perR.data ?? [];
   const depoId = depo && /^[0-9a-f-]{36}$/i.test(depo) ? depo : null;
   const dep = depoId ? (await staffRpc<{ items: { id: string; code: string; pengirim: string; hpPengirim: string | null; penerima: string | null; hpPenerima: string | null; tujuan: string | null; barang: string; qty: number; beratKg: number | null; kontainer: string | null; catatan: string | null }[] }>("depo_intake_list")).data?.items.find((x) => x.id === depoId) : null;
@@ -43,11 +38,6 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
       <header className="pghead">
         <div><h1>Buat resi baru</h1><p className="muted">Catat resi setelah barangnya ada, di depo atau di gudang. Isi lima bagian dari atas ke bawah; tombol Buat resi ada di paling bawah.</p></div>
       </header>
-      {kd && <div><StatRow items={[
-        { ikon: "box", n: kd.hariIni.resi, label: "Resi dibuat hari ini" },
-        { ikon: "cash", n: rupiah(kd.hariIni.tunai + kd.hariIni.transfer).replace("Rp", ""), label: "Uang masuk hari ini (Rp)" },
-        { ikon: "lock", n: kd.belumTutup.jumlah, label: "Pembayaran belum ditutup", href: "/app/kas", warm: kd.belumTutup.jumlah > 0 },
-      ]} /></div>}
       {dep && <div className="banner"><b>Dari catatan depo {dep.code}</b><p style={{ margin: "4px 0 0" }}>{dep.barang} · {dep.qty} koli{dep.beratKg != null ? ` · ± ${dep.beratKg} kg` : ""}. Pengirim: {dep.pengirim}{dep.hpPengirim ? ` (${dep.hpPengirim})` : ""}. Penerima: {dep.penerima ?? "belum diisi"}{dep.hpPenerima ? ` (${dep.hpPenerima})` : ""}{dep.tujuan ? `, tujuan ${dep.tujuan}` : ""}{dep.kontainer ? `, kontainer ${dep.kontainer}` : ""}.{dep.catatan ? ` Catatan: ${dep.catatan}` : ""} Setelah resi dibuat, catatan ini otomatis terhubung.</p></div>}
       {e && <div className="err" role="alert">{e}</div>}
       {tujuan.length === 0 ? <section className="card"><p className="muted" style={{ margin: 0 }}>Belum ada gudang tujuan yang aktif. Hubungi pemilik.</p></section> : (

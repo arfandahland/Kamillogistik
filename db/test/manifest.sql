@@ -18,7 +18,7 @@ DO $$ DECLARE a jsonb; b jsonb; c jsonb; BEGIN
   PERFORM set_config('t.ra', a->>'resiNo', false); PERFORM set_config('t.rb', b->>'resiNo', false);
 END $$;
 RESET ROLE;
-UPDATE shipments SET status = 'SORTED_INVOICED', current_holder_user_id = '00000000-0000-0000-0000-000000000004'
+UPDATE shipments SET origin_qc_status = 'LOLOS', status = 'SORTED_INVOICED', current_holder_user_id = '00000000-0000-0000-0000-000000000004'
  WHERE id IN (current_setting('t.a')::uuid, current_setting('t.b')::uuid, current_setting('t.c')::uuid);
 UPDATE shipment_items SET weight_kg = 10 WHERE shipment_id IN (current_setting('t.a')::uuid, current_setting('t.b')::uuid, current_setting('t.c')::uuid);
 

@@ -20,7 +20,7 @@ DO $$ DECLARE r jsonb; BEGIN
 END $$;
 RESET ROLE;
 UPDATE public.shipment_items SET weight_kg = 40 WHERE shipment_id = current_setting('t.sw')::uuid;
-UPDATE public.shipments SET status = 'SORTED_INVOICED' WHERE id = current_setting('t.sw')::uuid;
+UPDATE public.shipments SET origin_qc_status = 'LOLOS', status = 'SORTED_INVOICED' WHERE id = current_setting('t.sw')::uuid;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 DO $$ BEGIN PERFORM t.fin_issue(current_setting('t.sw')::uuid, 'KG', 40, 2500); END $$;
 RESET ROLE;

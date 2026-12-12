@@ -3199,3 +3199,50 @@ body:has(.appshell) .stat b, body:has(.appshell) .stats b { white-space: nowrap;
 .gl-seragam .gl-bento .gl-tx b { color: var(--ink) !important; }
 .gl-halaman .overline { margin-bottom: 4px; }
 a.sekitem { text-decoration: none; color: inherit; }
+
+/* ===== UI1: poles tata letak hasil audit semua peran (Des 2026) ===== */
+/* Form resi: satu kartu saja, tanpa kartu di dalam kartu */
+body:has(.appshell) .card.rbsatu { padding: 0; }
+body:has(.appshell) .rbsatu > .rbsek { box-shadow: none; border: 0; }
+/* Margin negatif lama menimpa kartu angka di atasnya: batalkan bila bukan tepat di bawah judul */
+body:has(.appshell) :not(h1):not(h2):not(.pghead):not(header) + :is([style*="margin-top: -"], [style*="margin-top:-"]) { margin-top: 12px !important; }
+/* Barisan tombol yang boleh turun baris: tiap tombol selebar isinya, tidak patah per huruf */
+body:has(.appshell) .row[style*="wrap"] > .btn, body:has(.appshell) .row[style*="wrap"] > a { flex: 1 1 auto; min-width: max-content; white-space: nowrap; justify-content: center; }
+/* Keadaan kosong selalu selebar daftar */
+.appmain .wrap.narrow > .stagger > .card:is([style*="text-align: center"], [style*="text-align:center"]), .appmain .wrap.narrow > .stagger > .kosong-kartu { grid-column: 1 / -1; }
+/* Label kelompok di atas halaman: area ketuk cukup besar */
+body:has(.appshell) a.tt-judul { display: inline-flex; align-items: center; min-height: 40px; }
+/* Pemilih (dropdown) seragam: tinggi 48px, teks rata kiri, sama dengan kolom isian */
+body:has(.appshell) .cp-btn { padding: 8px 14px !important; min-height: 48px; text-align: left; justify-content: space-between; }
+body:has(.appshell) .cp-btn > span { text-align: left; }
+/* Chip saringan terpilih: teks putih di atas hijau */
+body:has(.appshell) .fchip.on, body:has(.appshell) .fchip.on * { color: #fff !important; }
+/* Komputer: isi halaman tidak menempel ke tepi atas layar */
+@media (min-width: 900px) { body:has(.appshell) .appmain > main { margin-top: 18px; } }
+/* Menu samping yang lebih panjang dari layar: ujung bawah memudar, tanda masih bisa digulir */
+body:has(.appshell) .sidebar nav { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 26px), transparent); padding-bottom: 22px; }
+body:has(.appshell) .seg :is(a, button).on, body:has(.appshell) .seg :is(a, button).on * { color: #fff !important; }
+/* Kartu angka berjumlah lima: satu baris di komputer, tidak ada kartu yatim melebar */
+@media (min-width: 900px) {
+  body:has(.appshell) .stats.dash:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  body:has(.appshell) .stats.dash:has(> :nth-child(5):last-child) > :nth-child(5) { grid-column: auto; }
+}
+/* Angka kecil di dalam chip terpilih: latar putih tembus, angka putih */
+body:has(.appshell) :is(.chip, .fchip, .arus-cap).on .pill { background: rgba(255, 255, 255, .24); color: #fff !important; border-color: transparent; }
+body:has(.appshell) :is(.chip, .fchip, .arus-cap).on .pill::before { background: #fff; }
+body:has(.appshell) .cp-btn.kosong > span, body:has(.appshell) .cp-btn .cp-ph { color: #64748b; }
+body:has(.appshell) main :is(h2, h3) + :is(nav, .arus-baris, .fchips, .chips) { margin-top: 10px; }
+/* Halaman Tugas (Kepala Operasional): bagian-bagian berdampingan dua kolom di komputer */
+@media (min-width: 1100px) {
+  body:has(.appshell) main.stack:has(> .card.sek) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  body:has(.appshell) main.stack:has(> .card.sek) > * { margin: 0; min-width: 0; }
+  body:has(.appshell) main.stack:has(> .card.sek) > :not(.card.sek) { grid-column: 1 / -1; }
+}
+/* Rentang tanggal (Dari / Sampai / Terapkan): dua kolom rata, tombol selebar kartu, label tidak patah per huruf */
+body:has(.appshell) form.dp-tgl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
+body:has(.appshell) form.dp-tgl > label { display: grid; gap: 4px; min-width: 0; white-space: nowrap; }
+body:has(.appshell) form.dp-tgl > label input[type="date"] { width: 100%; min-width: 0; }
+body:has(.appshell) form.dp-tgl > :is(button, .btn) { grid-column: 1 / -1; width: 100%; justify-content: center; }
+@media (min-width: 700px) { body:has(.appshell) form.dp-tgl { grid-template-columns: 1fr 1fr auto; } body:has(.appshell) form.dp-tgl > :is(button, .btn) { grid-column: auto; width: auto; } }
+/* Pemilih di dalam baris sebaris (form dengan tombol di sampingnya): mengisi sisa lebar, tombol tidak terdorong keluar */
+body:has(.appshell) :is([style*="display:flex"], [style*="display: flex"], .row, .sbaris, .pilihjenis) > .cp-btn { flex: 1 1 0; width: auto; min-width: 0; }

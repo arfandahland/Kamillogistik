@@ -6,7 +6,7 @@ DO $$ BEGIN PERFORM set_config('t.cfin', (public.owner_create_staff('fin.crud@uj
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 DO $$ BEGIN PERFORM set_config('t.cr', (public.create_shipment('jakarta-makassar-port-to-door-kg','Pelanggan Crud','0811','Penerima Crud','0822','Makassar',1,NULL,NULL,'DROPOFF'))->>'id', false); END $$;
 RESET ROLE;
-UPDATE shipments SET status = 'SORTED_INVOICED' WHERE id = current_setting('t.cr')::uuid;
+UPDATE shipments SET origin_qc_status = 'LOLOS', status = 'SORTED_INVOICED' WHERE id = current_setting('t.cr')::uuid;
 UPDATE shipment_items SET weight_kg = 40 WHERE shipment_id = current_setting('t.cr')::uuid;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 DO $$ BEGIN PERFORM t.fin_issue(current_setting('t.cr')::uuid, 'KG', 40, 2000); END $$;
@@ -72,7 +72,7 @@ DO $$ DECLARE a jsonb; m jsonb; BEGIN
   PERFORM set_config('t.kr', a->>'id', false); PERFORM set_config('t.krn', a->>'resiNo', false);
 END $$;
 RESET ROLE;
-UPDATE shipments SET status = 'SORTED_INVOICED', current_holder_user_id = '00000000-0000-0000-0000-000000000004' WHERE id = current_setting('t.kr')::uuid;
+UPDATE shipments SET origin_qc_status = 'LOLOS', status = 'SORTED_INVOICED', current_holder_user_id = '00000000-0000-0000-0000-000000000004' WHERE id = current_setting('t.kr')::uuid;
 UPDATE shipment_items SET weight_kg = 12 WHERE shipment_id = current_setting('t.kr')::uuid;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 DO $$ DECLARE m jsonb; BEGIN

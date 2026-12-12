@@ -7,7 +7,7 @@ DO $$ DECLARE a jsonb; BEGIN
   PERFORM set_config('t.dl', a->>'id', false); PERFORM set_config('t.drl', a->>'resiNo', false);
 END $$;
 RESET ROLE;
-UPDATE shipments SET status = 'SORTED_INVOICED', current_holder_user_id = '00000000-0000-0000-0000-000000000004' WHERE id = current_setting('t.dl')::uuid;
+UPDATE shipments SET origin_qc_status = 'LOLOS', status = 'SORTED_INVOICED', current_holder_user_id = '00000000-0000-0000-0000-000000000004' WHERE id = current_setting('t.dl')::uuid;
 UPDATE shipment_items SET weight_kg = 12 WHERE shipment_id = current_setting('t.dl')::uuid;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 DO $$ DECLARE r jsonb; BEGIN
@@ -42,7 +42,7 @@ DO $$ DECLARE a jsonb; BEGIN
   PERFORM set_config('t.dl2', a->>'id', false); PERFORM set_config('t.drl2', a->>'resiNo', false);
 END $$;
 RESET ROLE;
-UPDATE shipments SET status = 'SORTED_INVOICED', current_holder_user_id = '00000000-0000-0000-0000-000000000004' WHERE id = current_setting('t.dl2')::uuid;
+UPDATE shipments SET origin_qc_status = 'LOLOS', status = 'SORTED_INVOICED', current_holder_user_id = '00000000-0000-0000-0000-000000000004' WHERE id = current_setting('t.dl2')::uuid;
 UPDATE shipment_items SET weight_kg = 5 WHERE shipment_id = current_setting('t.dl2')::uuid;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 DO $$ DECLARE r jsonb; BEGIN

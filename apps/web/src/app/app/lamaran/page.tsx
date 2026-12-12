@@ -62,7 +62,7 @@ export default async function Lamaran({ searchParams }: { searchParams: Promise<
       <p style={{ margin: 0 }}><Link href="/app/rekrutmen">Atur lowongan dan grafik</Link> · <a href="/app/ekspor/lamaran">Unduh Excel (CSV)</a></p>
       <form method="get" action="/app/lamaran" className="card" style={{ display: "flex", gap: 8 }}>
         {status && <input type="hidden" name="s" value={status} />}
-        <select name="p" defaultValue={pilihan ?? ""} aria-label="Posisi" style={{ flex: 1, minWidth: 0 }}>
+        <select name="p" defaultValue={pilihan ?? ""} aria-label="Posisi" style={{ flex: "1 1 0", width: "auto", minWidth: 0 }}>
           <option value="">Semua posisi (gudang dan sales di atas)</option>
           <option value="gudang">Tim gudang saja</option>
           <option value="sales">Sales saja</option>

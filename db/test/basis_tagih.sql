@@ -18,7 +18,7 @@ DO $$ DECLARE a jsonb; b jsonb; BEGIN
   PERFORM set_config('t.bs1', a->>'id', false); PERFORM set_config('t.bs2', b->>'id', false);
 END $$;
 RESET ROLE;
-UPDATE shipments SET status = 'SORTED_INVOICED' WHERE id IN (current_setting('t.bs1')::uuid, current_setting('t.bs2')::uuid);
+UPDATE shipments SET origin_qc_status = 'LOLOS', status = 'SORTED_INVOICED' WHERE id IN (current_setting('t.bs1')::uuid, current_setting('t.bs2')::uuid);
 UPDATE shipment_items SET weight_kg = 40, l_cm = 100, w_cm = 100, h_cm = 100 WHERE shipment_id IN (current_setting('t.bs1')::uuid, current_setting('t.bs2')::uuid);
 SELECT t.as_user('00000000-0000-0000-0000-000000000001');
 DO $$ BEGIN PERFORM set_config('t.fin1', (public.owner_create_staff('fin.basis@uji.id','Finance Basis','FINANCE',NULL,'Sandi1234'))->>'userId', false); END $$;
