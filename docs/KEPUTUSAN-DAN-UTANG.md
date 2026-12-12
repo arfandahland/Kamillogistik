@@ -150,3 +150,7 @@ Tidak ada peran PIC Pelabuhan tersendiri. PIC Pelabuhan adalah Admin Depo (peran
 - Kepala Gudang memproses resi baru lewat `/app/terima/[id]`: terima fisik, ukur berat/volume tiap barang, QC, dan pilih gudang (Gudang 1/2 hanya Makassar) dalam satu layar; hasilnya otomatis stok siap muat (`SORTED_INVOICED`) untuk Kepala Operasional. RPC: `gudang_asal_antrean`, `gudang_asal_ambil`, `gudang_asal_proses` (migrasi 138).
 - Resi baru Kasir (status CREATED, diantar sendiri) kini tampil di beranda dan `/app/pindai` Kepala Gudang. Memindai resi atau barcode barang langsung membuka layar proses.
 - Utang: manifest belum menolak resi tanpa QC asal (`origin_qc_status`) karena banyak uji lama memakai jalur ukur lama; jalur lama (`measure_item`) masih ada. Tutup setelah uji disesuaikan.
+
+## Stok gudang dan strip "Perlu diselesaikan" (12 Des 2026)
+- Kepala Gudang punya menu **Stok** (`/app/stok`, RPC `gudang_stok`): ringkasan, isi tiap gudang, saringan pintar (Dikerjakan hari ini, Perlu saya proses, Menunggu Kepala Ops, Dalam proses, Selesai 14 hari, Tiba di sini) dan daftar resi bernomor halaman.
+- Semua peran: RPC `menu_tertunda` menghitung tugas yang menunggu per menu. Hasilnya tampil sebagai strip "Perlu diselesaikan" di atas halaman dan lencana angka di menu bawah/samping. Menambah tugas baru cukup menambah satu blok di fungsi itu.

@@ -18,7 +18,7 @@ type Tab = { href: string; label: string; icon: string; badge?: number; featured
 
 export type Me = { userId?: string; name: string; role: string; branchName: string | null; depoJenis?: "CURAH" | "KONTAINER" | null };
 
-export default function StaffShell({ me, pending, children, forceFull }: { me: Me; pending: number; children: React.ReactNode; forceFull?: boolean }) {
+export default function StaffShell({ me, pending, children, forceFull, tertunda = [] }: { me: Me; pending: number; children: React.ReactNode; forceFull?: boolean; tertunda?: { href: string; n: number }[] }) {
   const owner = OWNER_VIEW.includes(me.role);
   const pantau = me.role === "OWNER"; // hanya memantau: menu pengelolaan disembunyikan
   const finance = owner || me.role === "MITRA_POS" || me.role === "FINANCE_CABANG";
@@ -49,6 +49,7 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
     ? [{ href: "/app/konten", label: "Konten", icon: "grid" }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : [
         { href: "/app", label: "Beranda", icon: "home" },
+        ...(me.role === "HUB_MANAGER" ? [{ href: "/app/stok", label: "Stok", icon: "box" }] : []),
         ...(me.role === "MITRA_POS" ? [{ href: "/app/baru", label: "Resi baru", icon: "plus" }] : []),
         ...(["MITRA_POS", "HUB_MANAGER", "CONTAINER_DRIVER"].includes(me.role) ? [{ href: "/app/manifest", label: "Manifest", icon: "layers" }] : []),
         ...(me.role !== "MITRA_POS" ? [{ href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }] : []),
@@ -72,12 +73,20 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
   const navSamping = owner ? navPemilik : navAll;
   const role = (ROLE_LABEL[me.role] ?? me.role) + (me.role === "DEPO" && me.depoJenis ? (me.depoJenis === "CURAH" ? " (kapal curah)" : " (kapal kargo kontainer)") : "");
   const tanggal = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Makassar" }).format(new Date());
+  // Penanda angka tugas yang menunggu: dijumlahkan ke tombol menu yang memuat halaman tugas itu.
+  const tanda = (t: Tab): Tab => {
+    const hrefs = [t.href, ...(t.also ?? [])];
+    const n = tertunda.filter((x) => hrefs.some((h) => h !== "/app" && (x.href === h || x.href.startsWith(h + "/")))).reduce((a, x) => a + Number(x.n), 0);
+    return n > 0 ? { ...t, badge: (t.badge ?? 0) + n } : t;
+  };
+  const tabBawahTanda = tabsBawah.map(tanda);
+  const samingTanda = navSamping.map(tanda);
   const tabHrefs = tabsBawah.map((t) => t.href);
   const induk = tabsBawah.find((t) => t.grup)?.href ?? tabHrefs[0] ?? "/app";
   return (
     <NavIndukProvider tabs={tabHrefs} induk={induk}>
     <div className="appshell has-tabbar">
-      <Sidebar tabs={navSamping} footer={
+      <Sidebar tabs={samingTanda} footer={
         <div className="who">
           <div className="whorow"><span className="avatar">{initials(me.name)}</span><div><b>{rapikanNama(me.name)}</b><small>{role}{me.branchName ? ` · ${me.branchName}` : ""}</small></div></div>
           <form action={keluar}><button className="sout"><Icon name="out" size={18} /> Keluar</button></form>
@@ -96,7 +105,7 @@ export default function StaffShell({ me, pending, children, forceFull }: { me: M
         <AutoLabel />
         {me.userId && <PanduanAwal userId={me.userId} role={me.role} />}
       </div>
-      <TabBar tabs={tabsBawah} />
+      <TabBar tabs={tabBawahTanda} />
     </div>
     </NavIndukProvider>
   );
