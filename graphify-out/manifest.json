@@ -300,15 +300,15 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/manifest/[id]/page.tsx": {
-    "mtime": 1797064478.7105277,
-    "seen": 1797064508.122596,
-    "ast_hash": "28f4c7973613539baf188197d844519e",
+    "mtime": 1797065235.541004,
+    "seen": 1797065295.0658953,
+    "ast_hash": "8850d3848433dfdc4c7cdbbf39883374",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/manifest/actions.ts": {
-    "mtime": 1797064478.7118697,
-    "seen": 1797064508.1226673,
-    "ast_hash": "f880048e6996ffaea25abef278703f1e",
+    "mtime": 1797065235.5400298,
+    "seen": 1797065295.065968,
+    "ast_hash": "907d0f4f09908975cbc8a7b5c71bdb35",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/manifest/baru/page.tsx": {
@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1797064479.4457908,
-    "seen": 1797064508.1364014,
-    "ast_hash": "b8fe76439f40809072dfe329b5f945cd",
+    "mtime": 1797065179.3097649,
+    "seen": 1797065295.077799,
+    "ast_hash": "ca72a86e7898a451bde7ed7fdb5463d7",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1797064479.4499762,
-    "seen": 1797064508.137215,
-    "ast_hash": "14229e1531a49c10f7277923c8503ce5",
+    "mtime": 1797065179.3150568,
+    "seen": 1797065295.0783281,
+    "ast_hash": "0916576b788ae95ddc5aea7e217ab35f",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
@@ -1502,7 +1502,7 @@
   "db/test/manifest.sql": {
     "mtime": 1797054159.6201196,
     "seen": 1797058612.7947078,
-    "ast_hash": "77921572abb356e66de1f191d3bd17c0",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "db/test/owner_dashboard.sql": {
@@ -9870,8 +9870,8 @@
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
-    "mtime": 1797058499.7540784,
-    "seen": 1797058607.1633177,
+    "mtime": 1797065246.6397579,
+    "seen": 1797065295.080564,
     "ast_hash": "1f488ccd4599b9df2799c38c384ffa97",
     "semantic_hash": ""
   },
@@ -10980,9 +10980,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/operasi/actions.ts": {
-    "mtime": 1796978038.433158,
-    "seen": 1796978128.788809,
-    "ast_hash": "9a33d98f73c050984bd72494d316598e",
+    "mtime": 1797065243.734323,
+    "seen": 1797065295.0668852,
+    "ast_hash": "ed3375aac2b2afe0353f8bb3018935e1",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/operasi/page.tsx": {
@@ -11253,6 +11253,12 @@
     "mtime": 1797061893.2943058,
     "seen": 1797064508.1343734,
     "ast_hash": "7d660b733bf22ea6e2d797686d916e78",
+    "semantic_hash": ""
+  },
+  "db/migrations/145_ikat_manifest_segel_opsional.sql": {
+    "mtime": 1797064479.4426303,
+    "seen": 1797065295.07647,
+    "ast_hash": "e346e868609144b90166b7f600302287",
     "semantic_hash": ""
   },
   "package-lock.json": {
