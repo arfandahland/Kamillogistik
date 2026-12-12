@@ -94,6 +94,13 @@ export async function unduhExcel() {
       });
       r++; return;
     }
+    if (cls.contains("stats")) {
+      n.querySelectorAll(".stat").forEach((st) => {
+        const nilai = st.querySelector("b"), label = st.querySelector("span");
+        baris([label ? teks(label) : "", nilai ? teks(nilai) : teks(st)], { border: true, kolom: [4, 4] });
+      });
+      r++; return;
+    }
     if (cls.contains("sign")) { baris(Array.from(n.children).map(teks)); r++; return; }
     if (/^H[1-6]$/.test(n.tagName)) { ws.mergeCells(r, 1, r, LEBAR); const c = ws.getCell(r, 1); c.value = teks(n); c.font = { bold: true, size: n.tagName === "H1" ? 14 : 12 }; r++; return; }
     if (n.children.length && !["P", "SMALL", "SPAN", "B", "LABEL"].includes(n.tagName) && Array.from(n.children).some((x) => ["TABLE", "DIV", "H1", "H2", "H3", "P", "DL", "SECTION", "HEADER", "UL"].includes(x.tagName))) { Array.from(n.children).forEach(proses); return; }

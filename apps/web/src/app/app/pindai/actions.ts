@@ -11,12 +11,12 @@ export async function cariKode(kode: string): Promise<HasilCari> {
     if (m.error || !m.data) return { ok: false, error: m.error ?? "Kode manifest tidak dikenali." };
     return { ok: true, judul: m.data.code, sub: `Manifest · ${MANIFEST_STATUS_LABEL[m.data.status] ?? m.data.status}`, href: `/app/manifest/${m.data.id}` };
   }
-  const r = await staffRpc<{ id: string; resiNo: string; status: AnyStatus; item: string | null }>("staff_find_shipment", { p_code: k });
+  const r = await staffRpc<{ id: string; resiNo: string; status: AnyStatus; item: string | null; perluProses?: boolean }>("staff_find_shipment", { p_code: k });
   if (r.error || !r.data) return { ok: false, error: r.error ?? "Kode tidak dikenali." };
   const item = r.data.item ? ` · barang ${Number(r.data.item.split("-").pop())}` : "";
-  // Kepala gudang yang memindai satu barang di gudang asal langsung dibawa ke layar timbang.
-  if (r.data.item && r.data.status === "AT_ORIGIN_HUB" && (await getMe()).data?.role === "HUB_MANAGER") {
-    return { ok: true, judul: r.data.resiNo, sub: `${statusLabel(r.data.status)}${item} · timbang sekarang`, href: `/app/timbang?kode=${encodeURIComponent(k)}` };
+  // Kepala gudang yang memindai resi atau barang yang perlu diproses langsung dibawa ke layar satu alur (terima, ukur, QC, tempatkan).
+  if (r.data.perluProses && (await getMe()).data?.role === "HUB_MANAGER") {
+    return { ok: true, judul: r.data.resiNo, sub: `${statusLabel(r.data.status)}${item} · terima, ukur, QC, tempatkan`, href: `/app/terima/${r.data.id}` };
   }
   return { ok: true, judul: r.data.resiNo, sub: `${statusLabel(r.data.status)}${item}`, href: `/app/resi/${r.data.id}` };
 }

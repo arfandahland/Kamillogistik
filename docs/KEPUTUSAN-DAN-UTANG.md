@@ -145,3 +145,8 @@ Tidak ada peran PIC Pelabuhan tersendiri. PIC Pelabuhan adalah Admin Depo (peran
 - Driver: Riwayat (`/app/riwayat`, RPC `driver_riwayat`, migrasi 136), tombol Lapor kendala dari kartu tugas, tautan Surat Jalan QR pada manifest yang ditugaskan.
 - PIC/Depo: beranda hanya menampilkan manifest yang diserahkan Kepala Operasional; "Akan tiba" berupa daftar ringkas berhalaman.
 - Ditunda atas arahan pemilik: Seal Tracker, Monitoring CBM/berat kontainer, Stuffing/Stripping Log, penghapusan alat lama Depo. Belum jelas gunanya; dikerjakan bila ada kebutuhan nyata.
+
+## Gudang asal satu alur (12 Des 2026)
+- Kepala Gudang memproses resi baru lewat `/app/terima/[id]`: terima fisik, ukur berat/volume tiap barang, QC, dan pilih gudang (Gudang 1/2 hanya Makassar) dalam satu layar; hasilnya otomatis stok siap muat (`SORTED_INVOICED`) untuk Kepala Operasional. RPC: `gudang_asal_antrean`, `gudang_asal_ambil`, `gudang_asal_proses` (migrasi 138).
+- Resi baru Kasir (status CREATED, diantar sendiri) kini tampil di beranda dan `/app/pindai` Kepala Gudang. Memindai resi atau barcode barang langsung membuka layar proses.
+- Utang: manifest belum menolak resi tanpa QC asal (`origin_qc_status`) karena banyak uji lama memakai jalur ukur lama; jalur lama (`measure_item`) masih ada. Tutup setelah uji disesuaikan.
