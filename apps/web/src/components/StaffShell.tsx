@@ -42,7 +42,7 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
     : me.role === "CS_SALES"
     ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/klaim", label: "Klaim", icon: "shield" }]
     : me.role === "MV" || me.role === "MV_MASTER"
-    ? [{ href: "/app/mv", label: "Beranda", icon: "home" }, { href: "/app/mv/alokasi", label: "Alokasi", icon: "truck", also: ["/app/mv/vendor"] }, { href: "/app/mv/tracking", label: "Pantau", icon: "pin" }, { href: "/app/mv/sj", label: "SJ", icon: "file", also: ["/app/mv/tanda-terima"] }]
+    ? [{ href: "/app/mv", label: "Beranda", icon: "home" }, { href: "/app/mv/alokasi", label: "Alokasi", icon: "truck", also: ["/app/mv/vendor"] }, { href: "/app/mv/mitra", label: "Mitra", icon: "users" }, { href: "/app/mv/tracking", label: "Pantau", icon: "pin" }, { href: "/app/mv/sj", label: "SJ", icon: "file", also: ["/app/mv/tanda-terima"] }]
     : owner
     ? [{ href: "/app", label: "Pantauan", icon: "chart" }, ...(pantau ? [{ href: "/app/keputusan", label: "Keputusan", icon: "alert" }] : [])]
     : me.role === "KONTEN"

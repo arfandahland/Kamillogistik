@@ -197,3 +197,8 @@ Arahan pemilik: tugas satu peran tidak boleh muncul di peran lain (tanpa kerja g
 ## Jenis kapal dari resi (mig 152–153, Des 2026)
 - Mig 152: nama mitra dibetulkan (Manokwari, Boalemo, Parepare, Tolitoli, Baubau, Bolaang Mongondow Utara/Timur/Selatan); slug tetap.
 - Mig 153: Kasir memilih "Jenis kapal" (kontainer/curah) sekali saat membuat resi laut (`extra.jenisKapal`; kendaraan/alat berat default curah). Manifest, PIC (Kontainer/Curah) dan segel mengikuti otomatis. Satu manifest tidak boleh campur jenis (ditolak); `manifest_otomatis` memisah per jenis. Pemilihan manual surat jalan di halaman manifest dihapus.
+
+## Mitra vendor: HPP hanya MV, pantauan mitra (mig 154, Des 2026)
+- Biaya/HPP manifest (`manifest_cost_add/delete`) kini hanya Divisi MV cabang asal (Super Admin teknis); Finance, Kepala Gudang, Kasir hanya melihat. HPP per resi darat sudah MV saja; Finance hanya mencocokkan dan mengunci (`hpp_match`) dan membayar vendor.
+- Menu baru MV "Pantau mitra" (`/app/mv/mitra`): tahap Belum diserahkan, Di tangan vendor, Tiba (SJ belum kembali), SJ kembali, SJ terlambat. MV menyerahkan surat jalan ke vendor dengan nama penerima (`mv_sj_serah`, kolom `sj_serah_at/ke/oleh`), alokasi otomatis berstatus Berangkat; SJ balik dipantau lewat tabel `sj_returns` (khusus darat).
+- Belum: alur penugasan armada sendiri (Kepala Operasional/Driver) otomatis berhenti ketika MV memilih vendor mitra; saat ini pemisahan lewat alokasi MV saja.

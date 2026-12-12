@@ -192,3 +192,12 @@ export async function tandaiBacaVendor(fd: FormData) {
   if (error) go(back, "e", error);
   redirect(back);
 }
+
+/* ---------- Serah surat jalan ke vendor mitra ---------- */
+export async function serahSjVendor(fd: FormData) {
+  const back = balik(fd, "/app/mv/mitra");
+  const { error } = await staffRpc("mv_sj_serah", { p_alloc: uuid(str(fd, "alloc")), p_ke: str(fd, "ke") });
+  segar();
+  if (error) go(back, "e", error);
+  go(back, "ok", "Surat jalan tercatat sudah diserahkan ke vendor. Pantau sampai surat jalan kembali.");
+}

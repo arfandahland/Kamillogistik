@@ -61,10 +61,10 @@ SELECT t.as_user(current_setting('t.mv1')::uuid);
 SELECT t.fails($$select public.manifest_depart(current_setting('t.mf2')::uuid, 'KM Uji', NULL, NULL)$$, 'segel');
 -- (3) Biaya: Kasir tidak boleh biaya kapal; boleh armada; MV boleh kapal
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
-SELECT t.fails($$select public.manifest_cost_add(current_setting('t.mf2')::uuid, 'KAPAL', 1000000, 'PT Kapal', NULL)$$, 'Divisi MV');
-DO $$ BEGIN PERFORM public.manifest_cost_add(current_setting('t.mf2')::uuid, 'ARMADA', 250000, 'Truk internal', NULL); END $$;
+SELECT t.fails($$select public.manifest_cost_add(current_setting('t.mf2')::uuid, 'KAPAL', 1000000, 'PT Kapal', NULL)$$, 'izin');
+SELECT t.fails($$select public.manifest_cost_add(current_setting('t.mf2')::uuid, 'ARMADA', 250000, 'Truk internal', NULL)$$, 'izin');   -- biaya/HPP hanya MV
 SELECT t.as_user(current_setting('t.mv1')::uuid);
-DO $$ BEGIN PERFORM public.manifest_cost_add(current_setting('t.mf2')::uuid, 'KAPAL', 1500000, 'PT Kapal', NULL); END $$;
+DO $$ BEGIN PERFORM public.manifest_cost_add(current_setting('t.mf2')::uuid, 'KAPAL', 1500000, 'PT Kapal', NULL); PERFORM public.manifest_cost_add(current_setting('t.mf2')::uuid, 'ARMADA', 250000, 'Truk internal', NULL); END $$;
 -- Finance membaca biaya yang diisi Kasir dan MV (satu tabel, tanpa sinkron manual)
 RESET ROLE;
 DO $$ BEGIN ASSERT (SELECT coalesce(sum(amount),0) FROM public.manifest_costs WHERE manifest_id = current_setting('t.mf2')::uuid) = 1750000, 'biaya Kasir dan MV terakumulasi di satu tempat'; END $$;
