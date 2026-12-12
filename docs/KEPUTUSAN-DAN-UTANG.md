@@ -159,3 +159,9 @@ Tidak ada peran PIC Pelabuhan tersendiri. PIC Pelabuhan adalah Admin Depo (peran
 - Barang lolos QC di gudang asal = stok siap kirim, otomatis terlihat Kepala Operasional (bagian "Stok siap kirim" di Tugas). Kartu "Serahkan barang ke petugas lain" disembunyikan untuk Kepala Gudang pada tahap ini.
 - QC rusak atau kurang membuka kendala otomatis (stok bermasalah): tampil di Stok Kepala Gudang (saringan Bermasalah) dan di Tugas Kepala Ops; resi tidak bisa masuk manifest sampai kendala selesai (penjaga lama `shipment_issue_guard`).
 - Migrasi 140 (`ops_stok`, patch `gudang_asal_proses`, `gudang_stok`, `menu_tertunda`).
+
+## Keputusan pemilik 12 Des 2026 (Makassar)
+- Kasir membuat manifest; Kepala Operasional memproses manifest itu untuk keberangkatan (PIC dan Driver). Kepala Ops tidak membuat manifest.
+- Barang bermasalah diselesaikan Kepala Gudang. Bila selesai (lanjut), resi otomatis kembali jadi stok siap kirim di Kepala Ops. Bila tidak bisa dilanjutkan, ada ganti rugi lewat Finance Pusat; penelusuran sumber masalah sebagian manual, hasil analisisnya masuk ke Finance.
+- Dispatcher tidak dipakai (fitur dan penanda menu dihapus; migrasi 141). Armada dan jemput dipegang Kepala Ops.
+- Utang: tombol "ajukan ganti rugi ke Finance" langsung dari kendala belum ada (klaim lewat alur klaim yang ada).
