@@ -9192,9 +9192,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/MenuKaca.tsx": {
-    "mtime": 1795479122.349471,
-    "seen": 1795479227.6560404,
-    "ast_hash": "52c429bfe8809d20d18fc08e1c1f0f06",
+    "mtime": 1797041248.1178916,
+    "seen": 1797041394.5386603,
+    "ast_hash": "e6f8eb2b39e1d38a9450056fe04d45bc",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/arus/page.tsx": {
@@ -10986,9 +10986,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/operasi/page.tsx": {
-    "mtime": 1796978038.4334497,
-    "seen": 1796978128.7888117,
-    "ast_hash": "134b108eac08f02d44a4d3b75f0c5112",
+    "mtime": 1797041054.738811,
+    "seen": 1797041394.5384297,
+    "ast_hash": "0fd6bc4d26d7644ef6ccb512a78de2a9",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/marketing/penawaran/page.tsx": {
@@ -11217,6 +11217,12 @@
     "mtime": 1797039002.7976906,
     "seen": 1797040709.7891395,
     "ast_hash": "9a6feae62890e84aa67c0c7434637b7e",
+    "semantic_hash": ""
+  },
+  "db/migrations/139_stok_gudang_tugas_menu.sql": {
+    "mtime": 1797040279.3552878,
+    "seen": 1797041394.539066,
+    "ast_hash": "3a8f86ce89c34212efd6242389278f2d",
     "semantic_hash": ""
   },
   "package-lock.json": {
