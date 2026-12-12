@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1797041756.9015343,
-    "seen": 1797041838.3060052,
-    "ast_hash": "94f12dc0d966e4c176931e0e4875e930",
+    "mtime": 1797042344.280271,
+    "seen": 1797042376.7437854,
+    "ast_hash": "5ae4df2bef7cc9d89b01d1b6335cd11f",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1797041756.904219,
-    "seen": 1797041838.306571,
-    "ast_hash": "e63eee7d8623225ceacc36fddaba731c",
+    "mtime": 1797042344.2836173,
+    "seen": 1797042376.7443328,
+    "ast_hash": "e3540170130a601e71c8fdaa9bc9472d",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
@@ -9864,9 +9864,9 @@
     "semantic_hash": ""
   },
   "docs/KEPUTUSAN-DAN-UTANG.md": {
-    "mtime": 1797041798.4562385,
-    "seen": 1797041838.3087204,
-    "ast_hash": "53b53e2a46dcbad2689c58ce52ed47e2",
+    "mtime": 1797042370.9362726,
+    "seen": 1797042376.7465303,
+    "ast_hash": "2059a8eaf6788a43b65771c1aaa960f6",
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
@@ -11223,6 +11223,12 @@
     "mtime": 1797040279.3552878,
     "seen": 1797041394.539066,
     "ast_hash": "3a8f86ce89c34212efd6242389278f2d",
+    "semantic_hash": ""
+  },
+  "db/migrations/140_qc_otomatis_bermasalah.sql": {
+    "mtime": 1797041752.6246607,
+    "seen": 1797042376.742396,
+    "ast_hash": "f3e9a43d6aa9c2e691061827ff9167d3",
     "semantic_hash": ""
   },
   "package-lock.json": {
