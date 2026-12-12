@@ -17,7 +17,7 @@ const MODA: Record<string, string> = { LAUT: "Laut", DARAT: "Darat", UDARA: "Uda
 const TABS = [{ k: "", t: "Semua" }, { k: "OPEN", t: "Sedang diisi" }, { k: "SEALED", t: "Siap berangkat" }, { k: "IN_TRANSIT", t: "Di perjalanan" }, { k: "ARRIVED", t: "Sudah tiba" }, { k: "UNLOADED", t: "Selesai" }];
 
 export default async function Manifest({ searchParams }: { searchParams: Promise<{ s?: string; hal?: string; e?: string }> }) {
-  await requireRole(["SUPER_ADMIN","OWNER","MITRA_POS","DEPO","HUB_MANAGER","CONTAINER_DRIVER","DRIVER","MV","MV_MASTER"]);
+  await requireRole(["SUPER_ADMIN","OWNER","MITRA_POS","DEPO","HUB_MANAGER","KEPALA_OPS","CONTAINER_DRIVER","DRIVER","MV","MV_MASTER"]);
   const sp = await searchParams;
   const tab = TABS.find((t) => t.k === sp.s)?.k ?? "";
   const [me, r] = await Promise.all([getMe(), staffRpc<Row[]>("manifest_list", { p_status: tab || null, p_limit: 300 })]);

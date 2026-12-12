@@ -11,7 +11,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/absen/qr` | ✔ | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/absen/tinjau` | ✔ | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/akun` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
-| `/app/armada` | ✔ | ✔ |  |  |  |  |  |  | ✔ |  |  |  |  |  | ✔ |  |  |  |  |
+| `/app/armada` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |
 | `/app/arus` |  |  |  |  |  | ✔ |  |  | ✔ | ✔ |  |  |  |  |  |  |  |  | memakai PERAN_ARUS |
 | `/app/baru` |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  | pagar redirect: CAN_CREATE_ORDER |
 | `/app/bayar-tujuan` | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -54,7 +54,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/manifest/[id]/surat-jalan` | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ | memakai PERAN_MANIFEST |
 | `/app/manifest/baru` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/manifest/jadwal` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
-| `/app/manifest` | ✔ | ✔ |  |  |  |  |  |  | ✔ | ✔ | ✔ | ✔ |  |  |  | ✔ | ✔ | ✔ |  |
+| `/app/manifest` | ✔ | ✔ |  |  |  |  |  |  | ✔ | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ |  |
 | `/app/margin/[id]` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/margin` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/marketing/komisi` | ✔ | ✔ |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |

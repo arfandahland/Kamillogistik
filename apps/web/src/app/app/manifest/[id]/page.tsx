@@ -40,19 +40,20 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   if (r.error || !r.data || !me.data) return <main className="wrap section stack"><BackLink href="/app/manifest" /><div className="err">{r.error ?? "Manifest tidak ditemukan."}</div></main>;
   const m = r.data, role = me.data.role, bn = me.data.branchName;
   const wh = role === "HUB_MANAGER";
-  const kepala = role === "HUB_MANAGER"; // serah ke sopir dan serah terima di tujuan adalah tugas Kepala gudang
+  const kepala = role === "HUB_MANAGER"; // serah terima dan bongkar di kota tujuan adalah tugas Kepala gudang
+  const ops = role === "KEPALA_OPS"; // melepas manifest di kota asal (serah ke sopir dan berangkat) hanya tugas Kepala operasional
   const kasirAsal = role === "MITRA_POS" && bn === m.origin.name; // isi, data pengangkutan, dan segel manifest ditentukan Kasir cabang asal
   const jadwalPilihan = kasirAsal && m.mode === "LAUT" && ["OPEN", "SEALED"].includes(m.status) ? ((await staffRpc<JadwalRow[]>("jadwal_kapal_list", { p_scope: "AKTIF" })).data ?? []).filter((x) => x.status === "OPEN" && x.asalKode === m.origin.code && x.tujuanKode === m.dest.code || x.id === m.scheduleId) : [];
-  const atOrigin = wh && bn === m.origin.name, atDest = wh && bn === m.dest.name;
+  const atOrigin = ops && bn === m.origin.name, atDest = wh && bn === m.dest.name;
   const sopir = role === "CONTAINER_DRIVER" || role === "DRIVER" || role === "HUB_MANAGER";
   const mvRole = (role as string) === "MV"; // pengendali jadwal pengangkutan, boleh menekan Berangkat
   const cur = STEPS.indexOf(m.status);
   const modaIcon = m.mode === "UDARA" ? "plane" : m.mode === "DARAT" ? "truck" : "ship";
   type Risk = { berisiko: boolean; belumLunas: number; tanpaInvoice: number; tanpaBiaya: boolean };
-  const risk = m.status === "SEALED" && !m.pendingTo && ((kepala && atOrigin) || mvRole) ? (await staffRpc<Risk>("manifest_depart_check", { p_id: id })).data : null;
+  const risk = m.status === "SEALED" && !m.pendingTo && ((ops && atOrigin) || mvRole) ? (await staffRpc<Risk>("manifest_depart_check", { p_id: id })).data : null;
   const [cands, dir] = await Promise.all([
     m.status === "OPEN" && kasirAsal ? staffRpc<Cand[]>("manifest_candidates", { p_id: id }).then((x) => x.data ?? []) : Promise.resolve([] as Cand[]),
-    (m.status === "SEALED" && atOrigin && kepala && (m.iAmHolder || !m.holder) && !m.pendingTo) || (m.status === "ARRIVED" && sopir && m.iAmHolder && !m.pendingTo) || (m.status === "UNLOADED" && atDest) ? staffRpc<Dir>("staff_directory").then((x) => x.data ?? []) : Promise.resolve([] as Dir),
+    (m.status === "SEALED" && atOrigin && (m.iAmHolder || !m.holder) && !m.pendingTo) || (m.status === "ARRIVED" && sopir && m.iAmHolder && !m.pendingTo) || (m.status === "UNLOADED" && atDest) ? staffRpc<Dir>("staff_directory").then((x) => x.data ?? []) : Promise.resolve([] as Dir),
   ]);
   const sopirList = dir.filter((u) => u.role === "CONTAINER_DRIVER" || u.role === "DRIVER");
   const gudangTujuan = dir.filter((u) => u.role === "HUB_MANAGER" && u.branchName === m.dest.name);
@@ -172,7 +173,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
           </>
         )}
 
-        {m.status === "SEALED" && atOrigin && kepala && (m.iAmHolder || !m.holder) && !m.pendingTo && sopirList.length > 0 && (
+        {m.status === "SEALED" && atOrigin && (m.iAmHolder || !m.holder) && !m.pendingTo && sopirList.length > 0 && (
           <form action={serahkanManifest} className="card rbsek"><input type="hidden" name="id" value={m.id} />
             <h2 className="cardh">Serahkan manifest ke sopir</h2>
             <label className="f" htmlFor="ke">Diserahkan kepada</label>
@@ -183,7 +184,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
           </form>
         )}
 
-        {m.status === "SEALED" && !m.pendingTo && ((kepala && atOrigin) || mvRole) && (
+        {m.status === "SEALED" && !m.pendingTo && (atOrigin || mvRole) && (
           <form action={berangkatManifest} className="card rbsek"><input type="hidden" name="id" value={m.id} />
             <h2 className="cardh">Berangkat</h2>
             {m.mode === "UDARA" && (!m.modaDetail?.smu || m.modaDetail?.xray !== "LOLOS") && (<div className="err" role="alert"><b>Belum bisa berangkat.</b> Barang udara wajib punya nomor SMU/AWB dan lulus X-Ray. {!m.modaDetail?.smu && "Nomor SMU belum diisi. "}{m.modaDetail?.xray !== "LOLOS" && `Status X-Ray: ${({ BELUM: "belum diperiksa", DITAHAN: "ditahan" } as Record<string, string>)[m.modaDetail?.xray ?? ""] ?? "belum diisi"}.`} Isi di Data penerbangan.</div>)}
@@ -220,7 +221,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
 
         {(["DEPO", "MITRA_POS", "SUPER_ADMIN"].includes(role) || (m.recon ?? []).length > 0) && ["DEPO", "MITRA_POS", "HUB_MANAGER", "SUPER_ADMIN", "OWNER"].includes(role) && (
           <ReconPanel manifestId={m.id} recon={m.recon ?? []} resi={m.shipments.map((x) => ({ id: x.id, resiNo: x.resiNo }))} bisaCatat={["DEPO", "MITRA_POS", "SUPER_ADMIN"].includes(role)} bisaTutup={["MITRA_POS", "HUB_MANAGER", "SUPER_ADMIN"].includes(role)} terkunci={m.status === "UNLOADED"} />)}
-        {((role === "HUB_MANAGER" && atOrigin) || kasirAsal || mvRole) && <BiayaManifest manifestId={m.id} kembali={`/app/manifest/${m.id}`} peran={role as string} />}
+        {(kasirAsal || mvRole) && <BiayaManifest manifestId={m.id} kembali={`/app/manifest/${m.id}`} peran={role as string} />}
 
         {((kasirAsal && (m.status === "OPEN" || m.status === "SEALED")) || ((role === "CONTAINER_DRIVER" || role === "DRIVER") && m.iAmHolder && (m.status === "SEALED" || m.status === "IN_TRANSIT"))) && (
           <form action={isiVoyage} className="card rbsek">
@@ -254,7 +255,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
           </form>
         )}
 
-        {(m.status === "SEALED" || m.status === "IN_TRANSIT") && sopir && (role === "HUB_MANAGER" || m.iAmHolder) && (
+        {(m.status === "SEALED" || m.status === "IN_TRANSIT") && ((ops && (bn === m.origin.name || bn === m.dest.name)) || ((role === "CONTAINER_DRIVER" || role === "DRIVER") && m.iAmHolder)) && (
           <form action={revisiEta} className="card rbsek">
             <h2 className="cardh">Perkiraan tiba berubah?</h2><input type="hidden" name="id" value={m.id} />
             <p className="hint">Kalau kapal atau truk terlambat, isi perkiraan tiba yang baru. Semua resi di manifest ini ikut diperbarui dan tercatat di riwayatnya.</p>

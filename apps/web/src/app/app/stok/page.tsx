@@ -17,7 +17,7 @@ const FILTER: { k: "semua" | Grup | "hari"; t: string; ket: string }[] = [
   { k: "hari", t: "Dikerjakan hari ini", ket: "Selesai Anda proses hari ini" },
   { k: "proses_saya", t: "Perlu saya proses", ket: "Menunggu ditimbang, QC, dan ditempatkan" },
   { k: "bermasalah", t: "Bermasalah", ket: "Barang rusak atau kurang hasil QC, atau ada kendala. Otomatis masuk di sini" },
-  { k: "menunggu_ops", t: "Menunggu Kepala Ops", ket: "Sudah selesai di gudang, belum diproses manajer operasional" },
+  { k: "menunggu_ops", t: "Siap kirim", ket: "Sudah selesai di gudang, menunggu Kasir membuat manifest" },
   { k: "dalam_proses", t: "Dalam proses", ket: "Sudah masuk manifest atau dalam perjalanan" },
   { k: "selesai", t: "Selesai", ket: "Sudah diterima tujuan (14 hari terakhir)" },
   { k: "tiba", t: "Tiba di sini", ket: "Barang tujuan gudang ini" },
@@ -25,7 +25,7 @@ const FILTER: { k: "semua" | Grup | "hari"; t: string; ket: string }[] = [
 const LABEL: Record<Grup, { t: string; p: string }> = {
   proses_saya: { t: "Perlu diproses", p: "wait" },
   bermasalah: { t: "Bermasalah", p: "bad" },
-  menunggu_ops: { t: "Siap kirim, di Kepala Ops", p: "wait" },
+  menunggu_ops: { t: "Siap kirim, tunggu manifest", p: "wait" },
   dalam_proses: { t: "Dalam proses", p: "go" },
   selesai: { t: "Selesai", p: "done" },
   tiba: { t: "Tiba di sini", p: "go" },
@@ -56,7 +56,7 @@ export default async function Stok({ searchParams }: { searchParams: Promise<{ f
         <Link href="/app/stok?f=hari" className="stat"><b>{hitung("hari")}</b><span>Dikerjakan hari ini</span></Link>
         <Link href="/app/stok?f=proses_saya" className="stat"><b>{hitung("proses_saya")}</b><span>Perlu saya proses</span></Link>
         <Link href="/app/stok?f=bermasalah" className="stat"><b>{hitung("bermasalah")}</b><span>Bermasalah</span></Link>
-        <Link href="/app/stok?f=menunggu_ops" className="stat"><b>{hitung("menunggu_ops")}</b><span>Siap kirim (Kepala Ops)</span></Link>
+        <Link href="/app/stok?f=menunggu_ops" className="stat"><b>{hitung("menunggu_ops")}</b><span>Siap kirim</span></Link>
       </div>
 
       {d.gudang.length > 0 && (

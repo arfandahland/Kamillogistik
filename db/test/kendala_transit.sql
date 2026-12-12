@@ -97,21 +97,21 @@ END $$;
 
 -- ================= REVISI ETA =================
 -- Manifest mk berisi k1; segel lalu anggap sudah di tangan sopir dan berangkat
-SELECT t.as_user('00000000-0000-0000-0000-00000000000c');
+SELECT t.as_user('00000000-0000-0000-0000-0000000000e1');
 SELECT t.fails($$select public.manifest_revise_eta(current_setting('t.mk')::uuid, now() + interval '9 days', 'cuaca')$$, 'hanya bisa direvisi');
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');   -- Kasir menyegel
 DO $$ BEGIN PERFORM public.manifest_seal(current_setting('t.mk')::uuid, 'SEG-K01'); END $$;
-SELECT t.as_user('00000000-0000-0000-0000-00000000000c');
+SELECT t.as_user('00000000-0000-0000-0000-0000000000e1');
 SELECT t.fails($$select public.manifest_revise_eta(current_setting('t.mk')::uuid, now() + interval '9 days', 'ok')$$, 'alasan');
 SELECT t.as_user('00000000-0000-0000-0000-000000000003');   -- kurir bukan pihak manifest
 SELECT t.fails($$select public.manifest_revise_eta(current_setting('t.mk')::uuid, now() + interval '9 days', 'cuaca buruk')$$, 'bukan tugas Anda');
-SELECT t.as_user('00000000-0000-0000-0000-00000000000c');
+SELECT t.as_user('00000000-0000-0000-0000-0000000000e1');
 DO $$ BEGIN
   PERFORM public.manifest_handover_start(current_setting('t.mk')::uuid, '00000000-0000-0000-0000-000000000005');
 END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000005');
 DO $$ BEGIN PERFORM public.manifest_handover_accept(current_setting('t.mk')::uuid); END $$;
-SELECT t.as_user('00000000-0000-0000-0000-00000000000c');
+SELECT t.as_user('00000000-0000-0000-0000-0000000000e1');
 DO $$ BEGIN PERFORM public.manifest_depart(current_setting('t.mk')::uuid, 'KM Uji', now(), now() + interval '5 days', true); END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000005');
 SELECT t.fails($$select public.manifest_revise_eta(current_setting('t.mk')::uuid, now() - interval '30 days', 'cuaca buruk')$$, 'sebelum waktu berangkat');
@@ -140,13 +140,13 @@ DO $$ DECLARE r jsonb; BEGIN
   PERFORM public.manifest_add(current_setting('t.m1')::uuid, current_setting('t.rk3'));
   PERFORM public.manifest_seal(current_setting('t.m1')::uuid, 'SEG-L01');
 END $$;
-SELECT t.as_user('00000000-0000-0000-0000-00000000000c');   -- Kepala gudang menyerahkan ke sopir
+SELECT t.as_user('00000000-0000-0000-0000-0000000000e1');   -- Kepala gudang menyerahkan ke sopir
 DO $$ BEGIN
   PERFORM public.manifest_handover_start(current_setting('t.m1')::uuid, '00000000-0000-0000-0000-000000000005');
 END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000005');
 DO $$ BEGIN PERFORM public.manifest_handover_accept(current_setting('t.m1')::uuid); END $$;
-SELECT t.as_user('00000000-0000-0000-0000-00000000000c');
+SELECT t.as_user('00000000-0000-0000-0000-0000000000e1');
 DO $$ BEGIN PERFORM public.manifest_depart(current_setting('t.m1')::uuid, NULL, NULL, NULL, true); END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000005');
 DO $$ BEGIN PERFORM public.manifest_arrive(current_setting('t.m1')::uuid); END $$;

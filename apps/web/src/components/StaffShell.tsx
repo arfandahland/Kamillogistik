@@ -34,7 +34,7 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
     : me.role === "KEPALA_CABANG"
     ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/arus", label: "Arus", icon: "ship" }, { href: "/app/kendala", label: "Kendala", icon: "alert" }, { href: "/app/marketing/laporan", label: "Marketing", icon: "users", also: ["/app/marketing"] }]
     : me.role === "KEPALA_OPS"
-    ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/armada", label: "Armada", icon: "truck" }, { href: "/app/akun", label: "Akun", icon: "user" }]
+    ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/manifest", label: "Manifest", icon: "ship" }, { href: "/app/armada", label: "Armada", icon: "truck" }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : me.role === "DRIVER"
     ? [{ href: "/app", label: "Tugas", icon: "box", also: ["/app/tugas"] }, { href: "/app/riwayat", label: "Riwayat", icon: "chart" }, { href: "/app/serah", label: "Serah", icon: "swap", badge: pending }]
     : me.role === "DEPO"

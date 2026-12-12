@@ -22,14 +22,18 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
   const me = await requireRole(["KEPALA_OPS", "SUPER_ADMIN", "OWNER"]);
   const bisaSerah = me.role !== "OWNER"; // Pemilik hanya memantau
   const sp = await searchParams;
-  const q = await staffRpc<{ menunggu: Tunggu[]; diserahkan: Beres[] }>("ops_tugas_serah");
-  const dp = await staffRpc<{ driver: { id: string; nama: string; manifest: number; resi: number }[]; manifest: { id: string; kode: string; moda: Moda; status: string; asal: string | null; tujuan: string | null; resi: number; driverId: string | null; driverNama: string | null }[]; mengendap: number }>("ops_driver_papan");
+  const [q, dp, st, sg] = await Promise.all([
+    staffRpc<{ menunggu: Tunggu[]; diserahkan: Beres[] }>("ops_tugas_serah"),
+    staffRpc<{ driver: { id: string; nama: string; manifest: number; resi: number }[]; manifest: { id: string; kode: string; moda: Moda; status: string; asal: string | null; tujuan: string | null; resi: number; driverId: string | null; driverNama: string | null }[]; mengendap: number }>("ops_driver_papan"),
+    staffRpc<{ siap: { id: string; resiNo: string; receiver: string; tujuan: string; koli: number; kg: number; gudang: string | null }[]; bermasalah: { id: string; resiNo: string; receiver: string; tujuan: string; catatan: string | null }[] }>("ops_stok"),
+    me.role === "KEPALA_OPS" ? staffRpc<{ id: string; code: string; mode: string; origin: string; dest: string; resi: number; carrier: string | null }[]>("manifest_list", { p_status: "SEALED", p_limit: 50 }) : Promise.resolve({ data: [] as { id: string; code: string; mode: string; origin: string; dest: string; resi: number; carrier: string | null }[], error: null }),
+  ]);
+  const berangkat = sg.data ?? [];
   const drivers = dp.data?.driver ?? [], mans = dp.data?.manifest ?? [];
-  const st = await staffRpc<{ siap: { id: string; resiNo: string; receiver: string; tujuan: string; koli: number; kg: number; gudang: string | null }[]; bermasalah: { id: string; resiNo: string; receiver: string; tujuan: string; catatan: string | null }[] }>("ops_stok");
   const siap = st.data?.siap ?? [], bermasalah = st.data?.bermasalah ?? [];
   const maks = Math.max(1, ...drivers.map((d) => d.resi));
   const tunggu = q.data?.menunggu ?? [], beres = q.data?.diserahkan ?? [];
-  const Kepala = ({ ikon, judul, n, ket }: { ikon: "layers" | "truck" | "check" | "swap" | "alert"; judul: string; n?: number; ket?: string }) => (
+  const Kepala = ({ ikon, judul, n, ket }: { ikon: "layers" | "truck" | "check" | "swap" | "alert" | "ship"; judul: string; n?: number; ket?: string }) => (
     <header className="sekhead"><span className="sekik"><Icon name={ikon} size={20} /></span><span className="sekjd"><h2>{judul}</h2>{ket && <small>{ket}</small>}</span>{n !== undefined && <span className="sekn">{n}</span>}</header>
   );
   return (
@@ -58,6 +62,18 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
             <p className="sekmeta">{x.receiver} · {x.tujuan}{x.catatan ? <><br />{x.catatan}</> : null}</p>
           </Link></li>))}</ul>
       </section>
+
+      {me.role === "KEPALA_OPS" && (
+        <section className="card sek" aria-label="Manifest siap berangkat">
+          <Kepala ikon="ship" judul="Siap berangkat" n={berangkat.length} ket="Manifest yang sudah disegel Kasir. Serahkan ke sopir lalu catat keberangkatan" />
+          {berangkat.length === 0 && <p className="sekkosong">Belum ada manifest yang siap berangkat.</p>}
+          <ul className="sekdaftar">{berangkat.map((m) => (
+            <li key={m.id}><Link href={`/app/manifest/${m.id}`} className="sekitem">
+              <div className="sekbaris"><b className="mono">{m.code}</b><span className="pill wait">Siap berangkat</span></div>
+              <p className="sekmeta">{m.origin} → {m.dest}<br />{m.resi} resi{m.carrier ? ` · ${m.carrier}` : ""}</p>
+            </Link></li>))}</ul>
+        </section>
+      )}
 
       <section className="card sek" aria-label="Manifest menunggu diserahkan">
         <Kepala ikon="swap" judul="Menunggu diserahkan ke PIC" n={tunggu.length} ket="Sistem memilih PIC yang cocok otomatis" />

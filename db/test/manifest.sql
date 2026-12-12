@@ -4,8 +4,9 @@ RESET ROLE;
 INSERT INTO staff_invites(email, full_name, role, branch_id) VALUES
  ('gudang-mks@x.id','Gudang Makassar','WAREHOUSE',(SELECT id FROM branches_partners WHERE code='MKS')),
  ('kepala-mks@x.id','Kepala Gudang Makassar','HUB_MANAGER',(SELECT id FROM branches_partners WHERE code='MKS')),
- ('kepala-jkt-mf@x.id','Kepala Gudang Jakarta','HUB_MANAGER',(SELECT id FROM branches_partners WHERE code='JKT'));
-INSERT INTO auth.users(id,email) VALUES ('00000000-0000-0000-0000-00000000000a','gudang-mks@x.id'),('00000000-0000-0000-0000-00000000000b','kepala-mks@x.id'),('00000000-0000-0000-0000-00000000000f','kepala-jkt-mf@x.id');
+ ('kepala-jkt-mf@x.id','Kepala Gudang Jakarta','HUB_MANAGER',(SELECT id FROM branches_partners WHERE code='JKT')),
+ ('ops-jkt-mf@x.id','Kepala Operasional Jakarta','KEPALA_OPS',(SELECT id FROM branches_partners WHERE code='JKT'));
+INSERT INTO auth.users(id,email) VALUES ('00000000-0000-0000-0000-00000000000a','gudang-mks@x.id'),('00000000-0000-0000-0000-00000000000b','kepala-mks@x.id'),('00000000-0000-0000-0000-00000000000f','kepala-jkt-mf@x.id'),('00000000-0000-0000-0000-0000000000e1','ops-jkt-mf@x.id');
 
 -- Tiga resi siap muat di gudang Jakarta: A (2 barang), B (1 barang), C (jalur udara)
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
@@ -82,7 +83,10 @@ DO $$ BEGIN ASSERT (SELECT count(*) FROM shipments WHERE manifest_id = current_s
 SELECT t.as_user('00000000-0000-0000-0000-000000000004');
 SELECT t.fails($$select public.manifest_depart(current_setting('t.m')::uuid)$$, 'izin');
 SELECT t.fails($$select public.manifest_handover_start(current_setting('t.m')::uuid, '00000000-0000-0000-0000-000000000005')$$, 'pemegang');   -- staf gudang bukan pemegang
-SELECT t.as_user('00000000-0000-0000-0000-00000000000f');   -- Kepala gudang asal menyerahkan manifest bersegel Kasir
+SELECT t.as_user('00000000-0000-0000-0000-00000000000f');   -- Kepala gudang bukan pelepas manifest: tugas ini hanya Kepala operasional
+SELECT t.fails($$select public.manifest_handover_start(current_setting('t.m')::uuid, '00000000-0000-0000-0000-000000000005')$$, 'pemegang');
+SELECT t.fails($$select public.manifest_depart(current_setting('t.m')::uuid, NULL, NULL, NULL, true)$$, 'izin');
+SELECT t.as_user('00000000-0000-0000-0000-0000000000e1');   -- Kepala operasional asal menyerahkan manifest bersegel Kasir
 SELECT t.fails($$select public.manifest_handover_start(current_setting('t.m')::uuid, '00000000-0000-0000-0000-000000000004')$$, 'sopir');
 DO $$ BEGIN
   ASSERT (public.manifest_handover_start(current_setting('t.m')::uuid, '00000000-0000-0000-0000-000000000005')->>'resi')::int = 2, 'serah terima dimulai untuk 2 resi';
@@ -90,7 +94,7 @@ END $$;
 SELECT t.fails($$select public.manifest_handover_start(current_setting('t.m')::uuid, '00000000-0000-0000-0000-000000000005')$$, 'menunggu konfirmasi');
 SELECT t.as_user('00000000-0000-0000-0000-000000000005');
 SELECT t.fails($$select public.manifest_depart(current_setting('t.m')::uuid)$$, 'izin');   -- sopir tidak boleh menekan Berangkat
-SELECT t.as_user('00000000-0000-0000-0000-00000000000f');
+SELECT t.as_user('00000000-0000-0000-0000-0000000000e1');
 SELECT t.fails($$select public.manifest_depart(current_setting('t.m')::uuid, NULL, NULL, NULL, true)$$, 'menunggu konfirmasi');
 SELECT t.fails($$select public.manifest_depart(current_setting('t.m')::uuid)$$, 'PERINGATAN');   -- belum ada biaya atau tagihan tanpa konfirmasi
 SELECT t.as_user('00000000-0000-0000-0000-000000000009');
@@ -107,7 +111,7 @@ DO $$ BEGIN ASSERT (SELECT count(*) FROM shipments WHERE manifest_id = current_s
 -- ---------- Berangkat dan tiba ----------
 SELECT t.as_user('00000000-0000-0000-0000-000000000005');
 SELECT t.fails($$select public.manifest_arrive(current_setting('t.m')::uuid)$$, 'belum berangkat');
-SELECT t.as_user('00000000-0000-0000-0000-00000000000f');   -- Kepala gudang asal memberangkatkan
+SELECT t.as_user('00000000-0000-0000-0000-0000000000e1');   -- Kepala operasional asal memberangkatkan
 DO $$ DECLARE r jsonb; BEGIN
   r := public.manifest_depart(current_setting('t.m')::uuid, 'KM Sinar Laut', now(), now() + interval '5 days', true);
   ASSERT r->>'status' = 'IN_TRANSIT', 'berangkat';
