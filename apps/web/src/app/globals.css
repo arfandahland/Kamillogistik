@@ -3246,3 +3246,9 @@ body:has(.appshell) form.dp-tgl > :is(button, .btn) { grid-column: 1 / -1; width
 @media (min-width: 700px) { body:has(.appshell) form.dp-tgl { grid-template-columns: 1fr 1fr auto; } body:has(.appshell) form.dp-tgl > :is(button, .btn) { grid-column: auto; width: auto; } }
 /* Pemilih di dalam baris sebaris (form dengan tombol di sampingnya): mengisi sisa lebar, tombol tidak terdorong keluar */
 body:has(.appshell) :is([style*="display:flex"], [style*="display: flex"], .row, .sbaris, .pilihjenis) > .cp-btn { flex: 1 1 0; width: auto; min-width: 0; }
+
+/* ===== Rapikan HP dan komputer (UI2, Des 2026): baris pilihan membungkus, target sentuh minimal 40px ===== */
+.chips, .fchips, .dp-chips, .chips.kapsul, .arus-baris { flex-wrap: wrap !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; padding-right: 0 !important; max-width: 100%; }
+.chips .chip, .chips.kapsul .chip { flex: 0 1 auto; }
+a.homebadge, a.tt-judul, button.switch, .pager-nav a, summary { min-height: 40px; display: inline-flex; align-items: center; }
+.pager-nav a { padding-inline: 12px; justify-content: center; }

@@ -19,7 +19,6 @@ const AKUN = {
   mv: ["mv@uji.id", "Test1234"],
   mv_master: ["mvmaster@uji.id", "Test1234"],
   konten: ["konten@uji.id", "Test1234"],
-  dispatcher: ["dispatcher@uji.id", "Test1234"],
   kepala_ops: ["ops@uji.id", "Test1234"],
   kepala_cabang: ["kepcab@uji.id", "Test1234"],
   finance_cabang: ["fincab@uji.id", "Test1234"],

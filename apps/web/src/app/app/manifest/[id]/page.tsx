@@ -10,7 +10,7 @@ import ManifestPindai from "@/components/ManifestPindai";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import JagaAntreanBongkar from "@/components/JagaAntreanBongkar";
-import { terimaPic, setSjTujuan, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
+import { terimaPic, sortirPic, sortirPicSemua, setSjTujuan, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
 import Potong from "@/components/Potong";
 import BackLink from "@/components/BackLink";
 import ReconPanel, { type Recon } from "@/components/ReconPanel";
@@ -50,6 +50,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   const picAsal = role === "DEPO" && bn === m.origin.name, picTujuan = role === "DEPO" && bn === m.dest.name; // PIC kontainer/curah: terima, sortir, berlayar di asal; tiba dan bongkar di tujuan
   const picSaya = picAsal && m.status === "SEALED" ? ((await staffRpc<{ id: string; diterima: string | null }[]>("pic_manifest_saya")).data ?? []).find((x) => x.id === m.id) : undefined;
   const picSiap = !!picSaya?.diterima;
+  const sortir = picSiap ? (await staffRpc<{ disortir: number; total: number }>("pic_sortir_status", { p_id: m.id })).data : null;
   const cur = STEPS.indexOf(m.status);
   const modaIcon = m.mode === "UDARA" ? "plane" : m.mode === "DARAT" ? "truck" : "ship";
   type Risk = { berisiko: boolean; belumLunas: number; tanpaInvoice: number; tanpaBiaya: boolean };
@@ -193,6 +194,24 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             <p className="muted" style={{ margin: "6px 0 10px" }}>Terima dari Driver, lalu sortir barang sesuai surat jalan {m.sjTujuan === "CURAH" ? "kapal curah" : "kapal kontainer"}. Setelah itu tekan Berlayar.</p>
             <SubmitButton steps={["Mencatat penerimaan…"]}>Ya, manifest sudah saya terima</SubmitButton>
           </form>
+        )}
+
+        {picSiap && sortir && (
+          <section className="card rbsek">
+            <h2 className="cardh">Sortir sesuai surat jalan</h2>
+            <p className="muted" style={{ margin: "0 0 8px" }}>Tersortir <b>{sortir.disortir}</b> dari <b>{sortir.total}</b> barang. Pindai resi atau barcode barang; yang tidak ada di manifest ini akan ditolak.</p>
+            <form action={sortirPic} className="row" style={{ gap: 8 }}>
+              <input type="hidden" name="id" value={m.id} />
+              <label className="f" htmlFor="sortir-kode" style={{ display: "none" }}>Kode resi atau barcode</label>
+              <input id="sortir-kode" name="kode" placeholder="Kode resi atau barcode barang" autoComplete="off" autoCapitalize="characters" style={{ flex: 1, minWidth: 0 }} />
+              <SubmitButton steps={["Memeriksa…"]}>Catat</SubmitButton>
+            </form>
+            {sortir.disortir < sortir.total && (
+              <form action={sortirPicSemua} style={{ marginTop: 8 }}><input type="hidden" name="id" value={m.id} />
+                <SubmitButton className="btn ghost" steps={["Mencatat…"]}>Semua sesuai, sudah saya periksa</SubmitButton>
+              </form>
+            )}
+          </section>
         )}
 
         {m.status === "SEALED" && !m.pendingTo && (atOrigin || mvRole || picSiap) && (

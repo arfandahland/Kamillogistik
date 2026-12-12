@@ -88,7 +88,7 @@ Hasil Stitch (`_stitch_export/`) hanya acuan tata letak dan komponen yang lebih 
 
 ## Fondasi Kamil Logistik Core (branch feat/kamil-logistik-core)
 - Keputusan pemilik: dibangun sebagai TAMBAHAN di atas sistem yang berjalan (bukan skema baru). Tabel dan peran yang ada dipertahankan (`branches_partners`, `users`/`employee_profiles`, `shipments`, `manifests`, peran MITRA_POS dst.).
-- Migrasi 116 (`warehouses`, `shipments.warehouse_id`, `shipments.placement_status`; seed Jakarta 1 gudang, Makassar Gudang 1 dan 2). BELUM dipasang ke produksi; pasang sebelum kode yang memakainya.
+- Migrasi 116 (`warehouses`, `shipments.warehouse_id`, `shipments.placement_status`; seed Jakarta 1 gudang, Makassar Gudang 1 dan 2). Sudah terpasang di produksi (dicek 12 Des 2026).
 - Utilitas siap pakai tanpa logika bisnis: antrean offline IndexedDB (`lib/offline/queue.ts`, `kompres.ts`, foto maks 400 KB), kerangka PDF (`lib/pdf/dokumen.ts`: invoice corporate, berita acara tertinggal, surat jalan cadangan), hook realtime (`hooks/useRealtimeNotif.ts`).
 - Utang: tabel notifikasi dalam aplikasi belum ada (`notifications` = antrean WhatsApp); RPC penempatan, QC resi (sementara pakai `shipment_inspections`), serah terima mitra (`forwarding_handovers`), dan pemasangan antrean offline ke halaman driver/PIC belum dikerjakan.
 
@@ -97,13 +97,13 @@ Tidak ada peran PIC Pelabuhan tersendiri. PIC Pelabuhan adalah Admin Depo (peran
 
 ## Keputusan audit 11 poin (arahan pemilik, 9 Des 2026)
 - Berat barang tidak ada di form resi. Petugas gudang menyampaikan hasil timbang ke Kasir cabang pengirim, lalu Kasir melengkapi berat dan volume (migrasi 119: Kasir boleh `measure_*`). Depo memakai berat volume.
-- Staf Gudang dihentikan (migrasi 122, BELUM dipasang ke produksi): staf gudang cukup melapor ke Kepala gudang (HUB_MANAGER); Kepala gudang yang mengisi berat dan volume rinci, dan datanya otomatis terlihat Kasir cabang pengirim (Kasir juga tetap bisa menimbang). Migrasi 122 hanya menonaktifkan akun WAREHOUSE lama (status INACTIVE + banned); tidak ada akun dihapus dan peran tidak diubah. Kode, menu, dan layar Staf Gudang sudah dihapus dari web dan core; fixture e2e gudang@uji.id dan gudang.mks@uji.id kini Kepala gudang. UTANG kecil: nilai WAREHOUSE masih ada di CHECK dan fungsi DB lama (tak terpakai, aman).
+- Staf Gudang dihentikan (migrasi 122, sudah terpasang di produksi): staf gudang cukup melapor ke Kepala gudang (HUB_MANAGER); Kepala gudang yang mengisi berat dan volume rinci, dan datanya otomatis terlihat Kasir cabang pengirim (Kasir juga tetap bisa menimbang). Migrasi 122 hanya menonaktifkan akun WAREHOUSE lama (status INACTIVE + banned); tidak ada akun dihapus dan peran tidak diubah. Kode, menu, dan layar Staf Gudang sudah dihapus dari web dan core; fixture e2e gudang@uji.id dan gudang.mks@uji.id kini Kepala gudang. UTANG kecil: nilai WAREHOUSE masih ada di CHECK dan fungsi DB lama (tak terpakai, aman).
 - Flag Wajib TTD Disclaimer di POD bila asuransi ditolak atau packing kayu ditolak. Peringatan prioritas (bypass PIC, barang tertinggal) tampil sebagai banner untuk Kasir dan Kepala gudang.
 - Auto-ETA 5 sampai 10 hari saat manifest berangkat tanpa ETA. Barang tertinggal saat bongkar ditandai, diberi peringatan ke cabang asal, dan dijadwal ulang oleh Kasir.
 - Terusan: armada sendiri atau mitra ekspedisi (nama, resi mitra, foto serah terima wajib).
 - Migrasi 120: cabang dengan satu gudang aktif menempatkan resi otomatis saat tiba; cabang dua gudang menunggu pilihan Kepala gudang.
 - Surat jalan digital (QR besar, tujuan PIC Curah atau Kontainer) tampil di HP pada halaman surat jalan.
-- Migrasi 117 sampai 121 BELUM dipasang ke produksi (menunggu persetujuan pemilik).
+- Migrasi 117 sampai 121 sudah terpasang di produksi (dicek 12 Des 2026).
 - Antrean offline ada untuk pindai bongkar (`/api/bongkar`, idempoten) dan catatan bypass PIC (`/api/depo-intake`; bila respons hilang di jaringan, catatan bisa ganda dan dibatalkan Kasir); peringatan tempo habis SUDAH ADA (migrasi 121, banner Finance/Pemilik).
 
 ## Alur resi serba otomatis (arahan pemilik, 10 Des 2026; migrasi 126)
@@ -183,3 +183,11 @@ Arahan pemilik: tugas satu peran tidak boleh muncul di peran lain (tanpa kerja g
 ## Poles tampilan semua peran (12 Des 2026)
 - Audit tangkapan layar desktop 1440 dan HP 390 untuk Kasir, Finance, HRD, Kepala Gudang, Depo, Kurir, Sopir, CS, MV, Kepala Ops, Kepala Cabang, Super Admin (`e2e/audit-tampilan.cjs`, `WAIT` mengatur jeda sebelum foto; akun uji harus ada di database uji).
 - Perbaikan di akhir `globals.css` (bagian UI1): satu kartu pada form resi, pemilih (dropdown) 48px rata kiri, chip dan segmen terpilih berteks putih, tombol aksi turun baris rapi, kartu angka lima baris satu di komputer, rentang tanggal dua kolom, halaman Tugas Kepala Ops dua kolom, menu samping memudar di ujung bawah, label peran di header tanpa tanda kurung.
+
+
+## Alur manifest, PIC, Dispatcher dihapus (12 Des 2026, mig 144 sampai 149; semua terpasang di produksi, kecuali 143)
+- 144: Kepala Operasional boleh membuka detail resi dari manifest dan stok. 145: segel manifest opsional (otomatis `AUTO-<kode>`), manifest yang diikat Kasir langsung jadi stok siap berangkat Kepala Operasional. 146: Kepala Operasional menugaskan Driver, manifest otomatis diserahkan ke PIC asal (jenis depo sesuai surat jalan), PIC menerima, Berlayar, lalu PIC tujuan tiba dan membongkar, resi masuk gudang tujuan. 147: Admin Keuangan Cabang boleh membuka daftar resi di beranda.
+- 148: peran **Dispatcher dihapus** (6 akun yang belum pernah login ikut dihapus; nilai DISPATCHER dicabut dari CHECK). 149: **sortir PIC per resi**: PIC asal wajib memindai resi atau barcode tiap barang (atau tekan "Semua sesuai") sebelum Berlayar; barang di luar manifest ditolak. PIC tujuan wajib sejenis (Kontainer/Curah) dengan surat jalan.
+- Utang: migrasi **143 (QC wajib sebelum manifest) sengaja belum dipasang**; 20 resi aktif belum punya QC asal dan akan hilang dari daftar muat sampai Kepala Gudang memprosesnya. Pasang setelah simulasi selesai atau setelah QC dilakukan.
+- Vercel paket gratis membatasi 100 deploy per hari (`api-deployments-free-per-day`); kumpulkan perubahan dalam satu deploy.
+- Pemilik: Laporan lengkap kini punya pintasan Hari ini, Kemarin, Minggu ini, dan pembanding dengan periode sebelumnya yang sama panjang; beranda Pemilik punya pintasan Harian/Mingguan/Bulanan.

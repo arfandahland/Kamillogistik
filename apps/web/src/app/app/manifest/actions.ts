@@ -66,6 +66,19 @@ export async function terimaPic(fd: FormData) {
   const id = str(fd, "id");
   await hasil(id, "pic_terima_manifest", { p_id: id }, "Manifest diterima. Sortir barang sesuai surat jalan, lalu tekan Berlayar.");
 }
+export async function sortirPic(fd: FormData) {
+  const id = str(fd, "id");
+  const kode = str(fd, "kode");
+  if (!kode) return back(id, "e", "Pindai atau ketik kode resi atau barcode barang.");
+  const r = await staffRpc<{ disortir: number; total: number }>("pic_sortir_scan", { p_id: id, p_code: kode });
+  revalidatePath(`/app/manifest/${id}`);
+  if (r.error) back(id, "e", r.error);
+  back(id, "ok", `Tersortir ${r.data?.disortir ?? 0} dari ${r.data?.total ?? 0} barang.`);
+}
+export async function sortirPicSemua(fd: FormData) {
+  const id = str(fd, "id");
+  await hasil(id, "pic_sortir_semua", { p_id: id }, "Semua barang tercatat sudah disortir sesuai surat jalan. Silakan tekan Berlayar.");
+}
 export async function berangkatManifest(fd: FormData) {
   const id = str(fd, "id");
   await hasil(id, "manifest_depart", { p_id: id, p_carrier: str(fd, "pengangkut") || null, p_departure: waktu(fd, "berangkat"), p_eta: waktu(fd, "tiba"), p_confirm: fd.get("lanjut") === "on" }, "Tercatat: manifest sudah berangkat. Pelanggan melihat perkiraan tibanya.");
