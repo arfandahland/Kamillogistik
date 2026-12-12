@@ -64,6 +64,12 @@ export default function OwnerDashboard({ initial, initialError, preview, sisip }
           ))}
         </div>
       </div>
+      <div className="fchips" aria-label="Laporan performa">
+        <span className="muted" style={{ alignSelf: "center" }}>Laporan performa:</span>
+        <a className="fchip" href="/app/laporan?dari=hari&sampai=hari">Harian</a>
+        <a className="fchip" href="/app/laporan?dari=minggu&sampai=minggu">Mingguan</a>
+        <a className="fchip" href="/app/laporan?dari=bulan&sampai=bulan">Bulanan</a>
+      </div>
       {loading && <div className="loadbar" aria-hidden="true"><i /></div>}
       {err && <div className="err">{err}</div>}
 
