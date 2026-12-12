@@ -300,9 +300,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/manifest/[id]/page.tsx": {
-    "mtime": 1796976797.576123,
-    "seen": 1796976865.3811476,
-    "ast_hash": "b9b95187a934b116de935a8d042ddea6",
+    "mtime": 1797042933.4314048,
+    "seen": 1797044869.2591002,
+    "ast_hash": "82fe2e81ec167131ef2516f2f54a18e0",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/manifest/actions.ts": {
@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/manifest/page.tsx": {
-    "mtime": 1796976797.576316,
-    "seen": 1796976865.3813818,
-    "ast_hash": "ec7adfdabe3c9274218ba159a0c0cb42",
+    "mtime": 1797042933.4318562,
+    "seen": 1797044869.259258,
+    "ast_hash": "9e177b6562ac825b69fc03477ab2f62f",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/mitra/page.tsx": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/StaffShell.tsx": {
-    "mtime": 1797040310.3077672,
-    "seen": 1797040709.7842698,
-    "ast_hash": "00cf7d7f559e11188ed80182026ab34b",
+    "mtime": 1797042933.4326131,
+    "seen": 1797044869.2650404,
+    "ast_hash": "c230e546fb5ad4401b7fcd20d0be7c83",
     "semantic_hash": ""
   },
   "apps/web/src/components/SubmitButton.tsx": {
@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1797042344.280271,
-    "seen": 1797042376.7437854,
-    "ast_hash": "5ae4df2bef7cc9d89b01d1b6335cd11f",
+    "mtime": 1797042996.4744291,
+    "seen": 1797044869.2720373,
+    "ast_hash": "617bfab5e3086457157b34e16dd9052b",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -924,9 +924,9 @@
     "semantic_hash": ""
   },
   "e2e/flow.cjs": {
-    "mtime": 1796998600.7434645,
-    "seen": 1796998884.3288786,
-    "ast_hash": "2c33ab60c6c36d830c15bf0bd31ef2bb",
+    "mtime": 1797043132.0991092,
+    "seen": 1797044869.272438,
+    "ast_hash": "efeb706d8968b638d9996f8e5937f4a2",
     "semantic_hash": ""
   },
   "e2e/kamera.cjs": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1797042344.2836173,
-    "seen": 1797042376.7443328,
-    "ast_hash": "e3540170130a601e71c8fdaa9bc9472d",
+    "mtime": 1797042996.4772887,
+    "seen": 1797044869.2725215,
+    "ast_hash": "279b96405e3996ce738a1de27ff2ace7",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
@@ -1502,7 +1502,7 @@
   "db/test/manifest.sql": {
     "mtime": 1796976647.3086917,
     "seen": 1796978128.7983012,
-    "ast_hash": "8ad127394c611f626333c4fcf5cab822",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "db/test/owner_dashboard.sql": {
@@ -2114,7 +2114,7 @@
   "db/test/kendala_transit.sql": {
     "mtime": 1796976754.5052583,
     "seen": 1796978128.798142,
-    "ast_hash": "9c7929587109661a20d0eda27a5e7451",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/manifest/[id]/surat-jalan/page.tsx": {
@@ -9356,7 +9356,7 @@
   "db/test/bongkar_langsung.sql": {
     "mtime": 1795572422.0303125,
     "seen": 1796876597.337285,
-    "ast_hash": "79087e46d2a530ad9c1aa5e4d0302b95",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "db/migrations/063_aturan_resi_kasir.sql": {
@@ -9614,7 +9614,7 @@
   "db/test/syarat_udara.sql": {
     "mtime": 1795591312.1381695,
     "seen": 1796876597.337385,
-    "ast_hash": "29475006319b0c6221599ec5f99ee860",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "db/migrations/083_tiba_lewat_link_vendor.sql": {
@@ -9864,15 +9864,15 @@
     "semantic_hash": ""
   },
   "docs/KEPUTUSAN-DAN-UTANG.md": {
-    "mtime": 1797042370.9362726,
-    "seen": 1797042376.7465303,
-    "ast_hash": "2059a8eaf6788a43b65771c1aaa960f6",
+    "mtime": 1797044772.3662078,
+    "seen": 1797044869.2748313,
+    "ast_hash": "3b6fdf2679ab4a80468177f838487494",
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
-    "mtime": 1797040611.846898,
-    "seen": 1797040709.7930508,
-    "ast_hash": "2d3e1579057423cdb23b96eab249a650",
+    "mtime": 1797043134.3701646,
+    "seen": 1797044869.274894,
+    "ast_hash": "1f488ccd4599b9df2799c38c384ffa97",
     "semantic_hash": ""
   },
   "docs/PETA-ARSITEKTUR.md": {
@@ -9960,9 +9960,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/armada/page.tsx": {
-    "mtime": 1796937761.599613,
-    "seen": 1796937997.1493425,
-    "ast_hash": "b0ec4b99a43d7f9a5cf62e653241b590",
+    "mtime": 1797042933.4331074,
+    "seen": 1797044869.2568939,
+    "ast_hash": "acdaaba6a2568cdf0da6f38fec916653",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/dari-depo/page.tsx": {
@@ -10986,9 +10986,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/operasi/page.tsx": {
-    "mtime": 1797041795.8693504,
-    "seen": 1797041838.2949178,
-    "ast_hash": "0056552fe3a80916b527ddef8b82c7da",
+    "mtime": 1797042959.5349913,
+    "seen": 1797044869.2602293,
+    "ast_hash": "e4cc3f24414793ee814aa2273cdea955",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/marketing/penawaran/page.tsx": {
@@ -11202,9 +11202,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/stok/page.tsx": {
-    "mtime": 1797041788.16533,
-    "seen": 1797041838.295614,
-    "ast_hash": "e447bcc942d2048996b519eacfcba700",
+    "mtime": 1797042946.1272323,
+    "seen": 1797044869.2609212,
+    "ast_hash": "7bc77efb5b0c19fd362300fdc572ae76",
     "semantic_hash": ""
   },
   "apps/web/src/components/PerluSelesai.tsx": {
@@ -11229,6 +11229,12 @@
     "mtime": 1797041752.6246607,
     "seen": 1797042376.742396,
     "ast_hash": "f3e9a43d6aa9c2e691061827ff9167d3",
+    "semantic_hash": ""
+  },
+  "db/migrations/141_menu_tertunda_tanpa_dispatcher.sql": {
+    "mtime": 1797042344.2789605,
+    "seen": 1797044869.2706046,
+    "ast_hash": "7f04142237647a26712e95133cb9d17a",
     "semantic_hash": ""
   },
   "package-lock.json": {
