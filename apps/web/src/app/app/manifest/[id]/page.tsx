@@ -10,7 +10,7 @@ import ManifestPindai from "@/components/ManifestPindai";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import JagaAntreanBongkar from "@/components/JagaAntreanBongkar";
-import { setSjTujuan, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
+import { terimaPic, setSjTujuan, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
 import Potong from "@/components/Potong";
 import BackLink from "@/components/BackLink";
 import ReconPanel, { type Recon } from "@/components/ReconPanel";
@@ -47,17 +47,20 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   const atOrigin = ops && bn === m.origin.name, atDest = wh && bn === m.dest.name;
   const sopir = role === "CONTAINER_DRIVER" || role === "DRIVER" || role === "HUB_MANAGER";
   const mvRole = (role as string) === "MV"; // pengendali jadwal pengangkutan, boleh menekan Berangkat
+  const picAsal = role === "DEPO" && bn === m.origin.name, picTujuan = role === "DEPO" && bn === m.dest.name; // PIC kontainer/curah: terima, sortir, berlayar di asal; tiba dan bongkar di tujuan
+  const picSaya = picAsal && m.status === "SEALED" ? ((await staffRpc<{ id: string; diterima: string | null }[]>("pic_manifest_saya")).data ?? []).find((x) => x.id === m.id) : undefined;
+  const picSiap = !!picSaya?.diterima;
   const cur = STEPS.indexOf(m.status);
   const modaIcon = m.mode === "UDARA" ? "plane" : m.mode === "DARAT" ? "truck" : "ship";
   type Risk = { berisiko: boolean; belumLunas: number; tanpaInvoice: number; tanpaBiaya: boolean };
-  const risk = m.status === "SEALED" && !m.pendingTo && ((ops && atOrigin) || mvRole) ? (await staffRpc<Risk>("manifest_depart_check", { p_id: id })).data : null;
+  const risk = m.status === "SEALED" && !m.pendingTo && ((ops && atOrigin) || mvRole || picSiap) ? (await staffRpc<Risk>("manifest_depart_check", { p_id: id })).data : null;
   const [cands, dir] = await Promise.all([
     m.status === "OPEN" && kasirAsal ? staffRpc<Cand[]>("manifest_candidates", { p_id: id }).then((x) => x.data ?? []) : Promise.resolve([] as Cand[]),
     (m.status === "SEALED" && atOrigin && (m.iAmHolder || !m.holder) && !m.pendingTo) || (m.status === "ARRIVED" && sopir && m.iAmHolder && !m.pendingTo) || (m.status === "UNLOADED" && atDest) ? staffRpc<Dir>("staff_directory").then((x) => x.data ?? []) : Promise.resolve([] as Dir),
   ]);
   const sopirList = dir.filter((u) => u.role === "CONTAINER_DRIVER" || u.role === "DRIVER");
   const gudangTujuan = dir.filter((u) => u.role === "HUB_MANAGER" && u.branchName === m.dest.name);
-  const bongkar = m.status === "ARRIVED" && atDest && !m.pendingTo; // gudang tujuan membongkar langsung, tanpa syarat serah terima dari sopir
+  const bongkar = m.status === "ARRIVED" && (atDest || picTujuan) && !m.pendingTo; // gudang tujuan membongkar langsung, tanpa syarat serah terima dari sopir
   const kurang = m.totals.items - m.totals.scanned;
   const bukaKasus = m.cases.filter((c) => c.status === "OPEN");
 
@@ -184,9 +187,17 @@ export default async function ManifestDetail({ params, searchParams }: { params:
           </form>
         )}
 
-        {m.status === "SEALED" && !m.pendingTo && (atOrigin || mvRole) && (
+        {picSaya && !picSaya.diterima && (
+          <form action={terimaPic} className="card banner"><input type="hidden" name="id" value={m.id} />
+            <b>Manifest ini diserahkan kepada Anda ({m.totals.resi} resi, {m.totals.items} barang).</b>
+            <p className="muted" style={{ margin: "6px 0 10px" }}>Terima dari Driver, lalu sortir barang sesuai surat jalan {m.sjTujuan === "CURAH" ? "kapal curah" : "kapal kontainer"}. Setelah itu tekan Berlayar.</p>
+            <SubmitButton steps={["Mencatat penerimaan…"]}>Ya, manifest sudah saya terima</SubmitButton>
+          </form>
+        )}
+
+        {m.status === "SEALED" && !m.pendingTo && (atOrigin || mvRole || picSiap) && (
           <form action={berangkatManifest} className="card rbsek"><input type="hidden" name="id" value={m.id} />
-            <h2 className="cardh">Berangkat</h2>
+            <h2 className="cardh">{picSiap ? "Berlayar" : "Berangkat"}</h2>
             {m.mode === "UDARA" && (!m.modaDetail?.smu || m.modaDetail?.xray !== "LOLOS") && (<div className="err" role="alert"><b>Belum bisa berangkat.</b> Barang udara wajib punya nomor SMU/AWB dan lulus X-Ray. {!m.modaDetail?.smu && "Nomor SMU belum diisi. "}{m.modaDetail?.xray !== "LOLOS" && `Status X-Ray: ${({ BELUM: "belum diperiksa", DITAHAN: "ditahan" } as Record<string, string>)[m.modaDetail?.xray ?? ""] ?? "belum diisi"}.`} Isi di Data penerbangan.</div>)}
             {risk?.berisiko && (<div className="err" role="alert"><b>Periksa dulu sebelum berangkat.</b><ul style={{ margin: "6px 0 0 18px" }}>{risk.belumLunas > 0 && <li>{risk.belumLunas} resi belum lunas.</li>}{risk.tanpaInvoice > 0 && <li>{risk.tanpaInvoice} resi belum ditagih.</li>}{risk.tanpaBiaya && <li>Biaya manifest belum diisi, jadi laba rugi belum bermakna.</li>}</ul>
               <label style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 8 }}><input type="checkbox" name="lanjut" required /> Saya mengerti dan tetap memberangkatkan manifest ini.</label></div>)}
@@ -202,7 +213,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
           </form>
         )}
 
-        {m.status === "IN_TRANSIT" && ((sopir && m.iAmHolder) || (kepala && atDest)) && (
+        {m.status === "IN_TRANSIT" && ((sopir && m.iAmHolder) || (kepala && atDest) || picTujuan) && (
           <form action={tibaManifest} className="card rbsek"><input type="hidden" name="id" value={m.id} />
             <h2 className="cardh">Sudah tiba?</h2><p className="muted" style={{ marginTop: 0 }}>Kedatangan dicatat untuk semua resi di manifest ini.</p>
             <SubmitButton steps={["Mencatat kedatangan semua resi…"]}>{m.mode === "UDARA" ? "Pesawat sudah mendarat" : m.mode === "DARAT" ? "Truk sudah tiba" : "Kapal sudah sandar"} di {m.dest.city}</SubmitButton>

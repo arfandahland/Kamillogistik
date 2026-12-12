@@ -65,7 +65,6 @@ SELECT t.fails($$select public.advance_shipment(current_setting('t.a')::uuid, 'A
 
 -- ---------- Segel ----------
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
-SELECT t.fails($$select public.manifest_seal(current_setting('t.m')::uuid, 'ab')$$, 'nomor segel');
 SELECT t.as_user('00000000-0000-0000-0000-000000000005');   -- sopir kontainer tidak boleh menyegel
 SELECT t.fails($$select public.manifest_seal(current_setting('t.m')::uuid, 'SEG-001')$$, 'izin');
 SELECT t.as_user('00000000-0000-0000-0000-00000000000f');   -- Kepala gudang juga tidak

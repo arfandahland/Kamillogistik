@@ -62,6 +62,10 @@ export async function terimaManifest(fd: FormData) {
   const id = str(fd, "id");
   await hasil(id, "manifest_handover_accept", { p_id: id }, "Manifest sudah Anda terima. Seluruh barang di dalamnya kini tanggung jawab Anda.");
 }
+export async function terimaPic(fd: FormData) {
+  const id = str(fd, "id");
+  await hasil(id, "pic_terima_manifest", { p_id: id }, "Manifest diterima. Sortir barang sesuai surat jalan, lalu tekan Berlayar.");
+}
 export async function berangkatManifest(fd: FormData) {
   const id = str(fd, "id");
   await hasil(id, "manifest_depart", { p_id: id, p_carrier: str(fd, "pengangkut") || null, p_departure: waktu(fd, "berangkat"), p_eta: waktu(fd, "tiba"), p_confirm: fd.get("lanjut") === "on" }, "Tercatat: manifest sudah berangkat. Pelanggan melihat perkiraan tibanya.");
