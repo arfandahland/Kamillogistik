@@ -16,8 +16,8 @@ DO $$ DECLARE r jsonb; BEGIN
   PERFORM public.manifest_add(current_setting('t.dm')::uuid, current_setting('t.drl'));
   PERFORM public.manifest_seal(current_setting('t.dm')::uuid, 'SEG-LANGSUNG-1');
 END $$;
--- Kepala gudang Jakarta memberangkatkan tanpa menyerahkan ke akun sopir
-SELECT t.as_user('00000000-0000-0000-0000-00000000000f');
+-- Kepala operasional Jakarta memberangkatkan tanpa menyerahkan ke akun sopir
+SELECT t.as_user('00000000-0000-0000-0000-0000000000e1');
 DO $$ BEGIN ASSERT public.manifest_depart(current_setting('t.dm')::uuid, 'KM Tanpa Sopir', now(), now() + interval '5 days', true)->>'status' = 'IN_TRANSIT', 'Kepala gudang asal berangkat tanpa sopir'; END $$;
 -- Kepala gudang Makassar menandai tiba
 SELECT t.as_user('00000000-0000-0000-0000-00000000000b');
@@ -51,7 +51,7 @@ DO $$ DECLARE r jsonb; BEGIN
   PERFORM public.manifest_add(current_setting('t.dm2')::uuid, current_setting('t.drl2'));
   PERFORM public.manifest_seal(current_setting('t.dm2')::uuid, 'SEG-LANGSUNG-2');
 END $$;
-SELECT t.as_user('00000000-0000-0000-0000-00000000000f');
+SELECT t.as_user('00000000-0000-0000-0000-0000000000e1');
 DO $$ BEGIN PERFORM public.manifest_depart(current_setting('t.dm2')::uuid, 'KM Tahan', now(), now() + interval '5 days', true); END $$;
 SELECT t.as_user('00000000-0000-0000-0000-00000000000b');
 DO $$ BEGIN PERFORM public.manifest_arrive(current_setting('t.dm2')::uuid); END $$;

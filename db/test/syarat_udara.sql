@@ -4,7 +4,7 @@ RESET ROLE;
 SELECT set_config('t.jktu', (SELECT id::text FROM public.branches_partners WHERE code='JKT'), false);
 SELECT t.as_user('00000000-0000-0000-0000-000000000001');
 DO $$ BEGIN
-  PERFORM set_config('t.kepu', (public.owner_create_staff('kepala.udara@uji.id','Kepala Udara','HUB_MANAGER',current_setting('t.jktu')::uuid,'Sandi1234'))->>'userId', false);
+  PERFORM set_config('t.kepu', (public.owner_create_staff('kepala.udara@uji.id','Kepala Udara','KEPALA_OPS',current_setting('t.jktu')::uuid,'Sandi1234'))->>'userId', false);
 END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 DO $$ DECLARE m jsonb; BEGIN

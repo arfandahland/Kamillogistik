@@ -316,14 +316,14 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await p.fill("#segel", "SEG-001");
     r = await act(p, p.getByRole("button", { name: /Segel manifest/ }));
     ok("manifest disegel oleh Kasir: semua resi tercatat sudah dimuat", r.ok && /disegel/.test(r.ok), JSON.stringify(r));
-    ok("setelah disegel Kasir tidak punya tombol serah ke sopir (tugas Kepala gudang)", (await p.getByRole("button", { name: "Serahkan manifest" }).count()) === 0);
+    ok("setelah disegel Kasir tidak punya tombol serah ke sopir (tugas Kepala operasional)", (await p.getByRole("button", { name: "Serahkan manifest" }).count()) === 0);
       await ks.ctx.close();
-      const mj = await login(browser, "manajer@uji.id"); const q = mj.page;
+      const mj = await login(browser, "ops@uji.id"); const q = mj.page;
     await q.goto(`${BASE}/app/manifest/${manifestId}`, { waitUntil: "networkidle" });
-    ok("Kepala gudang tidak bisa mengubah isi manifest (tanpa segel, tanpa tambah resi)", (await q.locator("#segel").count()) === 0 && (await q.getByRole("button", { name: /Segel manifest/ }).count()) === 0);
+    ok("Kepala operasional tidak bisa mengubah isi manifest (tanpa segel, tanpa tambah resi)", (await q.locator("#segel").count()) === 0 && (await q.getByRole("button", { name: /Segel manifest/ }).count()) === 0);
     await selectByText(q, "select[name=ke]", "Sopir Kontainer");
     r = await act(q, q.getByRole("button", { name: "Serahkan manifest" }));
-    ok("Kepala gudang menyerahkan manifest bersegel Kasir ke sopir (menunggu diterima)", r.ok && /Menunggu penerima/.test(r.ok), JSON.stringify(r));
+    ok("Kepala operasional menyerahkan manifest bersegel Kasir ke sopir (menunggu diterima)", r.ok && /Menunggu penerima/.test(r.ok), JSON.stringify(r));
     await q.goto(`${BASE}/app/resi/${resiId}`, { waitUntil: "networkidle" });
     ok("detail resi menampilkan kode manifest dan status Sudah dimuat", (await q.locator(".manifestlink code").innerText()).includes("MNF-") && /Sudah dimuat/.test(await text(q)));
     await q.screenshot({ path: `${OUT}/e2e-manifest-resi.png` });
@@ -339,11 +339,11 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("sopir melihat banner manifest menunggu diterima", /menyerahkan manifest ini kepada Anda/.test(await text(p)));
     let r = await act(p, p.getByRole("button", { name: "Ya, manifest sudah saya terima" }));
     ok("sopir menerima manifest (semua barang sekaligus)", r.ok && /sudah Anda terima/.test(r.ok), JSON.stringify(r));
-    ok("AQ1 sopir tidak punya tombol Berangkat (hanya Kepala gudang atau MV)", (await p.getByRole("button", { name: "Kapal sudah berangkat" }).count()) === 0);
+    ok("AQ1 sopir tidak punya tombol Berangkat (hanya Kepala operasional atau MV)", (await p.getByRole("button", { name: "Kapal sudah berangkat" }).count()) === 0);
     {
-      const kg = await login(browser, "manajer@uji.id"); const q = kg.page;
+      const kg = await login(browser, "ops@uji.id"); const q = kg.page;
       await q.goto(`${BASE}/app/manifest/${manifestId}`, { waitUntil: "networkidle" });
-      ok("AQ2 Kepala gudang melihat peringatan sebelum berangkat (biaya belum diisi)", /Periksa dulu sebelum berangkat/.test(await text(q)));
+      ok("AQ2 Kepala operasional melihat peringatan sebelum berangkat (biaya belum diisi)", /Periksa dulu sebelum berangkat/.test(await text(q)));
       await q.locator("input[name=lanjut]").check();
       r = await act(q, q.getByRole("button", { name: "Kapal sudah berangkat" }));
       ok("kapal berangkat: resi tercatat Dalam pelayaran", r.ok && /sudah berangkat/i.test(r.ok), JSON.stringify(r));
@@ -1522,7 +1522,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("AO3 Divisi MV muncul sebagai tab di topik Operasi untuk Super Admin", (await sa.page.locator(".tab-topik a[href='/app/mv']").count()) === 1);
     {
       await sa.page.goto(`${BASE}/app/pusat?g=operasional`, { waitUntil: "networkidle" });
-      ok("AS1 tab Operasi: dua menu utama berdampingan (Bento) dan Cari resi menjadi kolom cari", (await sa.page.locator(".gl-bentos > *").count()) === 2 && (await sa.page.locator("form[action='/app/cari']").count()) === 1 && (await sa.page.locator(".gl-daftar .gl-baris").filter({ hasText: "Cari resi" }).count()) === 0);
+      ok("AS1 tab Operasi: semua menu berupa ubin seragam dan Cari resi menjadi kolom cari", (await sa.page.locator(".gl-bentos.gl-seragam > *").count()) >= 2 && (await sa.page.locator("form[action='/app/cari']").count()) === 1 && (await sa.page.locator(".gl-daftar .gl-baris").filter({ hasText: "Cari resi" }).count()) === 0);
       await sa.page.getByRole("button", { name: /Ringkasan harian/ }).click();
       const kartu = await sa.page.locator("[role=dialog]").innerText();
       ok("AS2 Ringkasan harian membuka kartu kaca dengan angka hari ini dan tombol bagikan ke WhatsApp", /Resi baru/.test(kartu) && /Uang masuk/.test(kartu) && (await sa.page.locator("[role=dialog] a[href^='https://wa.me/']").count()) === 1 && (await sa.page.locator("[role=dialog] a[href='/app/ringkasan']").count()) === 1);
@@ -1532,7 +1532,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       await sa.page.locator("[role=dialog] a[href='/app/manifest?s=SEALED']").click();
       await sa.page.waitForURL(/manifest\?s=SEALED/, { timeout: 45000 }).catch(() => {});
       ok("AS4 pilihan cepat di laci membuka halaman asli dengan filter yang sama", /manifest\?s=SEALED/.test(sa.page.url()));
-      for (const g of ["uang", "orang", "mitra", "harga", "sistem"]) { await sa.page.goto(`${BASE}/app/pusat?g=${g}`, { waitUntil: "networkidle" }); ok(`AS5 tab ${g}: daftar berkelompok dalam satu kontainer kaca tanpa galat`, (await sa.page.locator(".gl-daftar").count()) >= 1 && !/Terjadi kesalahan|Application error/.test(await sa.page.locator("main").innerText())); }
+      for (const g of ["uang", "orang", "mitra", "harga", "sistem"]) { await sa.page.goto(`${BASE}/app/pusat?g=${g}`, { waitUntil: "networkidle" }); ok(`AS5 tab ${g}: menu berupa ubin seragam dalam satu kontainer kaca tanpa galat`, (await sa.page.locator(".gl-seragam > *").count()) >= 1 && !/Terjadi kesalahan|Application error/.test(await sa.page.locator("main").innerText())); }
       const ikon = await sa.page.evaluate(() => [...document.querySelectorAll("main .gl-ik svg")].map((s) => s.innerHTML));
       ok("AS6 ikon menu pada satu tab tidak ada yang kembar", new Set(ikon).size === ikon.length, String(ikon.length));
     }
@@ -1902,7 +1902,8 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await ko.page.selectOption("#md-xr", "LOLOS");
     await ko.page.getByRole("button", { name: /Simpan data udara/ }).click();
     await ko.page.waitForLoadState("networkidle");
-    const tersimpan = dbq(`SELECT moda_detail->>'smu' || '|' || (moda_detail->>'xray') FROM manifests WHERE id = '${idModa}';`);
+    let tersimpan = "";
+    for (let i = 0; i < 20 && tersimpan !== "126-12345675|LOLOS"; i++) { tersimpan = dbq(`SELECT moda_detail->>'smu' || '|' || (moda_detail->>'xray') FROM manifests WHERE id = '${idModa}';`); if (tersimpan !== "126-12345675|LOLOS") await new Promise((r) => setTimeout(r, 500)); }
     ok("AQ7 data SMU dan X-Ray tersimpan", tersimpan === "126-12345675|LOLOS", tersimpan);
     ok("AQ8 tombol Kirim lewat WhatsApp pada manifest terisi ringkasan", ((await ko.page.getByRole("link", { name: /Kirim lewat WhatsApp/ }).first().getAttribute("href")) || "").includes("wa.me/?text="));
     dbq(`UPDATE manifests SET status = 'SEALED', sealed_at = now() WHERE id = '${idModa}' AND status = 'OPEN';`);
@@ -1912,9 +1913,9 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await ko.ctx.close();
     // Udara: tombol Berangkat dijaga SMU dan X-Ray lolos
     dbq(`UPDATE manifests SET moda_detail = jsonb_set(moda_detail, '{xray}', '"BELUM"') WHERE id = '${idModa}';`);
-    const kgu = await login(browser, "manajer@uji.id", PASS, { width: 1100, height: 900 });
+    const kgu = await login(browser, "ops@uji.id", PASS, { width: 1100, height: 900 });
     await kgu.page.goto(`${BASE}/app/manifest/${idModa}`, { waitUntil: "networkidle" });
-    ok("AQ9b manifest udara dengan X-Ray belum lolos: Kepala gudang melihat 'Belum bisa berangkat'", /Belum bisa berangkat/.test(await kgu.page.locator("body").innerText()));
+    ok("AQ9b manifest udara dengan X-Ray belum lolos: Kepala operasional melihat 'Belum bisa berangkat'", /Belum bisa berangkat/.test(await kgu.page.locator("body").innerText()));
     await kgu.ctx.close();
     dbq(`UPDATE manifests SET moda_detail = jsonb_set(moda_detail, '{xray}', '"LOLOS"') WHERE id = '${idModa}';`);
 

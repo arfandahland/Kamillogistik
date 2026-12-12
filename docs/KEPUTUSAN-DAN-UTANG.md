@@ -165,3 +165,10 @@ Tidak ada peran PIC Pelabuhan tersendiri. PIC Pelabuhan adalah Admin Depo (peran
 - Barang bermasalah diselesaikan Kepala Gudang. Bila selesai (lanjut), resi otomatis kembali jadi stok siap kirim di Kepala Ops. Bila tidak bisa dilanjutkan, ada ganti rugi lewat Finance Pusat; penelusuran sumber masalah sebagian manual, hasil analisisnya masuk ke Finance.
 - Dispatcher tidak dipakai (fitur dan penanda menu dihapus; migrasi 141). Armada dan jemput dipegang Kepala Ops.
 - Utang: tombol "ajukan ganti rugi ke Finance" langsung dari kendala belum ada (klaim lewat alur klaim yang ada).
+
+## Pemisahan tugas Kepala Operasional dan Kepala Gudang (12 Des 2026, mig 142)
+Arahan pemilik: tugas satu peran tidak boleh muncul di peran lain (tanpa kerja ganda).
+- **Kepala Operasional (KEPALA_OPS)**: serah manifest ke sopir di kota asal, tombol Berangkat, revisi ETA, armada, PIC/Driver. Melihat manifest dan resi cabangnya (hanya baca). Tab: Tugas, Manifest, Armada, Akun.
+- **Kepala Gudang (HUB_MANAGER)**: terima/timbang/QC/penempatan/stok, selesaikan kendala, terima dan bongkar manifest di kota tujuan. Tidak lagi punya Armada, Berangkat, serah ke sopir, revisi ETA, biaya manifest.
+- **Kasir**: resi, manifest (isi/segel), kas. Dispatcher tidak dipakai.
+- Utang: `e2e/skenario.cjs` belum disesuaikan (tidak ada di run.sh); fungsi armada di DB masih menerima HUB_MANAGER (halaman sudah menutup).

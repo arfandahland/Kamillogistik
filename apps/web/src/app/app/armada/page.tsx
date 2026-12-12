@@ -12,7 +12,7 @@ type KurirPilihan = { id: string; nama: string; status: "IDLE" | "ON_DUTY"; tuga
 type Armada = { kurir: (KurirPilihan & { cabang: string | null; terakhir: string | null })[]; belumDitugaskan: number; terlewat: number };
 
 export default async function ArmadaHalaman() {
-  await requireRole(["SUPER_ADMIN", "OWNER", "HUB_MANAGER", "KEPALA_OPS"]);
+  await requireRole(["SUPER_ADMIN", "OWNER", "KEPALA_OPS"]);
   const q = await staffRpc<Armada>("staff_fleet");
   const d = q.data;
   const idle = d?.kurir.filter((k) => k.status === "IDLE").length ?? 0;
