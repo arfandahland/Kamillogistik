@@ -173,7 +173,7 @@ Arahan pemilik: tugas satu peran tidak boleh muncul di peran lain (tanpa kerja g
 - **Kasir**: resi, manifest (isi/segel), kas. Dispatcher tidak dipakai.
 - Utang: `e2e/skenario.cjs` belum disesuaikan (tidak ada di run.sh); fungsi armada di DB masih menerima HUB_MANAGER (halaman sudah menutup).
 
-## QC sebelum manifest, kembali ke stok, Armada (12 Des 2026, mig 143; BELUM dipasang di produksi)
+## QC sebelum manifest, kembali ke stok, Armada (12 Des 2026, mig 143; terpasang di produksi 12 Des 2026)
 - Resi hanya bisa masuk manifest bila `origin_qc_status = 'LOLOS'` (atau resi leg kedua/terusan). Resi kendaraan, alat berat, dan terusan otomatis LOLOS lewat trigger `_qc_otomatis_jalur_khusus`. Berlaku di `manifest_add`, `manifest_candidates`, `manifest_siap_muat`, `manifest_otomatis`.
 - Kendala RUSAK yang diselesaikan dengan LANJUT oleh Kepala Gudang mengembalikan QC jadi LOLOS, sehingga barang kembali ke stok siap kirim.
 - Resi lama yang ditimbang lewat jalur lama dan belum masuk manifest perlu diproses Kepala Gudang (QC) sebelum Kasir memanifestkannya.
@@ -185,9 +185,9 @@ Arahan pemilik: tugas satu peran tidak boleh muncul di peran lain (tanpa kerja g
 - Perbaikan di akhir `globals.css` (bagian UI1): satu kartu pada form resi, pemilih (dropdown) 48px rata kiri, chip dan segmen terpilih berteks putih, tombol aksi turun baris rapi, kartu angka lima baris satu di komputer, rentang tanggal dua kolom, halaman Tugas Kepala Ops dua kolom, menu samping memudar di ujung bawah, label peran di header tanpa tanda kurung.
 
 
-## Alur manifest, PIC, Dispatcher dihapus (12 Des 2026, mig 144 sampai 149; semua terpasang di produksi, kecuali 143)
+## Alur manifest, PIC, Dispatcher dihapus (12 Des 2026, mig 143 sampai 149; semua terpasang di produksi)
 - 144: Kepala Operasional boleh membuka detail resi dari manifest dan stok. 145: segel manifest opsional (otomatis `AUTO-<kode>`), manifest yang diikat Kasir langsung jadi stok siap berangkat Kepala Operasional. 146: Kepala Operasional menugaskan Driver, manifest otomatis diserahkan ke PIC asal (jenis depo sesuai surat jalan), PIC menerima, Berlayar, lalu PIC tujuan tiba dan membongkar, resi masuk gudang tujuan. 147: Admin Keuangan Cabang boleh membuka daftar resi di beranda.
 - 148: peran **Dispatcher dihapus** (6 akun yang belum pernah login ikut dihapus; nilai DISPATCHER dicabut dari CHECK). 149: **sortir PIC per resi**: PIC asal wajib memindai resi atau barcode tiap barang (atau tekan "Semua sesuai") sebelum Berlayar; barang di luar manifest ditolak. PIC tujuan wajib sejenis (Kontainer/Curah) dengan surat jalan.
-- Utang: migrasi **143 (QC wajib sebelum manifest) sengaja belum dipasang**; 20 resi aktif belum punya QC asal dan akan hilang dari daftar muat sampai Kepala Gudang memprosesnya. Pasang setelah simulasi selesai atau setelah QC dilakukan.
+- Migrasi **143 (QC wajib sebelum manifest) terpasang di produksi 12 Des 2026** (atas persetujuan pemilik, aplikasi belum dipakai kerja nyata). 20 resi aktif yang belum punya QC asal tidak muncul di daftar muat Kasir sampai Kepala Gudang melakukan QC.
 - Vercel paket gratis membatasi 100 deploy per hari (`api-deployments-free-per-day`); kumpulkan perubahan dalam satu deploy.
 - Pemilik: Laporan lengkap kini punya pintasan Hari ini, Kemarin, Minggu ini, dan pembanding dengan periode sebelumnya yang sama panjang; beranda Pemilik punya pintasan Harian/Mingguan/Bulanan.
