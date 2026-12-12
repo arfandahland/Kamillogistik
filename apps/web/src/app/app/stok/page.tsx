@@ -9,13 +9,14 @@ import Icon from "@/components/Icon";
 export const metadata: Metadata = { title: "Stok Gudang" };
 
 type Baris = { id: string; resiNo: string; receiver: string; tujuan: string; status: string; qc: string | null; qcAt: string | null; hariIni: boolean; gudang: string | null; manifest: string | null; koli: number; kg: number; cbm: number; grup: Grup; urut: number };
-type Grup = "proses_saya" | "menunggu_ops" | "dalam_proses" | "selesai" | "tiba";
+type Grup = "proses_saya" | "bermasalah" | "menunggu_ops" | "dalam_proses" | "selesai" | "tiba";
 type Data = { hari: string; rows: Baris[]; gudang: { nama: string; koli: number; resi: number }[] };
 
 const FILTER: { k: "semua" | Grup | "hari"; t: string; ket: string }[] = [
   { k: "semua", t: "Semua", ket: "Semua resi" },
   { k: "hari", t: "Dikerjakan hari ini", ket: "Selesai Anda proses hari ini" },
   { k: "proses_saya", t: "Perlu saya proses", ket: "Menunggu ditimbang, QC, dan ditempatkan" },
+  { k: "bermasalah", t: "Bermasalah", ket: "Barang rusak atau kurang hasil QC, atau ada kendala. Otomatis masuk di sini" },
   { k: "menunggu_ops", t: "Menunggu Kepala Ops", ket: "Sudah selesai di gudang, belum diproses manajer operasional" },
   { k: "dalam_proses", t: "Dalam proses", ket: "Sudah masuk manifest atau dalam perjalanan" },
   { k: "selesai", t: "Selesai", ket: "Sudah diterima tujuan (14 hari terakhir)" },
@@ -23,7 +24,8 @@ const FILTER: { k: "semua" | Grup | "hari"; t: string; ket: string }[] = [
 ];
 const LABEL: Record<Grup, { t: string; p: string }> = {
   proses_saya: { t: "Perlu diproses", p: "wait" },
-  menunggu_ops: { t: "Menunggu Kepala Ops", p: "wait" },
+  bermasalah: { t: "Bermasalah", p: "bad" },
+  menunggu_ops: { t: "Siap kirim, di Kepala Ops", p: "wait" },
   dalam_proses: { t: "Dalam proses", p: "go" },
   selesai: { t: "Selesai", p: "done" },
   tiba: { t: "Tiba di sini", p: "go" },
@@ -53,8 +55,8 @@ export default async function Stok({ searchParams }: { searchParams: Promise<{ f
       <div className="stats stokstat" aria-label="Ringkasan">
         <Link href="/app/stok?f=hari" className="stat"><b>{hitung("hari")}</b><span>Dikerjakan hari ini</span></Link>
         <Link href="/app/stok?f=proses_saya" className="stat"><b>{hitung("proses_saya")}</b><span>Perlu saya proses</span></Link>
-        <Link href="/app/stok?f=menunggu_ops" className="stat"><b>{hitung("menunggu_ops")}</b><span>Menunggu Kepala Ops</span></Link>
-        <Link href="/app/stok?f=dalam_proses" className="stat"><b>{hitung("dalam_proses")}</b><span>Dalam proses</span></Link>
+        <Link href="/app/stok?f=bermasalah" className="stat"><b>{hitung("bermasalah")}</b><span>Bermasalah</span></Link>
+        <Link href="/app/stok?f=menunggu_ops" className="stat"><b>{hitung("menunggu_ops")}</b><span>Siap kirim (Kepala Ops)</span></Link>
       </div>
 
       {d.gudang.length > 0 && (

@@ -230,7 +230,11 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
             <KondisiForm id={s.id} stage="DEST_HUB" action={periksa} pieces={s.items.length} title="Kondisi barang di kota tujuan" hint="Isi bila ada kerusakan, atau sebagai bukti barang tiba dengan baik. Foto boleh kosong kalau kondisinya baik." button="Simpan laporan kondisi" />
           </details>
         )}
-        {s.iAmHolder && directory.length > 0 && s.status !== "DELIVERED" && (
+        {role === "HUB_MANAGER" && s.status === "SORTED_INVOICED" && !s.manifest && (
+          <div className="card banner" role="status"><b>Barang sudah jadi stok siap kirim</b>
+            <p className="muted" style={{ margin: "6px 0 0" }}>Tidak perlu diserahkan manual. Barang otomatis masuk ke Kepala Operasional untuk diatur keberangkatan dan Drivernya.</p></div>
+        )}
+        {s.iAmHolder && directory.length > 0 && s.status !== "DELIVERED" && !(role === "HUB_MANAGER" && s.status === "SORTED_INVOICED" && !s.manifest) && (
           <form action={serahkan} className="card">
             <h2>Serahkan barang ke petugas lain</h2>
             <input type="hidden" name="id" value={s.id} />

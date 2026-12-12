@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { MODA_LABEL } from "@kamil/core";
 import Icon from "@/components/Icon";
 import StatRow from "@/components/StatRow";
@@ -17,16 +18,18 @@ type Beres = { id: string; kode: string; moda: Moda; tujuanSj: string | null; tu
 const JALUR: Record<string, string> = { KONTAINER: "PIC Kontainer", CURAH: "PIC Curah" };
 
 /** Kepala Operasional: manifest siap kirim yang menunggu diserahkan ke PIC. PIC dipilih otomatis; cukup satu ketukan. */
-export default async function Operasi({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string; hal?: string; hd?: string }> }) {
+export default async function Operasi({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string; hal?: string; hd?: string; hs?: string }> }) {
   const me = await requireRole(["KEPALA_OPS", "SUPER_ADMIN", "OWNER"]);
   const bisaSerah = me.role !== "OWNER"; // Pemilik hanya memantau
   const sp = await searchParams;
   const q = await staffRpc<{ menunggu: Tunggu[]; diserahkan: Beres[] }>("ops_tugas_serah");
   const dp = await staffRpc<{ driver: { id: string; nama: string; manifest: number; resi: number }[]; manifest: { id: string; kode: string; moda: Moda; status: string; asal: string | null; tujuan: string | null; resi: number; driverId: string | null; driverNama: string | null }[]; mengendap: number }>("ops_driver_papan");
   const drivers = dp.data?.driver ?? [], mans = dp.data?.manifest ?? [];
+  const st = await staffRpc<{ siap: { id: string; resiNo: string; receiver: string; tujuan: string; koli: number; kg: number; gudang: string | null }[]; bermasalah: { id: string; resiNo: string; receiver: string; tujuan: string; catatan: string | null }[] }>("ops_stok");
+  const siap = st.data?.siap ?? [], bermasalah = st.data?.bermasalah ?? [];
   const maks = Math.max(1, ...drivers.map((d) => d.resi));
   const tunggu = q.data?.menunggu ?? [], beres = q.data?.diserahkan ?? [];
-  const Kepala = ({ ikon, judul, n, ket }: { ikon: "layers" | "truck" | "check" | "swap"; judul: string; n?: number; ket?: string }) => (
+  const Kepala = ({ ikon, judul, n, ket }: { ikon: "layers" | "truck" | "check" | "swap" | "alert"; judul: string; n?: number; ket?: string }) => (
     <header className="sekhead"><span className="sekik"><Icon name={ikon} size={20} /></span><span className="sekjd"><h2>{judul}</h2>{ket && <small>{ket}</small>}</span>{n !== undefined && <span className="sekn">{n}</span>}</header>
   );
   return (
@@ -35,6 +38,26 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
       <StatRow items={[{ ikon: "layers", n: tunggu.length, label: "Menunggu diserahkan", sub: tunggu.length ? "Serahkan ke PIC" : "Semua sudah diserahkan", warm: tunggu.length > 0 }, { ikon: "check", n: beres.length, label: "Sudah diserahkan", sub: "20 terakhir" }]} />
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {(sp.e || q.error) && <div className="err" role="alert">{sp.e ?? q.error}</div>}
+
+      <section className="card sek" aria-label="Stok siap kirim">
+        <Kepala ikon="layers" judul="Stok siap kirim" n={siap.length} ket="Lolos QC di gudang. Masuk otomatis, tanpa serah manual" />
+        {siap.length === 0 && <p className="sekkosong">Belum ada stok siap kirim.</p>}
+        <Daftar p={sp.hs} param="hs" path="/app/operasi" params={{ hal: sp.hal, hd: sp.hd }} satuan="resi" kelas="sekdaftar" ukuran={6} tanpaSaring items={siap.map((x) => (
+          <Link key={x.id} href={`/app/resi/${x.id}`} className="sekitem">
+            <div className="sekbaris"><b className="mono">{x.resiNo}</b><span className="pill done">Siap kirim</span></div>
+            <p className="sekmeta">{x.receiver} · {x.tujuan}<br />{x.koli} koli · {Number(x.kg).toLocaleString("id-ID")} kg{x.gudang ? ` · ${x.gudang}` : ""}</p>
+          </Link>))} />
+      </section>
+
+      <section className="card sek" aria-label="Stok bermasalah">
+        <Kepala ikon="alert" judul="Stok bermasalah" n={bermasalah.length} ket="Rusak, kurang, atau ada kendala. Otomatis masuk di sini" />
+        {bermasalah.length === 0 && <p className="sekkosong">Tidak ada barang bermasalah.</p>}
+        <ul className="sekdaftar">{bermasalah.map((x) => (
+          <li key={x.id}><Link href={`/app/resi/${x.id}`} className="sekitem">
+            <div className="sekbaris"><b className="mono">{x.resiNo}</b><span className="pill bad">Bermasalah</span></div>
+            <p className="sekmeta">{x.receiver} · {x.tujuan}{x.catatan ? <><br />{x.catatan}</> : null}</p>
+          </Link></li>))}</ul>
+      </section>
 
       <section className="card sek" aria-label="Manifest menunggu diserahkan">
         <Kepala ikon="swap" judul="Menunggu diserahkan ke PIC" n={tunggu.length} ket="Sistem memilih PIC yang cocok otomatis" />

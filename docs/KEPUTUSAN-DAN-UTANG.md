@@ -154,3 +154,8 @@ Tidak ada peran PIC Pelabuhan tersendiri. PIC Pelabuhan adalah Admin Depo (peran
 ## Stok gudang dan strip "Perlu diselesaikan" (12 Des 2026)
 - Kepala Gudang punya menu **Stok** (`/app/stok`, RPC `gudang_stok`): ringkasan, isi tiap gudang, saringan pintar (Dikerjakan hari ini, Perlu saya proses, Menunggu Kepala Ops, Dalam proses, Selesai 14 hari, Tiba di sini) dan daftar resi bernomor halaman.
 - Semua peran: RPC `menu_tertunda` menghitung tugas yang menunggu per menu. Hasilnya tampil sebagai strip "Perlu diselesaikan" di atas halaman dan lencana angka di menu bawah/samping. Menambah tugas baru cukup menambah satu blok di fungsi itu.
+
+## Alur otomatis tanpa serah manual (12 Des 2026)
+- Barang lolos QC di gudang asal = stok siap kirim, otomatis terlihat Kepala Operasional (bagian "Stok siap kirim" di Tugas). Kartu "Serahkan barang ke petugas lain" disembunyikan untuk Kepala Gudang pada tahap ini.
+- QC rusak atau kurang membuka kendala otomatis (stok bermasalah): tampil di Stok Kepala Gudang (saringan Bermasalah) dan di Tugas Kepala Ops; resi tidak bisa masuk manifest sampai kendala selesai (penjaga lama `shipment_issue_guard`).
+- Migrasi 140 (`ops_stok`, patch `gudang_asal_proses`, `gudang_stok`, `menu_tertunda`).
