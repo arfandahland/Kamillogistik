@@ -165,10 +165,10 @@ export default async function ManifestDetail({ params, searchParams }: { params:
               <SubmitButton className="btn ghost" style={{ borderColor: "var(--danger)", color: "var(--danger)" }} steps={["Menghapus manifest…"]}>Hapus manifest</SubmitButton>
             </form>)}
   {kasirAsal && (          <form action={segelManifest} className="card rbsek">
-              <h2 className="cardh">Segel dan muat</h2><input type="hidden" name="id" value={m.id} />
-              <p className="hint">Setelah disegel, resi tidak bisa ditambah atau dikeluarkan, dan semua resi tercatat <b>sudah dimuat</b>.</p>
-              <div className="rbf"><label className="f" htmlFor="segel">Nomor segel</label><input id="segel" name="segel" required minLength={3} autoComplete="off" placeholder="Contoh: SEG-001234" /></div>
-              <SubmitButton steps={["Memeriksa muatan…", "Menyegel manifest…", "Mencatat semua resi sudah dimuat…"]} >Segel manifest ({m.totals.resi} resi)</SubmitButton>
+              <h2 className="cardh">Ikat dan serahkan ke Operasional</h2><input type="hidden" name="id" value={m.id} />
+              <p className="hint">Setelah diikat, manifest <b>otomatis masuk daftar &quot;Siap berangkat&quot; Kepala Operasional</b> dan semua resi tercatat sudah dimuat. Resi tidak bisa ditambah atau dikeluarkan lagi (segel bisa dibuka bila salah).</p>
+              <div className="rbf"><label className="f" htmlFor="segel">Nomor segel (boleh kosong)</label><input id="segel" name="segel" autoComplete="off" placeholder="Kosong = otomatis" /></div>
+              <SubmitButton steps={["Memeriksa muatan…", "Mengikat manifest…", "Meneruskan ke Kepala Operasional…"]} >Ikat dan serahkan ke Operasional ({m.totals.resi} resi)</SubmitButton>
             </form>)}
           </>
         )}

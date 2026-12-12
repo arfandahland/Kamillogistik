@@ -43,6 +43,18 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {(sp.e || q.error) && <div className="err" role="alert">{sp.e ?? q.error}</div>}
 
+      {me.role === "KEPALA_OPS" && (
+        <section className="card sek" aria-label="Manifest siap berangkat">
+          <Kepala ikon="ship" judul="Siap berangkat" n={berangkat.length} ket="Manifest yang sudah diikat Kasir masuk di sini otomatis. Buka, lalu catat keberangkatan" />
+          {berangkat.length === 0 && <p className="sekkosong">Belum ada manifest yang siap berangkat.</p>}
+          <ul className="sekdaftar">{berangkat.map((m) => (
+            <li key={m.id}><Link href={`/app/manifest/${m.id}`} className="sekitem">
+              <div className="sekbaris"><b className="mono">{m.code}</b><span className="pill wait">Siap berangkat</span></div>
+              <p className="sekmeta">{m.origin} → {m.dest}<br />{m.resi} resi{m.carrier ? ` · ${m.carrier}` : ""}</p>
+            </Link></li>))}</ul>
+        </section>
+      )}
+
       <section className="card sek" aria-label="Stok siap kirim">
         <Kepala ikon="layers" judul="Stok siap kirim" n={siap.length} ket="Lolos QC di gudang. Masuk otomatis, tanpa serah manual" />
         {siap.length === 0 && <p className="sekkosong">Belum ada stok siap kirim.</p>}
@@ -63,17 +75,6 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
           </Link></li>))}</ul>
       </section>
 
-      {me.role === "KEPALA_OPS" && (
-        <section className="card sek" aria-label="Manifest siap berangkat">
-          <Kepala ikon="ship" judul="Siap berangkat" n={berangkat.length} ket="Manifest yang sudah disegel Kasir. Serahkan ke sopir lalu catat keberangkatan" />
-          {berangkat.length === 0 && <p className="sekkosong">Belum ada manifest yang siap berangkat.</p>}
-          <ul className="sekdaftar">{berangkat.map((m) => (
-            <li key={m.id}><Link href={`/app/manifest/${m.id}`} className="sekitem">
-              <div className="sekbaris"><b className="mono">{m.code}</b><span className="pill wait">Siap berangkat</span></div>
-              <p className="sekmeta">{m.origin} → {m.dest}<br />{m.resi} resi{m.carrier ? ` · ${m.carrier}` : ""}</p>
-            </Link></li>))}</ul>
-        </section>
-      )}
 
       <section className="card sek" aria-label="Manifest menunggu diserahkan">
         <Kepala ikon="swap" judul="Menunggu diserahkan ke PIC" n={tunggu.length} ket="Sistem memilih PIC yang cocok otomatis" />
