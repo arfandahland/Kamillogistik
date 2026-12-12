@@ -1,5 +1,0 @@
-db/migrations/152_perbaiki_nama_mitra.sql
-db/test/run.sh
-e2e/setup.sh
-graphify-out/cache/ast/v0.9.112-s48-gd93bdf18e146/3a7851b7af127e96fa025d015aa6d26c419a3fcf129d7d59ad12365c58e4c456.json
-graphify-out/cache/ast/v0.9.112-s48-gd93bdf18e146/9d4f86560e117583ae81a9358259d2bed4f162e2229bc71d45160e42b71f0bb4.json

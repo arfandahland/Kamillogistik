@@ -10,7 +10,7 @@ import ManifestPindai from "@/components/ManifestPindai";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import JagaAntreanBongkar from "@/components/JagaAntreanBongkar";
-import { terimaPic, sortirPic, sortirPicSemua, setSjTujuan, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
+import { terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
 import Potong from "@/components/Potong";
 import BackLink from "@/components/BackLink";
 import ReconPanel, { type Recon } from "@/components/ReconPanel";
@@ -95,16 +95,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             <dt>Dipegang</dt><dd>{m.iAmHolder ? "Anda" : m.holder ?? (m.status === "SEALED" ? "Menunggu gudang asal menyerahkan ke sopir" : "-")}{m.pendingTo ? ` (menunggu ${m.pendingTo} menerima)` : ""}</dd>
             {m.note && (<><dt>Catatan</dt><dd>{m.note}</dd></>)}
           </dl>
-          {kasirAsal && ["OPEN", "SEALED"].includes(m.status) && (
-            <details className="potong" style={{ marginBottom: 8 }}>
-              <summary><span className="p-buka">Surat jalan otomatis ke {m.sjTujuan === "CURAH" ? "PIC Curah" : "PIC Kontainer"}. Ubah</span><span className="p-tutup">Tutup</span></summary>
-              <form action={setSjTujuan} className="rbrow" style={{ alignItems: "end", marginTop: 8 }}>
-                <input type="hidden" name="id" value={m.id} />
-                <div className="rbf"><label className="f" htmlFor="sj-tujuan">Surat jalan diserahkan ke</label>
-                  <select id="sj-tujuan" name="tujuan" defaultValue={m.sjTujuan ?? "KONTAINER"}><option value="KONTAINER">PIC Kontainer</option><option value="CURAH">PIC Curah</option></select></div>
-                <SubmitButton className="btn ghost" steps={["Menyimpan…"]}>Simpan tujuan</SubmitButton>
-              </form>
-            </details>)}
+          {m.mode === "LAUT" && m.sjTujuan && <p className="hint" style={{ marginBottom: 8 }}>Jenis kapal: <strong>{m.sjTujuan === "CURAH" ? "Kapal curah" : "Kapal kontainer"}</strong>. Mengikuti pilihan saat resi dibuat; surat jalan otomatis ke {m.sjTujuan === "CURAH" ? "PIC Curah" : "PIC Kontainer"}.</p>}
           <div className="resiact"><Link className="btn" href={`/app/manifest/${m.id}/cetak`}><Icon name="print" size={20} /> Cetak manifest Kamil (lengkap)</Link>{m.mode === "LAUT" && <Link className="btn ghost" href={`/app/manifest/${m.id}/cetak?jenis=pelayaran`}><Icon name="print" size={20} /> Cetak manifest pelayaran (volume)</Link>}{m.status !== "OPEN" && <Link className="btn ghost" href={`/app/manifest/${m.id}/surat-jalan`}><Icon name="file" size={20} /> Surat jalan pelabuhan</Link>}<a className="btn ghost" href={`/app/manifest/${m.id}/unduh`}><Icon name="file" size={20} /> Unduh manifest Kamil (CSV)</a>{m.mode === "LAUT" && <a className="btn ghost" href={`/app/manifest/${m.id}/unduh?jenis=pelayaran`}><Icon name="file" size={20} /> Unduh manifest pelayaran (CSV)</a>}<a className="btn wabtn" href={waLink(`Manifest ${m.code}\n${m.origin.city} → ${m.dest.city} (${MODA_LABEL[m.mode]})\nStatus: ${MANIFEST_STATUS_LABEL[m.status]}\n${m.totals.resi} resi, ${m.totals.items} barang, ${Number(m.totals.kg).toLocaleString("id-ID")} kg${m.container ? `\n${m.mode === "UDARA" ? "AWB" : m.mode === "DARAT" ? "Plat truk" : "Kontainer"}: ${m.container}` : ""}${m.carrier ? `\nPengangkut: ${m.carrier}` : ""}${m.seal ? `\nSegel: ${m.seal}` : ""}`).replace("https://wa.me/" + BRAND.whatsappNumber, "https://wa.me/")} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Kirim lewat WhatsApp</a></div>
         </div>
         </div>

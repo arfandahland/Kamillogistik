@@ -5,6 +5,7 @@ import { CAN_CREATE_ORDER } from "@kamil/core";
 import { staffRpc, getMe, type Staff } from "@/lib/supabase/server";
 import SubmitButton from "@/components/SubmitButton";
 import ModaField from "@/components/ModaField";
+import JenisKapalField from "@/components/JenisKapalField";
 import PelangganField from "@/components/PelangganField";
 import WilayahField from "@/components/WilayahField";
 import JenisKiriman from "@/components/JenisKiriman";
@@ -61,6 +62,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
                   <label className="f" htmlFor="moda">Lewat apa?</label>
                   <ModaField />
                 </div>
+                <JenisKapalField />
               </div>
             </section>
             <section className="rbsek rbblok" id="b2">

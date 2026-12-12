@@ -59,6 +59,7 @@ export async function buatResi(fd: FormData) {
       fragile: fd.get("rapuh") === "on",
       extra: {
         asuransi: fd.get("asuransi") === "ya" ? true : fd.get("asuransi") === "tidak" ? false : undefined,
+        jenisKapal: String(fd.get("moda")) === "LAUT" ? (["KONTAINER", "CURAH"].includes(String(fd.get("jenis_kapal"))) ? String(fd.get("jenis_kapal")) : kategori === "UMUM" ? "KONTAINER" : "CURAH") : undefined,
         packingKayu: String(fd.get("packing") ?? ""), ketentuanVer: KETENTUAN_AKTIF, ketentuanSetuju: fd.get("setuju") === "on",
         caraBayar: String(fd.get("bayar") ?? ""), refPelanggan: String(fd.get("refpel") ?? "").trim(),
         ...(fd.get("sj") === "ya" ? { suratJalanKembali: true } : fd.get("sj") === "tidak" ? { suratJalanKembali: false } : {}),

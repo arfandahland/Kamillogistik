@@ -180,9 +180,10 @@ export async function setSjTujuan(fd: FormData) {
 }
 
 export async function buatManifestOtomatis(fd: FormData) {
-  const r = await staffRpc<{ id: string; code: string; ditambah: number; dilewati: number }>("manifest_otomatis", { p_dest: str(fd, "tujuan"), p_mode: str(fd, "jalur") });
+  const r = await staffRpc<{ id: string; code: string; ditambah: number; dilewati: number; jumlahManifest?: number }>("manifest_otomatis", { p_dest: str(fd, "tujuan"), p_mode: str(fd, "jalur") });
   revalidatePath("/app/manifest");
   if (r.error || !r.data) redirect(`/app/manifest?e=${encodeURIComponent(r.error ?? "Gagal membuat manifest")}`);
   const lewat = r.data.dilewati > 0 ? `, ${r.data.dilewati} resi dilewati (periksa kendalanya)` : "";
-  back(r.data.id, "ok", `Manifest ${r.data.code}: ${r.data.ditambah} resi sudah dimasukkan${lewat}. Periksa muatan lalu segel.`);
+  const banyak = (r.data.jumlahManifest ?? 1) > 1 ? ` Resi dipisah ${r.data.jumlahManifest} manifest sesuai jenis kapal (kontainer dan curah); manifest lainnya ada di daftar.` : "";
+  back(r.data.id, "ok", `Manifest ${r.data.code}: ${r.data.ditambah} resi sudah dimasukkan${lewat}.${banyak} Periksa muatan lalu segel.`);
 }
