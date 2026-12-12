@@ -8,8 +8,8 @@ const rp = (n: number) => "Rp" + Math.round(n).toLocaleString("id-ID");
 const SARAN = ["Ongkos jemput", "Ongkir antar ke alamat", "Packing", "Asuransi", "Biaya lain"];
 
 /** Kasir menerbitkan invoice: harga satuan diisi manual (per kg, per m3, atau borongan) + baris biaya bebas. Tanpa tarif otomatis. */
-export default function InvoiceForm({ id, aktualKg, volumeKg, volumeM3, ada, judul, basisKunci = null, udara = false, biayaAwal = [] }: { biayaAwal?: { ket: string; jumlah: number }[]; id: string; aktualKg: number; volumeKg: number; volumeM3: number; ada: boolean; judul: string; basisKunci?: "KG" | "M3" | null; udara?: boolean }) {
-  const MIN_KG = 30; // berat tagih minimal 30 kg, berapa pun ukuran dan timbangannya
+export default function InvoiceForm({ id, aktualKg, volumeKg, volumeM3, ada, judul, basisKunci = null, udara = false, biayaAwal = [], minKg = 50 }: { minKg?: number; biayaAwal?: { ket: string; jumlah: number }[]; id: string; aktualKg: number; volumeKg: number; volumeM3: number; ada: boolean; judul: string; basisKunci?: "KG" | "M3" | null; udara?: boolean }) {
+  const MIN_KG = minKg; // berat tagih minimal: 50 kg (dekat) atau 100 kg (pelosok), berapa pun ukuran dan timbangannya
   const kgSaran = Math.max(aktualKg, volumeKg, MIN_KG);
   const awal: "KG" | "M3" = udara ? "KG" : basisKunci ?? "KG";
   const [satuan, setSatuan] = useState<"KG" | "M3" | "BORONGAN">(awal);
@@ -33,7 +33,7 @@ export default function InvoiceForm({ id, aktualKg, volumeKg, volumeM3, ada, jud
       </fieldset>
       {(basisKunci || udara) && <p className="hint" style={{ margin: 0 }}>{udara ? "Pengiriman udara ditagih per kg (standar IATA)." : `Pelanggan ini ditagih per ${basisKunci === "KG" ? "kg" : "m³"} sesuai kontraknya.`}</p>}
       {satuan !== "BORONGAN" && <><label className="f" htmlFor="inv-jumlah">Jumlah dari timbangan gudang ({satuan === "KG" ? "kg" : "m³"})</label>
-        <input id="inv-jumlah" name="jumlah" inputMode="decimal" value={jumlah} readOnly aria-readonly="true" className="terkunci" /><p className="hint" style={{ margin: 0 }}>{!Number(jumlah.replace(",", ".")) ? "Gudang belum mencatat ukuran barang untuk satuan ini. Pilih satuan lain atau tunggu gudang." : (satuan === "KG" ? "Angka ini dari timbangan petugas gudang dan tidak bisa diubah Kasir. Berat yang ditagih minimal 50 kg, berapa pun ukuran barangnya." : "Angka ini dari ukuran yang dicatat petugas gudang dan tidak bisa diubah Kasir.")}</p></>}
+        <input id="inv-jumlah" name="jumlah" inputMode="decimal" value={jumlah} readOnly aria-readonly="true" className="terkunci" /><p className="hint" style={{ margin: 0 }}>{!Number(jumlah.replace(",", ".")) ? "Gudang belum mencatat ukuran barang untuk satuan ini. Pilih satuan lain atau tunggu gudang." : (satuan === "KG" ? `Angka ini dari timbangan petugas gudang dan tidak bisa diubah Kasir. Berat yang ditagih minimal ${MIN_KG} kg untuk tujuan ini, berapa pun ukuran barangnya.` : "Angka ini dari ukuran yang dicatat petugas gudang dan tidak bisa diubah Kasir.")}</p></>}
       {satuan === "BORONGAN" && <input type="hidden" name="jumlah" value="1" />}
       <label className="f" htmlFor="inv-harga">{satuan === "BORONGAN" ? "Harga borongan (Rp)" : `Harga per ${satuan === "KG" ? "kg" : "m³"} (Rp)`}</label>
       <input id="inv-harga" name="harga" inputMode="numeric" value={harga} onChange={(e) => setHarga(e.target.value.replace(/[^\d]/g, ""))} placeholder="Contoh: 2500" required />

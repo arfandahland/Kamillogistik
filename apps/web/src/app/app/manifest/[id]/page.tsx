@@ -105,14 +105,14 @@ export default async function ManifestDetail({ params, searchParams }: { params:
                 <SubmitButton className="btn ghost" steps={["Menyimpan…"]}>Simpan tujuan</SubmitButton>
               </form>
             </details>)}
-          <div className="resiact"><Link className="btn" href={`/app/manifest/${m.id}/cetak`}><Icon name="print" size={20} /> Cetak manifest</Link>{m.status !== "OPEN" && <Link className="btn ghost" href={`/app/manifest/${m.id}/surat-jalan`}><Icon name="file" size={20} /> Surat jalan pelabuhan</Link>}<a className="btn ghost" href={`/app/manifest/${m.id}/unduh`}><Icon name="file" size={20} /> Unduh isi manifest (CSV)</a><a className="btn wabtn" href={waLink(`Manifest ${m.code}\n${m.origin.city} → ${m.dest.city} (${MODA_LABEL[m.mode]})\nStatus: ${MANIFEST_STATUS_LABEL[m.status]}\n${m.totals.resi} resi, ${m.totals.items} barang, ${Number(m.totals.kg).toLocaleString("id-ID")} kg${m.container ? `\n${m.mode === "UDARA" ? "AWB" : m.mode === "DARAT" ? "Plat truk" : "Kontainer"}: ${m.container}` : ""}${m.carrier ? `\nPengangkut: ${m.carrier}` : ""}${m.seal ? `\nSegel: ${m.seal}` : ""}`).replace("https://wa.me/" + BRAND.whatsappNumber, "https://wa.me/")} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Kirim lewat WhatsApp</a></div>
+          <div className="resiact"><Link className="btn" href={`/app/manifest/${m.id}/cetak`}><Icon name="print" size={20} /> Cetak manifest Kamil (lengkap)</Link>{m.mode === "LAUT" && <Link className="btn ghost" href={`/app/manifest/${m.id}/cetak?jenis=pelayaran`}><Icon name="print" size={20} /> Cetak manifest pelayaran (volume)</Link>}{m.status !== "OPEN" && <Link className="btn ghost" href={`/app/manifest/${m.id}/surat-jalan`}><Icon name="file" size={20} /> Surat jalan pelabuhan</Link>}<a className="btn ghost" href={`/app/manifest/${m.id}/unduh`}><Icon name="file" size={20} /> Unduh manifest Kamil (CSV)</a>{m.mode === "LAUT" && <a className="btn ghost" href={`/app/manifest/${m.id}/unduh?jenis=pelayaran`}><Icon name="file" size={20} /> Unduh manifest pelayaran (CSV)</a>}<a className="btn wabtn" href={waLink(`Manifest ${m.code}\n${m.origin.city} → ${m.dest.city} (${MODA_LABEL[m.mode]})\nStatus: ${MANIFEST_STATUS_LABEL[m.status]}\n${m.totals.resi} resi, ${m.totals.items} barang, ${Number(m.totals.kg).toLocaleString("id-ID")} kg${m.container ? `\n${m.mode === "UDARA" ? "AWB" : m.mode === "DARAT" ? "Plat truk" : "Kontainer"}: ${m.container}` : ""}${m.carrier ? `\nPengangkut: ${m.carrier}` : ""}${m.seal ? `\nSegel: ${m.seal}` : ""}`).replace("https://wa.me/" + BRAND.whatsappNumber, "https://wa.me/")} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Kirim lewat WhatsApp</a></div>
         </div>
         </div>
         <div className="dkol">
         {m.pendingToMe && (
           <form action={terimaManifest} className="card banner"><input type="hidden" name="id" value={m.id} />
             <b>{m.holder} menyerahkan manifest ini kepada Anda ({m.totals.resi} resi, {m.totals.items} barang).</b>
-            <p className="muted" style={{ margin: "6px 0 10px" }}>Periksa muatannya dulu (segel utuh, jumlah sesuai), baru tekan terima. Setelah itu seluruh barang menjadi tanggung jawab Anda.</p>
+            <p className="muted" style={{ margin: "6px 0 10px" }}>Periksa muatannya dulu ({m.sjTujuan === "CURAH" ? "jumlah sesuai" : "segel utuh, jumlah sesuai"}), baru tekan terima. Setelah itu seluruh barang menjadi tanggung jawab Anda.</p>
             <SubmitButton steps={["Memeriksa serah terima…", "Memindahkan tanggung jawab semua barang…"]}>Ya, manifest sudah saya terima</SubmitButton>
           </form>
         )}
@@ -171,7 +171,9 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   {kasirAsal && (          <form action={segelManifest} className="card rbsek">
               <h2 className="cardh">Ikat dan serahkan ke Operasional</h2><input type="hidden" name="id" value={m.id} />
               <p className="hint">Setelah diikat, manifest <b>otomatis masuk daftar &quot;Siap berangkat&quot; Kepala Operasional</b> dan semua resi tercatat sudah dimuat. Resi tidak bisa ditambah atau dikeluarkan lagi (segel bisa dibuka bila salah).</p>
-              <div className="rbf"><label className="f" htmlFor="segel">Nomor segel (boleh kosong)</label><input id="segel" name="segel" autoComplete="off" placeholder="Kosong = otomatis" /></div>
+              {m.sjTujuan === "CURAH"
+                ? <p className="hint">Kapal curah tidak memakai segel, jadi tidak ada nomor segel yang perlu diisi.</p>
+                : <div className="rbf"><label className="f" htmlFor="segel">Nomor segel (boleh kosong)</label><input id="segel" name="segel" autoComplete="off" placeholder="Kosong = otomatis" /></div>}
               <SubmitButton steps={["Memeriksa muatan…", "Mengikat manifest…", "Meneruskan ke Kepala Operasional…"]} >Ikat dan serahkan ke Operasional ({m.totals.resi} resi)</SubmitButton>
             </form>)}
           </>

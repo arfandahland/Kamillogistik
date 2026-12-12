@@ -9,7 +9,7 @@ RESET ROLE;
 UPDATE shipments SET origin_qc_status = 'LOLOS', status = 'SORTED_INVOICED' WHERE id = current_setting('t.cr')::uuid;
 UPDATE shipment_items SET weight_kg = 40 WHERE shipment_id = current_setting('t.cr')::uuid;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
-DO $$ BEGIN PERFORM t.fin_issue(current_setting('t.cr')::uuid, 'KG', 40, 2000); END $$;
+DO $$ BEGIN PERFORM t.fin_issue(current_setting('t.cr')::uuid, 'KG', 50, 1600); END $$;
 RESET ROLE;
 SELECT set_config('t.ci', (SELECT id::text FROM invoices WHERE shipment_id = current_setting('t.cr')::uuid), false);
 SELECT t.as_user(current_setting('t.cfin')::uuid);

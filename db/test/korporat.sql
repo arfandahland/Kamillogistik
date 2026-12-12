@@ -60,13 +60,13 @@ SELECT t.fails($$select public.invoice_issue(current_setting('t.rb2b')::uuid, 'K
 SELECT t.as_user(current_setting('t.fin0')::uuid);   -- Finance menerbitkan invoice korporat
 DO $$ DECLARE m1 jsonb; BEGIN
   m1 := public.invoice_issue(current_setting('t.rb2b')::uuid, 'KG', 10, 2000);
-  ASSERT (m1->>'total')::bigint = 60000, 'B2B: 10 kg ditagih minimal 30 kg x Rp2.000 = Rp60.000, dapat ' || (m1->>'total');
+  ASSERT (m1->>'total')::bigint = 100000, 'B2B: 10 kg ditagih minimal 50 kg x Rp2.000 = Rp100.000, dapat ' || (m1->>'total');
 END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');   -- Kasir tidak menerbitkan invoice, Finance Pusat yang menerbitkan dari data resi
 SELECT t.as_user(current_setting('t.fin0')::uuid);
 DO $$ DECLARE m2 jsonb; BEGIN
   m2 := public.invoice_issue(current_setting('t.rret')::uuid, 'KG', 10, 2500);
-  ASSERT (m2->>'total')::bigint = 75000, 'ritel: harga manual Finance, minimal 30 kg';
+  ASSERT (m2->>'total')::bigint = 125000, 'ritel: harga manual Finance, minimal 50 kg';
 END $$;
 RESET ROLE;
 DO $$ BEGIN
@@ -78,15 +78,15 @@ END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000001');
 DO $$ DECLARE d jsonb; BEGIN
   d := public.owner_customer_detail(current_setting('t.co')::uuid);
-  ASSERT (d->>'outstanding')::bigint = 60000 AND jsonb_array_length(d->'invoices') = 1 AND d->'invoices'->0->>'status' = 'UNPAID', 'rekap: 1 tagihan belum lunas Rp60.000';
-  PERFORM public.owner_save_customer(current_setting('t.co')::uuid, 'PT Sinar Jaya', 'Bu Rina', '0811', 'rina@sinar.id', 'Jakarta', 14, 60000, 'ACTIVE', NULL);   -- batas = tagihan terbuka
+  ASSERT (d->>'outstanding')::bigint = 100000 AND jsonb_array_length(d->'invoices') = 1 AND d->'invoices'->0->>'status' = 'UNPAID', 'rekap: 1 tagihan belum lunas Rp100.000';
+  PERFORM public.owner_save_customer(current_setting('t.co')::uuid, 'PT Sinar Jaya', 'Bu Rina', '0811', 'rina@sinar.id', 'Jakarta', 14, 100000, 'ACTIVE', NULL);   -- batas = tagihan terbuka
 END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 SELECT t.fails($$select public.create_shipment('jakarta-makassar-port-to-door-kg','PT Sinar Jaya','0811','B','0822','M',1,NULL,NULL,'DROPOFF',NULL,current_setting('t.co')::uuid)$$, 'Batas kredit');
 SELECT t.as_user(current_setting('t.fin0')::uuid);
 DO $$ DECLARE inv uuid; BEGIN
   SELECT (x->>'id')::uuid INTO inv FROM jsonb_array_elements(public.staff_list_invoices('UNPAID')) x WHERE x->>'resiNo' = (SELECT (public.staff_get_shipment(current_setting('t.rb2b')::uuid))->>'resiNo');
-  PERFORM public.record_payment(inv, 'TUNAI', 60000);
+  PERFORM public.record_payment(inv, 'TUNAI', 100000);
 END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 DO $$ BEGIN

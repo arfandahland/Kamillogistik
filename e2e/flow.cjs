@@ -291,7 +291,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     require("child_process").spawnSync("su", ["postgres", "-c", `psql -At -q -X -d ${require("fs").readFileSync(__dirname + "/.dbname", "utf8").trim()}`], { input: `UPDATE shipments SET origin_qc_status = 'LOLOS', origin_qc_at = now() WHERE id = '${resiId}' AND origin_qc_status IS NULL;`, encoding: "utf8" }); // jalur timbang lama belum lewat QC gudang: diloloskan agar bisa dimanifestkan
     const ridE = resiId;
     const invE = await invoiceKasir(browser, FIN, ridE, 22, 2800);
-    ok("Finance Pusat menerbitkan invoice dengan harga manual: 22 kg ditagih minimal 30 kg x Rp2.800 = Rp84.000", invE.ok && /Rp84\.000/.test(invE.ok) && /INV-\d{4}-000001/.test(invE.ok), JSON.stringify(invE));
+    ok("Finance Pusat menerbitkan invoice dengan harga manual: 22 kg ditagih minimal 50 kg x Rp2.800 = Rp140.000", invE.ok && /Rp140\.000/.test(invE.ok) && /INV-\d{4}-000001/.test(invE.ok), JSON.stringify(invE));
     await p.goto(`${BASE}/app/resi/${ridE}`, { waitUntil: "networkidle" });
     ok("gudang TIDAK melihat nominal tagihan (data keuangan)", !/Rp61\.600/.test(await text(p)));
     ok("Tahap 3 dari 9 setelah ditimbang", /Tahap 3 dari 9/.test(await text(p)));
@@ -458,7 +458,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const finH = await login(browser, FIN, PASS, { width: 390, height: 844 });
     const p = finH.page;
     await p.goto(`${BASE}/app/tagihan`, { waitUntil: "networkidle" });
-    ok("tagihan muncul di daftar (belum dibayar)", /INV-\d{4}-000001/.test(await text(p)) && /Rp84\.000/.test(await text(p)));
+    ok("tagihan muncul di daftar (belum dibayar)", /INV-\d{4}-000001/.test(await text(p)) && /Rp140\.000/.test(await text(p)));
     { const hf = await p.locator("a.resi").first().getAttribute("href"); await p.goto(`${BASE}${hf}`, { waitUntil: "networkidle" }); }
     { const t0 = await text(p); ok("detail tagihan: invoice rapi dengan rekening bank", /invoice/i.test(t0) && /BCA/.test(t0) && /1234567890/.test(t0) && /kamil logistik express/i.test(t0), t0.slice(0, 700)); }
     { const t1 = await text(p); ok("rincian memakai format Rp2.800", /30 kg x Rp2\.800/.test(t1), t1.slice(0, 900)); }
@@ -488,7 +488,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const { ctx, page } = await ctxFor(browser);
     await page.goto(invoiceLink, { waitUntil: "networkidle" });
     const t = await text(page);
-    ok("invoice publik terbuka TANPA login, berstatus LUNAS", /INVOICE/.test(t) && /LUNAS/.test(t) && /Rp84\.000/.test(t));
+    ok("invoice publik terbuka TANPA login, berstatus LUNAS", /INVOICE/.test(t) && /LUNAS/.test(t) && /Rp140\.000/.test(t));
     ok("invoice publik TIDAK membocorkan nama petugas / riwayat internal", !/Kasir Jakarta|dicatat|Gudang Jakarta/.test(t.replace(/Kamil Logistik Express/g, "")));
     ok("invoice publik dilarang diindeks mesin pencari", (await page.locator('meta[name=robots]').getAttribute("content")).includes("noindex"));
     await noOverflow(page, "invoice publik (HP)");
@@ -524,7 +524,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const d = await text(p);
     ok("pemilik hanya MELIHAT: tidak ada tombol operasional", (await p.getByRole("button", { name: /Barang sudah|Serahkan|Ya, barang|Hitung dan buat/ }).count()) === 0);
     ok("pemilik melihat bukti terima (foto + tanda tangan), tanpa form", (await p.locator(".podgrid img").count()) === 2 && (await p.locator(".pod").count()) === 0);
-    ok("pemilik melihat tagihan dan riwayat lengkap", /Tagihan/.test(d) && /Riwayat/.test(d) && /Rp84\.000/.test(d));
+    ok("pemilik melihat tagihan dan riwayat lengkap", /Tagihan/.test(d) && /Riwayat/.test(d) && /Rp140\.000/.test(d));
     await p.screenshot({ path: `${OUT}/e2e-owner-resi.png`, fullPage: true });
   }
 
@@ -606,7 +606,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       ok("AQ0 Kasir tidak melihat form invoice untuk pelanggan korporat (hanya Finance)", (await kx.page.locator("#inv-harga").count()) === 0);
       await kx.ctx.close(); }
     r = await invoiceKasir(browser, FIN, korId, 10, 2000);
-    ok("harga manual Finance (korporat): 10 kg ditagih minimal 30 kg x Rp2.000 = Rp60.000", r.ok && /Rp60\.000/.test(r.ok), JSON.stringify(r));
+    ok("harga manual Finance (korporat): 10 kg ditagih minimal 50 kg x Rp2.000 = Rp100.000", r.ok && /Rp100\.000/.test(r.ok), JSON.stringify(r));
     await k.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
     await pilihTujuan(k);
     await k.getByText("Perusahaan langganan").click(); await k.selectOption("#company", { label: "PT Sinar Jaya (tempo 14 hari)" });
@@ -617,7 +617,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await p.goto(`${BASE}/app/korporat`, { waitUntil: "networkidle" });
     { const href = await p.locator("a[href^='/app/korporat/']", { hasText: "PT Sinar Jaya" }).first().getAttribute("href"); await p.goto(`${BASE}${href}`, { waitUntil: "networkidle" }); }
     const t = await text(p);
-    ok("rekap korporat: Rp60.000 belum dibayar dan melewati batas kredit Rp20.000", /Rp60\.000/.test(t) && /dari Rp20\.000/.test(t), t.slice(0, 300));
+    ok("rekap korporat: Rp60.000 belum dibayar dan melewati batas kredit Rp20.000", /Rp100\.000/.test(t) && /dari Rp20\.000/.test(t), t.slice(0, 300));
     ok("rekap korporat memuat daftar invoice", /INV-/.test(t));
     await p.screenshot({ path: `${OUT}/e2e-korporat.png`, fullPage: true });
     ok("kasir tidak bisa membuka halaman pelanggan korporat (hanya pemilik)", await (async () => { await k.goto(`${BASE}/app/korporat`, { waitUntil: "networkidle" }); return !k.url().includes("/app/korporat"); })());

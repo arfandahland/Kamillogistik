@@ -29,7 +29,7 @@ DO $$ DECLARE r jsonb; BEGIN
   ASSERT (r->>'total')::bigint = 900000, 'akun kubikasi boleh per m3: ' || r::text;
   r := public.invoice_issue(current_setting('t.bs1')::uuid, 'BORONGAN', 1, 500000);
   ASSERT (r->>'total')::bigint = 500000, 'borongan tetap boleh';
-  r := public.invoice_issue(current_setting('t.bs2')::uuid, 'KG', 40, 2500);
+  r := public.invoice_issue(current_setting('t.bs2')::uuid, 'KG', 50, 2000);
   ASSERT (r->>'total')::bigint = 100000, 'retail per kg tetap jalan';
 END $$;
 -- udara hanya per kg
@@ -37,7 +37,7 @@ RESET ROLE;
 UPDATE shipments SET mode = 'UDARA' WHERE id = current_setting('t.bs2')::uuid;
 SELECT t.as_user(current_setting('t.fin1')::uuid);
 SELECT t.fails($$select public.invoice_issue(current_setting('t.bs2')::uuid, 'M3', 1, 900000)$$, 'udara ditagih per kg');
-DO $$ BEGIN ASSERT (public.invoice_issue(current_setting('t.bs2')::uuid, 'KG', 40, 3000)->>'total')::bigint = 120000, 'udara per kg boleh'; END $$;
+DO $$ BEGIN ASSERT (public.invoice_issue(current_setting('t.bs2')::uuid, 'KG', 50, 3000)->>'total')::bigint = 150000, 'udara per kg boleh'; END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 DO $$ BEGIN ASSERT (public.staff_get_shipment(current_setting('t.bs1')::uuid)->>'companyBasis') = 'M3', 'detail resi memuat basis akun'; END $$;
 RESET ROLE;

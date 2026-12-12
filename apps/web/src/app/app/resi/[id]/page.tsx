@@ -56,6 +56,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
   const role = me.data.role as Actor;
   const invId = s.invoice && SEES_MONEY.includes(role) ? (await staffRpc<{ id: string }[]>("staff_list_invoices", { p_q: s.resiNo, p_limit: 1 })).data?.[0]?.id : undefined;
   const uangRole = ["MITRA_POS", "FINANCE_CABANG", "FINANCE", "SUPER_ADMIN", "OWNER", "HUB_MANAGER", "DRIVER", "CS_SALES", "DEPO"].includes(role as string);
+  const minKg = (role as string) === "FINANCE" ? (await staffRpc<number>("resi_berat_min", { p_id: id })).data ?? 50 : 50;
   const bayar = uangRole ? (await staffRpc<PayInfo>("shipment_pay_info", { p_id: id })).data : null;
   const klaimResi = ["MITRA_POS", "FINANCE", "SUPER_ADMIN", "OWNER", "CS_SALES"].includes(role as string) ? (await staffRpc<{ kode: string; jenis: string; status: string; at: string }[]>("shipment_claims", { p_id: id })).data ?? [] : [];
   const mktNama = (await staffRpc<Record<string, string>>("marketing_nama_resi", { p_ids: [id] })).data?.[id] ?? null;
@@ -169,7 +170,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
         {(role as string) === "FINANCE" && !["CREATED", "PICKED_UP", "AT_ORIGIN_HUB", "CANCELLED", "EXCEPTION"].includes(s.status) && (!s.invoice || s.invoice.status !== "PAID") && (() => {
           const aktual = s.items.reduce((a, x) => a + Number(x.weightKg ?? 0), 0), cm3 = s.items.reduce((a, x) => a + Number(x.lCm ?? 0) * Number(x.wCm ?? 0) * Number(x.hCm ?? 0), 0);
           const div = s.mode === "UDARA" ? 6000 : 4000;
-          return <InvoiceForm id={s.id} aktualKg={aktual} volumeKg={Math.round((cm3 / div) * 100) / 100} volumeM3={Math.round((cm3 / 1e6) * 10000) / 10000} ada={!!s.invoice} judul={s.invoice ? "Ubah invoice" : "Buat invoice"} basisKunci={s.companyBasis ?? null} udara={s.mode === "UDARA"} biayaAwal={Array.isArray(s.details?.extra?.biayaLain) ? s.details.extra.biayaLain : []} />;
+          return <InvoiceForm minKg={minKg} id={s.id} aktualKg={aktual} volumeKg={Math.round((cm3 / div) * 100) / 100} volumeM3={Math.round((cm3 / 1e6) * 10000) / 10000} ada={!!s.invoice} judul={s.invoice ? "Ubah invoice" : "Buat invoice"} basisKunci={s.companyBasis ?? null} udara={s.mode === "UDARA"} biayaAwal={Array.isArray(s.details?.extra?.biayaLain) ? s.details.extra.biayaLain : []} />;
         })()}
 
         {bayar && !["CANCELLED", "EXCEPTION"].includes(s.status) && (
