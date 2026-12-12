@@ -191,3 +191,4 @@ Arahan pemilik: tugas satu peran tidak boleh muncul di peran lain (tanpa kerja g
 - Migrasi **143 (QC wajib sebelum manifest) terpasang di produksi 12 Des 2026** (atas persetujuan pemilik, aplikasi belum dipakai kerja nyata). 20 resi aktif yang belum punya QC asal tidak muncul di daftar muat Kasir sampai Kepala Gudang melakukan QC.
 - Vercel paket gratis membatasi 100 deploy per hari (`api-deployments-free-per-day`); kumpulkan perubahan dalam satu deploy.
 - Pemilik: Laporan lengkap kini punya pintasan Hari ini, Kemarin, Minggu ini, dan pembanding dengan periode sebelumnya yang sama panjang; beranda Pemilik punya pintasan Harian/Mingguan/Bulanan.
+- Mig 150 (terpasang): satu definisi "siap muat" lewat fungsi `resi_siap_muat(s)` (SORTED_INVOICED, belum dimanifestkan, QC LOLOS atau resi lanjutan); dipakai `menu_tertunda`. `gudang_stok`/`ops_stok` sengaja tetap menghitung seluruh stok gudang (bukan hanya siap muat).
