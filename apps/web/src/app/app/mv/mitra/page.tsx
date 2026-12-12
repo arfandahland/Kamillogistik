@@ -4,6 +4,7 @@ import Icon from "@/components/Icon";
 import BackLink from "@/components/BackLink";
 import MvPesan from "@/components/MvPesan";
 import SubmitButton from "@/components/SubmitButton";
+import FormDokumen from "@/components/FormDokumen";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
 import { rupiah, tanggalWaktu } from "@/lib/brand";
@@ -54,6 +55,11 @@ export default async function PantauMitra({ searchParams }: { searchParams: Prom
                   <div className="rbf"><label className="f" htmlFor={`ke-${i.allocId}`}>Surat jalan diterima oleh (di vendor)</label><input id={`ke-${i.allocId}`} name="ke" required minLength={2} maxLength={80} placeholder="Nama sopir atau petugas vendor" /></div>
                   <SubmitButton className="btn" steps={["Menyimpan…"]}>Serahkan SJ ke vendor</SubmitButton>
                 </form>)}
+              {bisaUbah && (
+                <details className="potong">
+                  <summary><span className="p-buka">Foto bukti serah terima</span><span className="p-tutup">Tutup</span></summary>
+                  <FormDokumen shipment={i.shipmentId} back={back} master={false} />
+                </details>)}
               {i.tahap !== "BELUM_SERAH" && <p style={{ margin: 0 }}><Link className="btn ghost" href={`/app/mv/sj?q=${encodeURIComponent(i.resiNo)}`}>Lihat SJ balik</Link></p>}
             </article>))}
         </div>)}
