@@ -282,9 +282,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/layout.tsx": {
-    "mtime": 1796829653.4984374,
-    "seen": 1796829847.1768446,
-    "ast_hash": "aca547558d450cff59aa1be9d687bd34",
+    "mtime": 1797040310.2701015,
+    "seen": 1797040709.7786674,
+    "ast_hash": "db733ddeb3771498340f2175106fd935",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/loading.tsx": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/StaffShell.tsx": {
-    "mtime": 1796982119.7109604,
-    "seen": 1796982226.2318904,
-    "ast_hash": "39f48e2c9843d7bbae7ff08ffac1bf51",
+    "mtime": 1797040310.3077672,
+    "seen": 1797040709.7842698,
+    "ast_hash": "00cf7d7f559e11188ed80182026ab34b",
     "semantic_hash": ""
   },
   "apps/web/src/components/SubmitButton.tsx": {
@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1797039002.7992976,
-    "seen": 1797039278.4996686,
-    "ast_hash": "104e91ff0f8dd0b7537c35ba4179eec2",
+    "mtime": 1797040309.6551774,
+    "seen": 1797040709.7904515,
+    "ast_hash": "820b2f24e0ecaebc96303ff3bce27718",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1797039002.8020756,
-    "seen": 1797039278.5000777,
-    "ast_hash": "a610ae4062145de544c65925df6e33a6",
+    "mtime": 1797040309.658462,
+    "seen": 1797040709.7910032,
+    "ast_hash": "92cc931b2a981b6ee440b3676178b231",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
@@ -9864,15 +9864,15 @@
     "semantic_hash": ""
   },
   "docs/KEPUTUSAN-DAN-UTANG.md": {
-    "mtime": 1797039272.9931262,
-    "seen": 1797039278.5015216,
-    "ast_hash": "c4f7f91e1f66c40881c7c8eb7306b379",
+    "mtime": 1797040634.4681695,
+    "seen": 1797040709.7929559,
+    "ast_hash": "411bb2ec223f6d614bc914b3cdca74f2",
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
-    "mtime": 1797039272.9910545,
-    "seen": 1797039278.5015647,
-    "ast_hash": "9190bc13ad58a7490e2905fb1c5e9b9f",
+    "mtime": 1797040611.846898,
+    "seen": 1797040709.7930508,
+    "ast_hash": "2d3e1579057423cdb23b96eab249a650",
     "semantic_hash": ""
   },
   "docs/PETA-ARSITEKTUR.md": {
@@ -11199,6 +11199,24 @@
     "mtime": 1797039051.4908884,
     "seen": 1797039278.4947197,
     "ast_hash": "66822c5908231525554f521c0b2af868",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/app/stok/page.tsx": {
+    "mtime": 1797040429.29074,
+    "seen": 1797040709.780548,
+    "ast_hash": "1121f38332d4395a1afd5f108677da2d",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/PerluSelesai.tsx": {
+    "mtime": 1797040310.31215,
+    "seen": 1797040709.7836685,
+    "ast_hash": "21498c7b05186246af702190608c12cc",
+    "semantic_hash": ""
+  },
+  "db/migrations/138_gudang_asal_satu_alur.sql": {
+    "mtime": 1797039002.7976906,
+    "seen": 1797040709.7891395,
+    "ast_hash": "9a6feae62890e84aa67c0c7434637b7e",
     "semantic_hash": ""
   },
   "package-lock.json": {
