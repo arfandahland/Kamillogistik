@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/StaffShell.tsx": {
-    "mtime": 1797042933.4326131,
-    "seen": 1797044869.2650404,
-    "ast_hash": "c230e546fb5ad4401b7fcd20d0be7c83",
+    "mtime": 1797090569.0181706,
+    "seen": 1797090587.0665429,
+    "ast_hash": "d920a318811326f994822160e6033041",
     "semantic_hash": ""
   },
   "apps/web/src/components/SubmitButton.tsx": {
@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1797088898.439602,
-    "seen": 1797089042.8156195,
-    "ast_hash": "8eaedcddee4d7488b952ab34cb6441a6",
+    "mtime": 1797090453.5851135,
+    "seen": 1797090587.0719595,
+    "ast_hash": "08881c3ce9f61a556032a5b7c03b5e56",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1797088886.5017676,
-    "seen": 1797089042.8160448,
-    "ast_hash": "13627e9191a80662015a8340df291368",
+    "mtime": 1797090435.538963,
+    "seen": 1797090587.072433,
+    "ast_hash": "10aebf1b0957c67147d1ac69c621ab90",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
@@ -2108,7 +2108,7 @@
   "db/test/biaya_manifest.sql": {
     "mtime": 1797054159.6113365,
     "seen": 1797058607.1607254,
-    "ast_hash": "9a32dc88f98d0a6beefaa7d8e474ed20",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "db/test/kendala_transit.sql": {
@@ -8814,9 +8814,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/mv/actions.ts": {
-    "mtime": 1795593233.6055706,
-    "seen": 1795593454.995282,
-    "ast_hash": "3022f928a765570f9c0229d8c474038e",
+    "mtime": 1797090569.017764,
+    "seen": 1797090587.062581,
+    "ast_hash": "b75e4e61d763a4a6c8a0d3ae4c015048",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/mv/alokasi/page.tsx": {
@@ -8832,9 +8832,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/mv/page.tsx": {
-    "mtime": 1796742319.0788548,
-    "seen": 1796742427.1263618,
-    "ast_hash": "65cdf0a7a584a3444f715ac7d2be3555",
+    "mtime": 1797090569.0186918,
+    "seen": 1797090587.0626688,
+    "ast_hash": "5857dc64327fe3196d4c9eec58a25870",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/mv/penjualan/page.tsx": {
@@ -9018,9 +9018,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/lib/pusat.ts": {
-    "mtime": 1796949275.6324604,
-    "seen": 1796949365.3298955,
-    "ast_hash": "9c2101dd191d9c4a520042e9da59be63",
+    "mtime": 1797090569.018435,
+    "seen": 1797090587.0678115,
+    "ast_hash": "0fcf9161a27c2398154cb16502ec3331",
     "semantic_hash": ""
   },
   "db/migrations/056_data_awal_lengkap.sql": {
@@ -9578,7 +9578,7 @@
   "db/test/keputusan_final.sql": {
     "mtime": 1797054159.6179585,
     "seen": 1797058607.1607745,
-    "ast_hash": "cee9c464a99356e13f8f5b540d47cdb3",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "db/migrations/080_hpp_multi_leg.sql": {
@@ -9864,15 +9864,15 @@
     "semantic_hash": ""
   },
   "docs/KEPUTUSAN-DAN-UTANG.md": {
-    "mtime": 1797089037.8065546,
-    "seen": 1797089042.8177714,
-    "ast_hash": "9868e4f02b406c764f8556f17e4fdb2c",
+    "mtime": 1797090580.490437,
+    "seen": 1797090587.0741637,
+    "ast_hash": "6da6d967eb3296c887be2d39eeb5fdaa",
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
-    "mtime": 1797087196.8568525,
-    "seen": 1797087210.4787574,
-    "ast_hash": "1f488ccd4599b9df2799c38c384ffa97",
+    "mtime": 1797090580.4888523,
+    "seen": 1797090587.0742157,
+    "ast_hash": "1eaa9a2be35d6a0ec2d4dde94059947b",
     "semantic_hash": ""
   },
   "docs/PETA-ARSITEKTUR.md": {
@@ -11319,6 +11319,24 @@
     "mtime": 1797088475.6032872,
     "seen": 1797089042.8144958,
     "ast_hash": "3af6af2531876185cce443639c53d324",
+    "semantic_hash": ""
+  },
+  "apps/web/src/app/app/mv/mitra/page.tsx": {
+    "mtime": 1797090569.0249505,
+    "seen": 1797090587.062666,
+    "ast_hash": "72fd9c4bcf74d916462abbf8495257d4",
+    "semantic_hash": ""
+  },
+  "db/migrations/153_jenis_kapal_dari_resi.sql": {
+    "mtime": 1797088886.4977944,
+    "seen": 1797090587.0708652,
+    "ast_hash": "f6ee8e3eee532e53a84a01b72dc3b5d9",
+    "semantic_hash": ""
+  },
+  "db/test/jenis_kapal.sql": {
+    "mtime": 1797088898.4379213,
+    "seen": 1797090587.0713272,
+    "ast_hash": "592cfe95c3d7f0af612ef6a0b2a4f5d2",
     "semantic_hash": ""
   },
   "package-lock.json": {
