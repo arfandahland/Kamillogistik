@@ -26,56 +26,64 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
   const drivers = dp.data?.driver ?? [], mans = dp.data?.manifest ?? [];
   const maks = Math.max(1, ...drivers.map((d) => d.resi));
   const tunggu = q.data?.menunggu ?? [], beres = q.data?.diserahkan ?? [];
+  const Kepala = ({ ikon, judul, n, ket }: { ikon: "layers" | "truck" | "check" | "swap"; judul: string; n?: number; ket?: string }) => (
+    <header className="sekhead"><span className="sekik"><Icon name={ikon} size={20} /></span><span className="sekjd"><h2>{judul}</h2>{ket && <small>{ket}</small>}</span>{n !== undefined && <span className="sekn">{n}</span>}</header>
+  );
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
-      <div className="pghead"><div><h1>Tugas operasional</h1><p className="muted">Manifest yang sudah disegel dan siap dikirim. Serahkan ke PIC Kontainer atau PIC Curah; sistem memilih PIC yang cocok otomatis.</p></div></div>
+      <div className="pghead"><div><h1>Tugas operasional</h1><p className="muted">Serahkan manifest siap kirim ke PIC, dan tugaskan manifest ke Driver.</p></div></div>
       <StatRow items={[{ ikon: "layers", n: tunggu.length, label: "Menunggu diserahkan", sub: tunggu.length ? "Serahkan ke PIC" : "Semua sudah diserahkan", warm: tunggu.length > 0 }, { ikon: "check", n: beres.length, label: "Sudah diserahkan", sub: "20 terakhir" }]} />
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {(sp.e || q.error) && <div className="err" role="alert">{sp.e ?? q.error}</div>}
-      <section className="stack" aria-label="Beban Driver">
-        <h2>Beban Driver</h2>
-        {(dp.data?.mengendap ?? 0) > 0 && <p className="hint" role="status">{dp.data!.mengendap} resi sudah lebih dari 3 hari di gudang dan belum masuk manifest.</p>}
-        {drivers.length === 0 ? <p className="muted">Belum ada akun Driver aktif di cabang ini.</p> : (
-          <ul className="rows">{drivers.map((d) => <li key={d.id}><span><b>{d.nama}</b><small>{d.manifest} manifest · {d.resi} resi</small></span><span className="bar" style={{ display: "block", height: 6, borderRadius: 4, background: "var(--st-go)", width: `${Math.max(6, Math.round((d.resi / maks) * 100))}%` }} aria-hidden /></li>)}</ul>)}
+
+      <section className="card sek" aria-label="Manifest menunggu diserahkan">
+        <Kepala ikon="swap" judul="Menunggu diserahkan ke PIC" n={tunggu.length} ket="Sistem memilih PIC yang cocok otomatis" />
+        {tunggu.length === 0 && <p className="sekkosong">Tidak ada manifest yang menunggu.</p>}
+        <Daftar p={sp.hal} path="/app/operasi" satuan="manifest" kelas="sekdaftar" items={tunggu.map((m) => (
+            <article key={m.id} className="sekitem">
+              <div className="sekbaris"><b className="mono">{m.kode}</b><span className="pill wait">{m.tujuanSj ? JALUR[m.tujuanSj] ?? m.tujuanSj : "PIC"}</span></div>
+              <p className="sekmeta">{m.asal ?? "-"} → {m.tujuan ?? "-"}<br />{MODA_LABEL[m.moda]} · {m.resi} resi{m.sealedAt ? ` · disegel ${tanggalWaktu(m.sealedAt)}` : ""}</p>
+              {!bisaSerah
+                ? <p className="hint">{m.picNama ? `Akan diserahkan ke ${m.picNama}.` : "Belum ada PIC yang cocok."}</p>
+                : m.picNama
+                ? <form action={serahkanManifest}><input type="hidden" name="id" value={m.id} /><input type="hidden" name="pic" value={m.picId ?? ""} /><SubmitButton className="btn green block" steps={["Menyerahkan…"]}><Icon name="swap" size={18} /> Serahkan ke {m.picNama}</SubmitButton></form>
+                : <p className="hint" role="status">Belum ada PIC {m.tujuanSj ? (JALUR[m.tujuanSj] ?? "").replace("PIC ", "") : ""} aktif di cabang ini. Minta Super Admin menambahkan akun PIC.</p>}
+            </article>
+          ))} />
       </section>
+
       {bisaSerah && (
-        <section className="stack" aria-label="Tugaskan manifest ke Driver">
-          <h2>Tugaskan ke Driver</h2>
-          {mans.length === 0 && <p className="muted">Tidak ada manifest siap kirim.</p>}
-          <Daftar p={sp.hd} param="hd" path="/app/operasi" params={{ hal: sp.hal }} satuan="manifest" tag="ul" kelas="crows" ukuran={6} tanpaSaring items={mans.map((m) => (
-            <li key={m.id} className="crow" style={{ display: "grid", gap: 6 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}><b>{m.kode}</b><span className={`pill ${m.driverNama ? "go" : "wait"}`}>{m.driverNama ?? "Belum ada Driver"}</span></div>
-              <div className="muted">{m.asal ?? "-"} → {m.tujuan ?? "-"} · {MODA_LABEL[m.moda]} · {m.resi} resi</div>
-              <form action={tugaskanDriver} style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+        <section className="card sek" aria-label="Tugaskan manifest ke Driver">
+          <Kepala ikon="truck" judul="Tugaskan ke Driver" n={mans.length} ket="Pilih Driver untuk tiap manifest siap kirim" />
+          {mans.length === 0 && <p className="sekkosong">Tidak ada manifest siap kirim.</p>}
+          <Daftar p={sp.hd} param="hd" path="/app/operasi" params={{ hal: sp.hal }} satuan="manifest" kelas="sekdaftar" ukuran={6} tanpaSaring items={mans.map((m) => (
+            <div key={m.id} className="sekitem">
+              <div className="sekbaris"><b className="mono">{m.kode}</b><span className={`pill ${m.driverNama ? "go" : "wait"}`}>{m.driverNama ?? "Belum ada Driver"}</span></div>
+              <p className="sekmeta">{m.asal ?? "-"} → {m.tujuan ?? "-"}<br />{MODA_LABEL[m.moda]} · {m.resi} resi</p>
+              <form action={tugaskanDriver} className="sekform">
                 <input type="hidden" name="id" value={m.id} />
-                <select name="driver" defaultValue={m.driverId ?? ""} aria-label={`Driver untuk ${m.kode}`} style={{ flex: "1 1 160px", minHeight: 44 }}>
+                <select name="driver" defaultValue={m.driverId ?? ""} aria-label={`Driver untuk ${m.kode}`}>
                   <option value="">Tanpa Driver</option>
                   {drivers.map((d) => <option key={d.id} value={d.id}>{d.nama} ({d.resi} resi)</option>)}
                 </select>
                 <SubmitButton className="btn green" steps={["Menyimpan…"]}>{m.driverId ? "Alihkan" : "Tugaskan"}</SubmitButton>
               </form>
-            </li>))} />
+            </div>))} />
         </section>)}
-      <section className="stack" aria-label="Manifest menunggu diserahkan">
-        <h2>Menunggu diserahkan</h2>
-        {tunggu.length === 0 && <p className="muted">Tidak ada manifest yang menunggu.</p>}
-        <Daftar p={sp.hal} path="/app/operasi" satuan="manifest" kelas="stagger fstack" items={tunggu.map((m) => (
-            <article key={m.id} className="card stack" style={{ gap: 4 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}><b>{m.kode}</b><span className="pill wait">{m.tujuanSj ? JALUR[m.tujuanSj] ?? m.tujuanSj : "PIC"}</span></div>
-              <div className="muted">{m.asal ?? "-"} → {m.tujuan ?? "-"} · {MODA_LABEL[m.moda]} · {m.resi} resi{m.sealedAt ? ` · disegel ${tanggalWaktu(m.sealedAt)}` : ""}</div>
-              {!bisaSerah
-                ? <p className="hint">{m.picNama ? `Akan diserahkan ke ${m.picNama}.` : "Belum ada PIC yang cocok."}</p>
-                : m.picNama
-                ? <form action={serahkanManifest}><input type="hidden" name="id" value={m.id} /><input type="hidden" name="pic" value={m.picId ?? ""} /><SubmitButton className="btn green" steps={["Menyerahkan…"]}><Icon name="swap" size={18} /> Serahkan ke {m.picNama}</SubmitButton></form>
-                : <p className="hint" role="status">Belum ada PIC {m.tujuanSj ? (JALUR[m.tujuanSj] ?? "").replace("PIC ", "") : ""} aktif di cabang ini. Minta Super Admin menambahkan akun PIC.</p>}
-            </article>
-          ))} />
+
+      <section className="card sek" aria-label="Beban Driver">
+        <Kepala ikon="layers" judul="Beban Driver" n={drivers.length} />
+        {(dp.data?.mengendap ?? 0) > 0 && <p className="hint" role="status">{dp.data!.mengendap} resi sudah lebih dari 3 hari di gudang dan belum masuk manifest.</p>}
+        {drivers.length === 0 ? <p className="sekkosong">Belum ada akun Driver aktif di cabang ini.</p> : (
+          <ul className="sekdaftar">{drivers.map((d) => <li key={d.id} className="sekitem"><div className="sekbaris"><b>{d.nama}</b><small>{d.manifest} manifest · {d.resi} resi</small></div><span className="sekbar" aria-hidden><i style={{ width: `${Math.max(4, Math.round((d.resi / maks) * 100))}%` }} /></span></li>)}</ul>
+        )}
       </section>
+
       {beres.length > 0 && (
-        <section className="stack" aria-label="Manifest sudah diserahkan">
-          <h2>Sudah diserahkan</h2>
-          <ul className="rows">
-            {beres.map((m) => <li key={m.id}><b>{m.kode}</b> <span className="muted">→ {m.picNama ?? "PIC"} · {m.tujuan ?? "-"} · {MODA_LABEL[m.moda]}{m.at ? ` · ${tanggalWaktu(m.at)}` : ""}</span></li>)}
+        <section className="card sek" aria-label="Manifest sudah diserahkan">
+          <Kepala ikon="check" judul="Sudah diserahkan" n={beres.length} ket="20 terakhir" />
+          <ul className="sekdaftar">
+            {beres.map((m) => <li key={m.id} className="sekitem"><div className="sekbaris"><b className="mono">{m.kode}</b><small>{m.at ? tanggalWaktu(m.at) : ""}</small></div><p className="sekmeta">{MODA_LABEL[m.moda]} · {m.tujuan ?? "-"} → {m.picNama ?? "PIC"}</p></li>)}
           </ul>
         </section>
       )}

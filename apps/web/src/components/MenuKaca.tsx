@@ -25,8 +25,8 @@ export default function MenuKaca({ items, ringkasan, lencana }: { items: PusatIt
     return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = lama; };
   }, [buka]);
 
-  const bento = items.length >= 3 ? items.slice(0, 2) : [];
-  const daftar = items.slice(bento.length);
+  const bento = items; // semua menu jadi kotak seragam (rapi di HP), tanpa campuran bento dan daftar
+  const daftar: PusatItem[] = [];
   const isi = (i: PusatItem, kecil: boolean) => (<>
     <span className="gl-ik"><Icon name={i.icon} size={kecil ? 22 : 20} /></span>
     <span className="gl-tx"><b>{i.t}</b><small>{i.d}</small></span>
@@ -34,12 +34,12 @@ export default function MenuKaca({ items, ringkasan, lencana }: { items: PusatIt
     <span className="gl-pn" aria-hidden><Icon name={i.mode ? "up" : "arrow"} size={18} /></span>
   </>);
   const butir = (i: PusatItem, kelas: string) => i.mode
-    ? <button key={i.href} type="button" className={kelas} aria-haspopup="dialog" onClick={() => setBuka(i)}>{isi(i, kelas.includes("gl-bento"))}</button>
-    : <Link key={i.href} href={i.href} className={kelas}>{isi(i, kelas.includes("gl-bento"))}</Link>;
+    ? <button key={i.href} type="button" className={kelas} aria-haspopup="dialog" onClick={() => setBuka(i)}>{isi(i, true)}</button>
+    : <Link key={i.href} href={i.href} className={kelas}>{isi(i, true)}</Link>;
 
   return (
     <>
-      {bento.length > 0 && <div className="gl-bentos">{bento.map((i) => butir(i, "gl-bento gl-press"))}</div>}
+      {bento.length > 0 && <div className="gl-bentos gl-seragam">{bento.map((i) => butir(i, "gl-bento gl-press"))}</div>}
       {daftar.length > 0 && <div className="gl-daftar">{daftar.map((i) => butir(i, "gl-baris gl-press"))}</div>}
 
       {buka && typeof document !== "undefined" && createPortal(

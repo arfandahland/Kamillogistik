@@ -3160,3 +3160,39 @@ body:has(.appshell) main section.stack:not(.card) { box-shadow: none !important;
 .chip.on .chipn { background: rgba(255, 255, 255, .25); }
 .crow .ck small + small { display: block; }
 @media (max-width: 767px) { body:has(.perlusel) .appmain .stats { margin-top: 14px; } }
+
+/* Bagian berkartu yang seragam (Tugas Kepala Ops dan halaman lain) */
+.sek { display: grid; gap: 10px; padding: 14px; }
+.sekhead { display: flex; align-items: center; gap: 10px; }
+.sekik { flex: none; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: rgba(127, 240, 207, .14); color: var(--teal); }
+.sekjd { flex: 1; min-width: 0; display: grid; }
+.sekjd h2 { margin: 0; font-size: 16.5px; line-height: 1.25; }
+.sekjd small { color: var(--muted); font-size: 12.5px; line-height: 1.3; }
+.sekn { flex: none; min-width: 28px; height: 28px; padding: 0 9px; border-radius: 99px; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: rgba(127, 240, 207, .16); font-family: var(--mono, inherit); }
+.sekdaftar { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sekitem { display: grid; gap: 6px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(127, 240, 207, .05); min-width: 0; }
+.sekbaris { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.sekbaris b { overflow-wrap: anywhere; font-size: 14px; }
+.sekbaris small { color: var(--muted); }
+.sekmeta { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.sekkosong { margin: 0; color: var(--muted); font-size: 14px; padding: 4px 2px; }
+.sekform { display: grid; gap: 8px; grid-template-columns: 1fr; }
+.sekform select { min-height: 46px; width: 100%; }
+.sekform .btn, .sekitem .btn.block { width: 100%; justify-content: center; }
+.sekbar { display: block; height: 6px; border-radius: 4px; background: rgba(127, 240, 207, .12); overflow: hidden; }
+.sekbar i { display: block; height: 100%; border-radius: 4px; background: var(--st-go); }
+@media (min-width: 640px) { .sekform { grid-template-columns: 1fr auto; } .sekform .btn { width: auto; } }
+
+/* Menu Pusat: semua kotak seragam, teks tidak terpotong tiga titik terlalu cepat */
+.gl-seragam { grid-template-columns: 1fr 1fr; gap: 10px; }
+.gl-seragam .gl-bento { min-height: 132px; align-content: start; }
+.gl-seragam .gl-bento .gl-tx small { -webkit-line-clamp: 3; line-clamp: 3; font-size: 12.5px; line-height: 1.35; }
+@media (min-width: 900px) { .gl-seragam { grid-template-columns: repeat(3, 1fr); } }
+.perlusel { margin-bottom: 14px; }
+.gl-halaman { padding-top: 14px !important; }
+
+/* Saringan terpilih: teks putih jelas di atas gradien */
+body:has(.appshell) .chip.on, body:has(.appshell) .chip.on *, body:has(.appshell) .dp-chip.on, body:has(.appshell) button.chip.on, body:has(.appshell) a.chip.on { color: #fff !important; }
+body:has(.appshell) .chip.on .chipn { color: #fff; }
+/* Angka besar tidak patah ke dua baris */
+body:has(.appshell) .stat b, body:has(.appshell) .stats b { white-space: nowrap; font-size: clamp(18px, 6.2vw, 28px); }
