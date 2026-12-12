@@ -3252,3 +3252,5 @@ body:has(.appshell) :is([style*="display:flex"], [style*="display: flex"], .row,
 .chips .chip, .chips.kapsul .chip { flex: 0 1 auto; }
 a.homebadge, a.tt-judul, button.switch, .pager-nav a, summary { min-height: 40px; display: inline-flex; align-items: center; }
 .pager-nav a { padding-inline: 12px; justify-content: center; }
+/* Deskripsi kartu menu tidak dipotong: teks lengkap supaya jelas fungsinya */
+.gl-seragam .gl-bento .gl-tx small, .gl-tx small, body:has(.appshell) .admgrid .admcard small { -webkit-line-clamp: 5; line-clamp: 5; }
