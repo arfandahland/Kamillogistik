@@ -52,7 +52,7 @@ export async function keluarkanResi(fd: FormData) {
 }
 export async function segelManifest(fd: FormData) {
   const id = str(fd, "id");
-  await hasil(id, "manifest_seal", { p_id: id, p_seal: str(fd, "segel") }, "Manifest disegel. Semua resi di dalamnya tercatat sudah dimuat.");
+  await hasil(id, "manifest_seal", { p_id: id, p_seal: str(fd, "segel") }, "Manifest terikat dan sudah masuk daftar Siap berangkat Kepala Operasional. Semua resi tercatat sudah dimuat.");
 }
 export async function serahkanManifest(fd: FormData) {
   const id = str(fd, "id");
