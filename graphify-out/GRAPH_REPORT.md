@@ -1,7 +1,7 @@
 # Graph Report - Kamillogistik  (2026-12-12)
 
 ## Corpus Check
-- 1818 files · ~733,636 words
+- 1820 files · ~733,872 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 47 file(s) not represented in the graph (top: .csv 35, (none) 8, .css 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `012dda38`
+- Built from commit: `ec3a37fd`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -963,7 +963,7 @@ Cohesion: 0.40
 Nodes (5): Aturan, ATURAN, cocok(), penerimaDisarankan(), Petugas
 
 ## Knowledge Gaps
-- **13 isolated node(s):** `SITE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL`, `../../tsconfig.base.json`, `NODE_PATH` (+8 more)
+- **13 isolated node(s):** `PGTZ`, `SITE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL`, `../../tsconfig.base.json` (+8 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1584 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -971,16 +971,16 @@ Nodes (5): Aturan, ATURAN, cocok(), penerimaDisarankan(), Petugas
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `next` connect `next` to `tagihan/[id]/page.tsx`, `mv/actions.ts`, `layanan/[slug]/page.tsx`, `kendala/page.tsx`, `(publik)/[slug]/page.tsx`, `pusat.ts`, `keuangan/page.tsx`, `pegawai/page.tsx`, `hapus-resi/page.tsx`, `CatatanDepoKartu.tsx`, `konten/actions.ts`, `manifest/[id]/page.tsx`, `Icon`, `lamaran/page.tsx`, `calon-mitra/page.tsx`, `InvoiceDocument.tsx`, `app/masuk/page.tsx`, `Pemindai.tsx`, `Icon`, `resi/[id]/page.tsx`, `akun/page.tsx`, `publicRpc.ts`, `LabelStudio.tsx`, `penawaran/page.tsx`, `(publik)/layout.tsx`, `app/actions.ts`, `FollowupCard.tsx`, `brand.ts`, `lacakGuard.ts`, `app/app/layout.tsx`, `app/baru/page.tsx`, `vendor/page.tsx`, `(publik)/page.tsx`, `DriverTugas.tsx`, `web/package.json`, `offline/page.tsx`, `TabBar.tsx`, `AbsenForm.tsx`, `HubDashboard.tsx`, `tinjau/page.tsx`, `StaffShell.tsx`, `rekrutmen/page.tsx`, `components/StatRow.tsx`, `src/app/layout.tsx`, `karir/[slug]/page.tsx`, `lib/seo.ts`, `manifest/jadwal/page.tsx`, `staffRpc`, `cod/actions.ts`, `ringkasan/page.tsx`, `StaffHome.tsx`, `harga-publik/actions.ts`, `handlers.ts`, `kehadiran/[id]/page.tsx`, `belum-ditagih/page.tsx`, `PanduanAwal.tsx`, `panduan-lanjutan.tsx`, `gudang/page.tsx`, `waLink`, `[resi]/page.tsx`, `kehadiran/page.tsx`, `portal/[token]/page.tsx`, `RevisiPanel.tsx`, `input-absen/page.tsx`, `admin-actions.ts`, `arus/page.tsx`, `timbang/actions.ts`, `ekspedisi/page.tsx`, `KlaimKartu.tsx`, `Beranda`, `stok/page.tsx`, `bayar-tujuan/actions.ts`, `kas/page.tsx`?**
-  _High betweenness centrality (0.096) - this node is a cross-community bridge._
+  _High betweenness centrality (0.117) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `requireRole()` (e.g. with `Ruang lingkup analisis` and `Dokumen proyek (baca sebelum mengubah)`) actually correct?**
   _`requireRole()` has 9 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `SITE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL` to the rest of the system?**
+- **What connects `PGTZ`, `SITE_URL`, `SUPABASE_PUBLISHABLE_KEY` to the rest of the system?**
   _13 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `pusat.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.07096774193548387 - nodes in this community are weakly interconnected._
 - **Why does `staffRpc()` connect `staffRpc` to `tagihan/[id]/page.tsx`, `mv/actions.ts`, `kendala/page.tsx`, `keuangan/page.tsx`, `pegawai/page.tsx`, `hapus-resi/page.tsx`, `next`, `CatatanDepoKartu.tsx`, `konten/actions.ts`, `Icon`, `lamaran/page.tsx`, `calon-mitra/page.tsx`, `manifest/[id]/page.tsx`, `app/masuk/page.tsx`, `Icon`, `resi/[id]/page.tsx`, `akun/page.tsx`, `LabelStudio.tsx`, `app/actions.ts`, `brand.ts`, `app/app/layout.tsx`, `app/baru/page.tsx`, `vendor/page.tsx`, `DriverTugas.tsx`, `tinjau/page.tsx`, `rekrutmen/page.tsx`, `components/StatRow.tsx`, `kehadiran/route.ts`, `manifest/jadwal/page.tsx`, `ringkasan/page.tsx`, `cod/actions.ts`, `harga-publik/actions.ts`, `resi.ts`, `kehadiran/[id]/page.tsx`, `belum-ditagih/page.tsx`, `gudang/page.tsx`, `kehadiran/page.tsx`, `RevisiPanel.tsx`, `input-absen/page.tsx`, `admin-actions.ts`, `arus/page.tsx`, `timbang/actions.ts`, `KlaimKartu.tsx`, `Beranda`, `stok/page.tsx`, `bayar-tujuan/actions.ts`, `kas/page.tsx`?**
-  _High betweenness centrality (0.057) - this node is a cross-community bridge._
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
 - **Should `(publik)/[slug]/page.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.09210526315789473 - nodes in this community are weakly interconnected._
 - **Why does `Icon()` connect `Icon` to `tagihan/[id]/page.tsx`, `arus/page.tsx`, `layanan/[slug]/page.tsx`, `(publik)/[slug]/page.tsx`, `keuangan/page.tsx`, `pegawai/page.tsx`, `konten/actions.ts`, `next`, `Pemindai.tsx`, `Icon`, `InvoiceDocument.tsx`, `(publik)/layout.tsx`, `app/masuk/page.tsx`, `akun/page.tsx`, `publicRpc.ts`, `LabelStudio.tsx`, `penawaran/page.tsx`, `brand.ts`, `app/app/layout.tsx`, `FormModal.tsx`, `app/baru/page.tsx`, `vendor/page.tsx`, `(publik)/page.tsx`, `DriverTugas.tsx`, `TabBar.tsx`, `AbsenForm.tsx`, `HubDashboard.tsx`, `tinjau/page.tsx`, `StaffShell.tsx`, `components/StatRow.tsx`, `lib/seo.ts`, `ringkasan/page.tsx`, `staffRpc`, `Calculator.tsx`, `StaffHome.tsx`, `(publik)/klaim/page.tsx`, `queue.ts`, `belum-ditagih/page.tsx`, `PanduanAwal.tsx`, `gudang/page.tsx`, `waLink`, `[resi]/page.tsx`, `kehadiran/page.tsx`, `portal/[token]/page.tsx`, `input-absen/page.tsx`, `admin-actions.ts`, `arus/page.tsx`, `ekspedisi/page.tsx`, `Beranda`, `stok/page.tsx`?**
-  _High betweenness centrality (0.054) - this node is a cross-community bridge._
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._

@@ -22,5 +22,5 @@ export async function tugaskanDriver(fd: FormData) {
   const r = await staffRpc<{ driverNama: string | null; kode: string }>("ops_tugaskan_driver", { p_manifest: id, p_driver: /^[0-9a-f-]{36}$/i.test(drv) ? drv : null });
   revalidatePath("/app/operasi");
   if (r.error || !r.data) redirect("/app/operasi?e=" + encodeURIComponent(r.error ?? "Gagal menugaskan driver."));
-  redirect("/app/operasi?ok=" + encodeURIComponent(r.data.driverNama ? `Manifest ${r.data.kode} ditugaskan ke ${r.data.driverNama}.` : `Penugasan manifest ${r.data.kode} dicabut.`));
+  redirect("/app/operasi?ok=" + encodeURIComponent(r.data.driverNama ? `Manifest ${r.data.kode} ditugaskan ke ${r.data.driverNama} dan otomatis diteruskan ke PIC (bila PIC jalurnya sudah ada).` : `Penugasan manifest ${r.data.kode} dicabut.`));
 }
