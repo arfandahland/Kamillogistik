@@ -672,9 +672,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/OwnerDashboard.tsx": {
-    "mtime": 1795306834.0236137,
-    "seen": 1795307707.7704,
-    "ast_hash": "bff67030dc39d9bb08dfb83fa4469e44",
+    "mtime": 1797080556.3572412,
+    "seen": 1797080571.038716,
+    "ast_hash": "2beadea7dffc8c41b6f72b17c48bfb11",
     "semantic_hash": ""
   },
   "apps/web/src/components/PelangganField.tsx": {
@@ -1824,9 +1824,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/laporan/page.tsx": {
-    "mtime": 1797030482.3204243,
-    "seen": 1797030510.8142476,
-    "ast_hash": "ec4b88a8e1726ba94e71f27862c3a90a",
+    "mtime": 1797080563.4659262,
+    "seen": 1797080571.0383635,
+    "ast_hash": "93b2f63d9be7134571575ee130eff7c5",
     "semantic_hash": ""
   },
   "apps/web/src/components/AngkaHitung.tsx": {
@@ -11265,6 +11265,12 @@
     "mtime": 1797065179.3062105,
     "seen": 1797079908.0968108,
     "ast_hash": "262e15f792b971a7bb0bb632234a2a5a",
+    "semantic_hash": ""
+  },
+  "db/migrations/147_finance_cabang_beranda_daftar_resi.sql": {
+    "mtime": 1797079700.4361954,
+    "seen": 1797080571.0392473,
+    "ast_hash": "ae45872b1c681dc012d167c481db45c5",
     "semantic_hash": ""
   },
   "package-lock.json": {
