@@ -6,6 +6,8 @@ DO $$ BEGIN
   ASSERT (SELECT pg_get_functiondef('public.manifest_cost_add(uuid,text,bigint,text,text)'::regprocedure)) !~ 'SUPER_ADMIN', 'biaya manifest tidak untuk Super Admin';
   ASSERT (SELECT pg_get_functiondef('public.manifest_cost_add(uuid,text,bigint,text,text)'::regprocedure)) ~ 'FINANCE', 'biaya manifest untuk Finance dan MV';
   ASSERT (SELECT pg_get_functiondef('public.mv_sj_serah(uuid,text)'::regprocedure)) ~ 'MV', 'mv_sj_serah ada';
+  ASSERT (SELECT pg_get_functiondef('public._sj_dari_alokasi()'::regprocedure)) ~ 'SELESAI', 'SJ balik otomatis saat selesai';
+  ASSERT (SELECT pg_get_functiondef('public.driver_tugas()'::regprocedure)) ~ 'vendor_id IS NOT NULL', 'resi mitra lepas dari tugas driver';
 END $$;
 SELECT t.as_user('00000000-0000-0000-0000-00000000000c');   -- kepala gudang: tidak boleh serah SJ
 SELECT t.fails($$select public.mv_sj_serah(gen_random_uuid(), 'Budi')$$, 'izin');

@@ -185,7 +185,7 @@ SELECT t.as_user(current_setting('t.mvj')::uuid);
 SELECT t.fails($$select public.mv_doc_add(current_setting('t.ra')::uuid, 'SERAH_BARANG', 'KAMERA', 'data:image/png;base64,AAAA', now())$$, 'JPEG');
 SELECT t.fails($$select public.mv_doc_add(current_setting('t.ra')::uuid, 'SERAH_BARANG', 'KAMERA', 'data:image/jpeg;base64,' || encode(convert_to(random()::text, 'UTF8'), 'base64'), now() - interval '30 minutes')$$, 'lebih dari 10 menit');
 SELECT t.fails($$select public.mv_doc_add(current_setting('t.ra')::uuid, 'SERAH_BARANG', 'KAMERA', 'data:image/jpeg;base64,' || encode(convert_to(random()::text, 'UTF8'), 'base64'), now() + interval '1 hour')$$, 'tanggal dan jam');
-SELECT t.fails($$select public.mv_doc_add(current_setting('t.ra')::uuid, 'SERAH_BARANG', 'UNGGAH', 'data:image/jpeg;base64,' || encode(convert_to(random()::text, 'UTF8'), 'base64'), NULL, NULL, NULL, 'dari galeri')$$, 'wajib diambil langsung');
+SELECT t.fails($$select public.mv_doc_add(current_setting('t.ra')::uuid, 'KONDISI_TIBA', 'UNGGAH', 'data:image/jpeg;base64,' || encode(convert_to(random()::text, 'UTF8'), 'base64'), NULL, NULL, NULL, 'dari galeri')$$, 'wajib diambil langsung');
 SELECT t.fails($$select public.mv_doc_add(current_setting('t.ra')::uuid, 'SJ_BALIK', 'UNGGAH', 'data:image/jpeg;base64,' || encode(convert_to(random()::text, 'UTF8'), 'base64'))$$, 'alasan unggah');
 DO $$ DECLARE d jsonb; ph text := 'data:image/jpeg;base64,' || encode(convert_to(random()::text, 'UTF8'), 'base64'); BEGIN
   PERFORM public.mv_doc_add(current_setting('t.ra')::uuid, 'SERAH_BARANG', 'KAMERA', ph, now(), -6.2, 106.8);
