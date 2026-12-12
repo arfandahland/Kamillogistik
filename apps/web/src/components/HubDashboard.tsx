@@ -36,7 +36,7 @@ export default function HubDashboard({ d, pesanOwner, kendala = 0, transit = 0 }
     <section className="hub stack" aria-label="Dashboard manajer gudang">
       <h1 className="sr-only">Dashboard {d.cabang}</h1>
       <StatRow items={[
-        { ikon: "scale", n: belum, label: "Paket belum diproses", sub: "Menunggu ditimbang", href: "/app/timbang", warm: belum > 0 },
+        { ikon: "scale", n: belum, label: "Menunggu diproses", sub: "Terima, ukur, QC, tempatkan", href: "/app/pindai", warm: belum > 0 },
         { ikon: "check", n: siapKirim, label: "Stok siap kirim", sub: "Sudah ditimbang dan ditempatkan", href: "/app/gudang" },
         { ikon: "flip", n: transit, label: "Transit / sortir tujuan akhir", sub: "Teruskan ke gudang tujuan", href: "/app/sortir" },
         { ikon: "down", n: d.hari.diterima, label: "Barang masuk hari ini", href: "/app/arus?a=MASUK" },
