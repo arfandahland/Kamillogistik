@@ -72,10 +72,16 @@ DO $$ DECLARE k text := repeat('a', 40); r int; i int; BEGIN
   r := public.login_guard_fail(k); ASSERT r = 900, 'terkunci pada gagal ke-5: ' || r;
   ASSERT public.login_guard_check(k) BETWEEN 890 AND 900, 'sisa kunci terbaca';
   ASSERT public.login_guard_check(repeat('b', 40)) = 0, 'kunci lain tidak ikut terkunci';
-  PERFORM public.login_guard_ok(k);
-  ASSERT public.login_guard_check(k) = 0, 'berhasil masuk menghapus catatan';
   ASSERT public.login_guard_fail('pendek') = 0 AND public.login_guard_fail(NULL) = 0, 'kunci tidak valid diabaikan';
 END $$;
+-- login_guard_ok hanya untuk pengguna yang sudah masuk (dipanggil setelah sandi benar)
+SELECT t.fails($$select public.login_guard_ok(repeat('a', 40))$$, 'permission denied');
+SELECT t.as_user('00000000-0000-0000-0000-000000000002');
+DO $$ BEGIN
+  PERFORM public.login_guard_ok(repeat('a', 40));
+  ASSERT public.login_guard_check(repeat('a', 40)) = 0, 'berhasil masuk menghapus catatan';
+END $$;
+SELECT t.as_anon();
 -- Tabel penjaga tidak boleh dibaca anon
 SELECT t.fails($$select * from public.login_attempts$$, 'permission denied');
 RESET ROLE;
