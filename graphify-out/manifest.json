@@ -564,9 +564,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/Icon.tsx": {
-    "mtime": 1795698813.7367918,
-    "seen": 1795698916.8559632,
-    "ast_hash": "3cf62910b6707681d35a84859d985310",
+    "mtime": 1797125883.3878503,
+    "seen": 1797125908.6424901,
+    "ast_hash": "076e709cd065808c60c599046f949ed7",
     "semantic_hash": ""
   },
   "apps/web/src/components/Ilustrasi.tsx": {
@@ -738,9 +738,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/Sidebar.tsx": {
-    "mtime": 1795430002.4770958,
-    "seen": 1795430740.338426,
-    "ast_hash": "6dc0eda589ef86ba066011bfdea04c2a",
+    "mtime": 1797125869.4487827,
+    "seen": 1797125908.6426504,
+    "ast_hash": "06a3d22671d0b992ae7161de4a6d52c9",
     "semantic_hash": ""
   },
   "apps/web/src/components/StaffHeader.tsx": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/StaffShell.tsx": {
-    "mtime": 1797090569.0181706,
-    "seen": 1797090587.0665429,
-    "ast_hash": "d920a318811326f994822160e6033041",
+    "mtime": 1797125883.388332,
+    "seen": 1797125908.6426606,
+    "ast_hash": "f32fd14a1265a691a1e3a5370a80cf94",
     "semantic_hash": ""
   },
   "apps/web/src/components/SubmitButton.tsx": {
@@ -1542,9 +1542,9 @@
     "semantic_hash": ""
   },
   "db/test/security.sql": {
-    "mtime": 1797088198.8984709,
-    "seen": 1797088528.0368419,
-    "ast_hash": "",
+    "mtime": 1797123267.4463685,
+    "seen": 1797125908.6433823,
+    "ast_hash": "8f52f5058e821187bdd51378f635beee",
     "semantic_hash": ""
   },
   "db/test/staff_flow.sql": {
@@ -9864,9 +9864,9 @@
     "semantic_hash": ""
   },
   "docs/KEPUTUSAN-DAN-UTANG.md": {
-    "mtime": 1797091680.0997539,
-    "seen": 1797091684.9239867,
-    "ast_hash": "0a86a06c5ecb21f99cd9328a9b05aff9",
+    "mtime": 1797125901.646988,
+    "seen": 1797125908.6437128,
+    "ast_hash": "72636b44811293e888fb00c87af1bd9c",
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
@@ -11070,9 +11070,9 @@
     "semantic_hash": ""
   },
   "db/test/manifest_otomatis.sql": {
-    "mtime": 1797054183.650606,
-    "seen": 1797058612.79471,
-    "ast_hash": "",
+    "mtime": 1797123323.53297,
+    "seen": 1797125908.643314,
+    "ast_hash": "46aa89d9131ec7a976389471659dc15d",
     "semantic_hash": ""
   },
   "db/migrations/127_kepala_ops_ambil_alih_dispatcher.sql": {
@@ -11361,6 +11361,30 @@
     "mtime": 1797091628.2392898,
     "seen": 1797123805.0366728,
     "ast_hash": "8f913f2cf9e25baf22a07af338af1411",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/PaletPerintah.tsx": {
+    "mtime": 1797125869.390228,
+    "seen": 1797125908.6425893,
+    "ast_hash": "5547c2cdaa273a634159c45198061991",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/TombolPalet.tsx": {
+    "mtime": 1797125869.4548342,
+    "seen": 1797125908.6426885,
+    "ast_hash": "a4d412e014e1310e9d00ff1b0d8f385b",
+    "semantic_hash": ""
+  },
+  "db/migrations/157_temuan_simulasi_qc_handover_login.sql": {
+    "mtime": 1797123211.3392422,
+    "seen": 1797125908.6432014,
+    "ast_hash": "9a008476051951ce7428564f54264610",
+    "semantic_hash": ""
+  },
+  "db/test/temuan_157.sql": {
+    "mtime": 1797123285.9876623,
+    "seen": 1797125908.6433935,
+    "ast_hash": "582a54412ee7080b286d680decb26fd0",
     "semantic_hash": ""
   },
   "package-lock.json": {
