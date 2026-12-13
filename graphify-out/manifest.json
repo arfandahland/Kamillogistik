@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1797091611.9773176,
-    "seen": 1797091684.9215715,
-    "ast_hash": "251603e20f1270e8d08ad089d7ff2bb2",
+    "mtime": 1797123323.5350485,
+    "seen": 1797123805.0369644,
+    "ast_hash": "7c94d24c416b7831906efd08f28b35c0",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1797091611.9797645,
-    "seen": 1797091684.9220717,
-    "ast_hash": "adba9cea5ba9d71bd01c6626f9ac1675",
+    "mtime": 1797123214.4413161,
+    "seen": 1797123805.0375438,
+    "ast_hash": "25b8021aba1869997abcc0551a794afd",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
@@ -1544,7 +1544,7 @@
   "db/test/security.sql": {
     "mtime": 1797088198.8984709,
     "seen": 1797088528.0368419,
-    "ast_hash": "c01f91eeeee7c10ec59922577cac1e11",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "db/test/staff_flow.sql": {
@@ -8964,9 +8964,9 @@
     "semantic_hash": ""
   },
   "db/test/mv.sql": {
-    "mtime": 1797054159.621619,
-    "seen": 1797058607.1607978,
-    "ast_hash": "",
+    "mtime": 1797091628.2167437,
+    "seen": 1797123805.0366132,
+    "ast_hash": "e1b29844d0d667b7babc6347b7f4f343",
     "semantic_hash": ""
   },
   "apps/web/src/components/PanduanAwal.tsx": {
@@ -11072,7 +11072,7 @@
   "db/test/manifest_otomatis.sql": {
     "mtime": 1797054183.650606,
     "seen": 1797058612.79471,
-    "ast_hash": "078cd40b417e6049606f4013590293ab",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "db/migrations/127_kepala_ops_ambil_alih_dispatcher.sql": {
@@ -11349,6 +11349,18 @@
     "mtime": 1797091138.406457,
     "seen": 1797091684.9203293,
     "ast_hash": "92a607b80f115fe26d318f04ae88ab66",
+    "semantic_hash": ""
+  },
+  "db/migrations/156_foto_serah_unggah_sj_selesai_driver_tanpa_mitra.sql": {
+    "mtime": 1797091611.9748394,
+    "seen": 1797123805.0356746,
+    "ast_hash": "537b3d81172bdeb86e59608976d1dc27",
+    "semantic_hash": ""
+  },
+  "db/test/pantau_mitra.sql": {
+    "mtime": 1797091628.2392898,
+    "seen": 1797123805.0366728,
+    "ast_hash": "8f913f2cf9e25baf22a07af338af1411",
     "semantic_hash": ""
   },
   "package-lock.json": {
