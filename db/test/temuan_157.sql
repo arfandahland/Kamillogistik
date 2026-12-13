@@ -31,3 +31,7 @@ DO $$ BEGIN
     RAISE EXCEPTION 'berat tagih tidak terisi oleh fungsi hitung'; END IF;
 END $$;
 SELECT 'berat_tagih OK';
+DO $$ BEGIN
+  IF pg_get_functiondef('public.manifest_depart'::regproc) NOT LIKE '%sailing_schedules ss WHERE ss.id = m.schedule_id%' THEN RAISE EXCEPTION 'manifest_depart tidak mengikuti jadwal kapal'; END IF;
+END $$;
+SELECT 'pengangkut OK';
