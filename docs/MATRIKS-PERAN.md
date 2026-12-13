@@ -65,6 +65,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/mitra` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/mv/alokasi` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
 | `/app/mv/kiriman` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✔ |  | memakai MV_TULIS |
+| `/app/mv/mitra` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
 | `/app/mv` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
 | `/app/mv/penjualan` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
 | `/app/mv/sj` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ |  |

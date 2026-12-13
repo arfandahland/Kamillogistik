@@ -51,11 +51,11 @@ DO $$ DECLARE r jsonb; BEGIN
   r := public.invoice_issue(current_setting('t.sid')::uuid, 'BORONGAN', 99, 900000);   -- diterbitkan ulang selagi belum dibayar
   ASSERT (r->>'total')::bigint = 900000, 'borongan: jumlah dianggap 1';
   r := public.invoice_issue(current_setting('t.sid')::uuid, 'KG', 20, 1000);
-  ASSERT (r->>'total')::bigint = 30000, 'berat tagih minimal 30 kg: 20 kg ditagih 30 kg';
-  r := public.invoice_issue(current_setting('t.sid')::uuid, 'KG', 31, 1000);
-  ASSERT (r->>'total')::bigint = 31000, 'tanpa pembulatan: 31 kg tetap 31 kg';
+  ASSERT (r->>'total')::bigint = 50000, 'berat tagih minimal 50 kg: 20 kg ditagih 50 kg';
+  r := public.invoice_issue(current_setting('t.sid')::uuid, 'KG', 55, 1000);
+  ASSERT (r->>'total')::bigint = 55000, 'tanpa pembulatan: 55 kg tetap 55 kg';
   r := public.invoice_issue(current_setting('t.sid')::uuid, 'KG', 80.5, 1000);
-  ASSERT (r->>'total')::bigint = 80500, 'di atas 30 kg mengikuti timbangan';
+  ASSERT (r->>'total')::bigint = 80500, 'di atas minimal mengikuti timbangan';
 END $$;
 RESET ROLE;
 DO $$ BEGIN
@@ -72,10 +72,16 @@ DO $$ DECLARE k text := repeat('a', 40); r int; i int; BEGIN
   r := public.login_guard_fail(k); ASSERT r = 900, 'terkunci pada gagal ke-5: ' || r;
   ASSERT public.login_guard_check(k) BETWEEN 890 AND 900, 'sisa kunci terbaca';
   ASSERT public.login_guard_check(repeat('b', 40)) = 0, 'kunci lain tidak ikut terkunci';
-  PERFORM public.login_guard_ok(k);
-  ASSERT public.login_guard_check(k) = 0, 'berhasil masuk menghapus catatan';
   ASSERT public.login_guard_fail('pendek') = 0 AND public.login_guard_fail(NULL) = 0, 'kunci tidak valid diabaikan';
 END $$;
+-- login_guard_ok hanya untuk pengguna yang sudah masuk (dipanggil setelah sandi benar)
+SELECT t.fails($$select public.login_guard_ok(repeat('a', 40))$$, 'permission denied');
+SELECT t.as_user('00000000-0000-0000-0000-000000000002');
+DO $$ BEGIN
+  PERFORM public.login_guard_ok(repeat('a', 40));
+  ASSERT public.login_guard_check(repeat('a', 40)) = 0, 'berhasil masuk menghapus catatan';
+END $$;
+SELECT t.as_anon();
 -- Tabel penjaga tidak boleh dibaca anon
 SELECT t.fails($$select * from public.login_attempts$$, 'permission denied');
 RESET ROLE;

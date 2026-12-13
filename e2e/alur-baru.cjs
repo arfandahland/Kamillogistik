@@ -35,8 +35,6 @@ async function login(b, email) {
   ok("kasir melihat catatan depo", (await kasir.content()).includes(kode));
   await kasir.getByRole("button", { name: /Ambil, saya yang buat resi/ }).first().click(); await kasir.waitForLoadState("networkidle"); await kasir.waitForTimeout(800);
   ok("kasir mengambil catatan", /Diambil Kasir/.test(await kasir.content()));
-  // Dispatcher menugaskan kurir; kurir melapor
-  const disp = await login(b, "disp@uji.id");
   const pub = await b.newContext(); const pp = await pub.newPage();
   await pp.goto(BASE + "/jemput", { waitUntil: "networkidle" });
   // buat pesanan lewat kasir (form catat) supaya tidak bergantung pada formulir publik
@@ -44,11 +42,6 @@ async function login(b, email) {
   if (!(await kasir.locator("#j-nama").isVisible())) await kasir.locator("details.admnew summary").click();
   await kasir.fill("#j-nama", "Rina Uji"); await kasir.fill("#j-hp", "081299990001"); await kasir.fill("#j-kota", "Jakarta"); await kasir.fill("#j-tujuan", "Makassar"); await kasir.fill("#j-alamat", "Jl. Uji No 1"); await kasir.fill("#j-barang", "Kardus uji jemput");
   await kasir.getByRole("button", { name: /Simpan pesanan/ }).click(); await kasir.waitForLoadState("networkidle");
-  await disp.goto(BASE + "/app/jemput", { waitUntil: "networkidle" });
-  ok("dispatcher melihat pesanan belum ditugaskan", /Belum ditugaskan/.test(await disp.content()));
-  const sel = disp.locator("select[id^='k-']").first();
-  await sel.selectOption({ index: 1 }); await disp.getByRole("button", { name: "Tugaskan kurir" }).first().click(); await disp.waitForLoadState("networkidle"); await disp.waitForTimeout(800);
-  ok("dispatcher menugaskan kurir", /Kurir: /.test(await disp.content()));
   const kurir = await login(b, "kurir@uji.id");
   await kurir.goto(BASE + "/app/tugas", { waitUntil: "networkidle" });
   const ada = /Kardus uji jemput/.test(await kurir.content());

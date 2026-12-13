@@ -9,14 +9,27 @@ type Baris = { resi: string; barang: string; status: string; cara: "PICKUP" | "D
 type Ekspor = { manifest: { code: string; status: string; mode: "LAUT" | "DARAT" | "UDARA"; asal: string; tujuan: string; kontainer: string | null; segel: string | null; pengangkut: string | null; voyage: string | null; pelabuhanMuat: string | null; pelabuhanBongkar: string | null; berangkat: string | null; eta: string | null; dipegang: string | null; catatan: string | null }; baris: Baris[] };
 
 /** Unduh isi manifest lengkap (CSV, bisa dibuka di Excel): ringkasan muatan lalu satu baris per barang. Tanpa data uang. */
-export async function GET(_: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) return new Response("Tidak ditemukan", { status: 404 });
   const r = await staffRpc<Ekspor>("manifest_export", { p_id: id });
   if (r.error || !r.data) return new Response("Tidak diizinkan", { status: 403 });
   const { manifest: m, baris } = r.data;
+  const pelayaran = new URL(req.url).searchParams.get("jenis") === "pelayaran";
   const alat = m.mode === "UDARA" ? "Penerbangan" : m.mode === "DARAT" ? "Truk" : "Kapal";
   const totalKg = baris.reduce((a, b) => a + Number(b.beratKg ?? 0), 0), totalM3 = baris.reduce((a, b) => a + Number(b.volumeM3 ?? 0), 0);
+  if (pelayaran) {
+    // Salinan untuk pelayaran: hanya volume (m3). Tanpa berat, tanpa data pengirim/penerima.
+    const hdr: string[][] = [
+      ["MANIFEST VOLUME MUATAN KAMIL LOGISTIK EXPRESS"], ["Kode manifest", m.code], ["Asal", m.asal], ["Tujuan", m.tujuan], ["Nomor kontainer", m.kontainer ?? ""],
+      ...(m.segel ? [["Nomor segel", m.segel]] : []), [alat, m.pengangkut ?? ""], ["Nomor voyage", m.voyage ?? ""], ["Pelabuhan muat", m.pelabuhanMuat ?? ""], ["Pelabuhan bongkar", m.pelabuhanBongkar ?? ""],
+      ["Berangkat", wkt(m.berangkat)], ["Perkiraan tiba", wkt(m.eta)], ["Jumlah barang", String(baris.length)], ["Total volume (m3)", String(Math.round(totalM3 * 10000) / 10000)], [],
+    ];
+    const kp = ["No", "Kode resi", "Kode barang", "Panjang (cm)", "Lebar (cm)", "Tinggi (cm)", "Volume (m3)"];
+    const ip = baris.map((b, i) => [i + 1, b.resi, b.barang, b.p ?? "", b.l ?? "", b.t ?? "", b.volumeM3 ?? ""]);
+    const csvp = "﻿" + [...hdr, kp, ...ip].map((b) => b.map(sel).join(",")).join("\r\n");
+    return new Response(csvp, { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="${m.code}-pelayaran.csv"`, "cache-control": "private, no-store", "x-content-type-options": "nosniff" } });
+  }
   const atas: string[][] = [
     ["MANIFEST MUATAN KAMIL LOGISTIK"], ["Kode manifest", m.code], ["Status", MANIFEST_STATUS_LABEL[m.status] ?? m.status], ["Jalur", MODA_LABEL[m.mode]], ["Asal", m.asal], ["Tujuan", m.tujuan],
     ["Nomor kontainer / AWB / plat", m.kontainer ?? ""], ["Nomor segel", m.segel ?? ""], [alat, m.pengangkut ?? ""], ["Nomor voyage", m.voyage ?? ""], ["Pelabuhan atau bandara muat", m.pelabuhanMuat ?? ""],

@@ -14,7 +14,6 @@ export const ROLE_LABEL: Record<string, string> = {
   HUB_MANAGER: "Kepala gudang",
   MITRA_POS: "Kasir mitra",
   DEPO: "PIC Depo (kontainer/curah)",
-  DISPATCHER: "Dispatcher",
   MARKETING: "Sales Marketing",
   DRIVER: "Driver",
   WAREHOUSE: "Petugas gudang (tanpa akun, tidak dipakai)",

@@ -19,7 +19,6 @@ const AKUN = {
   mv: ["mv@uji.id", "Test1234"],
   mv_master: ["mvmaster@uji.id", "Test1234"],
   konten: ["konten@uji.id", "Test1234"],
-  dispatcher: ["dispatcher@uji.id", "Test1234"],
   kepala_ops: ["ops@uji.id", "Test1234"],
   kepala_cabang: ["kepcab@uji.id", "Test1234"],
   finance_cabang: ["fincab@uji.id", "Test1234"],
@@ -82,7 +81,9 @@ async function ukur(page, hp) {
         }
         await p.evaluate(() => window.scrollTo(0, 0));
         const m = await ukur(p, vpn === "hp").catch(() => ({}));
-        hasil.push({ peran: nama, vp: vpn, halaman: h, url: new URL(p.url()).pathname, galat: [...galat], ...m, berkas });
+        const pesanGalat = await p.evaluate(() => [...document.querySelectorAll(".err,[role=alert]")].map((e) => (e.textContent || "").trim().slice(0, 100)).filter(Boolean)).catch(() => []);
+        if (pesanGalat.length) console.log(`  GALAT-TAMPIL ${nama} ${vpn} ${h}: ${pesanGalat.join(" | ")}`);
+        hasil.push({ peran: nama, vp: vpn, halaman: h, url: new URL(p.url()).pathname, galat: [...galat], pesanGalat, ...m, berkas });
       }
       await ctx.close();
     }

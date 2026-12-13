@@ -65,7 +65,7 @@ END $$;
 -- Finance Pusat menerbitkan invoice; pembayaran loket otomatis teralokasi
 SELECT t.as_user(current_setting('t.fp')::uuid);
 DO $$ DECLARE m jsonb; d jsonb; BEGIN
-  m := public.invoice_issue(current_setting('t.r1')::uuid, 'KG', 40, 2500);
+  m := public.invoice_issue(current_setting('t.r1')::uuid, 'KG', 50, 2000);
   ASSERT (m->>'total')::bigint = 100000, 'total invoice 100000: ' || m::text;
   d := public.invoice_detail((m->>'id')::uuid);
   ASSERT (d->>'outstanding')::bigint = 40000, 'pembayaran loket 60000 teralokasi, sisa 40000: ' || d::text;
@@ -172,7 +172,7 @@ DO $$ DECLARE q jsonb; m jsonb; l jsonb; r jsonb; BEGIN
   q := public.pks_antrean();
   ASSERT jsonb_array_length(q->'siap') = 2 AND jsonb_array_length(q->'menunggu') = 0, 'dua resi PKS siap terbit';
   m := public.invoice_issue(current_setting('t.pks1')::uuid, 'KG', 40, 3000);
-  ASSERT (m->>'total')::bigint = 120000, 'total invoice PKS: ' || m::text;
+  ASSERT (m->>'total')::bigint = 150000, 'total invoice PKS: ' || m::text;
   ASSERT (public.invoice_detail((m->>'id')::uuid)->>'dueDate')::date = (now() AT TIME ZONE 'Asia/Makassar')::date + 30, 'jatuh tempo invoice PKS mengikuti hitung mundur';
   ASSERT jsonb_array_length(public.pks_antrean()->'siap') = 1, 'sesudah terbit keluar dari antrean';
   l := public.staff_list_invoices('UNPAID');

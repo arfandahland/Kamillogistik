@@ -10,7 +10,7 @@ import ManifestPindai from "@/components/ManifestPindai";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import JagaAntreanBongkar from "@/components/JagaAntreanBongkar";
-import { terimaPic, setSjTujuan, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
+import { terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
 import Potong from "@/components/Potong";
 import BackLink from "@/components/BackLink";
 import ReconPanel, { type Recon } from "@/components/ReconPanel";
@@ -50,6 +50,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   const picAsal = role === "DEPO" && bn === m.origin.name, picTujuan = role === "DEPO" && bn === m.dest.name; // PIC kontainer/curah: terima, sortir, berlayar di asal; tiba dan bongkar di tujuan
   const picSaya = picAsal && m.status === "SEALED" ? ((await staffRpc<{ id: string; diterima: string | null }[]>("pic_manifest_saya")).data ?? []).find((x) => x.id === m.id) : undefined;
   const picSiap = !!picSaya?.diterima;
+  const sortir = picSiap ? (await staffRpc<{ disortir: number; total: number }>("pic_sortir_status", { p_id: m.id })).data : null;
   const cur = STEPS.indexOf(m.status);
   const modaIcon = m.mode === "UDARA" ? "plane" : m.mode === "DARAT" ? "truck" : "ship";
   type Risk = { berisiko: boolean; belumLunas: number; tanpaInvoice: number; tanpaBiaya: boolean };
@@ -94,24 +95,15 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             <dt>Dipegang</dt><dd>{m.iAmHolder ? "Anda" : m.holder ?? (m.status === "SEALED" ? "Menunggu gudang asal menyerahkan ke sopir" : "-")}{m.pendingTo ? ` (menunggu ${m.pendingTo} menerima)` : ""}</dd>
             {m.note && (<><dt>Catatan</dt><dd>{m.note}</dd></>)}
           </dl>
-          {kasirAsal && ["OPEN", "SEALED"].includes(m.status) && (
-            <details className="potong" style={{ marginBottom: 8 }}>
-              <summary><span className="p-buka">Surat jalan otomatis ke {m.sjTujuan === "CURAH" ? "PIC Curah" : "PIC Kontainer"}. Ubah</span><span className="p-tutup">Tutup</span></summary>
-              <form action={setSjTujuan} className="rbrow" style={{ alignItems: "end", marginTop: 8 }}>
-                <input type="hidden" name="id" value={m.id} />
-                <div className="rbf"><label className="f" htmlFor="sj-tujuan">Surat jalan diserahkan ke</label>
-                  <select id="sj-tujuan" name="tujuan" defaultValue={m.sjTujuan ?? "KONTAINER"}><option value="KONTAINER">PIC Kontainer</option><option value="CURAH">PIC Curah</option></select></div>
-                <SubmitButton className="btn ghost" steps={["Menyimpan…"]}>Simpan tujuan</SubmitButton>
-              </form>
-            </details>)}
-          <div className="resiact"><Link className="btn" href={`/app/manifest/${m.id}/cetak`}><Icon name="print" size={20} /> Cetak manifest</Link>{m.status !== "OPEN" && <Link className="btn ghost" href={`/app/manifest/${m.id}/surat-jalan`}><Icon name="file" size={20} /> Surat jalan pelabuhan</Link>}<a className="btn ghost" href={`/app/manifest/${m.id}/unduh`}><Icon name="file" size={20} /> Unduh isi manifest (CSV)</a><a className="btn wabtn" href={waLink(`Manifest ${m.code}\n${m.origin.city} → ${m.dest.city} (${MODA_LABEL[m.mode]})\nStatus: ${MANIFEST_STATUS_LABEL[m.status]}\n${m.totals.resi} resi, ${m.totals.items} barang, ${Number(m.totals.kg).toLocaleString("id-ID")} kg${m.container ? `\n${m.mode === "UDARA" ? "AWB" : m.mode === "DARAT" ? "Plat truk" : "Kontainer"}: ${m.container}` : ""}${m.carrier ? `\nPengangkut: ${m.carrier}` : ""}${m.seal ? `\nSegel: ${m.seal}` : ""}`).replace("https://wa.me/" + BRAND.whatsappNumber, "https://wa.me/")} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Kirim lewat WhatsApp</a></div>
+          {m.mode === "LAUT" && m.sjTujuan && <p className="hint" style={{ marginBottom: 8 }}>Jenis kapal: <strong>{m.sjTujuan === "CURAH" ? "Kapal curah" : "Kapal kontainer"}</strong>. Mengikuti pilihan saat resi dibuat; surat jalan otomatis ke {m.sjTujuan === "CURAH" ? "PIC Curah" : "PIC Kontainer"}.</p>}
+          <div className="resiact"><Link className="btn" href={`/app/manifest/${m.id}/cetak`}><Icon name="print" size={20} /> Cetak manifest Kamil (lengkap)</Link>{m.mode === "LAUT" && <Link className="btn ghost" href={`/app/manifest/${m.id}/cetak?jenis=pelayaran`}><Icon name="print" size={20} /> Cetak manifest pelayaran (volume)</Link>}{m.status !== "OPEN" && <Link className="btn ghost" href={`/app/manifest/${m.id}/surat-jalan`}><Icon name="file" size={20} /> Surat jalan pelabuhan</Link>}<a className="btn ghost" href={`/app/manifest/${m.id}/unduh`}><Icon name="file" size={20} /> Unduh manifest Kamil (CSV)</a>{m.mode === "LAUT" && <a className="btn ghost" href={`/app/manifest/${m.id}/unduh?jenis=pelayaran`}><Icon name="file" size={20} /> Unduh manifest pelayaran (CSV)</a>}<a className="btn wabtn" href={waLink(`Manifest ${m.code}\n${m.origin.city} → ${m.dest.city} (${MODA_LABEL[m.mode]})\nStatus: ${MANIFEST_STATUS_LABEL[m.status]}\n${m.totals.resi} resi, ${m.totals.items} barang, ${Number(m.totals.kg).toLocaleString("id-ID")} kg${m.container ? `\n${m.mode === "UDARA" ? "AWB" : m.mode === "DARAT" ? "Plat truk" : "Kontainer"}: ${m.container}` : ""}${m.carrier ? `\nPengangkut: ${m.carrier}` : ""}${m.seal ? `\nSegel: ${m.seal}` : ""}`).replace("https://wa.me/" + BRAND.whatsappNumber, "https://wa.me/")} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Kirim lewat WhatsApp</a></div>
         </div>
         </div>
         <div className="dkol">
         {m.pendingToMe && (
           <form action={terimaManifest} className="card banner"><input type="hidden" name="id" value={m.id} />
             <b>{m.holder} menyerahkan manifest ini kepada Anda ({m.totals.resi} resi, {m.totals.items} barang).</b>
-            <p className="muted" style={{ margin: "6px 0 10px" }}>Periksa muatannya dulu (segel utuh, jumlah sesuai), baru tekan terima. Setelah itu seluruh barang menjadi tanggung jawab Anda.</p>
+            <p className="muted" style={{ margin: "6px 0 10px" }}>Periksa muatannya dulu ({m.sjTujuan === "CURAH" ? "jumlah sesuai" : "segel utuh, jumlah sesuai"}), baru tekan terima. Setelah itu seluruh barang menjadi tanggung jawab Anda.</p>
             <SubmitButton steps={["Memeriksa serah terima…", "Memindahkan tanggung jawab semua barang…"]}>Ya, manifest sudah saya terima</SubmitButton>
           </form>
         )}
@@ -170,7 +162,9 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   {kasirAsal && (          <form action={segelManifest} className="card rbsek">
               <h2 className="cardh">Ikat dan serahkan ke Operasional</h2><input type="hidden" name="id" value={m.id} />
               <p className="hint">Setelah diikat, manifest <b>otomatis masuk daftar &quot;Siap berangkat&quot; Kepala Operasional</b> dan semua resi tercatat sudah dimuat. Resi tidak bisa ditambah atau dikeluarkan lagi (segel bisa dibuka bila salah).</p>
-              <div className="rbf"><label className="f" htmlFor="segel">Nomor segel (boleh kosong)</label><input id="segel" name="segel" autoComplete="off" placeholder="Kosong = otomatis" /></div>
+              {m.sjTujuan === "CURAH"
+                ? <p className="hint">Kapal curah tidak memakai segel, jadi tidak ada nomor segel yang perlu diisi.</p>
+                : <div className="rbf"><label className="f" htmlFor="segel">Nomor segel (boleh kosong)</label><input id="segel" name="segel" autoComplete="off" placeholder="Kosong = otomatis" /></div>}
               <SubmitButton steps={["Memeriksa muatan…", "Mengikat manifest…", "Meneruskan ke Kepala Operasional…"]} >Ikat dan serahkan ke Operasional ({m.totals.resi} resi)</SubmitButton>
             </form>)}
           </>
@@ -193,6 +187,24 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             <p className="muted" style={{ margin: "6px 0 10px" }}>Terima dari Driver, lalu sortir barang sesuai surat jalan {m.sjTujuan === "CURAH" ? "kapal curah" : "kapal kontainer"}. Setelah itu tekan Berlayar.</p>
             <SubmitButton steps={["Mencatat penerimaan…"]}>Ya, manifest sudah saya terima</SubmitButton>
           </form>
+        )}
+
+        {picSiap && sortir && (
+          <section className="card rbsek">
+            <h2 className="cardh">Sortir sesuai surat jalan</h2>
+            <p className="muted" style={{ margin: "0 0 8px" }}>Tersortir <b>{sortir.disortir}</b> dari <b>{sortir.total}</b> barang. Pindai resi atau barcode barang; yang tidak ada di manifest ini akan ditolak.</p>
+            <form action={sortirPic} className="row" style={{ gap: 8 }}>
+              <input type="hidden" name="id" value={m.id} />
+              <label className="f" htmlFor="sortir-kode" style={{ display: "none" }}>Kode resi atau barcode</label>
+              <input id="sortir-kode" name="kode" placeholder="Kode resi atau barcode barang" autoComplete="off" autoCapitalize="characters" style={{ flex: 1, minWidth: 0 }} />
+              <SubmitButton steps={["Memeriksa…"]}>Catat</SubmitButton>
+            </form>
+            {sortir.disortir < sortir.total && (
+              <form action={sortirPicSemua} style={{ marginTop: 8 }}><input type="hidden" name="id" value={m.id} />
+                <SubmitButton className="btn ghost" steps={["Mencatat…"]}>Semua sesuai, sudah saya periksa</SubmitButton>
+              </form>
+            )}
+          </section>
         )}
 
         {m.status === "SEALED" && !m.pendingTo && (atOrigin || mvRole || picSiap) && (

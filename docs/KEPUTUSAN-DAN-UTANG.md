@@ -88,7 +88,7 @@ Hasil Stitch (`_stitch_export/`) hanya acuan tata letak dan komponen yang lebih 
 
 ## Fondasi Kamil Logistik Core (branch feat/kamil-logistik-core)
 - Keputusan pemilik: dibangun sebagai TAMBAHAN di atas sistem yang berjalan (bukan skema baru). Tabel dan peran yang ada dipertahankan (`branches_partners`, `users`/`employee_profiles`, `shipments`, `manifests`, peran MITRA_POS dst.).
-- Migrasi 116 (`warehouses`, `shipments.warehouse_id`, `shipments.placement_status`; seed Jakarta 1 gudang, Makassar Gudang 1 dan 2). BELUM dipasang ke produksi; pasang sebelum kode yang memakainya.
+- Migrasi 116 (`warehouses`, `shipments.warehouse_id`, `shipments.placement_status`; seed Jakarta 1 gudang, Makassar Gudang 1 dan 2). Sudah terpasang di produksi (dicek 12 Des 2026).
 - Utilitas siap pakai tanpa logika bisnis: antrean offline IndexedDB (`lib/offline/queue.ts`, `kompres.ts`, foto maks 400 KB), kerangka PDF (`lib/pdf/dokumen.ts`: invoice corporate, berita acara tertinggal, surat jalan cadangan), hook realtime (`hooks/useRealtimeNotif.ts`).
 - Utang: tabel notifikasi dalam aplikasi belum ada (`notifications` = antrean WhatsApp); RPC penempatan, QC resi (sementara pakai `shipment_inspections`), serah terima mitra (`forwarding_handovers`), dan pemasangan antrean offline ke halaman driver/PIC belum dikerjakan.
 
@@ -97,13 +97,13 @@ Tidak ada peran PIC Pelabuhan tersendiri. PIC Pelabuhan adalah Admin Depo (peran
 
 ## Keputusan audit 11 poin (arahan pemilik, 9 Des 2026)
 - Berat barang tidak ada di form resi. Petugas gudang menyampaikan hasil timbang ke Kasir cabang pengirim, lalu Kasir melengkapi berat dan volume (migrasi 119: Kasir boleh `measure_*`). Depo memakai berat volume.
-- Staf Gudang dihentikan (migrasi 122, BELUM dipasang ke produksi): staf gudang cukup melapor ke Kepala gudang (HUB_MANAGER); Kepala gudang yang mengisi berat dan volume rinci, dan datanya otomatis terlihat Kasir cabang pengirim (Kasir juga tetap bisa menimbang). Migrasi 122 hanya menonaktifkan akun WAREHOUSE lama (status INACTIVE + banned); tidak ada akun dihapus dan peran tidak diubah. Kode, menu, dan layar Staf Gudang sudah dihapus dari web dan core; fixture e2e gudang@uji.id dan gudang.mks@uji.id kini Kepala gudang. UTANG kecil: nilai WAREHOUSE masih ada di CHECK dan fungsi DB lama (tak terpakai, aman).
+- Staf Gudang dihentikan (migrasi 122, sudah terpasang di produksi): staf gudang cukup melapor ke Kepala gudang (HUB_MANAGER); Kepala gudang yang mengisi berat dan volume rinci, dan datanya otomatis terlihat Kasir cabang pengirim (Kasir juga tetap bisa menimbang). Migrasi 122 hanya menonaktifkan akun WAREHOUSE lama (status INACTIVE + banned); tidak ada akun dihapus dan peran tidak diubah. Kode, menu, dan layar Staf Gudang sudah dihapus dari web dan core; fixture e2e gudang@uji.id dan gudang.mks@uji.id kini Kepala gudang. UTANG kecil: nilai WAREHOUSE masih ada di CHECK dan fungsi DB lama (tak terpakai, aman).
 - Flag Wajib TTD Disclaimer di POD bila asuransi ditolak atau packing kayu ditolak. Peringatan prioritas (bypass PIC, barang tertinggal) tampil sebagai banner untuk Kasir dan Kepala gudang.
 - Auto-ETA 5 sampai 10 hari saat manifest berangkat tanpa ETA. Barang tertinggal saat bongkar ditandai, diberi peringatan ke cabang asal, dan dijadwal ulang oleh Kasir.
 - Terusan: armada sendiri atau mitra ekspedisi (nama, resi mitra, foto serah terima wajib).
 - Migrasi 120: cabang dengan satu gudang aktif menempatkan resi otomatis saat tiba; cabang dua gudang menunggu pilihan Kepala gudang.
 - Surat jalan digital (QR besar, tujuan PIC Curah atau Kontainer) tampil di HP pada halaman surat jalan.
-- Migrasi 117 sampai 121 BELUM dipasang ke produksi (menunggu persetujuan pemilik).
+- Migrasi 117 sampai 121 sudah terpasang di produksi (dicek 12 Des 2026).
 - Antrean offline ada untuk pindai bongkar (`/api/bongkar`, idempoten) dan catatan bypass PIC (`/api/depo-intake`; bila respons hilang di jaringan, catatan bisa ganda dan dibatalkan Kasir); peringatan tempo habis SUDAH ADA (migrasi 121, banner Finance/Pemilik).
 
 ## Alur resi serba otomatis (arahan pemilik, 10 Des 2026; migrasi 126)
@@ -173,7 +173,7 @@ Arahan pemilik: tugas satu peran tidak boleh muncul di peran lain (tanpa kerja g
 - **Kasir**: resi, manifest (isi/segel), kas. Dispatcher tidak dipakai.
 - Utang: `e2e/skenario.cjs` belum disesuaikan (tidak ada di run.sh); fungsi armada di DB masih menerima HUB_MANAGER (halaman sudah menutup).
 
-## QC sebelum manifest, kembali ke stok, Armada (12 Des 2026, mig 143; BELUM dipasang di produksi)
+## QC sebelum manifest, kembali ke stok, Armada (12 Des 2026, mig 143; terpasang di produksi 12 Des 2026)
 - Resi hanya bisa masuk manifest bila `origin_qc_status = 'LOLOS'` (atau resi leg kedua/terusan). Resi kendaraan, alat berat, dan terusan otomatis LOLOS lewat trigger `_qc_otomatis_jalur_khusus`. Berlaku di `manifest_add`, `manifest_candidates`, `manifest_siap_muat`, `manifest_otomatis`.
 - Kendala RUSAK yang diselesaikan dengan LANJUT oleh Kepala Gudang mengembalikan QC jadi LOLOS, sehingga barang kembali ke stok siap kirim.
 - Resi lama yang ditimbang lewat jalur lama dan belum masuk manifest perlu diproses Kepala Gudang (QC) sebelum Kasir memanifestkannya.
@@ -183,3 +183,28 @@ Arahan pemilik: tugas satu peran tidak boleh muncul di peran lain (tanpa kerja g
 ## Poles tampilan semua peran (12 Des 2026)
 - Audit tangkapan layar desktop 1440 dan HP 390 untuk Kasir, Finance, HRD, Kepala Gudang, Depo, Kurir, Sopir, CS, MV, Kepala Ops, Kepala Cabang, Super Admin (`e2e/audit-tampilan.cjs`, `WAIT` mengatur jeda sebelum foto; akun uji harus ada di database uji).
 - Perbaikan di akhir `globals.css` (bagian UI1): satu kartu pada form resi, pemilih (dropdown) 48px rata kiri, chip dan segmen terpilih berteks putih, tombol aksi turun baris rapi, kartu angka lima baris satu di komputer, rentang tanggal dua kolom, halaman Tugas Kepala Ops dua kolom, menu samping memudar di ujung bawah, label peran di header tanpa tanda kurung.
+
+
+## Alur manifest, PIC, Dispatcher dihapus (12 Des 2026, mig 143 sampai 149; semua terpasang di produksi)
+- 144: Kepala Operasional boleh membuka detail resi dari manifest dan stok. 145: segel manifest opsional (otomatis `AUTO-<kode>`), manifest yang diikat Kasir langsung jadi stok siap berangkat Kepala Operasional. 146: Kepala Operasional menugaskan Driver, manifest otomatis diserahkan ke PIC asal (jenis depo sesuai surat jalan), PIC menerima, Berlayar, lalu PIC tujuan tiba dan membongkar, resi masuk gudang tujuan. 147: Admin Keuangan Cabang boleh membuka daftar resi di beranda.
+- 148: peran **Dispatcher dihapus** (6 akun yang belum pernah login ikut dihapus; nilai DISPATCHER dicabut dari CHECK). 149: **sortir PIC per resi**: PIC asal wajib memindai resi atau barcode tiap barang (atau tekan "Semua sesuai") sebelum Berlayar; barang di luar manifest ditolak. PIC tujuan wajib sejenis (Kontainer/Curah) dengan surat jalan.
+- Migrasi **143 (QC wajib sebelum manifest) terpasang di produksi 12 Des 2026** (atas persetujuan pemilik, aplikasi belum dipakai kerja nyata). 20 resi aktif yang belum punya QC asal tidak muncul di daftar muat Kasir sampai Kepala Gudang melakukan QC.
+- Vercel paket gratis membatasi 100 deploy per hari (`api-deployments-free-per-day`); kumpulkan perubahan dalam satu deploy.
+- Pemilik: Laporan lengkap kini punya pintasan Hari ini, Kemarin, Minggu ini, dan pembanding dengan periode sebelumnya yang sama panjang; beranda Pemilik punya pintasan Harian/Mingguan/Bulanan.
+- Mig 150 (terpasang): satu definisi "siap muat" lewat fungsi `resi_siap_muat(s)` (SORTED_INVOICED, belum dimanifestkan, QC LOLOS atau resi lanjutan); dipakai `menu_tertunda`. `gudang_stok`/`ops_stok` sengaja tetap menghitung seluruh stok gudang (bukan hanya siap muat).
+- Mig 151 (terpasang 12 Des 2026): (a) hanya Kasir yang mengatur manifest; Kepala Gudang tidak lagi boleh mengubah tujuan surat jalan (biaya manifest tetap boleh, itu bukan membuat manifest). (b) Berat tagih minimal 50 kg; 100 kg untuk tujuan pelosok. Zona pelosok ada di tabel `zona_berat_minimum` (awal: Papua*, Maluku*, NTT*; Pemilik/Super Admin bisa menambah lewat `zona_berat_simpan`, belum ada halamannya). Saat Kepala Gudang selesai menimbang semua barang resi, `shipments.berat_tagih_kg` dibulatkan ke minimal itu; `invoice_issue` ikut memakai minimal zona (sebelumnya 30 kg). (c) Kapal curah (`sj_tujuan = CURAH`) tidak memakai segel. (d) Dua dokumen manifest laut: "Kamil" (lengkap, cetak dan CSV) dan "pelayaran" (`?jenis=pelayaran`: hanya volume m3, tanpa berat dan data pengirim/penerima).
+
+## Jenis kapal dari resi (mig 152–153, Des 2026)
+- Mig 152: nama mitra dibetulkan (Manokwari, Boalemo, Parepare, Tolitoli, Baubau, Bolaang Mongondow Utara/Timur/Selatan); slug tetap.
+- Mig 153: Kasir memilih "Jenis kapal" (kontainer/curah) sekali saat membuat resi laut (`extra.jenisKapal`; kendaraan/alat berat default curah). Manifest, PIC (Kontainer/Curah) dan segel mengikuti otomatis. Satu manifest tidak boleh campur jenis (ditolak); `manifest_otomatis` memisah per jenis. Pemilihan manual surat jalan di halaman manifest dihapus.
+
+## Mitra vendor: HPP hanya MV, pantauan mitra (mig 154, Des 2026)
+- Biaya/HPP manifest (`manifest_cost_add/delete`, mig 155 mengoreksi 154): hanya Divisi MV cabang asal dan Finance (semua cabang) yang boleh mencatat dan menghapus; Super Admin, Kepala Gudang, Kasir tidak (Kepala Gudang dan Kasir hanya melihat). HPP per resi darat sudah MV saja; Finance hanya mencocokkan dan mengunci (`hpp_match`) dan membayar vendor.
+- Menu baru MV "Pantau mitra" (`/app/mv/mitra`): tahap Belum diserahkan, Di tangan vendor, Tiba (SJ belum kembali), SJ kembali, SJ terlambat. MV menyerahkan surat jalan ke vendor dengan nama penerima (`mv_sj_serah`, kolom `sj_serah_at/ke/oleh`), alokasi otomatis berstatus Berangkat; SJ balik dipantau lewat tabel `sj_returns` (khusus darat).
+- Belum: alur penugasan armada sendiri (Kepala Operasional/Driver) otomatis berhenti ketika MV memilih vendor mitra; saat ini pemisahan lewat alokasi MV saja.
+- Foto bukti serah terima barang diunggah Divisi MV dari kartu resi di Pantau mitra atau halaman Alokasi (mig 156: boleh dari galeri dengan alasan; hanya foto kondisi tiba yang wajib kamera). Saat alokasi ditandai Selesai, SJ balik muncul otomatis (semua moda yang memakai vendor mitra) dan tampil di detail resi MV.
+- Resi yang sudah dialokasikan ke vendor mitra lepas dari tugas driver sendiri (jemput, antar ke gudang, antar ke penerima). Driver tetap terikat cabangnya: hanya resi asal cabang sendiri. Asumsi: resi mitra tetap timbang dan QC di gudang sebelum diserahkan (belum ada jawaban pemilik).
+
+## Komputer: menu ciut dan palet perintah (13 Des 2026)
+Terinspirasi skill `kamil-logistik-architect` (hanya pola susunan; palet warna, daftar 16 peran, status, dan rumus berat dari skill itu TIDAK dipakai karena bentrok dengan Tema Malam Kamil dan aturan proyek). Ditambahkan: menu samping bisa diciutkan (84px, pilihan diingat di `localStorage` `kml-side`), palet perintah `Ctrl/Cmd+K` (`PaletPerintah.tsx`: lompat ke menu mana pun atau cari resi lewat `/app/cari?q=`), tombol "Cari cepat" di bilah atas komputer. Hanya aktif di layar >= 1024px.
+Belum dikerjakan (utang): drawer detail resi/manifest di sisi kanan daftar (perlu parallel/intercepting route), antrean luring untuk Kasir dan pindai (antrean bukti POD sudah ada di `lib/offline/queue`; resi baru butuh kunci idempotensi dulu), dan bungkus app native (Capacitor/Tauri, butuh Android SDK/Xcode di mesin build).

@@ -34,6 +34,7 @@ SELECT t.fails($$select public.manifest_otomatis('MKS','LAUT')$$, 'Belum ada res
 RESET ROLE;
 -- Kendala rusak selesai LANJUT mengembalikan QC jadi LOLOS
 UPDATE public.shipments SET origin_qc_status = 'RUSAK' WHERE id = current_setting('t.r1')::uuid;
+DELETE FROM public.shipment_issues WHERE shipment_id = current_setting('t.r1')::uuid; -- kendala otomatis dari penjaga QC (157) dibersihkan; tes ini hanya memeriksa status QC
 UPDATE public.shipments SET origin_qc_status = 'LOLOS' WHERE id = current_setting('t.r1')::uuid;
 UPDATE public.shipments SET origin_qc_status = 'LOLOS' WHERE id = current_setting('t.r2')::uuid;
 SELECT t.as_user(current_setting('t.ka')::uuid);

@@ -13,6 +13,8 @@ import PanduanAwal from "./PanduanAwal";
 import { grupPusat, PERAN_PUSAT, PILAR_FINANCE, tabsGrup, topikTab } from "@/lib/pusat";
 import TabTopik from "./TabTopik";
 import PolesUI from "./PolesUI";
+import PaletPerintah from "./PaletPerintah";
+import TombolPalet from "./TombolPalet";
 
 type Tab = { href: string; label: string; icon: string; badge?: number; featured?: boolean; also?: string[]; grup?: string; sec?: string };
 
@@ -42,7 +44,7 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
     : me.role === "CS_SALES"
     ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/klaim", label: "Klaim", icon: "shield" }]
     : me.role === "MV" || me.role === "MV_MASTER"
-    ? [{ href: "/app/mv", label: "Beranda", icon: "home" }, { href: "/app/mv/alokasi", label: "Alokasi", icon: "truck", also: ["/app/mv/vendor"] }, { href: "/app/mv/tracking", label: "Pantau", icon: "pin" }, { href: "/app/mv/sj", label: "SJ", icon: "file", also: ["/app/mv/tanda-terima"] }]
+    ? [{ href: "/app/mv", label: "Beranda", icon: "home" }, { href: "/app/mv/alokasi", label: "Alokasi", icon: "truck", also: ["/app/mv/vendor"] }, { href: "/app/mv/mitra", label: "Mitra", icon: "users" }, { href: "/app/mv/tracking", label: "Pantau", icon: "pin" }, { href: "/app/mv/sj", label: "SJ", icon: "file", also: ["/app/mv/tanda-terima"] }]
     : owner
     ? [{ href: "/app", label: "Pantauan", icon: "chart" }, ...(pantau ? [{ href: "/app/keputusan", label: "Keputusan", icon: "alert" }] : [])]
     : me.role === "KONTEN"
@@ -96,10 +98,11 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
         <StaffHeader name={rapikanNama(me.name)} role={role} branch={me.branchName} greet={sapaan()} initials={initials(me.name)} forceFull={forceFull} bisaCari={PERAN_CARI.includes(me.role)} />
         <div className="dtop">
           <div><b>{sapaan()}, {rapikanNama(me.name)}</b><small>{tanggal}</small></div>
-          <span className="rolechip dk"><Icon name="shield" size={14} /> {role}{me.branchName ? ` · ${me.branchName}` : " · Semua cabang"}</span>
+          <div className="dtop-r"><TombolPalet /><span className="rolechip dk"><Icon name="shield" size={14} /> {role}{me.branchName ? ` · ${me.branchName}` : " · Semua cabang"}</span></div>
         </div>
         {(owner || me.role === "FINANCE") && <TabTopik topik={topikTab(me.role)} pusat={owner} />}
         {children}
+        <PaletPerintah items={samingTanda.map((t) => ({ href: t.href, label: t.label, icon: t.icon }))} bisaCari={PERAN_CARI.includes(me.role)} />
         <Gerak />
         <PolesUI />
         <AutoLabel />

@@ -12,7 +12,7 @@ import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
 import { tanggalWaktu } from "@/lib/brand";
 import { daftarCabang, daftarWilayah } from "@/lib/mvdata";
-import { ALOK_FILTER, ALOK_STATUS, DOK_JENIS, MODA_NAMA, MV_BACA, MV_SEMUA_CABANG, MV_TULIS, href, pilih, rp, uuidOk, type ResiAlokasi, type Vendor } from "@/lib/mv";
+import { ALOK_FILTER, ALOK_STATUS, DOK_JENIS, MODA_NAMA, MV_BACA, MV_SEMUA_CABANG, MV_TULIS, SJ_STATUS, href, pilih, rp, uuidOk, type ResiAlokasi, type Vendor } from "@/lib/mv";
 import { buatLinkVendor, cabutLinkVendor, kunciHpp, simpanAlokasi, simpanHpp, tambahLeg, tandaiLunasVendor, ubahStatusAlokasi } from "../actions";
 import { SITE_URL } from "@/lib/site";
 
@@ -31,7 +31,7 @@ export default async function Alokasi({ searchParams }: { searchParams: Promise<
   const banyakCabang = MV_SEMUA_CABANG.includes(me.role), tulis = MV_TULIS.includes(me.role), master = me.role === "SUPER_ADMIN";
   const listP = staffRpc<ResiAlokasi[]>("mv_alloc_list", { p_branch: c || null, p_mode: m || null, p_status: st || null, p_region: w || null, p_q: q || null, p_limit: 80 });
   type Legs = { legs: { id: string; leg: number; vendor: string; hpp: number | null; status: string }[]; totalHpp: number };
-  const [list, vend, cabang, wilayah, rwy, dok, lv, legsR] = await Promise.all([
+  const [list, vend, cabang, wilayah, rwy, dok, lv, legsR, sjR] = await Promise.all([
     listP,
     tulis ? staffRpc<Vendor[]>("mv_vendor_list", { p_status: "AKTIF" }) : Promise.resolve({ data: [] as Vendor[], error: null }),
     banyakCabang ? daftarCabang() : Promise.resolve([]),
@@ -48,6 +48,10 @@ export default async function Alokasi({ searchParams }: { searchParams: Promise<
       return a ? staffRpc<LinkV>("mv_vendor_link_get", { p_alloc: a.id }) : { data: null as LinkV | null, error: null };
     })(),
     r ? staffRpc<Legs>("mv_alloc_legs", { p_shipment: r }) : Promise.resolve({ data: null as Legs | null, error: null }),
+    (async () => {
+      const resiNo = r ? (await listP).data?.find((x) => x.shipmentId === r)?.resiNo : null;
+      return resiNo ? staffRpc<{ items: { shipmentId: string; status: string; dueAt: string | null; receivedAt: string | null; handedAt: string | null }[] }>("mv_sj_list", { p_q: resiNo }) : { data: null, error: null };
+    })(),
   ]);
   const base = { m, st, c, w, q };
   const back = href("/app/mv/alokasi", base);
@@ -188,6 +192,11 @@ export default async function Alokasi({ searchParams }: { searchParams: Promise<
               {rwy.error && <div className="err">{rwy.error}</div>}
               {(rwy.data ?? []).length === 0 ? <p className="muted">Belum ada perubahan HPP.</p> : (
                 <ul className="mvrute">{(rwy.data ?? []).map((h, i) => <li key={i}><span><b>{h.old != null ? `${rp(h.old)} → ` : ""}{rp(h.new)}</b> · {tanggalWaktu(h.at)}{h.by ? ` · ${h.by}` : ""}{h.reason ? <small> Alasan: {h.reason}</small> : null}</span></li>)}</ul>)}
+            </div>
+            <div><h3 className="cardh">Surat jalan kembali</h3>
+              {(() => { const sj = sjR.data?.items?.find((z) => z.shipmentId === x.shipmentId);
+                return sj ? <p style={{ margin: 0 }}><b>{SJ_STATUS[sj.status] ?? sj.status}</b>{sj.dueAt ? ` · batas kembali ${tanggalWaktu(sj.dueAt)}` : ""}{sj.receivedAt ? ` · diterima MV ${tanggalWaktu(sj.receivedAt)}` : ""} · <Link href={`/app/mv/sj?q=${encodeURIComponent(x.resiNo)}`}>Buka SJ balik</Link></p>
+                  : <p className="muted" style={{ margin: 0 }}>Surat jalan kembali muncul otomatis di sini setelah pengiriman ditandai selesai.</p>; })()}
             </div>
             <div><h3 className="cardh">Dokumen</h3>
               {dok.error && <div className="err">{dok.error}</div>}

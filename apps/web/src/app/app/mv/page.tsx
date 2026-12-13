@@ -27,12 +27,14 @@ export default async function BerandaMV({ searchParams }: { searchParams: Promis
   const WIL = "Sumatera, Jawa, Bali, NTB dan NTT, Kalimantan, dan Sulawesi Utara.";
   // MV kota: kerja harian untuk kiriman keluar dari cabangnya sendiri
   const menuMV = [
+    { href: "/app/mv/mitra", icon: "users", t: "Pantau mitra", d: "Barang yang diserahkan ke vendor mitra: serah surat jalan, perjalanan, tiba, sampai surat jalan kembali." },
     kir("DARAT", "Kiriman darat", `Per wilayah: ${WIL} Lengkap dengan penjualan, modal (HPP), dan margin.`),
     kir("LAUT", "Kiriman laut", `Per wilayah: ${WIL}`),
     kir("UDARA", "Kiriman udara", `Per wilayah: ${WIL}`),
   ];
   // MV Master: pemantau lintas cabang, hanya melihat
   const menuMaster = [
+    { href: "/app/mv/mitra", icon: "users", t: "Pantau mitra semua kota", d: "Barang di tangan vendor mitra dan surat jalan yang belum kembali. Hanya lihat." },
     { href: "/app/mv/penjualan?b=1", icon: "chart", t: "Bandingkan antar kota", d: "Penjualan, modal (HPP), dan margin Jakarta, Makassar, dan Surabaya berdampingan." },
     { href: "/app/mv/tracking?m=DARAT", icon: "pin", t: "Kiriman semua kota", d: "Darat, laut, dan udara per wilayah, bisa disaring per kota. Hanya lihat." },
     { href: "/app/mv/alokasi", icon: "truck", t: "Alokasi dan HPP semua kota", d: "Melihat vendor dan HPP yang diisi MV tiap kota. Hanya lihat." },
