@@ -315,13 +315,13 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await p.waitForSelector(".mlog li.bad", { timeout: 15000 }).catch(() => {});
     ok("kode yang tidak ada ditolak dengan pesan awam", /tidak dikenali|sudah ada|belum siap/i.test(await p.locator(".mlog li").first().innerText().catch(() => "")));
     await p.fill("#segel", "SEG-001");
-    r = await act(p, p.getByRole("button", { name: /Segel manifest/ }));
-    ok("manifest disegel oleh Kasir: semua resi tercatat sudah dimuat", r.ok && /disegel/.test(r.ok), JSON.stringify(r));
+    r = await act(p, p.getByRole("button", { name: /Ikat dan serahkan/ }));
+    ok("manifest disegel oleh Kasir: semua resi tercatat sudah dimuat", r.ok && /terikat/.test(r.ok), JSON.stringify(r));
     ok("setelah disegel Kasir tidak punya tombol serah ke sopir (tugas Kepala operasional)", (await p.getByRole("button", { name: "Serahkan manifest" }).count()) === 0);
       await ks.ctx.close();
       const mj = await login(browser, "ops@uji.id"); const q = mj.page;
     await q.goto(`${BASE}/app/manifest/${manifestId}`, { waitUntil: "networkidle" });
-    ok("Kepala operasional tidak bisa mengubah isi manifest (tanpa segel, tanpa tambah resi)", (await q.locator("#segel").count()) === 0 && (await q.getByRole("button", { name: /Segel manifest/ }).count()) === 0);
+    ok("Kepala operasional tidak bisa mengubah isi manifest (tanpa segel, tanpa tambah resi)", (await q.locator("#segel").count()) === 0 && (await q.getByRole("button", { name: /Ikat dan serahkan/ }).count()) === 0);
     await selectByText(q, "select[name=ke]", "Sopir Kontainer");
     r = await act(q, q.getByRole("button", { name: "Serahkan manifest" }));
     ok("Kepala operasional menyerahkan manifest bersegel Kasir ke sopir (menunggu diterima)", r.ok && /Menunggu penerima/.test(r.ok), JSON.stringify(r));

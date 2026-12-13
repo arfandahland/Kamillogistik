@@ -21,3 +21,13 @@ BEGIN
   END IF;
 END $$;
 SELECT 'temuan_157 OK';
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_proc WHERE proname = '_hitung_berat_tagih') THEN RAISE EXCEPTION 'fungsi berat tagih tidak ada'; END IF;
+  IF pg_get_functiondef('public.gudang_asal_proses'::regproc) NOT LIKE '%_hitung_berat_tagih%' THEN RAISE EXCEPTION 'gudang_asal_proses tidak mengisi berat tagih'; END IF;
+  PERFORM public._hitung_berat_tagih(s.id) FROM public.shipments s WHERE s.berat_tagih_kg IS NULL AND s.status <> 'CANCELLED'
+    AND EXISTS (SELECT 1 FROM public.shipment_items i WHERE i.shipment_id = s.id)
+    AND NOT EXISTS (SELECT 1 FROM public.shipment_items i WHERE i.shipment_id = s.id AND i.weight_kg IS NULL);
+  IF EXISTS (SELECT 1 FROM public.shipments s WHERE s.berat_tagih_kg IS NULL AND s.status <> 'CANCELLED' AND EXISTS (SELECT 1 FROM public.shipment_items i WHERE i.shipment_id = s.id) AND NOT EXISTS (SELECT 1 FROM public.shipment_items i WHERE i.shipment_id = s.id AND i.weight_kg IS NULL)) THEN
+    RAISE EXCEPTION 'berat tagih tidak terisi oleh fungsi hitung'; END IF;
+END $$;
+SELECT 'berat_tagih OK';
