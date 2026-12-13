@@ -13,6 +13,8 @@ import PanduanAwal from "./PanduanAwal";
 import { grupPusat, PERAN_PUSAT, PILAR_FINANCE, tabsGrup, topikTab } from "@/lib/pusat";
 import TabTopik from "./TabTopik";
 import PolesUI from "./PolesUI";
+import PaletPerintah from "./PaletPerintah";
+import TombolPalet from "./TombolPalet";
 
 type Tab = { href: string; label: string; icon: string; badge?: number; featured?: boolean; also?: string[]; grup?: string; sec?: string };
 
@@ -96,10 +98,11 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
         <StaffHeader name={rapikanNama(me.name)} role={role} branch={me.branchName} greet={sapaan()} initials={initials(me.name)} forceFull={forceFull} bisaCari={PERAN_CARI.includes(me.role)} />
         <div className="dtop">
           <div><b>{sapaan()}, {rapikanNama(me.name)}</b><small>{tanggal}</small></div>
-          <span className="rolechip dk"><Icon name="shield" size={14} /> {role}{me.branchName ? ` · ${me.branchName}` : " · Semua cabang"}</span>
+          <div className="dtop-r"><TombolPalet /><span className="rolechip dk"><Icon name="shield" size={14} /> {role}{me.branchName ? ` · ${me.branchName}` : " · Semua cabang"}</span></div>
         </div>
         {(owner || me.role === "FINANCE") && <TabTopik topik={topikTab(me.role)} pusat={owner} />}
         {children}
+        <PaletPerintah items={samingTanda.map((t) => ({ href: t.href, label: t.label, icon: t.icon }))} bisaCari={PERAN_CARI.includes(me.role)} />
         <Gerak />
         <PolesUI />
         <AutoLabel />

@@ -3254,3 +3254,32 @@ a.homebadge, a.tt-judul, button.switch, .pager-nav a, summary { min-height: 40px
 .pager-nav a { padding-inline: 12px; justify-content: center; }
 /* Deskripsi kartu menu tidak dipotong: teks lengkap supaya jelas fungsinya */
 .gl-seragam .gl-bento .gl-tx small, .gl-tx small, body:has(.appshell) .admgrid .admcard small { -webkit-line-clamp: 5; line-clamp: 5; }
+
+/* ===== Komputer: menu samping bisa diciutkan + palet perintah (Ctrl+K). Hanya memakai token tema yang ada. ===== */
+.sn-ciut, .palet-tbl { display: none; }
+@media (min-width: 1024px) {
+  .dtop-r { display: flex; align-items: center; gap: 12px; }
+  .palet-tbl { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+  .palet-tbl:hover { color: var(--ink); }
+  .palet-tbl kbd, .palet-in kbd { font-family: var(--mono, monospace); font-size: 11.5px; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
+  .sn-ciut { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; min-height: 40px; padding: 0 16px; border-radius: 14px; border: 1px dashed rgba(200, 248, 240, .3); background: transparent; color: #a9d9cd; font: inherit; font-weight: 700; cursor: pointer; }
+  .sn-ciut:hover { background: rgba(200, 248, 240, .1); color: #fff; }
+  .appshell { transition: grid-template-columns .2s; }
+  .appshell[data-ringkas] { grid-template-columns: 84px minmax(0, 1fr); }
+  .appshell[data-ringkas] .sidebar { padding-inline: 10px; }
+  .appshell[data-ringkas] .sidebar .logo { width: 52px; margin-bottom: 16px; }
+  .appshell[data-ringkas] .sidebar .sn-t, .appshell[data-ringkas] .sidebar .sn-sec, .appshell[data-ringkas] .sidebar .whorow > div, .appshell[data-ringkas] .sidebar .sout { font-size: 0; }
+  .appshell[data-ringkas] .sidebar .sn-sec { display: none; }
+  .appshell[data-ringkas] .sidebar .sn, .appshell[data-ringkas] .sidebar .sn-ciut { justify-content: center; padding-inline: 0; }
+  .appshell[data-ringkas] .sidebar .whorow > div { display: none; }
+  .appshell[data-ringkas] .sidebar .sout { min-height: 46px; justify-content: center; }
+  .appshell[data-ringkas] .sidebar .sbadge { position: absolute; top: 2px; right: 4px; margin: 0; min-width: 20px; height: 20px; font-size: 11px; }
+  .palet-bg { position: fixed; inset: 0; z-index: 90; background: rgba(2, 16, 13, .6); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: flex-start; padding-top: 12vh; }
+  .palet { width: min(640px, 92vw); border-radius: 20px; border: 1px solid var(--line); background: var(--card); color: var(--ink); box-shadow: 0 30px 80px rgba(0, 0, 0, .5); overflow: hidden; }
+  .palet-in { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .palet-in input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--ink); font: inherit; font-size: 17px; }
+  .palet ul { list-style: none; margin: 0; padding: 8px; max-height: 50vh; overflow: auto; }
+  .palet li button { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: transparent; color: var(--ink); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+  .palet li button.on { background: rgba(200, 248, 240, .12); }
+  .palet-kosong { padding: 18px; color: var(--muted); }
+}

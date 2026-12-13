@@ -5,6 +5,8 @@ const P: Record<string, string> = {
   menu: "M4 7h16M4 12h16M4 17h16",
   plus: "M12 5v14M5 12h14",
   swap: "M7 7h11l-3-3M17 17H6l3 3",
+  left: "M15 6l-6 6 6 6",
+  right: "M9 6l6 6-6 6",
   user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c1-4 4-6 8-6s7 2 8 6",
   trash: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
   search: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM21 21l-4.3-4.3",
