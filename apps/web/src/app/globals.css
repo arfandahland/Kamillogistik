@@ -3331,3 +3331,13 @@ details.lainnya > summary::-webkit-details-marker { display: none; }
 .pil2 a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 99px; font-weight: 800; font-size: 16px; text-decoration: none; color: var(--ink); text-align: center; }
 .pil2 a.on { background: var(--grad-teal, #0d9488); color: #fff; }
 .pil2 a b { min-width: 24px; padding: 0 7px; border-radius: 99px; background: rgba(127,127,127,.22); font-size: 14px; line-height: 24px; }
+
+/* ===== MENU BAWAH STABIL DI HP ===== 
+   Sebelumnya menu bawah memakai position: fixed di dalam halaman yang diperkecil lewat zoom; saat bilah alamat peramban
+   muncul atau hilang ketika digulir, menu ikut naik turun dan terpotong. Sekarang menu menempel (sticky) di ujung layar. */
+@media (max-width: 1023px) {
+  body:has(.appshell) .appshell { display: flex; flex-direction: column; min-height: calc(100dvh / var(--z, 1)); }
+  body:has(.appshell) .appshell > .appmain { flex: 1 0 auto; min-width: 0; }
+  body:has(.appshell) .tabbar.app { position: sticky; left: auto; right: auto; bottom: calc(10px + env(safe-area-inset-bottom)); width: calc(100% - 24px); margin: 0 auto; flex: none; }
+  body:has(.appshell) .has-tabbar { padding-bottom: 20px; }
+}

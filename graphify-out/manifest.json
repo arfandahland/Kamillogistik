@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/manifest/page.tsx": {
-    "mtime": 1797042933.4318562,
-    "seen": 1797044869.259258,
-    "ast_hash": "9e177b6562ac825b69fc03477ab2f62f",
+    "mtime": 1797287068.9602556,
+    "seen": 1797288286.5502744,
+    "ast_hash": "1e5bb7c3dd83e372474eddb66312b0cb",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/mitra/page.tsx": {
@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/pindai/page.tsx": {
-    "mtime": 1797247043.161663,
-    "seen": 1797247073.959405,
-    "ast_hash": "b9e66abad35db3400fe3f0fb6ae98dc7",
+    "mtime": 1797287055.1398354,
+    "seen": 1797288286.5511355,
+    "ast_hash": "a7b9f8bf8c67ef283e2489bbc3efa88c",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/resi/[id]/cetak/page.tsx": {
@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1797257409.1131475,
-    "seen": 1797257473.5277503,
-    "ast_hash": "023fac62cea09f17b8ca441748c32ecb",
+    "mtime": 1797287011.996043,
+    "seen": 1797288286.5600197,
+    "ast_hash": "e3d1b481c1f8adeded4d8d28e647b1ac",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1797257409.1137273,
-    "seen": 1797257473.5283322,
-    "ast_hash": "af6aefc936dfd958dcef2b8a6a6da46c",
+    "mtime": 1797287011.9989533,
+    "seen": 1797288286.560495,
+    "ast_hash": "d0152859346d428a57e426f80459a8e7",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
@@ -11202,9 +11202,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/stok/page.tsx": {
-    "mtime": 1797042946.1272323,
-    "seen": 1797044869.2609212,
-    "ast_hash": "7bc77efb5b0c19fd362300fdc572ae76",
+    "mtime": 1797287055.0793102,
+    "seen": 1797288286.5515585,
+    "ast_hash": "c67d74ea6b7f6ffbcac40db10dead5e7",
     "semantic_hash": ""
   },
   "apps/web/src/components/PerluSelesai.tsx": {
@@ -11427,6 +11427,12 @@
     "mtime": 1797260421.9214385,
     "seen": 1797260455.565541,
     "ast_hash": "18f541302256b3826116c281c1926e6b",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/SaringDropdown.tsx": {
+    "mtime": 1797287055.0305464,
+    "seen": 1797288286.5543983,
+    "ast_hash": "9642733096e6e2c08a82d6effd8ee0c3",
     "semantic_hash": ""
   },
   "package-lock.json": {
