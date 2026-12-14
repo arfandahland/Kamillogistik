@@ -378,9 +378,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/resi/[id]/page.tsx": {
-    "mtime": 1797088390.986158,
-    "seen": 1797088525.1473856,
-    "ast_hash": "7f5620dba6893859e223320bb22377ce",
+    "mtime": 1797259008.5886617,
+    "seen": 1797260207.8891275,
+    "ast_hash": "9f6cba51a6c582efd4d85de84e2ca76f",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/ringkasan/page.tsx": {
@@ -756,9 +756,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/StaffShell.tsx": {
-    "mtime": 1797247043.160791,
-    "seen": 1797247073.9597855,
-    "ast_hash": "4f4aca3e6a97fb68facf827c6233a2cc",
+    "mtime": 1797260435.724685,
+    "seen": 1797260455.5648723,
+    "ast_hash": "c4294ab30bad0a9bf76ebf9c1a453da4",
     "semantic_hash": ""
   },
   "apps/web/src/components/SubmitButton.tsx": {
@@ -9864,14 +9864,14 @@
     "semantic_hash": ""
   },
   "docs/KEPUTUSAN-DAN-UTANG.md": {
-    "mtime": 1797125901.646988,
-    "seen": 1797125908.6437128,
-    "ast_hash": "72636b44811293e888fb00c87af1bd9c",
+    "mtime": 1797260449.3814402,
+    "seen": 1797260455.5655077,
+    "ast_hash": "38992a1da2908b36bf55398bb4982ccf",
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
-    "mtime": 1797256106.0876052,
-    "seen": 1797256113.955789,
+    "mtime": 1797260438.9070852,
+    "seen": 1797260455.5655124,
     "ast_hash": "3b4d74fa01b5051ec554371eed44cf1c",
     "semantic_hash": ""
   },
@@ -10272,9 +10272,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/DriverTugas.tsx": {
-    "mtime": 1797251598.5768757,
-    "seen": 1797251616.8237374,
-    "ast_hash": "795d04fa3d367c399b4d1bf99a6cf7e1",
+    "mtime": 1797259008.5893545,
+    "seen": 1797260207.889266,
+    "ast_hash": "ea1b20ea1d15a8a4902a844b6822be8a",
     "semantic_hash": ""
   },
   "db/migrations/111_jadwal_kapal_pod.sql": {
@@ -10380,9 +10380,9 @@
     "semantic_hash": ""
   },
   "db/test/depo_jenis.sql": {
-    "mtime": 1797054159.6130347,
-    "seen": 1797058607.1607363,
-    "ast_hash": "",
+    "mtime": 1797257523.402924,
+    "seen": 1797260207.8898616,
+    "ast_hash": "ed9c4b3b31c9251f1b1a0d294dad8e2e",
     "semantic_hash": ""
   },
   "db/test/marketing.sql": {
@@ -10986,9 +10986,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/app/app/operasi/page.tsx": {
-    "mtime": 1797255727.2540855,
-    "seen": 1797255744.7974586,
-    "ast_hash": "dbe38cf7418619f56346932bece1903a",
+    "mtime": 1797260435.7264009,
+    "seen": 1797260455.5645654,
+    "ast_hash": "505ae209092f95b859960a952007f02b",
     "semantic_hash": ""
   },
   "apps/web/src/app/app/marketing/penawaran/page.tsx": {
@@ -11421,6 +11421,12 @@
     "mtime": 1797257409.1172595,
     "seen": 1797257551.0635338,
     "ast_hash": "226e9fac48c5cc2d1d1f3662a45426fc",
+    "semantic_hash": ""
+  },
+  "docs/PANDUAN-ALUR-SIMULASI.pdf": {
+    "mtime": 1797260421.9214385,
+    "seen": 1797260455.565541,
+    "ast_hash": "18f541302256b3826116c281c1926e6b",
     "semantic_hash": ""
   },
   "package-lock.json": {

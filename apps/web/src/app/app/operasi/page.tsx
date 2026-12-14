@@ -136,6 +136,7 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
         {drivers.length === 0 ? <p className="sekkosong">Belum ada akun Driver aktif di cabang ini.</p> : (
           <ul className="sekdaftar">{drivers.map((d) => <li key={d.id} className="sekitem"><div className="sekbaris"><b>{d.nama}</b><small>{d.manifest} manifest · {d.resi} resi</small></div><span className="sekbar" aria-hidden><i style={{ width: `${Math.max(4, Math.round((d.resi / maks) * 100))}%` }} /></span></li>)}</ul>
         )}
+        <Link className="btn ghost" href="/app/armada">Lihat kurir bebas dan bertugas</Link>
       </section>
       )}
 

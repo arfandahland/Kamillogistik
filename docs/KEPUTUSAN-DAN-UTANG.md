@@ -208,3 +208,11 @@ Arahan pemilik: tugas satu peran tidak boleh muncul di peran lain (tanpa kerja g
 ## Komputer: menu ciut dan palet perintah (13 Des 2026)
 Terinspirasi skill `kamil-logistik-architect` (hanya pola susunan; palet warna, daftar 16 peran, status, dan rumus berat dari skill itu TIDAK dipakai karena bentrok dengan Tema Malam Kamil dan aturan proyek). Ditambahkan: menu samping bisa diciutkan (84px, pilihan diingat di `localStorage` `kml-side`), palet perintah `Ctrl/Cmd+K` (`PaletPerintah.tsx`: lompat ke menu mana pun atau cari resi lewat `/app/cari?q=`), tombol "Cari cepat" di bilah atas komputer. Hanya aktif di layar >= 1024px.
 Belum dikerjakan (utang): drawer detail resi/manifest di sisi kanan daftar (perlu parallel/intercepting route), antrean luring untuk Kasir dan pindai (antrean bukti POD sudah ada di `lib/offline/queue`; resi baru butuh kunci idempotensi dulu), dan bungkus app native (Capacitor/Tauri, butuh Android SDK/Xcode di mesin build).
+
+## Catatan 14 Des 2026 (malam sebelum simulasi)
+- PIC Curah mencatat tonase dan nama kapal di halaman manifest kapal curah (migrasi 161, terpasang di produksi). Laporan akhir shift gudang: tombol kirim manual dan rekam otomatis 23.30 Wita (migrasi 160).
+- Driver: pindai manifest yang dipegang (fungsi `manifest_find` sudah mengizinkan DRIVER), tombol Bukti terima di daftar Antar ke penerima (membuka form bukti di resi).
+- Kepala Operasional: tab Armada dihapus dari menu bawah; daftar kurir bebas dan bertugas dibuka dari tab Driver di Tugas.
+- Akun uji: 47 akun `@uji.id`, sandi 12345 (ditambah `owner@uji.id` dan `kcjkt@uji.id`). WAJIB dihapus atau diganti sandinya sebelum pemakaian nyata. Akun `audit.*@kamil-uji.test` (16) sudah nonaktif; tidak bisa dihapus karena punya riwayat data (kunci asing).
+- Panduan alur untuk tim: `docs/PANDUAN-ALUR-SIMULASI.pdf`.
+- Supabase: paket gratis, database sekitar 23 MB. Vercel: paket belum terkonfirmasi lewat alat; kemungkinan Hobby (tidak untuk komersial menurut ketentuan Vercel). Pertimbangkan Pro untuk keduanya setelah simulasi.
