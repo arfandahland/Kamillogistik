@@ -39,6 +39,7 @@ export const PERAN_PUSAT = ["MITRA_POS", "DEPO", "HUB_MANAGER", "DRIVER", "CONTA
 /** Daftar halaman Pemilik dan Super Admin. */
 const KELOLA: Record<string, PusatItem> = Object.fromEntries([
   { href: "/app/keputusan", icon: "alert", t: "Perlu keputusan hari ini", d: "Piutang lewat tempo, kendala, klaim, resi mengendap, dan hal lain yang menunggu perhatian Anda dalam satu layar." },
+  { href: "/app/laporan-shift", icon: "list", t: "Laporan shift gudang", d: "Angka harian tiap gudang: resi baru, diterima, dimuat, sampai. Masuk otomatis tiap malam." },
   { href: "/app/ringkasan", icon: "sparkle", t: "Ringkasan harian", d: "Resi baru, terkirim, uang masuk, masalah, dan kinerja tiap mitra. Bisa dibagikan ke WhatsApp." },
   { href: "/app/semua", icon: "list", t: "Semua resi", d: "Daftar seluruh resi dengan pencarian dan saringan status." },
   { href: "/app/peta", icon: "pin", t: "Peta pantauan", d: "Posisi muatan antar kota, muatan yang terlambat, dan kota yang tertahan." },
@@ -85,7 +86,7 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
   switch (role) {
     case "SUPER_ADMIN": case "OWNER": {
       const grup = [
-        G("operasional", "Operasi", "Operasional harian", "Pantau muatan, pelanggan, dan masalah.", "truck", K("/app/keputusan", "/app/ringkasan", "/app/peta", "/app/semua", "/app/manifest", "/app/mv", "/app/tindak-lanjut", "/app/kendala", "/app/terlambat", "/app/jemput", "/app/klaim", "/app/cari")),
+        G("operasional", "Operasi", "Operasional harian", "Pantau muatan, pelanggan, dan masalah.", "truck", K("/app/keputusan", "/app/ringkasan", "/app/laporan-shift", "/app/peta", "/app/semua", "/app/manifest", "/app/mv", "/app/tindak-lanjut", "/app/kendala", "/app/terlambat", "/app/jemput", "/app/klaim", "/app/cari")),
         G("uang", "Uang", "Uang dan laporan", "Pemasukan, piutang, margin, dan komisi.", "cash", K("/app/keuangan", "/app/keuangan/belum-ditagih", "/app/tagihan", "/app/kas", "/app/bayar-tujuan", "/app/laba-rugi", "/app/margin", "/app/marketing/laporan", "/app/keuangan/komisi", "/app/laporan")),
         G("orang", "Orang", "Petugas dan pegawai", "Akun petugas, karyawan, absensi, dan kepegawaian.", "users", K("/app/petugas", "/app/karyawan", "/app/pegawai", "/app/keuangan/kehadiran", "/app/absen/tinjau")),
         G("mitra", "Mitra", "Mitra, pelanggan, dan rekrutmen", "Gerai mitra, pelanggan korporat, calon mitra, dan lamaran kerja.", "store", K("/app/mitra", "/app/korporat", "/app/calon-mitra", "/app/lamaran")),

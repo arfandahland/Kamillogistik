@@ -43,3 +43,10 @@ export async function pilihTerusan(fd: FormData) {
   if (error) redirect(`/app/gudang?tab=terusan&e=${encodeURIComponent(error)}`);
   redirect(`/app/gudang?tab=terusan&ok=${encodeURIComponent(mode === "MITRA" ? "Diserahkan ke mitra ekspedisi dan tercatat di resi yang sama." : "Diteruskan dengan armada Kamil Logistik.")}`);
 }
+
+/** Kirim laporan shift hari ini ke aplikasi Pemilik. Sistem juga merekam otomatis tiap malam. */
+export async function kirimLaporanShift() {
+  const { error } = await staffRpc("shift_kirim");
+  revalidatePath("/app");
+  redirect(error ? `/app?e=${encodeURIComponent(error)}` : `/app?ok=${encodeURIComponent("Laporan shift terkirim ke Pemilik.")}`);
+}

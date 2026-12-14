@@ -1,5 +1,7 @@
 import Potong from "./Potong";
 import Link from "next/link";
+import SubmitButton from "@/components/SubmitButton";
+import { kirimLaporanShift } from "@/app/app/gudang/actions";
 import { STATUS_LABEL, type AnyStatus, ROLE_LABEL } from "@kamil/core";
 import Icon from "./Icon";
 import StatRow from "./StatRow";
@@ -103,7 +105,8 @@ export default function HubDashboard({ d, pesanOwner, kendala = 0, transit = 0 }
             <li><span className="si"><Icon name="alert" size={18} /></span><b>{kendala}</b><small>Kendala</small></li>
           </ul>
           <a className="btn shine" href={pesanOwner ? `https://wa.me/${pesanOwner}?text=${encodeURIComponent(ringkas)}` : waLink(ringkas)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Kirim ringkasan ke Pemilik</a>
-          <p className="hint" style={{ margin: "6px 0 0" }}>Pesan sudah terisi angka hari ini. Tinggal tekan kirim di WhatsApp.</p>
+          <form action={kirimLaporanShift}><SubmitButton className="btn ghost block" steps={["Mengirim laporan…"]}>Kirim laporan ke aplikasi Pemilik</SubmitButton></form>
+          <p className="hint" style={{ margin: "6px 0 0" }}>WhatsApp: pesan sudah terisi angka hari ini, tinggal tekan kirim. Laporan juga masuk ke aplikasi Pemilik otomatis tiap malam pukul 23.30 Wita.</p>
         </article>
         </div>
     </section>
