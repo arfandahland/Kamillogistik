@@ -2211,7 +2211,7 @@ footer a, footer nav a, .foot a, .mfoot a { min-height: var(--tap) !important; d
 
 /* ===== MENU BAWAH MUAT TANPA DIGESER (sampai 7 tombol) =====
    Teks menu dikecilkan secukupnya dan dipotong rapi bila terlalu panjang, jadi semua tombol terlihat sekaligus di HP. */
-.tabbar:not(.scroll) { grid-auto-columns: minmax(0, 1fr) !important; overflow: hidden; padding-left: 4px; padding-right: 4px; }
+.tabbar:not(.scroll) { grid-auto-columns: minmax(0, 1fr) !important; overflow: visible; padding-left: 4px; padding-right: 4px; }
 .tabbar:not(.scroll) .tab { min-width: 0 !important; max-width: 100%; font-size: calc(11px / var(--z, 1)) !important; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 1px; padding-right: 1px; }
 .tabbar:not(.scroll) .tab.featured { overflow: visible; }
 .tabbar:not(.scroll).many .tab { font-size: calc(10.5px / var(--z, 1)) !important; }
@@ -3317,3 +3317,17 @@ details.dokumen[open] > summary { margin-bottom: 10px; }
 details.lainnya > summary { cursor: pointer; list-style: none; color: var(--muted, inherit); font-size: 14px; padding: 8px 0; }
 details.lainnya > summary::-webkit-details-marker { display: none; }
 .danger-text { color: var(--st-bad); }
+
+/* Tombol Pindai di menu bawah tidak boleh terpotong (semua peran): menu pas-layar dibiarkan melimpah ke atas; menu geser memakai tombol sedikit lebih kecil di dalam batas */
+.tabbar.scroll .tab.featured .ti { margin-top: -4px !important; width: 46px !important; height: 46px !important; }
+.tabbar.scroll { padding-top: 4px; }
+
+/* ===== Saringan dropdown dan pil Barang masuk/keluar ===== */
+.saring-dd { display: grid; gap: 4px; flex: 1 1 200px; min-width: 0; }
+.saring-dd > span { font-size: 14px; font-weight: 700; color: var(--muted); }
+.saring-dd select { width: 100%; min-height: 48px; font-size: 16px; padding: 0 12px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); }
+.saring-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+.pil2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 6px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--card); }
+.pil2 a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 99px; font-weight: 800; font-size: 16px; text-decoration: none; color: var(--ink); text-align: center; }
+.pil2 a.on { background: var(--grad-teal, #0d9488); color: #fff; }
+.pil2 a b { min-width: 24px; padding: 0 7px; border-radius: 99px; background: rgba(127,127,127,.22); font-size: 14px; line-height: 24px; }

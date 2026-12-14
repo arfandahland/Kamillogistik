@@ -30,8 +30,8 @@ export default async function Pindai({ searchParams }: { searchParams: Promise<{
         {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
         <section className="card stack"><h2 className="cardh">Pindai barang</h2><Pemindai onKode={cariKode} /></section>
         <section className="stack" aria-label="Stok belum siap">
-          <div className="row" style={{ justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}><h2 style={{ margin: 0 }}>Menunggu diproses <span className="pill wait">{rows.length}</span></h2>
-            <div className="pgaksi"><Link href="/app/gudang" className="btn ghost"><Icon name="layers" size={18} /> Barang tiba (tujuan)</Link></div></div>
+          <h2 style={{ margin: 0 }}>Menunggu diproses <span className="pill wait">{rows.length}</span></h2>
+          <Link href="/app/gudang" className="btn ghost block"><Icon name="layers" size={18} /> Barang tiba (tujuan)</Link>
           <p className="muted" style={{ margin: 0 }}>Resi baru dari Kasir masuk di sini otomatis. Ketuk resi (atau pindai labelnya), isi berat dan ukuran tiap barang, QC, dan pilih gudang. Setelah disimpan, resi menjadi stok siap muat untuk Kepala Operasional. Kendaraan, alat berat, dan barang khusus melewati timbang (buka resinya, pilih lewati timbang).</p>
           {r.error && <div className="err" role="alert">{r.error}</div>}
           {!r.error && rows.length === 0 && <div className="card kosong-kartu"><span className="kosong-ik"><Icon name="check" size={28} /></span><b>Tidak ada resi yang menunggu diproses</b></div>}

@@ -8,6 +8,7 @@ import { requireRole } from "@/lib/auth";
 import Daftar from "@/components/Daftar";
 import { tanggal } from "@/lib/brand";
 import BackLink from "@/components/BackLink";
+import SaringDropdown from "@/components/SaringDropdown";
 import { buatManifestOtomatis } from "./actions";
 
 export const metadata: Metadata = { title: "Manifest" };
@@ -30,7 +31,7 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <BackLink />
       <div className="pghead">
-        <div><h1>Manifest</h1><p className="muted">Satu manifest = satu muatan (kontainer, pesawat, atau truk) ke satu kota tujuan.</p></div>
+        <div><h1>Manifest</h1><p className="muted">Satu manifest = satu muatan (kontainer, pesawat, atau truk) ke satu kota tujuan.{!bisaBuat && <> Manifest dibuat oleh Kasir; di sini Anda hanya melihat dan menerima muatan.</>}</p></div>
         {bisaBuat && <div className="pgaksi"><Link href="/app/manifest/baru" className="btn shine"><Icon name="plus" size={20} /> Buat manifest</Link><Link href="/app/manifest/jadwal" className="btn ghost"><Icon name="ship" size={20} /> Jadwal kapal</Link></div>}
       </div>
       {sp.e && <div className="err">{sp.e}</div>}
@@ -49,10 +50,10 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
         </section>
       )}
       {menunggu.length > 0 && <div className="banner"><b>{menunggu.length} manifest menunggu Anda menerima.</b> Buka manifestnya lalu tekan tombol terima.</div>}
-      <nav className="chips" aria-label="Saring">{TABS.map((t) => <Link key={t.k} className={`chip ${tab === t.k ? "on" : ""}`} href={t.k ? `/app/manifest?s=${t.k}` : "/app/manifest"}>{t.t}</Link>)}</nav>
+      <div className="saring-bar"><SaringDropdown label="Status manifest" nilai={tab} opsi={TABS.map((t) => ({ k: t.k, t: t.t }))} dasar="/app/manifest" nama="s" /></div>
       {r.error && <div className="err">{r.error}</div>}
       <BatasData n={rows.length} batas={300} satuan="manifest" />
-      <Daftar p={sp.hal} path="/app/manifest" params={{ s: tab }} kelas="mlist" satuan="manifest" ukuran={15} items={rows.map((m) => (
+      <Daftar p={sp.hal} path="/app/manifest" params={{ s: tab }} kelas="mlist" satuan="manifest" ukuran={15} tanpaSaring items={rows.map((m) => (
           <Link key={m.id} href={`/app/manifest/${m.id}`} className="card mrow lift">
             <Icon name={m.mode === "UDARA" ? "plane" : m.mode === "DARAT" ? "truck" : "ship"} size={22} />
             <span className="mk"><b>{m.code}</b><small>{[m.carrier, m.container].filter(Boolean).join(" · ") || "Pengangkut belum diisi"}</small></span>
