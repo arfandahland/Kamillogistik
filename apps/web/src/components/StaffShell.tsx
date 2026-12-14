@@ -38,9 +38,9 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
     : me.role === "KEPALA_OPS"
     ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/manifest", label: "Manifest", icon: "ship" }, { href: "/app/armada", label: "Armada", icon: "truck" }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : me.role === "DRIVER"
-    ? [{ href: "/app", label: "Tugas", icon: "box", also: ["/app/tugas"] }, { href: "/app/riwayat", label: "Riwayat", icon: "chart" }, { href: "/app/serah", label: "Serah", icon: "swap", badge: pending }]
+    ? [{ href: "/app", label: "Tugas", icon: "box", also: ["/app/tugas"] }, { href: "/app/serah", label: "Serah", icon: "swap", badge: pending }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }, { href: "/app/riwayat", label: "Riwayat", icon: "chart" }]
     : me.role === "DEPO"
-    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/depo/masuk", label: "Akan tiba", icon: "down" }, { href: "/app/depo/muat", label: "Muat", icon: "box" }, { href: "/app/depo/langsung", label: "Langsung", icon: "plus" }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }]
+    ? [{ href: "/app", label: "Beranda", icon: "home", also: ["/app/depo/masuk", "/app/depo/langsung"] }, { href: "/app/depo/muat", label: "Muat", icon: "box" }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }, { href: "/app/manifest", label: "Manifest", icon: "layers" }]
     : me.role === "CS_SALES"
     ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/klaim", label: "Klaim", icon: "shield" }]
     : me.role === "MV" || me.role === "MV_MASTER"
@@ -66,7 +66,10 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
   const grupRingkas = terlalu
     ? [{ href: grupTab[0]!.href, label: "Pusat", icon: "grid", grup: grupTab[0]!.grup, also: [...dilipat.flatMap((t) => [t.href, ...(t.also ?? [])]), ...grupTab.flatMap((x) => ["/app/pusat", ...(x.also ?? [])])] }]
     : grupTab;
-  const tabsBawah: Tab[] = [...utama, ...grupRingkas];
+  const semuaBawah: Tab[] = [...utama, ...grupRingkas];
+  // Tombol Pindai selalu di tengah menu bawah supaya mudah dijangkau jempol dan tidak terpotong di tepi layar.
+  const idxPindai = semuaBawah.findIndex((t) => t.featured);
+  const tabsBawah: Tab[] = idxPindai < 0 ? semuaBawah : (() => { const a = semuaBawah.filter((_, i) => i !== idxPindai); a.splice(Math.floor(semuaBawah.length / 2), 0, semuaBawah[idxPindai]!); return a; })();
   const navAll = me.role === "KONTEN" || me.role === "MARKETING" ? lurus : [
     ...lurus.map((t) => ({ ...t, featured: false })),
     ...(PERAN_PUSAT.includes(me.role) ? grupPusat(me.role).grup.flatMap((g) => g.items.filter((i) => !klaim.includes(i.href)).map((i) => ({ href: i.href, label: i.t, icon: i.icon, sec: g.judul }))) : []),

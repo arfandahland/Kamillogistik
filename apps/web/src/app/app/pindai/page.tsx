@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Pindai Barang" };
 type Belum = { id: string; resiNo: string; receiver: string; tujuan: string; status: string; koli: number; ditimbang: number };
 
 export default async function Pindai({ searchParams }: { searchParams: Promise<{ hal?: string; ok?: string }> }) {
-  await requireRole(["HUB_MANAGER","CONTAINER_DRIVER","MITRA_POS","DEPO"]);
+  await requireRole(["HUB_MANAGER","CONTAINER_DRIVER","MITRA_POS","DEPO","DRIVER"]);
   const sp = await searchParams;
   if ((await getMe()).data?.role === "HUB_MANAGER") {
     const r = await staffRpc<Belum[]>("gudang_asal_antrean");

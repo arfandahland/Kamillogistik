@@ -1455,7 +1455,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("AI10 CSV manifest lengkap: ringkasan, voyage, pelabuhan, dan kolom pengirim, penerima, alamat, wilayah, berat, ukuran", unduh.status() === 200 && /text\/csv/.test(unduh.headers()["content-type"] || "") && /VY-2611-UJI/.test(ut) && /Pelabuhan Soekarno-Hatta Makassar/.test(ut) && /Alamat penerima/.test(ut) && /Kecamatan/.test(ut) && /Volume \(m3\)/.test(ut), String(unduh.status()));
     ok("AI11 CSV manifest tidak memuat data uang", !/Rp\d|invoice|INV-/i.test(ut));
     await mgx.page.goto(`${BASE}/app/manifest/${mj}`, { waitUntil: "networkidle" });
-    ok("AI12 halaman manifest menyediakan tombol unduh isi manifest", (await mgx.page.getByRole("link", { name: /Unduh isi manifest/ }).count()) === 1);
+    ok("AI12 halaman manifest menyediakan tombol unduh isi manifest", (await mgx.page.getByRole("link", { name: /Unduh manifest Kamil/ }).count()) === 1);
     const kasirX = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
     const bocorX = await kasirX.page.request.get(`${BASE}/app/manifest/${mj}/unduh`);
     ok("AI13 Kasir cabang asal boleh mengunduh isi manifest (Kasir yang menyusunnya)", bocorX.status() === 200);

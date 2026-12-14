@@ -3283,3 +3283,21 @@ a.homebadge, a.tt-judul, button.switch, .pager-nav a, summary { min-height: 40px
   .palet li button.on { background: rgba(200, 248, 240, .12); }
   .palet-kosong { padding: 18px; color: var(--muted); }
 }
+
+/* ===== HP: tampilan lebih sederhana (arahan pemilik, 14 Des 2026). Hanya token tema; hanya di bawah 768px. =====
+   Satu ide per layar: header ramping, kartu angka satu baris (ikon, angka, label), teks pendamping disembunyikan,
+   tombol utama lebar penuh, target sentuh minimal 48px. */
+@media (max-width: 767px) {
+  body:has(.appshell) .shead { padding-bottom: 56px; border-radius: 0 0 28px 28px; }
+  body:has(.appshell) .shead b.nm { font-size: 20px; }
+  body:has(.appshell) .shead .rolechip { margin-top: 6px; font-size: 12px; padding: 3px 11px; }
+  body:has(.appshell) .stats.dash { gap: 10px; }
+  body:has(.appshell) .stats.dash .stat { grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; row-gap: 0; align-items: center; padding: 12px; border-radius: 18px; }
+  body:has(.appshell) .stats.dash .stat .si { grid-row: 1 / span 2; width: 36px; height: 36px; margin: 0; border-radius: 12px; }
+  body:has(.appshell) .stats.dash .stat b { font-size: clamp(20px, 6vw, 26px); }
+  body:has(.appshell) .stats.dash .stat .sl { margin-top: 2px; font-size: 12.5px; line-height: 1.25; }
+  body:has(.appshell) .stats.dash .stat .ssub { display: none; }
+  body:has(.appshell) main .btn, body:has(.appshell) main button.shine, body:has(.appshell) main a.shine { min-height: 48px; }
+  body:has(.appshell) .stats.dash .stat { min-height: 0; align-content: center; }
+  body:has(.appshell) .tabbar .tab { min-height: 52px; }
+}
