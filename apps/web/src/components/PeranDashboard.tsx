@@ -225,10 +225,21 @@ export type DepoData = {
   hariIni: { langkah: number; diterima: number; diukur: number }; tren: { d: string; n: number }[];
 };
 export type DepoDariOps = { id: string; kode: string; tujuan: string | null; resi: number };
-export function DepoDash({ d, dariOps = [] }: { d: DepoData; dariOps?: DepoDariOps[] }) {
+export function DepoDash({ d, dariOps = [], jenis }: { d: DepoData; dariOps?: DepoDariOps[]; jenis?: string | null }) {
+  const curah = jenis === "CURAH";
+  // Satu tugas berikutnya, satu tombol besar.
+  const m0 = dariOps[0];
+  const next = m0 ? { href: `/app/manifest/${m0.id}`, t: `Terima manifest ${m0.kode}`, s: `Ke ${m0.tujuan ?? "-"} · ${m0.resi} resi` }
+    : d.siapBongkar > 0 ? { href: "/app/depo/masuk", t: "Bongkar manifest yang tiba", s: `${d.siapBongkar} manifest siap dibongkar` }
+    : d.siapMuat > 0 ? { href: "/app/depo/muat", t: "Lanjut muat", s: curah ? `${d.siapMuat} barang siap dimuat. Catat tonase dan nama kapal.` : `${d.siapMuat} barang siap dimuat ke kontainer` }
+    : null;
   return (
     <section className="hub stack wrap" aria-label="Dashboard admin depo">
       <h1 className="sr-only">Dashboard admin depo {d.cabang}</h1>
+      <div className="card stack" style={{ gap: 6 }}>
+        <b>Yang perlu kamu lakukan</b>
+        {next ? (<><Link className="btn block" href={next.href}>{next.t}</Link><small className="muted">{next.s}</small></>) : <p className="muted" style={{ margin: 0 }}>Belum ada tugas. Pindai barang bila ada yang datang.</p>}
+      </div>
       <StatRow items={[
         { ikon: "down", n: d.akanTiba, label: "Manifest akan tiba", sub: d.siapBongkar > 0 ? `${d.siapBongkar} siap dibongkar` : undefined, href: "/app/depo/masuk", warm: d.siapBongkar > 0 },
         { ikon: "box", n: d.siapMuat, label: "Barang siap muat", href: "/app/depo/muat" },

@@ -1,17 +1,17 @@
 # Graph Report - Kamillogistik  (2026-12-14)
 
 ## Corpus Check
-- 1843 files · ~744,735 words
+- 1843 files · ~745,172 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 47 file(s) not represented in the graph (top: .csv 35, (none) 8, .css 2)
 
 ## Summary
-- 3607 nodes · 8925 edges · 207 communities (190 shown, 17 thin omitted)
+- 3607 nodes · 8924 edges · 207 communities (190 shown, 17 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 50 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `06e2e7df`
+- Built from commit: `2987fb7f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1016,7 +1016,7 @@ Nodes (5): Aturan, ATURAN, cocok(), penerimaDisarankan(), Petugas
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `next` connect `next` to `arus/page.tsx`, `gudang/page.tsx`, `pusat.ts`, `(publik)/[slug]/page.tsx`, `keuangan/page.tsx`, `mv/actions.ts`, `pegawai/page.tsx`, `konten/actions.ts`, `auth.ts`, `manifest/[id]/page.tsx`, `Icon`, `karir/[slug]/page.tsx`, `lamaran/page.tsx`, `auth.ts`, `Daftar`, `resi/[id]/page.tsx`, `Icon`, `langsung/page.tsx`, `components/StatRow.tsx`, `app/actions.ts`, `dependencies`, `vendor/page.tsx`, `(publik)/page.tsx`, `DriverTugas.tsx`, `AbsenForm.tsx`, `tinjau/page.tsx`, `StaffShell.tsx`, `src/app/layout.tsx`, `invoice/[token]/page.tsx`, `publicRpc.ts`, `lib/seo.ts`, `pindai/actions.ts`, `staffRpc`, `cod/actions.ts`, `StaffHome.tsx`, `handlers.ts`, `brand.ts`, `app/app/layout.tsx`, `prospek/actions.ts`, `cari/page.tsx`, `PanduanAwal.tsx`, `panduan-lanjutan.tsx`, `[resi]/page.tsx`, `waLink`, `lib/repo.ts`, `hapus-resi/page.tsx`, `ResiStepper.tsx`, `RevisiPanel.tsx`, `resi/[id]/cetak/page.tsx`, `input-absen/actions.ts`, `stok/page.tsx`, `requireRole`, `PolesUI.tsx`, `harga-publik/page.tsx`, `calon-mitra/page.tsx`, `Beranda`, `TabBar.tsx`, `bayar-tujuan/actions.ts`, `kas/page.tsx`, `layanan/[slug]/page.tsx`, `app/laporan/page.tsx`, `rekrutmen/page.tsx`, `middleware.ts`, `terima/[id]/page.tsx`, `ManifestPindai.tsx`, `kendala/page.tsx`, `BiayaManifest.tsx`, `tindak-lanjut/page.tsx`, `app/baru/page.tsx`, `manifest/page.tsx`, `BackLink.tsx`, `ekspedisi/page.tsx`, `app/masuk/page.tsx`, `marketing/komisi/page.tsx`, `HubDashboard.tsx`, `penawaran/page.tsx`, `Icon`, `depo-intake/route.ts`, `pod/route.ts`, `prioritas/route.ts`?**
-  _High betweenness centrality (0.105) - this node is a cross-community bridge._
+  _High betweenness centrality (0.113) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `requireRole()` (e.g. with `Ruang lingkup analisis` and `Dokumen proyek (baca sebelum mengubah)`) actually correct?**
   _`requireRole()` has 9 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `SITE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL` to the rest of the system?**
@@ -1024,8 +1024,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `pusat.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.06722689075630252 - nodes in this community are weakly interconnected._
 - **Why does `staffRpc()` connect `staffRpc` to `arus/page.tsx`, `gudang/page.tsx`, `app/laporan/page.tsx`, `rekrutmen/page.tsx`, `pusat.ts`, `keuangan/page.tsx`, `mv/actions.ts`, `pegawai/page.tsx`, `konten/actions.ts`, `auth.ts`, `terima/[id]/page.tsx`, `manifest/[id]/page.tsx`, `Icon`, `kendala/page.tsx`, `lamaran/page.tsx`, `auth.ts`, `BiayaManifest.tsx`, `Daftar`, `ekspor/[jenis]/route.ts`, `Icon`, `langsung/page.tsx`, `app/baru/page.tsx`, `components/StatRow.tsx`, `resi/[id]/page.tsx`, `app/actions.ts`, `manifest/page.tsx`, `tindak-lanjut/page.tsx`, `BackLink.tsx`, `app/masuk/page.tsx`, `PengirimLangganan.tsx`, `vendor/page.tsx`, `DriverTugas.tsx`, `marketing/komisi/page.tsx`, `tinjau/page.tsx`, `Icon`, `depo-intake/route.ts`, `kehadiran/route.ts`, `pod/route.ts`, `prioritas/route.ts`, `pindai/actions.ts`, `cod/actions.ts`, `brand.ts`, `app/app/layout.tsx`, `prospek/actions.ts`, `cari/page.tsx`, `hapus-resi/page.tsx`, `RevisiPanel.tsx`, `resi/[id]/cetak/page.tsx`, `input-absen/actions.ts`, `stok/page.tsx`, `requireRole`, `harga-publik/page.tsx`, `calon-mitra/page.tsx`, `Beranda`, `bayar-tujuan/actions.ts`, `kas/page.tsx`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+  _High betweenness centrality (0.067) - this node is a cross-community bridge._
 - **Should `status.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `react` to `gudang/page.tsx`, `pusat.ts`, `rekrutmen/page.tsx`, `layanan/[slug]/page.tsx`, `keuangan/page.tsx`, `konten/actions.ts`, `terima/[id]/page.tsx`, `ManifestPindai.tsx`, `auth.ts`, `Icon`, `karir/[slug]/page.tsx`, `useRealtimeNotif.ts`, `Daftar`, `tindak-lanjut/page.tsx`, `langsung/page.tsx`, `Icon`, `app/baru/page.tsx`, `BackLink.tsx`, `InvoiceForm.tsx`, `HitungVolume.tsx`, `ekspedisi/page.tsx`, `JenisKiriman.tsx`, `TimbangForm.tsx`, `app/masuk/page.tsx`, `resi.ts`, `dependencies`, `PengirimLangganan.tsx`, `Calculator.tsx`, `(publik)/page.tsx`, `vendor/page.tsx`, `DriverTugas.tsx`, `AbsenForm.tsx`, `HubDashboard.tsx`, `tinjau/page.tsx`, `penawaran/page.tsx`, `StaffShell.tsx`, `queue.ts`, `src/app/layout.tsx`, `invoice/[token]/page.tsx`, `Icon`, `publicRpc.ts`, `lib/seo.ts`, `pindai/actions.ts`, `StaffHome.tsx`, `next`, `(publik)/klaim/page.tsx`, `app/app/layout.tsx`, `PanduanAwal.tsx`, `[resi]/page.tsx`, `lib/repo.ts`, `ResiStepper.tsx`, `RevisiPanel.tsx`, `resi/[id]/cetak/page.tsx`, `PolesUI.tsx`, `calon-mitra/page.tsx`, `TabBar.tsx`?**
-  _High betweenness centrality (0.043) - this node is a cross-community bridge._
+- **Why does `Icon()` connect `Icon` to `arus/page.tsx`, `layanan/[slug]/page.tsx`, `gudang/page.tsx`, `(publik)/[slug]/page.tsx`, `keuangan/page.tsx`, `pegawai/page.tsx`, `konten/actions.ts`, `auth.ts`, `ManifestPindai.tsx`, `Icon`, `karir/[slug]/page.tsx`, `auth.ts`, `react`, `Daftar`, `tindak-lanjut/page.tsx`, `app/baru/page.tsx`, `BackLink.tsx`, `ekspedisi/page.tsx`, `app/masuk/page.tsx`, `resi.ts`, `vendor/page.tsx`, `(publik)/page.tsx`, `Calculator.tsx`, `DriverTugas.tsx`, `AbsenForm.tsx`, `HubDashboard.tsx`, `tinjau/page.tsx`, `penawaran/page.tsx`, `StaffShell.tsx`, `queue.ts`, `Icon`, `invoice/[token]/page.tsx`, `publicRpc.ts`, `lib/seo.ts`, `pindai/actions.ts`, `staffRpc`, `StaffHome.tsx`, `next`, `(publik)/klaim/page.tsx`, `brand.ts`, `app/app/layout.tsx`, `cari/page.tsx`, `PanduanAwal.tsx`, `[resi]/page.tsx`, `waLink`, `ResiStepper.tsx`, `resi/[id]/cetak/page.tsx`, `stok/page.tsx`, `requireRole`, `Beranda`, `TabBar.tsx`?**
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._

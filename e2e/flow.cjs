@@ -1455,7 +1455,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("AI10 CSV manifest lengkap: ringkasan, voyage, pelabuhan, dan kolom pengirim, penerima, alamat, wilayah, berat, ukuran", unduh.status() === 200 && /text\/csv/.test(unduh.headers()["content-type"] || "") && /VY-2611-UJI/.test(ut) && /Pelabuhan Soekarno-Hatta Makassar/.test(ut) && /Alamat penerima/.test(ut) && /Kecamatan/.test(ut) && /Volume \(m3\)/.test(ut), String(unduh.status()));
     ok("AI11 CSV manifest tidak memuat data uang", !/Rp\d|invoice|INV-/i.test(ut));
     await mgx.page.goto(`${BASE}/app/manifest/${mj}`, { waitUntil: "networkidle" });
-    ok("AI12 halaman manifest menyediakan tombol unduh isi manifest", (await mgx.page.getByRole("link", { name: /Unduh manifest Kamil/ }).count()) === 1);
+    ok("AI12 halaman manifest menyediakan tombol unduh isi manifest", (await mgx.page.locator("a", { hasText: /Unduh manifest Kamil/ }).count()) === 1);
     const kasirX = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
     const bocorX = await kasirX.page.request.get(`${BASE}/app/manifest/${mj}/unduh`);
     ok("AI13 Kasir cabang asal boleh mengunduh isi manifest (Kasir yang menyusunnya)", bocorX.status() === 200);
@@ -1906,7 +1906,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     let tersimpan = "";
     for (let i = 0; i < 20 && tersimpan !== "126-12345675|LOLOS"; i++) { tersimpan = dbq(`SELECT moda_detail->>'smu' || '|' || (moda_detail->>'xray') FROM manifests WHERE id = '${idModa}';`); if (tersimpan !== "126-12345675|LOLOS") await new Promise((r) => setTimeout(r, 500)); }
     ok("AQ7 data SMU dan X-Ray tersimpan", tersimpan === "126-12345675|LOLOS", tersimpan);
-    ok("AQ8 tombol Kirim lewat WhatsApp pada manifest terisi ringkasan", ((await ko.page.getByRole("link", { name: /Kirim lewat WhatsApp/ }).first().getAttribute("href")) || "").includes("wa.me/?text="));
+    ok("AQ8 tombol Kirim lewat WhatsApp pada manifest terisi ringkasan", ((await ko.page.locator("a", { hasText: /Kirim lewat WhatsApp/ }).first().getAttribute("href")) || "").includes("wa.me/?text="));
     dbq(`UPDATE manifests SET status = 'SEALED', sealed_at = now() WHERE id = '${idModa}' AND status = 'OPEN';`);
     await ko.page.goto(`${BASE}/app/manifest/${idModa}/surat-jalan`, { waitUntil: "networkidle" });
     const sj = await ko.page.locator("body").innerText();

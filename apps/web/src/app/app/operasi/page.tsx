@@ -40,6 +40,12 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <div className="pghead"><div><h1>Tugas operasional</h1><p className="muted">Serahkan manifest siap kirim ke PIC, dan tugaskan manifest ke Driver.</p></div></div>
       <StatRow items={[{ ikon: "layers", n: tunggu.length, label: "Menunggu diserahkan", sub: tunggu.length ? "Serahkan ke PIC" : "Semua sudah diserahkan", warm: tunggu.length > 0 }, { ikon: "check", n: beres.length, label: "Sudah diserahkan", sub: "20 terakhir" }]} />
+      <div className="card stack" style={{ gap: 6 }}>
+        <b>Yang perlu kamu lakukan</b>
+        {me.role === "KEPALA_OPS" && berangkat.length > 0 ? (<><Link className="btn block" href={`/app/manifest/${berangkat[0]!.id}`}>Berangkatkan manifest {berangkat[0]!.code}</Link><small className="muted">{berangkat.length} manifest siap berangkat.</small></>)
+          : tunggu.length > 0 ? (<><a className="btn block" href="#serah">Serahkan manifest ke PIC</a><small className="muted">{tunggu.length} manifest menunggu diserahkan.</small></>)
+          : <p className="muted" style={{ margin: 0 }}>Tidak ada tugas mendesak.</p>}
+      </div>
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {(sp.e || q.error) && <div className="err" role="alert">{sp.e ?? q.error}</div>}
 
@@ -76,7 +82,7 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
       </section>
 
 
-      <section className="card sek" aria-label="Manifest menunggu diserahkan">
+      <section id="serah" className="card sek" aria-label="Manifest menunggu diserahkan">
         <Kepala ikon="swap" judul="Menunggu diserahkan ke PIC" n={tunggu.length} ket="Sistem memilih PIC yang cocok otomatis" />
         {tunggu.length === 0 && <p className="sekkosong">Tidak ada manifest yang menunggu.</p>}
         <Daftar p={sp.hal} path="/app/operasi" satuan="manifest" kelas="sekdaftar" items={tunggu.map((m) => (

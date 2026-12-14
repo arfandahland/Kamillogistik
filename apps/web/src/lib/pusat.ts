@@ -100,7 +100,7 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
     case "FINANCE_CABANG": return { judul: "Pusat Keuangan Cabang", sapa: "Pembayaran barang di cabang tujuan dan tutup kas.", grup: [
       G("uang", "", "Uang cabang", "Validasi pembayaran dan tutup kas.", "cash", [BAYARTUJ, KAS, { href: "/app/marketing/laporan", icon: "users", t: "Laporan marketing", d: "Resi cabang Anda per marketing, lengkap dengan omzet." }]), AKUN] };
     case "DEPO": return { judul: "Pusat Depo", sapa: "Validasi fisik barang di kontainer, manifest, dan depo. Resi dibuat Kasir.", grup: [
-      G("lain", "Lainnya", "Alat bantu depo", "Timbang dan cari resi. Kendala dilaporkan dari kartu resi.", "grid", [GUDANG, TIMBANG, CARI]), AKUN] };
+      G("lain", "Lainnya", "Alat bantu depo", "Cari resi. Kendala dilaporkan dari kartu resi.", "grid", [CARI]), AKUN] };
     case "HUB_MANAGER": return { judul: "Pusat Gudang", sapa: "Timbang, penempatan, sortir, dan kendala di gudang cabang Anda.", grup: [
       G("gudang", "Gudang", "Barang di gudang", "Isi berat barang, tempatkan, sortir, dan tangani kendala.", "layers", [TIMBANG, GUDANG, SORTIR, KENDALA, ARUS, CARI]), AKUN] };
     case "DRIVER": return { judul: "Pusat Kurir", sapa: "Tugas jemput dan antar Anda.", grup: [

@@ -35,6 +35,12 @@ export default function HubDashboard({ d, pesanOwner, kendala = 0, transit = 0 }
   return (
     <section className="hub stack" aria-label="Dashboard manajer gudang">
       <h1 className="sr-only">Dashboard {d.cabang}</h1>
+      <div className="card stack" style={{ gap: 6 }}>
+        <b>Yang perlu kamu lakukan</b>
+        {belum > 0 ? (<><Link className="btn block" href="/app/pindai">Proses barang berikutnya</Link><small className="muted">{belum} barang menunggu: terima, timbang, cek kondisi, taruh di rak. Pindai kodenya untuk mulai.</small></>)
+          : d.selisih.length + d.serah.length > 0 ? (<><Link className="btn block" href="/app/serah">Selesaikan serah terima dan selisih</Link><small className="muted">{d.serah.length} serah terima dan {d.selisih.length} selisih muatan menunggu.</small></>)
+          : <p className="muted" style={{ margin: 0 }}>Tidak ada barang menunggu. Pindai barang yang baru datang.</p>}
+      </div>
       <StatRow items={[
         { ikon: "scale", n: belum, label: "Menunggu diproses", sub: "Terima, ukur, QC, tempatkan", href: "/app/pindai", warm: belum > 0 },
         { ikon: "check", n: siapKirim, label: "Stok siap kirim", sub: "Sudah ditimbang dan ditempatkan", href: "/app/gudang" },
