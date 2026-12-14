@@ -18,7 +18,7 @@ type Beres = { id: string; kode: string; moda: Moda; tujuanSj: string | null; tu
 const JALUR: Record<string, string> = { KONTAINER: "PIC Kontainer", CURAH: "PIC Curah" };
 
 /** Kepala Operasional: manifest siap kirim yang menunggu diserahkan ke PIC. PIC dipilih otomatis; cukup satu ketukan. */
-export default async function Operasi({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string; hal?: string; hd?: string; hs?: string }> }) {
+export default async function Operasi({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string; hal?: string; hd?: string; hs?: string; t?: string }> }) {
   const me = await requireRole(["KEPALA_OPS", "SUPER_ADMIN", "OWNER"]);
   const bisaSerah = me.role !== "OWNER"; // Pemilik hanya memantau
   const sp = await searchParams;
@@ -33,6 +33,7 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
   const siap = st.data?.siap ?? [], bermasalah = st.data?.bermasalah ?? [];
   const maks = Math.max(1, ...drivers.map((d) => d.resi));
   const tunggu = q.data?.menunggu ?? [], beres = q.data?.diserahkan ?? [];
+  const tab = ["serah", "driver", "stok"].includes(sp.t ?? "") ? (sp.t as string) : "serah";
   const Kepala = ({ ikon, judul, n, ket }: { ikon: "layers" | "truck" | "check" | "swap" | "alert" | "ship"; judul: string; n?: number; ket?: string }) => (
     <header className="sekhead"><span className="sekik"><Icon name={ikon} size={20} /></span><span className="sekjd"><h2>{judul}</h2>{ket && <small>{ket}</small>}</span>{n !== undefined && <span className="sekn">{n}</span>}</header>
   );
@@ -43,13 +44,18 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
       <div className="card stack" style={{ gap: 6 }}>
         <b>Yang perlu kamu lakukan</b>
         {me.role === "KEPALA_OPS" && berangkat.length > 0 ? (<><Link className="btn block" href={`/app/manifest/${berangkat[0]!.id}`}>Berangkatkan manifest {berangkat[0]!.code}</Link><small className="muted">{berangkat.length} manifest siap berangkat.</small></>)
-          : tunggu.length > 0 ? (<><a className="btn block" href="#serah">Serahkan manifest ke PIC</a><small className="muted">{tunggu.length} manifest menunggu diserahkan.</small></>)
+          : tunggu.length > 0 ? (<><Link className="btn block" href="/app/operasi?t=serah">Serahkan manifest ke PIC</Link><small className="muted">{tunggu.length} manifest menunggu diserahkan.</small></>)
           : <p className="muted" style={{ margin: 0 }}>Tidak ada tugas mendesak.</p>}
       </div>
+      <nav className="chips kapsul" aria-label="Bagian tugas">
+        {[{ k: "serah", t: "Serahkan ke PIC", n: tunggu.length + berangkat.length }, { k: "driver", t: "Tugaskan driver", n: mans.length }, { k: "stok", t: "Masalah stok", n: bermasalah.length }].map((x) => (
+          <Link key={x.k} href={`/app/operasi?t=${x.k}`} className={`chip ${tab === x.k ? "on" : ""}`} aria-current={tab === x.k ? "page" : undefined}>{x.t} <span className="pill">{x.n}</span></Link>
+        ))}
+      </nav>
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {(sp.e || q.error) && <div className="err" role="alert">{sp.e ?? q.error}</div>}
 
-      {me.role === "KEPALA_OPS" && (
+      {tab === "serah" && me.role === "KEPALA_OPS" && (
         <section className="card sek" aria-label="Manifest siap berangkat">
           <Kepala ikon="ship" judul="Siap berangkat" n={berangkat.length} ket="Manifest yang sudah diikat Kasir masuk di sini otomatis. Buka, lalu catat keberangkatan" />
           {berangkat.length === 0 && <p className="sekkosong">Belum ada manifest yang siap berangkat.</p>}
@@ -61,16 +67,19 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
         </section>
       )}
 
+      {tab === "stok" && (
       <section className="card sek" aria-label="Stok siap kirim">
         <Kepala ikon="layers" judul="Stok siap kirim" n={siap.length} ket="Lolos QC di gudang. Masuk otomatis, tanpa serah manual" />
         {siap.length === 0 && <p className="sekkosong">Belum ada stok siap kirim.</p>}
-        <Daftar p={sp.hs} param="hs" path="/app/operasi" params={{ hal: sp.hal, hd: sp.hd }} satuan="resi" kelas="sekdaftar" ukuran={6} tanpaSaring items={siap.map((x) => (
+        <Daftar p={sp.hs} param="hs" path="/app/operasi" params={{ hal: sp.hal, hd: sp.hd, t: "stok" }} satuan="resi" kelas="sekdaftar" ukuran={6} tanpaSaring items={siap.map((x) => (
           <Link key={x.id} href={`/app/resi/${x.id}`} className="sekitem">
             <div className="sekbaris"><b className="mono">{x.resiNo}</b><span className="pill done">Siap kirim</span></div>
             <p className="sekmeta">{x.receiver} · {x.tujuan}<br />{x.koli} koli · {Number(x.kg).toLocaleString("id-ID")} kg{x.gudang ? ` · ${x.gudang}` : ""}</p>
           </Link>))} />
       </section>
+      )}
 
+      {tab === "stok" && (
       <section className="card sek" aria-label="Stok bermasalah">
         <Kepala ikon="alert" judul="Stok bermasalah" n={bermasalah.length} ket="Rusak, kurang, atau ada kendala. Otomatis masuk di sini" />
         {bermasalah.length === 0 && <p className="sekkosong">Tidak ada barang bermasalah.</p>}
@@ -80,12 +89,14 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
             <p className="sekmeta">{x.receiver} · {x.tujuan}{x.catatan ? <><br />{x.catatan}</> : null}</p>
           </Link></li>))}</ul>
       </section>
+      )}
 
 
+      {tab === "serah" && (
       <section id="serah" className="card sek" aria-label="Manifest menunggu diserahkan">
         <Kepala ikon="swap" judul="Menunggu diserahkan ke PIC" n={tunggu.length} ket="Sistem memilih PIC yang cocok otomatis" />
         {tunggu.length === 0 && <p className="sekkosong">Tidak ada manifest yang menunggu.</p>}
-        <Daftar p={sp.hal} path="/app/operasi" satuan="manifest" kelas="sekdaftar" items={tunggu.map((m) => (
+        <Daftar p={sp.hal} path="/app/operasi" params={{ t: "serah" }} satuan="manifest" kelas="sekdaftar" items={tunggu.map((m) => (
             <article key={m.id} className="sekitem">
               <div className="sekbaris"><b className="mono">{m.kode}</b><span className="pill wait">{m.tujuanSj ? JALUR[m.tujuanSj] ?? m.tujuanSj : "PIC"}</span></div>
               <p className="sekmeta">{m.asal ?? "-"} → {m.tujuan ?? "-"}<br />{MODA_LABEL[m.moda]} · {m.resi} resi{m.sealedAt ? ` · disegel ${tanggalWaktu(m.sealedAt)}` : ""}</p>
@@ -97,12 +108,13 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
             </article>
           ))} />
       </section>
+      )}
 
-      {bisaSerah && (
+      {tab === "driver" && bisaSerah && (
         <section className="card sek" aria-label="Tugaskan manifest ke Driver">
           <Kepala ikon="truck" judul="Tugaskan ke Driver" n={mans.length} ket="Pilih Driver untuk tiap manifest siap kirim" />
           {mans.length === 0 && <p className="sekkosong">Tidak ada manifest siap kirim.</p>}
-          <Daftar p={sp.hd} param="hd" path="/app/operasi" params={{ hal: sp.hal }} satuan="manifest" kelas="sekdaftar" ukuran={6} tanpaSaring items={mans.map((m) => (
+          <Daftar p={sp.hd} param="hd" path="/app/operasi" params={{ hal: sp.hal, t: "driver" }} satuan="manifest" kelas="sekdaftar" ukuran={6} tanpaSaring items={mans.map((m) => (
             <div key={m.id} className="sekitem">
               <div className="sekbaris"><b className="mono">{m.kode}</b><span className={`pill ${m.driverNama ? "go" : "wait"}`}>{m.driverNama ?? "Belum ada Driver"}</span></div>
               <p className="sekmeta">{m.asal ?? "-"} → {m.tujuan ?? "-"}<br />{MODA_LABEL[m.moda]} · {m.resi} resi</p>
@@ -117,6 +129,7 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
             </div>))} />
         </section>)}
 
+      {tab === "driver" && (
       <section className="card sek" aria-label="Beban Driver">
         <Kepala ikon="layers" judul="Beban Driver" n={drivers.length} />
         {(dp.data?.mengendap ?? 0) > 0 && <p className="hint" role="status">{dp.data!.mengendap} resi sudah lebih dari 3 hari di gudang dan belum masuk manifest.</p>}
@@ -124,8 +137,9 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
           <ul className="sekdaftar">{drivers.map((d) => <li key={d.id} className="sekitem"><div className="sekbaris"><b>{d.nama}</b><small>{d.manifest} manifest · {d.resi} resi</small></div><span className="sekbar" aria-hidden><i style={{ width: `${Math.max(4, Math.round((d.resi / maks) * 100))}%` }} /></span></li>)}</ul>
         )}
       </section>
+      )}
 
-      {beres.length > 0 && (
+      {tab === "serah" && beres.length > 0 && (
         <section className="card sek" aria-label="Manifest sudah diserahkan">
           <Kepala ikon="check" judul="Sudah diserahkan" n={beres.length} ket="20 terakhir" />
           <ul className="sekdaftar">
