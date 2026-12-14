@@ -100,13 +100,13 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
     case "FINANCE_CABANG": return { judul: "Pusat Keuangan Cabang", sapa: "Pembayaran barang di cabang tujuan dan tutup kas.", grup: [
       G("uang", "", "Uang cabang", "Validasi pembayaran dan tutup kas.", "cash", [BAYARTUJ, KAS, { href: "/app/marketing/laporan", icon: "users", t: "Laporan marketing", d: "Resi cabang Anda per marketing, lengkap dengan omzet." }]), AKUN] };
     case "DEPO": return { judul: "Pusat Depo", sapa: "Validasi fisik barang di kontainer, manifest, dan depo. Resi dibuat Kasir.", grup: [
-      G("lain", "Lainnya", "Alat bantu depo", "Cari resi. Kendala dilaporkan dari kartu resi.", "grid", [CARI]), AKUN] };
+      G("lain", "", "Alat bantu depo", "Cari resi. Kendala dilaporkan dari kartu resi.", "grid", [CARI]), AKUN] };
     case "HUB_MANAGER": return { judul: "Pusat Gudang", sapa: "Timbang, penempatan, sortir, dan kendala di gudang cabang Anda.", grup: [
       G("gudang", "Gudang", "Barang di gudang", "Isi berat barang, tempatkan, sortir, dan tangani kendala.", "layers", [TIMBANG, GUDANG, SORTIR, KENDALA, ARUS, CARI]), AKUN] };
     case "DRIVER": return { judul: "Pusat Kurir", sapa: "Tugas jemput dan antar Anda.", grup: [
       G("lain", "Lainnya", "Setoran", "Setoran COD dari penerima. Kendala dilaporkan dari kartu resi.", "grid", [CODM]), AKUN] };
     case "CONTAINER_DRIVER": return { judul: "Pusat Sopir", sapa: "Muatan yang Anda bawa.", grup: [
-      G("lain", "Lainnya", "Alat bantu", "Cari resi. Kendala dilaporkan dari kartu resi.", "grid", [CARI]), AKUN] };
+      AKUN] };
     case "CS_SALES": return { judul: "Pusat Layanan Pelanggan", sapa: "Pelanggan, pesanan, dan keluhan.", grup: [
       G("layanan", "Layanan", "Pelanggan", "Hubungi, hitung ongkir, dan cari resi.", "users", [DIHUBUNGI, ONGKIR, CARI]), AKUN] };
     case "FINANCE": return { judul: "Pusat Keuangan", sapa: "Uang masuk, tagihan, biaya, dan laporan.", grup: [
