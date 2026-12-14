@@ -133,6 +133,12 @@ export async function isiModa(fd: FormData) {
   await hasil(id, "manifest_moda_set", { p_id: id, p_data: data }, "Data moda disimpan.");
 }
 
+export async function isiCurah(fd: FormData) {
+  const id = str(fd, "id");
+  const tonase = Number(str(fd, "tonase").replace(",", "."));
+  await hasil(id, "manifest_curah_set", { p_id: id, p_kapal: str(fd, "kapal"), p_tonase: Number.isFinite(tonase) ? tonase : null }, "Tonase dan nama kapal tersimpan.");
+}
+
 export async function terimaSemuaManifest(fd: FormData) {
   const id = str(fd, "id");
   const r = await staffRpc<{ scanned: number }>("manifest_accept_all", { p_id: id });

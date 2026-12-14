@@ -12,3 +12,7 @@ BEGIN
   IF n <> 0 THEN RAISE EXCEPTION 'laporan ganda per cabang (%)', n; END IF;
 END $$;
 SELECT 'laporan_shift OK';
+DO $$ BEGIN
+  IF has_function_privilege('anon', 'public.manifest_curah_set(uuid,text,numeric)', 'EXECUTE') THEN RAISE EXCEPTION 'manifest_curah_set bisa dipanggil anonim'; END IF;
+END $$;
+SELECT 'curah_set OK';

@@ -10,7 +10,7 @@ import ManifestPindai from "@/components/ManifestPindai";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import JagaAntreanBongkar from "@/components/JagaAntreanBongkar";
-import { terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
+import { isiCurah, terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
 import Potong from "@/components/Potong";
 import BackLink from "@/components/BackLink";
 import ReconPanel, { type Recon } from "@/components/ReconPanel";
@@ -68,7 +68,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   const tugas: string | null =
     m.pendingToMe ? "Periksa muatan, lalu tekan \"Ya, manifest sudah saya terima\"."
     : m.status === "OPEN" && kasirAsal ? "Tambahkan resi yang sudah ditimbang, isi data pengangkutan, lalu segel manifest."
-    : m.status === "SEALED" && picAsal ? (picSiap ? "Sortir barang, lalu berangkatkan manifest." : "Terima manifest dari gudang asal.")
+    : m.status === "SEALED" && picAsal ? (picSiap ? (m.sjTujuan === "CURAH" && !m.modaDetail?.tonase ? "Isi tonase dan nama kapal, lalu sortir dan berangkatkan manifest." : "Sortir barang, lalu berangkatkan manifest.") : "Terima manifest dari gudang asal.")
     : m.status === "SEALED" && atOrigin && (m.iAmHolder || !m.holder) && !m.pendingTo ? "Serahkan manifest ke sopir atau PIC."
     : m.status === "IN_TRANSIT" && (atDest || picTujuan || sopir) ? "Menunggu manifest tiba. Tandai tiba saat kapal atau truk sampai."
     : bongkar ? "Pindai barang satu per satu untuk membongkar manifest."
@@ -96,7 +96,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             {m.container && (<><dt>Kontainer / AWB</dt><dd>{m.container}</dd></>)}
             {m.carrier && (<><dt>{m.mode === "UDARA" ? "Penerbangan" : m.mode === "DARAT" ? "Truk" : "Kapal"}</dt><dd>{m.carrier}</dd></>)}
             {m.voyage && (<><dt>Nomor voyage</dt><dd>{m.voyage}</dd></>)}
-            {Object.entries(m.modaDetail ?? {}).map(([k, v]) => (<span key={k} style={{ display: "contents" }}><dt>{({ sopir: "Sopir", sopirHp: "HP sopir", segelBox: "Segel box", hubTransit: "Hub transit", smu: "SMU / AWB", maskapai: "Maskapai", penerbangan: "Penerbangan", xray: "X-Ray", berbahaya: "Barang berbahaya", reroute: "Alih penerbangan" } as Record<string, string>)[k] ?? k}</dt><dd>{v}</dd></span>))}
+            {Object.entries(m.modaDetail ?? {}).map(([k, v]) => (<span key={k} style={{ display: "contents" }}><dt>{({ sopir: "Sopir", sopirHp: "HP sopir", segelBox: "Segel box", hubTransit: "Hub transit", smu: "SMU / AWB", maskapai: "Maskapai", penerbangan: "Penerbangan", xray: "X-Ray", berbahaya: "Barang berbahaya", reroute: "Alih penerbangan", kapalCurah: "Nama kapal curah", tonase: "Tonase (ton)" } as Record<string, string>)[k] ?? k}</dt><dd>{v}</dd></span>))}
             {m.portLoad && (<><dt>Pelabuhan muat</dt><dd>{m.portLoad}</dd></>)}
             {m.portUnload && (<><dt>Pelabuhan bongkar</dt><dd>{m.portUnload}</dd></>)}
             {m.seal && (<><dt>Nomor segel</dt><dd>{m.seal}</dd></>)}
@@ -266,6 +266,16 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             <div className="rbf"><label className="f" htmlFor="pmuat">Pelabuhan atau bandara muat</label><input id="pmuat" name="muat" defaultValue={m.portLoad ?? ""} maxLength={80} autoComplete="off" /></div>
             <div className="rbf"><label className="f" htmlFor="pbongkar">Pelabuhan atau bandara bongkar</label><input id="pbongkar" name="bongkar" defaultValue={m.portUnload ?? ""} maxLength={80} autoComplete="off" /></div>
             <SubmitButton className="btn ghost" steps={["Menyimpan…"]}>Simpan voyage dan pelabuhan</SubmitButton>
+          </form>
+        )}
+
+        {picAsal && m.mode === "LAUT" && m.sjTujuan === "CURAH" && ["SEALED", "IN_TRANSIT"].includes(m.status) && (
+          <form action={isiCurah} className="card rbsek">
+            <h2 className="cardh">Tonase dan nama kapal</h2><input type="hidden" name="id" value={m.id} />
+            <p className="hint" style={{ marginTop: 0 }}>Muatan curah dicatat per tonase, bukan per koli.</p>
+            <div className="rbf"><label className="f" htmlFor="cr-kapal">Nama kapal</label><input id="cr-kapal" name="kapal" required minLength={2} maxLength={80} defaultValue={m.modaDetail?.kapalCurah ?? ""} autoComplete="off" /></div>
+            <div className="rbf"><label className="f" htmlFor="cr-ton">Tonase (ton)</label><input id="cr-ton" name="tonase" required inputMode="decimal" defaultValue={m.modaDetail?.tonase ?? ""} placeholder="Contoh: 12,5" autoComplete="off" /></div>
+            <SubmitButton className="btn block" steps={["Menyimpan…"]}>Simpan tonase dan kapal</SubmitButton>
           </form>
         )}
 
