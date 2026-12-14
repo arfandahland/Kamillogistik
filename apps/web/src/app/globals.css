@@ -3301,3 +3301,19 @@ a.homebadge, a.tt-judul, button.switch, .pager-nav a, summary { min-height: 40px
   body:has(.appshell) .stats.dash .stat { min-height: 0; align-content: center; }
   body:has(.appshell) .tabbar .tab { min-height: 52px; }
 }
+
+/* Dokumen manifest dilipat: aksi utama tidak tertimbun deretan tombol cetak dan unduh. Hanya token tema. */
+details.dokumen { margin-top: 10px; }
+details.dokumen > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; }
+details.dokumen > summary::-webkit-details-marker { display: none; }
+details.dokumen[open] > summary { margin-bottom: 10px; }
+
+/* Kotak tugas di atas detail manifest. Hanya token tema. */
+.tugasbox { border-left: 4px solid #34e0ba; }
+.tugasbox p { font-size: 15px; }
+
+/* Beranda Sopir: satu tombol utama selebar kartu, opsi jarang dilipat. Hanya token tema. */
+.btn.block { width: 100%; min-height: 56px; font-size: 16px; justify-content: center; }
+details.lainnya > summary { cursor: pointer; list-style: none; color: var(--muted, inherit); font-size: 14px; padding: 8px 0; }
+details.lainnya > summary::-webkit-details-marker { display: none; }
+.danger-text { color: var(--st-bad); }

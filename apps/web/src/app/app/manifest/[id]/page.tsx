@@ -64,12 +64,23 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   const bongkar = m.status === "ARRIVED" && (atDest || picTujuan) && !m.pendingTo; // gudang tujuan membongkar langsung, tanpa syarat serah terima dari sopir
   const kurang = m.totals.items - m.totals.scanned;
   const bukaKasus = m.cases.filter((c) => c.status === "OPEN");
+  // Satu kalimat tugas berikutnya untuk peran yang sedang membuka halaman (null bila tidak ada tugas).
+  const tugas: string | null =
+    m.pendingToMe ? "Periksa muatan, lalu tekan \"Ya, manifest sudah saya terima\"."
+    : m.status === "OPEN" && kasirAsal ? "Tambahkan resi yang sudah ditimbang, isi data pengangkutan, lalu segel manifest."
+    : m.status === "SEALED" && picAsal ? (picSiap ? "Sortir barang, lalu berangkatkan manifest." : "Terima manifest dari gudang asal.")
+    : m.status === "SEALED" && atOrigin && (m.iAmHolder || !m.holder) && !m.pendingTo ? "Serahkan manifest ke sopir atau PIC."
+    : m.status === "IN_TRANSIT" && (atDest || picTujuan || sopir) ? "Menunggu manifest tiba. Tandai tiba saat kapal atau truk sampai."
+    : bongkar ? "Pindai barang satu per satu untuk membongkar manifest."
+    : m.status === "ARRIVED" && sopir && m.iAmHolder && !m.pendingTo ? "Serahkan manifest ke gudang tujuan."
+    : null;
 
   return (
     <main className="wrap section stack detail">
       <BackLink href="/app/manifest" ke="daftar manifest" />
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {sp.e && <div className="err" role="alert">{sp.e}</div>}
+      {tugas && <div className="card tugasbox" role="note"><b>Yang perlu kamu lakukan</b><p style={{ margin: "4px 0 0" }}>{tugas}</p></div>}
 
       <div className="dcols">
         <div className="dkol">
@@ -96,7 +107,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             {m.note && (<><dt>Catatan</dt><dd>{m.note}</dd></>)}
           </dl>
           {m.mode === "LAUT" && m.sjTujuan && <p className="hint" style={{ marginBottom: 8 }}>Jenis kapal: <strong>{m.sjTujuan === "CURAH" ? "Kapal curah" : "Kapal kontainer"}</strong>. Mengikuti pilihan saat resi dibuat; surat jalan otomatis ke {m.sjTujuan === "CURAH" ? "PIC Curah" : "PIC Kontainer"}.</p>}
-          <div className="resiact"><Link className="btn" href={`/app/manifest/${m.id}/cetak`}><Icon name="print" size={20} /> Cetak manifest Kamil (lengkap)</Link>{m.mode === "LAUT" && <Link className="btn ghost" href={`/app/manifest/${m.id}/cetak?jenis=pelayaran`}><Icon name="print" size={20} /> Cetak manifest pelayaran (volume)</Link>}{m.status !== "OPEN" && <Link className="btn ghost" href={`/app/manifest/${m.id}/surat-jalan`}><Icon name="file" size={20} /> Surat jalan pelabuhan</Link>}<a className="btn ghost" href={`/app/manifest/${m.id}/unduh`}><Icon name="file" size={20} /> Unduh manifest Kamil (CSV)</a>{m.mode === "LAUT" && <a className="btn ghost" href={`/app/manifest/${m.id}/unduh?jenis=pelayaran`}><Icon name="file" size={20} /> Unduh manifest pelayaran (CSV)</a>}<a className="btn wabtn" href={waLink(`Manifest ${m.code}\n${m.origin.city} → ${m.dest.city} (${MODA_LABEL[m.mode]})\nStatus: ${MANIFEST_STATUS_LABEL[m.status]}\n${m.totals.resi} resi, ${m.totals.items} barang, ${Number(m.totals.kg).toLocaleString("id-ID")} kg${m.container ? `\n${m.mode === "UDARA" ? "AWB" : m.mode === "DARAT" ? "Plat truk" : "Kontainer"}: ${m.container}` : ""}${m.carrier ? `\nPengangkut: ${m.carrier}` : ""}${m.seal ? `\nSegel: ${m.seal}` : ""}`).replace("https://wa.me/" + BRAND.whatsappNumber, "https://wa.me/")} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Kirim lewat WhatsApp</a></div>
+          <details className="dokumen"><summary className="btn ghost"><Icon name="file" size={20} /> Dokumen: cetak, unduh, kirim WA</summary><div className="resiact"><Link className="btn" href={`/app/manifest/${m.id}/cetak`}><Icon name="print" size={20} /> Cetak manifest Kamil (lengkap)</Link>{m.mode === "LAUT" && <Link className="btn ghost" href={`/app/manifest/${m.id}/cetak?jenis=pelayaran`}><Icon name="print" size={20} /> Cetak manifest pelayaran (volume)</Link>}{m.status !== "OPEN" && <Link className="btn ghost" href={`/app/manifest/${m.id}/surat-jalan`}><Icon name="file" size={20} /> Surat jalan pelabuhan</Link>}<a className="btn ghost" href={`/app/manifest/${m.id}/unduh`}><Icon name="file" size={20} /> Unduh manifest Kamil (CSV)</a>{m.mode === "LAUT" && <a className="btn ghost" href={`/app/manifest/${m.id}/unduh?jenis=pelayaran`}><Icon name="file" size={20} /> Unduh manifest pelayaran (CSV)</a>}<a className="btn wabtn" href={waLink(`Manifest ${m.code}\n${m.origin.city} → ${m.dest.city} (${MODA_LABEL[m.mode]})\nStatus: ${MANIFEST_STATUS_LABEL[m.status]}\n${m.totals.resi} resi, ${m.totals.items} barang, ${Number(m.totals.kg).toLocaleString("id-ID")} kg${m.container ? `\n${m.mode === "UDARA" ? "AWB" : m.mode === "DARAT" ? "Plat truk" : "Kontainer"}: ${m.container}` : ""}${m.carrier ? `\nPengangkut: ${m.carrier}` : ""}${m.seal ? `\nSegel: ${m.seal}` : ""}`).replace("https://wa.me/" + BRAND.whatsappNumber, "https://wa.me/")} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Kirim lewat WhatsApp</a></div></details>
         </div>
         </div>
         <div className="dkol">

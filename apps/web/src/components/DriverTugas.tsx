@@ -56,19 +56,21 @@ export default function DriverTugas({ d, pesanan, manifest = [], galat, ok, tab 
             <div><b>{j.pengirim}</b>{j.hpPengirim ? <span className="muted"> · {hpTampil(j.hpPengirim)}</span> : null}</div>
             <div>{j.alamat ?? "Alamat jemput belum diisi"} <span className="muted">→ {j.tujuan}</span></div>
             <div className="muted">{j.isi ?? "Isi barang belum dicatat"} · {j.jumlah} koli{j.cod ? " · COD" : ""}</div>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              {j.alamat && <a className="btn ghost" href={peta(j.alamat)} target="_blank" rel="noopener noreferrer">Buka peta</a>}
-              {w && <a className="btn ghost" href={`https://wa.me/${w}?text=${encodeURIComponent(`Halo ${j.pengirim.split(" ")[0]}, saya driver Kamil Logistik untuk resi ${j.resiNo}. Boleh dipastikan Anda ada di lokasi?`)}`} target="_blank" rel="noopener noreferrer">Chat pengirim</a>}
-            </div>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              {j.saya ? (<>
-                <Link className="btn green" href={`/app/resi/${j.id}`}>Jemput sekarang</Link>
-                <Link className="btn ghost" href={`/app/resi/${j.id}#kendala`}>Lapor kendala</Link>
-                <form action={ambilJemputResi}><input type="hidden" name="id" value={j.id} /><input type="hidden" name="ambil" value="0" /><SubmitButton className="btn ghost">Lepas tugas</SubmitButton></form>
-              </>) : (
-                <form action={ambilJemputResi}><input type="hidden" name="id" value={j.id} /><input type="hidden" name="ambil" value="1" /><SubmitButton className="btn green">Ambil tugas</SubmitButton></form>
-              )}
-            </div>
+            {j.saya ? (<>
+              <Link className="btn green block" href={`/app/resi/${j.id}`}>Jemput sekarang</Link>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                {j.alamat && <a className="btn ghost" href={peta(j.alamat)} target="_blank" rel="noopener noreferrer">Buka peta</a>}
+                {w && <a className="btn ghost" href={`https://wa.me/${w}?text=${encodeURIComponent(`Halo ${j.pengirim.split(" ")[0]}, saya driver Kamil Logistik untuk resi ${j.resiNo}. Boleh dipastikan Anda ada di lokasi?`)}`} target="_blank" rel="noopener noreferrer">Chat pengirim</a>}
+              </div>
+              <details className="lainnya"><summary>Lainnya</summary>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
+                  <Link className="btn ghost" href={`/app/resi/${j.id}#kendala`}>Lapor kendala</Link>
+                  <form action={ambilJemputResi}><input type="hidden" name="id" value={j.id} /><input type="hidden" name="ambil" value="0" /><SubmitButton className="btn ghost danger-text">Lepas tugas</SubmitButton></form>
+                </div>
+              </details>
+            </>) : (
+              <form action={ambilJemputResi}><input type="hidden" name="id" value={j.id} /><input type="hidden" name="ambil" value="1" /><SubmitButton className="btn green block">Ambil tugas</SubmitButton></form>
+            )}
           </article>); })}
         {pesanan.length > 0 && <h3 style={{ margin: "6px 0 0" }}>Pesanan jemput dari pelanggan</h3>}
         {pesanan.map((t) => <TugasKartu key={t.id} t={t} />)}
