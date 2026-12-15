@@ -88,22 +88,61 @@ async function kirim(data: Uint8Array) {
   }
 }
 
-/** Gambar → bit hitam-putih (1 = hitam), `lebar` dibulatkan ke kelipatan 8. */
+/** Gambar → bit hitam-putih (1 = hitam). Ambang agak condong ke hitam agar goresan tipis tidak putus. */
 export function jadiBit(cv: HTMLCanvasElement, lebar: number): { bit: Uint8Array; bytesPerBaris: number; tinggi: number } {
   const w = Math.ceil(lebar / 8) * 8;
   const h = Math.max(1, Math.round(cv.height * (lebar / cv.width)));
   const k = document.createElement("canvas"); k.width = w; k.height = h;
   const g = k.getContext("2d", { willReadFrequently: true })!;
   g.fillStyle = "#fff"; g.fillRect(0, 0, w, h);
-  g.imageSmoothingEnabled = true; g.drawImage(cv, 0, 0, lebar, h);
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(cv, 0, 0, lebar, h);
   const px = g.getImageData(0, 0, w, h).data;
   const bpb = w / 8, bit = new Uint8Array(bpb * h);
   for (let y = 0; y < h; y++) for (let x = 0; x < lebar; x++) {
     const o = (y * w + x) * 4;
-    const gelap = (px[o]! * 0.3 + px[o + 1]! * 0.59 + px[o + 2]! * 0.11) < 165 && px[o + 3]! > 40;
+    const gelap = (px[o]! * 0.3 + px[o + 1]! * 0.59 + px[o + 2]! * 0.11) < 190 && px[o + 3]! > 30;
     if (gelap) bit[y * bpb + (x >> 3)]! |= 0x80 >> (x & 7);
   }
   return { bit, bytesPerBaris: bpb, tinggi: h };
+}
+
+/** Perkecil bertahap (maks. setengah tiap langkah) supaya hasilnya halus, bukan bergerigi. */
+function turun(src: HTMLCanvasElement, w: number, h: number): HTMLCanvasElement {
+  let cur = src;
+  while (cur.width / 2 > w) {
+    const n = document.createElement("canvas"); n.width = Math.ceil(cur.width / 2); n.height = Math.ceil(cur.height / 2);
+    const g = n.getContext("2d")!; g.imageSmoothingQuality = "high"; g.drawImage(cur, 0, 0, n.width, n.height); cur = n;
+  }
+  const out = document.createElement("canvas"); out.width = w; out.height = h;
+  const g = out.getContext("2d")!; g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.imageSmoothingQuality = "high"; g.drawImage(cur, 0, 0, w, h);
+  return out;
+}
+
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+const SEL_KODE = '[role="img"][aria-label^="QR"] svg, [role="img"][aria-label^="Barcode"] svg, .abs-qr-kotak svg';
+
+/** Barcode dan QR digambar langsung per titik dengan lebar modul BULAT (1, 2, 3 titik, dst.) agar batangnya tegas dan terbaca pemindai. */
+function gambarKode(g: CanvasRenderingContext2D, svg: SVGSVGElement, kotak: { x: number; y: number; w: number; h: number }, ox: number, oy: number, s: number) {
+  const vb = svg.viewBox.baseVal; if (!vb || !vb.width) return;
+  const paths = Array.from(svg.querySelectorAll("path")); if (!paths.length) return;
+  const angka = paths.flatMap((p) => (p.getAttribute("d") ?? "").match(/\d+(?:\.\d+)?/g) ?? []).map(Number).filter((n) => n > 0 && Number.isInteger(n));
+  const u = angka.reduce(gcd, 0) || 1;
+  const M = Math.max(1, Math.round(vb.width / u));
+  const m = Math.max(1, Math.floor((kotak.w * s) / M + 0.02));
+  const lebar = M * m;
+  const qr = Math.abs(vb.width - vb.height) < 1;
+  const tinggi = qr ? lebar : Math.max(8, Math.round(kotak.h * s));
+  const kiri = Math.round(ox + kotak.x * s + (kotak.w * s - lebar) / 2);
+  const atas = Math.round(oy + kotak.y * s + (qr ? (kotak.h * s - tinggi) / 2 : 0));
+  g.save();
+  g.fillStyle = "#fff"; g.fillRect(kiri - 2, atas - 2, lebar + 4, tinggi + 4);
+  g.setTransform(lebar / vb.width, 0, 0, tinggi / vb.height, kiri, atas);
+  g.fillStyle = "#000"; g.strokeStyle = "#000";
+  for (const p of paths) {
+    const path = new Path2D(p.getAttribute("d") ?? "");
+    if (p.getAttribute("stroke")) { g.lineWidth = Number(p.getAttribute("stroke-width") ?? 1); g.lineCap = "butt"; g.stroke(path); } else g.fill(path);
+  }
+  g.restore();
 }
 
 const gabung = (...p: Uint8Array[]) => { const o = new Uint8Array(p.reduce((a, b) => a + b.length, 0)); let i = 0; for (const x of p) { o.set(x, i); i += x.length; } return o; };
@@ -125,22 +164,53 @@ export function perintahTspl(b: { bit: Uint8Array; bytesPerBaris: number; tinggi
   return gabung(teks(`SIZE ${lebarMm} mm,${tinggiMm} mm\r\nGAP 3 mm,0 mm\r\nDIRECTION 0\r\nCLS\r\nBITMAP 0,0,${b.bytesPerBaris},${b.tinggi},0,`), inv, teks("\r\nPRINT 1,1\r\n"));
 }
 
-/** Ubah elemen HTML jadi data siap kirim untuk jenis kertas yang dipilih (juga dipakai untuk pratinjau). */
+/** Ubah elemen HTML jadi data siap kirim untuk jenis kertas yang dipilih. Teks digambar di resolusi tinggi lalu dikecilkan halus;
+ *  barcode/QR digambar ulang dengan modul bulat. Dokumen lebar (A4) ditata ulang selebar kertas agar hurufnya tetap besar. */
 export async function siapkan(el: HTMLElement, kertas: KertasBt) {
   const { toCanvas } = await import("html-to-image");
   const k = KERTAS_BT[kertas];
-  const lebarEl = el.offsetWidth || 400;
-  const cv = await toCanvas(el, { pixelRatio: Math.min(4, Math.max(1, k.dot / lebarEl)), backgroundColor: "#ffffff", cacheBust: true, filter: (n) => !(n instanceof HTMLElement && n.classList.contains("noprint")) });
-  let sumber = cv;
-  if (k.tinggi) { // kertas tetap (mis. 76x100): muat utuh di tengah, tanpa terpotong
-    const f = Math.min(k.dot / cv.width, k.tinggi / cv.height);
-    const w = Math.round(cv.width * f), h = Math.round(cv.height * f);
-    sumber = document.createElement("canvas"); sumber.width = k.dot; sumber.height = k.tinggi;
-    const g = sumber.getContext("2d")!; g.fillStyle = "#fff"; g.fillRect(0, 0, k.dot, k.tinggi);
-    g.imageSmoothingEnabled = true; g.drawImage(cv, Math.round((k.dot - w) / 2), Math.round((k.tinggi - h) / 2), w, h);
+  const lebarAsli = el.offsetWidth || 400;
+  const tetap = !!k.tinggi && el.classList.contains("lbl"); // kertas ukuran tetap hanya untuk label; dokumen dicetak memanjang
+  const tataUlang = !tetap && !el.classList.contains("lbl"); // semua dokumen ditata ulang selebar kertas, sama di HP maupun komputer
+  let node = el, wrap: HTMLElement | null = null;
+  if (tataUlang) {
+    wrap = document.createElement("div");
+    wrap.style.cssText = `position:fixed;left:-20000px;top:0;width:${Math.round(k.dot / 1.4)}px;background:#fff;`;
+    const c = el.cloneNode(true) as HTMLElement;
+    c.style.cssText += ";width:100%;max-width:none;margin:0;box-shadow:none;border:0;padding:4px;";
+    c.querySelectorAll(".noprint").forEach((n) => n.remove());
+    wrap.appendChild(c); document.body.appendChild(wrap); node = c;
+    // Tabel yang lebih lebar dari kertas: lebarkan tata letaknya sampai muat utuh (huruf mengecil sedikit, tetapi tidak ada kolom terpotong).
+    await Promise.all(Array.from(c.querySelectorAll("img")).map((im) => (im.complete && im.naturalWidth ? Promise.resolve() : im.decode().catch(() => undefined)))); // tinggi gambar harus pasti sebelum mengukur
+    c.querySelectorAll<HTMLElement>("*").forEach((n) => { const o = getComputedStyle(n).overflowX; if (o === "auto" || o === "scroll" || o === "hidden") n.style.overflow = "visible"; });
+    const w = wrap;
+    for (let i = 0; i < 4; i++) {
+      let perlu = c.scrollWidth;
+      c.querySelectorAll<HTMLElement>("*").forEach((n) => { const lebih = n.scrollWidth - n.clientWidth; if (lebih > 1) perlu = Math.max(perlu, w.offsetWidth + lebih); });
+      if (perlu <= w.offsetWidth + 1) break;
+      w.style.width = `${perlu + 8}px`;
+    }
   }
-  const bit = jadiBit(sumber, k.dot);
-  return { bit, data: k.bahasa === "tspl" ? perintahTspl(bit, k.mm?.[0] ?? 100, k.mm?.[1]) : perintahEscPos(bit) };
+  const lw = node.offsetWidth || lebarAsli, lh = node.offsetHeight || 1;
+  const sk = lw > 0 ? node.getBoundingClientRect().width / lw : 1; // pratinjau bisa diperkecil transform
+  const s = tetap ? Math.min(k.dot / lw, k.tinggi! / lh) : k.dot / lw;
+  const base = node.getBoundingClientRect();
+  const svgs = Array.from(node.querySelectorAll<SVGSVGElement>(SEL_KODE));
+  const kotak = svgs.map((v) => { const r = v.getBoundingClientRect(); return { x: (r.left - base.left) / sk, y: (r.top - base.top) / sk, w: r.width / sk, h: r.height / sk }; });
+  svgs.forEach((v) => { v.style.visibility = "hidden"; });
+  let cv: HTMLCanvasElement;
+  try {
+    cv = await toCanvas(node, { pixelRatio: Math.min(4, Math.max(1, Math.ceil(s * 2))), backgroundColor: "#ffffff", cacheBust: true, filter: (n) => !(n instanceof HTMLElement && n.classList.contains("noprint")) });
+  } finally { svgs.forEach((v) => { v.style.visibility = ""; }); wrap?.remove(); }
+  const wd = Math.round(lw * s), hd = Math.round(lh * s);
+  const H = tetap ? k.tinggi! : hd;
+  const out = document.createElement("canvas"); out.width = k.dot; out.height = H;
+  const g = out.getContext("2d")!; g.fillStyle = "#fff"; g.fillRect(0, 0, k.dot, H);
+  const ox = Math.round((k.dot - wd) / 2), oy = tetap ? Math.round((k.tinggi! - hd) / 2) : 0;
+  g.drawImage(turun(cv, wd, hd), ox, oy);
+  svgs.forEach((v, i) => gambarKode(g, v, kotak[i]!, ox, oy, s));
+  const bit = jadiBit(out, k.dot);
+  return { bit, data: k.bahasa === "tspl" ? perintahTspl(bit, k.mm?.[0] ?? 100, tetap ? k.mm?.[1] : undefined) : perintahEscPos(bit) };
 }
 
 export async function cetakBt(els: HTMLElement[], kertas: KertasBt, kemajuan?: (i: number, n: number) => void) {
