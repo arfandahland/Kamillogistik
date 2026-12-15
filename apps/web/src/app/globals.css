@@ -264,7 +264,7 @@ footer.pub small { display: block; margin-top: 12px; opacity: .8; font-size: 12.
 .topbar .navlinks { display: none; }
 .topbar .nav.masukbtn { background: var(--grad-cta); color: #2b1600; border: 0; box-shadow: 0 8px 20px rgba(242, 140, 40, .4); }
 .topbar .nav.masukbtn:hover { filter: brightness(1.05); }
-.wa-fab { position: fixed; right: 14px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 45; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, #3be07f, #1fb85a); color: #04361a; box-shadow: 0 12px 28px rgba(31, 184, 90, .45), inset 0 1px 0 rgba(255, 255, 255, .5); transition: transform .2s var(--ease); }
+.wa-fab { position: fixed; right: 14px; bottom: calc(124px + env(safe-area-inset-bottom)); z-index: 45; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, #3be07f, #1fb85a); color: #04361a; box-shadow: 0 12px 28px rgba(31, 184, 90, .45), inset 0 1px 0 rgba(255, 255, 255, .5); transition: transform .2s var(--ease); }
 .wa-fab:hover { transform: scale(1.08); }
 .tabbar.pub { left: 12px; right: 12px; }
 
@@ -754,7 +754,7 @@ details.admitem .admbody { padding: 4px 18px 18px; border-top: 1px dashed var(--
 .rtcard { align-content: space-between; }
 
 /* ----- tombol bantuan tunggal: WhatsApp + asisten ----- */
-.dial { position: fixed; right: 14px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; transition: opacity .2s, transform .25s var(--ease); }
+.dial { position: fixed; right: 14px; bottom: calc(124px + env(safe-area-inset-bottom)); z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; transition: opacity .2s, transform .25s var(--ease); }
 .dial.hide { opacity: 0; pointer-events: none; transform: scale(.85); }
 .dialmain { width: 58px; height: 58px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #0f6b5a, #1d8a76 55%, #2fd1a8); box-shadow: 0 14px 32px rgba(15, 107, 90, .5), inset 0 1px 0 rgba(255, 255, 255, .35); position: relative; transition: transform .25s var(--ease); }
 .dialmain::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid rgba(47, 209, 168, .5); animation: dialring 2.6s ease-out infinite; pointer-events: none; }
@@ -2168,7 +2168,7 @@ body:has(.appshell) .cp-chips button.on, body:has(.appshell) .cp-chips button[ar
 .sidebar .who { position: sticky; bottom: 0; background: inherit; padding-bottom: 6px; }
 
 /* ===== PWA: ajakan pasang, versi baru, dan status offline ===== */
-.pwabar { position: fixed; z-index: 130; left: 12px; right: 12px; bottom: calc(96px + env(safe-area-inset-bottom)); max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-radius: 18px; background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-lg); font-size: 14.5px; line-height: 1.4; }
+.pwabar { position: fixed; z-index: 130; left: 12px; right: 12px; bottom: calc(124px + env(safe-area-inset-bottom)); max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px; border-radius: 18px; background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-lg); font-size: 14.5px; line-height: 1.4; }
 .pwabar > span { flex: 1 1 200px; }
 .pwabar .btn { min-height: 44px; padding: 0 16px; }
 .pwabar.off { top: calc(env(safe-area-inset-top) + 8px); bottom: auto; background: var(--danger-bg); color: var(--danger); border-color: var(--danger); font-weight: 700; }
@@ -3372,4 +3372,9 @@ details.lainnya > summary::-webkit-details-marker { display: none; }
   body:has(.appshell) .shead .rc-teks { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
   body:has(.appshell) .shead .hdract { gap: 6px; }
 }
-.fit-toast { top: auto !important; bottom: calc(96px + env(safe-area-inset-bottom)); font-size: 14px !important; padding: 10px 16px !important; text-align: center; pointer-events: none; }
+.fit-toast { top: auto !important; bottom: calc(124px + env(safe-area-inset-bottom)); font-size: 14px !important; padding: 10px 16px !important; text-align: center; pointer-events: none; }
+
+/* Menu bawah: zoom akar membuat Chromium menghitung tinggi tampilan ±4% terlalu besar, jadi menu tersangkut di bawah layar. Dikompensasi. */
+@media (max-width: 1023px) {
+  body:has(.appshell) .tabbar.app { bottom: calc(10px + env(safe-area-inset-bottom) + 4.2dvh); }
+}
