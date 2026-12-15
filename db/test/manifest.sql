@@ -177,6 +177,13 @@ SELECT t.fails($$select public.manifest_find('MNF-JKT-MKS-L-000000-0000-99-X')$$
 SELECT t.as_user('00000000-0000-0000-0000-000000000003');   -- Driver (gabungan kurir dan sopir kontainer, migrasi 133) boleh melihat daftar manifest
 DO $$ BEGIN PERFORM public.manifest_list(); END $$;
 RESET ROLE;
+-- Driver yang ditugaskan Kepala Operasional (driver_user_id) boleh membuka manifest itu (migrasi 163); driver lain tidak
+UPDATE manifests SET driver_user_id = '00000000-0000-0000-0000-000000000003' WHERE id = current_setting('t.m')::uuid;
+SELECT t.as_user('00000000-0000-0000-0000-000000000003');
+DO $$ BEGIN ASSERT (public.manifest_get(current_setting('t.m')::uuid)->>'id') = current_setting('t.m'), 'driver ditugaskan bisa membuka manifest'; END $$;
+DO $$ BEGIN ASSERT (public.manifest_find(lower(current_setting('t.mcode')))->>'id') = current_setting('t.m'), 'driver ditugaskan bisa memindai kode manifest (Pindai)'; END $$;
+RESET ROLE;
+UPDATE manifests SET driver_user_id = NULL WHERE id = current_setting('t.m')::uuid;
 DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tracking_logs WHERE shipment_id = current_setting('t.a')::uuid AND note LIKE '%' || current_setting('t.mcode') || '%') >= 3, 'riwayat resi mencatat kode manifest di tiap tahap';
   ASSERT (SELECT count(*) FROM audit_logs WHERE action LIKE 'manifest_%') >= 10, 'semua tindakan manifest diaudit';
