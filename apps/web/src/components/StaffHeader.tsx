@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon from "./Icon";
+import SesuaikanLayar from "./SesuaikanLayar";
 
 /** Beranda: header besar bersapaan. Halaman lain: header ramping supaya isi lebih lega. */
 export default function StaffHeader({ name, role, branch, greet, initials, forceFull, bisaCari = true }: { bisaCari?: boolean; forceFull?: boolean; name: string; role: string; branch: string | null; greet: string; initials: string }) {
@@ -16,7 +17,7 @@ export default function StaffHeader({ name, role, branch, greet, initials, force
             <Icon name="shield" size={14} /> <span className="rc-teks">{role.replace(/\s*\(.*?\)/g, "").trim()}{branch ? ` · ${branch}` : " · Semua cabang"}</span>
           </span>
         </div>
-        <div className="hdract">{bisaCari && <Link href="/app/cari" className="hdrsearch" aria-label="Cari resi, nama, atau nomor HP"><Icon name="search" size={22} /></Link>}
+        <div className="hdract"><SesuaikanLayar />{bisaCari && <Link href="/app/cari" className="hdrsearch" aria-label="Cari resi, nama, atau nomor HP"><Icon name="search" size={22} /></Link>}
         <Link href="/app/akun" className="avatar" aria-label="Akun saya">{initials}</Link></div>
       </div>
     </header>

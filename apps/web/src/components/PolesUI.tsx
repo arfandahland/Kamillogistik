@@ -1,6 +1,6 @@
 "use client";
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 /**
  * Perapi tampilan, tanpa mengubah isi atau fungsi halaman:
@@ -10,6 +10,34 @@ import { usePathname } from "next/navigation";
  */
 const ANGKA = /^(?:Rp\.?\s?)?-?[\d][\d.,:\s/-]*(?:\s?(?:kg|m3|m³|koli|pcs|unit|%|hari|jam))?$/i;
 const LEWATI = ".printonly, .inv-lines, .contoh, .dtable, .docprint, [data-noresp]";
+
+/** Deretan chip saringan (4 atau lebih) diganti dropdown yang rapi; chip aslinya disembunyikan dan tetap jadi sumber pilihan. */
+function jadikanDropdown(akar: ParentNode, ke: (href: string) => void) {
+  akar.querySelectorAll<HTMLElement>(".saring-dd.auto").forEach((l) => { const n = l.nextElementSibling as HTMLElement | null; if (!n || n.dataset.puiDd !== "1") l.remove(); });
+  akar.querySelectorAll<HTMLElement>("main .chips, main .fchips").forEach((row) => {
+    if (row.closest("[data-noresp], .printonly")) return;
+    const chips = Array.from(row.querySelectorAll<HTMLAnchorElement>(":scope > a.chip, :scope > a.chip-link"));
+    if (row.dataset.puiDd !== "1") {
+      if (chips.length < 4 || chips.length !== row.children.length) return;
+      row.dataset.puiDd = "1"; row.hidden = true;
+      const lab = document.createElement("label"); lab.className = "saring-dd auto";
+      const sp = document.createElement("span"); sp.textContent = row.getAttribute("aria-label") || "Saring";
+      const sel = document.createElement("select"); sel.setAttribute("aria-label", sp.textContent);
+      sel.addEventListener("change", () => { if (sel.value) ke(sel.value); });
+      lab.append(sp, sel); row.before(lab);
+    }
+    const sel = (row.previousElementSibling as HTMLElement | null)?.querySelector("select");
+    if (!sel) return;
+    const sig = chips.map((c) => `${c.getAttribute("href")}|${c.textContent}|${c.classList.contains("on")}`).join("~");
+    if (sel.dataset.sig === sig) return;
+    sel.dataset.sig = sig;
+    sel.replaceChildren(...chips.map((c) => {
+      const n = c.querySelector<HTMLElement>(".chipn, b, .dp-n")?.textContent?.trim();
+      const t = Array.from(c.childNodes).filter((x) => x.nodeType === 3).map((x) => x.textContent).join("").trim() || c.textContent?.trim() || "";
+      const o = document.createElement("option"); o.value = c.getAttribute("href") ?? ""; o.textContent = n ? `${t} (${n})` : t; o.selected = c.classList.contains("on"); return o;
+    }));
+  });
+}
 
 function rapikan(akar: ParentNode) {
   akar.querySelectorAll<HTMLTableElement>("main table, .tkartu-akar table").forEach((t) => {
@@ -31,15 +59,16 @@ function rapikan(akar: ParentNode) {
 
 export default function PolesUI() {
   const path = usePathname();
+  const router = useRouter();
   useEffect(() => {
     // Dikerjakan saat peramban senggang dan hanya di dalam <main>, supaya klik dan gulir di HP tidak tersendat.
     const senggang = (f: () => void) => ("requestIdleCallback" in window ? (window as any).requestIdleCallback(f, { timeout: 600 }) : setTimeout(f, 200));
-    senggang(() => rapikan(document));
+    senggang(() => { rapikan(document); jadikanDropdown(document, (h) => router.push(h)); });
     let t: ReturnType<typeof setTimeout> | undefined;
-    const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => senggang(() => rapikan(document)), 350); });
+    const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => senggang(() => { rapikan(document); jadikanDropdown(document, (h) => router.push(h)); }), 350); });
     const akar = document.querySelector("main") ?? document.body;
     mo.observe(akar, { childList: true, subtree: true });
     return () => { clearTimeout(t); mo.disconnect(); };
-  }, [path]);
+  }, [path, router]);
   return null;
 }

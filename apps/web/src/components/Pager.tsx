@@ -7,7 +7,8 @@ import { hrefHalaman, nomorHalaman, type Halaman } from "@/lib/halaman";
  * `params` berisi saringan yang sedang aktif, supaya berpindah halaman tidak menghapus saringan.
  */
 export default function Pager({ h, path, params = {}, satuan = "data", param = "hal" }: { h: Pick<Halaman<unknown>, "p" | "halaman" | "total" | "dari" | "sampai">; path: string; params?: Record<string, string | undefined | null>; satuan?: string; param?: string }) {
-  if (h.halaman <= 1) return null;
+  if (h.total === 0) return null;
+  if (h.halaman <= 1) return <nav className="pager" aria-label="Halaman"><p className="pager-info" role="status">Menampilkan <b>{h.dari}–{h.sampai}</b> dari {h.total} {satuan} · Halaman 1 dari 1</p></nav>;
   const ke = (n: number) => hrefHalaman(path, params, n, param);
   return (
     <nav className="pager" aria-label="Halaman">

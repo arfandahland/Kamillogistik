@@ -28,12 +28,12 @@ export default async function CetakManifest({ params, searchParams }: { params: 
       <BackLink href={`/app/manifest/${id}`} ke="manifest" />
       <div className="noprint resiact"><PrintButton label="Cetak manifest" /></div>
       <article className="docprint">
-        <KopDok />
+        {!pelayaran && <KopDok />}
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "start" }}>
           <div>
             <h1>{pelayaran ? "MANIFEST VOLUME MUATAN" : "MANIFEST MUATAN"} · {MODA_LABEL[m.mode].toUpperCase()}</h1>
             <b style={{ fontFamily: "ui-monospace, Menlo, monospace", wordBreak: "break-all" }}>{m.code}</b>
-            <div style={{ marginTop: 6, fontSize: 13 }}>Kamil Logistik Express · {MANIFEST_STATUS_LABEL[m.status]}</div>
+            <div style={{ marginTop: 6, fontSize: 13 }}>{pelayaran ? MANIFEST_STATUS_LABEL[m.status] : `Kamil Logistik Express · ${MANIFEST_STATUS_LABEL[m.status]}`}</div>
           </div>
           <QrDok kode={m.code} />
         </div>

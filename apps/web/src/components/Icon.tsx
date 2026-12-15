@@ -1,6 +1,7 @@
 import type { SVGProps } from "react";
 
 const P: Record<string, string> = {
+  fit: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
   home: "M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6",
   menu: "M4 7h16M4 12h16M4 17h16",
   plus: "M12 5v14M5 12h14",

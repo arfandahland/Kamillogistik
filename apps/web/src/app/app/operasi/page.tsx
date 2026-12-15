@@ -115,16 +115,19 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
           <Kepala ikon="truck" judul="Tugaskan ke Driver" n={mans.length} ket="Pilih Driver untuk tiap manifest siap kirim" />
           {mans.length === 0 && <p className="sekkosong">Tidak ada manifest siap kirim.</p>}
           <Daftar p={sp.hd} param="hd" path="/app/operasi" params={{ hal: sp.hal, t: "driver" }} satuan="manifest" kelas="sekdaftar" ukuran={6} tanpaSaring items={mans.map((m) => (
-            <div key={m.id} className="sekitem">
-              <div className="sekbaris"><b className="mono">{m.kode}</b><span className={`pill ${m.driverNama ? "go" : "wait"}`}>{m.driverNama ?? "Belum ada Driver"}</span></div>
-              <p className="sekmeta">{m.asal ?? "-"} → {m.tujuan ?? "-"}<br />{MODA_LABEL[m.moda]} · {m.resi} resi</p>
-              <form action={tugaskanDriver} className="sekform">
+            <div key={m.id} className="sekitem tgsitem">
+              <div className="tgshead"><b className="mono">{m.kode}</b><span className={`pill ${m.driverNama ? "go" : "wait"}`}>{m.driverNama ?? "Belum ada Driver"}</span></div>
+              <p className="tgsrute"><span>{m.asal ?? "-"}</span><Icon name="arrow" size={16} /><span>{m.tujuan ?? "-"}</span></p>
+              <p className="sekmeta">{MODA_LABEL[m.moda]} · {m.resi} resi</p>
+              <form action={tugaskanDriver} className="tgsform">
                 <input type="hidden" name="id" value={m.id} />
-                <select name="driver" defaultValue={m.driverId ?? ""} aria-label={`Driver untuk ${m.kode}`}>
-                  <option value="">Tanpa Driver</option>
-                  {drivers.map((d) => <option key={d.id} value={d.id}>{d.nama} ({d.resi} resi)</option>)}
-                </select>
-                <SubmitButton className="btn green" steps={["Menyimpan…"]}>{m.driverId ? "Alihkan" : "Tugaskan"}</SubmitButton>
+                <label className="tgslabel"><span>Pilih Driver</span>
+                  <select name="driver" defaultValue={m.driverId ?? ""} aria-label={`Driver untuk ${m.kode}`}>
+                    <option value="">Tanpa Driver</option>
+                    {drivers.map((d) => <option key={d.id} value={d.id}>{d.nama} ({d.resi} resi)</option>)}
+                  </select>
+                </label>
+                <SubmitButton className="btn green block" steps={["Menyimpan…"]}>{m.driverId ? "Alihkan Driver" : "Tugaskan Driver"}</SubmitButton>
               </form>
             </div>))} />
         </section>)}

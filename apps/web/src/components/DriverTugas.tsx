@@ -43,7 +43,7 @@ export default function DriverTugas({ d, pesanan, manifest = [], galat, ok, tab 
       {manifest.length > 0 && (
         <section className="card hubcard stack" style={{ gap: 6 }} aria-label="Manifest ditugaskan">
           <h2 style={{ margin: 0 }}>Manifest ditugaskan kepada Anda</h2>
-          <ul className="rows">{manifest.map((m) => <li key={m.id}><Link href={`/app/manifest/${m.id}`}><b>{m.kode}</b><small>{m.tujuan ?? "-"} · {m.resi.length} resi</small></Link><span style={{ display: "flex", gap: 6, alignItems: "center" }}><span className="pill go">{m.status === "IN_TRANSIT" ? "Berjalan" : "Siap berangkat"}</span><Link className="btn ghost" href={`/app/manifest/${m.id}/surat-jalan`}>Surat jalan QR</Link></span></li>)}</ul>
+          <ul className="rows">{manifest.map((m) => <li key={m.id} className="mfrow"><Link href={`/app/manifest/${m.id}`}><b>{m.kode}</b><small>{m.tujuan ?? "-"} · {m.resi.length} resi</small></Link><span className="mfaksi"><span className="pill go">{m.status === "IN_TRANSIT" ? "Berjalan" : "Siap berangkat"}</span><Link className="btn ghost" href={`/app/manifest/${m.id}/surat-jalan`}>Surat jalan QR</Link></span></li>)}</ul>
           <Link className="btn green block" href="/app/pindai">Pindai manifest</Link>
           <p className="muted small" style={{ margin: 0 }}>Kepala Operasional yang menugaskan. Resi di dalamnya: {manifest.flatMap((m) => m.resi).slice(0, 6).map((r) => r.resiNo).join(", ")}{manifest.reduce((a, m) => a + m.resi.length, 0) > 6 ? ", …" : ""}</p>
         </section>)}

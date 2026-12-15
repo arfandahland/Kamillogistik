@@ -3341,3 +3341,26 @@ details.lainnya > summary::-webkit-details-marker { display: none; }
   body:has(.appshell) .tabbar.app { position: sticky; left: auto; right: auto; bottom: calc(10px + env(safe-area-inset-bottom)); width: calc(100% - 24px); margin: 0 auto; flex: none; }
   body:has(.appshell) .has-tabbar { padding-bottom: 20px; }
 }
+
+/* Baris manifest di tugas driver: kode di atas, status dan tombol di bawah (tanpa melebar ke samping) */
+.rows li.mfrow { flex-direction: column; align-items: stretch; gap: 8px; }
+.rows li.mfrow > a { min-width: 0; overflow-wrap: anywhere; }
+.rows li.mfrow .mfaksi { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.rows li.mfrow .mfaksi .btn { flex: 1 1 160px; }
+
+/* Tombol sesuaikan layar di header */
+.hdrfit { border: 0; cursor: pointer; }
+.fit-toast { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 90; max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 99px; background: #0b2e28; color: #e8f8f4; font-weight: 700; font-size: 15px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+
+/* Tugaskan manifest ke Driver (Kepala Operasional): kartu rapi, satu tombol besar */
+.tgsitem { gap: 10px; padding: 14px; }
+.tgshead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.tgshead b { font-size: 14px; overflow-wrap: anywhere; min-width: 0; flex: 1 1 180px; }
+.tgsrute { margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 800; font-size: 17px; }
+.tgsrute svg { flex: none; color: var(--muted); }
+.tgsitem .sekmeta { margin: 0; color: var(--muted); font-size: 14px; }
+.tgsform { display: grid; gap: 10px; grid-template-columns: 1fr !important; margin-top: 2px; }
+.tgslabel { display: grid; gap: 4px; }
+.tgslabel > span { font-size: 14px; font-weight: 700; color: var(--muted); }
+.tgslabel select { width: 100%; min-height: 50px; font-size: 16px; padding: 0 12px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); }
+.tgsform .btn { width: 100% !important; min-height: 56px; justify-content: center; font-size: 17px; }

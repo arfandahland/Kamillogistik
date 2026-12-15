@@ -90,7 +90,6 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
     window.history.replaceState(null, "", u.toString());
   };
   const ubahQ = (v: string) => { setQ(v); setHal(undefined); simpan(v, st); };
-  const ubahSt = (v: string) => { const n = st === v ? "" : v; setSt(n); setHal(undefined); simpan(q, n); };
   const ubahTgl = (d: string, sm: string) => { setDari(d); setSmp(sm); setHal(undefined); simpan(q, st, undefined, d, sm); };
   const reset = () => { setQ(""); setSt(""); setDari(""); setSmp(""); setHal(undefined); simpan("", "", undefined, "", ""); };
   const aktif = !!(q || st || dari || smp);
@@ -111,9 +110,13 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
             {q && <button type="button" className="dp-x" onClick={() => ubahQ("")} aria-label="Hapus pencarian">×</button>}
           </div>
           {tampilSaring && (
-            <div className="dp-chips" role="group" aria-label="Saringan status">
-              {ragam.map(([l, n]) => <button key={l} type="button" className={`dp-chip ${st === l ? "on" : ""}`} aria-pressed={st === l} onClick={() => ubahSt(l)}>{l}<b>{n}</b></button>)}
-            </div>
+            <label className="saring-dd">
+              <span>Saring status</span>
+              <select value={st} onChange={(e) => { const v = e.target.value; setSt(v); setHal(undefined); simpan(q, v); }} aria-label="Saring status">
+                <option value="">Semua status ({ragam.reduce((a, [, n]) => a + n, 0)})</option>
+                {ragam.map(([l, n]) => <option key={l} value={l}>{l} ({n})</option>)}
+              </select>
+            </label>
           )}
           {adaTanggal && (
             <div className="dp-tgl" role="group" aria-label="Saring tanggal">
