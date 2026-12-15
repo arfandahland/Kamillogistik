@@ -24,8 +24,8 @@ function Label({ d }: { d: LabelData }) {
   return (
     <div className={`lbl moda-${d.modaKode.toLowerCase()}`}>
       <header className="lh1">
-        <img src="/logo-sm.webp" alt="" width={44} height={35} />
-        <span><b>KAMIL LOGISTIK</b><small>EXPRESS</small></span>
+        <img src="/logo.webp" alt="" width={560} height={445} />
+        <span><b>KAMIL LOGISTIK</b><small>EXPRESS</small><i className="lslogan">Best Price · Best Service</i></span>
         <em className="lmoda">{d.moda}</em>
       </header>
       <div className="lroute"><b>{d.asal}</b><span aria-hidden="true">➜</span><b>{d.tujuan}</b></div>

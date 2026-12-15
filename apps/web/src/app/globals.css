@@ -588,7 +588,7 @@ details.admitem .admbody { padding: 4px 18px 18px; border-top: 1px dashed var(--
 .sheet { display: grid; grid-template-columns: repeat(var(--cols, 1), var(--lw)); gap: 8px; width: max-content; transform-origin: top left; }
 .printonly { display: none; }
 .lbl { width: var(--lw); height: var(--lh); background: #fff; color: #000; border: 2px solid #111; border-radius: 4px; padding: 3.2mm; display: flex; flex-direction: column; gap: 1.6mm; overflow: hidden; font-family: system-ui, "Segoe UI", Roboto, sans-serif; break-inside: avoid; page-break-inside: avoid; }
-.lh1 { display: flex; align-items: center; gap: 2mm; border-bottom: 1.5px solid #111; padding-bottom: 1.6mm; } .lh1 img { width: 11mm; height: auto; } .lh1 span { display: grid; line-height: 1.05; flex: 1; } .lh1 b { font-size: 3.7mm; letter-spacing: .3px; } .lh1 small { font-size: 2.6mm; letter-spacing: 3px; font-weight: 700; }
+.lh1 { display: flex; align-items: center; gap: 2mm; border-bottom: 1.5px solid #111; padding-bottom: 1.6mm; } .lh1 img { width: 19mm; height: auto; flex: none; } .lh1 .lslogan { font-style: normal; font-weight: 800; font-size: 2.7mm; letter-spacing: .2px; margin-top: .6mm; } .lh1 span { display: grid; line-height: 1.05; flex: 1; } .lh1 b { font-size: 4.3mm; letter-spacing: .3px; } .lh1 small { font-size: 2.6mm; letter-spacing: 3px; font-weight: 700; }
 .lmoda { font-style: normal; font-weight: 900; font-size: 3.6mm; border: 1.5px solid #111; border-radius: 99px; padding: .8mm 3mm; background: #111; color: #fff; }
 .moda-udara .lmoda { background: #fff; color: #111; }
 .lroute { display: flex; align-items: center; justify-content: center; gap: 4mm; } .lroute b { font-size: 13mm; line-height: 1; font-weight: 900; letter-spacing: 1px; } .lroute span { font-size: 7mm; }

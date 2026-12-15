@@ -181,11 +181,11 @@ const gabung = (...p: Uint8Array[]) => { const o = new Uint8Array(p.reduce((a, b
 const teks = (s: string) => new TextEncoder().encode(s);
 
 /** Penyetelan label (disimpan per perangkat): tinggi gambar dan panjang satu label termasuk celah, dalam mm. */
-export type Kalibrasi = { tinggi: number; pitch: number };
+export type Kalibrasi = { tinggi: number; pitch: number; sisi: number; geser: number };
 const KAL = "kamil.bt.kal";
-export const KALIBRASI_AWAL: Kalibrasi = { tinggi: 92, pitch: 103 };
+export const KALIBRASI_AWAL: Kalibrasi = { tinggi: 92, pitch: 103, sisi: 2, geser: 0 };
 export function bacaKalibrasi(): Kalibrasi {
-  try { const j = JSON.parse(localStorage.getItem(KAL) ?? "null") as Partial<Kalibrasi> | null; if (j && j.tinggi && j.pitch) return { tinggi: Math.min(120, Math.max(40, j.tinggi)), pitch: Math.min(160, Math.max(40, j.pitch)) }; } catch { /* abaikan */ }
+  try { const j = JSON.parse(localStorage.getItem(KAL) ?? "null") as Partial<Kalibrasi> | null; if (j && j.tinggi && j.pitch) return { tinggi: Math.min(120, Math.max(40, j.tinggi)), pitch: Math.min(160, Math.max(40, j.pitch)), sisi: Math.min(15, Math.max(0, Number(j.sisi ?? 2))), geser: Math.min(15, Math.max(-15, Number(j.geser ?? 0))) }; } catch { /* abaikan */ }
   return { ...KALIBRASI_AWAL };
 }
 export function simpanKalibrasi(k: Kalibrasi) { try { localStorage.setItem(KAL, JSON.stringify(k)); } catch { /* abaikan */ } }
@@ -238,7 +238,7 @@ export async function siapkan(el: HTMLElement, kertas: KertasBt) {
   const sk = lw > 0 ? node.getBoundingClientRect().width / lw : 1; // pratinjau bisa diperkecil transform
   const kal = bacaKalibrasi();
   const tinggiDot = tetap ? Math.round(kal.tinggi * 8) : 0; // gambar label dibuat lebih pendek dari label fisik agar ujung bawah tidak terpotong
-  const s = tetap ? Math.min((k.dot - 16) / lw, tinggiDot / lh) : k.dot / lw;
+  const s = tetap ? Math.min((k.dot - 16 * kal.sisi) / lw, tinggiDot / lh) : k.dot / lw;
   const base = node.getBoundingClientRect();
   const svgs = Array.from(node.querySelectorAll<SVGSVGElement>(SEL_KODE));
   const kotak = svgs.map((v) => { const r = v.getBoundingClientRect(); return { x: (r.left - base.left) / sk, y: (r.top - base.top) / sk, w: r.width / sk, h: r.height / sk }; });
@@ -251,7 +251,7 @@ export async function siapkan(el: HTMLElement, kertas: KertasBt) {
   const H = tetap ? tinggiDot : hd;
   const out = document.createElement("canvas"); out.width = k.dot; out.height = H;
   const g = out.getContext("2d")!; g.fillStyle = "#fff"; g.fillRect(0, 0, k.dot, H);
-  const ox = Math.round((k.dot - wd) / 2), oy = tetap ? Math.round((tinggiDot - hd) / 2) : 0;
+  const ox = Math.max(0, Math.min(k.dot - wd, Math.round((k.dot - wd) / 2 + (tetap ? kal.geser * 8 : 0)))), oy = tetap ? Math.round((tinggiDot - hd) / 2) : 0;
   g.drawImage(turun(cv, wd, hd), ox, oy);
   svgs.forEach((v, i) => gambarKode(g, v, kotak[i]!, ox, oy, s));
   const bit = jadiBit(out, k.dot);

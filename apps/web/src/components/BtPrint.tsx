@@ -65,7 +65,9 @@ export default function BtPrint({ ambil, label = "Bluetooth: cetak langsung" }: 
         <div className="btkal">
           <label>Tinggi gambar (mm)<input type="number" inputMode="decimal" min={40} max={120} step={1} value={kal.tinggi} onChange={(e) => ubahKal({ ...kal, tinggi: Number(e.target.value) || KALIBRASI_AWAL.tinggi })} /></label>
           <label>Panjang 1 label + celah (mm)<input type="number" inputMode="decimal" min={40} max={160} step={1} value={kal.pitch} onChange={(e) => ubahKal({ ...kal, pitch: Number(e.target.value) || KALIBRASI_AWAL.pitch })} /></label>
-          <small>Bila bagian bawah label masih terpotong: kecilkan Tinggi gambar. Bila label berikutnya makin bergeser ke bawah: kecilkan Panjang label; bila bergeser ke atas: besarkan.</small>
+          <label>Jarak tepi kiri-kanan (mm)<input type="number" inputMode="decimal" min={0} max={15} step={0.5} value={kal.sisi} onChange={(e) => ubahKal({ ...kal, sisi: Number(e.target.value) || 0 })} /></label>
+          <label>Geser ke kanan (mm, minus = kiri)<input type="number" inputMode="decimal" min={-15} max={15} step={0.5} value={kal.geser} onChange={(e) => ubahKal({ ...kal, geser: Number(e.target.value) || 0 })} /></label>
+          <small>Bila sisi kiri atau kanan terpotong: besarkan Jarak tepi, atau geser ke arah yang berlawanan. Bila bagian bawah label masih terpotong: kecilkan Tinggi gambar. Bila label berikutnya makin bergeser ke bawah: kecilkan Panjang label; bila bergeser ke atas: besarkan.</small>
         </div>
       )}
       {baris.length > 0 && <pre className="hint" style={{ marginTop: 8, whiteSpace: "pre-wrap", fontSize: 12 }}>{baris.join("\n")}</pre>}
