@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Icon from "./Icon";
 import { unduhGambar, unduhExcel } from "@/lib/unduhDok";
+import BtPrint from "./BtPrint";
 
 /** Cetak, serta unduh dokumen sebagai gambar (PNG) dan Excel (.xlsx) lengkap dengan logo dan kop Kamil Logistik. */
 export default function PrintButton({ label = "Cetak", unduh = true }: { label?: string; unduh?: boolean }) {
@@ -20,6 +21,7 @@ export default function PrintButton({ label = "Cetak", unduh = true }: { label?:
         <button type="button" className="btn ghost" disabled={!!sibuk} onClick={() => jalan("xlsx")}><Icon name="file" size={20} /> {sibuk === "xlsx" ? "Membuat Excel…" : "Unduh Excel"}</button>
       </>}
       {err && <span className="err" role="alert">{err}</span>}
+      <BtPrint ambil={() => { const e = document.querySelector<HTMLElement>(".docprint, .inv-sheet, .docprint-card"); return e ? [e] : []; }} />
     </>
   );
 }

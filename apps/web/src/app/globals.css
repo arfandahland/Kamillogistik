@@ -3378,3 +3378,10 @@ details.lainnya > summary::-webkit-details-marker { display: none; }
 @media (max-width: 1023px) {
   body:has(.appshell) .tabbar.app { bottom: calc(10px + env(safe-area-inset-bottom) + 4.2dvh); }
 }
+
+/* Cetak langsung ke printer Bluetooth (tanpa aplikasi perantara) */
+.btprint { flex: 1 1 100%; width: 100%; margin-top: 10px; padding: 10px 12px; border: 1px dashed rgba(52, 224, 186, .45); border-radius: 12px; background: rgba(52, 224, 186, .06); }
+.btprint .btrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btprint .btrow select { flex: 1 1 170px; min-width: 0; }
+.btprint .btrow .btn { flex: 0 1 auto; }
+@media (max-width: 600px) { .btprint .btrow .btn { flex: 1 1 100%; } }

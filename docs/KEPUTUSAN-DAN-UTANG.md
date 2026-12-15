@@ -216,3 +216,7 @@ Belum dikerjakan (utang): drawer detail resi/manifest di sisi kanan daftar (perl
 - Akun uji: 47 akun `@uji.id`, sandi 12345 (ditambah `owner@uji.id` dan `kcjkt@uji.id`). WAJIB dihapus atau diganti sandinya sebelum pemakaian nyata. Akun `audit.*@kamil-uji.test` (16) sudah nonaktif; tidak bisa dihapus karena punya riwayat data (kunci asing).
 - Panduan alur untuk tim: `docs/PANDUAN-ALUR-SIMULASI.pdf`.
 - Supabase: paket gratis, database sekitar 23 MB. Vercel: paket belum terkonfirmasi lewat alat; kemungkinan Hobby (tidak untuk komersial menurut ketentuan Vercel). Pertimbangkan Pro untuk keduanya setelah simulasi.
+
+## Cetak langsung ke printer Bluetooth (15 Des 2026)
+- `apps/web/src/lib/printBt.ts` + `components/BtPrint.tsx`: dokumen/label dijadikan gambar hitam-putih lalu dikirim lewat Web Bluetooth (BLE) sebagai ESC/POS (struk 58/80 mm) atau TSPL (label 10x15). Tombol ada di `PrintButton` (semua dokumen) dan `LabelStudio`.
+- Batasan: hanya printer BLE (bukan Bluetooth klasik/SPP), hanya Chrome/Edge/Brave Android dan desktop (Brave perlu `brave://flags/#brave-web-bluetooth-api` = Enabled), tidak jalan di iPhone. Mode TSPL belum diuji di printer asli. Dokumen A4 di kertas 58 mm teksnya kecil: untuk dokumen panjang tetap pakai Cetak/PDF.

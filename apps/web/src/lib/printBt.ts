@@ -1,0 +1,144 @@
+/** Cetak langsung ke printer thermal Bluetooth (BLE) dari browser, tanpa aplikasi perantara.
+ *  Dokumen dijadikan gambar hitam-putih lalu dikirim sebagai perintah ESC/POS (printer struk 58/80 mm)
+ *  atau TSPL (printer label 10x15). Memakai Web Bluetooth: hanya Chrome/Edge/Brave (Brave perlu bendera). Hanya dipakai di browser. */
+
+export type KertasBt = "58" | "80" | "label";
+export const KERTAS_BT: Record<KertasBt, { nama: string; ket: string; dot: number; bahasa: "escpos" | "tspl" }> = {
+  "58": { nama: "Printer struk 58 mm", ket: "Paling umum, portabel", dot: 384, bahasa: "escpos" },
+  "80": { nama: "Printer struk 80 mm", ket: "Lebih lebar", dot: 576, bahasa: "escpos" },
+  label: { nama: "Printer label 10 × 15 cm", ket: "Bahasa TSPL (Xprinter, dll)", dot: 800, bahasa: "tspl" },
+};
+
+// Layanan GATT yang umum dipakai printer thermal murah. Harus diumumkan agar boleh dibaca setelah dipilih.
+const LAYANAN: (string | number)[] = [
+  0x18f0, 0xff00, 0xff12, 0xffe0, 0xffe5, 0xfee7, 0xae00, 0xae30, 0xfff0, 0x1101, 0x1800, 0x1801,
+  "000018f0-0000-1000-8000-00805f9b34fb",
+  "e7810a71-73ae-499d-8c15-faa9aef0c3f2",
+  "49535343-fe7d-4ae5-8fa9-9fafd205e455",
+  "0000ff00-0000-1000-8000-00805f9b34fb",
+  "0000ffe0-0000-1000-8000-00805f9b34fb",
+  "bef8d6c9-9c21-4c9e-b632-bd58c1009f9f",
+];
+
+type BtChar = { writeValueWithoutResponse?: (d: Uint8Array) => Promise<void>; writeValueWithResponse?: (d: Uint8Array) => Promise<void>; writeValue: (d: Uint8Array) => Promise<void>; properties: { write: boolean; writeWithoutResponse: boolean } };
+type BtServer = { connected: boolean; connect: () => Promise<BtServer>; disconnect: () => void; getPrimaryServices: () => Promise<{ getCharacteristics: () => Promise<BtChar[]> }[]> };
+type BtDev = { id: string; name?: string; gatt?: BtServer; addEventListener: (e: string, f: () => void) => void };
+type BtApi = { requestDevice: (o: unknown) => Promise<BtDev>; getDevices?: () => Promise<BtDev[]> };
+const bt = (): BtApi | undefined => (typeof navigator === "undefined" ? undefined : (navigator as unknown as { bluetooth?: BtApi }).bluetooth);
+
+export const btDidukung = () => !!bt();
+
+let dev: BtDev | null = null;
+let tulis: BtChar | null = null;
+const KEY = "kamil.bt.id";
+const ingat = (id?: string) => { try { if (id) localStorage.setItem(KEY, id); } catch { /* abaikan */ } };
+const ingatId = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+
+export const namaPrinter = () => dev?.name ?? null;
+export const tersambung = () => !!(dev?.gatt?.connected && tulis);
+
+async function cariTulis(d: BtDev): Promise<BtChar> {
+  const server = await d.gatt!.connect();
+  let dapat: BtChar | null = null;
+  for (const s of await server.getPrimaryServices()) {
+    for (const c of await s.getCharacteristics()) {
+      if (c.properties.writeWithoutResponse || c.properties.write) {
+        // Utamakan yang tanpa balasan (lebih cepat), tetapi apa pun yang bisa ditulis dipakai.
+        if (!dapat || (c.properties.writeWithoutResponse && !dapat.properties.writeWithoutResponse)) dapat = c;
+      }
+    }
+  }
+  if (!dapat) throw new Error("Printer ini tidak punya jalur tulis Bluetooth LE. Kemungkinan printer Bluetooth klasik: pakai aplikasi perantara.");
+  return dapat;
+}
+
+/** Sambungkan ke printer. `pilihBaru` memaksa jendela pilih perangkat. */
+export async function sambung(pilihBaru = false): Promise<string> {
+  const api = bt();
+  if (!api) throw new Error("TIDAK_DIDUKUNG");
+  if (tersambung() && !pilihBaru) return dev!.name || "Printer";
+  if (!pilihBaru && dev) { try { tulis = await cariTulis(dev); return dev.name || "Printer"; } catch { /* pilih ulang */ } }
+  if (!pilihBaru && api.getDevices) {
+    try {
+      const id = ingatId();
+      const d = (await api.getDevices()).find((x) => x.id === id);
+      if (d) { dev = d; tulis = await cariTulis(d); pasangLepas(d); return d.name || "Printer"; }
+    } catch { /* lanjut ke jendela pilih */ }
+  }
+  if (pilihBaru && dev?.gatt?.connected) dev.gatt.disconnect();
+  const d = await api.requestDevice({ acceptAllDevices: true, optionalServices: LAYANAN });
+  dev = d; ingat(d.id); pasangLepas(d);
+  tulis = await cariTulis(d);
+  return d.name || "Printer";
+}
+const pasangLepas = (d: BtDev) => d.addEventListener("gattserverdisconnected", () => { tulis = null; });
+export function putus() { try { dev?.gatt?.disconnect(); } catch { /* abaikan */ } tulis = null; }
+
+async function kirim(data: Uint8Array) {
+  if (!tulis) throw new Error("Printer belum tersambung");
+  const tanpa = tulis.properties.writeWithoutResponse;
+  const potong = tanpa ? 120 : 180;
+  for (let i = 0; i < data.length; i += potong) {
+    const bagian = data.subarray(i, i + potong);
+    if (tanpa && tulis.writeValueWithoutResponse) { await tulis.writeValueWithoutResponse(bagian); await new Promise((r) => setTimeout(r, 18)); }
+    else if (tulis.writeValueWithResponse) await tulis.writeValueWithResponse(bagian);
+    else await tulis.writeValue(bagian);
+  }
+}
+
+/** Gambar → bit hitam-putih (1 = hitam), `lebar` dibulatkan ke kelipatan 8. */
+export function jadiBit(cv: HTMLCanvasElement, lebar: number): { bit: Uint8Array; bytesPerBaris: number; tinggi: number } {
+  const w = Math.ceil(lebar / 8) * 8;
+  const h = Math.max(1, Math.round(cv.height * (lebar / cv.width)));
+  const k = document.createElement("canvas"); k.width = w; k.height = h;
+  const g = k.getContext("2d", { willReadFrequently: true })!;
+  g.fillStyle = "#fff"; g.fillRect(0, 0, w, h);
+  g.imageSmoothingEnabled = true; g.drawImage(cv, 0, 0, lebar, h);
+  const px = g.getImageData(0, 0, w, h).data;
+  const bpb = w / 8, bit = new Uint8Array(bpb * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < lebar; x++) {
+    const o = (y * w + x) * 4;
+    const gelap = (px[o]! * 0.3 + px[o + 1]! * 0.59 + px[o + 2]! * 0.11) < 165 && px[o + 3]! > 40;
+    if (gelap) bit[y * bpb + (x >> 3)]! |= 0x80 >> (x & 7);
+  }
+  return { bit, bytesPerBaris: bpb, tinggi: h };
+}
+
+const gabung = (...p: Uint8Array[]) => { const o = new Uint8Array(p.reduce((a, b) => a + b.length, 0)); let i = 0; for (const x of p) { o.set(x, i); i += x.length; } return o; };
+const teks = (s: string) => new TextEncoder().encode(s);
+
+export function perintahEscPos(b: { bit: Uint8Array; bytesPerBaris: number; tinggi: number }): Uint8Array {
+  const out: Uint8Array[] = [new Uint8Array([0x1b, 0x40])]; // reset
+  for (let y = 0; y < b.tinggi; y += 120) {
+    const n = Math.min(120, b.tinggi - y);
+    out.push(new Uint8Array([0x1d, 0x76, 0x30, 0, b.bytesPerBaris & 255, b.bytesPerBaris >> 8, n & 255, n >> 8]), b.bit.subarray(y * b.bytesPerBaris, (y + n) * b.bytesPerBaris));
+  }
+  out.push(new Uint8Array([0x1b, 0x64, 3])); // maju 3 baris agar bisa disobek
+  return gabung(...out);
+}
+
+export function perintahTspl(b: { bit: Uint8Array; bytesPerBaris: number; tinggi: number }, lebarMm: number): Uint8Array {
+  const inv = new Uint8Array(b.bit.length); for (let i = 0; i < inv.length; i++) inv[i] = ~b.bit[i]! & 255; // TSPL: 0 = titik hitam
+  const tinggiMm = Math.ceil(b.tinggi / 8);
+  return gabung(teks(`SIZE ${lebarMm} mm,${tinggiMm} mm\r\nGAP 3 mm,0 mm\r\nDIRECTION 0\r\nCLS\r\nBITMAP 0,0,${b.bytesPerBaris},${b.tinggi},0,`), inv, teks("\r\nPRINT 1,1\r\n"));
+}
+
+/** Ubah elemen HTML jadi data siap kirim untuk jenis kertas yang dipilih (juga dipakai untuk pratinjau). */
+export async function siapkan(el: HTMLElement, kertas: KertasBt) {
+  const { toCanvas } = await import("html-to-image");
+  const k = KERTAS_BT[kertas];
+  const lebarEl = el.offsetWidth || 400;
+  const cv = await toCanvas(el, { pixelRatio: Math.min(4, Math.max(1, k.dot / lebarEl)), backgroundColor: "#ffffff", cacheBust: true, filter: (n) => !(n instanceof HTMLElement && n.classList.contains("noprint")) });
+  const bit = jadiBit(cv, k.dot);
+  return { bit, data: k.bahasa === "tspl" ? perintahTspl(bit, 100) : perintahEscPos(bit) };
+}
+
+export async function cetakBt(els: HTMLElement[], kertas: KertasBt, kemajuan?: (i: number, n: number) => void) {
+  await sambung();
+  for (let i = 0; i < els.length; i++) {
+    kemajuan?.(i + 1, els.length);
+    const { data } = await siapkan(els[i]!, kertas);
+    await kirim(data);
+    if (i < els.length - 1) await new Promise((r) => setTimeout(r, 400));
+  }
+}

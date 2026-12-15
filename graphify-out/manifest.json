@@ -900,9 +900,9 @@
     "semantic_hash": ""
   },
   "db/test/run.sh": {
-    "mtime": 1797287011.996043,
-    "seen": 1797288286.5600197,
-    "ast_hash": "e3d1b481c1f8adeded4d8d28e647b1ac",
+    "mtime": 1797305074.5740266,
+    "seen": 1797308033.8229954,
+    "ast_hash": "49f827511095c072bf3195698747ab95",
     "semantic_hash": ""
   },
   "db/test/tariff-cases.json": {
@@ -954,9 +954,9 @@
     "semantic_hash": ""
   },
   "e2e/setup.sh": {
-    "mtime": 1797287011.9989533,
-    "seen": 1797288286.560495,
-    "ast_hash": "d0152859346d428a57e426f80459a8e7",
+    "mtime": 1797303809.5448115,
+    "seen": 1797308033.8239868,
+    "ast_hash": "989582c12a92f769571a0975e8de6ac9",
     "semantic_hash": ""
   },
   "e2e/skenario.cjs": {
@@ -1502,7 +1502,7 @@
   "db/test/manifest.sql": {
     "mtime": 1797065208.7825792,
     "seen": 1797079908.097617,
-    "ast_hash": "2231202207f3e82d3b30b10eb801a1a3",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "db/test/owner_dashboard.sql": {
@@ -11445,6 +11445,12 @@
     "mtime": 1797287011.9905448,
     "seen": 1797294956.5327682,
     "ast_hash": "7120a69d7c8ebac94db3c29e8649efa1",
+    "semantic_hash": ""
+  },
+  "docs/LAPORAN-TESTING-DAN-PANDUAN-MULAI-SIMULASI.pdf": {
+    "mtime": 1797308019.5377254,
+    "seen": 1797308033.8282466,
+    "ast_hash": "a097a8210f78f8f5bc2b2c987c3532b9",
     "semantic_hash": ""
   },
   "package-lock.json": {
