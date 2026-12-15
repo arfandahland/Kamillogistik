@@ -23,7 +23,8 @@ const LAYANAN: (string | number)[] = [
 ];
 
 type BtChar = { writeValueWithoutResponse?: (d: Uint8Array) => Promise<void>; writeValueWithResponse?: (d: Uint8Array) => Promise<void>; writeValue: (d: Uint8Array) => Promise<void>; properties: { write: boolean; writeWithoutResponse: boolean } };
-type BtServer = { connected: boolean; connect: () => Promise<BtServer>; disconnect: () => void; getPrimaryServices: () => Promise<{ getCharacteristics: () => Promise<BtChar[]> }[]> };
+type BtServer = { connected: boolean; connect: () => Promise<BtServer>; disconnect: () => void; getPrimaryServices: () => Promise<BtLayanan[]>; getPrimaryService: (u: string | number) => Promise<BtLayanan> };
+type BtLayanan = { getCharacteristics: () => Promise<BtChar[]> };
 type BtDev = { id: string; name?: string; gatt?: BtServer; addEventListener: (e: string, f: () => void) => void };
 type BtApi = { requestDevice: (o: unknown) => Promise<BtDev>; getDevices?: () => Promise<BtDev[]> };
 const bt = (): BtApi | undefined => (typeof navigator === "undefined" ? undefined : (navigator as unknown as { bluetooth?: BtApi }).bluetooth);
@@ -41,16 +42,30 @@ export const tersambung = () => !!(dev?.gatt?.connected && tulis);
 
 const tunggu = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/** Daftar layanan. Beberapa HP Android gagal memakai getPrimaryServices() (sambungan putus saat mencari);
+ *  menanyakan layanan satu per satu lewat UUID yang umum jauh lebih tahan banting. */
+async function ambilLayanan(server: BtServer, perUuid: boolean): Promise<BtLayanan[]> {
+  if (!perUuid) return server.getPrimaryServices();
+  const hasil: BtLayanan[] = [];
+  for (const u of LAYANAN) {
+    if (u === 0x1800 || u === 0x1801) continue;
+    try { hasil.push(await server.getPrimaryService(u)); } catch (e) {
+      if (!server.connected) throw e;
+    }
+  }
+  return hasil;
+}
+
 /** Sambung + cari jalur tulis. Android sering putus sesaat setelah connect: ulangi sampai 4 kali. */
 async function cariTulis(d: BtDev): Promise<BtChar> {
   let dapat: BtChar | null = null;
   let galatTerakhir: unknown = null;
-  for (let coba = 0; coba < 4 && !dapat; coba++) {
+  for (let coba = 0; coba < 5 && !dapat; coba++) {
     try {
       if (coba > 0) { try { d.gatt?.disconnect(); } catch { /* abaikan */ } await tunggu(600 * coba); }
       const server = d.gatt!.connected ? d.gatt! : await d.gatt!.connect();
-      await tunggu(coba === 0 ? 150 : 300);
-      for (const s of await server.getPrimaryServices()) {
+      await tunggu(coba === 0 ? 400 : 700);
+      for (const s of await ambilLayanan(server, coba % 2 === 1)) {
         for (const c of await s.getCharacteristics()) {
           if (c.properties.writeWithoutResponse || c.properties.write) {
             // Utamakan yang tanpa balasan (lebih cepat), tetapi apa pun yang bisa ditulis dipakai.
@@ -274,7 +289,13 @@ export async function diagnosa(kemajuan: (baris: string[]) => void): Promise<str
   await tunggu(300);
   let dapat: BtChar | null = null;
   try {
-    const layanan = await server.getPrimaryServices();
+    let layanan: BtLayanan[];
+    try { layanan = await ambilLayanan(server, false); }
+    catch (e) {
+      cat(`4a. Baca semua layanan gagal [${e instanceof Error ? e.message.slice(0, 60) : e}]; coba satu per satu…`);
+      if (!server.connected) { server = await d.gatt!.connect(); await tunggu(700); }
+      layanan = await ambilLayanan(server, true);
+    }
     cat(`4. Layanan ditemukan: ${layanan.length}.`);
     for (const sv of layanan) {
       const u = (sv as unknown as { uuid?: string }).uuid ?? "?";
@@ -286,7 +307,7 @@ export async function diagnosa(kemajuan: (baris: string[]) => void): Promise<str
       }
     }
   } catch (e) { cat(`4. Baca layanan: GAGAL [${e instanceof Error ? e.name + ": " + e.message : e}]`); }
-  if (!dapat) { cat("=> Tidak ada jalur tulis BLE. Printer ini kemungkinan hanya Bluetooth klasik."); try { d.gatt?.disconnect(); } catch { /* abaikan */ } return log; }
+  if (!dapat) { cat("=> Tidak ada jalur tulis BLE yang terbaca. Bila baris 4 gagal \"disconnected\", printer memutus sambungan: matikan-nyalakan printer, Lupakan di Bluetooth HP, pastikan HP lain tidak tersambung."); try { d.gatt?.disconnect(); } catch { /* abaikan */ } return log; }
   try {
     const enc = new TextEncoder();
     const data = new Uint8Array([0x1b, 0x40, ...enc.encode("TES KAMIL LOGISTIK\nSambungan BLE OK\n12345678\n"), 0x1b, 0x64, 0x03]);
