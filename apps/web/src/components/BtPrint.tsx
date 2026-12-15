@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Icon from "./Icon";
-import { KERTAS_BT, type KertasBt, btDidukung, cetakBt, sambung, putus, namaPrinter, tersambung } from "@/lib/printBt";
+import { KERTAS_BT, type KertasBt, btDidukung, cetakBt, diagnosa, sambung, putus, namaPrinter, tersambung } from "@/lib/printBt";
 
 const KEY = "kamil.bt.kertas";
 const bantuan = "Browser ini belum membuka Bluetooth untuk website. Di Brave: ketik brave://flags/#brave-web-bluetooth-api di bilah alamat, pilih Enabled, lalu mulai ulang Brave. Atau pakai Chrome. iPhone/iPad belum didukung.";
@@ -11,6 +11,7 @@ export default function BtPrint({ ambil, label = "Bluetooth: cetak langsung" }: 
   const [kertas, setKertas] = useState<KertasBt>("58");
   const [pesan, setPesan] = useState<{ t: "ok" | "err" | "info"; s: string } | null>(null);
   const [sibuk, setSibuk] = useState(false);
+  const [baris, setBaris] = useState<string[]>([]);
   const [nama, setNama] = useState<string | null>(null);
   useEffect(() => { try { const k = localStorage.getItem(KEY) as KertasBt | null; if (k && KERTAS_BT[k]) setKertas(k); } catch { /* abaikan */ } setNama(tersambung() ? namaPrinter() : null); }, []);
   const pilih = (k: KertasBt) => { setKertas(k); try { localStorage.setItem(KEY, k); } catch { /* abaikan */ } };
@@ -27,6 +28,13 @@ export default function BtPrint({ ambil, label = "Bluetooth: cetak langsung" }: 
     else if (/cancel|chooser|dibatalkan|NotFound/i.test(m)) setPesan({ t: "info", s: "Pemilihan printer dibatalkan." });
     else if (/GATT|disconnect|NetworkError|Connection|connect/i.test(m)) setPesan({ t: "err", s: `Printer tidak mau tersambung lewat Bluetooth LE. Matikan lalu nyalakan printer, di pengaturan Bluetooth HP pilih "Lupakan" untuk printer ini, tutup aplikasi cetak lain, lalu tekan Pilih printer lagi. Kode: ${m.slice(0, 160)}` });
     else setPesan({ t: "err", s: m || "Gagal mencetak lewat Bluetooth." });
+  }
+  async function uji() {
+    setPesan(null); setBaris([]);
+    if (!btDidukung()) { setPesan({ t: "err", s: bantuan }); return; }
+    setSibuk(true);
+    try { await diagnosa(setBaris); } catch (e) { galat(e); }
+    setSibuk(false);
   }
   async function cetak() {
     setPesan(null);
@@ -49,7 +57,9 @@ export default function BtPrint({ ambil, label = "Bluetooth: cetak langsung" }: 
           {(Object.keys(KERTAS_BT) as KertasBt[]).map((k) => <option key={k} value={k}>{KERTAS_BT[k].nama}</option>)}
         </select>
         <button type="button" className="btn ghost" disabled={sibuk} onClick={() => hubung(true)}>{nama ? `Ganti printer (${nama})` : "Pilih printer"}</button>
+        <button type="button" className="btn ghost" disabled={sibuk} onClick={uji}>Uji sambungan printer</button>
       </div>
+      {baris.length > 0 && <pre className="hint" style={{ marginTop: 8, whiteSpace: "pre-wrap", fontSize: 12 }}>{baris.join("\n")}</pre>}
       {pesan && <div className={pesan.t === "err" ? "err" : pesan.t === "ok" ? "ok" : "hint"} role={pesan.t === "err" ? "alert" : "status"} style={{ marginTop: 8 }}>{pesan.s}</div>}
     </div>
   );

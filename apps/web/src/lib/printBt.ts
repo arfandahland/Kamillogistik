@@ -5,7 +5,7 @@
 export type KertasBt = "58" | "80" | "76e" | "76t" | "label";
 export const KERTAS_BT: Record<KertasBt, { nama: string; ket: string; dot: number; bahasa: "escpos" | "tspl"; tinggi?: number; mm?: [number, number] }> = {
   "58": { nama: "Printer struk 58 mm", ket: "Paling umum, portabel", dot: 384, bahasa: "escpos" },
-  "80": { nama: "Printer struk 80 mm", ket: "Lebih lebar", dot: 576, bahasa: "escpos" },
+  "80": { nama: "Printer struk 80 mm", ket: "Lebih lebar (Kassen MT300VL)", dot: 576, bahasa: "escpos" },
   "76e": { nama: "Label 76 × 100 mm (ESC/POS)", ket: "Coba ini dulu", dot: 576, tinggi: 800, bahasa: "escpos", mm: [76, 100] },
   "76t": { nama: "Label 76 × 100 mm (TSPL)", ket: "Bila ESC/POS tidak jalan", dot: 576, tinggi: 800, bahasa: "tspl", mm: [76, 100] },
   label: { nama: "Printer label 10 × 15 cm", ket: "Bahasa TSPL (Xprinter, dll)", dot: 800, bahasa: "tspl" },
@@ -252,4 +252,49 @@ export async function cetakBt(els: HTMLElement[], kertas: KertasBt, kemajuan?: (
     // 3) Lepas sambungan: printer Bluetooth hanya melayani satu perangkat; dengan dilepas, HP/komputer lain bisa langsung memakainya.
     putus();
   }
+}
+
+/** Uji sambungan langkah demi langkah. Hasilnya daftar baris yang bisa difoto/dikirim untuk mencari penyebab. */
+export async function diagnosa(kemajuan: (baris: string[]) => void): Promise<string[]> {
+  const log: string[] = [];
+  const cat = (t: string) => { log.push(t); kemajuan([...log]); };
+  const api = bt();
+  if (!api) { cat("1. Browser: Web Bluetooth TIDAK tersedia (pakai Chrome/Edge/Brave Android, aktifkan bendera di Brave)."); return log; }
+  cat("1. Browser: Web Bluetooth tersedia.");
+  let d: BtDev;
+  try { d = await api.requestDevice({ acceptAllDevices: true, optionalServices: LAYANAN }); }
+  catch (e) { cat(`2. Pilih perangkat: GAGAL [${e instanceof Error ? e.name + ": " + e.message : e}]`); return log; }
+  cat(`2. Perangkat dipilih: "${d.name || "(tanpa nama)"}".`);
+  let server: BtServer | null = null;
+  for (let i = 1; i <= 3 && !server; i++) {
+    try { server = await d.gatt!.connect(); cat(`3. Connect GATT percobaan ${i}: OK.`); }
+    catch (e) { cat(`3. Connect GATT percobaan ${i}: GAGAL [${e instanceof Error ? e.name + ": " + e.message : e}]`); await tunggu(800); }
+  }
+  if (!server) { cat("=> Printer menolak sambungan BLE. Kemungkinan: printer sedang dipakai perangkat/aplikasi lain, atau yang dipilih adalah mode Bluetooth klasik."); return log; }
+  await tunggu(300);
+  let dapat: BtChar | null = null;
+  try {
+    const layanan = await server.getPrimaryServices();
+    cat(`4. Layanan ditemukan: ${layanan.length}.`);
+    for (const sv of layanan) {
+      const u = (sv as unknown as { uuid?: string }).uuid ?? "?";
+      for (const c of await sv.getCharacteristics()) {
+        const cu = (c as unknown as { uuid?: string }).uuid ?? "?";
+        const cp = c.properties;
+        cat(`   - ${u.slice(0, 8)} / ${cu.slice(0, 8)} tulis=${cp.write ? "ya" : "tidak"} tulis-cepat=${cp.writeWithoutResponse ? "ya" : "tidak"}`);
+        if ((cp.write || cp.writeWithoutResponse) && !dapat) dapat = c;
+      }
+    }
+  } catch (e) { cat(`4. Baca layanan: GAGAL [${e instanceof Error ? e.name + ": " + e.message : e}]`); }
+  if (!dapat) { cat("=> Tidak ada jalur tulis BLE. Printer ini kemungkinan hanya Bluetooth klasik."); try { d.gatt?.disconnect(); } catch { /* abaikan */ } return log; }
+  try {
+    const enc = new TextEncoder();
+    const data = new Uint8Array([0x1b, 0x40, ...enc.encode("TES KAMIL LOGISTIK\nSambungan BLE OK\n12345678\n"), 0x1b, 0x64, 0x03]);
+    dev = d; tulis = dapat; pasangLepas(d);
+    await kirim(data);
+    cat("5. Teks uji dikirim. Kertas harus mengeluarkan tulisan 'TES KAMIL LOGISTIK'.");
+  } catch (e) { cat(`5. Kirim teks uji: GAGAL [${e instanceof Error ? e.name + ": " + e.message : e}]`); }
+  await tunggu(600);
+  putus();
+  return log;
 }
