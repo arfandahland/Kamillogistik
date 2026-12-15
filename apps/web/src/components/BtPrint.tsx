@@ -23,7 +23,7 @@ export default function BtPrint({ ambil, label = "Bluetooth: cetak langsung" }: 
   }
   function galat(e: unknown) {
     const m = e instanceof Error ? e.message : String(e);
-    if (m === "TIDAK_DIDUKUNG") setPesan({ t: "err", s: bantuan });
+    if (m === "TIDAK_DIDUKUNG" || /globally disabled|disabled/i.test(m)) setPesan({ t: "err", s: bantuan });
     else if (/cancel|chooser|dibatalkan|NotFound/i.test(m)) setPesan({ t: "info", s: "Pemilihan printer dibatalkan." });
     else setPesan({ t: "err", s: m || "Gagal mencetak lewat Bluetooth." });
   }

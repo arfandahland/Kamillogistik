@@ -618,9 +618,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/LabelStudio.tsx": {
-    "mtime": 1795306700.004548,
-    "seen": 1795307707.7703872,
-    "ast_hash": "4aaa0e7362b43e3667006d133d4dfdf0",
+    "mtime": 1797319039.4784179,
+    "seen": 1797320212.933541,
+    "ast_hash": "eea875038a16bd9eaf69ab878a875b14",
     "semantic_hash": ""
   },
   "apps/web/src/components/LamarForm.tsx": {
@@ -708,9 +708,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/PrintButton.tsx": {
-    "mtime": 1796998550.7196949,
-    "seen": 1796998884.3279204,
-    "ast_hash": "65048d8fbc7aca4df2607a620a8e9c16",
+    "mtime": 1797318629.9907298,
+    "seen": 1797320212.9336147,
+    "ast_hash": "1dc7d891a4e8f4f0917119a0a1790b9f",
     "semantic_hash": ""
   },
   "apps/web/src/components/ResiForm.tsx": {
@@ -1500,9 +1500,9 @@
     "semantic_hash": ""
   },
   "db/test/manifest.sql": {
-    "mtime": 1797065208.7825792,
-    "seen": 1797079908.097617,
-    "ast_hash": "",
+    "mtime": 1797303935.3192616,
+    "seen": 1797320212.934124,
+    "ast_hash": "f5aeae178455a4af0cd78da2bb30d777",
     "semantic_hash": ""
   },
   "db/test/owner_dashboard.sql": {
@@ -9864,9 +9864,9 @@
     "semantic_hash": ""
   },
   "docs/KEPUTUSAN-DAN-UTANG.md": {
-    "mtime": 1797260449.3814402,
-    "seen": 1797260455.5655077,
-    "ast_hash": "38992a1da2908b36bf55398bb4982ccf",
+    "mtime": 1797320192.3294036,
+    "seen": 1797320212.9343295,
+    "ast_hash": "23e34b03b4c8821df12aec5eec84c3a5",
     "semantic_hash": ""
   },
   "docs/MATRIKS-PERAN.md": {
@@ -11451,6 +11451,36 @@
     "mtime": 1797308019.5377254,
     "seen": 1797308033.8282466,
     "ast_hash": "a097a8210f78f8f5bc2b2c987c3532b9",
+    "semantic_hash": ""
+  },
+  "apps/web/src/components/BtPrint.tsx": {
+    "mtime": 1797319039.4758823,
+    "seen": 1797320212.9334512,
+    "ast_hash": "f2c3455ceebc6e6a7a43102e1f028452",
+    "semantic_hash": ""
+  },
+  "apps/web/src/lib/printBt.ts": {
+    "mtime": 1797318649.0324187,
+    "seen": 1797320212.9337757,
+    "ast_hash": "c847ab647ee1925823d0763e9cae6429",
+    "semantic_hash": ""
+  },
+  "db/migrations/163_driver_lihat_manifest_ditugaskan.sql": {
+    "mtime": 1797303809.540204,
+    "seen": 1797320212.9340398,
+    "ast_hash": "321709b5ae79b2b73648d57f4f7604df",
+    "semantic_hash": ""
+  },
+  "db/test/alur_ops_pic_driver.sql": {
+    "mtime": 1797305087.9685526,
+    "seen": 1797320212.9340541,
+    "ast_hash": "f1ca2c3106b6e5fced992b1c652f35b5",
+    "semantic_hash": ""
+  },
+  "docs/perbedaan-cetak-bluetooth.png": {
+    "mtime": 1797320066.953396,
+    "seen": 1797320212.934423,
+    "ast_hash": "7d6629f1faaa9ee9302209cec69fae48",
     "semantic_hash": ""
   },
   "package-lock.json": {
