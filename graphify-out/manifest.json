@@ -618,9 +618,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/LabelStudio.tsx": {
-    "mtime": 1797319039.4784179,
-    "seen": 1797320212.933541,
-    "ast_hash": "eea875038a16bd9eaf69ab878a875b14",
+    "mtime": 1797336048.927011,
+    "seen": 1797336063.4615235,
+    "ast_hash": "45a6c53296b1a19d15c1fbf4e8eadc1a",
     "semantic_hash": ""
   },
   "apps/web/src/components/LamarForm.tsx": {
@@ -9702,9 +9702,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/PwaRegister.tsx": {
-    "mtime": 1795646180.5062451,
-    "seen": 1795646628.8290043,
-    "ast_hash": "baf2dafa0a276b44e48c661f4fc50239",
+    "mtime": 1797336994.9025793,
+    "seen": 1797337020.8206365,
+    "ast_hash": "1fff94236cde173833c1f2ec21fcae1e",
     "semantic_hash": ""
   },
   "db/migrations/089_mv_otonom_master_baca_saja.sql": {
@@ -11454,15 +11454,15 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/BtPrint.tsx": {
-    "mtime": 1797335803.2186685,
-    "seen": 1797335822.9152148,
-    "ast_hash": "a945a9570d0f910eaba3aab71e5c0fef",
+    "mtime": 1797336048.9312294,
+    "seen": 1797336063.4614718,
+    "ast_hash": "0f1a13bbdaaf55578b5e2dd7118e3cb1",
     "semantic_hash": ""
   },
   "apps/web/src/lib/printBt.ts": {
-    "mtime": 1797335803.218401,
-    "seen": 1797335822.9154613,
-    "ast_hash": "60954b7e381fc0efc14c9816f49b12a2",
+    "mtime": 1797336048.930651,
+    "seen": 1797336063.4616544,
+    "ast_hash": "6b88a6b187cc09ad64129701b6c4503a",
     "semantic_hash": ""
   },
   "db/migrations/163_driver_lihat_manifest_ditugaskan.sql": {
@@ -11481,6 +11481,12 @@
     "mtime": 1797320066.953396,
     "seen": 1797320212.934423,
     "ast_hash": "7d6629f1faaa9ee9302209cec69fae48",
+    "semantic_hash": ""
+  },
+  "docs/DAFTAR-AKUN-SIMULASI.pdf": {
+    "mtime": 1797336581.1138315,
+    "seen": 1797337020.821499,
+    "ast_hash": "9ef2f8022048df3ed863c61b304c3628",
     "semantic_hash": ""
   },
   "package-lock.json": {
