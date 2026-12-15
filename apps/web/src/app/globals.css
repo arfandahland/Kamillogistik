@@ -3385,3 +3385,7 @@ details.lainnya > summary::-webkit-details-marker { display: none; }
 .btprint .btrow select { flex: 1 1 170px; min-width: 0; }
 .btprint .btrow .btn { flex: 0 1 auto; }
 @media (max-width: 600px) { .btprint .btrow .btn { flex: 1 1 100%; } }
+.btprint .btkal { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.btprint .btkal label { display: grid; gap: 4px; font-size: 12px; font-weight: 700; }
+.btprint .btkal input { width: 100%; min-width: 0; }
+.btprint .btkal small { grid-column: 1 / -1; font-weight: 400; opacity: .8; line-height: 1.4; }

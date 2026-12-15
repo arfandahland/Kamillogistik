@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Icon from "./Icon";
-import { KERTAS_BT, type KertasBt, btDidukung, cetakBt, diagnosa, sambung, putus, namaPrinter, tersambung } from "@/lib/printBt";
+import { KERTAS_BT, type KertasBt, btDidukung, cetakBt, diagnosa, bacaKalibrasi, simpanKalibrasi, KALIBRASI_AWAL, type Kalibrasi, sambung, putus, namaPrinter, tersambung } from "@/lib/printBt";
 
 const KEY = "kamil.bt.kertas";
 const bantuan = "Browser ini belum membuka Bluetooth untuk website. Di Brave: ketik brave://flags/#brave-web-bluetooth-api di bilah alamat, pilih Enabled, lalu mulai ulang Brave. Atau pakai Chrome. iPhone/iPad belum didukung.";
@@ -11,9 +11,11 @@ export default function BtPrint({ ambil, label = "Bluetooth: cetak langsung" }: 
   const [kertas, setKertas] = useState<KertasBt>("58");
   const [pesan, setPesan] = useState<{ t: "ok" | "err" | "info"; s: string } | null>(null);
   const [sibuk, setSibuk] = useState(false);
+  const [kal, setKal] = useState<Kalibrasi>(KALIBRASI_AWAL);
+  const ubahKal = (k: Kalibrasi) => { setKal(k); simpanKalibrasi(k); };
   const [baris, setBaris] = useState<string[]>([]);
   const [nama, setNama] = useState<string | null>(null);
-  useEffect(() => { try { const k = localStorage.getItem(KEY) as KertasBt | null; if (k && KERTAS_BT[k]) setKertas(k); } catch { /* abaikan */ } setNama(tersambung() ? namaPrinter() : null); }, []);
+  useEffect(() => { setKal(bacaKalibrasi()); try { const k = localStorage.getItem(KEY) as KertasBt | null; if (k && KERTAS_BT[k]) setKertas(k); } catch { /* abaikan */ } setNama(tersambung() ? namaPrinter() : null); }, []);
   const pilih = (k: KertasBt) => { setKertas(k); try { localStorage.setItem(KEY, k); } catch { /* abaikan */ } };
 
   async function hubung(baru: boolean) {
@@ -59,6 +61,13 @@ export default function BtPrint({ ambil, label = "Bluetooth: cetak langsung" }: 
         <button type="button" className="btn ghost" disabled={sibuk} onClick={() => hubung(true)}>{nama ? `Ganti printer (${nama})` : "Pilih printer"}</button>
         <button type="button" className="btn ghost" disabled={sibuk} onClick={uji}>Uji sambungan printer</button>
       </div>
+      {(kertas === "76e" || kertas === "76t") && (
+        <div className="btkal">
+          <label>Tinggi gambar (mm)<input type="number" inputMode="decimal" min={40} max={120} step={1} value={kal.tinggi} onChange={(e) => ubahKal({ ...kal, tinggi: Number(e.target.value) || KALIBRASI_AWAL.tinggi })} /></label>
+          <label>Panjang 1 label + celah (mm)<input type="number" inputMode="decimal" min={40} max={160} step={1} value={kal.pitch} onChange={(e) => ubahKal({ ...kal, pitch: Number(e.target.value) || KALIBRASI_AWAL.pitch })} /></label>
+          <small>Bila bagian bawah label masih terpotong: kecilkan Tinggi gambar. Bila label berikutnya makin bergeser ke bawah: kecilkan Panjang label; bila bergeser ke atas: besarkan.</small>
+        </div>
+      )}
       {baris.length > 0 && <pre className="hint" style={{ marginTop: 8, whiteSpace: "pre-wrap", fontSize: 12 }}>{baris.join("\n")}</pre>}
       {pesan && <div className={pesan.t === "err" ? "err" : pesan.t === "ok" ? "ok" : "hint"} role={pesan.t === "err" ? "alert" : "status"} style={{ marginTop: 8 }}>{pesan.s}</div>}
     </div>

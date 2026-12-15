@@ -1,17 +1,17 @@
 # Graph Report - Kamillogistik  (2026-12-15)
 
 ## Corpus Check
-- 1854 files · ~757,685 words
+- 1854 files · ~757,835 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 47 file(s) not represented in the graph (top: .csv 35, (none) 8, .css 2)
 
 ## Summary
-- 3665 nodes · 9090 edges · 213 communities (192 shown, 21 thin omitted)
+- 3667 nodes · 9094 edges · 220 communities (198 shown, 22 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 52 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9dad42f2`
+- Built from commit: `52cf4e0e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,14 +32,14 @@
 - Naskah Narasi: Alur Kerja Kamil Logistik Express
 - manifest/[id]/page.tsx
 - Icon
-- karir/[slug]/page.tsx
+- index.ts
 - lamaran/page.tsx
 - ringkasan/page.tsx
 - posisiDari
 - steps
-- components/StatRow.tsx
+- brand.ts
 - doctor.py
-- AppShell.tsx
+- chat.ts
 - auth.ts
 - staffRpc
 - fake-supabase.mjs
@@ -73,10 +73,10 @@
 - SubmitButton.tsx
 - (publik)/page.tsx
 - DriverTugas.tsx
-- brand.ts
+- surat-jalan/page.tsx
 - skenario.cjs
 - Per peran
-- printBt.ts
+- gambarKode
 - design_system.py
 - tinjau/page.tsx
 - Analisis kekurangan aplikasi (November 2026)
@@ -86,7 +86,7 @@
 - src/app/layout.tsx
 - akun/page.tsx
 - followup.ts
-- status.test.ts
+- vitest
 - DesignSystemGenerator
 - tentang/page.tsx
 - pindai/actions.ts
@@ -99,7 +99,7 @@
 - (publik)/layout.tsx
 - handlers.ts
 - (publik)/klaim/page.tsx
-- CatatanDepoKartu.tsx
+- korporat/[id]/page.tsx
 - app/app/layout.tsx
 - next
 - Icon.tsx
@@ -121,8 +121,8 @@
 - laporan.cjs
 - calon-mitra/page.tsx
 - tariff.ts
-- RevisiPanel.tsx
-- prospek/page.tsx
+- WilayahField.tsx
+- petugas/page.tsx
 - input-absen/page.tsx
 - operasi/page.tsx
 - audit-semua-peran.cjs
@@ -130,13 +130,13 @@
 - freeze.py
 - Skenario tes manual per peran (Des 2026)
 - KlaimKartu.tsx
-- timbang/page.tsx
+- TimbangForm.tsx
 - PrintButton.tsx
 - harga-publik/page.tsx
 - LabelStudio.tsx
 - re
 - Beranda
-- HitungVolume.tsx
+- abs
 - bayar-tujuan/actions.ts
 - kas/page.tsx
 - AUDIT-11-POIN.md
@@ -152,7 +152,7 @@
 - Toast.tsx
 - alur-kasir-keuangan.cjs
 - [resi]/page.tsx
-- terima/[id]/page.tsx
+- pegawai/actions.ts
 - Calculator.tsx
 - Persiapan Simulasi Aplikasi
 - BM25
@@ -204,24 +204,31 @@
 - HubDashboard.tsx
 - Delivery Gate (Mandatory)
 - The Craftsmanship Standard
-- manifest/jadwal/page.tsx
+- CariPilih
 - audit-terpotong.cjs
 - Honesty & Evidence
 - Performance
-- vendor/[token]/page.tsx
-- ref_fs
+- ResiStepper.tsx
+- publicView.ts
 - Pertanyaan terbuka (butuh keputusan pemilik)
 - TabBar.tsx
 - kehadiran/route.ts
 - _resolve_color_mode
 - phone.ts
-- kendala/actions.ts
+- Icon.tsx
 - offline/page.tsx
 - Analisis batasan akses per peran (10 Des 2026)
 - JenisKiriman.tsx
 - penawaran/page.tsx
 - PolesUI.tsx
+- supabaseServer
 - resi/[id]/page.tsx
+- pusat/page.tsx
+- ekspedisi/page.tsx
+- AbsenKartu.tsx
+- Scene3D.tsx
+- ketentuan.ts
+- @zxing/browser
 
 ## God Nodes (most connected - your core abstractions)
 1. `staffRpc()` - 289 edges
@@ -250,107 +257,111 @@
 ## Import Cycles
 - None detected.
 
-## Communities (213 total, 21 thin omitted)
+## Communities (220 total, 22 thin omitted)
 
 ### Community 0 - "CLAUDE.md"
 Cohesion: 0.22
 Nodes (8): Agen analisis aplikasi, Agen desain UI/UX, Dokumen proyek (baca sebelum mengubah), graphify, Poles tampilan lebih terang (arahan pemilik, Des 2026), Skill Taste (design-taste-frontend), Skill UI/UX Pro Max, Tema Malam Kamil (arahan pemilik, 23 Nov 2026)
 
 ### Community 1 - "arus/page.tsx"
-Cohesion: 0.16
+Cohesion: 0.15
 Nodes (22): Arus(), IKON_FASE, metadata, MODA, MODA_KEY, Param, PERAN_ARUS, Row (+14 more)
 
 ### Community 2 - "gudang/page.tsx"
-Cohesion: 0.22
-Nodes (13): bypassPic(), kembali(), pilihTerusan(), simpanQc(), tempatkanResi(), dynamic, Gudang(), metadata (+5 more)
+Cohesion: 0.07
+Nodes (36): bypassPic(), kembali(), pilihTerusan(), simpanQc(), tempatkanResi(), dynamic, Gudang(), metadata (+28 more)
 
 ### Community 3 - "pusat.ts"
 Cohesion: 0.08
 Nodes (27): Aksi, AKUN, ARUS, BAYARTUJ, CARI, CODM, DARIDEPO, DIHUBUNGI (+19 more)
 
 ### Community 4 - "status.ts"
-Cohesion: 0.07
-Nodes (35): ICON, SHORT, SHORT_MODA, maskName(), MODA_KATA, PUBLIC_STEPS, stepDetail(), stepTitle() (+27 more)
+Cohesion: 0.15
+Nodes (11): Giliran, ALLOWED_ACTORS, Custody, Handover, HandoverState, indexOfStatus(), nextStatus(), TerminalStatus (+3 more)
 
 ### Community 5 - "(publik)/[slug]/page.tsx"
 Cohesion: 0.09
-Nodes (53): GET(), GET(), Hub(), metadata, revalidate, alt, contentType, Og() (+45 more)
+Nodes (51): GET(), GET(), alt, contentType, Og(), revalidate, size, dynamicParams (+43 more)
 
 ### Community 6 - "flow.cjs"
 Cohesion: 0.18
 Nodes (11): act(), { chromium }, ctxFor(), invoiceKasir(), login(), noOverflow(), ok(), pilihTujuan() (+3 more)
 
 ### Community 7 - "seed.ts"
-Cohesion: 0.14
-Nodes (16): Place, Repo, RouteService, ShipmentRecord, TrackEvent, buildEvents(), DEMO_SHIPMENTS, ev() (+8 more)
+Cohesion: 0.12
+Nodes (18): routes(), Place, Repo, RouteService, ShipmentRecord, TrackEvent, buildEvents(), DEMO_SHIPMENTS (+10 more)
 
 ### Community 8 - "keuangan/page.tsx"
 Cohesion: 0.12
-Nodes (26): Fin, Keuangan(), metadata, AreaChart(), BarChart(), BULAN, CountUp(), Donut() (+18 more)
+Nodes (27): Fin, Keuangan(), metadata, AreaChart(), BarChart(), BULAN, CountUp(), Donut() (+19 more)
 
 ### Community 9 - "mv/actions.ts"
-Cohesion: 0.23
-Nodes (30): angka(), balik(), buatLinkVendor(), cabutLinkVendor(), daftarSJ(), desimal(), flag(), go() (+22 more)
+Cohesion: 0.26
+Nodes (28): angka(), balik(), buatLinkVendor(), cabutLinkVendor(), daftarSJ(), desimal(), flag(), go() (+20 more)
 
 ### Community 10 - "pegawai/page.tsx"
-Cohesion: 0.10
-Nodes (29): ajukanCuti(), aturShift(), hapusDokumen(), kembali(), putusCuti(), putusCutiPegawai(), selesai(), simpanDokumen() (+21 more)
+Cohesion: 0.17
+Nodes (14): Cuti, CutiPeg, Dok, jam(), JENIS_CUTI, metadata, Papan, Pegawai() (+6 more)
 
 ### Community 11 - "konten/actions.ts"
 Cohesion: 0.09
-Nodes (34): geserKonten(), hapusKonten(), Hasil, muatBawaan(), segar(), simpanKonten(), BuktiShowcase(), JENIS (+26 more)
+Nodes (37): geserKonten(), hapusKonten(), Hasil, muatBawaan(), segar(), simpanKonten(), Konten(), metadata (+29 more)
 
 ### Community 12 - "Icon"
-Cohesion: 0.05
-Nodes (94): TinjauAbsen(), ArmadaHalaman(), BayarTujuan(), metadata, METODE, Row, Catatan(), Cod() (+86 more)
+Cohesion: 0.06
+Nodes (100): QrAbsen(), TinjauAbsen(), ArmadaHalaman(), BayarTujuan(), metadata, METODE, Row, Cod() (+92 more)
 
 ### Community 13 - "Naskah Narasi: Alur Kerja Kamil Logistik Express"
 Cohesion: 0.13
 Nodes (14): Bagian 01: Alur Resi Kamil Logistik Express, Bagian 02: Peta Besar, Bagian 03: Sebelum Resi Terbit, Bagian 04: Kasir Menerbitkan Resi, Bagian 05: Gudang Asal, Bagian 06: Urusan Uang, Bagian 07: Manifest dan Keberangkatan, Bagian 08: Perjalanan dan Tiba (+6 more)
 
 ### Community 14 - "manifest/[id]/page.tsx"
-Cohesion: 0.07
-Nodes (58): back(), backJ(), berangkatManifest(), bongkarSemuaLengkap(), buatManifest(), buatManifestOtomatis(), bukaSegel(), hapusManifest() (+50 more)
+Cohesion: 0.05
+Nodes (67): catatBarangLangsung(), catatSelisih(), tutupSelisih(), back(), backJ(), berangkatManifest(), bongkarSemuaLengkap(), buatManifest() (+59 more)
 
 ### Community 15 - "Icon"
 Cohesion: 0.24
 Nodes (15): HasilKaryawan, koreksiAbsen(), OFFSET, resetPin(), resetWajah(), segarkan(), simpanCabang(), simpanKaryawan() (+7 more)
 
-### Community 16 - "karir/[slug]/page.tsx"
-Cohesion: 0.12
-Nodes (29): kirimLamaran(), LamarHasil, s(), Karir(), metadata, generateMetadata(), Lowongan(), revalidate (+21 more)
+### Community 16 - "index.ts"
+Cohesion: 0.19
+Nodes (13): kirimLamaran(), LamarHasil, s(), bacaPdf(), kecilkan(), LamarForm(), pilihBerkas(), HRD_WA (+5 more)
 
 ### Community 17 - "lamaran/page.tsx"
-Cohesion: 0.16
-Nodes (8): hapusLamaran(), ubahLamaran(), GUDANG, metadata, SALES, Lamaran, LamaranKartu(), STATUS_LAMARAN
+Cohesion: 0.15
+Nodes (9): hapusLamaran(), ubahLamaran(), GUDANG, metadata, SALES, Lamaran, LamaranKartu(), STATUS_LAMARAN (+1 more)
 
 ### Community 18 - "ringkasan/page.tsx"
-Cohesion: 0.27
-Nodes (10): Day, Delta(), dynamic, geser(), iso(), metadata, nowWita(), P (+2 more)
+Cohesion: 0.11
+Nodes (20): Catatan(), metadata, NAMA, Row, dynamic, Lane, LANE_LABEL, metadata (+12 more)
 
 ### Community 19 - "posisiDari"
-Cohesion: 0.36
-Nodes (7): GET(), KOLOM, sel(), tgl(), tglOk(), StatusLamaran, ROLE_LABEL
+Cohesion: 0.53
+Nodes (5): GET(), KOLOM, sel(), tgl(), tglOk()
 
 ### Community 20 - "steps"
 Cohesion: 0.11
 Nodes (17): SITE_URL, jobs, uji, name, on, pull_request, push, branches (+9 more)
 
-### Community 21 - "components/StatRow.tsx"
-Cohesion: 0.05
-Nodes (32): Armada, KurirPilihan, metadata, Cabang, dynamic, HariIni, metadata, STATUS (+24 more)
+### Community 21 - "brand.ts"
+Cohesion: 0.06
+Nodes (24): metadata, Row, ST, ASAL, Baris, metadata, metadata, PILL (+16 more)
 
 ### Community 22 - "doctor.py"
 Cohesion: 0.43
 Nodes (3): chromium(), main(), module()
 
+### Community 23 - "chat.ts"
+Cohesion: 0.14
+Nodes (21): dynamic, POST(), MODA_LABEL, angka(), ChatCtx, ChatDeps, ChatReply, CHIPS_AWAL (+13 more)
+
 ### Community 24 - "auth.ts"
-Cohesion: 0.06
-Nodes (40): metadata, NAMA, Row, metadata, PksSiap, Row, SUMBER, metadata (+32 more)
+Cohesion: 0.07
+Nodes (27): metadata, PksSiap, Row, SUMBER, metadata, MODA, Row, Siap (+19 more)
 
 ### Community 25 - "staffRpc"
-Cohesion: 0.03
-Nodes (73): dynamic, POST(), dynamic, POST(), s(), GET(), dynamic, num() (+65 more)
+Cohesion: 0.05
+Nodes (43): dynamic, POST(), dynamic, POST(), s(), GET(), dynamic, num() (+35 more)
 
 ### Community 26 - "fake-supabase.mjs"
 Cohesion: 0.18
@@ -361,8 +372,8 @@ Cohesion: 0.12
 Nodes (15): Animasi proses, Aplikasi petugas (alamat: `/masuk`), Bagaimana sistem ini dijalankan, Cara minta perubahan (selalu lewat chat dengan Claude), Dashboard Pemilik (hanya memantau), Hal yang perlu diketahui, Invoice dan pembayaran, Lowongan kerja, konten website, dan akun baru (+7 more)
 
 ### Community 28 - "resi/[id]/page.tsx"
-Cohesion: 0.19
-Nodes (18): back(), buatResi(), catatTerima(), lanjut(), num(), periksa(), serahkan(), simpanKetentuan() (+10 more)
+Cohesion: 0.26
+Nodes (15): back(), buatResi(), catatTerima(), lanjut(), num(), periksa(), serahkan(), simpanKetentuan() (+7 more)
 
 ### Community 29 - "Login dengan Gmail (Google)"
 Cohesion: 0.25
@@ -381,8 +392,8 @@ Cohesion: 0.17
 Nodes (11): Berikutnya, Catatan data (perlu konfirmasi Fase 0), Fitur inti, Fitur tambahan (migrasi 014-018), Identitas visual (dari materi promosi), Kamil Logistik Express, Keamanan dan uji penetrasi, Pricelist dan data (+3 more)
 
 ### Community 33 - "core/package.json"
-Cohesion: 0.12
-Nodes (17): dependencies, zod@^3.23.0, devDependencies, typescript@^5.6.0, vitest@^2.1.0, typescript, main, name (+9 more)
+Cohesion: 0.13
+Nodes (16): dependencies, zod@^3.23.0, devDependencies, typescript@^5.6.0, vitest@^2.1.0, typescript, main, name (+8 more)
 
 ### Community 34 - "compilerOptions"
 Cohesion: 0.18
@@ -421,8 +432,8 @@ Cohesion: 0.38
 Nodes (5): Loading(), Loading(), Loading(), Loading(), Memuat()
 
 ### Community 48 - "chat.ts"
-Cohesion: 0.08
-Nodes (37): Pemindai, PemindaiPublik(), BULAN, CaraMasuk, formatResi(), isManifestCode(), MANIFEST_STATUS_LABEL, MASUK_KODE (+29 more)
+Cohesion: 0.11
+Nodes (26): Lacak(), metadata, Pemindai, PemindaiPublik(), ResiForm(), BULAN, CaraMasuk, formatResi() (+18 more)
 
 ### Community 49 - "validate_data.py"
 Cohesion: 0.08
@@ -433,8 +444,8 @@ Cohesion: 0.13
 Nodes (14): 1. Pemilik (hanya memantau), 2. Kepala gudang (Manajer), 3. Kasir (mitra), 4. Kurir, 5. Staf gudang, 6. Sopir kontainer, 7. HRD, 8. Admin konten (+6 more)
 
 ### Community 53 - "dependencies"
-Cohesion: 0.17
-Nodes (12): dependencies, exceljs@^4.4.0, html-to-image@^1.11.13, idb@^8.0.0, @kamil/core@*, next@^15.1.0, react@^19.0.0, react-dom@^19.0.0 (+4 more)
+Cohesion: 0.12
+Nodes (16): dependencies, bwip-js@^4.11.4, exceljs@^4.4.0, html-to-image@^1.11.13, idb@^8.0.0, @kamil/core@*, next@^15.1.0, react@^19.0.0 (+8 more)
 
 ### Community 54 - "preview.py"
 Cohesion: 0.09
@@ -446,19 +457,19 @@ Nodes (20): 0. Ringkasan untuk rapat (1 halaman), 10. Keputusan yang dibutuhkan 
 
 ### Community 57 - "SubmitButton.tsx"
 Cohesion: 0.06
-Nodes (69): metadata, Alokasi(), Dok, KIR, LANJUT, LinkV, metadata, MODA (+61 more)
+Nodes (77): metadata, Alokasi(), Dok, KIR, LANJUT, LinkV, metadata, MODA (+69 more)
 
 ### Community 58 - "(publik)/page.tsx"
 Cohesion: 0.19
 Nodes (21): Home(), JANGKAUAN, KIRIM, LANGKAH, LAYANAN, metadata, revalidate, USP (+13 more)
 
 ### Community 59 - "DriverTugas.tsx"
-Cohesion: 0.16
-Nodes (13): laporTugasJemput(), ST, ubahJemput(), DriverTugas(), DriverTugasData, ManifestSaya, peta(), tgl() (+5 more)
+Cohesion: 0.13
+Nodes (17): aksiCatatanDepo(), laporTugasJemput(), ST, ubahJemput(), CatatanDepoKartu(), PILL, ST, DriverTugas() (+9 more)
 
-### Community 60 - "brand.ts"
-Cohesion: 0.06
-Nodes (46): Cabang, dynamic, metadata, QrAbsen(), Masuk, metadata, dynamic, L (+38 more)
+### Community 60 - "surat-jalan/page.tsx"
+Cohesion: 0.14
+Nodes (21): CetakManifest(), dynamic, M, metadata, dynamic, M, metadata, SuratJalan() (+13 more)
 
 ### Community 61 - "skenario.cjs"
 Cohesion: 0.23
@@ -468,9 +479,9 @@ Nodes (11): act(), { chromium }, direction(), fs, login(), ok(), periksaDulu(), 
 Cohesion: 0.12
 Nodes (16): Admin Depo, Audit tugas dan fitur per akun (usulan, 7 Des 2026), CS/Sales, Finance, Hal lintas peran, HRD, Kasir, Kepala gudang dan Staf gudang (+8 more)
 
-### Community 63 - "printBt.ts"
-Cohesion: 0.18
-Nodes (16): BtApi, BtChar, BtDev, BtServer, dipasang, gabung(), gambarKode(), gcd() (+8 more)
+### Community 63 - "gambarKode"
+Cohesion: 0.67
+Nodes (3): gambarKode(), gcd(), Cetak langsung ke printer Bluetooth (15 Des 2026)
 
 ### Community 64 - "design_system.py"
 Cohesion: 0.08
@@ -489,20 +500,20 @@ Cohesion: 0.15
 Nodes (13): devDependencies, pg@^8.23.1, name, private, scripts, build, dev, e2e (+5 more)
 
 ### Community 69 - "StaffShell.tsx"
-Cohesion: 0.12
-Nodes (20): AutoLabel(), Gerak(), Ctx, NavIndukProvider(), Item, PaletPerintah(), Me, StaffShell() (+12 more)
+Cohesion: 0.13
+Nodes (19): AutoLabel(), Gerak(), Ctx, NavIndukProvider(), Item, PaletPerintah(), Me, StaffShell() (+11 more)
 
 ### Community 70 - "publicRpc.ts"
-Cohesion: 0.21
-Nodes (9): dynamic, LBL, metadata, P, Portal(), publicRpc(), publicRpcCached(), Alur data (+1 more)
+Cohesion: 0.33
+Nodes (6): dynamic, LBL, metadata, P, Portal(), statusLabel()
 
 ### Community 71 - "src/app/layout.tsx"
-Cohesion: 0.15
-Nodes (18): metadata, RootLayout(), viewport, CariPilih(), ambil(), buka(), pasang(), pasangChip() (+10 more)
+Cohesion: 0.23
+Nodes (9): metadata, RootLayout(), viewport, Bar(), NavProgress(), hariIni(), PromptEvent, PwaRegister() (+1 more)
 
 ### Community 72 - "akun/page.tsx"
-Cohesion: 0.26
-Nodes (9): ke(), ubahProfil(), Akun(), hpTampil(), inisial(), metadata, Profil, tgl() (+1 more)
+Cohesion: 0.22
+Nodes (10): ke(), ubahProfil(), Akun(), hpTampil(), inisial(), metadata, Profil, tgl() (+2 more)
 
 ### Community 73 - "followup.ts"
 Cohesion: 0.31
@@ -513,12 +524,12 @@ Cohesion: 0.11
 Nodes (4): DesignSystemGenerator, _filter_anti_patterns_for_mode(), _resolve_dial(), apply_decision_rules()
 
 ### Community 76 - "tentang/page.tsx"
-Cohesion: 0.13
-Nodes (29): revalidate, revalidate, Kontak(), metadata, generateMetadata(), KOMITMEN, metadata, Tentang() (+21 more)
+Cohesion: 0.12
+Nodes (30): revalidate, revalidate, Kontak(), metadata, generateMetadata(), LayananHalaman(), KOMITMEN, metadata (+22 more)
 
 ### Community 77 - "pindai/actions.ts"
-Cohesion: 0.15
-Nodes (9): @zxing/browser@^0.2.1, @zxing/library@^0.23.0, bunyi(), HasilCari, HINTS, Pemindai(), Props, @zxing/browser (+1 more)
+Cohesion: 0.16
+Nodes (8): cariBarangTimbang(), num(), timbangBarang(), bunyi(), HasilCari, HINTS, Pemindai(), Props
 
 ### Community 78 - "admin-actions.ts"
 Cohesion: 0.23
@@ -541,24 +552,24 @@ Cohesion: 0.11
 Nodes (18): Before Delivering App UI, Example Workflow, If a search returns 0 results, Output Formats, Query Contract, Rule Categories by Priority, Running the search tool, Step 1: Analyze User Requirements (+10 more)
 
 ### Community 83 - "StaffHome.tsx"
-Cohesion: 0.19
-Nodes (13): Pratinjau(), ArahKartu(), ArahLencana(), Posisi, POSISI_META, URUT, Pending, Row (+5 more)
+Cohesion: 0.21
+Nodes (12): Pratinjau(), ArahKartu(), ArahLencana(), Posisi, POSISI_META, URUT, Pending, Row (+4 more)
 
 ### Community 84 - "(publik)/layout.tsx"
-Cohesion: 0.13
-Nodes (16): POPULER, PublikLayout(), TABS, Aksi, AWAL, ChatBot(), Pesan, GoogleTag() (+8 more)
+Cohesion: 0.12
+Nodes (18): NotFound(), POPULER, PublikLayout(), TABS, Aksi, AWAL, ChatBot(), Pesan (+10 more)
 
 ### Community 85 - "handlers.ts"
-Cohesion: 0.08
-Nodes (40): POST(), GET(), metadata, Ongkir(), ASAL, Baris, Catatan, muatDaftarHarga() (+32 more)
+Cohesion: 0.13
+Nodes (28): metadata, Ongkir(), ASAL, Baris, Catatan, muatDaftarHarga(), ASAL_HARGA, AsalHarga (+20 more)
 
 ### Community 86 - "(publik)/klaim/page.tsx"
 Cohesion: 0.18
 Nodes (17): AbsenLapangan(), metadata, absenCatat(), absenLapanganCatat(), absenPortal(), ajukanCuti(), cek(), HasilAbsen (+9 more)
 
-### Community 87 - "CatatanDepoKartu.tsx"
-Cohesion: 0.21
-Nodes (10): aksiCatatanDepo(), catatBarangLangsung(), catatSelisih(), tutupSelisih(), CatatanDepoKartu(), PILL, ST, Recon (+2 more)
+### Community 87 - "korporat/[id]/page.tsx"
+Cohesion: 0.19
+Nodes (17): angka(), daftarKorporat(), hapusTarifKhusus(), portalAksi(), simpanArgs(), simpanTarifKhusus(), ubahBasisTagih(), ubahKorporat() (+9 more)
 
 ### Community 88 - "app/app/layout.tsx"
 Cohesion: 0.22
@@ -566,11 +577,11 @@ Nodes (10): AppLayout(), dynamic, metadata, PerluSelesai(), Tertunda, HREF, Item
 
 ### Community 89 - "next"
 Cohesion: 0.04
-Nodes (29): dynamic, metadata, STATUS, hapusResi(), Baris, metadata, STATUS, PilihSemua() (+21 more)
+Nodes (42): dynamic, Item, dynamic, metadata, STATUS, Armada, KurirPilihan, metadata (+34 more)
 
 ### Community 90 - "Icon.tsx"
 Cohesion: 0.06
-Nodes (40): Cari(), Hit, Man, metadata, metadata, metadata, Man, metadata (+32 more)
+Nodes (47): Cari(), Hit, Man, metadata, Masuk, metadata, Man, metadata (+39 more)
 
 ### Community 91 - "Runbook: menjalankan, menguji, memasang, memulihkan"
 Cohesion: 0.22
@@ -609,12 +620,12 @@ Cohesion: 0.10
 Nodes (20): analyze_timeline(), assess_preflight(), detect_machine_dsf(), detect_scrollbar_crop(), _detect_sticky_top_arrs(), _find_edge_bar(), main(), _match_vertical_shift() (+12 more)
 
 ### Community 100 - "JsonLd"
-Cohesion: 0.12
-Nodes (33): NotFound(), BeratVolumetrik(), FAQ, metadata, Jadwal(), metadata, revalidate, metadata (+25 more)
+Cohesion: 0.11
+Nodes (36): Jadwal(), metadata, revalidate, Karir(), metadata, generateMetadata(), Lowongan(), revalidate (+28 more)
 
 ### Community 101 - "lib/repo.ts"
-Cohesion: 0.10
-Nodes (20): dynamic, POST(), GET(), alt, contentType, dynamic, Og(), size (+12 more)
+Cohesion: 0.11
+Nodes (19): POST(), GET(), alt, contentType, dynamic, Og(), size, publicRepo (+11 more)
 
 ### Community 102 - "audit-tampilan.cjs"
 Cohesion: 0.29
@@ -633,32 +644,32 @@ Cohesion: 0.38
 Nodes (6): { chromium }, data, esc(), fs, img(), sections
 
 ### Community 107 - "calon-mitra/page.tsx"
-Cohesion: 0.29
-Nodes (8): ST, ubahCalonMitra(), CalonMitra(), metadata, CalonMitra, CalonMitraKartu(), JENIS, STATUS_MITRA
+Cohesion: 0.18
+Nodes (11): ST, ubahCalonMitra(), CalonMitra(), metadata, CalonMitra, CalonMitraKartu(), JENIS, STATUS_MITRA (+3 more)
 
 ### Community 108 - "tariff.ts"
+Cohesion: 0.15
+Nodes (14): DEMO_ROUTES, applyRounding(), assertPositiveFinite(), calculateTariff(), DEFAULT_VOLUMETRIC_DIVISOR, Dimensions, PieceInput, RoundingMode (+6 more)
+
+### Community 109 - "WilayahField.tsx"
+Cohesion: 0.40
+Nodes (5): Area, Desa, Item, muat(), WilayahField()
+
+### Community 110 - "petugas/page.tsx"
 Cohesion: 0.14
-Nodes (15): DEMO_ROUTES, applyRounding(), assertPositiveFinite(), calculateTariff(), DEFAULT_VOLUMETRIC_DIVISOR, Dimensions, PieceInput, PricingBasis (+7 more)
-
-### Community 109 - "RevisiPanel.tsx"
-Cohesion: 0.18
-Nodes (12): back(), batalkanResi(), FIELD, ubahResi(), D, NAMA, Rev, Area (+4 more)
-
-### Community 110 - "prospek/page.tsx"
-Cohesion: 0.27
-Nodes (8): hapusProspek(), simpanProspek(), STATUS, tgl(), dynamic, LABEL, metadata, P
+Nodes (16): metadata, P, S, ACTION_LABEL, CAN_CREATE_ORDER, CAN_PRINT_LABEL, NextAction, nextAction() (+8 more)
 
 ### Community 111 - "input-absen/page.tsx"
 Cohesion: 0.22
 Nodes (8): inputAbsen(), waktuOk(), Cab, dynamic, Hari, metadata, SUMBER, wita()
 
 ### Community 112 - "operasi/page.tsx"
-Cohesion: 0.24
-Nodes (8): serahkanManifest(), tugaskanDriver(), Beres, dynamic, JALUR, metadata, Moda, Tunggu
+Cohesion: 0.12
+Nodes (13): hapusResi(), Baris, metadata, STATUS, PilihSemua(), serahkanManifest(), tugaskanDriver(), Beres (+5 more)
 
 ### Community 113 - "audit-semua-peran.cjs"
-Cohesion: 0.29
-Nodes (5): AKUN, { chromium, devices }, fs, PUBLIK, TAUTAN
+Cohesion: 0.17
+Nodes (8): AKUN, { chromium, devices }, fs, PUBLIK, TAUTAN, bwip, { chromium }, fs
 
 ### Community 114 - "Keputusan bisnis dan utang teknis"
 Cohesion: 0.07
@@ -676,33 +687,33 @@ Nodes (13): 0. Persiapan (Super Admin), 10. Alur uji lintas peran (satu resi dar
 Cohesion: 0.33
 Nodes (7): ST, ubahKlaim(), usulKlaim(), JENIS, Klaim, KlaimKartu(), STATUS_KLAIM
 
-### Community 118 - "timbang/page.tsx"
-Cohesion: 0.33
-Nodes (6): cariBarangTimbang(), num(), timbangBarang(), angka(), fmt(), TimbangForm()
+### Community 118 - "TimbangForm.tsx"
+Cohesion: 0.83
+Nodes (3): angka(), fmt(), TimbangForm()
 
 ### Community 119 - "PrintButton.tsx"
 Cohesion: 0.35
-Nodes (7): nama(), simpan(), slug(), target(), teks(), unduhExcel(), unduhGambar()
+Nodes (8): PrintButton(), nama(), simpan(), slug(), target(), teks(), unduhExcel(), unduhGambar()
 
 ### Community 120 - "harga-publik/page.tsx"
 Cohesion: 0.46
 Nodes (5): back(), segarkan(), simpanCatatan(), simpanHarga(), tambahHarga()
 
 ### Community 121 - "LabelStudio.tsx"
-Cohesion: 0.33
-Nodes (5): Label(), LabelData, LabelStudio(), Ukuran, UKURAN
+Cohesion: 0.22
+Nodes (8): D, dynamic, metadata, Label(), LabelData, LabelStudio(), Ukuran, UKURAN
 
 ### Community 122 - "re"
 Cohesion: 0.19
 Nodes (13): build_css_tokens(), add(), color_chroma(), color_distance(), extract_from_images(), extract_from_link(), is_chromatic(), main() (+5 more)
 
 ### Community 123 - "Beranda"
-Cohesion: 0.14
-Nodes (32): Beranda(), KendalaBadge(), PerluTindak(), Spark(), Angka(), DepoDariOps, DepoDash(), DepoData (+24 more)
+Cohesion: 0.15
+Nodes (31): Beranda(), KendalaBadge(), PerluTindak(), Spark(), Angka(), DepoDariOps, DepoDash(), DepoData (+23 more)
 
-### Community 124 - "HitungVolume.tsx"
-Cohesion: 0.60
-Nodes (4): f(), HitungVolume(), n(), PEMBAGI_VOLUME
+### Community 124 - "abs"
+Cohesion: 0.17
+Nodes (14): BeratVolumetrik(), FAQ, metadata, metadata, Panduan(), GET(), revalidate, SEGMEN (+6 more)
 
 ### Community 125 - "bayar-tujuan/actions.ts"
 Cohesion: 0.60
@@ -714,7 +725,7 @@ Nodes (6): cocokkan(), cocokkanKas(), go(), num(), selisihKas(), tutupKas()
 
 ### Community 128 - "inspection.ts"
 Cohesion: 0.20
-Nodes (9): kecilkan(), KONDISI, tambah(), Inspection, InspectionStage, isProblem(), KEMASAN_LABEL, KONDISI_LABEL (+1 more)
+Nodes (10): kecilkan(), KONDISI, KondisiForm(), tambah(), Inspection, InspectionStage, isProblem(), KEMASAN_LABEL (+2 more)
 
 ### Community 129 - "antislop-layoutmobile"
 Cohesion: 0.06
@@ -729,8 +740,8 @@ Cohesion: 0.29
 Nodes (12): akhirBulan(), awalBulan(), bulanIni(), EKSPOR, geser(), iso(), Laporan, LaporanPemilik() (+4 more)
 
 ### Community 132 - "Peta arsitektur"
-Cohesion: 0.12
-Nodes (14): BATAS_GANTI_RUGI_TANPA_ASURANSI, Ketentuan, KETENTUAN_AKTIF, KETENTUAN, ketentuanVer(), LABEL_PACKING, Gambaran besar, Jadwal kapal dan POD (migrasi 111) (+6 more)
+Cohesion: 0.20
+Nodes (9): ketentuanVer(), Gambaran besar, Jadwal kapal dan POD (migrasi 111), Peta arsitektur, Peta folder, Tabel penting, Tampilan, Tugas Driver otomatis (migrasi 112) (+1 more)
 
 ### Community 133 - "measure.py"
 Cohesion: 0.15
@@ -757,12 +768,12 @@ Cohesion: 0.18
 Nodes (8): asUser(), { chromium }, DB, { execFileSync }, fs, ok(), sepat(), sql()
 
 ### Community 139 - "[resi]/page.tsx"
-Cohesion: 0.17
-Nodes (14): kirimNilai(), NilaiHasil, Lacak(), metadata, dynamic, P, Track(), JalurKiriman() (+6 more)
+Cohesion: 0.16
+Nodes (15): GET(), kirimNilai(), NilaiHasil, dynamic, generateMetadata(), P, Track(), JalurKiriman() (+7 more)
 
-### Community 140 - "terima/[id]/page.tsx"
-Cohesion: 0.21
-Nodes (10): prosesGudangAsal(), D, dynamic, metadata, Terima(), angka(), fmt(), Item (+2 more)
+### Community 140 - "pegawai/actions.ts"
+Cohesion: 0.36
+Nodes (9): ajukanCuti(), aturShift(), hapusDokumen(), kembali(), putusCuti(), putusCutiPegawai(), selesai(), simpanDokumen() (+1 more)
 
 ### Community 141 - "Calculator.tsx"
 Cohesion: 0.32
@@ -775,10 +786,6 @@ Nodes (6): A. Syarat sebelum simulasi (centang semua), B. Absensi (wajib semua k
 ### Community 144 - "SesuaikanLayar.tsx"
 Cohesion: 0.52
 Nodes (5): melebar(), pasang(), SesuaikanLayar(), skalaAwal(), StaffHeader()
-
-### Community 145 - "MenuKaca.tsx"
-Cohesion: 0.29
-Nodes (4): RingkasanHari, BottomSheet(), PusatItem, react-dom
 
 ### Community 146 - "kehadiran/page.tsx"
 Cohesion: 0.24
@@ -802,11 +809,11 @@ Nodes (7): Catatan desain dari Stitch, Celah (butuh backend, bukan hanya tampila
 
 ### Community 153 - "react"
 Cohesion: 0.11
-Nodes (15): modaTersedia(), Baru(), metadata, CaraMasukField(), HppOtomatis(), JenisKapalField(), MarketingField(), MetodeBayar() (+7 more)
+Nodes (14): modaTersedia(), Baru(), metadata, CaraMasukField(), HppOtomatis(), JenisKapalField(), MarketingField(), MetodeBayar() (+6 more)
 
 ### Community 154 - "printBt.ts"
-Cohesion: 0.21
-Nodes (21): BtPrint(), cetak(), galat(), hubung(), uji(), bt(), btDidukung(), cariTulis() (+13 more)
+Cohesion: 0.13
+Nodes (36): BtPrint(), cetak(), galat(), hubung(), uji(), ambilLayanan(), bt(), BtApi (+28 more)
 
 ### Community 155 - "Comments That Add Nothing"
 Cohesion: 0.11
@@ -842,7 +849,7 @@ Nodes (4): Baris, InvoiceForm(), rp(), SARAN
 
 ### Community 163 - "owner.ts"
 Cohesion: 0.24
-Nodes (9): Pratinjau(), sample(), buildInsights(), idr(), Insight, OwnerDashboard, percentChange(), rupiahRingkas() (+1 more)
+Nodes (8): Pratinjau(), sample(), buildInsights(), idr(), Insight, OwnerDashboard, percentChange(), STATUS_LABEL
 
 ### Community 164 - "scripts"
 Cohesion: 0.40
@@ -854,7 +861,7 @@ Nodes (14): Boldface Overuse, Bullets for an Argument, Colon-Reveal Headings, Em
 
 ### Community 166 - "tagihan/page.tsx"
 Cohesion: 0.15
-Nodes (25): Detail, metadata, STATUS, TagihanDetail(), LABEL, metadata, Row, TABS (+17 more)
+Nodes (24): Detail, metadata, STATUS, TagihanDetail(), LABEL, metadata, Row, TABS (+16 more)
 
 ### Community 168 - "penerimaSerah.ts"
 Cohesion: 0.40
@@ -881,8 +888,8 @@ Cohesion: 0.15
 Nodes (13): antislop-ui, Dead Navigation, Direction before layout, Endless Pulses and Loops, How to use this skill, Motion, Non-Functional Controls, Page Basics (+5 more)
 
 ### Community 176 - "app/masuk/page.tsx"
-Cohesion: 0.09
-Nodes (24): keluar(), ganti(), GET(), dynamic, Masuk, masukGoogle(), metadata, PESAN (+16 more)
+Cohesion: 0.18
+Nodes (12): dynamic, Masuk, metadata, PESAN, LoginForm(), LoginHelp(), Opsi, OPSI (+4 more)
 
 ### Community 177 - "antislop-pixel"
 Cohesion: 0.17
@@ -929,8 +936,8 @@ Cohesion: 0.25
 Nodes (8): Accessibility, Copywriting & Content, Decorative Elements, Functionality & Content, Identity & Originality, Layout & Components, Part 1: AI Slop Patterns (Warning Signs), Visual & Color
 
 ### Community 189 - "PengirimLangganan.tsx"
-Cohesion: 0.70
-Nodes (3): cariLangganan(), Langganan, PengirimLangganan()
+Cohesion: 0.31
+Nodes (4): cariLangganan(), Langganan, PengirimLangganan(), ROLE_MENUS
 
 ### Community 190 - "kehadiran/[id]/page.tsx"
 Cohesion: 0.36
@@ -941,7 +948,7 @@ Cohesion: 0.29
 Nodes (4): Document basics, Runtime, Security defaults, Web Baseline
 
 ### Community 192 - "HubDashboard.tsx"
-Cohesion: 0.19
+Cohesion: 0.21
 Nodes (8): kirimLaporanShift(), Agenda, HubDashboard(), HubData, jam(), PERAN, STMAN, wkt()
 
 ### Community 193 - "Delivery Gate (Mandatory)"
@@ -952,9 +959,9 @@ Nodes (6): Block 1: Hard Gate (absolute), Block 2: Purpose-Gate (technique allow
 Cohesion: 0.33
 Nodes (6): C-1 — Intentionality, C-2 — Functional Completeness, C-3 — Content-Driven Composition, C-4 — Resilience, C-5 — Evidence Over Claims, The Craftsmanship Standard
 
-### Community 195 - "manifest/jadwal/page.tsx"
-Cohesion: 0.29
-Nodes (7): dtl(), dynamic, J, JadwalKapal(), metadata, NEXT, STATUS
+### Community 195 - "CariPilih"
+Cohesion: 0.40
+Nodes (9): CariPilih(), ambil(), buka(), pasang(), pasangChip(), pindai(), sinkron(), Item (+1 more)
 
 ### Community 196 - "audit-terpotong.cjs"
 Cohesion: 0.29
@@ -968,13 +975,13 @@ Nodes (5): Fabricated Specifics, Generic Positive Conclusion, Honesty & Evidence
 Cohesion: 0.50
 Nodes (4): Hero Image Loaded Like Any Other Image, Performance, Render-Blocking Third-Party Script, Unsized Media That Shifts the Layout
 
-### Community 199 - "vendor/[token]/page.tsx"
-Cohesion: 0.18
-Nodes (13): kirimVendor(), dynamic, Info, metadata, MODA, Vendor(), FotoDokumen(), Hasil (+5 more)
+### Community 199 - "ResiStepper.tsx"
+Cohesion: 0.28
+Nodes (6): Proses(), ICON, ResiStepper(), SHORT, SHORT_MODA, AnyStatus
 
-### Community 200 - "ref_fs"
-Cohesion: 0.29
-Nodes (5): bwip-js@^4.11.4, bwip, { chromium }, fs, bwip-js
+### Community 200 - "publicView.ts"
+Cohesion: 0.39
+Nodes (7): maskName(), MODA_KATA, PUBLIC_STEPS, stepDetail(), stepTitle(), toPublicTrack(), stagesFor()
 
 ### Community 201 - "Pertanyaan terbuka (butuh keputusan pemilik)"
 Cohesion: 0.40
@@ -996,9 +1003,9 @@ Nodes (3): _query_wants_dark(), _resolve_color_mode(), _style_is_dark_primary()
 Cohesion: 0.48
 Nodes (5): chatLink(), displayPhone(), normalizePhone(), Phone, telLink()
 
-### Community 206 - "kendala/actions.ts"
-Cohesion: 0.31
-Nodes (7): back(), done(), jadwalUlangTertinggal(), laporKendala(), selesaikanKendala(), metadata, Row
+### Community 206 - "Icon.tsx"
+Cohesion: 0.07
+Nodes (29): metadata, metadata, back(), done(), jadwalUlangTertinggal(), laporKendala(), selesaikanKendala(), metadata (+21 more)
 
 ### Community 208 - "Analisis batasan akses per peran (10 Des 2026)"
 Cohesion: 0.33
@@ -1016,29 +1023,53 @@ Nodes (3): metadata, Penawaran(), PenawaranWA()
 Cohesion: 0.83
 Nodes (3): jadikanDropdown(), PolesUI(), rapikan()
 
+### Community 212 - "supabaseServer"
+Cohesion: 0.33
+Nodes (6): keluar(), ganti(), GET(), masukGoogle(), supabaseConfigured, supabaseServer()
+
 ### Community 213 - "resi/[id]/page.tsx"
 Cohesion: 0.12
-Nodes (5): Detail, METODE_BAYAR, PayInfo, Pod, Ringkas()
+Nodes (4): Detail, METODE_BAYAR, PayInfo, Pod
+
+### Community 214 - "pusat/page.tsx"
+Cohesion: 0.33
+Nodes (5): Hari, metadata, RingkasanHari, PERAN_PUSAT, PusatItem
+
+### Community 215 - "ekspedisi/page.tsx"
+Cohesion: 0.38
+Nodes (5): Hub(), metadata, revalidate, RuteFilter(), RuteItem
+
+### Community 216 - "AbsenKartu.tsx"
+Cohesion: 0.38
+Nodes (6): AbsenKartu(), jam(), JENIS, St, STATUS, tgl()
+
+### Community 217 - "Scene3D.tsx"
+Cohesion: 0.29
+Nodes (6): AMBER, Box, BOXES, MINT, SUN, TEAL
+
+### Community 218 - "ketentuan.ts"
+Cohesion: 0.33
+Nodes (5): BATAS_GANTI_RUGI_TANPA_ASURANSI, Ketentuan, KETENTUAN_AKTIF, KETENTUAN, LABEL_PACKING
 
 ## Knowledge Gaps
 - **13 isolated node(s):** `SITE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL`, `../../tsconfig.base.json`, `NODE_PATH` (+8 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1608 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **21 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1609 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **22 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `next` to `arus/page.tsx`, `gudang/page.tsx`, `(publik)/[slug]/page.tsx`, `keuangan/page.tsx`, `mv/actions.ts`, `pegawai/page.tsx`, `konten/actions.ts`, `Icon`, `manifest/[id]/page.tsx`, `Icon`, `karir/[slug]/page.tsx`, `lamaran/page.tsx`, `ringkasan/page.tsx`, `components/StatRow.tsx`, `auth.ts`, `staffRpc`, `resi/[id]/page.tsx`, `chat.ts`, `dependencies`, `SubmitButton.tsx`, `(publik)/page.tsx`, `DriverTugas.tsx`, `brand.ts`, `tinjau/page.tsx`, `StaffShell.tsx`, `publicRpc.ts`, `src/app/layout.tsx`, `akun/page.tsx`, `tentang/page.tsx`, `admin-actions.ts`, `cod/actions.ts`, `StaffHome.tsx`, `(publik)/layout.tsx`, `handlers.ts`, `(publik)/klaim/page.tsx`, `CatatanDepoKartu.tsx`, `app/app/layout.tsx`, `Icon.tsx`, `PanduanAwal.tsx`, `panduan-lanjutan.tsx`, `web/package.json`, `JsonLd`, `lib/repo.ts`, `rekrutmen/page.tsx`, `calon-mitra/page.tsx`, `RevisiPanel.tsx`, `prospek/page.tsx`, `input-absen/page.tsx`, `operasi/page.tsx`, `KlaimKartu.tsx`, `timbang/page.tsx`, `harga-publik/page.tsx`, `Beranda`, `bayar-tujuan/actions.ts`, `kas/page.tsx`, `lib/seo.ts`, `app/laporan/page.tsx`, `Toast.tsx`, `[resi]/page.tsx`, `terima/[id]/page.tsx`, `SesuaikanLayar.tsx`, `MenuKaca.tsx`, `kehadiran/page.tsx`, `middleware.ts`, `FollowupCard.tsx`, `react`, `owner.ts`, `tagihan/page.tsx`, `app/masuk/page.tsx`, `kehadiran/[id]/page.tsx`, `HubDashboard.tsx`, `manifest/jadwal/page.tsx`, `vendor/[token]/page.tsx`, `TabBar.tsx`, `kendala/actions.ts`, `offline/page.tsx`, `penawaran/page.tsx`, `PolesUI.tsx`, `resi/[id]/page.tsx`?**
-  _High betweenness centrality (0.113) - this node is a cross-community bridge._
+- **Why does `next` connect `next` to `arus/page.tsx`, `gudang/page.tsx`, `(publik)/[slug]/page.tsx`, `keuangan/page.tsx`, `mv/actions.ts`, `pegawai/page.tsx`, `konten/actions.ts`, `Icon`, `manifest/[id]/page.tsx`, `Icon`, `lamaran/page.tsx`, `ringkasan/page.tsx`, `brand.ts`, `chat.ts`, `auth.ts`, `staffRpc`, `resi/[id]/page.tsx`, `chat.ts`, `dependencies`, `SubmitButton.tsx`, `(publik)/page.tsx`, `DriverTugas.tsx`, `surat-jalan/page.tsx`, `tinjau/page.tsx`, `StaffShell.tsx`, `publicRpc.ts`, `src/app/layout.tsx`, `akun/page.tsx`, `tentang/page.tsx`, `pindai/actions.ts`, `admin-actions.ts`, `cod/actions.ts`, `StaffHome.tsx`, `(publik)/layout.tsx`, `handlers.ts`, `(publik)/klaim/page.tsx`, `korporat/[id]/page.tsx`, `app/app/layout.tsx`, `Icon.tsx`, `PanduanAwal.tsx`, `panduan-lanjutan.tsx`, `web/package.json`, `JsonLd`, `lib/repo.ts`, `rekrutmen/page.tsx`, `calon-mitra/page.tsx`, `petugas/page.tsx`, `input-absen/page.tsx`, `operasi/page.tsx`, `KlaimKartu.tsx`, `harga-publik/page.tsx`, `LabelStudio.tsx`, `Beranda`, `abs`, `bayar-tujuan/actions.ts`, `kas/page.tsx`, `lib/seo.ts`, `app/laporan/page.tsx`, `Toast.tsx`, `[resi]/page.tsx`, `pegawai/actions.ts`, `SesuaikanLayar.tsx`, `kehadiran/page.tsx`, `middleware.ts`, `FollowupCard.tsx`, `react`, `owner.ts`, `tagihan/page.tsx`, `app/masuk/page.tsx`, `kehadiran/[id]/page.tsx`, `HubDashboard.tsx`, `ResiStepper.tsx`, `TabBar.tsx`, `Icon.tsx`, `offline/page.tsx`, `penawaran/page.tsx`, `PolesUI.tsx`, `supabaseServer`, `resi/[id]/page.tsx`, `pusat/page.tsx`, `ekspedisi/page.tsx`, `AbsenKartu.tsx`?**
+  _High betweenness centrality (0.124) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `requireRole()` (e.g. with `Ruang lingkup analisis` and `Dokumen proyek (baca sebelum mengubah)`) actually correct?**
   _`requireRole()` has 9 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `SITE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL` to the rest of the system?**
   _13 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `gudang/page.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.06887755102040816 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `react` to `inspection.ts`, `gudang/page.tsx`, `lib/seo.ts`, `keuangan/page.tsx`, `Toast.tsx`, `konten/actions.ts`, `[resi]/page.tsx`, `Calculator.tsx`, `manifest/[id]/page.tsx`, `Icon`, `index.ts`, `lamaran/page.tsx`, `MenuKaca.tsx`, `SesuaikanLayar.tsx`, `Icon`, `FollowupCard.tsx`, `staffRpc`, `printBt.ts`, `useRealtimeNotif.ts`, `InvoiceForm.tsx`, `tagihan/page.tsx`, `app/masuk/page.tsx`, `chat.ts`, `dependencies`, `SubmitButton.tsx`, `(publik)/page.tsx`, `DriverTugas.tsx`, `PengirimLangganan.tsx`, `tinjau/page.tsx`, `CariPilih`, `StaffShell.tsx`, `src/app/layout.tsx`, `ResiStepper.tsx`, `TabBar.tsx`, `tentang/page.tsx`, `pindai/actions.ts`, `Icon.tsx`, `JenisKiriman.tsx`, `penawaran/page.tsx`, `PolesUI.tsx`, `(publik)/layout.tsx`, `StaffHome.tsx`, `(publik)/klaim/page.tsx`, `pusat/page.tsx`, `app/app/layout.tsx`, `ekspedisi/page.tsx`, `Icon.tsx`, `Scene3D.tsx`, `PanduanAwal.tsx`, `web/package.json`, `JsonLd`, `rekrutmen/page.tsx`, `calon-mitra/page.tsx`, `WilayahField.tsx`, `KlaimKartu.tsx`, `TimbangForm.tsx`, `PrintButton.tsx`, `LabelStudio.tsx`, `Beranda`, `abs`?**
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **Should `pusat.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.07671957671957672 - nodes in this community are weakly interconnected._
-- **Why does `staffRpc()` connect `staffRpc` to `arus/page.tsx`, `gudang/page.tsx`, `app/laporan/page.tsx`, `keuangan/page.tsx`, `mv/actions.ts`, `pegawai/page.tsx`, `konten/actions.ts`, `Icon`, `terima/[id]/page.tsx`, `manifest/[id]/page.tsx`, `Icon`, `lamaran/page.tsx`, `kehadiran/page.tsx`, `posisiDari`, `ringkasan/page.tsx`, `components/StatRow.tsx`, `auth.ts`, `react`, `resi/[id]/page.tsx`, `tagihan/page.tsx`, `unduh/route.ts`, `app/masuk/page.tsx`, `SubmitButton.tsx`, `DriverTugas.tsx`, `brand.ts`, `PengirimLangganan.tsx`, `kehadiran/[id]/page.tsx`, `HubDashboard.tsx`, `tinjau/page.tsx`, `manifest/jadwal/page.tsx`, `akun/page.tsx`, `kehadiran/route.ts`, `admin-actions.ts`, `cod/actions.ts`, `kendala/actions.ts`, `resi/[id]/page.tsx`, `CatatanDepoKartu.tsx`, `app/app/layout.tsx`, `next`, `Icon.tsx`, `rekrutmen/page.tsx`, `calon-mitra/page.tsx`, `RevisiPanel.tsx`, `prospek/page.tsx`, `input-absen/page.tsx`, `operasi/page.tsx`, `KlaimKartu.tsx`, `timbang/page.tsx`, `harga-publik/page.tsx`, `Beranda`, `bayar-tujuan/actions.ts`, `kas/page.tsx`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
-- **Should `status.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.06968641114982578 - nodes in this community are weakly interconnected._
-- **Why does `Icon()` connect `Icon` to `inspection.ts`, `arus/page.tsx`, `lib/seo.ts`, `status.ts`, `(publik)/[slug]/page.tsx`, `keuangan/page.tsx`, `Toast.tsx`, `pegawai/page.tsx`, `[resi]/page.tsx`, `konten/actions.ts`, `Calculator.tsx`, `manifest/[id]/page.tsx`, `Icon`, `karir/[slug]/page.tsx`, `MenuKaca.tsx`, `kehadiran/page.tsx`, `ringkasan/page.tsx`, `SesuaikanLayar.tsx`, `components/StatRow.tsx`, `auth.ts`, `staffRpc`, `printBt.ts`, `react`, `tagihan/page.tsx`, `mv/actions.ts`, `app/masuk/page.tsx`, `chat.ts`, `SubmitButton.tsx`, `(publik)/page.tsx`, `DriverTugas.tsx`, `brand.ts`, `HubDashboard.tsx`, `tinjau/page.tsx`, `StaffShell.tsx`, `publicRpc.ts`, `vendor/[token]/page.tsx`, `akun/page.tsx`, `TabBar.tsx`, `tentang/page.tsx`, `pindai/actions.ts`, `penawaran/page.tsx`, `StaffHome.tsx`, `(publik)/layout.tsx`, `(publik)/klaim/page.tsx`, `app/app/layout.tsx`, `next`, `Icon.tsx`, `PanduanAwal.tsx`, `JsonLd`, `input-absen/page.tsx`, `operasi/page.tsx`, `LabelStudio.tsx`, `Beranda`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+- **Why does `Icon()` connect `Icon` to `inspection.ts`, `arus/page.tsx`, `lib/seo.ts`, `gudang/page.tsx`, `(publik)/[slug]/page.tsx`, `keuangan/page.tsx`, `Toast.tsx`, `pegawai/page.tsx`, `[resi]/page.tsx`, `konten/actions.ts`, `Calculator.tsx`, `manifest/[id]/page.tsx`, `Icon`, `SesuaikanLayar.tsx`, `MenuKaca.tsx`, `kehadiran/page.tsx`, `ringkasan/page.tsx`, `auth.ts`, `staffRpc`, `printBt.ts`, `react`, `tagihan/page.tsx`, `app/masuk/page.tsx`, `chat.ts`, `SubmitButton.tsx`, `(publik)/page.tsx`, `DriverTugas.tsx`, `surat-jalan/page.tsx`, `HubDashboard.tsx`, `tinjau/page.tsx`, `StaffShell.tsx`, `publicRpc.ts`, `ResiStepper.tsx`, `akun/page.tsx`, `TabBar.tsx`, `tentang/page.tsx`, `pindai/actions.ts`, `Icon.tsx`, `penawaran/page.tsx`, `StaffHome.tsx`, `(publik)/layout.tsx`, `(publik)/klaim/page.tsx`, `korporat/[id]/page.tsx`, `AbsenKartu.tsx`, `next`, `Icon.tsx`, `app/app/layout.tsx`, `PanduanAwal.tsx`, `ekspedisi/page.tsx`, `JsonLd`, `petugas/page.tsx`, `input-absen/page.tsx`, `operasi/page.tsx`, `PrintButton.tsx`, `LabelStudio.tsx`, `Beranda`?**
+  _High betweenness centrality (0.056) - this node is a cross-community bridge._

@@ -180,13 +180,24 @@ function gambarKode(g: CanvasRenderingContext2D, svg: SVGSVGElement, kotak: { x:
 const gabung = (...p: Uint8Array[]) => { const o = new Uint8Array(p.reduce((a, b) => a + b.length, 0)); let i = 0; for (const x of p) { o.set(x, i); i += x.length; } return o; };
 const teks = (s: string) => new TextEncoder().encode(s);
 
-export function perintahEscPos(b: { bit: Uint8Array; bytesPerBaris: number; tinggi: number }): Uint8Array {
+/** Penyetelan label (disimpan per perangkat): tinggi gambar dan panjang satu label termasuk celah, dalam mm. */
+export type Kalibrasi = { tinggi: number; pitch: number };
+const KAL = "kamil.bt.kal";
+export const KALIBRASI_AWAL: Kalibrasi = { tinggi: 92, pitch: 103 };
+export function bacaKalibrasi(): Kalibrasi {
+  try { const j = JSON.parse(localStorage.getItem(KAL) ?? "null") as Partial<Kalibrasi> | null; if (j && j.tinggi && j.pitch) return { tinggi: Math.min(120, Math.max(40, j.tinggi)), pitch: Math.min(160, Math.max(40, j.pitch)) }; } catch { /* abaikan */ }
+  return { ...KALIBRASI_AWAL };
+}
+export function simpanKalibrasi(k: Kalibrasi) { try { localStorage.setItem(KAL, JSON.stringify(k)); } catch { /* abaikan */ } }
+
+export function perintahEscPos(b: { bit: Uint8Array; bytesPerBaris: number; tinggi: number }, majuDot = 0): Uint8Array {
   const out: Uint8Array[] = [new Uint8Array([0x1b, 0x40])]; // reset
   for (let y = 0; y < b.tinggi; y += 120) {
     const n = Math.min(120, b.tinggi - y);
     out.push(new Uint8Array([0x1d, 0x76, 0x30, 0, b.bytesPerBaris & 255, b.bytesPerBaris >> 8, n & 255, n >> 8]), b.bit.subarray(y * b.bytesPerBaris, (y + n) * b.bytesPerBaris));
   }
-  out.push(new Uint8Array([0x1b, 0x64, 3])); // maju 3 baris agar bisa disobek
+  if (majuDot > 0) { for (let sisa = majuDot; sisa > 0; sisa -= 200) out.push(new Uint8Array([0x1b, 0x4a, Math.min(200, sisa)])); } // ESC J: maju ke label berikutnya
+  else out.push(new Uint8Array([0x1b, 0x64, 3])); // maju 3 baris agar bisa disobek
   return gabung(...out);
 }
 
@@ -225,7 +236,9 @@ export async function siapkan(el: HTMLElement, kertas: KertasBt) {
   }
   const lw = node.offsetWidth || lebarAsli, lh = node.offsetHeight || 1;
   const sk = lw > 0 ? node.getBoundingClientRect().width / lw : 1; // pratinjau bisa diperkecil transform
-  const s = tetap ? Math.min(k.dot / lw, k.tinggi! / lh) : k.dot / lw;
+  const kal = bacaKalibrasi();
+  const tinggiDot = tetap ? Math.round(kal.tinggi * 8) : 0; // gambar label dibuat lebih pendek dari label fisik agar ujung bawah tidak terpotong
+  const s = tetap ? Math.min((k.dot - 16) / lw, tinggiDot / lh) : k.dot / lw;
   const base = node.getBoundingClientRect();
   const svgs = Array.from(node.querySelectorAll<SVGSVGElement>(SEL_KODE));
   const kotak = svgs.map((v) => { const r = v.getBoundingClientRect(); return { x: (r.left - base.left) / sk, y: (r.top - base.top) / sk, w: r.width / sk, h: r.height / sk }; });
@@ -235,14 +248,14 @@ export async function siapkan(el: HTMLElement, kertas: KertasBt) {
     cv = await toCanvas(node, { pixelRatio: Math.min(4, Math.max(1, Math.ceil(s * 2))), backgroundColor: "#ffffff", cacheBust: true, filter: (n) => !(n instanceof HTMLElement && n.classList.contains("noprint")) });
   } finally { svgs.forEach((v) => { v.style.visibility = ""; }); wrap?.remove(); }
   const wd = Math.round(lw * s), hd = Math.round(lh * s);
-  const H = tetap ? k.tinggi! : hd;
+  const H = tetap ? tinggiDot : hd;
   const out = document.createElement("canvas"); out.width = k.dot; out.height = H;
   const g = out.getContext("2d")!; g.fillStyle = "#fff"; g.fillRect(0, 0, k.dot, H);
-  const ox = Math.round((k.dot - wd) / 2), oy = tetap ? Math.round((k.tinggi! - hd) / 2) : 0;
+  const ox = Math.round((k.dot - wd) / 2), oy = tetap ? Math.round((tinggiDot - hd) / 2) : 0;
   g.drawImage(turun(cv, wd, hd), ox, oy);
   svgs.forEach((v, i) => gambarKode(g, v, kotak[i]!, ox, oy, s));
   const bit = jadiBit(out, k.dot);
-  return { bit, data: k.bahasa === "tspl" ? perintahTspl(bit, k.mm?.[0] ?? 100, tetap ? k.mm?.[1] : undefined) : perintahEscPos(bit) };
+  return { bit, data: k.bahasa === "tspl" ? perintahTspl(bit, k.mm?.[0] ?? 100, tetap ? k.mm?.[1] : undefined) : perintahEscPos(bit, tetap ? Math.max(0, Math.round((kal.pitch - kal.tinggi) * 8)) : 0) };
 }
 
 export async function cetakBt(els: HTMLElement[], kertas: KertasBt, kemajuan?: (i: number, n: number) => void) {
