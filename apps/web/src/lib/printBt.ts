@@ -2,10 +2,12 @@
  *  Dokumen dijadikan gambar hitam-putih lalu dikirim sebagai perintah ESC/POS (printer struk 58/80 mm)
  *  atau TSPL (printer label 10x15). Memakai Web Bluetooth: hanya Chrome/Edge/Brave (Brave perlu bendera). Hanya dipakai di browser. */
 
-export type KertasBt = "58" | "80" | "label";
-export const KERTAS_BT: Record<KertasBt, { nama: string; ket: string; dot: number; bahasa: "escpos" | "tspl" }> = {
+export type KertasBt = "58" | "80" | "76e" | "76t" | "label";
+export const KERTAS_BT: Record<KertasBt, { nama: string; ket: string; dot: number; bahasa: "escpos" | "tspl"; tinggi?: number; mm?: [number, number] }> = {
   "58": { nama: "Printer struk 58 mm", ket: "Paling umum, portabel", dot: 384, bahasa: "escpos" },
   "80": { nama: "Printer struk 80 mm", ket: "Lebih lebar", dot: 576, bahasa: "escpos" },
+  "76e": { nama: "Label 76 × 100 mm (ESC/POS)", ket: "Coba ini dulu", dot: 576, tinggi: 800, bahasa: "escpos", mm: [76, 100] },
+  "76t": { nama: "Label 76 × 100 mm (TSPL)", ket: "Bila ESC/POS tidak jalan", dot: 576, tinggi: 800, bahasa: "tspl", mm: [76, 100] },
   label: { nama: "Printer label 10 × 15 cm", ket: "Bahasa TSPL (Xprinter, dll)", dot: 800, bahasa: "tspl" },
 };
 
@@ -117,9 +119,9 @@ export function perintahEscPos(b: { bit: Uint8Array; bytesPerBaris: number; ting
   return gabung(...out);
 }
 
-export function perintahTspl(b: { bit: Uint8Array; bytesPerBaris: number; tinggi: number }, lebarMm: number): Uint8Array {
+export function perintahTspl(b: { bit: Uint8Array; bytesPerBaris: number; tinggi: number }, lebarMm: number, tinggiMmTetap?: number): Uint8Array {
   const inv = new Uint8Array(b.bit.length); for (let i = 0; i < inv.length; i++) inv[i] = ~b.bit[i]! & 255; // TSPL: 0 = titik hitam
-  const tinggiMm = Math.ceil(b.tinggi / 8);
+  const tinggiMm = tinggiMmTetap ?? Math.ceil(b.tinggi / 8);
   return gabung(teks(`SIZE ${lebarMm} mm,${tinggiMm} mm\r\nGAP 3 mm,0 mm\r\nDIRECTION 0\r\nCLS\r\nBITMAP 0,0,${b.bytesPerBaris},${b.tinggi},0,`), inv, teks("\r\nPRINT 1,1\r\n"));
 }
 
@@ -129,8 +131,16 @@ export async function siapkan(el: HTMLElement, kertas: KertasBt) {
   const k = KERTAS_BT[kertas];
   const lebarEl = el.offsetWidth || 400;
   const cv = await toCanvas(el, { pixelRatio: Math.min(4, Math.max(1, k.dot / lebarEl)), backgroundColor: "#ffffff", cacheBust: true, filter: (n) => !(n instanceof HTMLElement && n.classList.contains("noprint")) });
-  const bit = jadiBit(cv, k.dot);
-  return { bit, data: k.bahasa === "tspl" ? perintahTspl(bit, 100) : perintahEscPos(bit) };
+  let sumber = cv;
+  if (k.tinggi) { // kertas tetap (mis. 76x100): muat utuh di tengah, tanpa terpotong
+    const f = Math.min(k.dot / cv.width, k.tinggi / cv.height);
+    const w = Math.round(cv.width * f), h = Math.round(cv.height * f);
+    sumber = document.createElement("canvas"); sumber.width = k.dot; sumber.height = k.tinggi;
+    const g = sumber.getContext("2d")!; g.fillStyle = "#fff"; g.fillRect(0, 0, k.dot, k.tinggi);
+    g.imageSmoothingEnabled = true; g.drawImage(cv, Math.round((k.dot - w) / 2), Math.round((k.tinggi - h) / 2), w, h);
+  }
+  const bit = jadiBit(sumber, k.dot);
+  return { bit, data: k.bahasa === "tspl" ? perintahTspl(bit, k.mm?.[0] ?? 100, k.mm?.[1]) : perintahEscPos(bit) };
 }
 
 export async function cetakBt(els: HTMLElement[], kertas: KertasBt, kemajuan?: (i: number, n: number) => void) {
