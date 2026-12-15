@@ -39,17 +39,30 @@ const ingatId = () => { try { return localStorage.getItem(KEY); } catch { return
 export const namaPrinter = () => dev?.name ?? null;
 export const tersambung = () => !!(dev?.gatt?.connected && tulis);
 
+const tunggu = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Sambung + cari jalur tulis. Android sering putus sesaat setelah connect: ulangi sampai 4 kali. */
 async function cariTulis(d: BtDev): Promise<BtChar> {
-  const server = await d.gatt!.connect();
   let dapat: BtChar | null = null;
-  for (const s of await server.getPrimaryServices()) {
-    for (const c of await s.getCharacteristics()) {
-      if (c.properties.writeWithoutResponse || c.properties.write) {
-        // Utamakan yang tanpa balasan (lebih cepat), tetapi apa pun yang bisa ditulis dipakai.
-        if (!dapat || (c.properties.writeWithoutResponse && !dapat.properties.writeWithoutResponse)) dapat = c;
+  let galatTerakhir: unknown = null;
+  for (let coba = 0; coba < 4 && !dapat; coba++) {
+    try {
+      if (coba > 0) { try { d.gatt?.disconnect(); } catch { /* abaikan */ } await tunggu(600 * coba); }
+      const server = d.gatt!.connected ? d.gatt! : await d.gatt!.connect();
+      await tunggu(coba === 0 ? 150 : 300);
+      for (const s of await server.getPrimaryServices()) {
+        for (const c of await s.getCharacteristics()) {
+          if (c.properties.writeWithoutResponse || c.properties.write) {
+            // Utamakan yang tanpa balasan (lebih cepat), tetapi apa pun yang bisa ditulis dipakai.
+            if (!dapat || (c.properties.writeWithoutResponse && !dapat.properties.writeWithoutResponse)) dapat = c;
+          }
+        }
       }
-    }
+      if (dapat) break;
+      if (d.gatt?.connected) break; // tersambung tetapi memang tanpa jalur tulis: tidak perlu ulang
+    } catch (e) { galatTerakhir = e; }
   }
+  if (!dapat && galatTerakhir) throw galatTerakhir;
   if (!dapat) throw new Error("Printer ini tidak punya jalur tulis Bluetooth LE. Kemungkinan printer Bluetooth klasik: pakai aplikasi perantara.");
   return dapat;
 }
@@ -59,12 +72,12 @@ export async function sambung(pilihBaru = false): Promise<string> {
   const api = bt();
   if (!api) throw new Error("TIDAK_DIDUKUNG");
   if (tersambung() && !pilihBaru) return dev!.name || "Printer";
-  if (!pilihBaru && dev) { try { tulis = await cariTulis(dev); return dev.name || "Printer"; } catch { /* pilih ulang */ } }
+  if (!pilihBaru && dev) { try { pasangLepas(dev); tulis = await cariTulis(dev); return dev.name || "Printer"; } catch { /* pilih ulang */ } }
   if (!pilihBaru && api.getDevices) {
     try {
       const id = ingatId();
       const d = (await api.getDevices()).find((x) => x.id === id);
-      if (d) { dev = d; tulis = await cariTulis(d); pasangLepas(d); return d.name || "Printer"; }
+      if (d) { dev = d; pasangLepas(d); tulis = await cariTulis(d); return d.name || "Printer"; }
     } catch { /* lanjut ke jendela pilih */ }
   }
   if (pilihBaru && dev?.gatt?.connected) dev.gatt.disconnect();
@@ -73,7 +86,8 @@ export async function sambung(pilihBaru = false): Promise<string> {
   tulis = await cariTulis(d);
   return d.name || "Printer";
 }
-const pasangLepas = (d: BtDev) => d.addEventListener("gattserverdisconnected", () => { tulis = null; });
+const dipasang = new WeakSet<object>();
+const pasangLepas = (d: BtDev) => { if (dipasang.has(d)) return; dipasang.add(d); d.addEventListener("gattserverdisconnected", () => { tulis = null; }); };
 export function putus() { try { dev?.gatt?.disconnect(); } catch { /* abaikan */ } tulis = null; }
 
 async function kirim(data: Uint8Array) {
@@ -214,11 +228,25 @@ export async function siapkan(el: HTMLElement, kertas: KertasBt) {
 }
 
 export async function cetakBt(els: HTMLElement[], kertas: KertasBt, kemajuan?: (i: number, n: number) => void) {
+  // 1) Gambar dulu semua label (lama, beberapa detik); sambungan baru dibuka setelah siap,
+  //    supaya printer tidak putus sendiri karena menunggu.
+  const pekerjaan: Uint8Array[] = [];
+  for (let i = 0; i < els.length; i++) pekerjaan.push((await siapkan(els[i]!, kertas)).data);
+  // 2) Sambung lalu kirim; bila putus di tengah, sambung ulang dan kirim ulang label itu.
   await sambung();
-  for (let i = 0; i < els.length; i++) {
-    kemajuan?.(i + 1, els.length);
-    const { data } = await siapkan(els[i]!, kertas);
-    await kirim(data);
-    if (i < els.length - 1) await new Promise((r) => setTimeout(r, 400));
+  try {
+    for (let i = 0; i < pekerjaan.length; i++) {
+      kemajuan?.(i + 1, pekerjaan.length);
+      try { await kirim(pekerjaan[i]!); }
+      catch {
+        tulis = null; await tunggu(500); await sambung();
+        await kirim(pekerjaan[i]!);
+      }
+      if (i < pekerjaan.length - 1) await tunggu(400);
+    }
+    await tunggu(500);
+  } finally {
+    // 3) Lepas sambungan: printer Bluetooth hanya melayani satu perangkat; dengan dilepas, HP/komputer lain bisa langsung memakainya.
+    putus();
   }
 }

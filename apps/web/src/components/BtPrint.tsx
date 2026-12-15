@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Icon from "./Icon";
-import { KERTAS_BT, type KertasBt, btDidukung, cetakBt, sambung, namaPrinter, tersambung } from "@/lib/printBt";
+import { KERTAS_BT, type KertasBt, btDidukung, cetakBt, sambung, putus, namaPrinter, tersambung } from "@/lib/printBt";
 
 const KEY = "kamil.bt.kertas";
 const bantuan = "Browser ini belum membuka Bluetooth untuk website. Di Brave: ketik brave://flags/#brave-web-bluetooth-api di bilah alamat, pilih Enabled, lalu mulai ulang Brave. Atau pakai Chrome. iPhone/iPad belum didukung.";
@@ -18,13 +18,14 @@ export default function BtPrint({ ambil, label = "Bluetooth: cetak langsung" }: 
   async function hubung(baru: boolean) {
     setPesan(null);
     if (!btDidukung()) { setPesan({ t: "err", s: bantuan }); return; }
-    try { setNama(await sambung(baru)); setPesan({ t: "ok", s: "Printer tersambung." }); }
+    try { setNama(await sambung(baru)); putus(); setPesan({ t: "ok", s: "Printer tersambung." }); }
     catch (e) { galat(e); }
   }
   function galat(e: unknown) {
     const m = e instanceof Error ? e.message : String(e);
     if (m === "TIDAK_DIDUKUNG" || /globally disabled|disabled/i.test(m)) setPesan({ t: "err", s: bantuan });
     else if (/cancel|chooser|dibatalkan|NotFound/i.test(m)) setPesan({ t: "info", s: "Pemilihan printer dibatalkan." });
+    else if (/GATT|disconnect|NetworkError|Connection|connect/i.test(m)) setPesan({ t: "err", s: "Sambungan ke printer terputus. Pastikan printer menyala dan dekat, tidak sedang tersambung ke HP atau aplikasi lain, lalu tekan tombol kirim lagi. Bila tetap gagal, tekan Pilih printer dan pilih printernya lagi." });
     else setPesan({ t: "err", s: m || "Gagal mencetak lewat Bluetooth." });
   }
   async function cetak() {
