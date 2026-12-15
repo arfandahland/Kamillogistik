@@ -3364,3 +3364,12 @@ details.lainnya > summary::-webkit-details-marker { display: none; }
 .tgslabel > span { font-size: 14px; font-weight: 700; color: var(--muted); }
 .tgslabel select { width: 100%; min-height: 50px; font-size: 16px; padding: 0 12px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); }
 .tgsform .btn { width: 100% !important; min-height: 56px; justify-content: center; font-size: 17px; }
+
+/* Header HP: teks peran boleh dua baris (tidak terpotong); toast di atas menu bawah */
+@media (max-width: 1023px) {
+  body:has(.appshell) .shead .rolechip { display: inline-flex; align-items: flex-start; border-radius: 16px; padding: 4px 11px; line-height: 1.25; }
+  body:has(.appshell) .shead .rolechip svg { margin-top: 2px; }
+  body:has(.appshell) .shead .rc-teks { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  body:has(.appshell) .shead .hdract { gap: 6px; }
+}
+.fit-toast { top: auto !important; bottom: calc(96px + env(safe-area-inset-bottom)); font-size: 14px !important; padding: 10px 16px !important; text-align: center; pointer-events: none; }
