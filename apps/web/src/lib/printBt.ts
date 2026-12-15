@@ -62,7 +62,10 @@ async function cariTulis(d: BtDev): Promise<BtChar> {
       if (d.gatt?.connected) break; // tersambung tetapi memang tanpa jalur tulis: tidak perlu ulang
     } catch (e) { galatTerakhir = e; }
   }
-  if (!dapat && galatTerakhir) throw galatTerakhir;
+  if (!dapat && galatTerakhir) {
+    const m = galatTerakhir instanceof Error ? `${galatTerakhir.name}: ${galatTerakhir.message}` : String(galatTerakhir);
+    throw new Error(`GATT gagal (${d.name || "printer"}) [${m}]`);
+  }
   if (!dapat) throw new Error("Printer ini tidak punya jalur tulis Bluetooth LE. Kemungkinan printer Bluetooth klasik: pakai aplikasi perantara.");
   return dapat;
 }

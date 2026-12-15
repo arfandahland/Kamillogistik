@@ -25,7 +25,7 @@ export default function BtPrint({ ambil, label = "Bluetooth: cetak langsung" }: 
     const m = e instanceof Error ? e.message : String(e);
     if (m === "TIDAK_DIDUKUNG" || /globally disabled|disabled/i.test(m)) setPesan({ t: "err", s: bantuan });
     else if (/cancel|chooser|dibatalkan|NotFound/i.test(m)) setPesan({ t: "info", s: "Pemilihan printer dibatalkan." });
-    else if (/GATT|disconnect|NetworkError|Connection|connect/i.test(m)) setPesan({ t: "err", s: "Sambungan ke printer terputus. Pastikan printer menyala dan dekat, tidak sedang tersambung ke HP atau aplikasi lain, lalu tekan tombol kirim lagi. Bila tetap gagal, tekan Pilih printer dan pilih printernya lagi." });
+    else if (/GATT|disconnect|NetworkError|Connection|connect/i.test(m)) setPesan({ t: "err", s: `Printer tidak mau tersambung lewat Bluetooth LE. Matikan lalu nyalakan printer, di pengaturan Bluetooth HP pilih "Lupakan" untuk printer ini, tutup aplikasi cetak lain, lalu tekan Pilih printer lagi. Kode: ${m.slice(0, 160)}` });
     else setPesan({ t: "err", s: m || "Gagal mencetak lewat Bluetooth." });
   }
   async function cetak() {
