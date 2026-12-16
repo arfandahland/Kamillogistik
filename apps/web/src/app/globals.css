@@ -3389,3 +3389,14 @@ details.lainnya > summary::-webkit-details-marker { display: none; }
 .btprint .btkal label { display: grid; gap: 4px; font-size: 12px; font-weight: 700; }
 .btprint .btkal input { width: 100%; min-width: 0; }
 .btprint .btkal small { grid-column: 1 / -1; font-weight: 400; opacity: .8; line-height: 1.4; }
+
+/* Label marking ringkas dan resi induk (master waybill). Hitam di atas putih agar terbaca di printer thermal; tanpa warna baru. */
+.lmark .lmkqr svg { width: 46mm; height: 46mm; display: block; margin: 0 auto; }
+.lmark .lmkqr { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.lmark .lmkkoli { display: flex; align-items: baseline; justify-content: center; gap: 3mm; border-top: 1.5px solid #111; padding-top: 1.5mm; } .lmark .lmkkoli b { font-size: 11mm; font-weight: 900; line-height: 1; } .lmark .lmkkoli span { font-size: 5mm; font-weight: 800; }
+.lmaster .lmtag { background: #111; color: #fff; text-align: center; font-weight: 900; font-size: 3.4mm; padding: 1.2mm; letter-spacing: .3px; }
+.lmaster .lmbody { display: grid; grid-template-columns: 30mm 1fr; gap: 2.5mm; flex: 1; min-height: 0; overflow: hidden; }
+.lmaster .lmbody .lqr svg { width: 30mm; height: 30mm; display: block; }
+.lmaster dl { margin: 0; display: grid; gap: .6mm; font-size: 3mm; line-height: 1.2; } .lmaster .lmrow { display: grid; grid-template-columns: 19mm 1fr; gap: 1.5mm; border-bottom: 1px dotted #888; padding-bottom: .5mm; }
+.lmaster dt { font-size: 2.4mm; font-weight: 800; text-transform: uppercase; color: #444; } .lmaster dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.lmaster .lmcek { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1mm 3mm; border-top: 1.5px solid #111; padding-top: 1.8mm; font-size: 3mm; font-weight: 700; }

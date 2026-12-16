@@ -13,6 +13,8 @@ import PodForm from "@/components/PodForm";
 import KondisiForm from "@/components/KondisiForm";
 import KendalaPanel from "@/components/KendalaPanel";
 import InvoiceForm from "@/components/InvoiceForm";
+import { perluTopeng, topengHp } from "@/lib/topeng";
+import { labelSkema, labelMuatan, labelKontainer, komponenHarga } from "@/lib/logistik";
 import Ringkas from "@/components/Ringkas";
 import RevisiPanel from "@/components/RevisiPanel";
 import TutupResiPanel from "@/components/TutupResiPanel";
@@ -35,7 +37,7 @@ type Detail = {
   handovers: { id: string; state: string; fromName: string; toName: string; toMe: boolean; at: string }[];
   legs?: { seq: number; from: string; to: string; mode: string; note: string | null; at: string }[];
   at?: string | null;
-  details?: { contents: string | null; declaredValue: number | null; estWeightKg: number | null; packaging: string | null; fragile: boolean; extra?: { suratJalanKembali?: boolean; rincian?: { nama: string; qty: number }[]; jadwalJemput?: string; waktuJemput?: string; asuransi?: boolean; packingKayu?: string; ketentuanVer?: number; ketentuanSetuju?: boolean; caraBayar?: string; refPelanggan?: string; biayaLain?: { ket: string; jumlah: number }[] } } | null;
+  details?: { contents: string | null; declaredValue: number | null; estWeightKg: number | null; packaging: string | null; fragile: boolean; extra?: { skema?: string; muatan?: string; kontainer?: string; suratJalanKembali?: boolean; rincian?: { nama: string; qty: number }[]; jadwalJemput?: string; waktuJemput?: string; asuransi?: boolean; packingKayu?: string; ketentuanVer?: number; ketentuanSetuju?: boolean; caraBayar?: string; refPelanggan?: string; biayaLain?: { ket: string; jumlah: number }[] } } | null;
   closed?: { at: string; byName: string | null; note: string | null; proofUrl: string | null; senderPhone: string | null } | null;
   invoice: { invoiceNo: string; total: number; status: string; dueDate: string | null; billingRule?: string | null; tempoDays?: number | null; hardcopyAt?: string | null; calc: any } | null;
 };
@@ -93,7 +95,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
           <KodeResi kode={s.resiNo} kota={{ [s.origin.code]: s.origin.city, [s.dest.code]: s.dest.city }} />
           <ResiStepper status={s.status} masuk={s.pickupType} mode={s.mode} />
           <dl className="kv">
-            {s.receiverAddress && (<><dt>Alamat</dt><dd>{s.receiverAddress}</dd></>)}
+            {s.receiverAddress && (<><dt>Alamat</dt><dd>{perluTopeng(role) ? "Disembunyikan (jalan dan nomor rumah), lihat wilayah tujuan di bawah" : s.receiverAddress}</dd></>)}
             {s.area && (<><dt>Wilayah tujuan</dt><dd>{s.area.village}, {s.area.district}, {s.area.regency}, {s.area.province}</dd></>)}
             {s.vehicle && (<><dt>{s.vehicle.kategori === "ALAT_BERAT" ? "Alat berat" : "Kendaraan"}</dt><dd>{[s.vehicle.jenis, s.vehicle.merek, s.vehicle.nopol].filter(Boolean).join(" · ")}{s.vehicle.stnk ? ` · STNK: ${s.vehicle.stnk}` : ""}{s.vehicle.bpkb ? ` · BPKB: ${s.vehicle.bpkb}` : ""}</dd></>)}
             {s.pickupType === "PICKUP" && s.pickupAddress && (<><dt>Alamat jemput</dt><dd>{s.pickupAddress}</dd></>)}
@@ -103,6 +105,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
           <div className="followup" aria-label="Hubungi pelanggan">
             {([["Pengirim", s.senderName, s.senderPhone, "pengirim"], ["Penerima", s.receiverName, s.receiverPhone, "penerima"]] as const).map(([peran, nama, hp, kind]) => {
               const n = hp ? normalizePhone(hp) : null;
+              if (perluTopeng(role)) return <div key={peran} className="fu"><span><b>{peran}</b><small>{nama} · {topengHp(hp)} (nomor disembunyikan untuk peran Anda)</small></span></div>;
               if (!n || !n.ok) return <div key={peran} className="fu none"><b>{peran}</b><small>Nomor HP belum ada atau tidak valid. Minta kasir melengkapi.</small></div>;
               const pesan = `Halo ${nama}, kami dari Kamil Logistik. Kabar paket ${s.resiNo} (${s.origin.city} → ${s.dest.city}): ${statusLabel(s.status, s.mode)}. ${kind === "penerima" && s.status === "OUT_FOR_DELIVERY" ? "Kurir kami sedang menuju alamat Anda, mohon siap menerima. " : ""}Pantau di ${SITE_URL}/lacak/${s.resiNo}`;
               return (
@@ -170,7 +173,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
         {(role as string) === "FINANCE" && !["CREATED", "PICKED_UP", "AT_ORIGIN_HUB", "CANCELLED", "EXCEPTION"].includes(s.status) && (!s.invoice || s.invoice.status !== "PAID") && (() => {
           const aktual = s.items.reduce((a, x) => a + Number(x.weightKg ?? 0), 0), cm3 = s.items.reduce((a, x) => a + Number(x.lCm ?? 0) * Number(x.wCm ?? 0) * Number(x.hCm ?? 0), 0);
           const div = s.mode === "UDARA" ? 6000 : 4000;
-          return <InvoiceForm minKg={minKg} id={s.id} aktualKg={aktual} volumeKg={Math.round((cm3 / div) * 100) / 100} volumeM3={Math.round((cm3 / 1e6) * 10000) / 10000} ada={!!s.invoice} judul={s.invoice ? "Ubah invoice" : "Buat invoice"} basisKunci={s.companyBasis ?? null} udara={s.mode === "UDARA"} biayaAwal={Array.isArray(s.details?.extra?.biayaLain) ? s.details.extra.biayaLain : []} />;
+          return <InvoiceForm minKg={minKg} id={s.id} aktualKg={aktual} volumeKg={Math.round((cm3 / div) * 100) / 100} volumeM3={Math.round((cm3 / 1e6) * 10000) / 10000} ada={!!s.invoice} judul={s.invoice ? "Ubah invoice" : "Buat invoice"} basisKunci={s.companyBasis ?? null} udara={s.mode === "UDARA"} biayaAwal={Array.isArray(s.details?.extra?.biayaLain) ? s.details.extra.biayaLain : []} komponen={komponenHarga(s.details?.extra?.skema, s.details?.extra?.muatan, s.details?.extra?.kontainer)} dasar={[labelSkema(s.details?.extra?.skema), labelMuatan(s.details?.extra?.muatan), labelKontainer(s.details?.extra?.kontainer)].filter(Boolean).join(' · ')} />;
         })()}
 
         {bayar && !["CANCELLED", "EXCEPTION"].includes(s.status) && (
@@ -303,6 +306,8 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
             <dl className="kv" style={{ margin: 0 }}>
               {s.details.contents && (<><dt>Isi barang</dt><dd>{s.details.contents}{s.details.fragile ? " · rapuh" : ""}</dd></>)}
               {s.details.packaging && (<><dt>Kemasan</dt><dd>{s.details.packaging}</dd></>)}
+              {s.details.extra?.skema && (<><dt>Skema layanan</dt><dd><b>{labelSkema(s.details.extra.skema)}</b></dd></>)}
+              {s.details.extra?.muatan && (<><dt>Jenis muatan</dt><dd><b>{labelMuatan(s.details.extra.muatan)}</b>{s.details.extra.kontainer ? ` · ${labelKontainer(s.details.extra.kontainer)}` : ""}</dd></>)}
               {s.details.extra?.asuransi != null && (<><dt>Asuransi</dt><dd>{s.details.extra.asuransi ? <b>Pakai asuransi</b> : "Ditolak pelanggan, tanpa asuransi"}</dd></>)}
               {s.details.extra?.packingKayu && (<><dt>Packing kayu</dt><dd>{LABEL_PACKING[s.details.extra.packingKayu] ?? s.details.extra.packingKayu}</dd></>)}
               {s.details.extra?.ketentuanSetuju && (<><dt>Ketentuan</dt><dd>Pelanggan sudah diberi tahu dan setuju (versi {s.details.extra.ketentuanVer ?? 1})</dd></>)}

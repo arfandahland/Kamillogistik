@@ -1,4 +1,5 @@
 "use server";
+import { skemaSah, muatanSah, kontainerSah } from "@/lib/logistik";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { supabaseServer, staffRpc } from "@/lib/supabase/server";
@@ -60,6 +61,7 @@ export async function buatResi(fd: FormData) {
       extra: {
         asuransi: fd.get("asuransi") === "ya" ? true : fd.get("asuransi") === "tidak" ? false : undefined,
         jenisKapal: String(fd.get("moda")) === "LAUT" ? (["KONTAINER", "CURAH"].includes(String(fd.get("jenis_kapal"))) ? String(fd.get("jenis_kapal")) : kategori === "UMUM" ? "KONTAINER" : "CURAH") : undefined,
+        skema: skemaSah(fd.get("skema")) ? String(fd.get("skema")) : undefined, muatan: muatanSah(fd.get("muatan")) ? String(fd.get("muatan")) : undefined, kontainer: muatanSah(fd.get("muatan")) && fd.get("muatan") === "FCL" && kontainerSah(fd.get("kontainer")) ? String(fd.get("kontainer")) : undefined,
         packingKayu: String(fd.get("packing") ?? ""), ketentuanVer: KETENTUAN_AKTIF, ketentuanSetuju: fd.get("setuju") === "on",
         caraBayar: String(fd.get("bayar") ?? ""), refPelanggan: String(fd.get("refpel") ?? "").trim(),
         ...(fd.get("sj") === "ya" ? { suratJalanKembali: true } : fd.get("sj") === "tidak" ? { suratJalanKembali: false } : {}),

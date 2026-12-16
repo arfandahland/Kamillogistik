@@ -30,13 +30,13 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
     : me.role === "FINANCE"
     ? PILAR_FINANCE.map((p) => ({ href: p.tabs[0]!.href, label: p.label, icon: p.icon, also: p.tabs.map((x) => x.href) }))
     : me.role === "FINANCE_CABANG"
-    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/bayar-tujuan", label: "Bayar tujuan", icon: "check" }, { href: "/app/kas", label: "Kas", icon: "lock" }, { href: "/app/marketing/laporan", label: "Marketing", icon: "users", also: ["/app/marketing"] }]
+    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/bayar-tujuan", label: "Bayar tujuan", icon: "check" }, { href: "/app/kas", label: "Kas", icon: "lock" }]
     : me.role === "MARKETING"
-    ? [{ href: "/app/marketing", label: "Penjualan", icon: "chart" }, { href: "/app/marketing/prospek", label: "Prospek", icon: "users" }, { href: "/app/marketing/penawaran", label: "Penawaran", icon: "calc" }, { href: "/app/akun", label: "Akun", icon: "user" }]
+    ? [{ href: "/app/marketing", label: "Penjualan", icon: "chart" }, { href: "/app/marketing/prospek", label: "Prospek", icon: "users" }, { href: "/app/marketing/penawaran", label: "Penawaran", icon: "calc" }]
     : me.role === "KEPALA_CABANG"
     ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/arus", label: "Arus", icon: "ship" }, { href: "/app/kendala", label: "Kendala", icon: "alert" }, { href: "/app/marketing/laporan", label: "Marketing", icon: "users", also: ["/app/marketing"] }]
     : me.role === "KEPALA_OPS"
-    ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/manifest", label: "Manifest", icon: "ship" }, { href: "/app/akun", label: "Akun", icon: "user" }]
+    ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/manifest", label: "Manifest", icon: "ship" }]
     : me.role === "DRIVER"
     ? [{ href: "/app", label: "Tugas", icon: "box", also: ["/app/tugas"] }, { href: "/app/serah", label: "Serah", icon: "swap", badge: pending }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }, { href: "/app/riwayat", label: "Riwayat", icon: "chart" }]
     : me.role === "DEPO"

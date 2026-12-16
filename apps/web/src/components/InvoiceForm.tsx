@@ -8,14 +8,19 @@ const rp = (n: number) => "Rp" + Math.round(n).toLocaleString("id-ID");
 const SARAN = ["Ongkos jemput", "Ongkir antar ke alamat", "Packing", "Asuransi", "Biaya lain"];
 
 /** Kasir menerbitkan invoice: harga satuan diisi manual (per kg, per m3, atau borongan) + baris biaya bebas. Tanpa tarif otomatis. */
-export default function InvoiceForm({ id, aktualKg, volumeKg, volumeM3, ada, judul, basisKunci = null, udara = false, biayaAwal = [], minKg = 50 }: { minKg?: number; biayaAwal?: { ket: string; jumlah: number }[]; id: string; aktualKg: number; volumeKg: number; volumeM3: number; ada: boolean; judul: string; basisKunci?: "KG" | "M3" | null; udara?: boolean }) {
+export default function InvoiceForm({ id, aktualKg, volumeKg, volumeM3, ada, judul, basisKunci = null, udara = false, biayaAwal = [], minKg = 50, komponen, dasar = "" }: { komponen?: { baris: string[]; borongan: boolean }; dasar?: string; minKg?: number; biayaAwal?: { ket: string; jumlah: number }[]; id: string; aktualKg: number; volumeKg: number; volumeM3: number; ada: boolean; judul: string; basisKunci?: "KG" | "M3" | null; udara?: boolean }) {
   const MIN_KG = minKg; // berat tagih minimal: 50 kg (dekat) atau 100 kg (pelosok), berapa pun ukuran dan timbangannya
   const kgSaran = Math.max(aktualKg, volumeKg, MIN_KG);
   const awal: "KG" | "M3" = udara ? "KG" : basisKunci ?? "KG";
   const [satuan, setSatuan] = useState<"KG" | "M3" | "BORONGAN">(awal);
   const [jumlah, setJumlah] = useState(awal === "M3" ? String(volumeM3 ? Math.max(0.01, volumeM3) : "") : String(Math.ceil(kgSaran)));
   const [harga, setHarga] = useState("");
-  const [baris, setBaris] = useState<Baris[]>(biayaAwal.map((b) => ({ label: b.ket, amount: String(b.jumlah) })));
+  // Komponen dari skema dan muatan resi (jemput, antar, sewa kontainer) disiapkan sebagai baris kosong; Kasir hanya mengisi angkanya.
+  const [baris, setBaris] = useState<Baris[]>(() => {
+    const ada = biayaAwal.map((b) => ({ label: b.ket, amount: String(b.jumlah) }));
+    const tambah = (komponen?.baris ?? []).filter((k) => !ada.some((a) => a.label === k)).map((k) => ({ label: k, amount: "" }));
+    return [...ada, ...tambah].slice(0, 10);
+  });
   const ganti = (s: "KG" | "M3" | "BORONGAN") => { setSatuan(s); setJumlah(s === "KG" ? String(Math.ceil(kgSaran)) : s === "M3" ? String(volumeM3 ? Math.max(0.01, volumeM3) : "") : "1"); };
   const ongkos = useMemo(() => (satuan === "BORONGAN" ? 1 : Number(jumlah.replace(",", ".")) || 0) * (Number(harga.replace(/\D/g, "")) || 0), [satuan, jumlah, harga]);
   const tambahan = baris.reduce((a, b) => a + (Number(b.amount.replace(/\D/g, "")) || 0), 0);
@@ -24,6 +29,7 @@ export default function InvoiceForm({ id, aktualKg, volumeKg, volumeM3, ada, jud
     <form action={terbitkanInvoice} className="card stack" id="invoice-form">
       <h2>{judul}</h2>
       <p className="muted" style={{ margin: 0 }}>Harga diisi sendiri oleh Kasir. Data timbang: {aktualKg.toLocaleString("id-ID")} kg{volumeKg ? ` · volume ${volumeKg.toLocaleString("id-ID")} kg (${volumeM3.toLocaleString("id-ID")} m³)` : ""}.</p>
+      {dasar && <p className="hint" style={{ margin: 0 }}>Dasar harga dari resi: <b>{dasar}</b>.{komponen && komponen.baris.length > 0 ? " Baris biaya di bawah sudah disiapkan sesuai pilihan itu; isi angkanya, hapus yang tidak dipakai." : ""}{komponen?.borongan ? " Muatan penuh biasanya ditagih Borongan." : ""}</p>}
       <input type="hidden" name="id" value={id} /><input type="hidden" name="satuan" value={satuan} /><input type="hidden" name="baris" value={kirim} />
       <fieldset className="kchips" aria-label="Satuan harga">
         <legend className="f">Satuan harga</legend>

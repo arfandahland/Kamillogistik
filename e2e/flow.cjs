@@ -35,6 +35,7 @@ async function isiWilayah(p, nama = "area") {
   await tunggu(`${b}-kab`); await p.selectOption(`${b}-kab`, { label: "Kota Makassar" });
   await tunggu(`${b}-kec`); await p.selectOption(`${b}-kec`, { label: "Panakkukang" });
   await tunggu(`${b}-desa`); const v = await p.$eval(`${b}-desa option:nth-child(2)`, (o) => o.value); await p.selectOption(`${b}-desa`, v);
+  if (nama === "area" && (await p.locator("input[name=skema]").count()) > 0) { await p.locator("label", { has: p.locator("input[name=skema][value=DTD]") }).click(); }
   if (nama === "area" && (await p.locator("input[name=sj]").count()) > 0) { await p.locator("label", { has: p.locator("input[name=sj][value=tidak]") }).click(); }
   if (nama === "area" && (await p.locator("input[name=packing]").count()) > 0) {
     await p.locator("label", { has: p.locator("input[name=packing][value=TIDAK_PERLU]") }).click();
@@ -223,6 +224,11 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
 
     console.log("\n[C2] Cetak label dan pindai kode");
     await p.goto(`${BASE}/app/resi/${resiId}/cetak`, { waitUntil: "networkidle" });
+    // Bawaan untuk resi banyak koli: marking ringkas tanpa data pribadi.
+    ok("cetak label: bawaan marking ringkas, tanpa HP dan alamat, memuat KOLI ke-n", (await p.locator(".preview .lbl.lmark").count()) === 2 && !/6282233445566|0822[ -]?3344/.test(await p.locator(".preview").innerText()) && /KOLI 1/.test(await p.locator(".preview .lbl.lmark").first().innerText()));
+    await p.getByRole("button", { name: "Resi induk", exact: true }).click();
+    ok("cetak label: resi induk memuat total koli, berat, CBM, dan tanpa nomor HP", (await p.locator(".preview .lbl.lmaster").count()) === 1 && /total koli/i.test(await p.locator(".preview .lmaster").innerText()) && /volume \(cbm\)/i.test(await p.locator(".preview .lmaster").innerText()) && !/6282233445566/.test(await p.locator(".preview .lmaster").innerText()));
+    await p.getByRole("button", { name: "Per barang (lengkap)" }).click();
     ok("cetak label: 2 label per barang tampil dengan barcode dan QR", (await p.locator(".preview .lbl").count()) === 2 && (await p.locator(".preview .lbl .lbar svg").count()) === 2 && (await p.locator(".preview .lbl .lqr svg").count()) === 2);
     ok("cetak label: kode barang tercetak (…-01)", (await p.locator(".preview .lbl .lcode").first().innerText()).replace(/\s/g, "").includes(`${resiNo}-01`));
     ok("cetak label: tombol cetak menyebut jumlah", (await p.getByRole("button", { name: /Cetak 2 label/ }).count()) === 1);

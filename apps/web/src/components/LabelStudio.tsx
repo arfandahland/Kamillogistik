@@ -9,6 +9,7 @@ export type LabelData = {
   asal: string; tujuan: string; kotaAsal: string; kotaTujuan: string; moda: string; modaKode: "LAUT" | "DARAT" | "UDARA";
   masuk: "PICKUP" | "DROPOFF"; masukLabel: string; penerima: string; hpPenerima: string | null; alamat: string | null;
   pengirim: string; hpPengirim: string | null; tanggal: string; korporat: string | null; lacak: string; bar: string; qr: string; isi?: string | null; rapuh?: boolean;
+  varian?: "marking" | "master"; manifest?: string | null; layanan?: string | null; cbm?: number | null; beratTotal?: number | null;
 };
 
 type Ukuran = "10x15" | "a6" | "a4";
@@ -19,7 +20,67 @@ const UKURAN: Record<Ukuran, { nama: string; ket: string; w: number; h: number; 
 };
 const MM = 3.7795; // piksel per mm
 
+/** Marking ringkas: hanya kode, tujuan, koli ke-n, dan manifest. Tanpa nama, HP, atau alamat, jadi aman ditempel di ratusan koli. */
+function LabelMarking({ d }: { d: LabelData }) {
+  const bagian = d.kode.split("-");
+  return (
+    <div className={`lbl lmark moda-${d.modaKode.toLowerCase()}`}>
+      <header className="lh1">
+        <img src="/logo.webp" alt="" width={560} height={445} />
+        <span><b>KAMIL LOGISTIK</b><small>EXPRESS</small></span>
+        <em className="lmoda">{d.moda}</em>
+      </header>
+      <div className="lroute"><b>{d.asal}</b><span aria-hidden="true">➜</span><b>{d.tujuan}</b></div>
+      <div className="lcities">{d.kotaAsal} → {d.kotaTujuan}</div>
+      <div className="lmkqr" role="img" aria-label={`QR ${d.kode}`} dangerouslySetInnerHTML={{ __html: d.qr }} />
+      <div className="lcode" aria-label={d.kode}>{bagian.map((b, i) => <span key={i}>{b}{i < bagian.length - 1 ? "-" : ""}</span>)}</div>
+      <div className="lmkkoli"><b>KOLI {d.item}</b><span>dari {d.total}</span></div>
+      <footer className="lfoot">
+        <span className="linfo">
+          {d.manifest && <b>Manifest {d.manifest}</b>}
+          <small>{[d.berat != null ? `${d.berat.toLocaleString("id-ID")} kg` : null, d.layanan, d.rapuh ? "RAPUH" : null].filter(Boolean).join(" · ")}</small>
+        </span>
+      </footer>
+    </div>
+  );
+}
+
+/** Resi induk (master waybill): satu lembar rangkuman untuk audit bongkar muat, ditempel pada barang TERAKHIR yang masuk. Nama tanpa nomor HP dan alamat jalan. */
+function LabelMaster({ d }: { d: LabelData }) {
+  const baris: [string, string][] = [
+    ["Resi", d.resi],
+    ["Manifest", d.manifest ?? "belum masuk manifest"],
+    ["Rute", `${d.kotaAsal} → ${d.kotaTujuan} (${d.asal}-${d.tujuan}) · ${d.moda}`],
+    ["Layanan", d.layanan ?? "-"],
+    ["Total koli", `${d.total} koli`],
+    ["Berat aktual", d.beratTotal != null ? `${d.beratTotal.toLocaleString("id-ID")} kg` : "belum ditimbang semua"],
+    ["Volume (CBM)", d.cbm != null ? `${d.cbm.toLocaleString("id-ID", { maximumFractionDigits: 3 })} CBM` : "belum diukur semua"],
+    ["Pengirim", d.pengirim],
+    ["Penerima", d.penerima],
+    ["Isi", `${d.isi ?? "-"}${d.rapuh ? " · RAPUH" : ""}`],
+    ["Tanggal", d.tanggal],
+  ];
+  return (
+    <div className={`lbl lmaster moda-${d.modaKode.toLowerCase()}`}>
+      <header className="lh1">
+        <img src="/logo.webp" alt="" width={560} height={445} />
+        <span><b>RESI INDUK</b><small>MASTER WAYBILL · KAMIL LOGISTIK</small></span>
+        <em className="lmoda">{d.moda}</em>
+      </header>
+      <div className="lmtag">TEMPEL PADA BARANG TERAKHIR YANG MASUK</div>
+      <div className="lmbody">
+        <div className="lqr" role="img" aria-label={`QR ${d.resi}`} dangerouslySetInnerHTML={{ __html: d.qr }} />
+        <dl>{baris.map(([k, v]) => (<span key={k} className="lmrow"><dt>{k}</dt><dd>{v}</dd></span>))}</dl>
+      </div>
+      <div className="lmcek"><span>Koli diterima ____ / {d.total}</span><span>Petugas: __________</span><span>Paraf: ______</span></div>
+      <small className="llacak">Audit bongkar muat: cocokkan jumlah koli, berat, dan CBM dengan manifest.</small>
+    </div>
+  );
+}
+
 function Label({ d }: { d: LabelData }) {
+  if (d.varian === "marking") return <LabelMarking d={d} />;
+  if (d.varian === "master") return <LabelMaster d={d} />;
   const bagian = d.kode.split("-");
   return (
     <div className={`lbl moda-${d.modaKode.toLowerCase()}`}>
@@ -57,7 +118,7 @@ function Label({ d }: { d: LabelData }) {
 export default function LabelStudio({ labels, resiId }: { labels: LabelData[]; resiId: string }) {
   const induk = labels[0]!, barang = labels.slice(1);
   const [ukuran, setUkuran] = useState<Ukuran>("10x15");
-  const [jenis, setJenis] = useState<"barang" | "induk" | "semua">(barang.length > 0 ? "barang" : "induk");
+  const [jenis, setJenis] = useState<"barang" | "marking" | "master" | "induk" | "semua">(barang.length > 1 ? "marking" : barang.length > 0 ? "barang" : "induk");
   const [pilih, setPilih] = useState<Set<number>>(() => new Set(barang.map((_, i) => i)));
   const [salin, setSalin] = useState(1);
   const [info, setInfo] = useState("");
@@ -68,8 +129,10 @@ export default function LabelStudio({ labels, resiId }: { labels: LabelData[]; r
   const daftar = useMemo(() => {
     const out: LabelData[] = [];
     for (let c = 0; c < salin; c++) {
-      if (jenis !== "barang") out.push(induk);
-      if (jenis !== "induk") barang.forEach((b, i) => { if (pilih.has(i)) out.push(b); });
+      if (jenis === "master") { out.push({ ...induk, varian: "master" }); continue; }
+      if (jenis === "induk" || jenis === "semua") out.push(induk);
+      if (jenis === "marking") barang.forEach((b, i) => { if (pilih.has(i)) out.push({ ...b, varian: "marking" }); });
+      if (jenis === "barang" || jenis === "semua") barang.forEach((b, i) => { if (pilih.has(i)) out.push(b); });
     }
     return out;
   }, [jenis, pilih, salin, induk, barang]);
@@ -98,14 +161,16 @@ export default function LabelStudio({ labels, resiId }: { labels: LabelData[]; r
         <div className="ctlgroup" role="group" aria-label="Jenis label">
           <b>Label apa yang dicetak?</b>
           <div className="seg">
-            <button type="button" className={jenis === "barang" ? "on" : ""} onClick={() => setJenis("barang")} disabled={barang.length === 0}>Per barang</button>
+            <button type="button" className={jenis === "marking" ? "on" : ""} onClick={() => setJenis("marking")} disabled={barang.length === 0}>Marking ringkas</button>
+            <button type="button" className={jenis === "master" ? "on" : ""} onClick={() => setJenis("master")}>Resi induk</button>
+            <button type="button" className={jenis === "barang" ? "on" : ""} onClick={() => setJenis("barang")} disabled={barang.length === 0}>Per barang (lengkap)</button>
             <button type="button" className={jenis === "induk" ? "on" : ""} onClick={() => setJenis("induk")}>Label induk</button>
             <button type="button" className={jenis === "semua" ? "on" : ""} onClick={() => setJenis("semua")} disabled={barang.length === 0}>Keduanya</button>
           </div>
-          <small className="muted">Label per barang ditempel di tiap dus. Label induk dipakai untuk satu resi (surat jalan).</small>
+          <small className="muted">{jenis === "marking" ? "Marking ringkas: QR, tujuan, koli ke-n dan manifest, tanpa nama, HP, atau alamat. Cepat untuk banyak koli dan aman dari mata orang lain." : jenis === "master" ? "Resi induk: satu lembar rangkuman lengkap (total koli, berat, CBM, manifest, rute). Tempel pada barang TERAKHIR yang masuk ke kontainer atau kapal." : "Label per barang lengkap memuat nama dan nomor penerima. Label induk dipakai untuk satu resi (surat jalan)."}</small>
         </div>
 
-        {jenis !== "induk" && barang.length > 1 && (
+        {(jenis === "marking" || jenis === "barang" || jenis === "semua") && barang.length > 1 && (
           <div className="ctlgroup" role="group" aria-label="Pilih barang">
             <b>Barang yang dicetak</b>
             <div className="chips">
