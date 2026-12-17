@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { buildInsights, percentChange, rupiahRingkas, STATUS_LABEL, type OwnerDashboard as Data } from "@kamil/core";
 import Icon from "./Icon";
+import LipatHP from "./LipatHP";
 import { AreaChart, BarChart, CountUp, Donut, HBars, Spark } from "./Charts";
 import { tanggalWaktu } from "@/lib/brand";
 
@@ -127,39 +128,33 @@ export default function OwnerDashboard({ initial, initialError, preview, sisip }
           <ul className="insights">{insights.map((i, n) => <li key={n} className={i.tone}>{i.text}</li>)}</ul>
         </section>
 
-        <section className="card panel p-area">
-          <h2>Resi per hari</h2>
+        <LipatHP kelas="panel p-area" judul="Resi per hari">
           <p className="muted sub">Resi dibuat dan barang yang sampai, {data.days} hari terakhir.</p>
           <AreaChart data={data.daily} series={[{ key: "created", label: "Resi dibuat", color: "#2f9e8a" }, { key: "delivered", label: "Barang sampai", color: "#f28c28" }]} />
-        </section>
+        </LipatHP>
 
-        <section className="card panel p-pos">
-          <h2>Posisi barang sekarang</h2>
+        <LipatHP kelas="panel p-pos" judul="Posisi barang sekarang">
           <p className="muted sub">Semua resi menurut tahapnya.</p>
           <Donut center={String(k.totalResi)} sub="total resi" parts={data.pipeline.map((p) => ({ label: STATUS_LABEL[p.status] ?? p.status, value: p.n, color: STAGE_COLOR[p.status] ?? "#999" }))} />
           {active.every((a) => a.n === 0) ? null : null}
-        </section>
+        </LipatHP>
 
-        <section className="card panel p-bar">
-          <h2>Pendapatan per hari</h2>
+        <LipatHP kelas="panel p-bar" judul="Pendapatan per hari">
           <p className="muted sub">Dari tagihan yang dibuat saat barang ditimbang.</p>
           <BarChart data={data.daily} k="revenue" color="url(#none)" fmt={rp} axis={rupiahRingkas} />
-        </section>
+        </LipatHP>
 
-        <section className="card panel p-route">
-          <h2>Rute terlaris</h2>
+        <LipatHP kelas="panel p-route" judul="Rute terlaris">
           <p className="muted sub">Menurut pendapatan, {data.days} hari.</p>
           <HBars items={data.routes.map((r) => ({ label: r.route, value: r.revenue || r.n, note: `${r.n} resi${r.revenue ? "" : " (belum ditagih)"}` }))} fmt={(n) => (data.routes.some((r) => r.revenue > 0) ? rupiahRingkas(n) : `${n} resi`)} empty="Belum ada resi pada periode ini." />
-        </section>
+        </LipatHP>
 
-        <section className="card panel p-staff">
-          <h2>Aktivitas petugas</h2>
+        <LipatHP kelas="panel p-staff" judul="Aktivitas petugas">
           <p className="muted sub">Jumlah langkah yang dicatat, 7 hari.</p>
           <HBars color="var(--amber)" items={data.staff.map((s) => ({ label: s.name, value: s.actions, note: undefined }))} fmt={(n) => `${n} langkah`} empty="Belum ada aktivitas petugas." />
-        </section>
+        </LipatHP>
 
-        <section className="card panel p-recent">
-          <h2>Aktivitas terbaru</h2>
+        <LipatHP kelas="panel p-recent" judul="Aktivitas terbaru">
           {data.recent.length === 0 ? <p className="muted" style={{ margin: 0 }}>Belum ada aktivitas.</p> : (
             <Potong tag="ul" kelas="feed" batas={6} satuan="aktivitas" items={data.recent.map((r, i) => (
                 <li key={`${r.id}-${i}`}>
@@ -169,7 +164,7 @@ export default function OwnerDashboard({ initial, initialError, preview, sisip }
                 </li>
               ))} />
           )}
-        </section>
+        </LipatHP>
       </div>
     </main>
   );

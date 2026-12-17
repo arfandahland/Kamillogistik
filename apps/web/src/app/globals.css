@@ -3501,3 +3501,7 @@ details.lainnya > summary::-webkit-details-marker { display: none; }
 body .rbform .rbaksi.wznav{bottom:calc(98px + env(safe-area-inset-bottom,0px));gap:10px;justify-content:stretch}
 body .rbform .rbaksi.wznav .btn,body .rbform .rbaksi.wznav button{flex:1 1 0;max-width:none;min-width:0}
 @media(min-width:900px){body .rbform .rbaksi.wznav{bottom:12px;justify-content:flex-end}body .rbform .rbaksi.wznav .btn,body .rbform .rbaksi.wznav button{flex:0 1 auto;min-width:200px;max-width:320px}}
+
+/* ===== Dashboard Pemilik dan Akun: kartu terlipat di HP ===== */
+.lipathp.panel>summary h2{display:flex;align-items:center;gap:8px;font-size:18px;margin:0}
+.lipathp.panel .sub{margin-top:0}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PERAN_KETERANGAN, ROLE_LABEL } from "@kamil/core";
 import Icon from "@/components/Icon";
 import { staffRpc } from "@/lib/supabase/server";
+import LipatHP from "@/components/LipatHP";
 import AbsenKartu from "@/components/AbsenKartu";
 import SubmitButton from "@/components/SubmitButton";
 import TombolPanduan from "@/components/TombolPanduan";
@@ -44,8 +45,7 @@ export default async function Akun({ searchParams }: { searchParams: Promise<{ e
           </section>
 
           <div className="akungrid">
-            <section className="card" aria-labelledby="h-data">
-              <h2 className="cardh" id="h-data">Data akun</h2>
+            <LipatHP judul="Data akun">
               <dl className="infogrid panjang">
                 <div><dt>Email</dt><dd>{me.email ?? "-"}{me.email && <small>Ganti email lewat Admin pusat.</small>}</dd></div>
                 <div><dt>WhatsApp</dt><dd>{me.phone ? hpTampil(me.phone) : "Belum diisi"}</dd></div>
@@ -54,7 +54,7 @@ export default async function Akun({ searchParams }: { searchParams: Promise<{ e
                 <div><dt>Bergabung</dt><dd>{tgl(me.createdAt)}</dd></div>
                 <div><dt>Masuk terakhir</dt><dd>{tglJam(me.lastSignIn)}</dd></div>
               </dl>
-            </section>
+            </LipatHP>
 
             <form action={ubahProfil} className="card akunform" aria-labelledby="h-ubah">
               <h2 className="cardh" id="h-ubah">Ubah profil</h2>
@@ -68,11 +68,10 @@ export default async function Akun({ searchParams }: { searchParams: Promise<{ e
           </div>
 
           {(() => { const pp = grupPusat(me.role); const item = pp.grup.flatMap((g) => g.items).filter((i) => i.href !== "/app/akun"); return item.length ? (
-            <section className="card" aria-labelledby="h-tugas">
-              <h2 className="cardh" id="h-tugas">Panduan singkat peran Anda</h2>
+            <LipatHP judul="Panduan singkat peran Anda">
               <p className="muted small" style={{ marginTop: -4 }}>{pp.sapa}</p>
               <ul className="rows">{item.map((i) => <li key={i.href}><Link href={i.href}><b>{i.t}</b><small>{i.d}</small></Link></li>)}</ul>
-            </section>) : null; })()}
+            </LipatHP>) : null; })()}
 
           {absen && <AbsenKartu />}
 
