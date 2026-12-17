@@ -32,8 +32,8 @@ export default function DriverTugas({ d, pesanan, manifest = [], galat, ok, tab 
         { ikon: "truck", n: d.antar.length, label: "Antar ke penerima" },
         { ikon: "swap", n: d.menunggu, label: "Menunggu diterima", href: "/app/serah", warm: d.menunggu > 0, sub: d.menunggu > 0 ? "Ketuk untuk terima" : undefined },
       ]} />
-      <nav className="chips kapsul" aria-label="Jenis tugas">
-        {[{ k: "jemput", t: "Jemput barang", n: d.jemput.length + pesanan.length }, { k: "gudang", t: "Sudah dijemput", n: d.keGudang.length }, { k: "antar", t: "Antar ke penerima", n: d.antar.length }].map((x) => (
+      <nav className="chips kapsul tiga" aria-label="Jenis tugas">
+        {[{ k: "jemput", t: "Jemput", n: d.jemput.length + pesanan.length }, { k: "gudang", t: "Dijemput", n: d.keGudang.length }, { k: "antar", t: "Antar", n: d.antar.length }].map((x) => (
           <Link key={x.k} href={`/app?t=${x.k}`} className={`chip ${tab === x.k ? "on" : ""}`} aria-current={tab === x.k ? "page" : undefined}>{x.t} <span className="pill">{x.n}</span></Link>
         ))}
       </nav>
@@ -49,8 +49,9 @@ export default function DriverTugas({ d, pesanan, manifest = [], galat, ok, tab 
         </section>)}
       {tab === "jemput" && <div className="card hubcard stack" style={{ gap: 8 }}>
         <h2 style={{ margin: 0 }}>Jemput barang</h2>
-        <p className="muted small" style={{ margin: 0 }}>Muncul otomatis begitu Kasir menerbitkan resi dengan cara masuk dijemput. Ketuk Ambil tugas agar driver lain tidak menjemput barang yang sama.</p>
+        <p className="muted small" style={{ margin: 0 }}>Tugas muncul otomatis dari resi Kasir. Ketuk Ambil tugas agar tidak dobel.</p>
         {d.jemput.length === 0 && pesanan.length === 0 && <p className="muted" style={{ margin: 0 }}>Belum ada barang yang perlu dijemput.</p>}
+        <Link className="btn green block" href="/app/catat">Catat barang ke Kasir</Link>
         {[...jemputSaya, ...jemputBebas].map((j) => { const w = waNumber(j.hpPengirim ?? ""); return (
           <article key={j.id} className="card stack" style={{ gap: 6 }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}><b>{j.resiNo}</b><span className="muted">{tgl(j.jadwal)}{j.waktu ? ` · ${WAKTU[j.waktu] ?? ""}` : ""}</span></div>

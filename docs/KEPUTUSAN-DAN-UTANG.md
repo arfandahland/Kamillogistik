@@ -265,3 +265,20 @@ Arahan pemilik: rapikan menu Kasir tanpa mengubah kolom, validasi, atau logika y
 Untuk resi dengan banyak koli: setengah dari label 76×100 mm. Di halaman cetak pilih "Banyak koli 76×50" (ukuran kertas otomatis 76 × 50 mm; ukuran 76 × 100 juga tersedia). Isi: logo Kamil, "Best Price · Best Service", rute (JKT ➜ MKS), nomor manifest, "KOLI n / total" besar, QR dan barcode. Tanpa nama, HP, atau alamat. Tidak ada perubahan database.
 - Revisi (17 Des 2026): label "Banyak koli" memakai kertas 76×100 berisi 2 label 76×50 dalam kotak dipisah garis (satu kertas = 2 koli; pilih ukuran 76×50 untuk 1 label per kertas). Urutan isi: kode resi (besar) + barcode + QR + KOLI n/total, lalu kode manifest di bawahnya, lalu ringkasan (pengirim ➜ penerima bertanda bintang, moda, berat, isi, cara masuk, tanggal). Catatan: foto resolusi sangat besar kadang gagal dibaca pemindai foto (zxing); foto biasa/kamera langsung tidak bermasalah.
 - Penanda pelanggan di label (17 Des 2026): tiap label memuat strip hitam RETAIL / KORPORAT · nama PT / MITRA · nama (dari tipe pelanggan di form Kasir + kolom perusahaan). Kertas 76×100 kini punya tata letak sendiri untuk label lengkap, induk, marking, dan resi induk (kelas `.s76`).
+
+## Sumber pelanggan: Dari Owner (arahan pemilik, 17 Des 2026)
+- Kebanyakan pelanggan datang dari Owner. Di form Resi Baru, Kasir WAJIB memilih satu: **Dari Owner**, **Marketing** (lalu pilih nama), atau **Datang langsung** (kolom `shipments.sumber_pelanggan`, migrasi 169; RPC `resi_set_sumber`).
+- Penjualan sumber Owner TIDAK masuk peringkat, target, atau komisi marketing (`marketing_user_id` dikosongkan) dan tidak dihitung "tanpa marketing".
+- Dashboard Pemilik (dan Super Admin) punya kartu "Penjualan dari Owner" (`owner_penjualan_owner`): omzet bulan berjalan dari faktur tidak batal, jumlah resi, porsi terhadap seluruh omzet, perbandingan dengan periode sebelumnya, dan daftar resi. Resi batal tidak dihitung. Pemilik tetap hanya memantau.
+- Pelanggan tetap membawa marketing-nya: memilih pelanggan langganan otomatis memilih Marketing + namanya.
+- Utang: belum ada tombol mengubah sumber pada resi yang sudah dibuat (RPC sudah ada; tinggal tombol di halaman resi Kasir). Resi lama yang punya marketing otomatis bertanda Marketing; resi lama tanpa marketing bersumber kosong.
+
+## Beranda Driver (17 Des 2026)
+- Tiga tab (Jemput, Dijemput, Antar) dibuat sama lebar dalam satu baris di HP; teks penjelasan diringkas; tombol "Catat barang ke Kasir" ada di tab Jemput.
+
+## Resi bertahap, Tunai, dan ubah cepat (Des 2026)
+- **Resi Baru 3 langkah** (`LangkahResi.tsx`): langkah 1 rute dan pengirim, langkah 2 penerima dan barang, langkah 3 pembayaran lalu tombol Buat resi. "Lanjut" memeriksa isian langkah itu; "Lihat semua" menampilkan lima bagian sekaligus. Peramban otomatis (`navigator.webdriver`) langsung memakai "semua" supaya uji e2e lama yang mengisi semua bidang tetap jalan; uji WZ1 sampai WZ6 memilih mode bertahap lewat `localStorage["kamil:wz"]="langkah"`.
+- **Cara bayar Tunai** dipilih di form resi (Transfer, COD, Tunai). Migrasi 170 mengizinkan TUNAI di semua fungsi yang memeriksa cara bayar.
+- **Ubah cepat (Kasir, halaman resi)**: `UbahCepat.tsx` memanggil `resi_set_sumber` dan `resi_set_bayar` (migrasi 169/170); info sumber dibaca lewat `resi_sumber_info`. COD hanya untuk tujuan Sulawesi Selatan, tidak bisa diubah setelah Terkirim/Batal, dan tidak bisa meninggalkan COD bila sudah ada setoran COD aktif. Semua perubahan tercatat di audit.
+- **Halaman resi di HP**: kartu Data awal dan Riwayat terlipat (`LipatHP.tsx`), terbuka di komputer.
+- Migrasi 169 dan 170 belum dipasang ke produksi sampai ada izin deploy.

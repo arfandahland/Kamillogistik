@@ -31,6 +31,25 @@ export type OwnerInsight = {
 };
 const PERAN: Record<string, string> = { ...ROLE_LABEL, MITRA_POS: "Kasir", DRIVER: "Driver", DEPO: "PIC Depo" };
 
+export type PenjualanOwner = { dari: string; sampai: string; resi: number; omzet: number; omzetSebelumnya: number; omzetSemua: number; harian: { d: string; n: number; omzet: number }[]; items: { id: string; resiNo: string; at: string; pelanggan: string; tujuan: string; status: AnyStatus; total: number | null; invoiceStatus: string | null }[] };
+
+/** Kartu Pemilik: penjualan dari pelanggan yang Kasir tandai "Dari Owner" (bulan berjalan), langsung dari resi yang Kasir buat. */
+export function PenjualanOwnerKartu({ d }: { d: PenjualanOwner }) {
+  const porsi = d.omzetSemua > 0 ? Math.round((d.omzet / d.omzetSemua) * 100) : 0;
+  const naik = d.omzetSebelumnya > 0 ? Math.round(((d.omzet - d.omzetSebelumnya) / d.omzetSebelumnya) * 100) : null;
+  const bulan = new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric", timeZone: "Asia/Makassar" }).format(new Date(d.dari));
+  return (
+    <Kartu ikon="users" judul={`Penjualan dari Owner (${bulan})`} span flag={d.resi > 0}>
+      {d.resi === 0 ? <Kosong t="Belum ada resi yang ditandai Dari Owner bulan ini. Kasir memilih sumber pelanggan saat membuat resi." /> : (<>
+        <p style={{ margin: 0 }}><b className="big">{rupiah(d.omzet)}</b><small className="muted"> dari {d.resi} resi · {porsi}% dari seluruh omzet</small></p>
+        {naik != null && <p className="hint" style={{ margin: 0 }}><span className={naik >= 0 ? "up" : "down"}>{naik >= 0 ? "▲" : "▼"} {Math.abs(naik)}%</span> dibanding periode sebelumnya ({rupiah(d.omzetSebelumnya)})</p>}
+        {d.harian.length > 1 && <div className="sparkbox"><Spark values={d.harian.map((h) => h.omzet)} color="var(--teal)" /></div>}
+        <Potong tag="ul" kelas="rows" batas={5} items={d.items.map((r) => <li key={r.id}><Link href={`/app/resi/${r.id}`}><b>{r.resiNo}</b><small>{r.pelanggan} · {r.tujuan} · {STATUS_LABEL[r.status] ?? r.status}</small></Link><span>{r.total != null ? rupiah(r.total) : "belum ada tagihan"}</span></li>)} satuan="resi" />
+      </>)}
+    </Kartu>
+  );
+}
+
 export function OwnerInsights({ d }: { d: OwnerInsight }) {
   const p = d.peringatan, pr = d.proyeksi;
   const butir = [

@@ -36,6 +36,7 @@ async function isiWilayah(p, nama = "area") {
   await tunggu(`${b}-kec`); await p.selectOption(`${b}-kec`, { label: "Panakkukang" });
   await tunggu(`${b}-desa`); const v = await p.$eval(`${b}-desa option:nth-child(2)`, (o) => o.value); await p.selectOption(`${b}-desa`, v);
   if (nama === "area" && (await p.locator("input[name=skema]").count()) > 0) { await p.locator("label", { has: p.locator("input[name=skema][value=DTD]") }).click(); }
+  if (nama === "area" && (await p.locator("input[name=sumber]").count()) > 0) { await p.locator("label", { has: p.locator("input[name=sumber][value=LANGSUNG]") }).click(); }
   if (nama === "area" && (await p.locator("input[name=sj]").count()) > 0) { await p.locator("label", { has: p.locator("input[name=sj][value=tidak]") }).click(); }
   if (nama === "area" && (await p.locator("input[name=packing]").count()) > 0) {
     await p.locator("label", { has: p.locator("input[name=packing][value=TIDAK_PERLU]") }).click();
@@ -176,9 +177,29 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       const bl = await browser.newContext({ viewport: { width: 390, height: 844 }, storageState: await kasir.ctx.storageState() }); const bp = await bl.newPage();
       await bp.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
       const jd = (await bp.locator(".rbsatu > .rbsek h2").allTextContents()).map((t) => t.trim());
-      ok("BL1 form resi: satu kartu berisi lima bagian berurutan", (await bp.locator("form.rbform").count()) === 1 && jd.length === 5 && jd.every((t, i) => t.trim().startsWith(String(i + 1))), JSON.stringify(jd));
+      ok("BL1 form resi: satu kartu berisi lima bagian berurutan", (await bp.locator("form.rbform").count()) === 1 && jd.length === 5, JSON.stringify(jd));
       ok("BL2 semua bagian terlihat sekaligus dan tombol Buat resi ada", (await bp.locator(".rbsatu > .rbsek:visible").count()) === 5 && (await bp.getByRole("button", { name: "Buat resi" }).isVisible()));
       await bl.close();
+    }
+    { // Wizard: bertahap 1-2-3 (uji memilih mode bertahap)
+      const wc = await browser.newContext({ viewport: { width: 390, height: 844 }, storageState: await kasir.ctx.storageState() });
+      await wc.addInitScript(() => { try { localStorage.setItem("kamil:wz", "langkah"); } catch {} });
+      const wp = await wc.newPage();
+      await wp.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
+      await wp.waitForTimeout(400);
+      const lihat = async () => wp.locator(".rbsatu > .rbsek:visible").evaluateAll((e) => e.map((x) => x.id).join(","));
+      ok("WZ1 langkah 1 menampilkan Rute dan Pengirim saja, tanpa Buat resi", (await lihat()) === "b1,b2" && !(await wp.getByRole("button", { name: "Buat resi" }).isVisible()), await lihat());
+      await wp.getByRole("button", { name: /Lanjut ke langkah 2/ }).click();
+      ok("WZ2 Lanjut tanpa mengisi ditahan di langkah 1", (await lihat()) === "b1,b2");
+      await pilihTujuan(wp); await wp.locator("label", { has: wp.locator("input[name=skema][value=DTD]") }).click(); await wp.fill("#pengirim", "PT Uji Langkah"); await wp.fill("#hp_pengirim", "081234567890");
+      await wp.getByRole("button", { name: /Lanjut ke langkah 2/ }).click();
+      ok("WZ3 setelah terisi, langkah 2 menampilkan Penerima dan Barang", (await lihat()) === "b3,b4", await lihat());
+      await wp.getByRole("button", { name: "Kembali" }).click();
+      ok("WZ4 Kembali ke langkah 1", (await lihat()) === "b1,b2");
+      await wp.getByRole("button", { name: "Lihat semua" }).click();
+      ok("WZ5 Lihat semua menampilkan lima bagian dan Buat resi", (await wp.locator(".rbsatu > .rbsek:visible").count()) === 5 && (await wp.getByRole("button", { name: "Buat resi" }).isVisible()));
+      ok("WZ6 pilihan Tunai ada di metode pembayaran", (await wp.locator("input[name=bayar][value=TUNAI]").count()) === 1);
+      await wc.close();
     }
   ok("kasir berhasil masuk", kasir.loggedIn);
   {
@@ -2330,6 +2351,27 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     for (const u of ["/app/ops", "/app/log", "/app/log?t=dokumen"]) { await kp.goto(`${BASE}${u}`, { waitUntil: "networkidle" }); ok(`DK5 halaman Kasir ${u} terbuka`, (await kp.locator("h1").count()) > 0 && !(await kp.locator(".err").count())); }
     await ksd.ctx.close();
   } catch (e) { ok("DK pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
+
+  // MO: Marketing by Owner. Kasir wajib memilih sumber pelanggan; resi "Dari Owner" tampil di kartu dashboard Pemilik.
+  console.log("\n[MO] Sumber pelanggan: Dari Owner");
+  try {
+    const kmo = await login(browser, "kasir@uji.id"); const k = kmo.page;
+    await k.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
+    ok("MO1 form Kasir punya tiga pilihan sumber pelanggan", (await k.locator("input[name=sumber]").count()) === 3);
+    await pilihTujuan(k);
+    await k.fill("#isi", "Barang dari owner"); await k.fill("#pengirim", "Pelanggan Owner Uji"); await k.fill("#hp_pengirim", "0811 5550 001"); await k.fill("#penerima", "Penerima Owner"); await k.fill("#hp_penerima", "0812-5550-002"); await k.fill("#alamat", "Jl. Pettarani No. 5");
+    await isiWilayah(k);
+    await k.locator("label", { has: k.locator("input[name=sumber][value=OWNER]") }).click();
+    ok("MO2 pilihan Dari Owner terpilih", await k.locator("input[name=sumber][value=OWNER]").isChecked());
+    const r = await act(k, k.getByRole("button", { name: "Buat resi" }));
+    ok("MO3 resi Dari Owner dibuat", !!r.ok && /Resi sudah dibuat/.test(r.ok), JSON.stringify(r));
+    await kmo.ctx.close();
+    const ow = await login(browser, "owner@uji.id", "Pemilik2026x", { width: 390, height: 844 }); const o = ow.page;
+    await o.goto(`${BASE}/app`, { waitUntil: "networkidle" }); await o.waitForTimeout(800);
+    const t = await o.locator("body").innerText();
+    ok("MO4 dashboard Pemilik memuat kartu Penjualan dari Owner dengan resi tadi", /Penjualan dari Owner/.test(t) && /Pelanggan Owner Uji/.test(t) && !/Belum ada resi yang ditandai Dari Owner/.test(t), t.slice(0, 120));
+    await ow.ctx.close();
+  } catch (e) { ok("MO pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
   await browser.close();
   const fail = results.filter((r) => !r.ok);

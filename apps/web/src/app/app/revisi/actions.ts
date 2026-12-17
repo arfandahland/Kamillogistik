@@ -31,3 +31,20 @@ export async function batalkanResi(fd: FormData) {
   if (r.error) back(id, "e", r.error);
   back(id, "ok", "Resi dibatalkan. Untuk perubahan rute, jumlah, atau berat, buat resi baru.");
 }
+
+/** Kasir mengubah sumber pelanggan resi yang sudah dibuat (Owner, Marketing, atau Langsung). */
+export async function ubahSumber(fd: FormData) {
+  const id = str(fd, "id"), sumber = str(fd, "sumber"), mk = str(fd, "marketing");
+  const r = await staffRpc("resi_set_sumber", { p_id: id, p_sumber: sumber, p_marketing: sumber === "MARKETING" ? mk || null : null });
+  revalidatePath(`/app/resi/${id}`); revalidatePath("/app");
+  if (r.error) back(id, "e", r.error);
+  back(id, "ok", "Sumber pelanggan diperbarui.");
+}
+/** Kasir mengubah cara bayar resi (Transfer, COD, atau Tunai). */
+export async function ubahBayar(fd: FormData) {
+  const id = str(fd, "id");
+  const r = await staffRpc("resi_set_bayar", { p_id: id, p_cara: str(fd, "bayar") });
+  revalidatePath(`/app/resi/${id}`); revalidatePath("/app");
+  if (r.error) back(id, "e", r.error);
+  back(id, "ok", "Cara bayar diperbarui.");
+}

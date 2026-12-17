@@ -14,7 +14,8 @@ import JenisKiriman from "@/components/JenisKiriman";
 import MetodeBayar from "@/components/MetodeBayar";
 import RincianBarang from "@/components/RincianBarang";
 import SuratJalanField from "@/components/SuratJalanField";
-import MarketingField from "@/components/MarketingField";
+import SumberPelanggan from "@/components/SumberPelanggan";
+import LangkahResi from "@/components/LangkahResi";
 import { randomUUID } from "node:crypto";
 import { buatResi } from "../actions";
 import BackLink from "@/components/BackLink";
@@ -57,7 +58,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
     <main className="wrap section stack rbpage">
       <BackLink />
       <header className="pghead">
-        <div><h1>Buat resi baru</h1><p className="muted">Catat resi setelah barangnya ada, di depo atau di gudang. Isi lima bagian dari atas ke bawah; tombol Buat resi ada di paling bawah.</p></div>
+        <div><h1>Buat resi baru</h1><p className="muted">Catat resi setelah barangnya ada, di depo atau di gudang. Ikuti tiga langkah; tombol Buat resi muncul di langkah 3.</p></div>
       </header>
       {dep && <div className="banner"><b>Dari catatan depo {dep.code}</b><p style={{ margin: "4px 0 0" }}>{dep.barang} · {dep.qty} koli{dep.beratKg != null ? ` · ± ${dep.beratKg} kg` : ""}. Pengirim: {dep.pengirim}{dep.hpPengirim ? ` (${dep.hpPengirim})` : ""}. Penerima: {dep.penerima ?? "belum diisi"}{dep.hpPenerima ? ` (${dep.hpPenerima})` : ""}{dep.tujuan ? `, tujuan ${dep.tujuan}` : ""}{dep.kontainer ? `, kontainer ${dep.kontainer}` : ""}{dep.kodePt ? `, PT ${dep.kodePt}` : ""}{dep.volumeM3 != null ? `, volume ${dep.volumeM3} m³` : ""}{dep.beratKontainer != null ? `, berat kontainer ${dep.beratKontainer} kg` : ""}{dep.berbahaya ? ", BARANG BERBAHAYA" : ""}.{dep.catatan ? ` Catatan: ${dep.catatan}` : ""} Setelah resi dibuat, catatan ini otomatis terhubung.</p></div>}
       {ringkas.length > 0 && (
@@ -81,9 +82,9 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
           {dep && <input type="hidden" name="depo" value={dep.id} />}
           {dr && <input type="hidden" name="drv" value={dr.id} />}
           {/* Dua kolom seimbang di komputer: kiri Rute + Penerima, kanan Pengirim + Barang + Pembayaran. Di HP urutan tetap 1 sampai 5 (CSS order). */}
-          <div className="card rbsatu">
+          <LangkahResi aksi={<SubmitButton steps={["Memeriksa data…", "Membuat nomor resi…", "Menyiapkan barang…", "Menyimpan resi…"]}>Buat resi</SubmitButton>}>
             <section className="rbsek rbblok" id="b1">
-              <h2 className="tbjudul"><span className="tbno">1</span> Rute dan cara masuk</h2>
+              <h2 className="tbjudul">Rute dan cara masuk</h2>
               <div className="rbrow r32">
                 <div className="rbf">
                   <label className="f" htmlFor="tujuan">Gudang tujuan</label>
@@ -101,13 +102,13 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
               <SkemaMuatanField kodePt={dep?.kodePt ?? ""} berbahaya={dep?.berbahaya ?? false} />
             </section>
             <section className="rbsek rbblok" id="b2">
-              <h2 className="tbjudul"><span className="tbno">2</span> Pengirim</h2>
+              <h2 className="tbjudul">Pengirim</h2>
               <PelangganField perusahaan={perusahaan} />
               <PengirimLangganan nama={dr?.pengirim ?? ""} hp={dr?.hp ?? ""} />
               <p className="hint">Wajib diisi dan benar. Dipakai untuk kabar pengiriman dan tagihan lewat WhatsApp.</p>
             </section>
             <section className="rbsek rbblok" id="b3">
-              <h2 className="tbjudul"><span className="tbno">3</span> Penerima dan alamat</h2>
+              <h2 className="tbjudul">Penerima dan alamat</h2>
               <div className="rbrow r23">
                 <div className="rbf">
                   <label className="f" htmlFor="penerima">Nama penerima</label>
@@ -126,7 +127,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
               <WilayahField />
             </section>
             <section className="rbsek rbblok" id="b4">
-              <h2 className="tbjudul"><span className="tbno">4</span> Barang</h2>
+              <h2 className="tbjudul">Barang</h2>
               <JenisKiriman umum={<>
               <div className="rbf">
                 <label className="f" htmlFor="isi">Isi barang</label>
@@ -195,7 +196,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
               <p className="hint">Berat dan ukuran bukan tugas Kasir: untuk barang umum, petugas gudang mencatatnya dengan memindai barcode tiap barang. Harga diisi Kasir saat membuat invoice. Data ini ikut terbaca semua petugas yang memproses resi.</p>
             </section>
             <section className="rbsek rbblok" id="b5">
-              <h2 className="tbjudul"><span className="tbno">5</span> Jadwal dan pembayaran</h2>
+              <h2 className="tbjudul">Jadwal dan pembayaran</h2>
               <div className="rbrow">
                 <div className="rbf">
                   <label className="f" htmlFor="tgl_resi">Tanggal resi (kosongkan = hari ini)</label>
@@ -206,18 +207,14 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
               <TagihanResiField />
               <MetodeBayar />
               <SuratJalanField />
-              <MarketingField daftar={mktR.data ?? []} />
+              <SumberPelanggan daftar={mktR.data ?? []} />
               <div className="rbf">
                 <label className="f" htmlFor="refpel">Nomor referensi pelanggan, misalnya PO (boleh kosong)</label>
                 <input id="refpel" name="refpel" maxLength={60} autoComplete="off" />
               </div>
               <p className="hint">Semua isian di atas ikut terbaca petugas gudang, kurir, dan Finance pada resi ini.</p>
             </section>
-          </div>
-
-          <div className="tbaksi rbaksi">
-            <SubmitButton steps={["Memeriksa data…", "Membuat nomor resi…", "Menyiapkan barang…", "Menyimpan resi…"]}>Buat resi</SubmitButton>
-          </div>
+          </LangkahResi>
         </form>
       )}
       {kasir && (

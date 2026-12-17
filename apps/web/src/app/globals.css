@@ -3453,3 +3453,51 @@ details.lainnya > summary::-webkit-details-marker { display: none; }
 .s76 .lmaster .lmtag { font-size: 2.2mm !important; } .s76 .lmaster .lmcek { font-size: 2.1mm !important; gap: .5mm 2mm; padding-top: 1mm; } .s76 .lmaster .llacak { font-size: 1.7mm !important; }
 
 .s76 .lmid dd.ltagih small { font-size: 1.8mm !important; } .s76 .lmid dd.ltagih b { font-size: 2.5mm; } .s76 .lmid dt { margin-top: .1mm !important; } .s76 .lmid dl { gap: 0 !important; } .s76 .lalamat { -webkit-line-clamp: 1 !important; }
+
+/* Beranda Driver: tiga tab sama lebar dalam satu baris di HP (label di atas, angka di bawah) */
+.chips.kapsul.tiga { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.chips.kapsul.tiga .chip { flex-direction: column; justify-content: center; gap: 2px; min-height: 58px; padding: 8px 4px; text-align: center; }
+
+/* LANGKAH RESI: pembuatan resi bertahap 1-2-3 */
+.wzsteps{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.wzsteps ol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;margin:0;padding:0;flex:1 1 360px}
+.wzsteps li button{width:100%;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;text-align:left;min-height:44px}
+.wzsteps li.on button{border-color:var(--teal);background:var(--teal-soft);font-weight:700}
+.wzsteps li.done button{opacity:.85}
+.wzno{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--ink);font-size:12px;font-family:var(--mono,monospace)}
+.wzsteps li.on .wzno{background:var(--teal);color:#fff}
+.wzt{line-height:1.2}
+.wzsemua{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:12.5px;cursor:pointer;opacity:.8;padding:8px}
+.rbsatu[data-step="1"]>.rbsek:not(#b1):not(#b2),
+.rbsatu[data-step="2"]>.rbsek:not(#b3):not(#b4),
+.rbsatu[data-step="3"]>.rbsek:not(#b5){display:none!important}
+@media(min-width:900px){
+ .rbsatu[data-step="1"],.rbsatu[data-step="2"]{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+}
+.wznav{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+@media(max-width:600px){.wzt{font-size:11.5px}.wzsteps li button{flex-direction:column;align-items:flex-start;gap:4px}.wznav>*{flex:1 1 0}}
+
+/* UBAH CEPAT di halaman resi */
+.ubahcepat .ucgrid{display:grid;gap:10px;grid-template-columns:1fr}
+.ubahcepat .ucitem{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.ubahcepat .ucitem summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;cursor:pointer;list-style:none;min-height:44px}
+.ubahcepat .ucv{display:flex;flex-direction:column;gap:2px;min-width:0}.ubahcepat .ucv b{overflow-wrap:anywhere}
+.ubahcepat .ucitem summary::-webkit-details-marker{display:none}
+
+/* Resi di HP: kartu lebih rapat agar tidak terlalu panjang */
+@media(max-width:767px){
+  .dcols .card{padding:14px}
+  .dcols .dkol{gap:10px}
+}
+
+/* LipatHP: kartu terlipat di HP */
+.lipathp>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;min-height:44px}
+.lipathp>summary::-webkit-details-marker{display:none}
+.lipathp>summary h2{margin:0}
+.lipathp>summary::after{content:"+";font-weight:700;color:var(--teal);font-size:20px;line-height:1}
+.lipathp[open]>summary::after{content:"–"}
+.lipathp[open]>summary{margin-bottom:8px}
+@media(min-width:768px){.lipathp>summary{pointer-events:none}.lipathp>summary::after{display:none}}
+body .rbform .rbaksi.wznav{bottom:calc(98px + env(safe-area-inset-bottom,0px));gap:10px;justify-content:stretch}
+body .rbform .rbaksi.wznav .btn,body .rbform .rbaksi.wznav button{flex:1 1 0;max-width:none;min-width:0}
+@media(min-width:900px){body .rbform .rbaksi.wznav{bottom:12px;justify-content:flex-end}body .rbform .rbaksi.wznav .btn,body .rbform .rbaksi.wznav button{flex:0 1 auto;min-width:200px;max-width:320px}}

@@ -21,6 +21,9 @@ export async function keluar() {
 }
 
 export async function buatResi(fd: FormData) {
+  const sumber = String(fd.get("sumber") ?? ""), mkt = String(fd.get("marketing") ?? "");
+  if (!["OWNER", "MARKETING", "LANGSUNG"].includes(sumber)) redirect(`/app/baru?e=${encodeURIComponent("Pilih sumber pelanggan: Dari Owner, Marketing, atau Datang langsung.")}`);
+  if (sumber === "MARKETING" && !/^[0-9a-f-]{36}$/i.test(mkt)) redirect(`/app/baru?e=${encodeURIComponent("Pilih nama marketing yang menangani pelanggan.")}`);
   const hpS = normalizePhone(String(fd.get("hp_pengirim") ?? "")), hpP = normalizePhone(String(fd.get("hp_penerima") ?? ""));
   if (!hpS.ok) redirect(`/app/baru?e=${encodeURIComponent("Pengirim: " + hpS.error)}`);
   if (!hpP.ok) redirect(`/app/baru?e=${encodeURIComponent("Penerima: " + hpP.error)}`);
@@ -86,9 +89,8 @@ export async function buatResi(fd: FormData) {
     const hari = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date());
     if (tgl !== hari) { const t = await staffRpc("resi_set_tanggal", { p_id: data.id, p_tanggal: tgl }); if (t.error) galatTgl = t.error; }
   }
-  // Marketing yang menangani pelanggan (opsional): dicatat pada resi.
-  const mkt = String(fd.get("marketing") ?? "");
-  if (/^[0-9a-f-]{36}$/i.test(mkt)) { const m = await staffRpc("resi_set_marketing", { p_id: data.id, p_marketing: mkt }); if (m.error) galatTgl = galatTgl || m.error; }
+  // Sumber pelanggan (wajib): Owner, Marketing (dengan nama), atau datang langsung.
+  { const m = await staffRpc("resi_set_sumber", { p_id: data.id, p_sumber: sumber, p_marketing: sumber === "MARKETING" ? mkt : null }); if (m.error) galatTgl = galatTgl || m.error; }
   // Catatan driver: tandai sudah diproses dan tautkan ke resi baru.
   const drv = String(fd.get("drv") ?? "");
   if (/^[0-9a-f-]{36}$/i.test(drv)) { await staffRpc("driver_intake_set", { p_id: drv, p_action: "RESI", p_shipment: data.id }); revalidatePath("/app/dari-driver"); }

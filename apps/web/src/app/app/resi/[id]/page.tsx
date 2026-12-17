@@ -17,6 +17,8 @@ import { perluTopeng, topengHp } from "@/lib/topeng";
 import { labelSkema, labelMuatan, labelKontainer, komponenHarga } from "@/lib/logistik";
 import Ringkas from "@/components/Ringkas";
 import RevisiPanel from "@/components/RevisiPanel";
+import UbahCepat from "@/components/UbahCepat";
+import LipatHP from "@/components/LipatHP";
 import TutupResiPanel from "@/components/TutupResiPanel";
 import TeruskanPanel from "@/components/TeruskanPanel";
 import { LABEL_PACKING } from "@/lib/ketentuan";
@@ -182,7 +184,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
             {bayar.tidakPerlu === "PKS" && <p className="muted small" style={{ margin: 0 }}>Mitra PKS: tidak ada gerbang bayar. Finance Pusat menagih lewat invoice dengan tempo 30 hari setelah Surat Jalan Kembali terkonfirmasi.</p>}
             {bayar.tidakPerlu === "COD" && <p className="muted small" style={{ margin: 0 }}>COD: uang dibayar ke kurir saat barang diantar, lalu disetor lewat Setoran COD.</p>}
             {bayar.gerbang && (
-              <div className="row" style={{ gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+              <div className="row" style={{ gap: 8, alignItems: "flex-start", flexDirection: "column" }}>
                 <span className={`pill ${bayar.sudahBayar ? "ok" : "bad"}`}>{bayar.sudahBayar ? "Sudah bayar" : "Belum bayar"}</span>
                 <span className="muted small">{bayar.sudahBayar ? "Pembayaran sudah dikonfirmasi." : "Belum lunas: tetap boleh diantar, tagih pembayarannya (Admin Keuangan cabang tujuan menandai Sudah Bayar bila sudah diterima)."}</span>
               </div>
@@ -279,6 +281,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
         <RevisiPanel s={s} role={isOrigin ? role : "VIEW"} />
         </div>
         <div className="dkol">
+        {role === "MITRA_POS" && isOrigin && <UbahCepat id={s.id} status={s.status} caraBayar={s.details?.extra?.caraBayar ?? null} tujuanSulsel={/^sulawesi selatan$/i.test(s.area?.province ?? "")} />}
         {role === "MITRA_POS" && isOrigin && !["DELIVERED", "CANCELLED"].includes(s.status) && (
           <details className="card ringkas-ket" open={!s.details?.extra?.ketentuanSetuju}>
             <summary><b>{s.details?.extra?.ketentuanSetuju ? "Ubah pilihan packing kayu dan asuransi" : "Pilihan packing kayu dan asuransi belum dicatat"}</b></summary>
@@ -301,8 +304,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
           </details>
         )}
         {s.details && (s.details.contents || s.details.estWeightKg != null || (s.details.extra && Object.keys(s.details.extra).length > 0) || s.details.declaredValue != null || s.details.packaging || s.details.fragile) && (
-          <div className="card">
-            <h2>Data awal dari Kasir</h2>
+          <LipatHP judul="Data awal dari Kasir">
             <dl className="kv" style={{ margin: 0 }}>
               {s.details.contents && (<><dt>Isi barang</dt><dd>{s.details.contents}{s.details.fragile ? " · rapuh" : ""}</dd></>)}
               {s.details.packaging && (<><dt>Kemasan</dt><dd>{s.details.packaging}</dd></>)}
@@ -321,7 +323,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
               {s.details.extra?.refPelanggan && (<><dt>Referensi pelanggan</dt><dd>{s.details.extra.refPelanggan}</dd></>)}
               {s.details.declaredValue != null && SEES_MONEY.includes(role) && (<><dt>Nilai barang</dt><dd>{rupiah(s.details.declaredValue)}</dd></>)}
             </dl>
-          </div>
+          </LipatHP>
         )}
 
         {s.details?.extra?.caraBayar === "COD" && ["DRIVER", "CONTAINER_DRIVER"].includes(role) && s.status !== "CANCELLED" && (
@@ -406,14 +408,13 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
           );
           const potong = s.events.length > 4, lama = potong ? s.events.slice(0, s.events.length - 3) : [], baru = potong ? s.events.slice(-3) : s.events;
           return (
-            <div className="card">
-              <h2>Riwayat</h2>
+            <LipatHP judul="Riwayat" catatan={`${s.events.length} langkah`}>
               {lama.length > 0 && (
                 <details className="potong"><summary><span className="p-buka">Lihat semua riwayat ({s.events.length})</span><span className="p-tutup">Sembunyikan yang lama</span></summary>
                   <ol className="tl pendek">{lama.map(li)}</ol></details>
               )}
               <ol className="tl pendek">{baru.map((e, i) => li(e, i + lama.length))}</ol>
-            </div>
+            </LipatHP>
           );
         })()}
         </div>

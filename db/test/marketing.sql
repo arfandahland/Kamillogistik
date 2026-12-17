@@ -44,4 +44,43 @@ DO $$ DECLARE r jsonb; BEGIN
   ASSERT (public.marketing_dashboard(current_setting('t.mb')::uuid)->>'resi')::int = 1, 'finance melihat dasbor marketing B';
 END $$;
 SELECT t.fails($$select public.marketing_set_target(current_setting('t.ma')::uuid, NULL, 1)$$, 'izin');
+-- 169: sumber pelanggan. Kasir menandai resi sebagai Owner / Marketing / Langsung; penjualan Owner tampil di kartu Pemilik.
+SELECT t.as_user(current_setting('t.kj2')::uuid);
+SELECT t.fails($$select public.resi_set_sumber(current_setting('t.r1')::uuid, 'LAIN', NULL)$$, 'Pilih sumber pelanggan');
+SELECT t.fails($$select public.resi_set_sumber(current_setting('t.r1')::uuid, 'MARKETING', NULL)$$, 'Pilih nama marketing');
+SELECT public.resi_set_sumber(current_setting('t.r1')::uuid, 'OWNER', current_setting('t.ma')::uuid);
+SELECT public.resi_set_sumber(current_setting('t.r2')::uuid, 'MARKETING', current_setting('t.mb')::uuid);
 RESET ROLE;
+DO $$ BEGIN
+  ASSERT (SELECT marketing_user_id FROM public.shipments WHERE id = current_setting('t.r1')::uuid) IS NULL, 'resi Owner tidak punya marketing';
+  ASSERT (SELECT sumber_pelanggan FROM public.shipments WHERE id = current_setting('t.r2')::uuid) = 'MARKETING', 'sumber marketing tersimpan';
+END $$;
+SELECT t.as_user(current_setting('t.kj2')::uuid);
+SELECT t.fails($$select public.owner_penjualan_owner()$$, 'izin');
+SELECT t.as_user(current_setting('t.ma')::uuid);
+SELECT t.fails($$select public.resi_set_sumber(current_setting('t.r1')::uuid, 'LANGSUNG', NULL)$$, 'izin');
+SELECT t.fails($$select public.owner_penjualan_owner()$$, 'izin');
+SELECT t.as_user('00000000-0000-0000-0000-000000000001');
+DO $$ DECLARE o jsonb; BEGIN
+  o := public.owner_penjualan_owner();
+  ASSERT (o->>'resi')::int = 1, 'kartu Owner menghitung 1 resi sumber Owner';
+  ASSERT jsonb_array_length(o->'items') = 1 AND o->'items'->0->>'id' = current_setting('t.r1'), 'daftar memuat resi Owner';
+  ASSERT NOT (public.marketing_resi_list(NULL, current_date - 30, current_date + 1, 300)::text LIKE '%' || current_setting('t.r1') || '%'), 'resi Owner tidak muncul di daftar tanpa marketing';
+END $$;
+SELECT t.as_user(current_setting('t.kj2')::uuid);
+DO $$ BEGIN
+  PERFORM public.resi_set_sumber(current_setting('t.r1')::uuid, 'LANGSUNG', NULL);
+END $$;
+SELECT t.as_user('00000000-0000-0000-0000-000000000001');
+DO $$ BEGIN ASSERT (public.owner_penjualan_owner()->>'resi')::int = 0, 'resi dipindah ke Langsung keluar dari kartu Owner'; END $$;
+-- 170: Kasir mengubah cara bayar resi (Transfer, COD, Tunai)
+SELECT t.as_user(current_setting('t.kj2')::uuid);
+SELECT t.fails($$select public.resi_set_bayar(current_setting('t.r2')::uuid, 'CEK')$$, 'Pilih cara bayar');
+SELECT public.resi_set_bayar(current_setting('t.r2')::uuid, 'TUNAI');
+SELECT public.resi_set_bayar(current_setting('t.r2')::uuid, 'COD');
+DO $$ BEGIN IF NOT (public.resi_sumber_info(current_setting('t.r2')::uuid) ? 'sumber') THEN RAISE EXCEPTION 'resi_sumber_info salah'; END IF; END $$;
+SELECT t.as_user(current_setting('t.ma')::uuid);
+SELECT t.fails($$select public.resi_set_bayar(current_setting('t.r2')::uuid, 'TRANSFER')$$, 'izin');
+RESET ROLE;
+DO $$ BEGIN ASSERT (SELECT extra->>'caraBayar' FROM public.shipments WHERE id = current_setting('t.r2')::uuid) = 'COD', 'cara bayar tersimpan COD'; END $$;
+
