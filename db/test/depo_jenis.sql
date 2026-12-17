@@ -42,3 +42,28 @@ DO $$ BEGIN
   ASSERT (SELECT moda_detail->>'kapalCurah' FROM public.manifests WHERE id = current_setting('t.mc')::uuid) = 'KM Sinar Laut', 'nama kapal tersimpan';
 END $$;
 DELETE FROM public.manifests WHERE code = 'MNF-CURAH-UJI';
+
+-- 165: PIC Kontainer wajib mengisi kode PT; PIC Curah tidak wajib.
+SELECT t.as_user(current_setting('t.dk')::uuid);
+SELECT t.fails($$select public.depo_intake_create('Budi','','','','Makassar','Kardus mesin',2,100,'MSKU1234567','',
+  'data:image/png;base64,AAAA','',false,1.2,NULL)$$, 'kode atau nama PT');
+SELECT (public.depo_intake_create('Budi','','','','Makassar','Kardus mesin',2,100,'MSKU1234567','',
+  'data:image/png;base64,AAAA','cbn',true,1.2,5000))->>'ok' AS kont_ok;
+SELECT t.as_user(current_setting('t.dc')::uuid);
+SELECT (public.depo_intake_create('Budi','','','','Makassar','Kardus mesin',2,100,'KM Curah','',
+  'data:image/png;base64,AAAA',NULL,false,NULL,NULL))->>'ok' AS curah_ok;
+RESET ROLE;
+
+-- 167: catatan depo per gelombang: total koli dan m3 dihitung server.
+SELECT t.as_user(current_setting('t.dk')::uuid);
+SELECT t.fails($$select public.depo_intake_create('Budi','','','','Makassar','Kardus mesin',1,NULL,'MSKU1234567','',
+  'data:image/png;base64,AAAA','cbn',false,NULL,NULL,'[{"nama":"A","qty":300,"p":0,"l":50,"t":40}]'::jsonb)$$, 'panjang, lebar, tinggi');
+SELECT (public.depo_intake_create('Budi','','','','Makassar','Kardus campur',1,NULL,'MSKU1234567','',
+  'data:image/png;base64,AAAA','cbn',false,NULL,NULL,
+  '[{"nama":"Kardus A","qty":300,"p":100,"l":50,"t":40},{"nama":"Kardus B","qty":400,"p":60,"l":40,"t":30}]'::jsonb))->>'ok' AS gel_ok;
+RESET ROLE;
+DO $$ BEGIN
+  ASSERT (SELECT qty FROM public.depo_intakes WHERE item_desc = 'Kardus campur') = 700, 'total koli gelombang 700';
+  ASSERT (SELECT volume_m3 FROM public.depo_intakes WHERE item_desc = 'Kardus campur') = 88.800, 'total m3 = 300*0.2 + 400*0.072';
+END $$;
+

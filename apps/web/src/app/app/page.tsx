@@ -22,11 +22,12 @@ function PerluTindak({ items }: { items: { n: number; t: string; href: string }[
 }
 const KendalaBadge = ({ n }: { n: number }) => <PerluTindak items={[{ n, t: "kendala pengiriman terbuka", href: "/app/kendala" }]} />;
 
-export default async function Beranda({ searchParams }: { searchParams: Promise<{ s?: string; q?: string; hal?: string; a?: string; e?: string; ok?: string; t?: string }> }) {
+export default async function Beranda({ searchParams }: { searchParams: Promise<{ s?: string; q?: string; hal?: string; a?: string; e?: string; ok?: string; t?: string; masuk?: string }> }) {
   const sp = await searchParams;
   const who = (await getMe()).data;
   if (who?.role === "HRD") redirect("/app/lamaran");
   if (who?.role === "KEPALA_OPS") redirect("/app/operasi");
+  if (who?.role === "MITRA_POS" && sp.masuk) redirect("/app/baru");
   if (who?.role === "KONTEN") redirect("/app/konten");
   if (who?.role === "MARKETING") redirect("/app/marketing");
   if (who?.role === "FINANCE") redirect("/app/keuangan");

@@ -1,6 +1,6 @@
 # Matriks peran × halaman
 
-Dibuat otomatis dari kode pada 2026-12-14 oleh `tools/matriks-peran.py`. Jangan diedit tangan; jalankan ulang skripnya setelah mengubah `requireRole`.
+Dibuat otomatis dari kode pada 2026-12-17 oleh `tools/matriks-peran.py`. Jangan diedit tangan; jalankan ulang skripnya setelah mengubah `requireRole`.
 
 Ini pagar di tingkat halaman. Izin sebenarnya dijaga lagi di database: tiap fungsi RPC memanggil `require_role(...)` dan tabel dilindungi RLS. Pemilik (OWNER) hanya memantau; pengelolaan ada di Super Admin.
 
@@ -17,9 +17,11 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/bayar-tujuan` | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/calon-mitra` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/cari` | ✔ | ✔ |  | ✔ |  |  | ✔ |  | ✔ | ✔ | ✔ |  |  |  |  | ✔ | ✔ | ✔ | memakai PERAN_CARI |
+| `/app/catat` |  |  |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |
 | `/app/catatan` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/cod` | ✔ | ✔ |  | ✔ |  |  |  |  |  | ✔ |  | ✔ |  |  |  |  |  |  |  |
 | `/app/dari-depo` | ✔ | ✔ |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |
+| `/app/dari-driver` | ✔ | ✔ |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |
 | `/app/depo/langsung` | ✔ | ✔ |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |
 | `/app/depo/masuk` | ✔ | ✔ |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |
 | `/app/depo/muat` | ✔ | ✔ |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |
@@ -49,6 +51,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/lamaran` | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/laporan-shift` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/laporan` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `/app/log` | ✔ | ✔ |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |
 | `/app/manifest/[id]/berita-acara` | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ | memakai PERAN_MANIFEST |
 | `/app/manifest/[id]/cetak` | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ | memakai PERAN_MANIFEST |
 | `/app/manifest/[id]` | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ | memakai PERAN_MANIFEST |
@@ -75,6 +78,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/mv/udara` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
 | `/app/mv/vendor` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
 | `/app/operasi` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |
+| `/app/ops` | ✔ | ✔ |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |
 | `/app` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/pegawai` | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/pengaturan` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |

@@ -37,8 +37,10 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
     ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/arus", label: "Arus", icon: "ship" }, { href: "/app/kendala", label: "Kendala", icon: "alert" }, { href: "/app/marketing/laporan", label: "Marketing", icon: "users", also: ["/app/marketing"] }]
     : me.role === "KEPALA_OPS"
     ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/manifest", label: "Manifest", icon: "ship" }]
+    : me.role === "MITRA_POS"
+    ? [{ href: "/app/baru", label: "Resi", icon: "plus" }, { href: "/app/dari-driver", label: "Driver", icon: "truck", also: ["/app/dari-depo"] }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/ops", label: "Ops", icon: "ship" }, { href: "/app/cari", label: "Cari", icon: "search" }, { href: "/app/log", label: "Log", icon: "clock" }]
     : me.role === "DRIVER"
-    ? [{ href: "/app", label: "Tugas", icon: "box", also: ["/app/tugas"] }, { href: "/app/serah", label: "Serah", icon: "swap", badge: pending }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }, { href: "/app/riwayat", label: "Riwayat", icon: "chart" }]
+    ? [{ href: "/app", label: "Tugas", icon: "box", also: ["/app/tugas"] }, { href: "/app/serah", label: "Serah", icon: "swap", badge: pending }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }, { href: "/app/catat", label: "Catat", icon: "plus" }, { href: "/app/riwayat", label: "Riwayat", icon: "chart" }]
     : me.role === "DEPO"
     ? [{ href: "/app", label: "Beranda", icon: "home", also: ["/app/depo/masuk", "/app/depo/langsung"] }, { href: "/app/depo/muat", label: "Muat", icon: "box" }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }, { href: "/app/manifest", label: "Manifest", icon: "layers" }]
     : me.role === "CS_SALES"
@@ -59,7 +61,7 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
       ];
   const klaim = lurus.flatMap((t) => [t.href, ...(t.also ?? [])]);
   // Menu bawah maksimal 7 tombol supaya muat di HP tanpa digeser. Bila lebih, tombol kerja dibatasi 6 dan sisanya dilipat jadi satu tombol "Pusat".
-  const grupTab = PERAN_PUSAT.includes(me.role) ? tabsGrup(me.role, klaim) : [];
+  const grupTab = PERAN_PUSAT.includes(me.role) && me.role !== "MITRA_POS" ? tabsGrup(me.role, klaim) : [];
   const terlalu = lurus.length + grupTab.length > 7 && grupTab.length > 0;
   const utama = terlalu ? lurus.slice(0, 6) : lurus;
   const dilipat = terlalu ? lurus.slice(6) : [];

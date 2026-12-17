@@ -37,7 +37,7 @@ type Detail = {
   handovers: { id: string; state: string; fromName: string; toName: string; toMe: boolean; at: string }[];
   legs?: { seq: number; from: string; to: string; mode: string; note: string | null; at: string }[];
   at?: string | null;
-  details?: { contents: string | null; declaredValue: number | null; estWeightKg: number | null; packaging: string | null; fragile: boolean; extra?: { skema?: string; muatan?: string; kontainer?: string; suratJalanKembali?: boolean; rincian?: { nama: string; qty: number }[]; jadwalJemput?: string; waktuJemput?: string; asuransi?: boolean; packingKayu?: string; ketentuanVer?: number; ketentuanSetuju?: boolean; caraBayar?: string; refPelanggan?: string; biayaLain?: { ket: string; jumlah: number }[] } } | null;
+  details?: { contents: string | null; declaredValue: number | null; estWeightKg: number | null; packaging: string | null; fragile: boolean; extra?: { kodePt?: string; berbahaya?: boolean; skema?: string; muatan?: string; kontainer?: string; suratJalanKembali?: boolean; rincian?: { nama: string; qty: number }[]; jadwalJemput?: string; waktuJemput?: string; asuransi?: boolean; packingKayu?: string; ketentuanVer?: number; ketentuanSetuju?: boolean; caraBayar?: string; refPelanggan?: string; biayaLain?: { ket: string; jumlah: number }[] } } | null;
   closed?: { at: string; byName: string | null; note: string | null; proofUrl: string | null; senderPhone: string | null } | null;
   invoice: { invoiceNo: string; total: number; status: string; dueDate: string | null; billingRule?: string | null; tempoDays?: number | null; hardcopyAt?: string | null; calc: any } | null;
 };
@@ -306,6 +306,8 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
             <dl className="kv" style={{ margin: 0 }}>
               {s.details.contents && (<><dt>Isi barang</dt><dd>{s.details.contents}{s.details.fragile ? " · rapuh" : ""}</dd></>)}
               {s.details.packaging && (<><dt>Kemasan</dt><dd>{s.details.packaging}</dd></>)}
+              {s.details.extra?.kodePt && (<><dt>Kode PT</dt><dd><b>{s.details.extra.kodePt}</b></dd></>)}
+              {s.details.extra?.berbahaya && (<><dt>Barang berbahaya</dt><dd><span className="pill bad">Ya, tangani sesuai aturan</span></dd></>)}
               {s.details.extra?.skema && (<><dt>Skema layanan</dt><dd><b>{labelSkema(s.details.extra.skema)}</b></dd></>)}
               {s.details.extra?.muatan && (<><dt>Jenis muatan</dt><dd><b>{labelMuatan(s.details.extra.muatan)}</b>{s.details.extra.kontainer ? ` · ${labelKontainer(s.details.extra.kontainer)}` : ""}</dd></>)}
               {s.details.extra?.asuransi != null && (<><dt>Asuransi</dt><dd>{s.details.extra.asuransi ? <b>Pakai asuransi</b> : "Ditolak pelanggan, tanpa asuransi"}</dd></>)}

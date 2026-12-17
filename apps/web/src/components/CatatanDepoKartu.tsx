@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { aksiCatatanDepo } from "@/app/app/depo/actions";
 import { hpTampil } from "@/lib/brand";
 
-export type Catatan = { id: string; code: string; pengirim: string; hpPengirim: string | null; penerima: string | null; hpPenerima: string | null; tujuan: string | null; barang: string; qty: number; beratKg: number | null; kontainer: string | null; catatan: string | null; status: "BARU" | "DIAMBIL" | "RESI_DIBUAT" | "BATAL"; shipmentId: string | null; resiNo: string | null; createdAt: string; dicatatOleh: string | null; catatanKasir: string | null };
+export type Catatan = { id: string; code: string; pengirim: string; hpPengirim: string | null; penerima: string | null; hpPenerima: string | null; tujuan: string | null; barang: string; qty: number; beratKg: number | null; kontainer: string | null; kodePt?: string | null; berbahaya?: boolean; volumeM3?: number | null; beratKontainer?: number | null; catatan: string | null; status: "BARU" | "DIAMBIL" | "RESI_DIBUAT" | "BATAL"; shipmentId: string | null; resiNo: string | null; createdAt: string; dicatatOleh: string | null; catatanKasir: string | null };
 const ST: Record<string, string> = { BARU: "Menunggu Kasir", DIAMBIL: "Diambil Kasir", RESI_DIBUAT: "Resi dibuat", BATAL: "Dibatalkan" };
 const PILL: Record<string, string> = { BARU: "wait", DIAMBIL: "go", RESI_DIBUAT: "ok", BATAL: "bad" };
 
@@ -20,6 +20,7 @@ export default function CatatanDepoKartu({ c, peran }: { c: Catatan; peran: stri
       <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}><b>{c.code}</b><span className={`pill ${PILL[c.status]}`}>{ST[c.status]}</span></div>
       <div><b>{c.barang}</b> · {c.qty} koli{c.beratKg != null ? ` · ± ${c.beratKg} kg` : ""}</div>
       <div className="muted">{c.pengirim}{c.hpPengirim ? ` (${hpTampil(c.hpPengirim)})` : ""} → {c.penerima ?? "penerima belum diisi"}{c.tujuan ? ` · ${c.tujuan}` : ""}{c.kontainer ? ` · kontainer ${c.kontainer}` : ""}</div>
+      {(c.kodePt || c.berbahaya || c.volumeM3 != null || c.beratKontainer != null) && <div>{c.kodePt && <span className="pill go">PT {c.kodePt}</span>} {c.berbahaya && <span className="pill bad">Barang berbahaya</span>} <span className="muted">{[c.volumeM3 != null ? `${c.volumeM3} m³` : "", c.beratKontainer != null ? `kontainer ${c.beratKontainer} kg` : ""].filter(Boolean).join(" · ")}</span></div>}
       {c.catatan && <div className="muted">{c.catatan}</div>}
       <div className="muted">Dicatat {c.dicatatOleh ?? "Admin depo"} · {new Date(c.createdAt).toLocaleString("id-ID", { timeZone: "Asia/Makassar", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</div>
       {c.resiNo && c.shipmentId && <div><b>Resi:</b> <Link href={`/app/resi/${c.shipmentId}`}>{c.resiNo}</Link></div>}

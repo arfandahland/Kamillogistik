@@ -38,3 +38,27 @@ export async function timbangBarang(fd: FormData) {
       : `Barang ${d.index} dari ${d.total} tersimpan. Tinggal ${d.remaining} barang lagi untuk resi ${d.resiNo}.`;
   redirect(`/app/timbang?ok=${encodeURIComponent(pesan)}`);
 }
+
+/** Timbang banyak kelompok sekaligus (mis. barang A 200 koli, barang B 300 koli). Tiap baris mengambil barang berikutnya yang belum ditimbang. */
+export async function timbangKelompok(fd: FormData) {
+  const kode = String(fd.get("kode") ?? "");
+  let baris: { jumlah: number; berat: number | null; l: number | null; w: number | null; h: number | null }[] = [];
+  try { const a = JSON.parse(String(fd.get("baris") ?? "[]")); if (Array.isArray(a)) baris = a.slice(0, 50); } catch { /* kosong */ }
+  const e = (m: string) => redirect(`/app/timbang?kode=${encodeURIComponent(kode)}&e=${encodeURIComponent(m)}`);
+  if (baris.length === 0) e("Isi minimal satu kelompok barang.");
+  let selesaiKoli = 0, totalKg = 0, totalM3 = 0, terakhir: { resiNo: string; selesai: boolean; total: number } | null = null;
+  for (const [i, b] of baris.entries()) {
+    const n = Math.max(1, Math.floor(Number(b.jumlah)) || 1);
+    const r = await staffRpc<{ resiNo: string; total: number; selesai: boolean; batchKg?: number; batchCbm?: number; weightKg?: number }>(n > 1 ? "measure_items_bulk" : "measure_item",
+      n > 1 ? { p_code: kode, p_count: n, p_weight: b.berat, p_l: b.l, p_w: b.w, p_h: b.h } : { p_code: kode, p_weight: b.berat, p_l: b.l, p_w: b.w, p_h: b.h });
+    if (r.error || !r.data) {
+      revalidatePath("/app");
+      e(`${selesaiKoli > 0 ? `Kelompok 1 sampai ${i} tersimpan (${selesaiKoli} koli). ` : ""}Kelompok ${i + 1} gagal: ${r.error ?? "tidak diketahui"}`);
+    }
+    selesaiKoli += n; totalKg += Number(r.data!.batchKg ?? (b.berat ?? 0) * n);
+    totalM3 += Number(r.data!.batchCbm ?? (b.l && b.w && b.h ? (b.l * b.w * b.h * n) / 1e6 : 0));
+    terakhir = r.data!;
+  }
+  revalidatePath("/app");
+  redirect(`/app/timbang?ok=${encodeURIComponent(`${baris.length} kelompok tersimpan: ${selesaiKoli} koli, ${totalKg.toLocaleString("id-ID")} kg, ${totalM3.toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³.${terakhir?.selesai ? ` Semua barang resi ${terakhir.resiNo} sudah ditimbang.` : ""}`)}`);
+}

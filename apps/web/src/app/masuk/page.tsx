@@ -29,7 +29,7 @@ async function masuk(formData: FormData) {
     redirect(Number(x.data) > 0 || Number(y.data) > 0 ? "/masuk?e=terkunci" : "/masuk?e=salah");
   }
   await sb.rpc("login_guard_ok", { p_key: k.byEmail });
-  redirect("/app");
+  redirect("/app?masuk=1");
 }
 
 async function masukGoogle() {

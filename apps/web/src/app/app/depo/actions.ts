@@ -17,6 +17,7 @@ export async function catatBarangLangsung(fd: FormData) {
     p_sender: str(fd, "pengirim"), p_sender_phone: str(fd, "hpPengirim") || null, p_receiver: str(fd, "penerima") || null, p_receiver_phone: str(fd, "hpPenerima") || null,
     p_destination: str(fd, "tujuan") || null, p_item: str(fd, "barang"), p_qty: qty, p_weight: berat != null && Number.isFinite(berat) ? berat : null,
     p_container: str(fd, "kontainer") || null, p_note: catatan || null, p_photo: str(fd, "foto") || null,
+    p_batches: parseGel(str(fd, "gelombang")), p_company_code: str(fd, "kodePt") || null, p_hazmat: fd.get("berbahaya") === "true", p_volume: Number.isFinite(Number(vol)) && vol ? Number(vol) : null, p_container_weight: Number.isFinite(Number(bk)) && bk ? Number(bk) : null,
   });
   revalidatePath("/app/depo/langsung"); revalidatePath("/app/dari-depo");
   if (error || !data) redirect(`/app/depo/langsung?e=${encodeURIComponent(error ?? "Catatan belum tersimpan")}`);
@@ -48,3 +49,5 @@ export async function tutupSelisih(id: string, manifestId: string, catatan: stri
   revalidatePath(`/app/manifest/${manifestId}`);
   return { ok: true };
 }
+
+function parseGel(v: string): unknown[] | null { try { const a = JSON.parse(v); return Array.isArray(a) && a.length ? a : null; } catch { return null; } }

@@ -3400,3 +3400,56 @@ details.lainnya > summary::-webkit-details-marker { display: none; }
 .lmaster dl { margin: 0; display: grid; gap: .6mm; font-size: 3mm; line-height: 1.2; } .lmaster .lmrow { display: grid; grid-template-columns: 19mm 1fr; gap: 1.5mm; border-bottom: 1px dotted #888; padding-bottom: .5mm; }
 .lmaster dt { font-size: 2.4mm; font-weight: 800; text-transform: uppercase; color: #444; } .lmaster dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
 .lmaster .lmcek { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1mm 3mm; border-top: 1.5px solid #111; padding-top: 1.8mm; font-size: 3mm; font-weight: 700; }
+
+/* Label banyak koli 76x50 mm (setengah 76x100): kode resi di atas, manifest di bawahnya */
+.lbl.lhalf { padding: 1.4mm 2mm; gap: .6mm; border-width: 1.5px; border-radius: 2px; }
+.lhalf .lhh { display: flex; align-items: center; gap: 1.5mm; border-bottom: 1px solid #111; padding-bottom: .6mm; }
+.lhalf .lhh img { width: 8mm; height: auto; flex: none; } .lhalf .lhh span { display: grid; line-height: 1.05; flex: 1; min-width: 0; }
+.lhalf .lhh b { font-size: 3.2mm; white-space: nowrap; } .lhalf .lhh i { font-style: normal; font-weight: 800; font-size: 2.2mm; white-space: nowrap; }
+.lhalf .lhroute { font-style: normal; font-weight: 900; font-size: 5mm; line-height: 1; display: flex; align-items: center; gap: 1mm; white-space: nowrap; } .lhalf .lhroute u { text-decoration: none; font-size: 3.4mm; }
+.lhalf .lhmid { display: grid; grid-template-columns: 20mm 1fr; gap: 3.6mm; align-items: center; min-height: 0; flex: none; }
+.lhalf .lhqr { padding: 1mm; background: #fff; } .lhalf .lhqr svg { width: 18mm; height: 18mm; display: block; }
+.lhalf .lhinfo { display: grid; gap: .5mm; min-width: 0; }
+.lbl.lhalf .lhk { font-style: normal; font-size: 2.2mm; line-height: 1; font-weight: 800; color: #333; letter-spacing: .3px; flex: none; }
+.lhalf .lhresi b { display: block; font: 900 3.1mm/1.1 ui-monospace, Menlo, monospace; white-space: nowrap; letter-spacing: -.1px; }
+.lhalf .lhbar svg { width: 100%; height: 6.8mm; display: block; }
+.lhalf .lhkoli { display: flex; align-items: baseline; gap: 1.2mm; } .lhalf .lhkoli b { font-size: 6.4mm; font-weight: 900; line-height: 1; } .lhalf .lhkoli em { font-style: normal; font-size: 3.8mm; font-weight: 900; }
+.lhalf .lhmf { display: flex; align-items: baseline; gap: 1.5mm; border-top: 1px solid #111; padding-top: .6mm; } .lhalf .lhmf b { font-size: 3.1mm; font-weight: 900; overflow-wrap: anywhere; line-height: 1.1; }
+.lhalf .lhdet { flex: 1; min-height: 0; overflow: hidden; display: grid; align-content: space-evenly; gap: .2mm; font-size: 2.8mm; line-height: 1.15; border-top: 1px dotted #555; padding-top: .5mm; } .lhalf .lhdet b { font-weight: 800; }
+/* dua label dalam satu lembar 76x100, dipisah garis kotak */
+.lpair { width: var(--lw); height: var(--lh); display: grid; grid-template-rows: 1fr 1fr; border: 1.5px solid #111; background: #fff; box-sizing: border-box; overflow: hidden; }
+.lpair .lbl.lhalf { width: auto; height: auto; min-height: 0; border: 0; border-radius: 0; }
+.lpair .lbl.lhalf:first-child { border-bottom: 1.5px solid #111; }
+@media print { .sheet.printonly .lpair { break-after: page; } .sheet.printonly .lpair .lbl { break-after: avoid; } }
+
+/* Penanda pelanggan: RETAIL / KORPORAT / MITRA + nama */
+.lpel, .lhpel { background: #111; color: #fff; font-weight: 900; text-align: center; letter-spacing: .3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lpel { font-size: 4mm; padding: 1mm 2mm; border-radius: 1mm; }
+.lhalf .lhpel { font-size: 3mm; padding: .5mm 1.5mm; border-radius: .6mm; flex: none; }
+
+/* Kertas 76x100 mm: label lengkap, marking, dan induk diperkecil agar muat */
+.s76 .lbl:not(.lhalf) { padding: 2.2mm; gap: 1.1mm; border-width: 1.5px; }
+.s76 .lbl:not(.lhalf) .lh1 { gap: 1.5mm; padding-bottom: 1mm; } .s76 .lbl:not(.lhalf) .lh1 img { width: 12mm; } .s76 .lbl:not(.lhalf) .lh1 b { font-size: 3.4mm; white-space: nowrap; } .s76 .lbl:not(.lhalf) .lh1 small { font-size: 2mm; letter-spacing: 2px; } .s76 .lbl:not(.lhalf) .lh1 .lslogan { font-size: 2.1mm; white-space: nowrap; }
+.s76 .lbl:not(.lhalf) .lmoda { font-size: 2.6mm; padding: .5mm 2mm; }
+.s76 .lroute { gap: 2mm; flex-wrap: nowrap; } .s76 .lroute b { font-size: 8mm; letter-spacing: 0; white-space: nowrap; } .s76 .lroute span { font-size: 4.5mm; } .s76 .lcities { font-size: 2.6mm; margin-top: -.5mm; }
+.s76 .lpel { font-size: 3mm; padding: .6mm 1.5mm; }
+.s76 .lbar svg { height: 9mm; } .s76 .lcode { font-size: 2.8mm; line-height: 1.1; }
+.s76 .lmid { grid-template-columns: 21mm 1fr; gap: 1.8mm; padding-top: 1.2mm; } .s76 .lqr svg { width: 21mm; height: 21mm; } .s76 .lmid dl { font-size: 2.5mm; } .s76 .lmid dt { font-size: 2mm; margin-top: .4mm; } .s76 .lalamat { -webkit-line-clamp: 2; }
+.s76 .lfoot { gap: 1.8mm; padding-top: 1mm; } .s76 .lbox { width: 8mm; height: 8mm; font-size: 5.5mm; } .s76 .linfo b { font-size: 3.2mm; } .s76 .linfo small { font-size: 2.2mm; }
+.s76 .llacak { font-size: 2mm; }
+.s76 .lmark .lmkqr svg { width: 28mm; height: 28mm; } .s76 .lmark .lmkkoli b { font-size: 8mm; } .s76 .lmark .lmkkoli span { font-size: 3.6mm; } .s76 .lmark .lcode { font-size: 3mm; }
+.s76 .lmaster .lmbody { grid-template-columns: 20mm 1fr; } .s76 .lmaster .lmbody .lqr svg { width: 20mm; height: 20mm; } .s76 .lmaster dl { font-size: 2.3mm; } .s76 .lmaster .lmrow { grid-template-columns: 13mm 1fr; } .s76 .lmaster dt { font-size: 1.9mm; } .s76 .lmaster .lmtag { font-size: 2.4mm; padding: .6mm; } .s76 .lmaster .lmcek { font-size: 2.3mm; }
+
+.s76 .lbl:not(.lhalf) small, .s76 .lbl:not(.lhalf) dt, .s76 .lbl:not(.lhalf) dd, .s76 .lbl:not(.lhalf) .linfo b { line-height: 1.12 !important; }
+.s76 .lmid dd { font-size: 2.5mm !important; } .s76 .lmid dt { font-size: 1.9mm !important; margin-top: .3mm !important; }
+.s76 .lfoot .linfo b { font-size: 3mm !important; } .s76 .lfoot .linfo small { font-size: 2.1mm !important; }
+.s76 .llacak { font-size: 1.9mm !important; }
+.s76 .lmid { overflow: hidden; }
+
+.s76 .lmaster .lh1 small { font-size: 1.8mm !important; letter-spacing: .6px !important; white-space: nowrap; } .s76 .lmaster .lh1 b { font-size: 3.4mm !important; }
+.s76 .lmaster .lmbody { grid-template-columns: 16mm 1fr; gap: 1.5mm; } .s76 .lmaster .lmbody .lqr svg { width: 16mm; height: 16mm; }
+.s76 .lmaster dl { gap: .2mm; } .s76 .lmaster .lmrow { grid-template-columns: 13mm 1fr !important; gap: 1mm; padding-bottom: .2mm; }
+.s76 .lmaster dt { font-size: 1.7mm !important; margin: 0 !important; line-height: 1.1 !important; } .s76 .lmaster dd { font-size: 2.2mm !important; line-height: 1.1 !important; }
+.s76 .lmaster .lmtag { font-size: 2.2mm !important; } .s76 .lmaster .lmcek { font-size: 2.1mm !important; gap: .5mm 2mm; padding-top: 1mm; } .s76 .lmaster .llacak { font-size: 1.7mm !important; }
+
+.s76 .lmid dd.ltagih small { font-size: 1.8mm !important; } .s76 .lmid dd.ltagih b { font-size: 2.5mm; } .s76 .lmid dt { margin-top: .1mm !important; } .s76 .lmid dl { gap: 0 !important; } .s76 .lalamat { -webkit-line-clamp: 1 !important; }

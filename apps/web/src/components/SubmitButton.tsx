@@ -7,8 +7,8 @@ import { useFormStatus } from "react-dom";
  * Tahap terakhir bertahan sampai selesai. Mendengarkan kejadian formulir sendiri (tidak hanya useFormStatus),
  * kembali normal saat halaman berpindah, formulir selesai, atau lewat 60 detik.
  */
-export default function SubmitButton({ children, steps = ["Mengirim…", "Memproses…", "Menyimpan…"], className = "btn", style }: {
-  children: React.ReactNode; steps?: string[]; className?: string; style?: React.CSSProperties;
+export default function SubmitButton({ children, steps = ["Mengirim…", "Memproses…", "Menyimpan…"], className = "btn", style, disabled = false }: {
+  children: React.ReactNode; steps?: string[]; className?: string; style?: React.CSSProperties; disabled?: boolean;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
   const status = useFormStatus();
@@ -36,7 +36,7 @@ export default function SubmitButton({ children, steps = ["Mengirim…", "Mempro
   }, [busy, steps.length]);
 
   return (
-    <button ref={ref} className={className} style={style} disabled={busy} aria-live="polite" aria-busy={busy}>
+    <button ref={ref} className={className} style={style} disabled={busy || disabled} aria-live="polite" aria-busy={busy}>
       {busy ? (
         <span className="stepping">
           <span className="spin" />

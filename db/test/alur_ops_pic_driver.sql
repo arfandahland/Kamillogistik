@@ -100,3 +100,20 @@ SELECT t.as_user('00000000-0000-0000-0000-00000000000f');
 DO $$ BEGIN ASSERT public.gudang_masuk()::text NOT LIKE '%MNF-JKT-MKS-L-261215-0900-91-AL%', 'gudang asal tidak memuatnya di barang masuk'; END $$;
 RESET ROLE;
 \echo 'ALUR OPS PIC DRIVER LOLOS'
+
+-- 168: Driver mencatat data pengirim + foto; Kasir cabang melihat dan menghubungkan ke resi; peran lain tertutup.
+SELECT t.as_user('00000000-0000-0000-0000-0000000000c3');
+SELECT t.fails($$select public.driver_intake_create('Budi','','','','')$$, 'Foto barang');
+SELECT t.fails($$select public.driver_intake_create('B','','','','data:image/png;base64,AAAA')$$, 'nama pengirim');
+SELECT (public.driver_intake_create('Budi Jemput','0811','Jl. Mawar 1','Dus besar','data:image/png;base64,AAAA'))->>'ok' AS drv_ok;
+SELECT t.fails($$select public.driver_intake_set(gen_random_uuid(),'BATAL')$$, 'izin');
+SELECT t.as_user('00000000-0000-0000-0000-0000000000c4');
+DO $$ BEGIN ASSERT jsonb_array_length((public.driver_intake_list('BARU'))->'items') = 0, 'driver lain tidak melihat catatan driver ini'; END $$;
+SELECT t.as_user('00000000-0000-0000-0000-000000000002');
+DO $$ DECLARE i uuid; BEGIN
+  ASSERT jsonb_array_length((public.driver_intake_list('BARU'))->'items') = 1, 'Kasir melihat 1 catatan driver';
+  i := (((public.driver_intake_list('BARU'))->'items')->0->>'id')::uuid;
+  PERFORM public.driver_intake_set(i, 'BATAL');
+  ASSERT jsonb_array_length((public.driver_intake_list('BARU'))->'items') = 0, 'catatan dibatalkan hilang dari antrean baru';
+END $$;
+RESET ROLE;

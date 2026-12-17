@@ -10,7 +10,12 @@ export const dynamic = "force-dynamic";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const [me, pend, tt] = await Promise.all([getMe(), getPending(), staffRpc<Tertunda[]>("menu_tertunda")]);
-  const tertunda = Array.isArray(tt.data) ? tt.data : [];
+  const tertunda = Array.isArray(tt.data) ? [...tt.data] : [];
+  if (me.data?.role === "MITRA_POS") {
+    const dr = await staffRpc<{ counts: Record<string, number> }>("driver_intake_list", { p_status: "BARU" });
+    const n = Number(dr.data?.counts?.BARU ?? 0);
+    if (n > 0) tertunda.push({ href: "/app/dari-driver", n } as Tertunda);
+  }
   if (!me.data) {
     return (
       <main className="wrap section"><div className="card">

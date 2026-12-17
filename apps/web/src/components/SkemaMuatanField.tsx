@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { SKEMA, MUATAN, KONTAINER, type Muatan } from "@/lib/logistik";
 
 /** Skema layanan (DTD, DTP, PTD, PTP) dan jenis muatan (LCL, FCL, LTL, FTL) di form resi. Pilihan muatan mengikuti moda; keduanya jadi dasar komponen harga di invoice. */
-export default function SkemaMuatanField() {
+export default function SkemaMuatanField({ kodePt = "", berbahaya = false }: { kodePt?: string; berbahaya?: boolean } = {}) {
   const [moda, setModa] = useState("LAUT");
   const [skema, setSkema] = useState("");
   const [muatan, setMuatan] = useState<Muatan>("LCL");
@@ -42,6 +42,16 @@ export default function SkemaMuatanField() {
             </select>
           </div>
         )}
+      </div>
+      <div className="rbrow">
+        <div className="rbf">
+          <label className="f" htmlFor="kodePt">Kode atau nama PT (korporat/mitra)</label>
+          <input id="kodePt" name="kodePt" defaultValue={kodePt} maxLength={40} autoComplete="off" placeholder="Contoh: CBN" />
+          <small className="hint">Isi bila barang kiriman langsung perusahaan atau mitra. Cukup kodenya.</small>
+        </div>
+        <div className="rbf">
+          <label className="kchip" style={{ alignSelf: "end" }}><input type="checkbox" name="berbahaya" value="true" defaultChecked={berbahaya} /> Barang berbahaya</label>
+        </div>
       </div>
     </>
   );

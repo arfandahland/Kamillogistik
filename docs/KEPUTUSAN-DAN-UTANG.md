@@ -229,3 +229,39 @@ Belum dikerjakan (utang): drawer detail resi/manifest di sisi kanan daftar (perl
 - Privasi: peran OWNER, MV, MV_MASTER, MARKETING, DEPO melihat nomor HP tersamar dan alamat jalan disembunyikan di detail resi (`lib/topeng.ts`). Daftar peran ini usulan; ubah bila Pemilik berbeda pendapat.
 - Menu: tombol Marketing dihapus dari menu bawah Keuangan Cabang; tombol Akun dihapus dari menu bawah Marketing dan Kepala Operasional (Akun ada di avatar header semua peran). Marketing di Kepala Cabang dipertahankan (memantau).
 - Co-loading mitra ekspedisi: lihat `docs/RANCANGAN-CO-LOADING.md` (rancangan, belum dibangun; butuh angka toleransi dari Pemilik).
+
+## Berat aktual, tagihan, dan catatan PIC Depo (16 Des 2026, migrasi 165)
+Keputusan pemilik: (1) berat tagih = yang terbesar antara berat aktual dan berat volume; pembagi standar kurir (udara 6000, darat dan laut 4000, setara 1 m³ = 250 kg), sudah dipakai di Timbang. (2) Tidak ada pengembalian atau potongan bila aktual lebih ringan dari perkiraan. (3) Timbang resmi hanya di gudang tujuan (mis. Makassar); di asal hanya perkiraan. (4) Uang muka fleksibel, bila dipakai paling banyak 50% (belum dibuat). (5) Harga final adalah hasil kesepakatan; barang tidak dianggap final sebelum ada kesepakatan. (6) Kasir asal menyetujui selisih besar. (7) FCL = satu pengirim, LCL = gabungan; kategori kontainer sudah ada lewat Jenis muatan FCL.
+Dibuat: catatan PIC Depo kini punya kolom kode/nama PT, penanda barang berbahaya, volume m³, dan berat kontainer. PIC Kontainer WAJIB mengisi kode PT (barang kiriman langsung korporat atau mitra); PIC Curah opsional. Kasir melihatnya di catatan, di banner Resi baru, dan kolom Kode PT plus Barang berbahaya tersimpan di resi.
+Belum dibuat: status harga PERKIRAAN lalu FINAL, antrean persetujuan selisih, uang muka, kirim perkiraan dan hasil final ke WhatsApp pelanggan. Rancangan: `docs/RANCANGAN-BERAT-DAN-TAGIHAN.md`.
+
+## Tagihan di resi cetak dan data pelanggan ditutup bintang (16 Des 2026, migrasi 166)
+Arahan bos Kamil: resi yang dicetak untuk pelanggan harus sudah memuat tagihan, dan semua data pelanggan di resi wajib ditutup bintang.
+- Form Kasir punya bagian "Tagihan untuk pelanggan": tipe pelanggan (Biasa, Korporat, Mitra) dan dasar hitung (Terbesar otomatis, Berat aktual, Berat volume, Kubikasi). Kubikasi = P × L × T (cm) ÷ 1.000.000 per koli, dikali jumlah koli. Berat volume memakai pembagi standar kurir (udara 6000, darat dan laut 4000). Dasar "Terbesar otomatis" memilih yang terbesar antara aktual dan volume; kg minimal 50. Server menghitung ulang angkanya (`lib/tagihan.ts`), isian layar tidak dipercaya. Tersimpan di `extra.tagihan` dan `extra.tipePelanggan` (migrasi 166).
+- Angka di resi adalah ESTIMASI. Invoice final tetap lewat InvoiceForm setelah timbang gudang tujuan; tidak ada pengembalian bila aktual lebih ringan.
+- Resi cetak (label induk, label barang tunggal, resi induk): nama jadi `B*** S******`, HP jadi `0812****7890`, alamat jalan tidak dicetak (hanya kecamatan, kota, provinsi). Marking ringkas memang tanpa data pelanggan. Data lengkap tetap di aplikasi untuk peran yang berwenang.
+- Belum: tipe pelanggan belum mengubah tarif otomatis (tarif tetap diisi Kasir); POD cetak belum ditutup bintang; belum ada kirim WhatsApp otomatis.
+
+## Koreksi dasar tagihan, gelombang, dan koli besar (16 Des 2026, migrasi 167)
+- **Tagihan ditentukan di cabang pengirim**, bukan menunggu timbang Makassar: PIC Kontainer memberi ukuran (P × L × T cm) per gelombang, rumus kubikasi P × L × T / 1.000.000 menghasilkan m³ dan berat volume (4000 darat/laut, 6000 udara). Kasir tetap mengisi tarif manual. Timbang di gudang tujuan hanya verifikasi, tanpa potongan.
+- **Gelombang** (`depo_intakes.gelombang`): tiap baris = kelompok koli berukuran sama (nama, koli, P, L, T). Server menghitung total koli dan m³; paling banyak 50 gelombang, 5000 koli per gelombang. Kasir melihat total m³ dan mengisinya di kolom "Total m³ dari PIC" pada form tagihan (menggantikan P × L × T tunggal).
+- **Batas koli per resi naik dari 100 jadi 1000** (semua varian `create_shipment_full`, dan baris rincian barang). Form Kasir ikut `max=1000`.
+- **Cetak resi besar**: halaman cetak hanya membuat 60 label per rentang (`?dari=61`); resi di atas 60 koli membuka "Resi induk" (1 label) lebih dulu. Printer thermal lambat, jadi cetak induk dan marking per rentang, bukan 700 label sekaligus.
+- **Timbang banyak kelompok sekaligus** (Manajer Gudang): `TimbangKelompok` memanggil `measure_items_bulk` per baris; total koli, berat, m³, berat volume dan tertagih tampil otomatis.
+- **POD cetak** kini menutup nama dan HP dengan bintang dan hanya mencetak wilayah (tanpa alamat jalan).
+- Belum ada: uji cetak Bluetooth sungguhan, kirim WhatsApp otomatis, uang muka fleksibel (maks 50%), antrean persetujuan selisih.
+
+## Menu Kasir 6 tombol dan catatan sekilas Driver (17 Des 2026, migrasi 168)
+Arahan pemilik: rapikan menu Kasir tanpa mengubah kolom, validasi, atau logika yang ada.
+- **Menu bawah Kasir tepat 6 tombol**: Resi (`/app/baru`, halaman awal setelah login), Driver (`/app/dari-driver`), Manifest, Ops (`/app/ops`), Cari, Log (`/app/log`). Tombol "Pusat" dihapus dari menu bawah Kasir; menu lainnya ada di bawah halaman Log dan di sisi kiri komputer. Diuji 360 sampai 430 px tanpa geser samping.
+- **Resi Baru** memuat 4 kartu ringkas (Tertahan gudang, Total manifest, Kiriman driver, Input hari ini) dan di bawah form daftar "Antrean gudang dan stok resi" (cari + 15 resi terbaru). Edit/Batalkan ada di detail resi. "Hapus" bagi Kasir = batalkan; hapus permanen tetap hanya Super Admin.
+- **Catatan Driver** (`driver_intakes`, `driver_intake_create/list/set`): Driver mengisi hanya pengirim + foto barang (tombol "Kirim ke Kasir"). Kasir melihat di tab Driver dengan tanda PERLU DILENGKAPI; "Proses / Lengkapi data" membuka Resi Baru dengan pengirim terisi (`?drv=`), dan setelah resi terbit catatan jadi DIPROSES. Foto hanya diambil bila diminta (`p_photos`).
+- **Ops** (`/app/ops`) hanya baca untuk Kasir: filter Semua, Siap jalan, Muat, Berjalan, Tiba. Penugasan driver tetap oleh Kepala Operasi di `/app/operasi`.
+- **Log**: sub-tab "Audit per trip" (manifest dikelompokkan per kapal/kontainer dan tujuan, tanda Lengkap/selisih) dan "Dokumen manifest".
+- Tab Manifest dan Cari tidak dibuat ulang: sudah punya "Buat manifest dan masukkan semua" dan pencarian resi/nama/HP/manifest.
+- Belum: pratinjau foto di daftar Dokumen manifest; kode manifest Salin/Acak; migrasi 165 sampai 168 belum dipasang ke produksi.
+
+## Label "Banyak koli 76×50" (17 Des 2026)
+Untuk resi dengan banyak koli: setengah dari label 76×100 mm. Di halaman cetak pilih "Banyak koli 76×50" (ukuran kertas otomatis 76 × 50 mm; ukuran 76 × 100 juga tersedia). Isi: logo Kamil, "Best Price · Best Service", rute (JKT ➜ MKS), nomor manifest, "KOLI n / total" besar, QR dan barcode. Tanpa nama, HP, atau alamat. Tidak ada perubahan database.
+- Revisi (17 Des 2026): label "Banyak koli" memakai kertas 76×100 berisi 2 label 76×50 dalam kotak dipisah garis (satu kertas = 2 koli; pilih ukuran 76×50 untuk 1 label per kertas). Urutan isi: kode resi (besar) + barcode + QR + KOLI n/total, lalu kode manifest di bawahnya, lalu ringkasan (pengirim ➜ penerima bertanda bintang, moda, berat, isi, cara masuk, tanggal). Catatan: foto resolusi sangat besar kadang gagal dibaca pemindai foto (zxing); foto biasa/kamera langsung tidak bermasalah.
+- Penanda pelanggan di label (17 Des 2026): tiap label memuat strip hitam RETAIL / KORPORAT · nama PT / MITRA · nama (dari tipe pelanggan di form Kasir + kolom perusahaan). Kertas 76×100 kini punya tata letak sendiri untuk label lengkap, induk, marking, dan resi induk (kelas `.s76`).

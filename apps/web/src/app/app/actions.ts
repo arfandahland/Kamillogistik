@@ -1,4 +1,5 @@
 "use server";
+import { hitungTagihan, TIPE_SAH } from "@/lib/tagihan";
 import { skemaSah, muatanSah, kontainerSah } from "@/lib/logistik";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -28,6 +29,10 @@ export async function buatResi(fd: FormData) {
   if (!area || typeof area !== "object") redirect(`/app/baru?e=${encodeURIComponent("Pilih alamat tujuan sampai kelurahan atau desa (provinsi, kabupaten atau kota, kecamatan, kelurahan atau desa).")}`);
   const kd = (k: string) => String(fd.get(`kd_${k}`) ?? "").trim().slice(0, 80);
   const kategori = ["KENDARAAN", "ALAT_BERAT"].includes(String(fd.get("kategori"))) ? String(fd.get("kategori")) : "UMUM";
+  // Tagihan perkiraan dihitung ulang di server dari isian Kasir; angka dari layar tidak dipercaya.
+  const nf = (k: string) => Number(String(fd.get(k) ?? "").replace(",", ".")) || 0;
+  const tg = hitungTagihan({ dasar: String(fd.get("tgDasar") ?? ""), moda: String(fd.get("moda") ?? "LAUT"), beratKg: nf("tgBerat"), p: nf("tgP"), l: nf("tgL"), t: nf("tgT"), m3Total: nf("tgM3"), koli: nf("jumlah") || 1, tarif: nf("tgTarif") });
+  const tagihanResi = tg ? { dasar: tg.dasar, satuan: tg.satuan, qty: tg.qty, tarif: tg.tarif, ongkos: tg.ongkos } : null;
   const kendaraan = kategori === "UMUM" ? {} : { kategori, ...Object.fromEntries(["jenis", "merek", "nopol", "rangka", "mesin", "stnk", "bpkb", "catatan"].map((k) => [k, kd(k)]).filter(([, v]) => v)) };
   if (kategori !== "UMUM" && !kd("jenis")) redirect(`/app/baru?e=${encodeURIComponent(kategori === "ALAT_BERAT" ? "Isi jenis alat berat, misalnya excavator." : "Isi jenis kendaraan, misalnya motor.")}`);
   // Tambahan penawaran packing kayu (opsional): biaya masuk ke Biaya lain-lain, jenis dan keterangan masuk ke catatan kondisi barang.
@@ -61,7 +66,9 @@ export async function buatResi(fd: FormData) {
       extra: {
         asuransi: fd.get("asuransi") === "ya" ? true : fd.get("asuransi") === "tidak" ? false : undefined,
         jenisKapal: String(fd.get("moda")) === "LAUT" ? (["KONTAINER", "CURAH"].includes(String(fd.get("jenis_kapal"))) ? String(fd.get("jenis_kapal")) : kategori === "UMUM" ? "KONTAINER" : "CURAH") : undefined,
-        skema: skemaSah(fd.get("skema")) ? String(fd.get("skema")) : undefined, muatan: muatanSah(fd.get("muatan")) ? String(fd.get("muatan")) : undefined, kontainer: muatanSah(fd.get("muatan")) && fd.get("muatan") === "FCL" && kontainerSah(fd.get("kontainer")) ? String(fd.get("kontainer")) : undefined,
+        tipePelanggan: TIPE_SAH.includes(String(fd.get("tipePelanggan"))) ? String(fd.get("tipePelanggan")) : undefined,
+        tagihan: tagihanResi ?? undefined,
+        kodePt: String(fd.get("kodePt") ?? "").trim().slice(0, 40) || undefined, berbahaya: fd.get("berbahaya") === "true" ? true : undefined, skema: skemaSah(fd.get("skema")) ? String(fd.get("skema")) : undefined, muatan: muatanSah(fd.get("muatan")) ? String(fd.get("muatan")) : undefined, kontainer: muatanSah(fd.get("muatan")) && fd.get("muatan") === "FCL" && kontainerSah(fd.get("kontainer")) ? String(fd.get("kontainer")) : undefined,
         packingKayu: String(fd.get("packing") ?? ""), ketentuanVer: KETENTUAN_AKTIF, ketentuanSetuju: fd.get("setuju") === "on",
         caraBayar: String(fd.get("bayar") ?? ""), refPelanggan: String(fd.get("refpel") ?? "").trim(),
         ...(fd.get("sj") === "ya" ? { suratJalanKembali: true } : fd.get("sj") === "tidak" ? { suratJalanKembali: false } : {}),
@@ -82,6 +89,9 @@ export async function buatResi(fd: FormData) {
   // Marketing yang menangani pelanggan (opsional): dicatat pada resi.
   const mkt = String(fd.get("marketing") ?? "");
   if (/^[0-9a-f-]{36}$/i.test(mkt)) { const m = await staffRpc("resi_set_marketing", { p_id: data.id, p_marketing: mkt }); if (m.error) galatTgl = galatTgl || m.error; }
+  // Catatan driver: tandai sudah diproses dan tautkan ke resi baru.
+  const drv = String(fd.get("drv") ?? "");
+  if (/^[0-9a-f-]{36}$/i.test(drv)) { await staffRpc("driver_intake_set", { p_id: drv, p_action: "RESI", p_shipment: data.id }); revalidatePath("/app/dari-driver"); }
   // Barang dari depo: hubungkan catatan Admin depo dengan resi yang baru dibuat (jejaknya tercatat di catatan itu).
   const depo = String(fd.get("depo") ?? "");
   if (/^[0-9a-f-]{36}$/i.test(depo)) { await staffRpc("depo_intake_set", { p_id: depo, p_action: "RESI", p_shipment: data.id, p_note: null }); revalidatePath("/app/dari-depo"); }

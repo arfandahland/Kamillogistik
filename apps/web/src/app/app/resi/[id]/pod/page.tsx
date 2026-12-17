@@ -8,6 +8,7 @@ import { tanggalWaktu, rupiah } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import { BATAS_GANTI_RUGI_TANPA_ASURANSI, ketentuanVer, LABEL_PACKING } from "@/lib/ketentuan";
 import { redirect } from "next/navigation";
+import { topengNama, topengHp } from "@/lib/topeng";
 
 export const metadata: Metadata = { title: "Cetak POD" };
 export const dynamic = "force-dynamic";
@@ -52,8 +53,8 @@ export default async function PodCetak({ params }: { params: Promise<{ id: strin
 
         <table><tbody>
           <tr><th>Asal</th><td>{d.asal.nama} ({d.asal.kota})</td><th>Tujuan</th><td>{d.tujuan.nama} ({d.tujuan.kota})</td></tr>
-          <tr><th>Pengirim</th><td>{d.pengirim.nama}{d.pengirim.telp ? ` · ${d.pengirim.telp}` : ""}</td><th>Penerima</th><td>{d.penerima.nama}{d.penerima.telp ? ` · ${d.penerima.telp}` : ""}</td></tr>
-          <tr><th>Alamat tujuan</th><td colSpan={3}>{[d.penerima.alamat, d.penerima.wilayah].filter(Boolean).join(", ") || "-"}</td></tr>
+          <tr><th>Pengirim</th><td>{topengNama(d.pengirim.nama)}{d.pengirim.telp ? ` · ${topengHp(d.pengirim.telp)}` : ""}</td><th>Penerima</th><td>{topengNama(d.penerima.nama)}{d.penerima.telp ? ` · ${topengHp(d.penerima.telp)}` : ""}</td></tr>
+          <tr><th>Alamat tujuan</th><td colSpan={3}>{d.penerima.wilayah || "-"}</td></tr>
           <tr><th>Isi barang</th><td>{d.isi ?? "-"}{d.rapuh ? " (RAPUH)" : ""}</td><th>Jumlah koli</th><td>{d.koli}</td></tr>
           <tr><th>Kemasan</th><td>{d.kemasan || "-"}</td><th>Nilai barang</th><td>{d.nilai != null ? rupiah(d.nilai) : "Tidak dideklarasikan"}</td></tr>
           {d.rincian.length > 0 && <tr><th>Rincian</th><td colSpan={3}>{d.rincian.map((x) => `${x.nama} ×${x.qty}`).join(", ")}</td></tr>}

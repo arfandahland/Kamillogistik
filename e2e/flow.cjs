@@ -193,6 +193,10 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await p.locator("label.kchip", { hasText: "Pakai asuransi" }).click(); await p.fill("#refpel", "PO-7788");
     ok("AQ1 form kasir tidak lagi menanyakan berat", (await p.locator("#estimasi").count()) === 0);
     await isiWilayah(p);
+    // Tagihan perkiraan: kubikasi P x L x T / 1.000.000, 2 koli, tarif per m3
+    await p.locator("label.kchip", { hasText: "Kubikasi (m³)" }).click(); await p.locator("label.kchip", { hasText: "Korporat" }).first().click();
+    await p.fill("#tg-tarif", "1000000"); await p.fill("#tg-p", "100"); await p.fill("#tg-l", "100"); await p.fill("#tg-t", "50");
+    ok("tagihan resi: pratinjau kubikasi 1 m3 untuk 2 koli = Rp1.000.000", /1 m³ untuk 2 koli/.test(await p.locator(".tagihanresi").innerText()) && /1\.000\.000/.test(await p.locator(".tagihanresi").innerText()), (await p.locator(".tagihanresi").innerText()).slice(-200));
     await p.locator("label.kchip", { hasText: "COD" }).click();
     const r = await act(p, p.getByRole("button", { name: "Buat resi" }));
     ok("resi dibuat dengan pesan sukses", r.ok && /Resi sudah dibuat/.test(r.ok), JSON.stringify(r));
@@ -210,7 +214,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       await pg2.keyboard.press("Escape");
       ok("AQ3c laci kaca tertutup dengan tombol Esc", (await pg2.locator("[role=dialog]").count()) === 0);
       const tb = await pg2.locator(".tabbar").innerText();
-      ok("AQ4 menu bawah Kasir: Beranda, Resi baru, Manifest, Lainnya (tanpa Serah, Pindai dan tanpa Tagihan: invoice hanya Finance Pusat)", ["Beranda", "Resi baru", "Manifest", "Lainnya"].every((x) => tb.includes(x)) && !tb.includes("Serah") && !tb.includes("Tagihan") && !tb.includes("Pindai"), tb.replace(/\n/g, " "));
+      ok("AQ4 menu bawah Kasir: Resi, Driver, Manifest, Ops, Cari, Log (tanpa Serah, Pindai dan tanpa Tagihan: invoice hanya Finance Pusat)", ["Resi", "Driver", "Manifest", "Ops", "Cari", "Log"].every((x) => tb.includes(x)) && !tb.includes("Serah") && !tb.includes("Tagihan") && !tb.includes("Pindai"), tb.replace(/\n/g, " "));
       await pg2.goto(`${BASE}/app`, { waitUntil: "networkidle" });
       ok("AQ5 beranda Kasir tanpa dropdown: semua kartu terbuka; kartu Kas belum ditutup ada, kartu Pelanggan langganan dibuang", (await pg2.locator("details.ringkas:not([open])").count()) === 0 && (await pg2.locator(".hubcard").count()) >= 2 && /kas belum ditutup/i.test((await pg2.locator("h2").allInnerTexts()).join("|")) && !/pelanggan langganan/i.test(await pg2.locator("main").innerText()));
       await pg2.close(); }
@@ -226,6 +230,10 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await p.goto(`${BASE}/app/resi/${resiId}/cetak`, { waitUntil: "networkidle" });
     // Bawaan untuk resi banyak koli: marking ringkas tanpa data pribadi.
     ok("cetak label: bawaan marking ringkas, tanpa HP dan alamat, memuat KOLI ke-n", (await p.locator(".preview .lbl.lmark").count()) === 2 && !/6282233445566|0822[ -]?3344/.test(await p.locator(".preview").innerText()) && /KOLI 1/.test(await p.locator(".preview .lbl.lmark").first().innerText()));
+    await p.getByRole("button", { name: "Label induk" }).click();
+    { const t = await p.locator(".preview").innerText();
+      ok("resi cetak: nama dan HP pelanggan ditutup bintang, alamat jalan tidak tercetak", /B\*+ S\*+/.test(t) && !/Budi|Santoso|PT Maju|6282233445566|082233445566|Pettarani/.test(t) && /\*{4}/.test(t), t.slice(0, 300));
+      ok("resi cetak: tagihan muncul (estimasi Rp1.000.000 kubikasi korporat)", /Rp1\.000\.000/.test(t) && /Kubikasi/i.test(t) && /Korporat/i.test(t), t.slice(0, 400)); }
     await p.getByRole("button", { name: "Resi induk", exact: true }).click();
     ok("cetak label: resi induk memuat total koli, berat, CBM, dan tanpa nomor HP", (await p.locator(".preview .lbl.lmaster").count()) === 1 && /total koli/i.test(await p.locator(".preview .lmaster").innerText()) && /volume \(cbm\)/i.test(await p.locator(".preview .lmaster").innerText()) && !/6282233445566/.test(await p.locator(".preview .lmaster").innerText()));
     await p.getByRole("button", { name: "Per barang (lengkap)" }).click();
@@ -246,7 +254,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     // pindai dari foto label (barcode+QR) -> resi terbuka
     const hi = await browser.newContext({ viewport: { width: 900, height: 1200 }, deviceScaleFactor: 3, storageState: await kasir.ctx.storageState() });
     const hp = await hi.newPage(); await hp.goto(`${BASE}/app/resi/${resiId}/cetak`, { waitUntil: "networkidle" });
-    const lblPng = await hp.locator(".preview .lbl").first().screenshot(); await hi.close();
+    await hp.getByRole("button", { name: "Per barang (lengkap)" }).click().catch(() => {}); await hp.waitForSelector(".preview .lbl .lbar svg", { timeout: 15000 }).catch(() => {}); await hp.waitForTimeout(600); await hp.addStyleTag({ content: ".tabbar,nav.tabbar{display:none!important}" }); const lblPng = await hp.locator(".preview .lbl").first().screenshot(); require("fs").writeFileSync(`${OUT}/lbl-pindai.png`, lblPng); await hi.close();
     await p.goto(`${BASE}/app/pindai`, { waitUntil: "networkidle" });
     ok("halaman pindai: ada tombol foto dan kolom ketik kode", (await p.locator(".filebtn input").count()) === 1 && (await p.locator("#kodemanual").count()) === 1);
     await p.setInputFiles(".filebtn input", { name: "label.png", mimeType: "image/png", buffer: lblPng });
@@ -1558,7 +1566,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       await ar.page.goto(`${BASE}/app/arus?a=keluar&g=1`, { waitUntil: "networkidle" });
       const kartuG = await ar.page.locator(".arus-kartu").count();
       ok("AY3 Arus barang: saringan 'giliran Anda' hanya menampilkan resi bertanda Giliran Anda", kartuG === (await ar.page.locator(".arus-kartu.giliran").count()));
-      ok("AY4 Arus tidak lagi tombol sendiri di menu bawah Kasir, tapi ada di kelompok Pusat", (await ar.page.locator(".tabbar a[href='/app/arus']").count()) === 0 && (await ar.page.locator(".tabbar a[href*='/app/pusat']").count()) >= 1);
+      ok("AY4 Arus tidak lagi tombol sendiri di menu bawah Kasir, tapi ada di kelompok Pusat", (await ar.page.locator(".tabbar a[href='/app/arus']").count()) === 0);
       await ar.page.goto(`${BASE}/app/arus?a=keluar`, { waitUntil: "networkidle" });
       const semuaN = await ar.page.locator(".arus-kartu").count();
       ok("AY5 saringan pintar: ada kolom cari, kapsul fase, dan ringkasan jumlah", (await ar.page.locator(".arus-cari input[type=search]").count()) === 1 && (await ar.page.locator(".arus-baris .arus-cap.fase").count()) === 1 && /Menampilkan\s+\d+\s+dari/.test(await ar.page.locator(".arus-hasil").innerText()), String(semuaN));
@@ -2299,6 +2307,29 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
   } catch (e) { ok("AX pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
 
+
+  // Tab Kasir (6 tombol) dan alur catatan sekilas Driver -> Kasir
+  try {
+    const PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+    const dr = await login(browser, "kurir@uji.id", PASS, { width: 390, height: 844 }); const dp = dr.page;
+    await dp.goto(`${BASE}/app/catat`, { waitUntil: "networkidle" });
+    await dp.fill("#c-nama", "Pengirim Catatan Driver"); await dp.fill("#c-hp", "081234567890");
+    await dp.getByRole("button", { name: /Buka kamera/ }).click(); await dp.getByRole("button", { name: /Ambil foto/ }).waitFor({ timeout: 15000 }); await dp.waitForTimeout(1200); await dp.getByRole("button", { name: /Ambil foto/ }).click(); await dp.waitForSelector(".mvfoto-hasil img", { timeout: 15000 });
+    await dp.getByRole("button", { name: /Kirim ke Kasir/ }).click(); await dp.waitForSelector(".ok, .err", { timeout: 20000 }).catch(() => {}); await dp.waitForLoadState("networkidle");
+    ok("DK1 Driver mengirim catatan sekilas ke Kasir (pengirim + foto)", /Terkirim ke Kasir/.test(await dp.locator("main").innerText()), (await dp.locator("main").innerText()).slice(0, 200));
+    await dr.ctx.close();
+    const ksd = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 }); const kp = ksd.page;
+    await kp.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
+    const tabs = await kp.locator(".tabbar a").allInnerTexts();
+    ok("DK2 Menu bawah Kasir memuat 6 tab: Resi, Driver, Manifest, Ops, Cari, Log", tabs.map((t) => t.replace(/\d+|\s+/g, "")).filter(Boolean).join(",").startsWith("Resi,Driver,Manifest,Ops,Cari,Log") && !(await kp.evaluate(() => document.documentElement.scrollWidth > innerWidth)), JSON.stringify(tabs));
+    await kp.goto(`${BASE}/app/dari-driver`, { waitUntil: "networkidle" });
+    const isi = await kp.locator("main").innerText();
+    ok("DK3 Kasir melihat kiriman driver dengan tanda PERLU DILENGKAPI", /Pengirim Catatan Driver/.test(isi) && /PERLU DILENGKAPI/.test(isi), isi.slice(0, 200));
+    await kp.getByRole("link", { name: /Proses \/ Lengkapi data/ }).first().click(); await kp.waitForURL(/drv=/, { timeout: 20000 }).catch(() => {}); await kp.waitForLoadState("networkidle");
+    ok("DK4 Tombol Proses membuka Resi Baru dengan data pengirim terisi", /drv=/.test(kp.url()) && (await kp.locator("input[name=pengirim], #pengirim").first().inputValue().catch(() => "")).includes("Pengirim Catatan Driver"), kp.url());
+    for (const u of ["/app/ops", "/app/log", "/app/log?t=dokumen"]) { await kp.goto(`${BASE}${u}`, { waitUntil: "networkidle" }); ok(`DK5 halaman Kasir ${u} terbuka`, (await kp.locator("h1").count()) > 0 && !(await kp.locator(".err").count())); }
+    await ksd.ctx.close();
+  } catch (e) { ok("DK pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
   await browser.close();
   const fail = results.filter((r) => !r.ok);

@@ -1,3 +1,4 @@
+import GelombangField from "@/components/GelombangField";
 import FotoDokumen from "@/components/FotoDokumen";
 import BypassOffline from "@/components/BypassOffline";
 import Daftar from "@/components/Daftar";
@@ -34,11 +35,14 @@ export default async function DepoLangsung({ searchParams }: { searchParams: Pro
               <div className="rbf"><label className="f" htmlFor="d-hpp">WhatsApp penerima</label><input id="d-hpp" name="hpPenerima" inputMode="tel" autoComplete="off" /></div></div>
             <div className="rbf"><label className="f" htmlFor="d-tujuan">Kota tujuan</label><input id="d-tujuan" name="tujuan" maxLength={120} autoComplete="off" /></div>
             <div className="rbf"><label className="f" htmlFor="d-barang">Barang</label><input id="d-barang" name="barang" required minLength={3} maxLength={300} autoComplete="off" placeholder="Contoh: 3 kardus sparepart motor" /></div>
-            <div className="rbrow"><div className="rbf"><label className="f" htmlFor="d-qty">Jumlah koli</label><input id="d-qty" name="qty" type="number" inputMode="numeric" min={1} max={100} defaultValue="1" required /></div>
+            <div className="rbrow"><div className="rbf"><label className="f" htmlFor="d-qty">Jumlah koli</label><input id="d-qty" name="qty" type="number" inputMode="numeric" min={1} max={100000} defaultValue="1" required /></div>
               <div className="rbf"><label className="f" htmlFor="d-berat">Perkiraan berat kg</label><input id="d-berat" name="berat" inputMode="decimal" autoComplete="off" /></div></div>
+            <GelombangField />
             <div className="rbrow"><div className="rbf"><label className="f" htmlFor="d-vol">Volume m³ (untuk Kasir)</label><input id="d-vol" name="volume" inputMode="decimal" autoComplete="off" /></div>
               <div className="rbf"><label className="f" htmlFor="d-bk">Berat kontainer kg (untuk Kasir)</label><input id="d-bk" name="beratKontainer" inputMode="decimal" autoComplete="off" /></div></div>
             <div className="rbf"><label className="f" htmlFor="d-kontainer">Nomor kontainer atau nama curah</label><input id="d-kontainer" name="kontainer" required minLength={2} maxLength={60} autoComplete="off" /></div>
+            <div className="rbrow"><div className="rbf"><label className="f" htmlFor="d-pt">Kode atau nama PT pengirim</label><input id="d-pt" name="kodePt" maxLength={60} autoComplete="off" placeholder="Contoh: CBN (wajib untuk PIC Kontainer)" /></div>
+              <div className="rbf"><label className="kchip" style={{ alignSelf: "end" }}><input type="checkbox" name="berbahaya" value="true" /> Barang berbahaya</label></div></div>
             <FotoDokumen bolehUnggah wajib label="Foto fisik barang di kontainer atau curah" />
             <div className="rbf"><label className="f" htmlFor="d-cat">Catatan</label><input id="d-cat" name="catatan" maxLength={300} autoComplete="off" /></div>
             <SubmitButton className="btn green" steps={["Memeriksa data…", "Meneruskan ke Kasir…"]}>Simpan dan teruskan ke Kasir</SubmitButton>
