@@ -3,28 +3,50 @@ import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import Icon from "../Icon";
 
-/** Lembar bawah: dari bawah di HP, di tengah di komputer. Esc, ketuk latar, atau tombol X untuk menutup. */
-export default function BottomSheet({ open, onClose, judul, children }: { open: boolean; onClose: () => void; judul: string; children: React.ReactNode }) {
+/**
+ * Lembar bawah: meluncur dari bawah di HP, di tengah di komputer.
+ * Ada pegangan geser (seret ke bawah untuk menutup), latar gelap, tombol X, Esc, dan kunci gulir halaman.
+ * `aksi` adalah baris tombol tetap di bagian bawah lembar (tombol utama lebar penuh).
+ */
+export default function BottomSheet({ open, onClose, judul, children, aksi }: { open: boolean; onClose: () => void; judul: string; children?: React.ReactNode; aksi?: React.ReactNode }) {
   const kotak = useRef<HTMLDivElement>(null);
+  const tarik = useRef<{ y0: number; dy: number } | null>(null);
   useEffect(() => {
     if (!open) return;
+    const prev = document.activeElement as HTMLElement | null;
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     document.addEventListener("keydown", k);
     document.documentElement.classList.add("nolock");
     kotak.current?.focus({ preventScroll: true });
-    return () => { document.removeEventListener("keydown", k); document.documentElement.classList.remove("nolock"); };
+    return () => { document.removeEventListener("keydown", k); document.documentElement.classList.remove("nolock"); prev?.focus?.(); };
   }, [open, onClose]);
   if (!open || typeof document === "undefined") return null;
+
+  const mulai = (e: React.PointerEvent) => { tarik.current = { y0: e.clientY, dy: 0 }; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); };
+  const geser = (e: React.PointerEvent) => {
+    const t = tarik.current; if (!t || !kotak.current) return;
+    t.dy = Math.max(0, e.clientY - t.y0);
+    kotak.current.style.transform = `translateY(${t.dy}px)`; kotak.current.style.transition = "none";
+  };
+  const lepas = () => {
+    const t = tarik.current; tarik.current = null; if (!t || !kotak.current) return;
+    kotak.current.style.transition = ""; kotak.current.style.transform = "";
+    if (t.dy > 90) onClose();
+  };
+
   return createPortal(
     <div className="ui-sheet theme-kamil-night">
       <button type="button" className="back" aria-label="Tutup" onClick={onClose} tabIndex={-1} />
       <div className="box ui-glass" role="dialog" aria-modal="true" aria-label={judul} ref={kotak} tabIndex={-1}>
-        <span className="grip" aria-hidden="true" />
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-          <h2 style={{ margin: 0 }}>{judul}</h2>
-          <button type="button" className="tap44" aria-label="Tutup" onClick={onClose} style={{ background: "none", border: 0, color: "inherit", minWidth: 44 }}><Icon name="close" size={22} /></button>
+        <div className="sheet-kepala" onPointerDown={mulai} onPointerMove={geser} onPointerUp={lepas} onPointerCancel={lepas}>
+          <span className="grip" aria-hidden="true" />
+          <div className="sheet-judul">
+            <h2>{judul}</h2>
+            <button type="button" className="iconbtn" aria-label="Tutup" onClick={onClose} onPointerDown={(e) => e.stopPropagation()}><Icon name="close" size={22} /></button>
+          </div>
         </div>
-        <div style={{ marginTop: 10 }}>{children}</div>
+        <div className="sheet-isi">{children}</div>
+        {aksi && <div className="sheet-aksi">{aksi}</div>}
       </div>
     </div>, document.body);
 }

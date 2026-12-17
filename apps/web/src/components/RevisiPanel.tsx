@@ -4,6 +4,7 @@ import SubmitButton from "./SubmitButton";
 import WilayahField, { type Area } from "./WilayahField";
 import DataKendaraan from "./DataKendaraan";
 import { batalkanResi, ubahResi } from "@/app/app/revisi/actions";
+import TombolKonfirmasi from "./ui/Konfirmasi";
 
 type Rev = { id: string; kind: "UBAH" | "BATAL"; changes: Record<string, { dari: string | null; ke: string | null }>; reason: string | null; oleh: string | null; at: string };
 const NAMA: Record<string, string> = { area: "Alamat tujuan (wilayah)", vehicle: "Data kendaraan", sender_name: "Nama pengirim", sender_phone: "HP pengirim", receiver_name: "Nama penerima", receiver_phone: "HP penerima", receiver_address: "Alamat penerima", pickup_address: "Alamat jemput" };
@@ -42,7 +43,7 @@ export default async function RevisiPanel({ s, role }: { s: D; role: string }) {
               <input type="hidden" name="id" value={s.id} />
               <b>Batalkan resi</b>
               <label className="f" htmlFor="bt-al">Alasan pembatalan</label><input id="bt-al" name="alasan" required minLength={3} maxLength={300} autoComplete="off" placeholder="Contoh: salah rute, jumlah barang keliru" />
-              <SubmitButton className="btn ghost" style={{ borderColor: "var(--danger)", color: "var(--danger)" }} steps={["Membatalkan resi…", "Mencatat…"]}>Batalkan resi ini</SubmitButton>
+              <TombolKonfirmasi bahaya className="btn ghost danger-outline" judul="Batalkan resi ini?" pesan="Resi akan berstatus Dibatalkan dan alasan tercatat di riwayat. Barang tidak diproses lagi." labelYa="Ya, batalkan resi" steps={["Membatalkan resi…"]}>Batalkan resi ini</TombolKonfirmasi>
               <p className="hint" style={{ margin: 0 }}>Invoice yang belum dibayar ikut dibatalkan. Setelah itu buat resi baru dengan data yang benar.</p>
             </form>
           )}

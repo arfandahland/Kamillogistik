@@ -79,7 +79,7 @@ export default async function Stok({ searchParams }: { searchParams: Promise<{ t
 
       {!err && jml === 0 && <div className="card kosong-kartu"><span className="kosong-ik"><Icon name="check" size={28} /></span><b>Tidak ada resi pada saringan ini</b></div>}
       {tab === "masuk" ? (
-        <Daftar key="masuk" p={sp.hal} path="/app/stok" params={{ t: "masuk", f: f === "semua" ? undefined : f }} satuan="resi" kelas="crows" ukuran={12} tanpaSaring items={masuk.map((x) => (
+        <Daftar key="masuk" p={sp.hal} path="/app/stok" params={{ t: "masuk", f: f === "semua" ? undefined : f }} satuan="resi" kelas="crows" ukuran={10} tanpaSaring items={masuk.map((x) => (
           <Link key={x.id} href={`/app/resi/${x.id}`} className="card crow lift">
             <span className="ck"><b>{x.resiNo}</b><small>{x.receiver} · dari {x.asal}</small>
               <small>{x.koli} koli · {num(Number(x.kg))} kg{x.manifest ? ` · ${x.manifest}` : ""}{x.eta ? ` · ETA ${tanggal(x.eta)}` : ""}</small></span>
@@ -87,7 +87,7 @@ export default async function Stok({ searchParams }: { searchParams: Promise<{ t
           </Link>
         ))} />
       ) : (
-        <Daftar key="keluar" p={sp.hal} path="/app/stok" params={{ t: "keluar", f: f === "semua" ? undefined : f }} satuan="resi" kelas="crows" ukuran={12} tanpaSaring items={keluar.map((x) => (
+        <Daftar key="keluar" p={sp.hal} path="/app/stok" params={{ t: "keluar", f: f === "semua" ? undefined : f }} satuan="resi" kelas="crows" ukuran={10} tanpaSaring items={keluar.map((x) => (
           <Link key={x.id} href={x.grup === "proses_saya" ? `/app/terima/${x.id}` : `/app/resi/${x.id}`} className="card crow lift">
             <span className="ck"><b>{x.resiNo}</b><small>{x.receiver} · ke {x.tujuan}</small>
               <small>{x.koli} koli · {num(Number(x.kg))} kg · {num(Number(x.cbm))} m³{x.gudang ? ` · ${x.gudang}` : ""}{x.manifest ? ` · ${x.manifest}` : ""}</small>

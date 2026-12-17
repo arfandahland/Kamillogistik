@@ -6,6 +6,7 @@ import { penerimaDisarankan } from "@/lib/penerimaSerah";
 import { rupiah, tanggalWaktu } from "@/lib/brand";
 import { SITE_URL } from "@/lib/site";
 import SubmitButton from "@/components/SubmitButton";
+import MenuAksi from "@/components/ui/MenuAksi";
 import Icon from "@/components/Icon";
 import ResiStepper from "@/components/ResiStepper";
 import KodeResi from "@/components/KodeResi";
@@ -121,6 +122,12 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
           {CAN_PRINT_LABEL.includes(role) && (isOrigin || (here !== null && here === s.at)) && (
           <div className="resiact">
             <Link className="btn" href={`/app/resi/${s.id}/cetak`}><Icon name="print" size={20} /> Cetak label</Link>
+            <MenuAksi judul={`Aksi untuk ${s.resiNo}`} aksi={[
+              { t: "Cetak ulang label", d: "Buka halaman cetak label", ikon: "print", href: `/app/resi/${s.id}/cetak` },
+              ...(role === "MITRA_POS" || (role as string) === "SUPER_ADMIN" ? [{ t: "Cetak POD", d: "Surat serah terima", ikon: "file", href: `/app/resi/${s.id}/pod` }] : []),
+              { t: "Salin nomor resi", d: s.resiNo, salin: s.resiNo },
+              { t: "Bagikan lacak ke WhatsApp", d: "Hanya nomor resi dan tautan lacak", wa: `Resi Kamil Logistik Express ${s.resiNo}. Lacak posisi barang: https://kamillogistik.com/lacak/${s.resiNo}` },
+            ]} />
           </div>
           )}
           {(role === "MITRA_POS" && isOrigin || (role as string) === "SUPER_ADMIN") && s.status !== "CANCELLED" && (

@@ -3,6 +3,9 @@ import StaffShell from "@/components/StaffShell";
 import AntreanOffline from "@/components/AntreanOffline";
 import PrioritasBanner from "@/components/PrioritasBanner";
 import { getMe, getPending, staffRpc } from "@/lib/supabase/server";
+import { ToastProvider } from "@/components/Toast";
+import FlashToast from "@/components/FlashToast";
+import { Suspense } from "react";
 import PerluSelesai, { type Tertunda } from "@/components/PerluSelesai";
 
 export const metadata: Metadata = { title: "Aplikasi Petugas", robots: { index: false } };
@@ -24,5 +27,5 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </div></main>
     );
   }
-  return <StaffShell me={me.data} pending={(pend.data ?? []).length} tertunda={tertunda}><PerluSelesai items={tertunda} /><PrioritasBanner aktif={["MITRA_POS", "HUB_MANAGER", "FINANCE", "OWNER", "SUPER_ADMIN"].includes(me.data.role)} />{children}<AntreanOffline /></StaffShell>;
+  return <ToastProvider><Suspense fallback={null}><FlashToast /></Suspense><StaffShell me={me.data} pending={(pend.data ?? []).length} tertunda={tertunda}><PerluSelesai items={tertunda} /><PrioritasBanner aktif={["MITRA_POS", "HUB_MANAGER", "FINANCE", "OWNER", "SUPER_ADMIN"].includes(me.data.role)} />{children}<AntreanOffline /></StaffShell></ToastProvider>;
 }

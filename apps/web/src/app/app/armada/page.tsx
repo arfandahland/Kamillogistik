@@ -5,13 +5,15 @@ import BackLink from "@/components/BackLink";
 import StatRow from "@/components/StatRow";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
+import Daftar from "@/components/Daftar";
 
 export const metadata: Metadata = { title: "Armada dan Kurir" };
 
 type KurirPilihan = { id: string; nama: string; status: "IDLE" | "ON_DUTY"; tugas: number; antar: number };
 type Armada = { kurir: (KurirPilihan & { cabang: string | null; terakhir: string | null })[]; belumDitugaskan: number; terlewat: number };
 
-export default async function ArmadaHalaman() {
+export default async function ArmadaHalaman({ searchParams }: { searchParams: Promise<{ hal?: string }> }) {
+  const sp = await searchParams;
   await requireRole(["SUPER_ADMIN", "OWNER", "KEPALA_OPS"]);
   const q = await staffRpc<Armada>("staff_fleet");
   const d = q.data;
@@ -27,16 +29,14 @@ export default async function ArmadaHalaman() {
         { ikon: "users", n: idle, label: "Kurir bebas" },
         { ikon: "truck", n: duty, label: "Sedang bertugas" },
       ]} />
-      <div className="stagger fstack">
-        {(d?.kurir ?? []).map((k) => (
+      <Daftar p={sp.hal} path="/app/armada" satuan="kurir" kelas="stagger fstack" items={(d?.kurir ?? []).map((k) => (
           <article key={k.id} className="card stack" style={{ gap: 4 }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}><b>{k.nama}</b><span className={`pill ${k.status === "IDLE" ? "ok" : "go"}`}>{k.status === "IDLE" ? "Bebas" : "Bertugas"}</span></div>
             <div className="muted">{k.cabang ?? "Semua cabang"} · {k.tugas} tugas jemput · {k.antar} barang diantar</div>
             {k.terakhir && <div className="muted">Aktivitas terakhir {new Date(k.terakhir).toLocaleString("id-ID", { timeZone: "Asia/Makassar", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</div>}
           </article>
-        ))}
-        {(d?.kurir ?? []).length === 0 && !q.error && <div className="card kosong-kartu"><span className="kosong-ik"><Icon name="truck" size={28} /></span><b>Belum ada kurir di cabang ini</b><p className="muted" style={{ margin: "4px 0 0" }}>Pemilik membuat akun kurir di menu Petugas.</p></div>}
-      </div>
+        ))} />
+      {(d?.kurir ?? []).length === 0 && !q.error && <div className="card kosong-kartu"><span className="kosong-ik"><Icon name="truck" size={28} /></span><b>Belum ada kurir di cabang ini</b><p className="muted" style={{ margin: "4px 0 0" }}>Pemilik membuat akun kurir di menu Petugas.</p></div>}
     </main>
   );
 }

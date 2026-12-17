@@ -35,7 +35,7 @@ export default async function Pindai({ searchParams }: { searchParams: Promise<{
           <p className="muted" style={{ margin: 0 }}>Resi baru dari Kasir masuk di sini otomatis. Ketuk resi (atau pindai labelnya), isi berat dan ukuran tiap barang, QC, dan pilih gudang. Setelah disimpan, resi menjadi stok siap muat untuk Kepala Operasional. Kendaraan, alat berat, dan barang khusus melewati timbang (buka resinya, pilih lewati timbang).</p>
           {r.error && <div className="err" role="alert">{r.error}</div>}
           {!r.error && rows.length === 0 && <div className="card kosong-kartu"><span className="kosong-ik"><Icon name="check" size={28} /></span><b>Tidak ada resi yang menunggu diproses</b></div>}
-          <Daftar p={sp.hal} path="/app/pindai" satuan="resi" kelas="crows" ukuran={12} items={rows.map((x) => (
+          <Daftar p={sp.hal} path="/app/pindai" satuan="resi" kelas="crows" ukuran={10} items={rows.map((x) => (
             <Link key={x.id} href={`/app/terima/${x.id}`} className="card crow lift">
               <span className="ck"><b>{x.resiNo}</b><small>{x.receiver} · {x.tujuan}</small></span>
               <span className="cm"><span>{x.ditimbang}/{x.koli} koli diukur</span></span>

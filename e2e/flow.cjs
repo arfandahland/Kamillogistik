@@ -59,6 +59,9 @@ async function invoiceKasir(browser, email, resiId, qty, harga) {
 async function act(page, locator) {
   const before = page.url();
   await locator.click();
+  // Tombol berbahaya meminta konfirmasi lewat lembar bawah: tekan tombol utamanya.
+  const ya = page.locator(".ui-sheet .sheet-aksi .btn.block:not(.ghost)").first();
+  if (await ya.waitFor({ timeout: 1200 }).then(() => true).catch(() => false)) await ya.click();
   await page.waitForFunction((b) => location.href !== b, before, { timeout: 20000 }).catch(() => {});
   await page.locator(".ok, .err").first().waitFor({ timeout: 15000 }).catch(() => {});
   await page.waitForLoadState("networkidle").catch(() => {});
@@ -1306,7 +1309,9 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await act(ow.page, ow.page.getByRole("button", { name: "Simpan shift" }));
     ok("AE7 shift tersimpan", /Shift disimpan/.test(await pesan(ow.page)));
     await ow.page.goto(`${BASE}/app/pegawai?t=rekap`, { waitUntil: "networkidle" });
-    ok("AE8 rekap memuat Kurir Jakarta dengan 1 hari hadir dan unduhan CSV", /Kurir Jakarta/.test(await ow.page.locator("main").innerText()) && (await ow.page.locator("a[href^='/app/ekspor/rekap-pegawai']").count()) === 1);
+    let rekapTeks = await ow.page.locator("main").innerText();
+    for (let hp = 2; hp <= 4 && !/Kurir Jakarta/.test(rekapTeks); hp++) { await ow.page.goto(`${BASE}/app/pegawai?t=rekap&hal=${hp}`, { waitUntil: "networkidle" }); rekapTeks += await ow.page.locator("main").innerText(); }
+    ok("AE8 rekap memuat Kurir Jakarta dengan 1 hari hadir dan unduhan CSV", /Kurir Jakarta/.test(rekapTeks) && (await ow.page.locator("a[href^='/app/ekspor/rekap-pegawai']").count()) === 1);
     const csv = await ow.page.request.get(`${BASE}/app/ekspor/rekap-pegawai`); const csvt = await csv.text();
     ok("AE9 CSV rekap pegawai terunduh dan tidak memuat data resi", csv.status() === 200 && /Kurir Jakarta/.test(csvt) && !/KML-/.test(csvt), String(csv.status()));
     await noOverflow(ow.page, "Kepegawaian rekap (HP)");
@@ -2064,7 +2069,8 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       await target.locator("input[name=id]").check();
       await sa3.page.fill("#hp-al", "uji e2e hapus resi");
       await sa3.page.check("input[name=yakin]");
-      await Promise.all([sa3.page.waitForURL(/ok=/, { timeout: 60000 }), sa3.page.click("form.hapus-form button:not([type=button])")]);
+      await sa3.page.click("form.hapus-form button.danger-outline");
+      await Promise.all([sa3.page.waitForURL(/ok=/, { timeout: 60000 }), sa3.page.click(".ui-sheet .sheet-aksi .btn.danger")]);
       ok("AS7 Super Admin menghapus resi dan melihat pesan berhasil", /dihapus permanen/.test(await sa3.page.locator(".ok").first().innerText()));
       ok("AS8 Resi yang dihapus hilang dari daftar", !(await sa3.page.locator("body").innerText()).includes(noHapus));
     }

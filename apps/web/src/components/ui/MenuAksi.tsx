@@ -1,0 +1,39 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import BottomSheet from "./BottomSheet";
+import Icon from "../Icon";
+import { useToast } from "../Toast";
+
+export type ItemAksi = { t: string; d?: string; ikon?: string; href?: string; salin?: string; wa?: string; bahaya?: boolean; baru?: boolean };
+
+/** Tombol "…" yang membuka lembar daftar aksi: tautan, salin ke papan klip, atau bagikan ke WhatsApp. */
+export default function MenuAksi({ judul = "Aksi", aksi, label = "Aksi lainnya", teks }: { judul?: string; aksi: ItemAksi[]; label?: string; teks?: string }) {
+  const [buka, setBuka] = useState(false);
+  const toast = useToast();
+  const salin = async (s: string) => {
+    try { await navigator.clipboard.writeText(s); toast.ok("Tersalin."); } catch { toast.err("Tidak bisa menyalin. Tekan lama untuk menyalin manual."); }
+    setBuka(false);
+  };
+  return (
+    <>
+      <button type="button" className={teks ? "btn ghost sm" : "iconbtn"} aria-label={label} aria-haspopup="dialog" onClick={() => setBuka(true)}><Icon name="more" size={22} />{teks}</button>
+      <BottomSheet open={buka} onClose={() => setBuka(false)} judul={judul}>
+        <ul className="aksilist">
+          {aksi.map((a, i) => {
+            const isi = <><span className="aksiico"><Icon name={a.ikon ?? (a.salin ? "copy" : a.wa ? "share" : "arrow")} size={20} /></span><span className="aksitx"><b>{a.t}</b>{a.d && <small>{a.d}</small>}</span></>;
+            const kelas = `aksiitem${a.bahaya ? " bahaya" : ""}`;
+            return (
+              <li key={i}>
+                {a.href ? <Link href={a.href} className={kelas} target={a.baru ? "_blank" : undefined} onClick={() => setBuka(false)}>{isi}</Link>
+                  : a.salin !== undefined ? <button type="button" className={kelas} onClick={() => salin(a.salin!)}>{isi}</button>
+                  : a.wa !== undefined ? <a className={kelas} href={`https://wa.me/?text=${encodeURIComponent(a.wa)}`} target="_blank" rel="noopener noreferrer" onClick={() => setBuka(false)}>{isi}</a>
+                  : null}
+              </li>
+            );
+          })}
+        </ul>
+      </BottomSheet>
+    </>
+  );
+}

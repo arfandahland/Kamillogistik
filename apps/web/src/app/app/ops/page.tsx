@@ -30,7 +30,7 @@ export default async function Ops({ searchParams }: { searchParams: Promise<{ s?
         {FILTER.map((x) => <Link key={x.k} role="tab" aria-selected={x.k === f.k} className={`kchip ${x.k === f.k ? "on" : ""}`} href={x.k ? `/app/ops?s=${x.k}` : "/app/ops"} style={{ whiteSpace: "nowrap" }}>{x.t} <b>{jumlah(x.st)}</b></Link>)}
       </div>
       {r.error && <div className="err" role="alert">{r.error}</div>}
-      <Daftar p={sp.hal} path="/app/ops" params={{ s: f.k }} kelas="mlist" satuan="manifest" ukuran={15} tanpaSaring items={rows.map((m) => <ManifestBaris key={m.id} m={m} />)} />
+      <Daftar p={sp.hal} path="/app/ops" params={{ s: f.k }} kelas="mlist" satuan="manifest" ukuran={10} tanpaSaring items={rows.map((m) => <ManifestBaris key={m.id} m={m} />)} />
       {!r.error && rows.length === 0 && <div className="card kosong-kartu"><span className="kosong-ik"><Icon name="ship" size={28} /></span><b>Belum ada manifest di status ini</b></div>}
     </main>
   );

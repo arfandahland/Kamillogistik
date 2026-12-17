@@ -1,4 +1,5 @@
 "use client";
+import { KonfirmasiAksi } from "./ui/Konfirmasi";
 import { useState, useTransition } from "react";
 import KontenForm, { type Item } from "./KontenForm";
 import { geserKonten, hapusKonten } from "@/app/app/konten/actions";
@@ -17,7 +18,7 @@ export default function KontenBaris({ item, first, last }: { item: Item; first: 
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
           <button type="button" className="btn ghost" disabled={pending || first} onClick={() => jalan(() => geserKonten(item.id, -1))}>↑ Naikkan</button>
           <button type="button" className="btn ghost" disabled={pending || last} onClick={() => jalan(() => geserKonten(item.id, 1))}>↓ Turunkan</button>
-          <button type="button" className="btn ghost" style={{ borderColor: "var(--danger)", color: "var(--danger)" }} disabled={pending} onClick={() => { if (confirm("Hapus foto ini dari beranda?")) jalan(() => hapusKonten(item.id)); }}>Hapus</button>
+          <KonfirmasiAksi bahaya className="btn ghost danger-outline" disabled={pending} judul="Hapus foto ini dari beranda?" pesan="Foto dihapus dan tidak tampil lagi di beranda." labelYa="Ya, hapus foto" onYa={() => { jalan(() => hapusKonten(item.id)); }}>Hapus</KonfirmasiAksi>
         </div>
         {err && <div className="err" role="alert">{err}</div>}
         <KontenForm item={item} />

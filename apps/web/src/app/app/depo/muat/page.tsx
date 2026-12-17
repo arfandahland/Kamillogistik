@@ -32,7 +32,7 @@ export default async function DepoMuat({ searchParams }: { searchParams: Promise
       {siap.length > 0 && (
         <section className="card stack" style={{ gap: 8 }} aria-label="Barang siap muat">
           <h2 style={{ margin: 0 }}>Siap dimuat <span className="muted">· {siap.length} resi · {Object.keys(per).length} tujuan</span></h2>
-          <Daftar p={sp.hal} path="/app/depo/muat" params={{ hm: sp.hm }} tag="ul" kelas="crows" satuan="resi" ukuran={12} items={siap.map((r) => <li key={r.id} className="crow"><Link href={`/app/resi/${r.id}`} className="rowlink"><b>{r.resiNo}</b> <span className="pill go">{r.tujuan}</span> <span className="muted">{r.pengirim} → {r.penerima} · {r.koli} koli · {Number(r.kg)} kg{r.manifest ? ` · di ${r.manifest}` : " · belum masuk manifest"}</span></Link></li>)} />
+          <Daftar p={sp.hal} path="/app/depo/muat" params={{ hm: sp.hm }} tag="ul" kelas="crows" satuan="resi" ukuran={10} items={siap.map((r) => <li key={r.id} className="crow"><Link href={`/app/resi/${r.id}`} className="rowlink"><b>{r.resiNo}</b> <span className="pill go">{r.tujuan}</span> <span className="muted">{r.pengirim} → {r.penerima} · {r.koli} koli · {Number(r.kg)} kg{r.manifest ? ` · di ${r.manifest}` : " · belum masuk manifest"}</span></Link></li>)} />
         </section>)}
       {siap.length === 0 && !q.error && <div className="card kosong-kartu"><span className="kosong-ik"><Icon name="box" size={28} /></span><b>Belum ada barang siap muat</b><p className="muted" style={{ margin: "4px 0 0" }}>Barang muncul di sini setelah gudang menyatakannya siap kirim.</p></div>}
     </main>

@@ -3,6 +3,8 @@ import { Children, cloneElement, isValidElement, useEffect, useMemo, useRef, use
 import { useSearchParams } from "next/navigation";
 import Icon from "./Icon";
 import Pager from "./Pager";
+import BottomSheet from "./ui/BottomSheet";
+import Kosong from "./ui/Kosong";
 import { halamanDari, UKURAN_HALAMAN } from "@/lib/halaman";
 
 /**
@@ -41,6 +43,7 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
   const [smp, setSmp] = useState(awalSmp);
   const [hal, setHal] = useState<string | undefined>(awalHal ?? undefined);
   const wadah = useRef<HTMLElement | null>(null);
+  const [sheet, setSheet] = useState(false);
   const [teks, setTeks] = useState<string[] | null>(null);
   const [label, setLabel] = useState<string[]>([]);
   const [tgl, setTgl] = useState<string[]>([]);
@@ -109,23 +112,10 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
             <input type="search" value={q} onChange={(e) => ubahQ(e.target.value)} placeholder={`Cari ${satuan}: nama, nomor, kota, status, tanggal…`} aria-label={`Cari ${satuan}`} enterKeyHint="search" autoComplete="off" />
             {q && <button type="button" className="dp-x" onClick={() => ubahQ("")} aria-label="Hapus pencarian">×</button>}
           </div>
-          {tampilSaring && (
-            <label className="saring-dd">
-              <span>Saring status</span>
-              <select value={st} onChange={(e) => { const v = e.target.value; setSt(v); setHal(undefined); simpan(q, v); }} aria-label="Saring status">
-                <option value="">Semua status ({ragam.reduce((a, [, n]) => a + n, 0)})</option>
-                {ragam.map(([l, n]) => <option key={l} value={l}>{l} ({n})</option>)}
-              </select>
-            </label>
-          )}
-          {adaTanggal && (
-            <div className="dp-tgl" role="group" aria-label="Saring tanggal">
-              <label>Dari <input type="date" value={dari} max={smp || undefined} onChange={(e) => ubahTgl(e.target.value, smp)} /></label>
-              <label>Sampai <input type="date" value={smp} min={dari || undefined} onChange={(e) => ubahTgl(dari, e.target.value)} /></label>
-              <button type="button" className="dp-chip" onClick={() => { const h = hariLokal(0); ubahTgl(h, h); }}>Hari ini</button>
-              <button type="button" className="dp-chip" onClick={() => { ubahTgl(hariLokal(-6), hariLokal(0)); }}>7 hari</button>
-              <button type="button" className="dp-chip" onClick={() => { const n = new Date(); ubahTgl(`${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-01`, hariLokal(0)); }}>Bulan ini</button>
-            </div>
+          {(tampilSaring || adaTanggal) && (
+            <button type="button" className={`btn ghost sm dp-filterbtn ${st || dari || smp ? "on" : ""}`} onClick={() => setSheet(true)} aria-haspopup="dialog">
+              <Icon name="sliders" size={18} /> Filter{(st ? 1 : 0) + (dari || smp ? 1 : 0) > 0 && <b className="dp-badge">{(st ? 1 : 0) + (dari || smp ? 1 : 0)}</b>}
+            </button>
           )}
           <p className="dp-info" role="status" aria-live="polite">
             {aktif ? <>Menampilkan <b>{idx.length}</b> dari {daftar.length} {satuan}</> : <>{daftar.length} {satuan}</>}
@@ -134,9 +124,37 @@ export default function Daftar({ items, p, path, params = {}, kelas = "", tag = 
         </div>
       )}
       {idx.length === 0 && daftar.length > 0 && teks && (
-        <div className="card dp-kosong" role="status"><b>Tidak ada {satuan} yang cocok</b><p className="muted" style={{ margin: "4px 0 8px" }}>Coba kata lain atau hapus saringan.</p><button type="button" className="btn ghost sm" onClick={reset}>Hapus saringan</button></div>
+        <div className="kosong kosong2 dp-kosong" role="status"><b>Tidak ada {satuan} yang cocok</b><p className="muted" style={{ margin: "4px 0 8px" }}>Coba kata lain atau hapus saringan.</p><button type="button" className="btn ghost sm" onClick={reset}>Hapus saringan</button></div>
       )}
       <T className={kelas} ref={wadah as never}>{isi}</T>
+      <BottomSheet open={sheet} onClose={() => setSheet(false)} judul="Filter dan urutkan" aksi={<>
+        <button type="button" className="btn green block" onClick={() => setSheet(false)}>Tampilkan {idx.length} {satuan}</button>
+        {(st || dari || smp) && <button type="button" className="btn ghost block" onClick={() => { setSt(""); setDari(""); setSmp(""); setHal(undefined); simpan(q, "", undefined, "", ""); }}>Hapus saringan</button>}
+      </>}>
+        {tampilSaring && (
+          <div className="dp-grup" role="group" aria-label="Saring status">
+            <span className="dp-judul">Status</span>
+            <div className="dp-segmen">
+              <button type="button" className={`dp-chip ${st === "" ? "on" : ""}`} aria-pressed={st === ""} onClick={() => { setSt(""); setHal(undefined); simpan(q, ""); }}>Semua ({ragam.reduce((a, [, n]) => a + n, 0)})</button>
+              {ragam.map(([l, n]) => <button key={l} type="button" className={`dp-chip ${st === l ? "on" : ""}`} aria-pressed={st === l} onClick={() => { setSt(l); setHal(undefined); simpan(q, l); }}>{l} ({n})</button>)}
+            </div>
+          </div>
+        )}
+        {adaTanggal && (
+          <div className="dp-grup" role="group" aria-label="Saring tanggal">
+            <span className="dp-judul">Tanggal</span>
+            <div className="dp-segmen">
+              <button type="button" className="dp-chip" onClick={() => { const h = hariLokal(0); ubahTgl(h, h); }}>Hari ini</button>
+              <button type="button" className="dp-chip" onClick={() => { ubahTgl(hariLokal(-6), hariLokal(0)); }}>7 hari</button>
+              <button type="button" className="dp-chip" onClick={() => { const n = new Date(); ubahTgl(`${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-01`, hariLokal(0)); }}>Bulan ini</button>
+            </div>
+            <div className="dp-tgl">
+              <label>Dari <input type="date" value={dari} max={smp || undefined} onChange={(e) => ubahTgl(e.target.value, smp)} /></label>
+              <label>Sampai <input type="date" value={smp} min={dari || undefined} onChange={(e) => ubahTgl(dari, e.target.value)} /></label>
+            </div>
+          </div>
+        )}
+      </BottomSheet>
       <Pager h={h} path={path} params={{ ...params, cari: q || undefined, st: st || undefined, tgl1: dari || undefined, tgl2: smp || undefined }} satuan={satuan} param={param} />
     </>
   );

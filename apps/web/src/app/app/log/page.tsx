@@ -47,7 +47,7 @@ export default async function Log({ searchParams }: { searchParams: Promise<{ t?
             </section>);
         })} />
       ) : (
-        <Daftar p={sp.hal} path="/app/log" params={{ t: tab }} kelas="mlist" satuan="manifest" ukuran={15} tanpaSaring items={rows.map((m) => <ManifestBaris key={m.id} m={m} />)} />
+        <Daftar p={sp.hal} path="/app/log" params={{ t: tab }} kelas="mlist" satuan="manifest" ukuran={10} tanpaSaring items={rows.map((m) => <ManifestBaris key={m.id} m={m} />)} />
       )}
       {!r.error && rows.length === 0 && <div className="card kosong-kartu"><span className="kosong-ik"><Icon name="layers" size={28} /></span><b>Belum ada riwayat</b></div>}
       <Link href="/app/pusat" className="btn ghost block">Menu lainnya: kas, kendala, klaim, akun</Link>

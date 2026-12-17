@@ -14,6 +14,7 @@ import { isiCurah, terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, se
 import Potong from "@/components/Potong";
 import BackLink from "@/components/BackLink";
 import ReconPanel, { type Recon } from "@/components/ReconPanel";
+import TombolKonfirmasi from "@/components/ui/Konfirmasi";
 
 export const metadata: Metadata = { title: "Manifest" };
 type Place = { code: string; city: string; name: string };
@@ -168,7 +169,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
               <input type="hidden" name="id" value={m.id} />
               <h2 className="cardh">Hapus manifest</h2>
               <p className="hint">{m.shipments.length === 0 ? "Manifest ini masih kosong. Kalau dibuat keliru, hapus saja lalu buat yang baru." : `Manifest ini berisi ${m.shipments.length} resi. Bila dihapus, semua resi dilepas dan kembali ke "Sudah ditimbang", siap dimasukkan ke manifest lain.`}</p>
-              <SubmitButton className="btn ghost" style={{ borderColor: "var(--danger)", color: "var(--danger)" }} steps={["Menghapus manifest…"]}>Hapus manifest</SubmitButton>
+              <TombolKonfirmasi bahaya className="btn ghost danger-outline" judul="Hapus manifest ini?" pesan="Manifest dihapus dan resi di dalamnya dilepas kembali. Tindakan ini tidak bisa dibatalkan." labelYa="Ya, hapus manifest" steps={["Menghapus manifest…"]}>Hapus manifest</TombolKonfirmasi>
             </form>)}
   {kasirAsal && (          <form action={segelManifest} className="card rbsek">
               <h2 className="cardh">Ikat dan serahkan ke Operasional</h2><input type="hidden" name="id" value={m.id} />

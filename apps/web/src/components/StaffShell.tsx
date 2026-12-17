@@ -1,3 +1,4 @@
+import TombolKonfirmasi from "./ui/Konfirmasi";
 import { CAN_CREATE_ORDER, OWNER_VIEW, ROLE_LABEL } from "@kamil/core";
 import Sidebar from "./Sidebar";
 import StaffHeader from "./StaffHeader";
@@ -96,7 +97,7 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
       <Sidebar tabs={samingTanda} footer={
         <div className="who">
           <div className="whorow"><span className="avatar">{initials(me.name)}</span><div><b>{rapikanNama(me.name)}</b><small>{role}{me.branchName ? ` · ${me.branchName}` : ""}</small></div></div>
-          <form action={keluar}><button className="sout"><Icon name="out" size={18} /> Keluar</button></form>
+          <form action={keluar}><TombolKonfirmasi bahaya className="sout" judul="Keluar dari aplikasi?" pesan="Anda perlu masuk lagi dengan email dan kata sandi." labelYa="Ya, keluar" steps={["Keluar…"]}><Icon name="out" size={18} /> Keluar</TombolKonfirmasi></form>
         </div>
       } />
       <div className="appmain">

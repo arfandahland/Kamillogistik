@@ -7,6 +7,7 @@ import BackLink from "@/components/BackLink";
 import SubmitButton from "@/components/SubmitButton";
 import { hapusResi } from "./actions";
 import PilihSemua from "./PilihSemua";
+import TombolKonfirmasi from "@/components/ui/Konfirmasi";
 
 export const metadata: Metadata = { title: "Hapus resi" };
 type Baris = { id: string; resi_no: string; status: string; pengirim: string; penerima: string; tujuan: string | null; dibuat: string; bisa: boolean };
@@ -45,7 +46,7 @@ export default async function HapusResiPage({ searchParams }: { searchParams: Pr
             <label className="f" htmlFor="hp-al">Alasan (wajib)</label>
             <input id="hp-al" name="alasan" required minLength={3} maxLength={300} autoComplete="off" placeholder="Contoh: data contoh, data uji coba" />
             <label style={{ display: "flex", gap: 10, alignItems: "center" }}><input type="checkbox" name="yakin" value="ya" required style={{ width: 22, height: 22 }} /> Saya paham ini permanen dan tidak bisa dibatalkan.</label>
-            <SubmitButton className="btn ghost" style={{ borderColor: "var(--danger)", color: "var(--danger)" }} steps={["Menghapus resi…", "Membersihkan data terkait…"]}>Hapus resi terpilih</SubmitButton>
+            <TombolKonfirmasi bahaya className="btn ghost danger-outline" judul="Hapus resi terpilih?" pesan="Resi dan data terkait dihapus permanen. Tidak bisa dikembalikan." labelYa="Ya, hapus permanen" steps={["Menghapus resi…"]}>Hapus resi terpilih</TombolKonfirmasi>
           </div>
         </form>
       )}

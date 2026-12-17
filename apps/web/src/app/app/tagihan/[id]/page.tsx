@@ -12,6 +12,7 @@ import { aturTempo, batalkanBayar, catatBayar, hardcopyDiterima } from "../../ad
 import { requireRole } from "@/lib/auth";
 import { SKEMA_NAMA, teksJatuhTempo, teksPengingat } from "@/lib/tagih";
 import BackLink from "@/components/BackLink";
+import TombolKonfirmasi from "@/components/ui/Konfirmasi";
 
 export const metadata: Metadata = { title: "Detail Tagihan" };
 const STATUS: Record<string, { t: string; cls: string }> = { UNPAID: { t: "Belum dibayar", cls: "new" }, PARTIAL: { t: "Dibayar sebagian", cls: "part" }, OVERDUE: { t: "Lewat tempo", cls: "late" }, PAID: { t: "Lunas", cls: "done" } };
@@ -58,7 +59,7 @@ export default async function TagihanDetail({ params, searchParams }: { params: 
                   <input type="hidden" name="id" value={inv.id} /><input type="hidden" name="bayar" value={(p as { id?: string }).id ?? ""} />
                   <p style={{ margin: 0 }}><b>{rupiah(p.amount)}</b> · {p.method === "TRANSFER" ? "Transfer" : "Tunai"} · {tanggal(p.at)}{p.reference ? ` · ${p.reference}` : ""}</p>
                   <div className="row"><input name="alasan" required minLength={5} maxLength={200} placeholder="Alasan membatalkan (wajib)" aria-label="Alasan membatalkan pembayaran" autoComplete="off" />
-                    <SubmitButton className="btn ghost" style={{ borderColor: "var(--danger)", color: "var(--danger)" }} steps={["Membatalkan pembayaran…"]}>Batalkan</SubmitButton></div>
+                    <TombolKonfirmasi bahaya className="btn ghost danger-outline" judul="Batalkan pembayaran ini?" pesan="Catatan pembayaran dibatalkan dan tagihan kembali belum lunas." labelYa="Ya, batalkan" steps={["Membatalkan pembayaran…"]}>Batalkan</TombolKonfirmasi></div>
                 </form>))}
             </section>
           )}

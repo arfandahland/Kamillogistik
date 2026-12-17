@@ -8,6 +8,7 @@ import PilihSemua from "@/components/PilihSemua";
 import StatusPill from "@/components/ui/StatusPill";
 import ArahBadge from "@/components/ui/ArahBadge";
 import FotoDokumen from "@/components/FotoDokumen";
+import Daftar from "@/components/Daftar";
 import { tempatkanResi, simpanQc, bypassPic, pilihTerusan } from "./actions";
 
 export const metadata: Metadata = { title: "Penempatan dan QC Gudang" };
@@ -21,7 +22,7 @@ type Papan = {
 };
 
 /** Papan gudang: kartu per gudang, dua tab (Pending Penempatan, QC Tujuan). Admin Depo (PIC Pelabuhan) melihat pending dengan tombol bypass. */
-export default async function Gudang({ searchParams }: { searchParams: Promise<{ tab?: string; ok?: string; e?: string }> }) {
+export default async function Gudang({ searchParams }: { searchParams: Promise<{ tab?: string; ok?: string; e?: string; hal?: string }> }) {
   const me = await requireRole(["HUB_MANAGER", "DEPO"]);
   const sp = await searchParams;
   const bisaTempatkan = me.role !== "DEPO";
@@ -51,14 +52,14 @@ export default async function Gudang({ searchParams }: { searchParams: Promise<{
             <form action={tempatkanResi} className="stack">
               <p className="muted" style={{ margin: 0 }}>Centang resi, lalu pilih gudang tujuan.</p>
               <PilihSemua />
-              {p.pending.map((x) => (
+              <Daftar p={sp.hal} path="/app/gudang" params={{ tab }} satuan="resi" kelas="stack" tanpaCari tanpaSaring items={p.pending.map((x) => (
                 <label key={x.id} className="pilihbaris">
                   <input type="checkbox" name="ids" value={x.id} />
                   <span className="mono">{x.resiNo}</span>
                   <ArahBadge arah={x.arah} kota={p.kota} namaTujuan={x.regency} />
                   <span className="muted">{x.koli} koli</span>
                 </label>
-              ))}
+              ))} />
               <div className="pilihaksi">
                 {p.gudang.map((g, i) => (
                   <button key={g.id} type="submit" name="gudang" value={g.id} className={i === 0 ? "btn" : "btn ghost"}>Masuk {g.nama}</button>
@@ -66,7 +67,7 @@ export default async function Gudang({ searchParams }: { searchParams: Promise<{
               </div>
             </form>
           )}
-          {!bisaTempatkan && p.pending.map((x) => (
+          {!bisaTempatkan && <Daftar p={sp.hal} path="/app/gudang" params={{ tab }} satuan="resi" kelas="stack" tanpaCari tanpaSaring items={p.pending.map((x) => (
             <form key={x.id} action={bypassPic} className="stack gdgbaris">
               <div className="pilihbaris">
                 <span className="mono">{x.resiNo}</span>
@@ -77,13 +78,13 @@ export default async function Gudang({ searchParams }: { searchParams: Promise<{
               <input name="alasan" required minLength={5} placeholder="Alasan bypass (wajib)" aria-label="Alasan bypass" />
               <button type="submit" className="btn ghost">Bypass: langsung siap kirim</button>
             </form>
-          ))}
+          ))} />}
         </section>
       )}
       {p && tab === "qc" && (
         <section className="stack">
           {p.qc.length === 0 && <div className="card"><p className="muted" style={{ margin: 0 }}>Belum ada barang yang menunggu QC.</p></div>}
-          {p.qc.map((x) => (
+          <Daftar p={sp.hal} path="/app/gudang" params={{ tab }} satuan="resi" kelas="stack" tanpaCari tanpaSaring items={p.qc.map((x) => (
             <form key={x.id} action={simpanQc} className="card stack">
               <div className="pilihbaris">
                 <span className="mono">{x.resiNo}</span>
@@ -99,7 +100,7 @@ export default async function Gudang({ searchParams }: { searchParams: Promise<{
               <textarea name="catatan" rows={2} placeholder="Catatan kondisi (wajib bila rusak atau kurang koli)" aria-label="Catatan kondisi" />
               <button type="submit" className="btn">Simpan hasil QC</button>
             </form>
-          ))}
+          ))} />
         </section>
       )}
       {p && tab === "terusan" && (

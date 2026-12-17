@@ -1,5 +1,5 @@
-/** Pembagi halaman untuk daftar panjang: 15 baris per halaman, nomor halaman lewat alamat (?hal=2), tanpa JavaScript. */
-export const UKURAN_HALAMAN = 15;
+/** Pembagi halaman untuk daftar panjang: 10 baris per halaman, nomor halaman lewat alamat (?hal=2), tanpa JavaScript. */
+export const UKURAN_HALAMAN = 10;
 
 export type Halaman<T> = { tampil: T[]; p: number; halaman: number; total: number; dari: number; sampai: number; ukuran: number };
 

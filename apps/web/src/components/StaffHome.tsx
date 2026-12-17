@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { STATUS_LABEL, type AnyStatus } from "@kamil/core";
+import MenuAksi from "./ui/MenuAksi";
 import Icon from "./Icon";
 import { tanggalWaktu } from "@/lib/brand";
 import { statusMeta } from "@/lib/ui";
@@ -86,7 +87,8 @@ export default function StaffHome({ rows, stats, pending, tab, q, canCreate, err
           <div className="cards-m stagger">{rows.map((r) => {
               const m = statusMeta(r.status);
               return (
-                <Link key={r.id} href={`/app/resi/${r.id}`} className={`card resi lift st-${m.pill || "jalan"}`}>
+                <div key={r.id} className="resi-wrap">
+                <Link href={`/app/resi/${r.id}`} className={`card resi lift st-${m.pill || "jalan"}`}>
                   <span className={`ic ${m.tone}`}><Icon name={m.icon} size={24} /></span>
                   <span className="meta">
                     <span className="toprow"><b className="no">{r.resiNo}</b><span className={`pill ${m.pill}`}>{STATUS_LABEL[r.status] ?? r.status}</span></span>
@@ -96,6 +98,12 @@ export default function StaffHome({ rows, stats, pending, tab, q, canCreate, err
                     <span className="prog" style={{ display: "block" }}><i style={{ width: `${m.pct}%` }} /></span>
                   </span>
                 </Link>
+                <MenuAksi judul={`Aksi untuk ${r.resiNo}`} label={`Aksi untuk ${r.resiNo}`} aksi={[
+                  { t: "Buka detail resi", ikon: "file", href: `/app/resi/${r.id}` },
+                  { t: "Salin nomor resi", d: r.resiNo, salin: r.resiNo },
+                  { t: "Bagikan lacak ke WhatsApp", d: "Hanya nomor resi dan tautan lacak", wa: `Resi Kamil Logistik Express ${r.resiNo}. Lacak posisi barang: https://kamillogistik.com/lacak/${r.resiNo}` },
+                ]} />
+                </div>
               );
             })}</div>
 

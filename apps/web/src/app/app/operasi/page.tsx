@@ -1,3 +1,4 @@
+import TugasDriverSheet from "@/components/TugasDriverSheet";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MODA_LABEL } from "@kamil/core";
@@ -119,16 +120,7 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
               <div className="tgshead"><b className="mono">{m.kode}</b><span className={`pill ${m.driverNama ? "go" : "wait"}`}>{m.driverNama ?? "Belum ada Driver"}</span></div>
               <p className="tgsrute"><span>{m.asal ?? "-"}</span><Icon name="arrow" size={16} /><span>{m.tujuan ?? "-"}</span></p>
               <p className="sekmeta">{MODA_LABEL[m.moda]} · {m.resi} resi</p>
-              <form action={tugaskanDriver} className="tgsform">
-                <input type="hidden" name="id" value={m.id} />
-                <label className="tgslabel"><span>Pilih Driver</span>
-                  <select name="driver" defaultValue={m.driverId ?? ""} aria-label={`Driver untuk ${m.kode}`}>
-                    <option value="">Tanpa Driver</option>
-                    {drivers.map((d) => <option key={d.id} value={d.id}>{d.nama} ({d.resi} resi)</option>)}
-                  </select>
-                </label>
-                <SubmitButton className="btn green block" steps={["Menyimpan…"]}>{m.driverId ? "Alihkan Driver" : "Tugaskan Driver"}</SubmitButton>
-              </form>
+              <TugasDriverSheet id={m.id} kode={m.kode} driverId={m.driverId ?? null} drivers={drivers} aksi={tugaskanDriver} />
             </div>))} />
         </section>)}
 

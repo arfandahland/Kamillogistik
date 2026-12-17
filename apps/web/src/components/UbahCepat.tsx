@@ -1,5 +1,6 @@
 import { staffRpc } from "@/lib/supabase/server";
 import SubmitButton from "./SubmitButton";
+import UbahSheet from "./UbahSheet";
 import SumberPelanggan from "./SumberPelanggan";
 import { ubahBayar, ubahSumber } from "@/app/app/revisi/actions";
 
@@ -20,17 +21,15 @@ export default async function UbahCepat({ id, status, caraBayar, tujuanSulsel }:
     <section className="card ubahcepat" aria-label="Ubah cepat">
       <h2 className="tbjudul">Ubah cepat</h2>
       <div className="ucgrid">
-        <details className="ucitem">
-          <summary><span className="ucv"><span className="muted">Sumber pelanggan</span><b>{i?.sumber ? NAMA_SUMBER[i.sumber] : "Belum dicatat"}{i?.sumber === "MARKETING" && i.marketingNama ? `: ${i.marketingNama}` : ""}</b></span><span className="btn ghost sm">Ubah</span></summary>
-          <form action={ubahSumber} className="stack" style={{ marginTop: 10 }}>
+        <UbahSheet label="Sumber pelanggan" nilai={`${i?.sumber ? NAMA_SUMBER[i.sumber] : "Belum dicatat"}${i?.sumber === "MARKETING" && i.marketingNama ? `: ${i.marketingNama}` : ""}`} judul="Ubah sumber pelanggan">
+          <form action={ubahSumber} className="stack">
             <input type="hidden" name="id" value={id} />
             <SumberPelanggan daftar={mkt.data ?? []} />
-            <SubmitButton steps={["Menyimpan sumber…"]}>Simpan sumber</SubmitButton>
+            <SubmitButton className="btn green block" steps={["Menyimpan sumber…"]}>Simpan sumber</SubmitButton>
           </form>
-        </details>
-        <details className="ucitem">
-          <summary><span className="ucv"><span className="muted">Cara bayar</span><b>{NAMA_BAYAR[cara] ?? "Belum dicatat"}</b></span><span className="btn ghost sm">Ubah</span></summary>
-          <form action={ubahBayar} className="stack" style={{ marginTop: 10 }}>
+        </UbahSheet>
+        <UbahSheet label="Cara bayar" nilai={NAMA_BAYAR[cara] ?? "Belum dicatat"} judul="Ubah cara bayar">
+          <form action={ubahBayar} className="stack">
             <input type="hidden" name="id" value={id} />
             <fieldset className="kchips rbf" aria-label="Cara bayar">
               <legend className="f">Cara bayar</legend>
@@ -39,9 +38,9 @@ export default async function UbahCepat({ id, status, caraBayar, tujuanSulsel }:
               <label className="kchip" style={tujuanSulsel ? undefined : { opacity: 0.5 }}><input type="radio" name="bayar" value="COD" defaultChecked={cara === "COD"} disabled={!tujuanSulsel} /> COD</label>
               {!tujuanSulsel && <p className="hint" style={{ flexBasis: "100%", margin: 0 }}>COD hanya untuk tujuan Sulawesi Selatan.</p>}
             </fieldset>
-            <SubmitButton steps={["Menyimpan cara bayar…"]}>Simpan cara bayar</SubmitButton>
+            <SubmitButton className="btn green block" steps={["Menyimpan cara bayar…"]}>Simpan cara bayar</SubmitButton>
           </form>
-        </details>
+        </UbahSheet>
       </div>
     </section>
   );

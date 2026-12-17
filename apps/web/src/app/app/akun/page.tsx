@@ -10,6 +10,7 @@ import TombolPanduan from "@/components/TombolPanduan";
 import { keluar } from "../actions";
 import { ubahProfil } from "./actions";
 import { grupPusat } from "@/lib/pusat";
+import TombolKonfirmasi from "@/components/ui/Konfirmasi";
 
 export const metadata: Metadata = { title: "Akun Saya" };
 
@@ -80,7 +81,7 @@ export default async function Akun({ searchParams }: { searchParams: Promise<{ e
             <div className="akunaksi">
               <TombolPanduan />
               <Link href="/app/sandi" className="btn ghost"><Icon name="key" size={20} /> Ganti kata sandi</Link>
-              <form action={keluar}><button className="btn ghost" style={{ borderColor: "var(--danger)", color: "var(--danger)" }}><Icon name="out" size={20} /> Keluar</button></form>
+              <form action={keluar}><TombolKonfirmasi bahaya className="btn ghost danger-outline" judul="Keluar dari aplikasi?" pesan="Anda perlu masuk lagi dengan email dan kata sandi." labelYa="Ya, keluar" steps={["Keluar…"]}><Icon name="out" size={20} /> Keluar</TombolKonfirmasi></form>
             </div>
           </section>
         </>

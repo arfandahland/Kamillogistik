@@ -1,4 +1,5 @@
 "use client";
+import { KonfirmasiAksi } from "./ui/Konfirmasi";
 import { useState, useTransition } from "react";
 import { LABEL_STATUS_LAMARAN, STATUS_LAMARAN, type StatusLamaran } from "@kamil/core";
 import { hapusLamaran, ubahLamaran } from "@/app/app/lamaran/actions";
@@ -31,7 +32,7 @@ export default function LamaranKartu({ a, posisi, pesan, prioritas = "" }: { a: 
       </select>
       <label className="f" htmlFor={`c-${a.id}`}>Catatan HRD</label>
       <textarea id={`c-${a.id}`} rows={2} maxLength={500} value={cat} onChange={(e) => setCat(e.target.value)} onBlur={() => cat !== (a.hrdNote ?? "") && simpan(st)} placeholder="Contoh: wawancara Senin 10.00" />
-      <button type="button" className="btn ghost" style={{ borderColor: "var(--danger)", color: "var(--danger)" }} disabled={pending} onClick={() => { if (confirm(`Hapus lamaran ${a.name}? CV ikut terhapus dan tidak bisa dikembalikan.`)) start(async () => { const r = await hapusLamaran(a.id); if (!r.ok) setErr(r.error ?? "Gagal."); }); }}>Hapus lamaran</button>
+      <KonfirmasiAksi bahaya className="btn ghost danger-outline" disabled={pending} judul={`Hapus lamaran ${a.name}?`} pesan="CV ikut terhapus dan tidak bisa dikembalikan." labelYa="Ya, hapus lamaran" onYa={() => { start(async () => { const r = await hapusLamaran(a.id); if (!r.ok) setErr(r.error ?? "Gagal."); }); }}>Hapus lamaran</KonfirmasiAksi>
       {err && <div className="err">{err}</div>}{saved && <span className="hint">Tersimpan.</span>}
     </article>
   );

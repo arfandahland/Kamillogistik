@@ -53,7 +53,7 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
       <div className="saring-bar"><SaringDropdown label="Status manifest" nilai={tab} opsi={TABS.map((t) => ({ k: t.k, t: t.t }))} dasar="/app/manifest" nama="s" /></div>
       {r.error && <div className="err">{r.error}</div>}
       <BatasData n={rows.length} batas={300} satuan="manifest" />
-      <Daftar p={sp.hal} path="/app/manifest" params={{ s: tab }} kelas="mlist" satuan="manifest" ukuran={15} tanpaSaring items={rows.map((m) => (
+      <Daftar p={sp.hal} path="/app/manifest" params={{ s: tab }} kelas="mlist" satuan="manifest" ukuran={10} tanpaSaring items={rows.map((m) => (
           <Link key={m.id} href={`/app/manifest/${m.id}`} className="card mrow lift">
             <Icon name={m.mode === "UDARA" ? "plane" : m.mode === "DARAT" ? "truck" : "ship"} size={22} />
             <span className="mk"><b>{m.code}</b><small>{[m.carrier, m.container].filter(Boolean).join(" · ") || "Pengangkut belum diisi"}</small></span>

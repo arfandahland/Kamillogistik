@@ -7,6 +7,7 @@ import { staffRpc } from "@/lib/supabase/server";
 import { tanggalWaktu } from "@/lib/brand";
 import { buatPetugas, resetSandi, ubahPetugas, ubahStatusPetugas } from "../admin-actions";
 import BackLink from "@/components/BackLink";
+import TombolKonfirmasi from "@/components/ui/Konfirmasi";
 
 export const metadata: Metadata = { title: "Daftar Petugas" };
 type S = { id: string; name: string; email: string; role: string; branchName: string | null; depoJenis?: string | null; status: string; lastLogin: string | null };
@@ -58,7 +59,7 @@ export default async function Petugas({ searchParams }: { searchParams: Promise<
                 <SubmitButton className="btn ghost" style={{ marginTop: 10 }} steps={["Memeriksa sandi…", "Menyimpan sandi baru…"]}>Simpan sandi baru</SubmitButton></form>
               {u.id !== me.userId && (
                 <form action={ubahStatusPetugas} style={{ marginTop: 14 }}><input type="hidden" name="id" value={u.id} /><input type="hidden" name="aktif" value={u.status === "ACTIVE" ? "0" : "1"} />
-                  <SubmitButton className="btn ghost" style={u.status === "ACTIVE" ? { borderColor: "var(--danger)", color: "var(--danger)" } : undefined} steps={["Memproses…", "Mencatat perubahan…"]}>{u.status === "ACTIVE" ? "Nonaktifkan petugas ini" : "Aktifkan kembali"}</SubmitButton></form>
+                  <TombolKonfirmasi bahaya={u.status === "ACTIVE"} className={u.status === "ACTIVE" ? "btn ghost danger-outline" : "btn ghost"} judul={u.status === "ACTIVE" ? "Nonaktifkan petugas ini?" : "Aktifkan kembali petugas ini?"} pesan={u.status === "ACTIVE" ? "Petugas tidak bisa masuk ke aplikasi sampai diaktifkan kembali." : "Petugas bisa masuk lagi ke aplikasi."} labelYa={u.status === "ACTIVE" ? "Ya, nonaktifkan" : "Ya, aktifkan"} steps={["Memproses…"]}>{u.status === "ACTIVE" ? "Nonaktifkan petugas ini" : "Aktifkan kembali"}</TombolKonfirmasi></form>
               )}
             </div>
           </details>

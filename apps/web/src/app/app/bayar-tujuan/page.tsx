@@ -4,6 +4,7 @@ import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
 import { rupiah, tanggalWaktu } from "@/lib/brand";
 import BackLink from "@/components/BackLink";
+import Daftar from "@/components/Daftar";
 import SubmitButton from "@/components/SubmitButton";
 import StatRow from "@/components/StatRow";
 import { tandaiSudahBayar } from "./actions";
@@ -12,7 +13,7 @@ export const metadata: Metadata = { title: "Bayar Tujuan" };
 type Row = { id: string; resiNo: string; pengirim: string; penerima: string; asal: string; tujuan: string; status: string; bayarAsal: number; invoiceNo: string | null; invoiceTotal: number | null; sudahBayar: boolean; gateMetode: string | null; gateJumlah: number | null; gateRef: string | null; gateCatatan: string | null; gateAt: string | null; gateOleh: string | null; tiba: string | null };
 const METODE: Record<string, string> = { TUNAI: "Tunai", TRANSFER: "Transfer", SUDAH_DI_ASAL: "Sudah dibayar di asal" };
 
-export default async function BayarTujuan({ searchParams }: { searchParams: Promise<{ tab?: string; ok?: string; e?: string }> }) {
+export default async function BayarTujuan({ searchParams }: { searchParams: Promise<{ tab?: string; ok?: string; e?: string; hal?: string }> }) {
   const me = await requireRole(["FINANCE_CABANG", "SUPER_ADMIN", "OWNER", "FINANCE"]);
   const sp = await searchParams;
   const tab = sp.tab === "sudah" ? "sudah" : "belum";
@@ -29,7 +30,7 @@ export default async function BayarTujuan({ searchParams }: { searchParams: Prom
       {(sp.e || r.error) && <div className="err" role="alert">{sp.e ?? r.error}</div>}
       <div className="chips"><Link className={`chip${tab === "belum" ? " on" : ""}`} href="/app/bayar-tujuan">Belum bayar</Link><Link className={`chip${tab === "sudah" ? " on" : ""}`} href="/app/bayar-tujuan?tab=sudah">Sudah bayar</Link></div>
       {rows.length === 0 && <div className="card muted">{tab === "belum" ? "Tidak ada barang yang menunggu konfirmasi bayar." : "Belum ada resi yang ditandai Sudah Bayar."}</div>}
-      {rows.map((c) => (
+      <Daftar p={sp.hal} path="/app/bayar-tujuan" params={{ tab }} satuan="resi" kelas="stack" items={rows.map((c) => (
         <div key={c.id} className="card stack">
           <div className="row" style={{ justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
             <div><Link href={`/app/resi/${c.id}`}><b>{c.resiNo}</b></Link><div className="muted small">{c.asal} → {c.tujuan} · {c.pengirim} → {c.penerima}</div>
@@ -58,7 +59,7 @@ export default async function BayarTujuan({ searchParams }: { searchParams: Prom
             </form>
           )}
         </div>
-      ))}
+      ))} />
     </main>
   );
 }
