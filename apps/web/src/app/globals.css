@@ -3575,3 +3575,15 @@ body:has(.appshell) main > .ok[role="status"], body:has(.appshell) main > .stack
   body:has(.studio) .appshell > *:not(.appmain) { display: none !important; }
   body:has(.studio) .appmain { padding: 0 !important; }
 }
+
+/* Ringkasan singkat di atas daftar aksi (lembar menu baris resi) */
+.ringkas { display: grid; gap: 8px; margin: 0 0 12px; padding: 12px 14px; border-radius: 16px; background: rgba(120, 200, 190, .12); border: 1px solid rgba(120, 200, 190, .25); }
+.ringkas > div { display: grid; grid-template-columns: 96px 1fr; gap: 8px; align-items: baseline; }
+.ringkas dt { font-size: 12.5px; opacity: .7; font-weight: 700; } .ringkas dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+
+/* Pilihan cara cetak: printer komputer atau Bluetooth */
+.segcara { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.segcara button { text-align: left; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(120, 200, 190, .3); background: rgba(255, 255, 255, .05); color: inherit; display: grid; gap: 4px; min-height: 64px; cursor: pointer; }
+.segcara button small { opacity: .75; font-size: 12px; line-height: 1.35; }
+.segcara button.on { border-color: var(--aqua, #5eead4); background: rgba(94, 234, 212, .14); box-shadow: 0 0 0 1px var(--aqua, #5eead4) inset; }
+@media (max-width: 480px) { .segcara { grid-template-columns: 1fr; } }

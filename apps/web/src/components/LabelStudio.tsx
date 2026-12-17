@@ -39,7 +39,7 @@ function KotakPotong({ d, cw, ch, bw, bh, garis, putar }: { d: LabelData | null;
   return (
     <div className={`lcell${garis ? " garis" : ""}`}>
       {d && (
-        <div className="lcellin" style={{ ["--lw" as string]: `${bw}mm`, ["--lh" as string]: `${bh}mm`, width: `${bw}mm`, height: `${bh}mm`, transform: `translate(-50%, -50%) ${putar ? "rotate(90deg) " : ""}scale(${s})` }}>
+        <div className={`lcellin${bw === 76 && bh === 100 ? " s76" : ""}`} style={{ ["--lw" as string]: `${bw}mm`, ["--lh" as string]: `${bh}mm`, width: `${bw}mm`, height: `${bh}mm`, transform: `translate(-50%, -50%) ${putar ? "rotate(90deg) " : ""}scale(${s})` }}>
           <Label d={d} />
         </div>
       )}
@@ -198,6 +198,9 @@ export default function LabelStudio({ labels, resiId, jenisAwal }: { labels: Lab
   const [jenis, setJenis] = useState<"barang" | "marking" | "master" | "induk" | "semua" | "banyak">(jenisAwal ? jenisAwal : barang.length > 1 ? "marking" : barang.length > 0 ? "barang" : "induk");
   const [pilih, setPilih] = useState<Set<number>>(() => new Set(barang.map((_, i) => i)));
   const [salin, setSalin] = useState(1);
+  const [cara, setCara] = useState<"komputer" | "bluetooth">("komputer");
+  useEffect(() => { try { if (localStorage.getItem("kamil.cara") === "bluetooth") setCara("bluetooth"); } catch { /* abaikan */ } }, []);
+  const pilihCara = (c: "komputer" | "bluetooth") => { setCara(c); try { localStorage.setItem("kamil.cara", c); } catch { /* abaikan */ } };
   const [info, setInfo] = useState("");
   const wrap = useRef<HTMLDivElement>(null);
   const [skala, setSkala] = useState(1);
@@ -320,15 +323,30 @@ export default function LabelStudio({ labels, resiId, jenisAwal }: { labels: Lab
           </div>
         </div>
 
+        <div className="ctlgroup">
+          <b>Cara cetak</b>
+          <div className="segcara" role="group" aria-label="Cara cetak">
+            <button type="button" className={cara === "komputer" ? "on" : ""} aria-pressed={cara === "komputer"} onClick={() => pilihCara("komputer")}><b>Printer komputer</b><small>Printer kantor yang sudah tersambung ke komputer (kabel, WiFi, jaringan)</small></button>
+            <button type="button" className={cara === "bluetooth" ? "on" : ""} aria-pressed={cara === "bluetooth"} onClick={() => pilihCara("bluetooth")}><b>Printer Bluetooth</b><small>Printer label kecil lewat HP</small></button>
+          </div>
+        </div>
+
+        {cara === "komputer" ? (
+          <>
+            <div className="studiobtns">
+              <button type="button" className="btn shine" onClick={() => window.print()} disabled={daftar.length === 0}><Icon name="print" size={22} /> Cetak {daftar.length} label{lembarMode ? ` (${lembarList.length} lembar)` : ""}</button>
+              <button type="button" className="btn ghost" onClick={() => { setInfo("Di jendela cetak, pilih tujuan “Simpan sebagai PDF”."); setTimeout(() => window.print(), 300); }} disabled={daftar.length === 0}><Icon name="file" size={20} /> Simpan sebagai PDF</button>
+            </div>
+            <p className="hint">Jendela cetak browser akan terbuka: pilih printer kantor, ukuran kertas sama dengan pilihan di atas, Margin “None/Tidak ada”, Skala 100%. Untuk banyak label dalam satu lembar, pilih “Lembar potong” di Ukuran kertas. Supaya langsung tercetak tanpa jendela, buka Chrome komputer kasir dengan opsi --kiosk-printing.</p>
+          </>
+        ) : (
+          <BtPrint label={`Bluetooth: kirim ${daftar.length} label ke printer`} ambil={() => Array.from(document.querySelectorAll<HTMLElement>(".previewbox .lbl"))} />
+        )}
         <div className="studiobtns">
-          <button type="button" className="btn shine" onClick={() => window.print()} disabled={daftar.length === 0}><Icon name="print" size={22} /> Cetak {daftar.length} label{lembarMode ? ` (${lembarList.length} lembar)` : ""}</button>
-          <button type="button" className="btn ghost" onClick={() => { setInfo("Di jendela cetak, pilih tujuan “Simpan sebagai PDF”."); setTimeout(() => window.print(), 300); }} disabled={daftar.length === 0}><Icon name="file" size={20} /> Simpan sebagai PDF</button>
           <button type="button" className="btn ghost" onClick={salinKode}><Icon name="copy" size={20} /> Salin kode resi</button>
           <a className="btn wa" href={wa} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Kirim kode ke WhatsApp</a>
         </div>
-        <BtPrint label={`Bluetooth: kirim ${daftar.length} label ke printer`} ambil={() => Array.from(document.querySelectorAll<HTMLElement>(".previewbox .lbl"))} />
         {info && <div className="ok" role="status" style={{ marginTop: 10 }}>{info}</div>}
-        {lembarMode && <p className="hint">Di jendela cetak: pilih printer (misalnya Epson L3250), ukuran kertas sama dengan pilihan di atas, Margin “None/Tidak ada”, Skala 100% (bukan “Fit to page”). Supaya langsung tercetak tanpa jendela, buka Chrome dengan opsi --kiosk-printing.</p>}
         <p className="hint">Tempel label di sisi atas dus yang rata, jangan menutupi lipatan lakban. Cek hasil pindai dengan menu Pindai setelah mencetak.</p>
       </section>
 
