@@ -3556,3 +3556,22 @@ body:has(.appshell) main > .ok[role="status"], body:has(.appshell) main > .stack
 /* Skeleton daftar */
 .skel-baris { display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: center; padding: 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); }
 .skel-baris .skel-ic { width: 48px; height: 48px; border-radius: 14px; } .skel-teks { display: grid; gap: 8px; } .skel-teks > i { display: block; height: 12px; border-radius: 6px; } .skel-teks > i:first-child { width: 55%; } .skel-teks > i:last-child { width: 80%; }
+
+/* Lembar potong: beberapa label per kertas (printer biasa), tinggal digunting. Label diskalakan pas di tiap kotak. */
+.lsheet { display: grid; box-sizing: border-box; background: #fff; break-inside: avoid; page-break-inside: avoid; }
+.lcell { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.lcell.garis { outline: 1px dashed #777; outline-offset: -0.5px; }
+.lcellin { position: absolute; left: 50%; top: 50%; transform-origin: center center; }
+.lcellin .lbl { width: var(--lw); height: var(--lh); }
+.preview .lsheet { box-shadow: 0 6px 20px rgba(7, 47, 41, .25); margin-bottom: 12px; }
+.sheet.lembar-sheet { display: block; }
+.lembarset .lsetgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 10px 0; }
+.lembarset .lsetgrid label { display: grid; gap: 4px; font-weight: 700; font-size: 13px; }
+.lembarset .lcek { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 6px; }
+@media print { .sheet.printonly .lsheet { break-after: page; box-shadow: none; margin: 0; } .sheet.printonly .lsheet:last-child { break-after: auto; } .sheet.printonly .lcellin .lbl { break-after: avoid; border-radius: 0; } }
+/* Cetak label: cangkang aplikasi tidak boleh memakan tinggi halaman (sebelumnya menambah lembar kosong) */
+@media print {
+  html:has(.studio), body:has(.studio), body:has(.studio) .page, body:has(.studio) .appshell, body:has(.studio) .appmain { min-height: 0 !important; height: auto !important; overflow: visible !important; }
+  body:has(.studio) .appshell > *:not(.appmain) { display: none !important; }
+  body:has(.studio) .appmain { padding: 0 !important; }
+}

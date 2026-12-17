@@ -12,14 +12,49 @@ export type LabelData = {
   tagihan?: { tipe: string; dasar: string; rumus: string; biayaLain: number; total: number } | null; varian?: "marking" | "master" | "banyak"; manifest?: string | null; layanan?: string | null; cbm?: number | null; beratTotal?: number | null;
 };
 
-type Ukuran = "10x15" | "76x100" | "76x50" | "a6" | "a4";
+type Ukuran = "10x15" | "76x100" | "76x50" | "a6" | "a4" | "lembar";
 const UKURAN: Record<Ukuran, { nama: string; ket: string; w: number; h: number; page: string; cols: number }> = {
   "10x15": { nama: "10 × 15 cm", ket: "Printer label (thermal)", w: 100, h: 150, page: "100mm 150mm", cols: 1 },
   "76x100": { nama: "76 × 100 mm", ket: "Printer label standar 76 mm", w: 76, h: 100, page: "76mm 100mm", cols: 1 },
   "76x50": { nama: "76 × 50 mm", ket: "Setengah label 76×100, untuk barang banyak", w: 76, h: 50, page: "76mm 50mm", cols: 1 },
   a6: { nama: "A6", ket: "Kertas A6 / stiker besar", w: 105, h: 148, page: "105mm 148mm", cols: 1 },
   a4: { nama: "A4, 4 label per lembar", ket: "Printer kantor biasa", w: 98, h: 140, page: "A4", cols: 2 },
+  lembar: { nama: "Lembar potong (atur sendiri)", ket: "Printer biasa (Epson L3250 dll.): 4 label per kertas, tinggal digunting", w: 210, h: 297, page: "210mm 297mm", cols: 1 },
 };
+
+/** Pengaturan lembar potong: ukuran kertas, jumlah kolom dan baris, margin. Disimpan di peramban kasir supaya tidak diatur ulang tiap cetak. */
+type Lembar = { kertas: "a4" | "a5" | "f4" | "a6" | "custom"; kw: number; kh: number; kolom: number; baris: number; margin: number; garis: boolean; lewati: number; putar: boolean };
+const KERTAS: Record<Exclude<Lembar["kertas"], "custom">, { nama: string; w: number; h: number }> = {
+  a4: { nama: "A4 (210×297)", w: 210, h: 297 }, a5: { nama: "A5 (148×210)", w: 148, h: 210 }, f4: { nama: "F4/Folio (215×330)", w: 215, h: 330 }, a6: { nama: "A6 (105×148)", w: 105, h: 148 },
+};
+const LEMBAR_AWAL: Lembar = { kertas: "a4", kw: 210, kh: 297, kolom: 2, baris: 2, margin: 5, garis: true, lewati: 0, putar: false };
+const PRESET: { nama: string; kolom: number; baris: number }[] = [{ nama: "2 per lembar", kolom: 1, baris: 2 }, { nama: "4 per lembar", kolom: 2, baris: 2 }, { nama: "6 per lembar", kolom: 2, baris: 3 }, { nama: "8 per lembar (pas)", kolom: 2, baris: 4 }];
+/** Ukuran asli tiap jenis label (mm); di lembar potong label diskalakan sampai pas di kotaknya. */
+const ASAL: Record<string, [number, number]> = { banyak: [76, 50], marking: [76, 100], master: [100, 150], barang: [100, 150], induk: [100, 150], semua: [100, 150] };
+const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, Number.isFinite(n) ? n : a));
+
+/** Satu kotak potong di lembar: label ditaruh di tengah dan diperbesar/diperkecil supaya pas, perbandingan tetap. */
+function KotakPotong({ d, cw, ch, bw, bh, garis, putar }: { d: LabelData | null; cw: number; ch: number; bw: number; bh: number; garis: boolean; putar: boolean }) {
+  const s = (putar ? Math.min(cw / bh, ch / bw) : Math.min(cw / bw, ch / bh)) * 0.985;
+  return (
+    <div className={`lcell${garis ? " garis" : ""}`}>
+      {d && (
+        <div className="lcellin" style={{ ["--lw" as string]: `${bw}mm`, ["--lh" as string]: `${bh}mm`, width: `${bw}mm`, height: `${bh}mm`, transform: `translate(-50%, -50%) ${putar ? "rotate(90deg) " : ""}scale(${s})` }}>
+          <Label d={d} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function LembarPotong({ isi, l, bw, bh }: { isi: (LabelData | null)[]; l: Lembar; bw: number; bh: number }) {
+  const cw = (l.kw - 2 * l.margin) / l.kolom, ch = (l.kh - 0.6 - 2 * l.margin) / l.baris;
+  return (
+    <div className="lsheet" style={{ width: `${l.kw}mm`, height: `${l.kh - 0.6}mm`, padding: `${l.margin}mm`, gridTemplateColumns: `repeat(${l.kolom}, 1fr)`, gridTemplateRows: `repeat(${l.baris}, 1fr)` }}>
+      {isi.map((d, i) => <KotakPotong key={i} d={d} cw={cw} ch={ch} bw={bw} bh={bh} garis={l.garis} putar={l.putar} />)}
+    </div>
+  );
+}
 const MM = 3.7795;
 const pasang = (l: LabelData[]) => { const o: [LabelData, LabelData | undefined][] = []; for (let i = 0; i < l.length; i += 2) o.push([l[i]!, l[i + 1]]); return o; }; // piksel per mm
 
@@ -166,7 +201,13 @@ export default function LabelStudio({ labels, resiId, jenisAwal }: { labels: Lab
   const [info, setInfo] = useState("");
   const wrap = useRef<HTMLDivElement>(null);
   const [skala, setSkala] = useState(1);
-  const u = UKURAN[ukuran];
+  const [lm, setLm] = useState<Lembar>(LEMBAR_AWAL);
+  useEffect(() => { try { const t = localStorage.getItem("kamil.lembar"); if (t) setLm({ ...LEMBAR_AWAL, ...JSON.parse(t), lewati: 0 }); } catch { /* abaikan */ } }, []);
+  const ubahLm = (p: Partial<Lembar>) => setLm((o) => { const n = { ...o, ...p }; if (p.kertas && p.kertas !== "custom") { n.kw = KERTAS[p.kertas].w; n.kh = KERTAS[p.kertas].h; } n.kolom = clamp(Math.round(n.kolom), 1, 6); n.baris = clamp(Math.round(n.baris), 1, 10); n.kw = clamp(n.kw, 40, 600); n.kh = clamp(n.kh, 40, 900); n.margin = clamp(n.margin, 0, 30); n.lewati = clamp(Math.round(n.lewati), 0, n.kolom * n.baris - 1); try { localStorage.setItem("kamil.lembar", JSON.stringify({ ...n, lewati: 0 })); } catch { /* abaikan */ } return n; });
+  useEffect(() => { try { if (localStorage.getItem("kamil.ukuran") === "lembar") setUkuran("lembar"); } catch { /* abaikan */ } }, []);
+  const pilihUkuran = (k: Ukuran) => { setUkuran(k); try { localStorage.setItem("kamil.ukuran", k === "lembar" ? "lembar" : ""); } catch { /* abaikan */ } };
+  const lembarMode = ukuran === "lembar";
+  const u = lembarMode ? { ...UKURAN.lembar, w: lm.kw, h: lm.kh, page: `${lm.kw}mm ${lm.kh}mm` } : UKURAN[ukuran];
   const dua = jenis === "banyak" && ukuran === "76x100";
 
   const daftar = useMemo(() => {
@@ -180,6 +221,17 @@ export default function LabelStudio({ labels, resiId, jenisAwal }: { labels: Lab
     }
     return out;
   }, [jenis, pilih, salin, induk, barang]);
+
+  const [bw, bh] = ASAL[jenis] ?? [76, 50];
+  const perLembar = lm.kolom * lm.baris;
+  const lembarList = useMemo(() => {
+    if (!lembarMode) return [] as (LabelData | null)[][];
+    const isi: (LabelData | null)[] = [...Array(lm.lewati).fill(null), ...daftar];
+    const out: (LabelData | null)[][] = [];
+    for (let i = 0; i < isi.length; i += perLembar) { const g = isi.slice(i, i + perLembar); while (g.length < perLembar) g.push(null); out.push(g); }
+    return out;
+  }, [lembarMode, daftar, lm.lewati, perLembar]);
+  const PRATINJAU = 4;
 
   useLayoutEffect(() => {
     const el = wrap.current; if (!el) return;
@@ -205,7 +257,7 @@ export default function LabelStudio({ labels, resiId, jenisAwal }: { labels: Lab
         <div className="ctlgroup" role="group" aria-label="Jenis label">
           <b>Label apa yang dicetak?</b>
           <div className="seg">
-            <button type="button" className={jenis === "banyak" ? "on" : ""} onClick={() => { setJenis("banyak"); setUkuran("76x100"); }} disabled={barang.length === 0}>Banyak koli (2 per lembar)</button>
+            <button type="button" className={jenis === "banyak" ? "on" : ""} onClick={() => { setJenis("banyak"); if (ukuran !== "lembar") setUkuran("76x100"); }} disabled={barang.length === 0}>Banyak koli (2 per lembar)</button>
             <button type="button" className={jenis === "marking" ? "on" : ""} onClick={() => setJenis("marking")} disabled={barang.length === 0}>Marking ringkas</button>
             <button type="button" className={jenis === "master" ? "on" : ""} onClick={() => setJenis("master")}>Resi induk</button>
             <button type="button" className={jenis === "barang" ? "on" : ""} onClick={() => setJenis("barang")} disabled={barang.length === 0}>Per barang (lengkap)</button>
@@ -229,12 +281,35 @@ export default function LabelStudio({ labels, resiId, jenisAwal }: { labels: Lab
           <b>Ukuran kertas</b>
           <div className="papers">
             {(Object.keys(UKURAN) as Ukuran[]).map((k) => (
-              <button key={k} type="button" className={`paper ${ukuran === k ? "on" : ""}`} onClick={() => setUkuran(k)} aria-pressed={ukuran === k}>
+              <button key={k} type="button" className={`paper ${ukuran === k ? "on" : ""}`} onClick={() => pilihUkuran(k)} aria-pressed={ukuran === k}>
                 <b>{UKURAN[k].nama}</b><small>{UKURAN[k].ket}</small>
               </button>
             ))}
           </div>
         </div>
+
+        {lembarMode && (
+          <div className="ctlgroup lembarset" role="group" aria-label="Atur lembar potong">
+            <b>Atur lembar potong</b>
+            <div className="chips">{PRESET.map((p) => <button key={p.nama} type="button" className={`chip ${lm.kolom === p.kolom && lm.baris === p.baris ? "on" : ""}`} aria-pressed={lm.kolom === p.kolom && lm.baris === p.baris} onClick={() => ubahLm({ kolom: p.kolom, baris: p.baris })}>{p.nama}</button>)}</div>
+            <div className="lsetgrid">
+              <label>Kertas
+                <select value={lm.kertas} onChange={(e) => ubahLm({ kertas: e.target.value as Lembar["kertas"] })}>
+                  {(Object.keys(KERTAS) as (keyof typeof KERTAS)[]).map((k) => <option key={k} value={k}>{KERTAS[k].nama}</option>)}
+                  <option value="custom">Ukuran sendiri</option>
+                </select>
+              </label>
+              {lm.kertas === "custom" && <><label>Lebar (mm)<input type="number" inputMode="numeric" min={40} max={600} value={lm.kw} onChange={(e) => ubahLm({ kw: Number(e.target.value) })} /></label><label>Tinggi (mm)<input type="number" inputMode="numeric" min={40} max={900} value={lm.kh} onChange={(e) => ubahLm({ kh: Number(e.target.value) })} /></label></>}
+              <label>Kolom<input type="number" inputMode="numeric" min={1} max={6} value={lm.kolom} onChange={(e) => ubahLm({ kolom: Number(e.target.value) })} /></label>
+              <label>Baris<input type="number" inputMode="numeric" min={1} max={10} value={lm.baris} onChange={(e) => ubahLm({ baris: Number(e.target.value) })} /></label>
+              <label>Tepi kertas (mm)<input type="number" inputMode="numeric" min={0} max={30} value={lm.margin} onChange={(e) => ubahLm({ margin: Number(e.target.value) })} /></label>
+              <label>Lewati kotak awal<input type="number" inputMode="numeric" min={0} max={perLembar - 1} value={lm.lewati} onChange={(e) => ubahLm({ lewati: Number(e.target.value) })} /></label>
+            </div>
+            <label className="lcek"><input type="checkbox" checked={lm.putar} onChange={(e) => ubahLm({ putar: e.target.checked })} /> Putar label 90° (memenuhi kotak tegak)</label>
+            <label className="lcek"><input type="checkbox" checked={lm.garis} onChange={(e) => ubahLm({ garis: e.target.checked })} /> Cetak garis potong putus-putus</label>
+            <small className="muted">{daftar.length} label jadi {lembarList.length} lembar ({perLembar} per lembar, urut dari koli terkecil, kiri ke kanan lalu ke bawah). Tiap lembar tinggal digunting menurut garis. Pakai “Lewati kotak awal” untuk memakai kertas yang masih sisa.</small>
+          </div>
+        )}
 
         <div className="ctlgroup">
           <b>Jumlah salinan</b>
@@ -246,27 +321,29 @@ export default function LabelStudio({ labels, resiId, jenisAwal }: { labels: Lab
         </div>
 
         <div className="studiobtns">
-          <button type="button" className="btn shine" onClick={() => window.print()} disabled={daftar.length === 0}><Icon name="print" size={22} /> Cetak {daftar.length} label</button>
+          <button type="button" className="btn shine" onClick={() => window.print()} disabled={daftar.length === 0}><Icon name="print" size={22} /> Cetak {daftar.length} label{lembarMode ? ` (${lembarList.length} lembar)` : ""}</button>
           <button type="button" className="btn ghost" onClick={() => { setInfo("Di jendela cetak, pilih tujuan “Simpan sebagai PDF”."); setTimeout(() => window.print(), 300); }} disabled={daftar.length === 0}><Icon name="file" size={20} /> Simpan sebagai PDF</button>
           <button type="button" className="btn ghost" onClick={salinKode}><Icon name="copy" size={20} /> Salin kode resi</button>
           <a className="btn wa" href={wa} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Kirim kode ke WhatsApp</a>
         </div>
         <BtPrint label={`Bluetooth: kirim ${daftar.length} label ke printer`} ambil={() => Array.from(document.querySelectorAll<HTMLElement>(".previewbox .lbl"))} />
         {info && <div className="ok" role="status" style={{ marginTop: 10 }}>{info}</div>}
+        {lembarMode && <p className="hint">Di jendela cetak: pilih printer (misalnya Epson L3250), ukuran kertas sama dengan pilihan di atas, Margin “None/Tidak ada”, Skala 100% (bukan “Fit to page”). Supaya langsung tercetak tanpa jendela, buka Chrome dengan opsi --kiosk-printing.</p>}
         <p className="hint">Tempel label di sisi atas dus yang rata, jangan menutupi lipatan lakban. Cek hasil pindai dengan menu Pindai setelah mencetak.</p>
       </section>
 
       <div className="previewwrap noprint" ref={wrap}>
         <h2 className="sech">Pratinjau <small className="muted">({daftar.length} label)</small></h2>
-        <div className="previewbox" style={{ height: Math.ceil(daftar.length / u.cols) * (u.h * MM * skala + 12) }}>
+        <div className="previewbox" style={{ height: lembarMode ? Math.min(lembarList.length, PRATINJAU) * (u.h * MM * skala + 12) : Math.ceil(daftar.length / u.cols) * (u.h * MM * skala + 12) }}>
           <div className={`sheet preview${u.w === 76 && u.h === 100 ? " s76" : ""}`} style={{ ["--lw" as string]: `${u.w}mm`, ["--lh" as string]: `${u.h}mm`, ["--cols" as string]: u.cols, transform: `scale(${skala})` }}>
-            {dua ? pasang(daftar).map(([x, y], i) => <LembarDua key={`${x.kode}-${i}`} a={x} b={y} />) : daftar.map((d, i) => <Label key={`${d.kode}-${i}`} d={d} />)}
+            {lembarMode ? lembarList.slice(0, PRATINJAU).map((g, i) => <LembarPotong key={i} isi={g} l={lm} bw={bw} bh={bh} />) : dua ? pasang(daftar).map(([x, y], i) => <LembarDua key={`${x.kode}-${i}`} a={x} b={y} />) : daftar.map((d, i) => <Label key={`${d.kode}-${i}`} d={d} />)}
           </div>
         </div>
+        {lembarMode && lembarList.length > PRATINJAU && <p className="muted" style={{ margin: "8px 0 0" }}>Pratinjau {PRATINJAU} lembar pertama dari {lembarList.length}. Semua lembar tetap dicetak.</p>}
       </div>
 
       <div className={`sheet printonly${u.w === 76 && u.h === 100 ? " s76" : ""}`} style={{ ["--lw" as string]: `${u.w}mm`, ["--lh" as string]: `${u.h}mm`, ["--cols" as string]: u.cols }} aria-hidden="true">
-        {dua ? pasang(daftar).map(([x, y], i) => <LembarDua key={`p-${x.kode}-${i}`} a={x} b={y} />) : daftar.map((d, i) => <Label key={`p-${d.kode}-${i}`} d={d} />)}
+        {lembarMode ? lembarList.map((g, i) => <LembarPotong key={`p-${i}`} isi={g} l={lm} bw={bw} bh={bh} />) : dua ? pasang(daftar).map(([x, y], i) => <LembarDua key={`p-${x.kode}-${i}`} a={x} b={y} />) : daftar.map((d, i) => <Label key={`p-${d.kode}-${i}`} d={d} />)}
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import FotoDokumen from "@/components/FotoDokumen";
 import BackLink from "@/components/BackLink";
-import SubmitButton from "@/components/SubmitButton";
+import TombolKonfirmasi from "@/components/ui/Konfirmasi";
 import Icon from "@/components/Icon";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
@@ -28,7 +28,7 @@ export default async function Catat({ searchParams }: { searchParams: Promise<{ 
         <div className="rbf"><label className="f" htmlFor="c-alamat">Alamat jemput (opsional)</label><input id="c-alamat" name="alamat" maxLength={300} autoComplete="off" /></div>
         <FotoDokumen wajib label="Foto barang" />
         <div className="rbf"><label className="f" htmlFor="c-cat">Catatan (opsional)</label><input id="c-cat" name="catatan" maxLength={300} autoComplete="off" /></div>
-        <SubmitButton className="btn green block" steps={["Memeriksa data…", "Mengirim ke Kasir…"]}>Kirim ke Kasir</SubmitButton>
+        <TombolKonfirmasi className="btn green block" judul="Kirim catatan ke Kasir?" pesan="Kasir akan membuat resi dari catatan ini. Pastikan nama pengirim dan foto barang sudah benar." labelYa="Ya, kirim" steps={["Memeriksa data…", "Mengirim ke Kasir…"]}>Kirim ke Kasir</TombolKonfirmasi>
       </form>
       <h2 style={{ margin: "8px 0 0" }}>Terkirim terakhir</h2>
       {items.length === 0 ? <div className="card kosong-kartu"><span className="kosong-ik"><Icon name="box" size={28} /></span><b>Belum ada catatan</b></div> : (

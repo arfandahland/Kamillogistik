@@ -5,11 +5,13 @@ import KontenBaris from "@/components/KontenBaris";
 import MuatBawaan from "@/components/MuatBawaan";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
+import Daftar from "@/components/Daftar";
 import BackLink from "@/components/BackLink";
 
 export const metadata: Metadata = { title: "Konten Website" };
 
-export default async function Konten() {
+export default async function Konten({ searchParams }: { searchParams: Promise<{ hal?: string }> }) {
+  const sp = await searchParams;
   await requireRole(["SUPER_ADMIN", "KONTEN"]);
   const [q, ds] = await Promise.all([staffRpc<Item[]>("staff_testimonials"), staffRpc<KontenData>("konten_dashboard")]);
   const items = q.data ?? [];
@@ -26,7 +28,7 @@ export default async function Konten() {
         <p className="hint">Foto dikecilkan otomatis. Pastikan tidak ada nomor telepon, alamat lengkap, atau data pribadi yang terlihat, dan pelanggan setuju fotonya ditayangkan.</p>
       </details>
       {items.length === 0 && !q.error && <MuatBawaan />}
-      <div className="stagger kolist">{items.map((it, i) => <KontenBaris key={it.id} item={it} first={i === 0} last={i === items.length - 1} />)}</div>
+      <Daftar p={sp.hal} path="/app/konten" satuan="foto" kelas="stagger kolist" tanpaCari tanpaSaring items={items.map((it, i) => <KontenBaris key={it.id} item={it} first={i === 0} last={i === items.length - 1} />)} />
     </main>
   );
 }

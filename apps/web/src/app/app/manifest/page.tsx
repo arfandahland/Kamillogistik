@@ -10,6 +10,7 @@ import { tanggal } from "@/lib/brand";
 import BackLink from "@/components/BackLink";
 import SaringDropdown from "@/components/SaringDropdown";
 import { buatManifestOtomatis } from "./actions";
+import TombolKonfirmasi from "@/components/ui/Konfirmasi";
 
 export const metadata: Metadata = { title: "Manifest" };
 type Row = { id: string; code: string; status: string; mode: string; origin: string; dest: string; carrier: string | null; container: string | null; eta: string | null; resi: number; items: number; pendingToMe: boolean; iAmHolder: boolean; openCase: boolean };
@@ -44,7 +45,7 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
               <input type="hidden" name="tujuan" value={g.dest} /><input type="hidden" name="jalur" value={g.mode} />
               <b>{g.kota} · {MODA[g.mode] ?? g.mode}</b>
               <p className="muted" style={{ margin: "2px 0 8px" }}>{g.resi} resi · {Number(g.kg).toLocaleString("id-ID")} kg</p>
-              <button className="btn">Buat manifest dan masukkan semua</button>
+              <TombolKonfirmasi judul="Proses manifest?" pesan={`${g.resi} resi (${Number(g.kg).toLocaleString("id-ID")} kg) ke ${g.kota} akan dimasukkan ke satu manifest baru.`} labelYa="Ya, proses manifest" steps={["Membuat kode manifest…", "Memasukkan resi…"]}>Buat manifest dan masukkan semua</TombolKonfirmasi>
             </form>
           ))}
         </section>

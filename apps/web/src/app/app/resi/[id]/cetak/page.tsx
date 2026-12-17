@@ -23,7 +23,7 @@ type D = {
   items: { barcode: string; weightKg: number | null; lCm?: number | null; wCm?: number | null; hCm?: number | null }[];
 };
 
-const HALAMAN = 60;
+const HALAMAN = 200;
 export default async function Cetak({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ dari?: string }> }) {
   const { id } = await params;
   const sp = await searchParams;

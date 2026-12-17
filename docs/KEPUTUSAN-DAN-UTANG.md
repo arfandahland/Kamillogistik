@@ -282,3 +282,6 @@ Untuk resi dengan banyak koli: setengah dari label 76×100 mm. Di halaman cetak 
 - **Ubah cepat (Kasir, halaman resi)**: `UbahCepat.tsx` memanggil `resi_set_sumber` dan `resi_set_bayar` (migrasi 169/170); info sumber dibaca lewat `resi_sumber_info`. COD hanya untuk tujuan Sulawesi Selatan, tidak bisa diubah setelah Terkirim/Batal, dan tidak bisa meninggalkan COD bila sudah ada setoran COD aktif. Semua perubahan tercatat di audit.
 - **Halaman resi di HP**: kartu Data awal dan Riwayat terlipat (`LipatHP.tsx`), terbuka di komputer.
 - Migrasi 169 dan 170 belum dipasang ke produksi sampai ada izin deploy.
+
+## Cetak label lembar potong untuk printer biasa (17 Des 2026)
+Kasir memakai komputer dan printer Epson L3250 (kertas A4). Di halaman Cetak label ada ukuran "Lembar potong": beberapa label per kertas (2, 4, 6, 8 atau kolom x baris sendiri), ukuran kertas A4/A5/F4/A6 atau ukuran sendiri, tepi kertas, garis potong putus-putus, putar 90 derajat, dan "lewati kotak awal" untuk memakai kertas yang masih sisa. Label diskalakan pas di tiap kotak, urut dari koli terkecil. Pengaturan diingat di peramban kasir (`kamil.lembar`, `kamil.ukuran`). Rentang koli per halaman naik ke 200 (resi 1000 koli = 5 rentang). Cetak langsung tanpa jendela: Chrome dengan opsi `--kiosk-printing`. Cetak tidak lagi menambah halaman kosong (CSS cetak menyembunyikan cangkang aplikasi).
