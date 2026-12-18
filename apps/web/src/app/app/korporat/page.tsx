@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import MenuAksi from "@/components/ui/MenuAksi";
 import Icon from "@/components/Icon";
 import SubmitButton from "@/components/SubmitButton";
 import { requireOwner } from "@/lib/auth";
@@ -50,7 +51,7 @@ export default async function Korporat({ searchParams }: { searchParams: Promise
         <form action={daftarKorporat} className="admbody"><KorporatFields /><SubmitButton style={{ marginTop: 14 }} steps={["Memeriksa data…", "Menyimpan pelanggan…"]}>Daftarkan</SubmitButton></form>
       </details>
       <Daftar p={sp.hal} path="/app/korporat" params={{ e: sp.e }} kelas="stagger rlist" satuan="pelanggan" items={rows.map((c) => (
-          <Link key={c.id} href={`/app/korporat/${c.id}`} className="card resi lift">
+          <div key={c.id} className="barisbalon"><Link href={`/app/korporat/${c.id}`} className="card resi lift isi">
             <span className="ic"><Icon name="building" size={24} /></span>
             <span className="meta">
               <span className="toprow"><b className="no" style={{ fontSize: 16 }}>{c.name}</b><span className={`pill ${c.status === "ACTIVE" ? "done" : "warn"}`}>{STATUS_PEL[c.status]}</span></span>
@@ -58,6 +59,13 @@ export default async function Korporat({ searchParams }: { searchParams: Promise
               <small><b>{rupiah(c.outstanding)}</b> belum dibayar{c.rates > 0 ? ` · ${c.rates} tarif khusus` : ""}</small>
             </span>
           </Link>
+            <MenuAksi judul={c.name} label={`Aksi untuk ${c.name}`}
+              ringkas={[["Status", STATUS_PEL[c.status] ?? c.status], ["Termin", c.top === 0 ? "Tunai" : `Tempo ${c.top} hari`], ["Belum dibayar", rupiah(c.outstanding)], ["Resi", String(c.resi)]]}
+              aksi={[
+                { t: "Lihat detail", d: "Profil, tagihan, dan resi pelanggan", ikon: "eye", href: `/app/korporat/${c.id}` },
+                { t: "Ubah data dan tarif khusus", d: "Termin, batas kredit, tarif khusus", ikon: "sliders", href: `/app/korporat/${c.id}` },
+              ]} />
+          </div>
         ))} />
       <div>
         {!r.error && rows.length === 0 && <div className="card"><p className="muted" style={{ margin: 0 }}>Belum ada pelanggan korporat. Daftarkan yang pertama di atas.</p></div>}
