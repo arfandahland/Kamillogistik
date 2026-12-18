@@ -59,9 +59,9 @@ export function formatResi(i: ResiInput): string {
 }
 
 /** Format lama (panjang, ada huruf pemeriksa) dan format baru (pendek). */
-const RE_LAMA = /^(KML|KLX)-([A-Z]{2,5})-([A-Z]{2,5})-([LDU])([JA])-(\d{2})(\d{2})(\d{2})-(\d{2})(\d{2})-(\d{4,5})-([A-Z]{2})(?:-(\d{2,3}))?$/;
+const RE_LAMA = /^(KML|KLX)-([A-Z]{2,5})-([A-Z]{2,5})-([LDU])([JA])-(\d{2})(\d{2})(\d{2})-(\d{2})(\d{2})-(\d{4,5})-([A-Z]{2})(?:-(\d{2,4}))?$/;
 
-const RE_BARU = /^(KML|KLX)-([A-Z0-9]{2,6})-([A-Z0-9]{2,6})-(\d{2})(\d{2})(\d{2})-(\d{4,5})(?:-(\d{2,3}))?$/;
+const RE_BARU = /^(KML|KLX)-([A-Z0-9]{2,6})-([A-Z0-9]{2,6})-(\d{2})(\d{2})(\d{2})-(\d{4,5})(?:-(\d{2,4}))?$/;
 
 export type ResiParsed = {
   resi: string; origin: string; dest: string; moda: Moda | null; masuk: CaraMasuk | null;

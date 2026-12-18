@@ -2365,6 +2365,23 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await ksd.ctx.close();
   } catch (e) { ok("DK pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
+  // BB: resi besar 1000 koli (kiriman kontainer): buat resi, nomor koli unik, cetak dibagi per 200 label
+  console.log("\n[BB] Resi 1000 koli");
+  try {
+    const bk = await login(browser, "kasir@uji.id", PASS, { width: 1440, height: 900 }); const bp = bk.page;
+    await bp.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" }); await pilihTujuan(bp);
+    await bp.fill("#isi", "Barang besar"); await bp.fill("#pengirim", "PT Besar Uji"); await bp.fill("#hp_pengirim", "081234567890");
+    await bp.fill("#penerima", "Budi Besar"); await bp.fill("#hp_penerima", "082233445566"); await bp.fill("#alamat", "Jl. Pettarani No. 5, Makassar");
+    await bp.fill("#jumlah", "1000"); await bp.fill("#nilai", "1500000"); await isiWilayah(bp);
+    const rb = await act(bp, bp.getByRole("button", { name: "Buat resi" }));
+    ok("BB1 resi 1000 koli berhasil dibuat", rb.ok && /Resi sudah dibuat/.test(rb.ok), JSON.stringify(rb));
+    const idb = bp.url().match(/resi\/([0-9a-f-]+)/)?.[1] || "";
+    await bp.goto(`${BASE}/app/resi/${idb}/cetak`, { waitUntil: "networkidle" });
+    const tb = await text(bp);
+    ok("BB2 cetak resi 1000 koli dibagi per rentang 200", /Resi besar \(1000 koli\)/.test(tb) && /801–1000/.test(tb), tb.slice(0, 200));
+    await bk.ctx.close();
+  } catch (e) { ok("BB pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
+
   // MO: Marketing by Owner. Kasir wajib memilih sumber pelanggan; resi "Dari Owner" tampil di kartu dashboard Pemilik.
   console.log("\n[MO] Sumber pelanggan: Dari Owner");
   try {

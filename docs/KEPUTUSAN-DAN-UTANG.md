@@ -298,3 +298,8 @@ Kasir memakai komputer dan printer Epson L3250 (kertas A4). Di halaman Cetak lab
 - Migrasi 171: catatan Driver kini memuat penerima (nama, HP, alamat) dan tanda tangan pengirim (PNG, maks 400 KB) sebagai bukti serah saat jemput. Resi Baru dari catatan driver terisi otomatis. Fungsi lama 5 argumen tetap ada.
 - Manifest: bagian "Siap dimuat" dikelompokkan per kota tujuan dan jalur dengan kode kelompok, dan resi tiap kelompok bisa dilihat sebelum membuat manifest. Catatan: daftar isi kelompok berasal dari `staff_list_shipments` (maks 100), jadi jumlah bisa sedikit berbeda dari hitungan kelompok bila lebih dari 100 resi siap.
 - Belum dibuat: cetak gabungan beberapa resi sekaligus dalam satu lembar dari daftar resi.
+
+## Resi besar sampai 1000 koli (18 Des 2026)
+- Bug diperbaiki (migrasi 172): nomor koli 100 ke atas memakai lpad 2 digit sehingga terpotong dan barcode kembar; resi di atas 99 koli gagal dibuat. Kini …-01 sampai …-99, lalu …-100 sampai …-1000. Penguraian kode resi menerima nomor koli sampai 4 digit.
+- Terukur di uji lokal: buat resi 1000 koli sekitar 1,3 detik, buka detail 1 detik, timbang massal 1000 koli sekali jalan. Cetak label dibagi per rentang 200 koli supaya printer tidak macet.
+- Uji beban: `e2e/beban-1000.cjs` (setelah setup dan server aktif). Regresi: blok BB di `e2e/flow.cjs` dan `db/test/timbang_massal.sql`.

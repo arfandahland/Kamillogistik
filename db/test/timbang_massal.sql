@@ -38,4 +38,24 @@ DO $$ DECLARE l jsonb; BEGIN
   ASSERT EXISTS (SELECT 1 FROM jsonb_array_elements(l) e WHERE e->>'id' = current_setting('t.tmm') AND (e->>'kg')::numeric = 52.5 AND (e->>'cbm')::numeric = 0.3), 'daftar manifest memuat kg dan m3: ' || l::text;
 END $$;
 RESET ROLE;
+
+-- 172: resi 1000 koli: nomor koli unik (…-01 … -99, -100 … -1000) dan timbang massal sekali jalan
+SELECT t.as_user('00000000-0000-0000-0000-000000000002');
+DO $$ DECLARE a jsonb; BEGIN
+  a := public.create_shipment('jakarta-makassar-port-to-door-kg','Pengirim Besar','0811','Penerima Besar','0822','Makassar',1000,NULL,NULL,'DROPOFF');
+  PERFORM set_config('t.bs', a->>'id', false); PERFORM set_config('t.bsno', a->>'resiNo', false);
+END $$;
+RESET ROLE;
+DO $$ BEGIN
+  ASSERT (SELECT count(DISTINCT barcode) FROM shipment_items WHERE shipment_id = current_setting('t.bs')::uuid) = 1000, 'seribu barcode unik';
+  ASSERT EXISTS (SELECT 1 FROM shipment_items WHERE barcode = current_setting('t.bsno') || '-1000'), 'koli ke-1000 ada';
+  ASSERT EXISTS (SELECT 1 FROM shipment_items WHERE barcode = current_setting('t.bsno') || '-100'), 'koli ke-100 ada';
+END $$;
+UPDATE shipments SET status = 'AT_ORIGIN_HUB', current_holder_user_id = '00000000-0000-0000-0000-000000000004' WHERE id = current_setting('t.bs')::uuid;
+SELECT t.as_user('00000000-0000-0000-0000-000000000004');
+DO $$ DECLARE r jsonb; BEGIN
+  r := public.measure_items_bulk(current_setting('t.bsno') || '-01', 1000, 10, 50, 40, 30);
+  ASSERT (r->>'selesai')::boolean AND (r->>'totalKg')::numeric = 10000, 'seribu koli ditimbang sekaligus: ' || r::text;
+END $$;
+RESET ROLE;
 SELECT 'timbang_massal OK' AS hasil;

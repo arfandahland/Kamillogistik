@@ -37,6 +37,8 @@ describe("kode resi yang bisa dibaca", () => {
     const r = formatResi({ origin: "MKS", dest: "JKT", at: new Date(Date.UTC(2026, 10, 18, 6, 32)), seq: 7 });
     expect(splitItem(`${r}-02`)).toEqual({ resi: r, item: 2 });
     expect(splitItem(r)).toEqual({ resi: r, item: null });
+    expect(splitItem(`${r}-100`)).toEqual({ resi: r, item: 100 });
+    expect(splitItem(`${r}-1000`)).toEqual({ resi: r, item: 1000 });
   });
   it("merapikan ketikan: huruf kecil, spasi, titik, dan tanpa tanda hubung", () => {
     const r = formatResi({ origin: "MKS", dest: "JKT", at: new Date(Date.UTC(2026, 10, 18, 6, 32)), seq: 7 });
