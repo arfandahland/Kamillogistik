@@ -314,3 +314,17 @@ Kasir memakai komputer dan printer Epson L3250 (kertas A4). Di halaman Cetak lab
 - Jalur curah: tanpa nomor kontainer dan segel. PIC Curah hanya menandai barang masuk kapal dan jadwalnya; kapal siap berangkat bila semua manifest di jadwalnya sudah ditandai.
 - Kontainer penuh: koli resi yang tidak muat otomatis menjadi manifest curah di jadwal kapal curah terdekat. Nomor resi tetap satu. Pendekatan yang dipilih: koli per manifest (cara A), bukan resi anak.
 - Utang: saat ini satu resi hanya bisa masuk satu manifest (`shipments.manifest_id`); cara A menyentuh pemindaian, bongkar, dan penandaan tiba.
+
+## Usulan alur: stok gudang sampai depo, scan surat jalan driver (Des 2026, menunggu persetujuan pemilik)
+Status: USULAN, belum dibangun. Dasar: permintaan pemilik 18 Des 2026.
+
+1. Stok siap kirim di gudang (lolos QC) -> Kepala Operasional menyerahkan ke PIC dan menugaskan driver -> sistem menerbitkan SATU surat jalan berkode QR per muatan driver (sudah ada halaman Surat jalan QR per manifest).
+2. Sampai di depo (kontainer atau kapal curah): PIC depo memindai QR surat jalan di tangan driver. Sistem membuka daftar resi dan koli di surat jalan itu. Ini menjadi bukti serah terima driver ke PIC (waktu, driver, PIC, depo).
+3. Bongkar: tiap koli wajib dipindai saat turun dari truk. Koli yang belum terpindai ditandai "belum diterima"; surat jalan tidak bisa ditutup sebelum semua koli terpindai atau dicatat sebagai selisih (hilang, rusak) oleh PIC dan driver bersama.
+4. Keputusan tujuan muat ditulis PIC pada saat memindai: Kontainer (isi nomor kontainer, nomor segel, jadwal kapal) atau Curah (jadwal kapal). Karena keputusan sering berubah, yang dicatat adalah penempatan terakhir per koli, dengan riwayat perubahan; status resi selalu menunjukkan "dimuat di mana".
+5. Kontainer penuh: koli sisa dari resi yang sama dialihkan ke manifest curah pada jadwal kapal curah terdekat (aturan "koli per manifest" yang sudah dicatat). Nomor resi tetap satu.
+6. Keamanan: surat jalan sekali pakai per muatan, kode berubah bila diterbitkan ulang; pemindaian dibatasi PIC depo tujuan; semua tindakan masuk catatan audit; foto bukti serah terima opsional dengan tanda tangan driver dan PIC.
+7. Kunci kontainer: tetap sesuai keputusan sebelumnya (hanya PIC Kontainer yang boleh membuka, wajib alasan tertulis).
+
+## Usulan: pengeluaran harian, mingguan, bulanan (menunggu persetujuan pemilik)
+Status: USULAN. Opsional, tidak wajib bagi cabang. Peran baru "Admin Pengeluaran" memegang input dan pemeriksaan; Pemilik hanya memantau. Tiap catatan: tanggal, kategori, jumlah, keterangan, foto nota (opsional), periode (harian, mingguan, bulanan), cabang. Ringkasan per periode masuk ke laba rugi.
