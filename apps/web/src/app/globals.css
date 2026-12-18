@@ -3612,3 +3612,10 @@ body:has(.appshell) main > .ok[role="status"], body:has(.appshell) main > .stack
 /* Balon aksi di baris daftar */
 .barisbalon { display: flex; align-items: center; gap: 8px; }
 .barisbalon > .isi { flex: 1 1 auto; min-width: 0; }
+
+/* Kapsul tab di atas halaman: selalu satu baris, lebar sama rata, tidak turun ke bawah. */
+body:has(.appshell) .chips.kapsul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; overflow: visible; padding: 2px 0 6px; }
+body:has(.appshell) .chips.kapsul .chip { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; min-height: 44px; padding: 0 8px; font-size: 13px; line-height: 1.15; text-align: center; white-space: normal; }
+body:has(.appshell) .chips.kapsul .chip .pill { flex: none; padding: 0 7px; min-width: 20px; justify-content: center; }
+@media (max-width: 380px) { body:has(.appshell) .chips.kapsul .chip { font-size: 12px; padding: 0 5px; } }
+.langkahmini { margin: 0; padding-left: 20px; display: grid; gap: 6px; line-height: 1.45; }

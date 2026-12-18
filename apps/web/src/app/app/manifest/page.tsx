@@ -37,6 +37,16 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
         {bisaBuat && <div className="pgaksi"><Link href="/app/manifest/baru" className="btn shine"><Icon name="plus" size={20} /> Buat manifest</Link><Link href="/app/manifest/jadwal" className="btn ghost"><Icon name="ship" size={20} /> Jadwal kapal</Link></div>}
       </div>
       {sp.e && <div className="err">{sp.e}</div>}
+      {!bisaBuat && (
+        <section className="card stack" aria-label="Fungsi manifest" style={{ gap: 8 }}>
+          <b>Fungsi manifest untuk Anda</b>
+          <ol className="langkahmini">
+            <li><b>Terima muatan.</b> Manifest yang sudah disegel Kasir dan menunggu Anda diberi tanda &ldquo;Menunggu Anda&rdquo;. Buka, lalu terima.</li>
+            <li><b>Periksa isi.</b> Cocokkan jumlah resi dan barang. Bila kurang atau rusak, catat sebagai selisih, jangan diterima begitu saja.</li>
+            <li><b>Lanjutkan muatan.</b> Serahkan ke PIC dan tugaskan driver dari menu Tugas.</li>
+          </ol>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><Link href="/app/operasi" className="btn sm">Buka Tugas operasional</Link>{menunggu.length > 0 && <span className="pill wait">{menunggu.length} menunggu Anda</span>}</div>
+        </section>)}
       {siap.length > 0 && (
         <section className="stack" aria-label="Siap dimuat">
           <h2 style={{ margin: 0 }}>Siap dimuat, sudah dikelompokkan per tujuan</h2>
