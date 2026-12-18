@@ -27,6 +27,7 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
   const role = me.data?.role;
   const bisaBuat = role === "MITRA_POS";
   const siap = bisaBuat ? (await staffRpc<Siap[]>("manifest_siap_muat", {})).data ?? [] : []; // hanya Kasir yang menentukan isi manifest; gudang dan sopir menerima serta membongkar muatan
+  const kandidat = bisaBuat && siap.length ? (await staffRpc<{ id: string; resiNo: string; dest: string; receiverName: string }[]>("staff_list_shipments", { p_status: "SORTED_INVOICED", p_q: null, p_limit: 100 })).data ?? [] : [];
   const menunggu = rows.filter((x) => x.pendingToMe);
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
@@ -38,13 +39,21 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
       {sp.e && <div className="err">{sp.e}</div>}
       {siap.length > 0 && (
         <section className="stack" aria-label="Siap dimuat">
-          <h2 style={{ margin: 0 }}>Siap dimuat</h2>
-          <p className="muted" style={{ margin: 0 }}>Barang sudah ditimbang dan siap dikirim. Satu ketukan memasukkan semuanya ke manifest.</p>
+          <h2 style={{ margin: 0 }}>Siap dimuat, sudah dikelompokkan per tujuan</h2>
+          <p className="muted" style={{ margin: 0 }}>Resi otomatis terkelompok menurut kota tujuan dan jalur. Pilih kelompok, periksa isinya, lalu satu ketukan membuat manifestnya. Setelah dibuat, Manajer Operasional hanya menerima manifest yang sudah disegel, lalu menentukan kontainer atau curah.</p>
           {siap.map((g) => (
             <form key={g.dest + g.mode} action={buatManifestOtomatis} className="card">
               <input type="hidden" name="tujuan" value={g.dest} /><input type="hidden" name="jalur" value={g.mode} />
               <b>{g.kota} · {MODA[g.mode] ?? g.mode}</b>
-              <p className="muted" style={{ margin: "2px 0 8px" }}>{g.resi} resi · {Number(g.kg).toLocaleString("id-ID")} kg</p>
+              <p className="muted" style={{ margin: "2px 0 8px" }}>Kode kelompok <span className="mono">{g.dest}-{g.mode.slice(0, 1)}</span> · {g.resi} resi · {Number(g.kg).toLocaleString("id-ID")} kg</p>
+              {kandidat.some((k) => k.dest === g.kota) && (
+                <details style={{ margin: "0 0 8px" }}>
+                  <summary className="muted" style={{ cursor: "pointer" }}>Lihat resi di kelompok ini</summary>
+                  <ul className="muted" style={{ margin: "6px 0 0", paddingLeft: 18 }}>
+                    {kandidat.filter((k) => k.dest === g.kota).map((k) => <li key={k.id}><Link href={`/app/resi/${k.id}`}><span className="mono">{k.resiNo}</span></Link> · {k.receiverName}</li>)}
+                  </ul>
+                </details>
+              )}
               <TombolKonfirmasi judul="Proses manifest?" pesan={`${g.resi} resi (${Number(g.kg).toLocaleString("id-ID")} kg) ke ${g.kota} akan dimasukkan ke satu manifest baru.`} labelYa="Ya, proses manifest" steps={["Membuat kode manifest…", "Memasukkan resi…"]}>Buat manifest dan masukkan semua</TombolKonfirmasi>
             </form>
           ))}

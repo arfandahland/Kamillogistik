@@ -238,7 +238,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       await pg2.keyboard.press("Escape");
       ok("AQ3c laci kaca tertutup dengan tombol Esc", (await pg2.locator("[role=dialog]").count()) === 0);
       const tb = await pg2.locator(".tabbar").innerText();
-      ok("AQ4 menu bawah Kasir: Resi, Driver, Manifest, Ops, Cari, Log (tanpa Serah, Pindai dan tanpa Tagihan: invoice hanya Finance Pusat)", ["Resi", "Driver", "Manifest", "Ops", "Cari", "Log"].every((x) => tb.includes(x)) && !tb.includes("Serah") && !tb.includes("Tagihan") && !tb.includes("Pindai"), tb.replace(/\n/g, " "));
+      ok("AQ4 menu bawah Kasir: Resi, Driver, Manifest, Cari, Riwayat (tanpa Ops) (tanpa Serah, Pindai dan tanpa Tagihan: invoice hanya Finance Pusat)", ["Resi", "Driver", "Manifest", "Cari", "Riwayat"].every((x) => tb.includes(x)) && !tb.includes("Ops") && !tb.includes("Serah") && !tb.includes("Tagihan") && !tb.includes("Pindai"), tb.replace(/\n/g, " "));
       await pg2.goto(`${BASE}/app`, { waitUntil: "networkidle" });
       ok("AQ5 beranda Kasir tanpa dropdown: semua kartu terbuka; kartu Kas belum ditutup ada, kartu Pelanggan langganan dibuang", (await pg2.locator("details.ringkas:not([open])").count()) === 0 && (await pg2.locator(".hubcard").count()) >= 2 && /kas belum ditutup/i.test((await pg2.locator("h2").allInnerTexts()).join("|")) && !/pelanggan langganan/i.test(await pg2.locator("main").innerText()));
       await pg2.close(); }
@@ -577,11 +577,13 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const bad = await login(browser, "kasir.palu@uji.id", "Sandi1234");
     ok("petugas nonaktif TIDAK bisa masuk lagi", !bad.loggedIn); await bad.ctx.close();
     await p.goto(`${BASE}/app/petugas`, { waitUntil: "networkidle" });
+    if (!(await p.locator("details.admitem", { hasText: "Ani Kasir" }).count())) await p.goto(`${BASE}/app/petugas?hal=2`, { waitUntil: "networkidle" });
     const row2 = p.locator("details.admitem", { hasText: "Ani Kasir" }); await row2.locator("summary").click();
     r = await act(p, row2.getByRole("button", { name: "Aktifkan kembali" }));
     const good = await login(browser, "kasir.palu@uji.id", "Sandi1234");
     ok("diaktifkan kembali → bisa masuk dengan sandi sementara", good.loggedIn); await good.ctx.close();
     await p.goto(`${BASE}/app/petugas`, { waitUntil: "networkidle" });
+    if (!(await p.locator("details.admitem", { hasText: "Ani Kasir" }).count())) await p.goto(`${BASE}/app/petugas?hal=2`, { waitUntil: "networkidle" });
     const row3 = p.locator("details.admitem", { hasText: "Ani Kasir" }); await row3.locator("summary").click();
     await row3.locator("input[name=sandi]").fill("Baru98765");
     r = await act(p, row3.getByRole("button", { name: "Simpan sandi baru" }));
@@ -2342,18 +2344,23 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await dp.goto(`${BASE}/app/catat`, { waitUntil: "networkidle" });
     await dp.fill("#c-nama", "Pengirim Catatan Driver"); await dp.fill("#c-hp", "081234567890");
     await dp.getByRole("button", { name: /Buka kamera/ }).click(); await dp.getByRole("button", { name: /Ambil foto/ }).waitFor({ timeout: 15000 }); await dp.waitForTimeout(1200); await dp.getByRole("button", { name: /Ambil foto/ }).click(); await dp.waitForSelector(".mvfoto-hasil img", { timeout: 15000 });
-    await dp.getByRole("button", { name: /Kirim ke Kasir/ }).click(); await dp.waitForSelector(".ok, .err", { timeout: 20000 }).catch(() => {}); await dp.waitForLoadState("networkidle");
+    await dp.fill("#c-pnm", "Penerima Catatan Driver"); await dp.fill("#c-php", "082233445566"); await dp.fill("#c-pal", "Jl. Melati 5 Makassar");
+    await dp.locator(".sigbox canvas").scrollIntoViewIfNeeded(); { const bb = await dp.locator(".sigbox canvas").boundingBox(); await dp.mouse.move(bb.x + 20, bb.y + 30); await dp.mouse.down(); for (let i = 0; i < 12; i++) await dp.mouse.move(bb.x + 20 + i * 12, bb.y + 30 + (i % 2) * 30); await dp.mouse.up(); }
+    ok("DK1b Tanda tangan pengirim tergambar", (await dp.locator(".sigbox.ok").count()) === 1);
+    await dp.getByRole("button", { name: /Kirim ke Kasir/ }).click(); await dp.getByRole("button", { name: "Ya, kirim" }).click({ timeout: 10000 }).catch(() => {}); await dp.waitForSelector("div.ok[role=status], .err", { timeout: 20000 }).catch(() => {}); await dp.waitForLoadState("networkidle");
     ok("DK1 Driver mengirim catatan sekilas ke Kasir (pengirim + foto)", /Terkirim ke Kasir/.test(await dp.locator("main").innerText()), (await dp.locator("main").innerText()).slice(0, 200));
     await dr.ctx.close();
     const ksd = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 }); const kp = ksd.page;
     await kp.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
     const tabs = await kp.locator(".tabbar a").allInnerTexts();
-    ok("DK2 Menu bawah Kasir memuat 6 tab: Resi, Driver, Manifest, Ops, Cari, Log", tabs.map((t) => t.replace(/\d+|\s+/g, "")).filter(Boolean).join(",").startsWith("Resi,Driver,Manifest,Ops,Cari,Log") && !(await kp.evaluate(() => document.documentElement.scrollWidth > innerWidth)), JSON.stringify(tabs));
+    ok("DK2 Menu bawah Kasir memuat 5 tab: Resi, Driver, Manifest, Cari, Riwayat", tabs.map((t) => t.replace(/\d+|\s+/g, "")).filter(Boolean).join(",").startsWith("Resi,Driver,Manifest,Cari,Riwayat") && !(await kp.evaluate(() => document.documentElement.scrollWidth > innerWidth)), JSON.stringify(tabs));
     await kp.goto(`${BASE}/app/dari-driver`, { waitUntil: "networkidle" });
     const isi = await kp.locator("main").innerText();
     ok("DK3 Kasir melihat kiriman driver dengan tanda PERLU DILENGKAPI", /Pengirim Catatan Driver/.test(isi) && /PERLU DILENGKAPI/.test(isi), isi.slice(0, 200));
+    ok("DK3b Kasir melihat penerima, HP penerima dan tanda tangan", /Penerima Catatan Driver/.test(isi) && /082233445566/.test(isi) && (await kp.locator("img[alt^='Tanda tangan']").count()) >= 1, isi.slice(0, 300));
     await kp.getByRole("link", { name: /Proses \/ Lengkapi data/ }).first().click(); await kp.waitForURL(/drv=/, { timeout: 20000 }).catch(() => {}); await kp.waitForLoadState("networkidle");
     ok("DK4 Tombol Proses membuka Resi Baru dengan data pengirim terisi", /drv=/.test(kp.url()) && (await kp.locator("input[name=pengirim], #pengirim").first().inputValue().catch(() => "")).includes("Pengirim Catatan Driver"), kp.url());
+    ok("DK4b Resi Baru terisi data penerima dari catatan driver", (await kp.locator("#penerima").inputValue().catch(() => "")) === "Penerima Catatan Driver");
     for (const u of ["/app/ops", "/app/log", "/app/log?t=dokumen"]) { await kp.goto(`${BASE}${u}`, { waitUntil: "networkidle" }); ok(`DK5 halaman Kasir ${u} terbuka`, (await kp.locator("h1").count()) > 0 && !(await kp.locator(".err").count())); }
     await ksd.ctx.close();
   } catch (e) { ok("DK pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import TandaTangan from "@/components/TandaTangan";
 import FotoDokumen from "@/components/FotoDokumen";
 import BackLink from "@/components/BackLink";
 import TombolKonfirmasi from "@/components/ui/Konfirmasi";
@@ -20,13 +21,18 @@ export default async function Catat({ searchParams }: { searchParams: Promise<{ 
     <main className="wrap narrow stack" style={{ paddingTop: 8 }}>
       <BackLink />
       <h1>Catat ke Kasir</h1>
-      <p className="muted" style={{ marginTop: -6 }}>Isi data pengirim dan foto barang saja. Kasir yang melengkapi berat, ukuran, tarif, dan mencetak resi.</p>
+      <p className="muted" style={{ marginTop: -6 }}>Isi data pengirim, data penerima, foto barang, dan minta pengirim tanda tangan. Kasir yang melengkapi berat, ukuran, tarif, dan mencetak resi.</p>
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}{(sp.e || q.error) && <div className="err" role="alert">{sp.e ?? q.error}</div>}
       <form action={catatDariDriver} className="card stack">
         <div className="rbf"><label className="f" htmlFor="c-nama">Nama pengirim</label><input id="c-nama" name="pengirim" required minLength={2} maxLength={120} autoComplete="off" /></div>
         <div className="rbf"><label className="f" htmlFor="c-hp">WhatsApp pengirim</label><input id="c-hp" name="hp" type="tel" inputMode="tel" maxLength={30} autoComplete="off" /></div>
         <div className="rbf"><label className="f" htmlFor="c-alamat">Alamat jemput (opsional)</label><input id="c-alamat" name="alamat" maxLength={300} autoComplete="off" /></div>
+        <h2 style={{ margin: "4px 0 0", fontSize: 16 }}>Penerima</h2>
+        <div className="rbf"><label className="f" htmlFor="c-pnm">Nama penerima</label><input id="c-pnm" name="penerima" maxLength={120} autoComplete="off" /></div>
+        <div className="rbf"><label className="f" htmlFor="c-php">No HP penerima</label><input id="c-php" name="hp_penerima" type="tel" inputMode="tel" maxLength={30} autoComplete="off" /></div>
+        <div className="rbf"><label className="f" htmlFor="c-pal">Alamat penerima</label><input id="c-pal" name="alamat_penerima" maxLength={300} autoComplete="off" /></div>
         <FotoDokumen wajib label="Foto barang" />
+        <TandaTangan name="ttd" label="Tanda tangan pengirim (bukti serah barang saat dijemput)" />
         <div className="rbf"><label className="f" htmlFor="c-cat">Catatan (opsional)</label><input id="c-cat" name="catatan" maxLength={300} autoComplete="off" /></div>
         <TombolKonfirmasi className="btn green block" judul="Kirim catatan ke Kasir?" pesan="Kasir akan membuat resi dari catatan ini. Pastikan nama pengirim dan foto barang sudah benar." labelYa="Ya, kirim" steps={["Memeriksa data…", "Mengirim ke Kasir…"]}>Kirim ke Kasir</TombolKonfirmasi>
       </form>

@@ -98,7 +98,7 @@ export default function StaffHome({ rows, stats, pending, tab, q, canCreate, err
                     <span className="prog" style={{ display: "block" }}><i style={{ width: `${m.pct}%` }} /></span>
                   </span>
                 </Link>
-                <MenuAksi judul={`Aksi untuk ${r.resiNo}`} label={`Aksi untuk ${r.resiNo}`} aksi={[
+                <MenuAksi judul={`Aksi untuk ${r.resiNo}`} label={`Aksi untuk ${r.resiNo}`} ringkas={[["Status", STATUS_LABEL[r.status] ?? r.status], ["Rute", `${r.origin} → ${r.dest}`], ["Penerima", r.receiverName], ["Dibuat", tanggalWaktu(r.createdAt)]]} aksi={[
                   { t: "Buka detail resi", ikon: "file", href: `/app/resi/${r.id}` },
                   { t: "Salin nomor resi", d: r.resiNo, salin: r.resiNo },
                   { t: "Bagikan lacak ke WhatsApp", d: "Hanya nomor resi dan tautan lacak", wa: `Resi Kamil Logistik Express ${r.resiNo}. Lacak posisi barang: https://kamillogistik.com/lacak/${r.resiNo}` },

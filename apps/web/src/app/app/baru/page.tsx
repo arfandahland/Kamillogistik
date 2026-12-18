@@ -20,13 +20,14 @@ import { randomUUID } from "node:crypto";
 import { buatResi } from "../actions";
 import BackLink from "@/components/BackLink";
 import Link from "next/link";
+import Daftar from "@/components/Daftar";
 import { STATUS_LABEL, type AnyStatus } from "@kamil/core";
 import type { KasirData } from "@/components/PeranDashboard";
 
 export const metadata: Metadata = { title: "Buat Resi Baru" };
 
-export default async function Baru({ searchParams }: { searchParams: Promise<{ e?: string; depo?: string; drv?: string }> }) {
-  const { e, depo, drv } = await searchParams;
+export default async function Baru({ searchParams }: { searchParams: Promise<{ e?: string; depo?: string; drv?: string; hal?: string }> }) {
+  const { e, depo, drv, hal } = await searchParams;
   const me = (await getMe()).data;
   if (!me || !CAN_CREATE_ORDER.includes(me.role)) redirect("/app");
   const [tujuanR, perR, mktR] = await Promise.all([
@@ -40,7 +41,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
     staffRpc<KasirData>("kasir_dashboard"),
     staffRpc<{ id: string }[]>("manifest_list", { p_status: null, p_limit: 300 }),
     staffRpc<{ counts: Record<string, number> }>("driver_intake_list", { p_status: "BARU" }),
-    staffRpc<{ id: string; resiNo: string; status: AnyStatus; dest: string; senderName: string; receiverName: string }[]>("staff_list_shipments", { p_q: null, p_limit: 15 }),
+    staffRpc<{ id: string; resiNo: string; status: AnyStatus; dest: string; senderName: string; receiverName: string }[]>("staff_list_shipments", { p_q: null, p_limit: 100 }),
   ]) : [null, null, null, null];
   const ringkas = kasir ? [
     { t: "Tertahan gudang", v: kd?.data?.perluTimbang?.length ?? 0, href: "/app" },
@@ -52,7 +53,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
   const dep = depoId ? (await staffRpc<{ items: { id: string; code: string; pengirim: string; hpPengirim: string | null; penerima: string | null; hpPenerima: string | null; tujuan: string | null; barang: string; qty: number; beratKg: number | null; kontainer: string | null; catatan: string | null; kodePt: string | null; berbahaya: boolean; volumeM3: number | null; beratKontainer: number | null }[] }>("depo_intake_list")).data?.items.find((x) => x.id === depoId) : null;
 
   const drvId = drv && /^[0-9a-f-]{36}$/i.test(drv) ? drv : null;
-  const dr = drvId ? (await staffRpc<{ items: { id: string; code: string; pengirim: string; hp: string | null; alamat: string | null; catatan: string | null; foto: string }[] }>("driver_intake_list", { p_status: "BARU", p_id: drvId })).data?.items?.[0] ?? null : null;
+  const dr = drvId ? (await staffRpc<{ items: { id: string; code: string; pengirim: string; hp: string | null; alamat: string | null; catatan: string | null; foto: string; penerima?: string | null; hpPenerima?: string | null; alamatPenerima?: string | null }[] }>("driver_intake_list", { p_status: "BARU", p_id: drvId })).data?.items?.[0] ?? null : null;
   const hariIni = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date());
   return (
     <main className="wrap section stack rbpage">
@@ -70,7 +71,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
         </section>)}
       {dr && (
         <div className="banner"><b>Dari catatan driver {dr.code}</b>
-          <p style={{ margin: "4px 0 0" }}>Pengirim: {dr.pengirim}{dr.hp ? ` (${dr.hp})` : ""}.{dr.alamat ? ` Alamat jemput: ${dr.alamat}.` : ""}{dr.catatan ? ` Catatan: ${dr.catatan}` : ""} Lengkapi berat, ukuran, tarif, dan rute di bawah.</p>
+          <p style={{ margin: "4px 0 0" }}>Pengirim: {dr.pengirim}{dr.hp ? ` (${dr.hp})` : ""}.{dr.penerima ? ` Penerima: ${dr.penerima}${dr.hpPenerima ? ` (${dr.hpPenerima})` : ""}.` : ""}{dr.alamat ? ` Alamat jemput: ${dr.alamat}.` : ""}{dr.catatan ? ` Catatan: ${dr.catatan}` : ""} Lengkapi berat, ukuran, tarif, dan rute di bawah.</p>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={dr.foto} alt="Foto barang dari driver" style={{ maxWidth: 220, maxHeight: 160, objectFit: "cover", borderRadius: 10, marginTop: 6 }} />
         </div>)}
@@ -112,17 +113,17 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
               <div className="rbrow r23">
                 <div className="rbf">
                   <label className="f" htmlFor="penerima">Nama penerima</label>
-                  <input id="penerima" name="penerima" required autoComplete="off" />
+                  <input id="penerima" name="penerima" required autoComplete="off" defaultValue={dr?.penerima ?? ""} />
                 </div>
                 <div className="rbf">
                   <label className="f" htmlFor="hp_penerima">Nomor WhatsApp penerima</label>
-                  <input id="hp_penerima" name="hp_penerima" inputMode="tel" placeholder="Contoh: 0812 3456 7890" required />
+                  <input id="hp_penerima" name="hp_penerima" inputMode="tel" placeholder="Contoh: 0812 3456 7890" required defaultValue={dr?.hpPenerima ?? ""} />
                 </div>
               </div>
               <p className="hint">Wajib diisi dan benar. Dipakai kurir dan tim untuk menghubungi penerima.</p>
               <div className="rbf">
                 <label className="f" htmlFor="alamat">Alamat lengkap penerima (jalan, nomor, patokan)</label>
-                <textarea id="alamat" name="alamat" required minLength={5} />
+                <textarea id="alamat" name="alamat" required minLength={5} defaultValue={dr?.alamatPenerima ?? ""} />
               </div>
               <WilayahField />
             </section>
@@ -221,12 +222,11 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
         <section className="stack" aria-label="Antrean gudang dan stok resi">
           <h2 style={{ margin: "8px 0 0" }}>Antrean gudang dan stok resi</h2>
           <form action="/app/cari" role="search" className="card searchcard"><input name="q" placeholder="Cari resi, nama, atau nomor HP" aria-label="Cari resi" autoComplete="off" /><button className="btn sm">Cari</button></form>
-          {(antri?.data ?? []).map((r) => (
+          <Daftar p={hal} path="/app/baru" satuan="resi" kelas="stack" tanpaCari items={(antri?.data ?? []).map((r) => (
             <Link key={r.id} href={`/app/resi/${r.id}`} className="card lift" style={{ display: "flex", gap: 8, justifyContent: "space-between", alignItems: "center", flexWrap: "wrap" }}>
               <span style={{ minWidth: 0 }}><b className="mono">{r.resiNo}</b><br /><small className="muted">{r.senderName} → {r.receiverName} · {r.dest}</small></span>
               <span className="pill">{STATUS_LABEL[r.status] ?? r.status}</span>
-            </Link>))}
-          {(antri?.data ?? []).length === 0 && <p className="muted">Belum ada resi.</p>}
+            </Link>))} />
           <small className="muted">Buka resi untuk mengubah data atau membatalkannya. Hapus permanen hanya oleh Super Admin.</small>
         </section>)}
     </main>

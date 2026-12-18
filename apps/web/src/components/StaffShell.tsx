@@ -39,7 +39,7 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
     : me.role === "KEPALA_OPS"
     ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/manifest", label: "Manifest", icon: "ship" }]
     : me.role === "MITRA_POS"
-    ? [{ href: "/app/baru", label: "Resi", icon: "plus" }, { href: "/app/dari-driver", label: "Driver", icon: "truck", also: ["/app/dari-depo"] }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/ops", label: "Ops", icon: "ship" }, { href: "/app/cari", label: "Cari", icon: "search" }, { href: "/app/log", label: "Log", icon: "clock" }]
+    ? [{ href: "/app/baru", label: "Resi", icon: "plus" }, { href: "/app/dari-driver", label: "Driver", icon: "truck", also: ["/app/dari-depo"] }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/cari", label: "Cari", icon: "search" }, { href: "/app/log", label: "Riwayat", icon: "clock", also: ["/app/ops"] }]
     : me.role === "DRIVER"
     ? [{ href: "/app", label: "Tugas", icon: "box", also: ["/app/tugas"] }, { href: "/app/serah", label: "Serah", icon: "swap", badge: pending }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }, { href: "/app/catat", label: "Catat", icon: "plus" }, { href: "/app/riwayat", label: "Riwayat", icon: "chart" }]
     : me.role === "DEPO"

@@ -8,7 +8,7 @@ import { useToast } from "../Toast";
 export type ItemAksi = { t: string; d?: string; ikon?: string; href?: string; salin?: string; wa?: string; bahaya?: boolean; baru?: boolean };
 
 /** Tombol "…" yang membuka lembar daftar aksi: tautan, salin ke papan klip, atau bagikan ke WhatsApp. */
-export default function MenuAksi({ judul = "Aksi", aksi, label = "Aksi lainnya", teks }: { judul?: string; aksi: ItemAksi[]; label?: string; teks?: string }) {
+export default function MenuAksi({ judul = "Aksi", aksi, label = "Aksi lainnya", teks, ringkas }: { judul?: string; aksi: ItemAksi[]; label?: string; teks?: string; ringkas?: [string, string][] }) {
   const [buka, setBuka] = useState(false);
   const toast = useToast();
   const salin = async (s: string) => {
@@ -19,6 +19,7 @@ export default function MenuAksi({ judul = "Aksi", aksi, label = "Aksi lainnya",
     <>
       <button type="button" className={teks ? "btn ghost sm" : "iconbtn"} aria-label={label} aria-haspopup="dialog" onClick={() => setBuka(true)}><Icon name="more" size={22} />{teks}</button>
       <BottomSheet open={buka} onClose={() => setBuka(false)} judul={judul}>
+        {ringkas && ringkas.length > 0 && <dl className="ringkas">{ringkas.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
         <ul className="aksilist">
           {aksi.map((a, i) => {
             const isi = <><span className="aksiico"><Icon name={a.ikon ?? (a.salin ? "copy" : a.wa ? "share" : "arrow")} size={20} /></span><span className="aksitx"><b>{a.t}</b>{a.d && <small>{a.d}</small>}</span></>;

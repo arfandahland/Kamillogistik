@@ -24,7 +24,7 @@ const tanggalWita = (iso: string) => new Date(iso.slice(0, 10) + "T00:00:00Z").t
 const wita = () => new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10);
 const tambahHari = (iso: string, n: number) => new Date(new Date(iso + "T00:00:00Z").getTime() + n * 86400_000).toISOString().slice(0, 10);
 
-export default async function Pegawai({ searchParams }: { searchParams: Promise<{ hal?: string; t?: string; e?: string; ok?: string; dari?: string; sampai?: string }> }) {
+export default async function Pegawai({ searchParams }: { searchParams: Promise<{ hal?: string; hal2?: string; t?: string; e?: string; ok?: string; dari?: string; sampai?: string }> }) {
   await requireRole(["SUPER_ADMIN","OWNER","HRD"]);
   const sp = await searchParams;
   const tab = TABS.find(([k]) => k === sp.t)?.[0] ?? "daftar";
@@ -42,6 +42,7 @@ export default async function Pegawai({ searchParams }: { searchParams: Promise<
   ]);
   const aktif = staf.filter((s) => s.aktif && s.peran !== "SUPER_ADMIN");
   const pgStaf = halamanDari(staf, tab === "daftar" ? sp.hal : 1), pgDok = halamanDari(dok?.data ?? [], sp.hal), pgCuti = halamanDari(cuti?.data ?? [], sp.hal), pgRekap = halamanDari(rekap?.data ?? [], sp.hal);
+  const pgCutiPeg = halamanDari(cutiPeg?.data ?? [], sp.hal2);
   const err = daftar.error ?? cutiPeg?.error ?? dok?.error ?? papan?.error ?? cuti?.error ?? rekap?.error;
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
@@ -142,7 +143,7 @@ export default async function Pegawai({ searchParams }: { searchParams: Promise<
           <Pager h={pgCuti} path="/app/pegawai" params={{ t: tab }} satuan="pengajuan" />
           {cuti?.data?.length === 0 && (cutiPeg?.data ?? []).length === 0 && <div className="card"><p className="muted" style={{ margin: 0 }}>Belum ada pengajuan cuti atau izin.</p></div>}
           {(cutiPeg?.data ?? []).length > 0 && <h2 className="cardh" style={{ marginBottom: 0 }}>Karyawan tanpa akun (lewat portal absen)</h2>}
-          {(cutiPeg?.data ?? []).map((c) => (
+          {pgCutiPeg.tampil.map((c) => (
             <div key={c.id} className={`card stack ${c.status === "PENGAJUAN" ? "flag" : ""}`}>
               <p style={{ margin: 0 }}><b>{c.nama}</b> <small className="muted">{c.kode} · {c.cabang}</small> <span className={`pill ${c.status === "PENGAJUAN" ? "new" : c.status === "DISETUJUI" ? "done" : ""}`}>{c.status === "PENGAJUAN" ? "Menunggu keputusan" : c.status === "DISETUJUI" ? "Disetujui" : "Ditolak"}</span></p>
               <p className="muted" style={{ margin: 0 }}>{JENIS_CUTI[c.jenis]} · {tanggalWita(c.dari)}{c.sampai !== c.dari ? ` sampai ${tanggalWita(c.sampai)}` : ""} ({c.hari} hari)<br />{c.alasan}{c.catatan ? <><br /><small>Catatan: {c.catatan}</small></> : null}</p>
@@ -158,6 +159,7 @@ export default async function Pegawai({ searchParams }: { searchParams: Promise<
               )}
             </div>
           ))}
+          <Pager h={pgCutiPeg} path="/app/pegawai" params={{ t: tab, hal: sp.hal }} param="hal2" satuan="pengajuan portal" />
         </div>
       )}
 

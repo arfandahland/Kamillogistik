@@ -285,3 +285,16 @@ Untuk resi dengan banyak koli: setengah dari label 76×100 mm. Di halaman cetak 
 
 ## Cetak label lembar potong untuk printer biasa (17 Des 2026)
 Kasir memakai komputer dan printer Epson L3250 (kertas A4). Di halaman Cetak label ada ukuran "Lembar potong": beberapa label per kertas (2, 4, 6, 8 atau kolom x baris sendiri), ukuran kertas A4/A5/F4/A6 atau ukuran sendiri, tepi kertas, garis potong putus-putus, putar 90 derajat, dan "lewati kotak awal" untuk memakai kertas yang masih sisa. Label diskalakan pas di tiap kotak, urut dari koli terkecil. Pengaturan diingat di peramban kasir (`kamil.lembar`, `kamil.ukuran`). Rentang koli per halaman naik ke 200 (resi 1000 koli = 5 rentang). Cetak langsung tanpa jendela: Chrome dengan opsi `--kiosk-printing`. Cetak tidak lagi menambah halaman kosong (CSS cetak menyembunyikan cangkang aplikasi).
+
+## Paginasi seragam dan ringkasan resi (17 Des 2026)
+- Semua daftar panjang memakai pembagi halaman 10 baris (`halamanDari` + `Pager`): Petugas, Mitra, Pantau Mitra MV, Tinjau absen, Komisi marketing, Cabang absen, Laporan shift, Jadwal kapal, Pegawai (cuti portal), Korporat (tagihan dan tarif khusus), dan Rekrutmen (pelamar perlu dihubungi).
+- Daftar resi di halaman Resi Baru kini memakai `Daftar` (cari, saring status, tanggal, halaman). Server mengirim paling banyak 100 resi terbaru.
+- Menu "…" pada baris resi menampilkan ringkasan (status, rute, penerima, waktu dibuat) di atas daftar aksi.
+
+## Perbaikan menu Kasir dan catatan Driver (17 Des 2026)
+- Menu bawah Kasir 5 tombol: Resi, Driver, Manifest, Cari, Riwayat. Tab Ops dihapus dari Kasir; `/app/ops` mengalihkan Kasir ke Manifest. Keberangkatan hanya di Manajer Operasional, yang hanya menerima manifest yang sudah disegel Kasir.
+- "Log" diganti "Riwayat manifest" dengan penjelasan fungsi (audit per trip dan dokumen manifest).
+- Tombol melayang "Lanjut ke langkah N" digeser naik agar tidak menempel menu bawah di HP.
+- Migrasi 171: catatan Driver kini memuat penerima (nama, HP, alamat) dan tanda tangan pengirim (PNG, maks 400 KB) sebagai bukti serah saat jemput. Resi Baru dari catatan driver terisi otomatis. Fungsi lama 5 argumen tetap ada.
+- Manifest: bagian "Siap dimuat" dikelompokkan per kota tujuan dan jalur dengan kode kelompok, dan resi tiap kelompok bisa dilihat sebelum membuat manifest. Catatan: daftar isi kelompok berasal dari `staff_list_shipments` (maks 100), jadi jumlah bisa sedikit berbeda dari hitungan kelompok bila lebih dari 100 resi siap.
+- Belum dibuat: cetak gabungan beberapa resi sekaligus dalam satu lembar dari daftar resi.

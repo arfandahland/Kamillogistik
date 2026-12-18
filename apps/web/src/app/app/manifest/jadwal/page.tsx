@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import SubmitButton from "@/components/SubmitButton";
 import BackLink from "@/components/BackLink";
+import Pager from "@/components/Pager";
+import { halamanDari } from "@/lib/halaman";
 import { tanggalWaktu } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import { simpanJadwal, statusJadwal } from "../actions";
@@ -18,7 +20,7 @@ const NEXT: Record<string, [string, string][]> = {
 };
 const dtl = (v: string | null) => (v ? new Date(new Date(v).getTime() + 8 * 3600e3).toISOString().slice(0, 16) : "");
 
-export default async function JadwalKapal({ searchParams }: { searchParams: Promise<{ e?: string; ok?: string; ubah?: string; s?: string }> }) {
+export default async function JadwalKapal({ searchParams }: { searchParams: Promise<{ e?: string; ok?: string; ubah?: string; s?: string; hal?: string }> }) {
   const sp = await searchParams;
   const me = (await getMe()).data;
   if (!me || me.role !== "MITRA_POS") redirect("/app/manifest");
@@ -28,6 +30,7 @@ export default async function JadwalKapal({ searchParams }: { searchParams: Prom
     staffRpc<{ code: string; city: string }[]>("manifest_destinations").then((x) => x.data ?? []),
   ]);
   const ubah = list.find((j) => j.id === sp.ubah && ["OPEN", "CLOSED", "DEPARTED"].includes(j.status));
+  const pg = halamanDari(list, sp.hal);
   const terkunci = ubah?.status === "DEPARTED";
   return (
     <main className="wrap section stack rbpage">
@@ -69,7 +72,7 @@ export default async function JadwalKapal({ searchParams }: { searchParams: Prom
         <p className="hint" style={{ marginTop: 0 }}><a href={semua ? "/app/manifest/jadwal" : "/app/manifest/jadwal?s=semua"}>{semua ? "Tampilkan yang aktif saja" : "Tampilkan semua, termasuk selesai dan batal"}</a></p>
         {list.length === 0 && <p className="muted">Belum ada jadwal. Tambahkan jadwal kapal di atas.</p>}
         <ul className="shiplist">
-          {list.map((j) => (
+          {pg.tampil.map((j) => (
             <li key={j.id}>
               <div className="sh1"><b>{j.kapal}{j.voyage ? ` · ${j.voyage}` : ""}</b><span className={`pill ${STATUS[j.status]?.[1] ?? ""}`}>{STATUS[j.status]?.[0] ?? j.status}</span></div>
               <p className="muted" style={{ margin: "4px 0" }}>{j.asal} → {j.tujuan} · berangkat {tanggalWaktu(j.etd)}{j.eta ? ` · tiba ${tanggalWaktu(j.eta)}` : ""}{j.tutup ? ` · terima barang sampai ${tanggalWaktu(j.tutup)}` : ""}</p>
@@ -83,6 +86,7 @@ export default async function JadwalKapal({ searchParams }: { searchParams: Prom
             </li>
           ))}
         </ul>
+        <Pager h={pg} path="/app/manifest/jadwal" params={{ s: sp.s }} satuan="jadwal" />
       </div>
     </main>
   );

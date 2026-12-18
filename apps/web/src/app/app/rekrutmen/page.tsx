@@ -3,6 +3,8 @@ import Link from "next/link";
 import { LABEL_STATUS_LAMARAN, POSISI, STATUS_LAMARAN, posisiDari, pesanKePelamar } from "@kamil/core";
 import StatRow from "@/components/StatRow";
 import PosisiBaris from "@/components/PosisiBaris";
+import Pager from "@/components/Pager";
+import { halamanDari } from "@/lib/halaman";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
 import { waNumber } from "@/lib/publicRpc";
@@ -16,11 +18,13 @@ type D = { total: number; counts: Record<string, number>; last7: number; prev7: 
 const WARNA: Record<string, string> = { BARU: "#2f9e8a", DIHUBUNGI: "#4fbfa8", WAWANCARA: "#f28c28", DITERIMA: "#1d8a76", TIDAK_LOLOS: "#9aa9a4" };
 const lama = (h: number) => (h >= 48 ? `${Math.floor(h / 24)} hari` : `${h} jam`);
 
-export default async function Rekrutmen() {
+export default async function Rekrutmen({ searchParams }: { searchParams: Promise<{ hal?: string }> }) {
+  const sp = await searchParams;
   await requireRole(["SUPER_ADMIN", "HRD"]);
   const q = await staffRpc<D>("hrd_dashboard");
   const d = q.data;
   if (!d) return <main className="wrap narrow stack" style={{ paddingTop: 8 }}><h1>Dashboard rekrutmen</h1><div className="err">{q.error ?? "Data belum tersedia."}</div></main>;
+  const pgNeed = halamanDari(d.needsAction, sp.hal);
   const maks = Math.max(1, ...d.daily.map((x) => x.n));
   const delta = d.last7 - d.prev7;
   const baru = d.counts.BARU ?? 0;
@@ -45,10 +49,11 @@ export default async function Rekrutmen() {
         <section className="card warnbox" aria-labelledby="perlu">
           <h2 id="perlu" className="cardh">Perlu segera dihubungi</h2>
           <div className="stack" style={{ gap: 8 }}>
-            {d.needsAction.map((a) => { const wa = waNumber(a.phone); const jd = posisiDari(a.position)?.judul ?? a.position; return (
+            {pgNeed.tampil.map((a) => { const wa = waNumber(a.phone); const jd = posisiDari(a.position)?.judul ?? a.position; return (
               <div key={a.id} className="needrow"><div><b>{a.name}</b><small>{jd} · menunggu {lama(a.hours)}</small></div>
                 {wa && <a className="btn" href={`https://wa.me/${wa}?text=${encodeURIComponent(pesanKePelamar(a.name, jd, a.code))}`} target="_blank" rel="noopener noreferrer">Chat</a>}</div>); })}
           </div>
+          <Pager h={pgNeed} path="/app/rekrutmen" satuan="pelamar" />
           <p className="hint" style={{ margin: "8px 0 0" }}>Ketuk Chat, pesan sudah terisi. Setelah itu ubah statusnya di <Link href="/app/lamaran?s=BARU">daftar lamaran</Link>.</p>
         </section>
       )}

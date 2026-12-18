@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import BackLink from "@/components/BackLink";
+import Pager from "@/components/Pager";
+import { halamanDari } from "@/lib/halaman";
 import MvPesan from "@/components/MvPesan";
 import SubmitButton from "@/components/SubmitButton";
 import FormDokumen from "@/components/FormDokumen";
@@ -17,13 +19,15 @@ type Item = { allocId: string; shipmentId: string; resiNo: string; asal: string;
   serahAt: string | null; serahKe: string | null; sjStatus: string | null; jatuhTempo: string | null; diterimaAt: string | null; terlambat: boolean };
 
 /** Satu tempat memantau barang yang dibawa vendor mitra: dari surat jalan diserahkan sampai surat jalan kembali ke MV. HPP hanya diisi MV. */
-export default async function PantauMitra({ searchParams }: { searchParams: Promise<{ t?: string; q?: string; ok?: string; e?: string }> }) {
+export default async function PantauMitra({ searchParams }: { searchParams: Promise<{ t?: string; q?: string; ok?: string; e?: string; hal?: string }> }) {
   const me = await requireRole(MV_BACA); const sp = await searchParams;
   const t = pilih(sp.t, TAHAP.map((x) => x[0])), q = (sp.q ?? "").trim().slice(0, 40);
   const bisaUbah = MV_TULIS.includes(me.role);
   const r = await staffRpc<{ counts: Record<string, number>; items: Item[] }>("mv_mitra_pantau", { p_tahap: t || null, p_q: q || null });
   const back = href("/app/mv/mitra", { t, q });
-  const items = r.data?.items ?? [];
+  const semua = r.data?.items ?? [];
+  const pg = halamanDari(semua, sp.hal);
+  const items = pg.tampil;
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <BackLink href="/app/mv" ke="beranda MV" />
@@ -63,6 +67,7 @@ export default async function PantauMitra({ searchParams }: { searchParams: Prom
               {i.tahap !== "BELUM_SERAH" && <p style={{ margin: 0 }}><Link className="btn ghost" href={`/app/mv/sj?q=${encodeURIComponent(i.resiNo)}`}>Lihat SJ balik</Link></p>}
             </article>))}
         </div>)}
+      <Pager h={pg} path="/app/mv/mitra" params={{ t, q }} satuan="barang" />
     </main>
   );
 }

@@ -7,7 +7,7 @@ import ManifestBaris, { type ManifestRow } from "@/components/ManifestBaris";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Log dan Riwayat" };
+export const metadata: Metadata = { title: "Riwayat manifest" };
 
 /** Tab Log Kasir: dua sub-tab. Audit per trip mengelompokkan manifest menurut pengangkut dan tujuan; Dokumen manifest memuat seluruh surat jalan. */
 export default async function Log({ searchParams }: { searchParams: Promise<{ t?: string; hal?: string }> }) {
@@ -27,7 +27,7 @@ export default async function Log({ searchParams }: { searchParams: Promise<{ t?
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <BackLink />
-      <div className="pghead"><div><h1>Log dan riwayat</h1><p className="muted">Jejak manifest yang sudah diproses, dikelompokkan per trip, lengkap dengan dokumennya.</p></div></div>
+      <div className="pghead"><div><h1>Riwayat manifest</h1><p className="muted">Catatan semua manifest yang sudah Anda buat. “Audit per trip” mengelompokkan manifest menurut pengangkut dan tujuan; “Dokumen manifest” memuat surat jalan tiap manifest untuk dicetak ulang.</p></div></div>
       <div className="kchips" role="tablist" aria-label="Jenis riwayat">
         <Link role="tab" aria-selected={tab === "trip"} className={`kchip ${tab === "trip" ? "on" : ""}`} href="/app/log">Audit per trip</Link>
         <Link role="tab" aria-selected={tab === "dokumen"} className={`kchip ${tab === "dokumen" ? "on" : ""}`} href="/app/log?t=dokumen">Dokumen manifest</Link>

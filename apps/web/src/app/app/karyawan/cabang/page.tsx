@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
 import BackLink from "@/components/BackLink";
+import Pager from "@/components/Pager";
+import { halamanDari } from "@/lib/halaman";
 import SubmitButton from "@/components/SubmitButton";
 import { simpanCabang } from "../actions";
 
@@ -10,11 +12,12 @@ export const dynamic = "force-dynamic";
 type C = { id: string; kode: string; nama: string; kota: string; lat: number | null; lng: number | null; radius: number; selfie: boolean; jamMasuk: string; toleransi: number; zona: string; karyawan: number };
 const ZONA: Record<string, string> = { "Asia/Jakarta": "WIB", "Asia/Makassar": "WITA", "Asia/Jayapura": "WIT" };
 
-export default async function PengaturanAbsen({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string }> }) {
+export default async function PengaturanAbsen({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string; hal?: string }> }) {
   const me = await requireRole(["HRD", "SUPER_ADMIN", "OWNER", "FINANCE"]);
   const sp = await searchParams;
   const bisaUbah = me.role === "HRD" || me.role === "SUPER_ADMIN";
   const r = await staffRpc<C[]>("hr_cabang_absen_list");
+  const pg = halamanDari(r.data ?? [], sp.hal);
   return (
     <main className="wrap narrow stack" style={{ paddingTop: 8 }}>
       <BackLink href="/app/karyawan" />
@@ -22,7 +25,7 @@ export default async function PengaturanAbsen({ searchParams }: { searchParams: 
       <p className="muted" style={{ marginTop: -6 }}>Jam masuk standar, toleransi terlambat, dan radius lokasi ditentukan per cabang. Selfie dari kamera wajib di semua cabang. Zona waktu mengikuti kota cabang.</p>
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}{(sp.e || r.error) && <div className="err" role="alert">{sp.e ?? r.error}</div>}
       <div className="stack stagger">
-        {(r.data ?? []).map((c) => (
+        {pg.tampil.map((c) => (
           <form key={c.id} id={`c-${c.id}`} action={simpanCabang} className="card stack">
             <input type="hidden" name="id" value={c.id} />
             <div><b>{c.nama}</b><p className="muted" style={{ margin: 0 }}>{c.kota} · {ZONA[c.zona] ?? c.zona} · {c.karyawan} karyawan aktif</p></div>
@@ -37,6 +40,7 @@ export default async function PengaturanAbsen({ searchParams }: { searchParams: 
           </form>
         ))}
       </div>
+      <Pager h={pg} path="/app/karyawan/cabang" satuan="cabang" />
     </main>
   );
 }

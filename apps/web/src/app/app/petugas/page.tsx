@@ -7,15 +7,18 @@ import { staffRpc } from "@/lib/supabase/server";
 import { tanggalWaktu } from "@/lib/brand";
 import { buatPetugas, resetSandi, ubahPetugas, ubahStatusPetugas } from "../admin-actions";
 import BackLink from "@/components/BackLink";
+import Pager from "@/components/Pager";
+import { halamanDari } from "@/lib/halaman";
 import TombolKonfirmasi from "@/components/ui/Konfirmasi";
 
 export const metadata: Metadata = { title: "Daftar Petugas" };
 type S = { id: string; name: string; email: string; role: string; branchName: string | null; depoJenis?: string | null; status: string; lastLogin: string | null };
 type P = { id: string; name: string; type: string; city: string; status: string };
 
-export default async function Petugas({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string }> }) {
+export default async function Petugas({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string; hal?: string }> }) {
   const me = await requireOwner(); const sp = await searchParams;
   const [s, p] = await Promise.all([staffRpc<S[]>("owner_list_staff"), staffRpc<P[]>("owner_list_partners")]);
+  const pg = halamanDari(s.data ?? [], sp.hal);
   const branches = (p.data ?? []).filter((x) => x.status === "ACTIVE");
   return (
     <main className="wrap narrow stack" style={{ paddingTop: 8 }}>
@@ -38,7 +41,7 @@ export default async function Petugas({ searchParams }: { searchParams: Promise<
         </form>
       </details>
       <div className="stagger">
-        {(s.data ?? []).map((u) => (
+        {pg.tampil.map((u) => (
           <details key={u.id} className="card admitem">
             <summary>
               <span className="ic"><Icon name="user" size={22} /></span>
@@ -65,6 +68,7 @@ export default async function Petugas({ searchParams }: { searchParams: Promise<
           </details>
         ))}
       </div>
+      <Pager h={pg} path="/app/petugas" satuan="petugas" />
     </main>
   );
 }

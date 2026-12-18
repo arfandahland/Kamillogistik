@@ -3,6 +3,8 @@ import Link from "next/link";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
 import BackLink from "@/components/BackLink";
+import Pager from "@/components/Pager";
+import { halamanDari } from "@/lib/halaman";
 import Icon from "@/components/Icon";
 import TinjauKartu, { type Tinjau } from "@/components/TinjauKartu";
 
@@ -11,12 +13,13 @@ export const dynamic = "force-dynamic";
 const STATUS: [string, string][] = [["MENUNGGU", "Menunggu"], ["DISETUJUI", "Disetujui"], ["DITOLAK", "Ditolak"]];
 
 /** Absen yang ditandai sistem (QR cabang lain, di luar radius, tanpa lokasi, lapangan di luar lokasi dikenal, foto acuan baru). Diputuskan HRD. */
-export default async function TinjauAbsen({ searchParams }: { searchParams: Promise<{ st?: string }> }) {
+export default async function TinjauAbsen({ searchParams }: { searchParams: Promise<{ st?: string; hal?: string }> }) {
   const me = await requireRole(["HRD", "SUPER_ADMIN", "OWNER", "FINANCE"]);
   const sp = await searchParams;
   const st = STATUS.find(([k]) => k === sp.st)?.[0] ?? "MENUNGGU";
   const r = await staffRpc<Tinjau[]>("hr_absen_tinjau_list", { p_status: st, p_branch: null });
   const rows = r.data ?? [];
+  const pg = halamanDari(rows, sp.hal);
   const bisa = me.role === "HRD" || me.role === "SUPER_ADMIN";
   return (
     <main className="wrap narrow stack" style={{ paddingTop: 8 }}>
@@ -28,7 +31,8 @@ export default async function TinjauAbsen({ searchParams }: { searchParams: Prom
       </div>
       {rows.length === 0 ? (
         <div className="card kosong-kartu"><span className="kosong-ik"><Icon name="check" size={28} /></span><b>{st === "MENUNGGU" ? "Tidak ada absen yang perlu ditinjau" : "Belum ada data"}</b><p className="muted" style={{ margin: "4px 0 0" }}>{st === "MENUNGGU" ? "Semua absen terbaru bersih." : "Daftar ini terisi setelah HRD memutuskan."}</p></div>
-      ) : <div className="stagger fstack">{rows.map((t) => <TinjauKartu key={t.id} t={t} bisaPutuskan={bisa} />)}</div>}
+      ) : <div className="stagger fstack">{pg.tampil.map((t) => <TinjauKartu key={t.id} t={t} bisaPutuskan={bisa} />)}</div>}
+      <Pager h={pg} path="/app/absen/tinjau" params={{ st: sp.st }} satuan="absen" />
     </main>
   );
 }

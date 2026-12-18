@@ -106,14 +106,19 @@ SELECT t.as_user('00000000-0000-0000-0000-0000000000c3');
 SELECT t.fails($$select public.driver_intake_create('Budi','','','','')$$, 'Foto barang');
 SELECT t.fails($$select public.driver_intake_create('B','','','','data:image/png;base64,AAAA')$$, 'nama pengirim');
 SELECT (public.driver_intake_create('Budi Jemput','0811','Jl. Mawar 1','Dus besar','data:image/png;base64,AAAA'))->>'ok' AS drv_ok;
+SELECT t.fails($$select public.driver_intake_create('Budi','','','','data:image/png;base64,AAAA','','','','abc')$$, 'Tanda tangan');
+SELECT (public.driver_intake_create('Citra Jemput','0822','Jl. Melati 2','','data:image/png;base64,AAAA','Ani Penerima','0833','Jl. Kenanga 9','data:image/png;base64,BBBB'))->>'ok' AS drv2_ok;
 SELECT t.fails($$select public.driver_intake_set(gen_random_uuid(),'BATAL')$$, 'izin');
 SELECT t.as_user('00000000-0000-0000-0000-0000000000c4');
 DO $$ BEGIN ASSERT jsonb_array_length((public.driver_intake_list('BARU'))->'items') = 0, 'driver lain tidak melihat catatan driver ini'; END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 DO $$ DECLARE i uuid; BEGIN
-  ASSERT jsonb_array_length((public.driver_intake_list('BARU'))->'items') = 1, 'Kasir melihat 1 catatan driver';
-  i := (((public.driver_intake_list('BARU'))->'items')->0->>'id')::uuid;
-  PERFORM public.driver_intake_set(i, 'BATAL');
+  ASSERT jsonb_array_length((public.driver_intake_list('BARU'))->'items') = 2, 'Kasir melihat 2 catatan driver';
+  ASSERT (SELECT bool_or(x->>'penerima' = 'Ani Penerima') FROM jsonb_array_elements((public.driver_intake_list('BARU'))->'items') x), 'penerima tampil';
+  ASSERT (SELECT bool_or(x->>'ttd' = 'data:image/png;base64,BBBB') FROM jsonb_array_elements((public.driver_intake_list('BARU', NULL, true))->'items') x), 'ttd tampil';
+  FOR i IN SELECT (x->>'id')::uuid FROM jsonb_array_elements((public.driver_intake_list('BARU'))->'items') x LOOP
+    PERFORM public.driver_intake_set(i, 'BATAL');
+  END LOOP;
   ASSERT jsonb_array_length((public.driver_intake_list('BARU'))->'items') = 0, 'catatan dibatalkan hilang dari antrean baru';
 END $$;
 RESET ROLE;

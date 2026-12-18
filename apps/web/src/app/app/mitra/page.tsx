@@ -5,6 +5,8 @@ import { requireOwner } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
 import { simpanMitra, aturHubTransit } from "../admin-actions";
 import BackLink from "@/components/BackLink";
+import Pager from "@/components/Pager";
+import { halamanDari } from "@/lib/halaman";
 
 export const metadata: Metadata = { title: "Mitra dan Cabang" };
 type P = { id: string; type: string; code: string; name: string; city: string; phone: string | null; address: string | null; contactName: string | null; commissionPct: number; status: string; notes: string | null; staffCount: number; shipmentCount: number; transitHubId?: string | null };
@@ -37,10 +39,11 @@ function Form({ p, ok }: { p?: P; ok?: boolean }) {
   );
 }
 
-export default async function Mitra({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string }> }) {
+export default async function Mitra({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string; hal?: string }> }) {
   await requireOwner(); const sp = await searchParams;
   const r = await staffRpc<P[]>("owner_list_partners");
   const list = r.data ?? [];
+  const pg = halamanDari(list, sp.hal);
   return (
     <main className="wrap narrow stack" style={{ paddingTop: 8 }}>
       <BackLink />
@@ -48,7 +51,7 @@ export default async function Mitra({ searchParams }: { searchParams: Promise<{ 
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}{sp.e && <div className="err" role="alert">{sp.e}</div>}{r.error && <div className="err">{r.error}</div>}
       <details className="card admnew" open={!!sp.e}><summary><Icon name="plus" size={20} /> Daftarkan mitra atau cabang baru</summary><Form ok /></details>
       <div className="stagger">
-        {list.map((p) => (
+        {pg.tampil.map((p) => (
           <details key={p.id} className="card admitem">
             <summary>
               <span className="ic"><Icon name="store" size={22} /></span>
@@ -68,6 +71,7 @@ export default async function Mitra({ searchParams }: { searchParams: Promise<{ 
           </details>
         ))}
       </div>
+      <Pager h={pg} path="/app/mitra" satuan="mitra" />
     </main>
   );
 }

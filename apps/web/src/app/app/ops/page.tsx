@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import Icon from "@/components/Icon";
 import BackLink from "@/components/BackLink";
 import Daftar from "@/components/Daftar";
@@ -15,7 +16,8 @@ const FILTER = [
 
 /** Tab Ops Kasir: manifest yang sudah dibuat, per status. Penugasan driver dan keberangkatan dilakukan Manajer Operasional di menu Tugas. */
 export default async function Ops({ searchParams }: { searchParams: Promise<{ s?: string; hal?: string }> }) {
-  await requireRole(["MITRA_POS", "SUPER_ADMIN", "OWNER"]);
+  const me = await requireRole(["MITRA_POS", "SUPER_ADMIN", "OWNER"]);
+  if (me.role === "MITRA_POS") redirect("/app/manifest"); // Kasir mengelola manifest di tab Manifest; keberangkatan oleh Manajer Operasional
   const sp = await searchParams;
   const f = FILTER.find((x) => x.k === sp.s) ?? FILTER[0]!;
   const r = await staffRpc<ManifestRow[]>("manifest_list", { p_status: null, p_limit: 300 });

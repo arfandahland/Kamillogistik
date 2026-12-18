@@ -13,6 +13,8 @@ import { SITE_URL } from "@/lib/site";
 import { chatLink, normalizePhone } from "@kamil/core";
 import { KorporatFields, type Cust } from "../page";
 import BackLink from "@/components/BackLink";
+import Pager from "@/components/Pager";
+import { halamanDari } from "@/lib/halaman";
 
 export const metadata: Metadata = { title: "Pelanggan Korporat" };
 type D = Cust & { overdue: number; rates: { routeId: string; route: string; normal: number; special: number }[]; invoices: { id: string; invoiceNo: string; resiNo: string; total: number; paid: number; dueDate: string; createdAt: string; status: string }[] };
@@ -20,12 +22,13 @@ type Rt = { id: string; originCity: string; destCity: string; mode: string; serv
 const LBL: Record<string, string> = { UNPAID: "Belum dibayar", PARTIAL: "Sebagian", PAID: "Lunas", OVERDUE: "Telat" };
 const MODA: Record<string, string> = { LAUT: "Laut", DARAT: "Darat", UDARA: "Udara" };
 
-export default async function KorporatDetail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ e?: string; ok?: string }> }) {
+export default async function KorporatDetail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ e?: string; ok?: string; hal?: string; hal2?: string }> }) {
   await requireOwner();
   const { id } = await params; const sp = await searchParams;
   const [r, rt, pt] = await Promise.all([staffRpc<D>("owner_customer_detail", { p_company: id }), staffRpc<Rt[]>("owner_list_routes"), staffRpc<string | null>("owner_company_portal", { p_company: id, p_action: "get" })]);
   if (r.error || !r.data) return <main className="wrap section stack"><BackLink href="/app/korporat" /><div className="err">{r.error ?? "Pelanggan tidak ditemukan."}</div></main>;
   const c = r.data;
+  const pgInv = halamanDari(c.invoices, sp.hal), pgRate = halamanDari(c.rates, sp.hal2);
   const sudahAda = new Set(c.rates.map((x) => x.routeId));
   const routes = (rt.data ?? []).filter((x) => !sudahAda.has(x.id));
   const pakai = c.credit > 0 ? Math.min(100, Math.round((c.outstanding / c.credit) * 100)) : 0;
@@ -49,10 +52,11 @@ export default async function KorporatDetail({ params, searchParams }: { params:
       </section>
 
       <section className="card"><h2>Rekap tagihan</h2>
-        {c.invoices.length === 0 ? <p className="muted" style={{ margin: 0 }}>Belum ada tagihan.</p> : (
+        {c.invoices.length === 0 ? <p className="muted" style={{ margin: 0 }}>Belum ada tagihan.</p> : (<>
           <table className="contoh"><thead><tr><th>Invoice</th><th>Jatuh tempo</th><th>Total</th><th>Status</th></tr></thead>
-            <tbody>{c.invoices.map((i) => <tr key={i.id}><td><Link href={`/app/tagihan/${i.id}`}><b>{i.invoiceNo}</b></Link><br /><small className="muted" style={{ wordBreak: "break-all" }}>{i.resiNo}</small></td><td>{teksJatuhTempo(i)}</td><td>{rupiah(i.total)}{i.paid > 0 && i.paid < i.total ? <><br /><small className="muted">sisa {rupiah(i.total - i.paid)}</small></> : null}</td><td>{LBL[i.status] ?? i.status}</td></tr>)}</tbody></table>
-        )}
+            <tbody>{pgInv.tampil.map((i) => <tr key={i.id}><td><Link href={`/app/tagihan/${i.id}`}><b>{i.invoiceNo}</b></Link><br /><small className="muted" style={{ wordBreak: "break-all" }}>{i.resiNo}</small></td><td>{teksJatuhTempo(i)}</td><td>{rupiah(i.total)}{i.paid > 0 && i.paid < i.total ? <><br /><small className="muted">sisa {rupiah(i.total - i.paid)}</small></> : null}</td><td>{LBL[i.status] ?? i.status}</td></tr>)}</tbody></table>
+          <Pager h={pgInv} path={`/app/korporat/${id}`} params={{ hal2: sp.hal2 }} satuan="tagihan" />
+        </>)}
       </section>
 
       <section className="card noprint"><h2>Portal pelanggan</h2>
@@ -69,9 +73,10 @@ export default async function KorporatDetail({ params, searchParams }: { params:
 
       <section className="card noprint"><h2>Tarif khusus</h2>
         <p className="muted" style={{ marginTop: 0 }}>Harga per kilo (atau per m³) untuk rute tertentu. Dipakai otomatis saat resi pelanggan ini ditimbang. Rute tanpa tarif khusus memakai tarif umum.</p>
-        {c.rates.length > 0 && <ul className="shiplist">{c.rates.map((x) => (
+        {c.rates.length > 0 && <ul className="shiplist">{pgRate.tampil.map((x) => (
           <li key={x.routeId}><div className="sh1"><span><b>{x.route}</b><br /><small className="muted">umum {rupiah(x.normal)} → khusus <b style={{ color: "var(--teal-700)" }}>{rupiah(x.special)}</b></small></span>
             <form action={hapusTarifKhusus}><input type="hidden" name="id" value={c.id} /><input type="hidden" name="rute" value={x.routeId} /><button className="btn ghost sm">Hapus</button></form></div></li>))}</ul>}
+        {c.rates.length > 0 && <Pager h={pgRate} path={`/app/korporat/${id}`} params={{ hal: sp.hal }} param="hal2" satuan="tarif khusus" />}
         {routes.length > 0 && (
           <form action={simpanTarifKhusus} style={{ marginTop: 12 }}><input type="hidden" name="id" value={c.id} />
             <label className="f" htmlFor="rute">Rute</label>
