@@ -6,6 +6,7 @@ import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
 import { tanggal } from "@/lib/brand";
 import Daftar from "@/components/Daftar";
+import TombolKonfirmasi from "@/components/ui/Konfirmasi";
 import { simpanProspek, hapusProspek } from "./actions";
 
 export const metadata: Metadata = { title: "Prospek dan Tindak Lanjut" };
@@ -48,7 +49,7 @@ export default async function Prospek({ searchParams }: { searchParams: Promise<
               <label className="f" htmlFor={`t-${p.id}`}>Hubungi lagi</label><input id={`t-${p.id}`} name="tindak" type="date" defaultValue={p.tindakLanjut ?? ""} />
               <SubmitButton className="btn sm" steps={["Menyimpan…"]}>Perbarui</SubmitButton>
             </form>
-            <form action={hapusProspek}><input type="hidden" name="id" value={p.id} /><SubmitButton className="btn ghost sm" steps={["Menghapus…"]}>Hapus</SubmitButton></form>
+            <form action={hapusProspek}><input type="hidden" name="id" value={p.id} /><TombolKonfirmasi bahaya className="btn ghost danger-outline sm" judul={`Hapus prospek ${p.nama}?`} pesan="Prospek dihapus dari daftar dan tidak bisa dikembalikan." labelYa="Ya, hapus" steps={["Menghapus…"]}>Hapus</TombolKonfirmasi></form>
           </article>
         ))} />
     </main>

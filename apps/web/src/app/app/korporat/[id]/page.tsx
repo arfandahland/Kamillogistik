@@ -8,6 +8,7 @@ import SubmitButton from "@/components/SubmitButton";
 import { requireOwner } from "@/lib/auth";
 import { rupiah, tanggal } from "@/lib/brand";
 import { staffRpc } from "@/lib/supabase/server";
+import TombolKonfirmasi from "@/components/ui/Konfirmasi";
 import { hapusTarifKhusus, portalAksi, simpanTarifKhusus, ubahBasisTagih, ubahKorporat } from "../actions";
 import { SITE_URL } from "@/lib/site";
 import { chatLink, normalizePhone } from "@kamil/core";
@@ -75,7 +76,7 @@ export default async function KorporatDetail({ params, searchParams }: { params:
         <p className="muted" style={{ marginTop: 0 }}>Harga per kilo (atau per m³) untuk rute tertentu. Dipakai otomatis saat resi pelanggan ini ditimbang. Rute tanpa tarif khusus memakai tarif umum.</p>
         {c.rates.length > 0 && <ul className="shiplist">{pgRate.tampil.map((x) => (
           <li key={x.routeId}><div className="sh1"><span><b>{x.route}</b><br /><small className="muted">umum {rupiah(x.normal)} → khusus <b style={{ color: "var(--teal-700)" }}>{rupiah(x.special)}</b></small></span>
-            <form action={hapusTarifKhusus}><input type="hidden" name="id" value={c.id} /><input type="hidden" name="rute" value={x.routeId} /><button className="btn ghost sm">Hapus</button></form></div></li>))}</ul>}
+            <form action={hapusTarifKhusus}><input type="hidden" name="id" value={c.id} /><input type="hidden" name="rute" value={x.routeId} /><TombolKonfirmasi bahaya className="btn ghost danger-outline sm" judul="Hapus tarif khusus ini?" pesan="Pelanggan kembali memakai tarif umum untuk rute ini." labelYa="Ya, hapus" steps={["Menghapus…"]}>Hapus</TombolKonfirmasi></form></div></li>))}</ul>}
         {c.rates.length > 0 && <Pager h={pgRate} path={`/app/korporat/${id}`} params={{ hal: sp.hal }} param="hal2" satuan="tarif khusus" />}
         {routes.length > 0 && (
           <form action={simpanTarifKhusus} style={{ marginTop: 12 }}><input type="hidden" name="id" value={c.id} />

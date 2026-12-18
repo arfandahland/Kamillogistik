@@ -8,7 +8,7 @@ import Icon from "../Icon";
  * Ada pegangan geser (seret ke bawah untuk menutup), latar gelap, tombol X, Esc, dan kunci gulir halaman.
  * `aksi` adalah baris tombol tetap di bagian bawah lembar (tombol utama lebar penuh).
  */
-export default function BottomSheet({ open, onClose, judul, children, aksi }: { open: boolean; onClose: () => void; judul: string; children?: React.ReactNode; aksi?: React.ReactNode }) {
+export default function BottomSheet({ open, onClose, judul, children, aksi, varian }: { open: boolean; onClose: () => void; judul: string; children?: React.ReactNode; aksi?: React.ReactNode; varian?: "bahaya" }) {
   const kotak = useRef<HTMLDivElement>(null);
   const tarik = useRef<{ y0: number; dy: number } | null>(null);
   useEffect(() => {
@@ -37,11 +37,11 @@ export default function BottomSheet({ open, onClose, judul, children, aksi }: { 
   return createPortal(
     <div className="ui-sheet theme-kamil-night">
       <button type="button" className="back" aria-label="Tutup" onClick={onClose} tabIndex={-1} />
-      <div className="box ui-glass" role="dialog" aria-modal="true" aria-label={judul} ref={kotak} tabIndex={-1}>
+      <div className={`box ui-glass${varian ? ` konfirm ${varian}` : ""}`} role="dialog" aria-modal="true" aria-label={judul} ref={kotak} tabIndex={-1}>
         <div className="sheet-kepala" onPointerDown={mulai} onPointerMove={geser} onPointerUp={lepas} onPointerCancel={lepas}>
           <span className="grip" aria-hidden="true" />
           <div className="sheet-judul">
-            <h2>{judul}</h2>
+            <h2>{varian === "bahaya" && <span className="konfirm-ico" aria-hidden="true"><Icon name="alert" size={18} /></span>}{judul}</h2>
             <button type="button" className="iconbtn" aria-label="Tutup" onClick={onClose} onPointerDown={(e) => e.stopPropagation()}><Icon name="close" size={22} /></button>
           </div>
         </div>

@@ -36,7 +36,7 @@ export default function TombolKonfirmasi({ children, judul, pesan, labelYa = "Ya
   return (
     <>
       <button type="button" ref={tombol} className={className ?? (bahaya ? "btn ghost danger-outline" : "btn")} style={style} disabled={disabled} onClick={minta}>{children}</button>
-      <BottomSheet open={buka} onClose={() => { if (!jalan) setBuka(false); }} judul={judul}
+      <BottomSheet open={buka} onClose={() => { if (!jalan) setBuka(false); }} judul={judul} varian={bahaya ? "bahaya" : undefined}
         aksi={<>
           <button type="button" className={`btn block ${bahaya ? "danger" : "green"}`} onClick={ya} disabled={jalan} aria-busy={jalan}>
             {jalan ? <span className="stepping"><span className="spin" /><span className="stext">{steps[0]}</span></span> : labelYa}
@@ -59,7 +59,7 @@ export function KonfirmasiAksi({ children, judul, pesan, labelYa = "Ya, lanjutka
   return (
     <>
       <button type="button" className={className ?? (bahaya ? "btn ghost danger-outline" : "btn")} disabled={disabled} onClick={() => setBuka(true)}>{children}</button>
-      <BottomSheet open={buka} onClose={() => { if (!jalan) setBuka(false); }} judul={judul}
+      <BottomSheet open={buka} onClose={() => { if (!jalan) setBuka(false); }} judul={judul} varian={bahaya ? "bahaya" : undefined}
         aksi={<>
           <button type="button" className={`btn block ${bahaya ? "danger" : "green"}`} onClick={ya} disabled={jalan} aria-busy={jalan}>
             {jalan ? <span className="stepping"><span className="spin" /><span className="stext">Memproses…</span></span> : labelYa}

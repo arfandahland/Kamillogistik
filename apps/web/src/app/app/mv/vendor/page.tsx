@@ -11,6 +11,7 @@ import { staffRpc } from "@/lib/supabase/server";
 import { daftarCabang, daftarWilayah } from "@/lib/mvdata";
 import { MV_BACA, MV_TULIS, MODA_NAMA, VENDOR_JENIS, VENDOR_STATUS, href, pilih, rp, type TagihanVendor, type Vendor } from "@/lib/mv";
 import { tanggalWaktu } from "@/lib/brand";
+import TombolKonfirmasi from "@/components/ui/Konfirmasi";
 import { hapusRute, simpanVendor, tambahRute, tandaiLunasVendor, ubahStatusVendor } from "../actions";
 
 export const metadata: Metadata = { title: "Vendor MV" };
@@ -91,7 +92,7 @@ export default async function VendorMV({ searchParams }: { searchParams: Promise
           {v.routes.length === 0 ? <p className="muted">Belum ada rute. Tanpa rute, vendor boleh dipilih untuk wilayah mana pun sesuai jenisnya.</p> : (
             <ul className="mvrute">{v.routes.map((x) => (
               <li key={x.id}><span><b>{MODA_NAMA[x.mode]}</b> · asal {x.origin ?? "semua cabang"} · tujuan {x.region ?? "semua wilayah"}{x.vehicle ? ` · ${x.vehicle}` : ""}</span>
-                {bisaUbah && <form action={hapusRute}><input type="hidden" name="back" value={back} /><input type="hidden" name="id" value={x.id} /><button className="btn ghost sm" aria-label="Hapus rute">Hapus</button></form>}</li>
+                {bisaUbah && <form action={hapusRute}><input type="hidden" name="back" value={back} /><input type="hidden" name="id" value={x.id} /><TombolKonfirmasi bahaya className="btn ghost danger-outline sm" judul="Hapus rute layanan ini?" pesan="Rute dihapus dari vendor. Resi yang sudah berjalan tidak terpengaruh." labelYa="Ya, hapus" steps={["Menghapus…"]}>Hapus</TombolKonfirmasi></form>}</li>
             ))}</ul>)}
         </div>
         {bisaUbah && (

@@ -6,6 +6,7 @@ import { ROLE_LABEL } from "@kamil/core";
 import Icon from "@/components/Icon";
 import SubmitButton from "@/components/SubmitButton";
 import { staffRpc } from "@/lib/supabase/server";
+import TombolKonfirmasi from "@/components/ui/Konfirmasi";
 import { aturShift, hapusDokumen, putusCuti, putusCutiPegawai, simpanDokumen } from "./actions";
 import { requireRole } from "@/lib/auth";
 import BackLink from "@/components/BackLink";
@@ -94,7 +95,7 @@ export default async function Pegawai({ searchParams }: { searchParams: Promise<
               <span className="meta"><span className="toprow"><b className="no nama">{d.nama}</b>
                 {d.sisaHari != null && <span className={`pill ${d.sisaHari < 0 ? "new" : ""}`}>{d.sisaHari < 0 ? `habis ${-d.sisaHari} hari lalu` : d.sisaHari === 0 ? "habis hari ini" : `${d.sisaHari} hari lagi`}</span>}</span>
                 <small>{d.kind}{d.nomor ? ` · ${d.nomor}` : ""}{d.berlaku ? ` · berlaku sampai ${tanggalWita(d.berlaku)}` : ""}</small>{d.catatan && <small>{d.catatan}</small>}</span>
-              <form action={hapusDokumen}><input type="hidden" name="id" value={d.id} /><button className="btn ghost sm" aria-label={`Hapus dokumen ${d.kind} ${d.nama}`}>Hapus</button></form>
+              <form action={hapusDokumen}><input type="hidden" name="id" value={d.id} /><TombolKonfirmasi bahaya className="btn ghost danger-outline sm" judul={`Hapus dokumen ${d.kind}?`} pesan={`Dokumen ${d.nama} dihapus dari berkas pegawai.`} labelYa="Ya, hapus" steps={["Menghapus…"]}>Hapus</TombolKonfirmasi></form>
             </div>
           ))}
           <Pager h={pgDok} path="/app/pegawai" params={{ t: tab }} satuan="dokumen" />

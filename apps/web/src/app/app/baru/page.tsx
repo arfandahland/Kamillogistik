@@ -21,6 +21,7 @@ import { buatResi } from "../actions";
 import BackLink from "@/components/BackLink";
 import Link from "next/link";
 import Daftar from "@/components/Daftar";
+import MenuAksi from "@/components/ui/MenuAksi";
 import { STATUS_LABEL, type AnyStatus } from "@kamil/core";
 import type { KasirData } from "@/components/PeranDashboard";
 
@@ -223,10 +224,20 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
           <h2 style={{ margin: "8px 0 0" }}>Antrean gudang dan stok resi</h2>
           <form action="/app/cari" role="search" className="card searchcard"><input name="q" placeholder="Cari resi, nama, atau nomor HP" aria-label="Cari resi" autoComplete="off" /><button className="btn sm">Cari</button></form>
           <Daftar p={hal} path="/app/baru" satuan="resi" kelas="stack" tanpaCari items={(antri?.data ?? []).map((r) => (
-            <Link key={r.id} href={`/app/resi/${r.id}`} className="card lift" style={{ display: "flex", gap: 8, justifyContent: "space-between", alignItems: "center", flexWrap: "wrap" }}>
-              <span style={{ minWidth: 0 }}><b className="mono">{r.resiNo}</b><br /><small className="muted">{r.senderName} → {r.receiverName} · {r.dest}</small></span>
-              <span className="pill">{STATUS_LABEL[r.status] ?? r.status}</span>
-            </Link>))} />
+            <div key={r.id} className="card lift barisbalon" style={{ flexWrap: "wrap" }}>
+              <Link href={`/app/resi/${r.id}`} className="isi" style={{ display: "flex", gap: 8, justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", color: "inherit", textDecoration: "none" }}>
+                <span style={{ minWidth: 0 }}><b className="mono">{r.resiNo}</b><br /><small className="muted">{r.senderName} → {r.receiverName} · {r.dest}</small></span>
+                <span className="pill">{STATUS_LABEL[r.status] ?? r.status}</span>
+              </Link>
+              <MenuAksi judul={`Resi ${r.resiNo}`} label={`Aksi untuk resi ${r.resiNo}`}
+                ringkas={[["Pengirim", r.senderName], ["Penerima", r.receiverName], ["Tujuan", r.dest], ["Status", STATUS_LABEL[r.status] ?? r.status]]}
+                aksi={[
+                  { t: "Lihat detail", d: "Buka resi lengkap", ikon: "eye", href: `/app/resi/${r.id}` },
+                  { t: "Ubah data", d: "Perbaiki data resi di halaman resi", ikon: "sliders", href: `/app/resi/${r.id}` },
+                  { t: "Cetak label", d: "Label dan lembar resi", ikon: "print", href: `/app/resi/${r.id}/cetak` },
+                  { t: "Batalkan resi", d: "Wajib alasan dan konfirmasi di halaman resi", ikon: "alert", href: `/app/resi/${r.id}`, bahaya: true },
+                ]} />
+            </div>))} />
           <Link className="btn ghost" href="/app/cetak-gabungan">Cetak label beberapa resi sekaligus</Link>
           <small className="muted">Buka resi untuk mengubah data atau membatalkannya. Hapus permanen hanya oleh Super Admin.</small>
         </section>)}

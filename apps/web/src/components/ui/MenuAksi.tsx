@@ -3,9 +3,10 @@ import { useState } from "react";
 import Link from "next/link";
 import BottomSheet from "./BottomSheet";
 import Icon from "../Icon";
+import TombolKonfirmasi from "./Konfirmasi";
 import { useToast } from "../Toast";
 
-export type ItemAksi = { t: string; d?: string; ikon?: string; href?: string; salin?: string; wa?: string; bahaya?: boolean; baru?: boolean };
+export type ItemAksi = { t: string; d?: string; ikon?: string; href?: string; salin?: string; wa?: string; bahaya?: boolean; baru?: boolean; hapus?: { judul: string; pesan?: string; aksi: (fd: FormData) => void | Promise<void>; nilai: Record<string, string>; labelYa?: string } };
 
 /** Tombol "…" yang membuka lembar daftar aksi: tautan, salin ke papan klip, atau bagikan ke WhatsApp. */
 export default function MenuAksi({ judul = "Aksi", aksi, label = "Aksi lainnya", teks, ringkas }: { judul?: string; aksi: ItemAksi[]; label?: string; teks?: string; ringkas?: [string, string][] }) {
@@ -24,6 +25,17 @@ export default function MenuAksi({ judul = "Aksi", aksi, label = "Aksi lainnya",
           {aksi.map((a, i) => {
             const isi = <><span className="aksiico"><Icon name={a.ikon ?? (a.salin ? "copy" : a.wa ? "share" : "arrow")} size={20} /></span><span className="aksitx"><b>{a.t}</b>{a.d && <small>{a.d}</small>}</span></>;
             const kelas = `aksiitem${a.bahaya ? " bahaya" : ""}`;
+            if (a.hapus) {
+              const h = a.hapus;
+              return (
+                <li key={i}>
+                  <form action={h.aksi}>
+                    {Object.entries(h.nilai).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
+                    <TombolKonfirmasi bahaya className={kelas} judul={h.judul} pesan={h.pesan ?? "Tindakan ini tidak bisa dibatalkan."} labelYa={h.labelYa ?? "Ya, hapus"} steps={["Menghapus…"]}>{isi}</TombolKonfirmasi>
+                  </form>
+                </li>
+              );
+            }
             return (
               <li key={i}>
                 {a.href ? <Link href={a.href} className={kelas} target={a.baru ? "_blank" : undefined} onClick={() => setBuka(false)}>{isi}</Link>

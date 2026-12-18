@@ -3597,3 +3597,18 @@ body:has(.appshell) main > .ok[role="status"], body:has(.appshell) main > .stack
 @media (max-width: 899px) {
   body:has(.appshell) .rbaksi, body:has(.appshell) .tbaksi, body:has(.appshell) .rbform .rbaksi { bottom: calc(118px + env(safe-area-inset-bottom, 0px)) !important; }
 }
+
+/* Konfirmasi hapus: lembar bergerak 3D (miring lalu tegak), ikon berdenyut, latar merah halus. Hanya memakai token yang ada. */
+.ui-sheet { perspective: 900px; }
+.ui-sheet > .box.konfirm { transform-origin: 50% 100%; animation: konfirm3d .42s cubic-bezier(.2, .9, .25, 1.15) both; border-top: 3px solid #be123c; }
+.ui-sheet > .box.konfirm.bahaya { box-shadow: 0 -18px 50px rgba(190, 18, 60, .28); }
+.konfirm-ico { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 8px; border-radius: 10px; background: #be123c; color: #fff; vertical-align: middle; animation: konfirmdenyut 1.6s ease-in-out infinite; }
+.ui-sheet .sheet-aksi .btn.danger { transform: translateZ(0); animation: konfirmtombol .5s .15s cubic-bezier(.2, .9, .25, 1.2) both; }
+@keyframes konfirm3d { from { transform: translateY(70%) rotateX(38deg) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes konfirmdenyut { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(190, 18, 60, .5); } 50% { transform: scale(1.08); box-shadow: 0 0 0 8px rgba(190, 18, 60, 0); } }
+@keyframes konfirmtombol { from { transform: translateY(14px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (min-width: 768px) { .ui-sheet > .box.konfirm { animation-name: konfirm3dtengah; transform-origin: 50% 60%; } @keyframes konfirm3dtengah { from { transform: translateY(24px) rotateX(-28deg) scale(.92); opacity: 0; } to { transform: none; opacity: 1; } } }
+@media (prefers-reduced-motion: reduce) { .ui-sheet > .box.konfirm, .konfirm-ico, .ui-sheet .sheet-aksi .btn.danger { animation: none; } }
+/* Balon aksi di baris daftar */
+.barisbalon { display: flex; align-items: center; gap: 8px; }
+.barisbalon > .isi { flex: 1 1 auto; min-width: 0; }
