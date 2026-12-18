@@ -23,6 +23,8 @@ export default async function DepoMuat({ searchParams }: { searchParams: Promise
       <BackLink />
       <h1>Barang siap muat</h1>
       <p className="muted" style={{ marginTop: -6 }}>Barang yang sudah ditimbang dan dinyatakan siap kirim oleh gudang. Cocokkan fisiknya saat dimuat ke kontainer; bila ada yang kurang atau berlebih, catat di manifest.</p>
+      <Link href="/app/pindai" className="btn block shine"><Icon name="scan" size={20} /> Pindai surat jalan dari driver</Link>
+      <p className="muted" style={{ marginTop: -4 }}>Driver menunjukkan QR surat jalan. Pindai untuk menerima muatan, lalu pindai tiap barang saat diturunkan dari truk.</p>
       {q.error && <div className="err" role="alert">{q.error}</div>}
       {(q.data?.manifest ?? []).length > 0 && (
         <section className="card stack" style={{ gap: 8 }} aria-label="Manifest yang sedang disiapkan">

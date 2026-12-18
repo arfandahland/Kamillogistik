@@ -328,3 +328,8 @@ Status: USULAN, belum dibangun. Dasar: permintaan pemilik 18 Des 2026.
 
 ## Usulan: pengeluaran harian, mingguan, bulanan (menunggu persetujuan pemilik)
 Status: USULAN. Opsional, tidak wajib bagi cabang. Peran baru "Admin Pengeluaran" memegang input dan pemeriksaan; Pemilik hanya memantau. Tiap catatan: tanggal, kategori, jumlah, keterangan, foto nota (opsional), periode (harian, mingguan, bulanan), cabang. Ringkasan per periode masuk ke laba rugi.
+
+### Tahap 1 alur depo (dibangun 18 Des 2026, disetujui pemilik)
+- PIC depo memindai QR surat jalan driver lewat menu Pindai (juga tombol besar di halaman Muat); hasil menampilkan status manifest dan jumlah barang tersortir.
+- Pindai tiap barang saat bongkar dari truk tetap jalur utama (sortir PIC). Tombol "Semua sesuai" kini wajib alasan tertulis (min. 10 huruf) dan konfirmasi; alasan dan jumlah barang yang tidak dipindai tercatat di audit (migrasi 173).
+- Belum: penempatan per koli (kontainer atau curah) dan koli sisa ke kapal curah (tahap 2), modul pengeluaran (tahap 3).

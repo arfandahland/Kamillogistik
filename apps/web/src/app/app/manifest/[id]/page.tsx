@@ -213,7 +213,12 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             </form>
             {sortir.disortir < sortir.total && (
               <form action={sortirPicSemua} style={{ marginTop: 8 }}><input type="hidden" name="id" value={m.id} />
-                <SubmitButton className="btn ghost" steps={["Mencatat…"]}>Semua sesuai, sudah saya periksa</SubmitButton>
+                <details><summary className="btn ghost" style={{ cursor: "pointer" }}>Tidak bisa dipindai satu per satu?</summary>
+                  <div className="stack" style={{ gap: 6, marginTop: 8 }}>
+                    <label className="f" htmlFor="sortir-alasan">Alasan wajib diisi (tercatat di riwayat)</label>
+                    <input id="sortir-alasan" name="alasan" minLength={10} required placeholder="Contoh: label rusak, dicek manual bersama driver" autoComplete="off" />
+                    <TombolKonfirmasi judul="Tandai semua barang sudah disortir?" pesan="Barang yang belum dipindai ikut ditandai sesuai. Alasan Anda dicatat dan bisa dilihat Kepala Operasional." labelYa="Ya, semua sesuai" steps={["Mencatat…"]}>Semua sesuai, sudah saya periksa</TombolKonfirmasi>
+                  </div></details>
               </form>
             )}
           </section>

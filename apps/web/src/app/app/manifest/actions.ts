@@ -77,7 +77,7 @@ export async function sortirPic(fd: FormData) {
 }
 export async function sortirPicSemua(fd: FormData) {
   const id = str(fd, "id");
-  await hasil(id, "pic_sortir_semua", { p_id: id }, "Semua barang tercatat sudah disortir sesuai surat jalan. Silakan tekan Berlayar.");
+  await hasil(id, "pic_sortir_semua", { p_id: id, p_alasan: str(fd, "alasan") }, "Semua barang tercatat sudah disortir sesuai surat jalan, beserta alasan Anda. Silakan tekan Berlayar.");
 }
 export async function berangkatManifest(fd: FormData) {
   const id = str(fd, "id");

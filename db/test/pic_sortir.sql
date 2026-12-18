@@ -30,12 +30,13 @@ SELECT t.as_user('00000000-0000-0000-0000-0000000000d1');
 SELECT t.fails($$select public.pic_sortir_scan(current_setting('t.sm')::uuid, 'KODE-SALAH-999')$$, 'TIDAK ada di manifest');
 -- Berlayar sebelum disortir ditolak
 SELECT t.fails($$select public.manifest_depart(current_setting('t.sm')::uuid, 'Kapal Uji', now(), NULL, true)$$, 'Sortir dulu');
+SELECT t.fails($$select public.pic_sortir_semua(current_setting('t.sm')::uuid, 'pendek')$$, 'minimal 10 huruf');
 DO $$ DECLARE r jsonb; BEGIN
   r := public.pic_sortir_scan(current_setting('t.sm')::uuid, current_setting('t.sra'));
   ASSERT (r->>'disortir')::int = (r->>'total')::int AND (r->>'total')::int = 2, 'pindai resi menyortir semua barang resi: ' || r::text;
   r := public.pic_sortir_status(current_setting('t.sm')::uuid);
   ASSERT (r->>'disortir')::int = 2, 'status sortir';
-  r := public.pic_sortir_semua(current_setting('t.sm')::uuid);
+  r := public.pic_sortir_semua(current_setting('t.sm')::uuid, 'Barang dipindai massal lewat forklift');
   ASSERT (r->>'total')::int = 2, 'semua sesuai';
   PERFORM public.manifest_depart(current_setting('t.sm')::uuid, 'Kapal Uji', now(), NULL, true);
 END $$;
