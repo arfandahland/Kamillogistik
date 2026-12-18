@@ -2379,6 +2379,14 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await bp.goto(`${BASE}/app/resi/${idb}/cetak`, { waitUntil: "networkidle" });
     const tb = await text(bp);
     ok("BB2 cetak resi 1000 koli dibagi per rentang 200", /Resi besar \(1000 koli\)/.test(tb) && /801–1000/.test(tb), tb.slice(0, 200));
+    await bp.goto(`${BASE}/app/cetak-gabungan`, { waitUntil: "networkidle" });
+    await bp.fill("input[type=search]", "Budi Santoso");
+    const cek = bp.locator("input[type=checkbox]"); const nCek = await cek.count();
+    ok("BB3 pemilih cetak gabungan menampilkan resi", nCek >= 1, String(nCek));
+    for (let i = 0; i < Math.min(2, nCek); i++) await cek.nth(i).check();
+    await bp.getByRole("button", { name: /Lanjut cetak/ }).click(); await bp.waitForURL(/cetak-gabungan\?ids=/, { timeout: 20000 }).catch(() => {}); await bp.waitForLoadState("networkidle");
+    const tg2 = await text(bp);
+    ok("BB4 cetak gabungan: studio memuat beberapa resi", /Cetak gabungan beberapa resi/.test(tg2) && /\d+ resi · \d+ koli/.test(tg2), tg2.slice(0, 200));
     await bk.ctx.close();
   } catch (e) { ok("BB pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 

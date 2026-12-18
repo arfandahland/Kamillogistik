@@ -192,7 +192,8 @@ function Label({ d }: { d: LabelData }) {
   );
 }
 
-export default function LabelStudio({ labels, resiId, jenisAwal }: { labels: LabelData[]; resiId: string; jenisAwal?: "induk" }) {
+/** `induks` dipakai cetak gabungan: label induk tiap resi yang digabung (labels[0] tetap induk pertama, sisanya koli semua resi berurutan). */
+export default function LabelStudio({ labels, resiId, jenisAwal, induks }: { labels: LabelData[]; resiId: string; jenisAwal?: "induk"; induks?: LabelData[] }) {
   const induk = labels[0]!, barang = labels.slice(1);
   const [ukuran, setUkuran] = useState<Ukuran>("10x15");
   const [jenis, setJenis] = useState<"barang" | "marking" | "master" | "induk" | "semua" | "banyak">(jenisAwal ? jenisAwal : barang.length > 1 ? "marking" : barang.length > 0 ? "barang" : "induk");
@@ -216,14 +217,14 @@ export default function LabelStudio({ labels, resiId, jenisAwal }: { labels: Lab
   const daftar = useMemo(() => {
     const out: LabelData[] = [];
     for (let c = 0; c < salin; c++) {
-      if (jenis === "master") { out.push({ ...induk, varian: "master" }); continue; }
-      if (jenis === "induk" || jenis === "semua") out.push(induk);
+      if (jenis === "master") { (induks ?? [induk]).forEach((x) => out.push({ ...x, varian: "master" })); continue; }
+      if (jenis === "induk" || jenis === "semua") out.push(...(induks ?? [induk]));
       if (jenis === "banyak") barang.forEach((b, i) => { if (pilih.has(i)) out.push({ ...b, varian: "banyak" }); });
       if (jenis === "marking") barang.forEach((b, i) => { if (pilih.has(i)) out.push({ ...b, varian: "marking" }); });
       if (jenis === "barang" || jenis === "semua") barang.forEach((b, i) => { if (pilih.has(i)) out.push(b); });
     }
     return out;
-  }, [jenis, pilih, salin, induk, barang]);
+  }, [jenis, pilih, salin, induk, induks, barang]);
 
   const [bw, bh] = ASAL[jenis] ?? [76, 50];
   const perLembar = lm.kolom * lm.baris;
@@ -254,8 +255,8 @@ export default function LabelStudio({ labels, resiId, jenisAwal }: { labels: Lab
     <div className="studio">
       <style>{`@media print { @page { size: ${u.page}; margin: ${ukuran === "a4" ? "6mm" : "0"}; } }`}</style>
       <section className="card noprint studioctl">
-        <h1>Cetak label resi</h1>
-        <p className="resicode" style={{ margin: "0 0 8px" }}>{induk.resi}</p>
+        <h1>{induks ? "Cetak gabungan beberapa resi" : "Cetak label resi"}</h1>
+        {induks ? <p className="muted" style={{ margin: "0 0 8px" }}>{induks.length} resi · {barang.length} koli: {induks.map((x) => x.resi.split("-").slice(-1)[0]).join(", ")}</p> : <p className="resicode" style={{ margin: "0 0 8px" }}>{induk.resi}</p>}
 
         <div className="ctlgroup" role="group" aria-label="Jenis label">
           <b>Label apa yang dicetak?</b>
@@ -343,8 +344,8 @@ export default function LabelStudio({ labels, resiId, jenisAwal }: { labels: Lab
           <BtPrint label={`Bluetooth: kirim ${daftar.length} label ke printer`} ambil={() => Array.from(document.querySelectorAll<HTMLElement>(".previewbox .lbl"))} />
         )}
         <div className="studiobtns">
-          <button type="button" className="btn ghost" onClick={salinKode}><Icon name="copy" size={20} /> Salin kode resi</button>
-          <a className="btn wa" href={wa} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Kirim kode ke WhatsApp</a>
+          {!induks && <button type="button" className="btn ghost" onClick={salinKode}><Icon name="copy" size={20} /> Salin kode resi</button>}
+          {!induks && <a className="btn wa" href={wa} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Kirim kode ke WhatsApp</a>}
         </div>
         {info && <div className="ok" role="status" style={{ marginTop: 10 }}>{info}</div>}
         <p className="hint">Tempel label di sisi atas dus yang rata, jangan menutupi lipatan lakban. Cek hasil pindai dengan menu Pindai setelah mencetak.</p>

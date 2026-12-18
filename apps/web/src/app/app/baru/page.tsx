@@ -227,6 +227,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
               <span style={{ minWidth: 0 }}><b className="mono">{r.resiNo}</b><br /><small className="muted">{r.senderName} → {r.receiverName} · {r.dest}</small></span>
               <span className="pill">{STATUS_LABEL[r.status] ?? r.status}</span>
             </Link>))} />
+          <Link className="btn ghost" href="/app/cetak-gabungan">Cetak label beberapa resi sekaligus</Link>
           <small className="muted">Buka resi untuk mengubah data atau membatalkannya. Hapus permanen hanya oleh Super Admin.</small>
         </section>)}
     </main>

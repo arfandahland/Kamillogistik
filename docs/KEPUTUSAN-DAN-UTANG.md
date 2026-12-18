@@ -303,3 +303,7 @@ Kasir memakai komputer dan printer Epson L3250 (kertas A4). Di halaman Cetak lab
 - Bug diperbaiki (migrasi 172): nomor koli 100 ke atas memakai lpad 2 digit sehingga terpotong dan barcode kembar; resi di atas 99 koli gagal dibuat. Kini …-01 sampai …-99, lalu …-100 sampai …-1000. Penguraian kode resi menerima nomor koli sampai 4 digit.
 - Terukur di uji lokal: buat resi 1000 koli sekitar 1,3 detik, buka detail 1 detik, timbang massal 1000 koli sekali jalan. Cetak label dibagi per rentang 200 koli supaya printer tidak macet.
 - Uji beban: `e2e/beban-1000.cjs` (setelah setup dan server aktif). Regresi: blok BB di `e2e/flow.cjs` dan `db/test/timbang_massal.sql`.
+
+## Cetak gabungan beberapa resi (18 Des 2026)
+- Halaman `/app/cetak-gabungan` (tautan dari Resi Baru): Kasir mencari dan mencentang sampai 30 resi (dari 100 terbaru), lalu seluruh labelnya masuk satu antrean cetak di studio label yang sama (lembar potong, 76×100, dll). Maksimal 1000 koli per antrean; di atas itu cetak per resi.
+- Susunan label tiap resi dipakai bersama lewat `lib/labelResi.ts`. Privasi tetap: data pelanggan ditutup bintang. Tombol salin kode dan WhatsApp disembunyikan pada mode gabungan.
