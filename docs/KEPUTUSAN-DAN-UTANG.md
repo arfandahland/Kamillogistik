@@ -307,3 +307,10 @@ Kasir memakai komputer dan printer Epson L3250 (kertas A4). Di halaman Cetak lab
 ## Cetak gabungan beberapa resi (18 Des 2026)
 - Halaman `/app/cetak-gabungan` (tautan dari Resi Baru): Kasir mencari dan mencentang sampai 30 resi (dari 100 terbaru), lalu seluruh labelnya masuk satu antrean cetak di studio label yang sama (lembar potong, 76×100, dll). Maksimal 1000 koli per antrean; di atas itu cetak per resi.
 - Susunan label tiap resi dipakai bersama lewat `lib/labelResi.ts`. Privasi tetap: data pelanggan ditutup bintang. Tombol salin kode dan WhatsApp disembunyikan pada mode gabungan.
+
+## Kunci kontainer, curah, dan pemecahan resi (keputusan pemilik, 18 Des 2026; BELUM dibuat)
+- Jalur kontainer: sebelum Berlayar, PIC Kontainer asal wajib mengisi nomor kontainer dan nomor segel asli (plus foto segel). Segel otomatis `AUTO-` tidak dipakai untuk jalur ini. Setelah dikunci, isi kontainer tidak bisa diubah.
+- Yang boleh membuka kunci: HANYA PIC Kontainer, tanpa persetujuan Kepala Operasional. Wajib alasan tertulis dan tercatat di audit. Dibuat fleksibel (bisa dibuka dan dikunci ulang bila isi perlu dikoreksi sebelum berangkat).
+- Jalur curah: tanpa nomor kontainer dan segel. PIC Curah hanya menandai barang masuk kapal dan jadwalnya; kapal siap berangkat bila semua manifest di jadwalnya sudah ditandai.
+- Kontainer penuh: koli resi yang tidak muat otomatis menjadi manifest curah di jadwal kapal curah terdekat. Nomor resi tetap satu. Pendekatan yang dipilih: koli per manifest (cara A), bukan resi anak.
+- Utang: saat ini satu resi hanya bisa masuk satu manifest (`shipments.manifest_id`); cara A menyentuh pemindaian, bongkar, dan penandaan tiba.
