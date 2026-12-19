@@ -336,3 +336,9 @@ Status: USULAN. Opsional, tidak wajib bagi cabang. Peran baru "Admin Pengeluaran
 
 ## Tidak ada MV Master (arahan pemilik, 19 Des 2026)
 Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassar, dan Surabaya bertugas sama. Peran MV Master tidak lagi ditawarkan saat membuat akun. Akun MV Master yang sudah ada di produksi (5 akun per 19 Des) masih berfungsi sebagai pemantau sampai dinonaktifkan pemilik.
+
+## Tahap 2 alur depo: kunci kontainer dan kontainer penuh (19 Des 2026, migrasi 176 dan 177)
+- **Kunci kontainer (176):** PIC Kontainer yang memegang manifest wajib mengisi nomor kontainer dan nomor segel asli (bukan `AUTO-`), foto segel opsional, lalu mengunci sebelum Berlayar. Setelah dikunci, Kasir tidak bisa membuka segel; hanya PIC yang bisa membuka kunci, wajib alasan tertulis min. 10 huruf, tercatat di audit. Status kunci ada di `manifests.moda_detail` (`kunciAt`, `kunciOleh`, `segelFoto`).
+- **Kontainer penuh (177):** `pic_pindah_curah` memindahkan satu resi utuh (semua koli) keluar dari manifest kontainer sebelum dikunci. Resi kembali ke stok siap muat cabang asal dengan `extra.jenisKapal = CURAH`, lalu Kasir memasukkannya ke manifest curah lewat alur biasa. Manifest tidak boleh dikosongkan lewat jalur ini.
+- **Utang (disengaja):** pemindahan per koli (memecah satu resi ke dua manifest) belum ada karena status resi, bongkar, dan tagihan bergantung pada satu `shipments.manifest_id`; perlu perancangan tersendiri bila resi sering lebih besar dari sisa kontainer. Pemilihan awal penempatan koli (kontainer atau curah) ikut jenis kapal yang dipilih Kasir saat membuat resi.
+- **Data produksi direset 19 Des 2026:** semua data transaksi dan akun lama dikosongkan; 35 akun baru berpola `peran_cabang@kamillogistik.com` (kata sandi awal diganti masing-masing pengguna). Tabel acuan (harga, rute, cabang, mitra, pengaturan) dipertahankan.

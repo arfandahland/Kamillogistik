@@ -12,7 +12,7 @@ import ResiTambahBaris from "@/components/ResiTambahBaris";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import JagaAntreanBongkar from "@/components/JagaAntreanBongkar";
-import { kunciKontainer, bukaKunciKontainer, isiCurah, terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
+import { kunciKontainer, bukaKunciKontainer, pindahCurah, isiCurah, terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
 import Potong from "@/components/Potong";
 import BackLink from "@/components/BackLink";
 import ReconPanel, { type Recon } from "@/components/ReconPanel";
@@ -246,7 +246,17 @@ export default async function ManifestDetail({ params, searchParams }: { params:
                   <TombolKonfirmasi judul="Buka kunci kontainer?" pesan="Kontainer harus dikunci ulang sebelum Berlayar. Alasan Anda dicatat." labelYa="Ya, buka kunci" steps={["Membuka kunci…"]}>Buka kunci</TombolKonfirmasi>
                 </form></details>
             </section>
-          ) : (
+          ) : (<>
+            {m.shipments.length > 1 && (
+              <details className="card rbopsi"><summary style={{ cursor: "pointer", fontWeight: 700 }}>Kontainer penuh? Pindahkan resi ke kapal curah</summary>
+                <form action={pindahCurah} className="stack" style={{ gap: 8, marginTop: 8 }}><input type="hidden" name="id" value={m.id} />
+                  <p className="hint" style={{ margin: 0 }}>Resi yang dipilih keluar dari manifest ini (semua kolinya) dan kembali ke stok siap muat Kasir dengan jenis kapal curah, tinggal dimasukkan ke manifest curah. Lakukan sebelum kunci kontainer.</p>
+                  <label className="f" htmlFor="pc-resi">Resi yang dipindah</label>
+                  <select id="pc-resi" name="resi" required defaultValue=""><option value="" disabled>Pilih resi</option>{m.shipments.map((x) => <option key={x.id} value={x.resiNo}>{x.resiNo}</option>)}</select>
+                  <label className="f" htmlFor="pc-alasan">Catatan (boleh dikosongkan)</label>
+                  <input id="pc-alasan" name="alasan" maxLength={120} placeholder="Contoh: kontainer sudah penuh" autoComplete="off" />
+                  <TombolKonfirmasi judul="Pindahkan resi ke kapal curah?" pesan="Resi keluar dari manifest kontainer ini dan kembali ke stok Kasir sebagai kapal curah." labelYa="Ya, pindahkan" steps={["Memindahkan…"]}>Pindahkan ke kapal curah</TombolKonfirmasi>
+                </form></details>)}
             <form action={kunciKontainer} className="card rbsek"><input type="hidden" name="id" value={m.id} />
               <h2 className="cardh">Kunci kontainer</h2>
               <p className="hint" style={{ marginTop: 0 }}>Isi nomor kontainer dan nomor segel asli (bukan nomor otomatis). Setelah dikunci, isi kontainer tidak bisa diubah Kasir dan Berlayar baru bisa ditekan.</p>
@@ -256,7 +266,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
               </div>
               <FotoDokumen label="Foto segel (boleh dilewati)" />
               <SubmitButton steps={["Memeriksa nomor…", "Mengunci kontainer…"]}>Kunci kontainer</SubmitButton>
-            </form>
+            </form></>
           )
         )}
 

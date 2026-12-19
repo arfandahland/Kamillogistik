@@ -93,3 +93,41 @@ DO $$ BEGIN
 END $$;
 RESET ROLE;
 DO $$ BEGIN ASSERT (SELECT status FROM public.manifests WHERE id = current_setting('t.km')::uuid) = 'IN_TRANSIT', 'berlayar setelah dikunci'; END $$;
+
+-- Kontainer penuh (migrasi 177): resi yang tidak muat pindah ke kapal curah, kembali ke stok siap muat.
+SELECT t.as_user('00000000-0000-0000-0000-000000000002');
+DO $$ DECLARE a jsonb; b jsonb; BEGIN
+  a := public.create_shipment('jakarta-makassar-port-to-door-kg','Pengirim P','0811','Penerima P','0822','Makassar',2,NULL,NULL,'DROPOFF');
+  b := public.create_shipment('jakarta-makassar-port-to-door-kg','Pengirim Q','0811','Penerima Q','0822','Makassar',1,NULL,NULL,'DROPOFF');
+  PERFORM set_config('t.pa', a->>'id', false); PERFORM set_config('t.pra', a->>'resiNo', false); PERFORM set_config('t.pb', b->>'id', false); PERFORM set_config('t.prb', b->>'resiNo', false);
+END $$;
+RESET ROLE;
+DO $$ DECLARE mid uuid; BEGIN
+  INSERT INTO manifests(origin_id, dest_id, status, mode, sj_tujuan, pic_user_id, pic_diterima_at, pic_diserahkan_at, code)
+  VALUES ((SELECT id FROM branches_partners WHERE code='JKT'), (SELECT id FROM branches_partners WHERE code='MKS'), 'SEALED', 'LAUT', 'KONTAINER',
+          '00000000-0000-0000-0000-0000000000d2', now(), now(), 'MNF-TEST-PENUH') RETURNING id INTO mid;
+  UPDATE shipments SET manifest_id = mid WHERE id IN (current_setting('t.pa')::uuid, current_setting('t.pb')::uuid);
+  INSERT INTO manifest_items(manifest_id, shipment_item_id) SELECT mid, id FROM shipment_items WHERE shipment_id IN (current_setting('t.pa')::uuid, current_setting('t.pb')::uuid);
+  PERFORM set_config('t.pm', mid::text, false);
+END $$;
+SELECT t.as_user('00000000-0000-0000-0000-0000000000d1');
+SELECT t.fails($$select public.pic_pindah_curah(current_setting('t.pm')::uuid, current_setting('t.prb'), 'penuh')$$, 'tidak diserahkan');
+SELECT t.as_user('00000000-0000-0000-0000-0000000000d2');
+SELECT t.fails($$select public.pic_pindah_curah(current_setting('t.pm')::uuid, 'KML-TIDAK-ADA-0000', 'penuh')$$, 'tidak ada di manifest');
+DO $$ DECLARE r jsonb; BEGIN
+  r := public.pic_pindah_curah(current_setting('t.pm')::uuid, current_setting('t.prb'), 'Kontainer sudah penuh');
+  ASSERT (r->>'koli')::int = 1 AND (r->>'sisaResi')::int = 1, 'resi pindah: ' || r::text;
+END $$;
+RESET ROLE;
+DO $$ BEGIN
+  ASSERT (SELECT manifest_id FROM public.shipments WHERE id = current_setting('t.pb')::uuid) IS NULL, 'resi keluar dari manifest';
+  ASSERT (SELECT public.resi_jenis_kapal(s) FROM public.shipments s WHERE id = current_setting('t.pb')::uuid) = 'CURAH', 'jenis kapal jadi curah';
+  ASSERT (SELECT count(*) FROM public.manifest_items WHERE manifest_id = current_setting('t.pm')::uuid) = 2, 'resi lain tetap utuh di manifest';
+  ASSERT (SELECT count(*) FROM public.tracking_logs WHERE shipment_id = current_setting('t.pb')::uuid AND note LIKE 'Kontainer penuh%') = 1, 'tercatat di riwayat resi';
+END $$;
+SELECT t.as_user('00000000-0000-0000-0000-0000000000d2');
+-- Resi terakhir tidak boleh dikeluarkan (manifest kosong), dan setelah dikunci pemindahan ditolak
+SELECT t.fails($$select public.pic_pindah_curah(current_setting('t.pm')::uuid, current_setting('t.pra'), 'penuh')$$, 'satu-satunya resi');
+DO $$ BEGIN PERFORM public.pic_kunci_kontainer(current_setting('t.pm')::uuid, 'MSKU7654321', 'SEG98765', NULL); END $$;
+SELECT t.fails($$select public.pic_pindah_curah(current_setting('t.pm')::uuid, current_setting('t.prb'), 'penuh')$$, 'sudah dikunci');
+RESET ROLE;

@@ -84,6 +84,10 @@ export async function kunciKontainer(fd: FormData) {
   const id = str(fd, "id");
   await hasil(id, "pic_kunci_kontainer", { p_id: id, p_kontainer: str(fd, "kontainer"), p_segel: str(fd, "segel"), p_foto: str(fd, "foto") || null }, "Kontainer dikunci. Nomor kontainer dan segel tercatat. Sekarang bisa menekan Berlayar.");
 }
+export async function pindahCurah(fd: FormData) {
+  const id = str(fd, "id");
+  await hasil(id, "pic_pindah_curah", { p_id: id, p_resi: str(fd, "resi"), p_alasan: str(fd, "alasan") || null }, "Resi dipindah ke kapal curah dan kembali ke stok siap muat Kasir.");
+}
 export async function bukaKunciKontainer(fd: FormData) {
   const id = str(fd, "id");
   await hasil(id, "pic_buka_kunci", { p_id: id, p_alasan: str(fd, "alasan") }, "Kunci dibuka. Koreksi isi kontainer, lalu kunci ulang sebelum Berlayar.");
