@@ -426,6 +426,8 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await p.screenshot({ path: `${OUT}/e2e-manifest-bongkar.png` });
     r = await act(p, p.getByRole("button", { name: "Selesai membongkar" }));
     ok("bongkar selesai: semua barang cocok, resi di gudang tujuan", r.ok && /Semua barang cocok/.test(r.ok), JSON.stringify(r));
+    await p.goto(`${BASE}/app/stok?t=masuk`, { waitUntil: "networkidle" });
+    { const tm = await text(p); ok("SM1 stok masuk: barang yang sudah dibongkar berlabel siap diambil atau transit", tm.includes(resiNo) && /Siap diambil di gudang|Transit, tunggu distribusi/.test(tm), tm.slice(0, 300)); }
     await p.goto(`${BASE}/app/manifest/${manifestId}/berita-acara`, { waitUntil: "networkidle" });
     const ba = await text(p);
     ok("AJ1 Berita Acara Bongkar memuat kode manifest, hitungan cocok, dan resi", /BERITA ACARA BONGKAR/.test(ba) && /diterima 2 \(cocok\)/.test(ba) && ba.includes(resiNo), ba.slice(0, 200));

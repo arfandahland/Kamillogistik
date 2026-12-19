@@ -27,9 +27,11 @@ const FILTER_MASUK: { k: string; t: string; ket: string }[] = [
   { k: "semua", t: "Semua barang masuk", ket: "Semua barang yang menuju gudang ini, dari kota mana pun" },
   { k: "belum_berangkat", t: "Belum berangkat", ket: "Masih di kota asal, belum dimuat atau belum berangkat" },
   { k: "dalam_perjalanan", t: "Dalam perjalanan", ket: "Sedang menuju gudang ini" },
-  { k: "sudah_tiba", t: "Sudah tiba di sini", ket: "Sudah sampai di gudang ini, siap diteruskan ke penerima" },
+  { k: "siap_ambil", t: "Siap diambil di gudang", ket: "Sudah tiba dan tujuan akhirnya kota ini: siap diambil penerima atau diantar kurir" },
+  { k: "transit", t: "Transit, tunggu distribusi", ket: "Sudah tiba tetapi tujuan akhirnya kota lain: tanggung jawab Manajer Operasional untuk diteruskan" },
+  { k: "sudah_tiba", t: "Semua yang sudah tiba", ket: "Semua barang yang sudah sampai di gudang ini" },
 ];
-type Masuk = { id: string; resiNo: string; receiver: string; asal: string; status: string; manifest: string | null; eta: string | null; koli: number; kg: number; fase: "belum_berangkat" | "dalam_perjalanan" | "sudah_tiba" };
+type Masuk = { arah?: "LOKAL" | "TRANSIT"; id: string; resiNo: string; receiver: string; asal: string; status: string; manifest: string | null; eta: string | null; koli: number; kg: number; fase: "belum_berangkat" | "dalam_perjalanan" | "sudah_tiba" };
 const FASE: Record<Masuk["fase"], { t: string; p: string }> = { belum_berangkat: { t: "Belum berangkat", p: "wait" }, dalam_perjalanan: { t: "Dalam perjalanan", p: "go" }, sudah_tiba: { t: "Sudah tiba", p: "done" } };
 const LABEL: Record<Grup, { t: string; p: string }> = {
   proses_saya: { t: "Perlu diproses", p: "wait" },
@@ -54,9 +56,11 @@ export default async function Stok({ searchParams }: { searchParams: Promise<{ t
   const f = daftarF.some((x) => x.k === sp.f) ? (sp.f as string) : "semua";
   const aktif = daftarF.find((x) => x.k === f)!;
   const keluar = keluarAll.filter((x) => f === "semua" ? true : f === "hari" ? x.hariIni : x.grup === f);
-  const masuk = masukAll.filter((x) => f === "semua" ? true : x.fase === f);
+  const tiba = (x: Masuk) => x.fase === "sudah_tiba";
+  const cocokMasuk = (x: Masuk, k: string) => k === "semua" ? true : k === "siap_ambil" ? tiba(x) && x.arah !== "TRANSIT" : k === "transit" ? tiba(x) && x.arah === "TRANSIT" : x.fase === k;
+  const masuk = masukAll.filter((x) => cocokMasuk(x, f));
   const hk = (k: string) => k === "semua" ? keluarAll.length : k === "hari" ? keluarAll.filter((x) => x.hariIni).length : keluarAll.filter((x) => x.grup === k).length;
-  const hm = (k: string) => k === "semua" ? masukAll.length : masukAll.filter((x) => x.fase === k).length;
+  const hm = (k: string) => masukAll.filter((x) => cocokMasuk(x, k)).length;
   const opsi = daftarF.map((x) => ({ k: x.k, t: `${x.t} (${tab === "masuk" ? hm(x.k) : hk(x.k)})` }));
   const kg = (tab === "masuk" ? masuk : keluar).reduce((a, x) => a + Number(x.kg || 0), 0);
   const koli = (tab === "masuk" ? masuk : keluar).reduce((a, x) => a + Number(x.koli || 0), 0);
@@ -83,7 +87,7 @@ export default async function Stok({ searchParams }: { searchParams: Promise<{ t
           <Link key={x.id} href={`/app/resi/${x.id}`} className="card crow lift">
             <span className="ck"><b>{x.resiNo}</b><small>{x.receiver} · dari {x.asal}</small>
               <small>{x.koli} koli · {num(Number(x.kg))} kg{x.manifest ? ` · ${x.manifest}` : ""}{x.eta ? ` · ETA ${tanggal(x.eta)}` : ""}</small></span>
-            <span className="cm"><span className={`pill ${FASE[x.fase].p}`}>{FASE[x.fase].t}</span></span>
+            <span className="cm">{tiba(x) ? (x.arah === "TRANSIT" ? <span className="pill wait">Transit, tunggu distribusi</span> : <span className="pill done">Siap diambil di gudang</span>) : <span className={`pill ${FASE[x.fase].p}`}>{FASE[x.fase].t}</span>}</span>
           </Link>
         ))} />
       ) : (

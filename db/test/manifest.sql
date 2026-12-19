@@ -145,6 +145,7 @@ DO $$ DECLARE r jsonb; BEGIN
   r := public.manifest_scan_unload(current_setting('t.m')::uuid, current_setting('t.rb'));   -- kode resi menandai semua barangnya
   ASSERT (r->>'scanned')::int = 2, 'pindai resi B: 2 dari 3';
 END $$;
+DO $$ BEGIN ASSERT public.gudang_masuk()::text LIKE '%"arah": "%', 'stok masuk memuat arah LOKAL atau TRANSIT'; END $$;
 SELECT t.fails($$select public.manifest_finish_unload(current_setting('t.m')::uuid)$$, 'catatan selisih');
 DO $$ DECLARE r jsonb; BEGIN
   r := public.manifest_finish_unload(current_setting('t.m')::uuid, 'Barang 2 dari resi A tidak ditemukan di kontainer');
