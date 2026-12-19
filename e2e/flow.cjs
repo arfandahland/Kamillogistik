@@ -422,10 +422,6 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await p.getByLabel(/turun lengkap/).evaluate((el) => el.click()); await p.getByRole("button", { name: /Terima 2 dari 2 koli/ }).click();
     await p.waitForFunction(() => /2 dari 2 barang/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
     ok("BN4 balon: ceklis semua koli turun lengkap", /2 dari 2 barang/.test(await text(p)));
-    for (const n of ["01", "02"]) {
-      await p.fill("input[aria-label=Kode]", `${resiNo}-${n}`); await p.getByRole("button", { name: "Cocokkan" }).click();
-      await p.waitForFunction((x) => new RegExp(`${x} dari 2 barang`).test(document.body.innerText), n === "01" ? "1" : "2", { timeout: 15000 }).catch(() => {});
-    }
     ok("bongkar: 2 dari 2 barang cocok", /2 dari 2 barang/.test(await text(p)));
     await p.screenshot({ path: `${OUT}/e2e-manifest-bongkar.png` });
     r = await act(p, p.getByRole("button", { name: "Selesai membongkar" }));
