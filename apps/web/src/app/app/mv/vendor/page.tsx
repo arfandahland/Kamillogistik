@@ -130,7 +130,7 @@ export default async function VendorMV({ searchParams }: { searchParams: Promise
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <BackLink href="/app/mv" ke="beranda MV" />
-      <div className="pghead"><div><h1>Vendor</h1><p className="muted">Mitra pengangkut darat, laut, dan udara. Vendor yang dicatat MV langsung aktif dan terverifikasi oleh MV cabangnya. MV Master hanya memantau.</p></div></div>
+      <div className="pghead"><div><h1>Vendor</h1><p className="muted">Mitra pengangkut darat, laut, dan udara. Vendor yang dicatat MV langsung aktif dan terverifikasi oleh MV cabangnya.</p></div></div>
       <MvPesan ok={sp.ok} e={sp.e} galat={[r.error, tg.error]} />
       <section className="card" aria-label="Ringkasan tagihan vendor"><dl className="infogrid"><div><dt>Belum dibayar ke vendor</dt><dd>{rp(totalBelum)}</dd></div><div><dt>Sudah dibayar</dt><dd>{rp(totalLunas)}</dd></div></dl></section>
       <div className="fchips" role="tablist" aria-label="Status">{STATUS.map(([k, t]) => <Link key={k} href={href("/app/mv/vendor", { s: k, j })} className={`fchip ${s === k ? "on" : ""}`}>{t}</Link>)}</div>

@@ -31,7 +31,7 @@ export async function simpanVendor(fd: FormData) {
   });
   segar();
   if (error) go(back, "e", error);
-  go(back, "ok", id ? "Perubahan vendor tersimpan." : "Vendor tersimpan dan sudah bisa dipakai di alokasi. MV Master dapat memverifikasinya kemudian.");
+  go(back, "ok", id ? "Perubahan vendor tersimpan." : "Vendor tersimpan dan sudah bisa dipakai di alokasi.");
 }
 export async function ubahStatusVendor(fd: FormData) {
   const back = balik(fd, "/app/mv/vendor"), status = str(fd, "status");

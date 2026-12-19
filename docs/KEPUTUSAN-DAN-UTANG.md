@@ -333,3 +333,6 @@ Status: USULAN. Opsional, tidak wajib bagi cabang. Peran baru "Admin Pengeluaran
 - PIC depo memindai QR surat jalan driver lewat menu Pindai (juga tombol besar di halaman Muat); hasil menampilkan status manifest dan jumlah barang tersortir.
 - Pindai tiap barang saat bongkar dari truk tetap jalur utama (sortir PIC). Tombol "Semua sesuai" kini wajib alasan tertulis (min. 10 huruf) dan konfirmasi; alasan dan jumlah barang yang tidak dipindai tercatat di audit (migrasi 173).
 - Belum: penempatan per koli (kontainer atau curah) dan koli sisa ke kapal curah (tahap 2), modul pengeluaran (tahap 3).
+
+## Tidak ada MV Master (arahan pemilik, 19 Des 2026)
+Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassar, dan Surabaya bertugas sama. Peran MV Master tidak lagi ditawarkan saat membuat akun. Akun MV Master yang sudah ada di produksi (5 akun per 19 Des) masih berfungsi sebagai pemantau sampai dinonaktifkan pemilik.

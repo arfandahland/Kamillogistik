@@ -94,7 +94,7 @@ export const TUR: Record<string, LangkahTur[]> = {
   ],
   SUPER_ADMIN: [
     { judul: "Selamat datang, Super Admin", teks: "Anda mengendalikan seluruh sistem. Ikuti langkah singkat ini." },
-    { judul: "Kelola akun dan mitra", teks: "Buat akun petugas (termasuk MV dan MV Master), daftarkan mitra dan cabang, dan atur tarif di menu Kelola.", sasaran: ["a[href='/app/kelola']", "a[href='/app/petugas']"], tuju: { href: "/app/petugas", label: "Buka Petugas" } },
+    { judul: "Kelola akun dan mitra", teks: "Buat akun petugas (termasuk MV tiap kota), daftarkan mitra dan cabang, dan atur tarif di menu Kelola.", sasaran: ["a[href='/app/kelola']", "a[href='/app/petugas']"], tuju: { href: "/app/petugas", label: "Buka Petugas" } },
     { judul: "Koreksi data", teks: "Koreksi status resi lewat konsol Koreksi data. Alasan wajib dan tercatat di catatan aktivitas.", sasaran: ["a[href='/app/koreksi']"] },
     { judul: "Divisi MV", teks: "Kelola vendor, alokasi, HPP, dan SJ balik semua cabang.", sasaran: ["a[href='/app/mv']"], tuju: { href: "/app/mv", label: "Buka Divisi MV" } },
     { judul: "Amankan akun Anda", teks: "Ganti kata sandi sementara dengan yang kuat dan jangan dibagikan kepada siapa pun.", sasaran: ["a[href='/app/akun']"], tuju: { href: "/app/sandi", label: "Ganti kata sandi" } },
