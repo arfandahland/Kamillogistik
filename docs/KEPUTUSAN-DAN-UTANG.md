@@ -354,3 +354,9 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - Invoice tetap diterbitkan Finance Pusat (keputusan migrasi 103 tidak diubah). Form Finance terisi dari tagihan Kasir; Finance masih bisa mengubah. PPN opsional ada juga di form Finance (migrasi 178). Invoice belum lunas bisa "Terbitkan ulang" dengan PPN; yang sudah lunas tidak bisa.
 - Nama pengirim di resi opsional (default "Tanpa nama"); nama penerima tetap wajib.
 - Pesanan Sales (migrasi 179, `/app/sales/pesanan`): nama, alamat, HP pengirim dan penerima, tujuan, jumlah koli wajib; masuk antrean Kasir cabang yang sama di `/app/dari-depo` (kode `SL-…`), jumlah koli menentukan jumlah resi.
+
+## Bukti Serah Terima Barang (Des 2026)
+- Halaman `/app/resi/[id]/serah-terima` (Kasir, Super Admin; Kepala Gudang hanya melihat). Warna dokumen sesuai permintaan pemilik (teal #0d9488, merah #dc2626, latar #f8fafc), satu-satunya pengecualian token tema.
+- Status LUNAS/BELUM LUNAS diambil dari pembayaran yang tercatat (loket/konfirmasi/invoice PAID), tidak bisa dibalik manual; tombol LUNAS membuka catat bayar. Metode bayar memakai `resi_set_bayar` (COD hanya Sulawesi Selatan).
+- Nomor HP ditutup bintang dan alamat tidak disalin ke WhatsApp (aturan privasi lama). "Salin Ringkasan WA" memuat nama, barang, total, status, metode.
+- Belum diuji di peramban/e2e; uji cetak A4 di perangkat nyata.

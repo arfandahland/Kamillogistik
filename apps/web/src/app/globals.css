@@ -3648,3 +3648,50 @@ body:has(.appshell) .chips.kapsul .chip .pill { flex: none; padding: 0 7px; min-
 .sheet-isi .tbtop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .tbring { min-width: 0; } .tbring b { display: block; font-size: 17px; line-height: 1.2; overflow-wrap: anywhere; } .tbring small { color: var(--muted); font-size: 13px; }
 .sheet-isi .tbkoli b { font-size: 48px; }
+
+/* ===== BUKTI SERAH TERIMA BARANG ===== */
+.sth-halaman { --sth-teal: #0d9488; --sth-merah: #dc2626; padding-bottom: 96px; }
+.sth-bar { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(6, 44, 38, .92); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(8px); }
+.sth-kiri, .sth-kanan { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; min-width: 0; }
+.sth-seg { display: inline-flex; border-radius: 999px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .25); }
+.sth-pil { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 800; font-size: 13px; letter-spacing: .04em; padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.sth-pil:disabled { cursor: default; opacity: .55; }
+.sth-pil.ok.on { background: var(--sth-teal); color: #fff; opacity: 1; } .sth-pil.bad.on { background: var(--sth-merah); color: #fff; opacity: 1; }
+.sth-metode { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.sth-opsi { display: inline-flex; gap: 6px; align-items: center; padding: 8px 12px; min-height: 40px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25); font-size: 13px; cursor: pointer; }
+.sth-opsi.on { background: rgba(13, 148, 136, .35); border-color: var(--sth-teal); font-weight: 700; }
+.sth-opsi input { accent-color: var(--sth-teal); }
+.sth-bawah { display: none; }
+@media (max-width: 767px) {
+  .sth-bar .sth-kanan { display: none; }
+  .sth-bawah { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 10px; padding: 10px max(16px, env(safe-area-inset-left, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(6, 44, 38, .96); border-top: 1px solid rgba(255, 255, 255, .14); }
+  .sth-bawah .btn { min-height: 48px; justify-content: center; } .sth-bawah .btn:first-child { flex: 0 0 35%; } .sth-bawah .btn:last-child { flex: 1 1 65%; }
+}
+.sth-doc { position: relative; background: #fff; color: #0f172a; border-top: 6px solid var(--sth-teal); max-width: 794px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+.sth-judul { display: flex; justify-content: space-between; gap: 12px; align-items: start; margin-top: 8px; }
+.sth-doc h1 { color: var(--sth-teal); font-size: 20px; margin: 0 0 4px; }
+.sth-resi { font-family: ui-monospace, Menlo, monospace; word-break: break-all; font-size: 16px; }
+.sth-meta { margin-top: 4px; font-size: 13px; color: #475569; }
+.sth-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.sth-kotak { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; background: #f8fafc; min-width: 0; overflow-wrap: anywhere; }
+.sth-kotak h2 { margin: 0 0 6px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--sth-teal); } .sth-kotak p { margin: 2px 0; font-size: 13px; }
+.sth-tabel { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.sth-tabel th { background: var(--sth-teal); color: #fff; text-align: left; padding: 6px 8px; font-weight: 700; } .sth-tabel td { padding: 6px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+.sth-tabel .r { text-align: right; font-variant-numeric: tabular-nums; } .sth-tabel tfoot td { border-top: 2px solid #0f172a; font-size: 14px; } .sth-total { font-size: 16px; font-weight: 900; }
+.sth-catatan { font-size: 12px; color: #92400e; margin: 6px 0 0; }
+.sth-bayar { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 14px 0; padding: 12px; border: 1px dashed #94a3b8; border-radius: 10px; min-height: 130px; }
+.sth-lencana { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sth-badge { font-weight: 900; font-size: 14px; padding: 6px 12px; border-radius: 6px; border: 2px solid currentColor; } .sth-badge.ok { color: var(--sth-teal); } .sth-badge.bad { color: var(--sth-merah); } .sth-badge.metode { color: #0f172a; font-size: 12.5px; }
+.sth-stempel { width: 210px; max-width: 46%; height: auto; flex: none; mix-blend-mode: multiply; transform-origin: center; animation: sth-cap .7s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes sth-cap { 0% { opacity: 0; transform: scale(2.4) rotate(-4deg); } 60% { opacity: .95; transform: scale(.94) rotate(0); } 100% { opacity: .92; transform: scale(1); } }
+.sth-ttd { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; text-align: center; }
+.sth-ttd div { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; } .sth-ttd span { font-size: 12.5px; font-weight: 700; min-height: 2.6em; } .sth-ttd i { display: block; width: 100%; height: 64px; border-bottom: 1.5px solid #0f172a; } .sth-ttd small { font-size: 11.5px; color: #475569; overflow-wrap: anywhere; }
+.sth-foot { text-align: center; font-size: 11.5px; font-style: italic; color: #475569; margin: 12px 0 0; }
+@media (max-width: 560px) { .sth-grid2 { grid-template-columns: 1fr; } .sth-bayar { flex-direction: column; align-items: flex-start; } .sth-stempel { max-width: 70%; align-self: center; } .sth-tabel { display: block; overflow-x: auto; } }
+@media (prefers-reduced-motion: reduce) { .sth-stempel { animation: none; } }
+@media print {
+  @page { size: A4; margin: 10mm; }
+  .sth-halaman { padding: 0; } .sth-doc { border-top-width: 4px; max-width: none; }
+  .sth-stempel { animation: none; opacity: .95; } .sth-grid2 { grid-template-columns: 1fr 1fr; } .sth-ttd { grid-template-columns: repeat(3, 1fr); }
+  .sth-tabel th { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .sth-doc, .sth-doc * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
