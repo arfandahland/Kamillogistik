@@ -3574,6 +3574,12 @@ body:has(.appshell) main > .ok[role="status"], body:has(.appshell) main > .stack
   html:has(.studio), body:has(.studio), body:has(.studio) .page, body:has(.studio) .appshell, body:has(.studio) .appmain { min-height: 0 !important; height: auto !important; overflow: visible !important; }
   body:has(.studio) .appshell > *:not(.appmain) { display: none !important; }
   body:has(.studio) .appmain { padding: 0 !important; }
+  /* Label tidak boleh turun karena elemen tersembunyi di atasnya (tombol kembali, kartu kontrol) memakan tinggi halaman: sembunyikan sungguhan (display:none) dan letakkan label di aliran paling atas. */
+  body:has(.studio) :has(> .studio) > *:not(.studio) { display: none !important; }
+  body:has(.studio) :has(> .studio) { padding: 0 !important; margin: 0 !important; gap: 0 !important; max-width: none !important; width: auto !important; }
+  body:has(.studio) .studio { display: block !important; gap: 0 !important; }
+  body:has(.studio) .studio > *:not(.printonly) { display: none !important; }
+  body:has(.studio) .sheet.printonly { position: static !important; }
 }
 
 /* Ringkasan singkat di atas daftar aksi (lembar menu baris resi) */
