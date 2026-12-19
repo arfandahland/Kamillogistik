@@ -136,6 +136,12 @@ SELECT t.fails($$select public.manifest_scan_unload(current_setting('t.m')::uuid
 DO $$ DECLARE r jsonb; BEGIN
   r := public.manifest_scan_unload(current_setting('t.m')::uuid, current_setting('t.ra') || '-01');
   ASSERT (r->>'scanned')::int = 1 AND (r->>'expected')::int = 3, 'pindai 1 dari 3';
+  r := public.manifest_unload_resi(current_setting('t.m')::uuid, current_setting('t.ra'));
+  ASSERT (r->>'koli')::int = 2 AND (r->>'turun')::int = 1 AND r->>'arah' IN ('LOKAL','TRANSIT'), 'info balon bongkar: ' || r::text;
+  r := public.manifest_unload_resi(current_setting('t.m')::uuid, current_setting('t.ra'), 2);
+  ASSERT (r->>'turun')::int = 2 AND (r->>'scanned')::int = 2, 'semua koli turun: ' || r::text;
+  r := public.manifest_unload_resi(current_setting('t.m')::uuid, current_setting('t.ra') || '-01', 1);
+  ASSERT (r->>'turun')::int = 1 AND (r->>'scanned')::int = 1, 'jumlah koli bisa dikurangi: ' || r::text;
   r := public.manifest_scan_unload(current_setting('t.m')::uuid, current_setting('t.rb'));   -- kode resi menandai semua barangnya
   ASSERT (r->>'scanned')::int = 2, 'pindai resi B: 2 dari 3';
 END $$;

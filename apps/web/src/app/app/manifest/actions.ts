@@ -130,6 +130,14 @@ export async function pindaiManifest(id: string, mode: "tambah" | "bongkar", kod
   const d = r.data as { scanned: number; expected: number; arah?: "LOKAL" | "TRANSIT"; kota?: string | null; tujuan?: string; resi?: string };
   return { ok: true, pesan: `Cocok. ${d.scanned} dari ${d.expected} barang sudah dipindai.`, arah: d.arah, kota: d.kota, tujuan: d.tujuan, resi: d.resi };
 }
+export type InfoBongkar = { resi: string; penerima: string | null; koli: number; turun: number; scanned: number; expected: number; kota: string | null; tujuan: string; arah: "LOKAL" | "TRANSIT" };
+/** Balon bongkar: lihat resi dari label yang dipindai (qty kosong) atau tetapkan berapa koli yang benar-benar turun. */
+export async function bongkarResi(id: string, kode: string, qty?: number): Promise<{ ok: true; d: InfoBongkar } | { ok: false; pesan: string }> {
+  const r = await staffRpc<InfoBongkar>("manifest_unload_resi", { p_id: id, p_code: kode, p_qty: qty ?? null });
+  if (r.error || !r.data) return { ok: false, pesan: r.error ?? "Gagal." };
+  if (qty !== undefined) { revalidatePath(`/app/manifest/${id}`); revalidatePath("/app"); }
+  return { ok: true, d: r.data };
+}
 export async function revisiEta(fd: FormData) {
   const id = str(fd, "id");
   await hasil(id, "manifest_revise_eta", { p_id: id, p_eta: waktu(fd, "tiba"), p_reason: str(fd, "alasan") }, "Perkiraan tiba diperbarui untuk semua resi di manifest ini.");

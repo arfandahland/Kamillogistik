@@ -50,6 +50,7 @@ const FIN = "finance.awal@uji.id";
 async function invoiceKasir(browser, email, resiId, qty, harga) {
   const k = await login(browser, email, PASS, { width: 390, height: 844 });
   await k.page.goto(`${BASE}/app/resi/${resiId}`, { waitUntil: "networkidle" });
+  if ((await k.page.locator("#inv-jumlah").count()) === 0) console.log("  !! DEBUG halaman tanpa form invoice:", (await k.page.locator("body").innerText()).slice(0, 1500).replace(/\n/g, " | "));
   if (qty != null) { const v = await k.page.inputValue("#inv-jumlah"); if (Number(v.replace(",", ".")) !== qty) console.log("  !! jumlah dari gudang", v, "bukan", qty); }
   await k.page.fill("#inv-harga", String(harga));
   const r = await act(k.page, k.page.getByRole("button", { name: /Terbitkan (ulang )?invoice/ }));
@@ -410,6 +411,17 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await p.fill("input[aria-label=Kode]", "KML-JKT-MKS-LJ-261118-1400-0998-RF-01"); await p.getByRole("button", { name: "Cocokkan" }).click();
     await p.waitForSelector(".mlog li.bad", { timeout: 15000 }).catch(() => {});
     ok("barang yang bukan isi manifest ditolak", /TIDAK ada di manifest|tidak dikenali/i.test(await p.locator(".mlog li").first().innerText().catch(() => "")));
+    await p.fill("input[aria-label=Kode]", resiNo); await p.getByRole("button", { name: "Cocokkan" }).click();
+    await p.waitForSelector("#bongkar-qty", { timeout: 15000 }).catch(() => {});
+    ok("BN2 scan kode resi: balon jumlah koli muncul (2 koli, stok siap)", (await p.locator("#bongkar-qty").count()) === 1 && /2 koli/.test(await text(p)));
+    await p.fill("#bongkar-qty", "1"); await p.getByRole("button", { name: /Terima 1 dari 2 koli/ }).click();
+    await p.waitForFunction(() => /1 dari 2 barang/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
+    ok("BN3 balon: 1 dari 2 koli diterima, tercatat 1 dari 2 barang", /1 dari 2 barang/.test(await text(p)));
+    await p.fill("input[aria-label=Kode]", resiNo); await p.getByRole("button", { name: "Cocokkan" }).click();
+    await p.waitForSelector("#bongkar-qty", { timeout: 15000 }).catch(() => {});
+    await p.getByLabel(/turun lengkap/).check({ force: true }); await p.getByRole("button", { name: /Terima 2 dari 2 koli/ }).click();
+    await p.waitForFunction(() => /2 dari 2 barang/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
+    ok("BN4 balon: ceklis semua koli turun lengkap", /2 dari 2 barang/.test(await text(p)));
     for (const n of ["01", "02"]) {
       await p.fill("input[aria-label=Kode]", `${resiNo}-${n}`); await p.getByRole("button", { name: "Cocokkan" }).click();
       await p.waitForFunction((x) => new RegExp(`${x} dari 2 barang`).test(document.body.innerText), n === "01" ? "1" : "2", { timeout: 15000 }).catch(() => {});
@@ -645,7 +657,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       await kx.page.goto(`${BASE}/app/resi/${korId}`, { waitUntil: "networkidle" });
       ok("AQ0 Kasir tidak melihat form invoice untuk pelanggan korporat (hanya Finance)", (await kx.page.locator("#inv-harga").count()) === 0);
       ok("AQ1 Kasir melihat panel tagihan dari timbang gudang", (await kx.page.locator("#tg-harga").count()) === 1 && /Tagihan dari timbang gudang/.test(await text(kx.page)));
-      await kx.page.fill("#tg-harga", "3000"); await kx.page.getByLabel(/Kenakan PPN/).check();
+      await kx.page.fill("#tg-harga", "3000"); await kx.page.getByLabel(/Kenakan PPN/).check({ force: true });
       let rt = await act(kx.page, kx.page.getByRole("button", { name: "Simpan tagihan untuk Finance" }));
       ok("AQ2 tagihan Kasir: 50 kg x Rp3.000 + PPN 1,1% = Rp151.650", rt.ok && /Rp151\.650/.test(rt.ok), JSON.stringify(rt));
       { const fx = await login(browser, FIN, PASS, { width: 390, height: 844 });
@@ -654,7 +666,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
         await fx.ctx.close(); }
       await kx.page.goto(`${BASE}/app/resi/${korId}`, { waitUntil: "networkidle" });
       await kx.page.getByText(/Tagihan dari timbang gudang/).first().click();
-      await kx.page.getByLabel(/Kenakan PPN/).uncheck();
+      await kx.page.getByLabel(/Kenakan PPN/).uncheck({ force: true });
       rt = await act(kx.page, kx.page.getByRole("button", { name: "Simpan tagihan untuk Finance" }));
       ok("AQ4 Kasir mengubah tagihan tanpa PPN: Rp150.000", rt.ok && /Rp150\.000/.test(rt.ok), JSON.stringify(rt));
       await kx.ctx.close(); }

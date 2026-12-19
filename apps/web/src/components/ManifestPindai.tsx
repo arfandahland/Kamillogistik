@@ -4,7 +4,8 @@ import { useRouter } from "next/navigation";
 import Pemindai from "./PemindaiLoader";
 import Icon from "./Icon";
 import ArahBadge from "./ui/ArahBadge";
-import { pindaiManifest } from "@/app/app/manifest/actions";
+import { pindaiManifest, bongkarResi, type InfoBongkar } from "@/app/app/manifest/actions";
+import BottomSheet from "./ui/BottomSheet";
 import { tambahAntrean } from "@/lib/offline/queue";
 
 type Hasil = Awaited<ReturnType<typeof pindaiManifest>>;
@@ -17,10 +18,18 @@ export default function ManifestPindai({ id, mode }: { id: string; mode: "tambah
   const [log, setLog] = useState<Hasil[]>([]);
   const [sukses, setSukses] = useState<Hasil | null>(null);
   const [pending, start] = useTransition();
+  const [balon, setBalon] = useState<{ kode: string; d: InfoBongkar } | null>(null);
+  const [qty, setQty] = useState(0);
+  const [simpan, setSimpan] = useState(false);
   const kirim = async (k: string) => {
     let h: Hasil;
     try {
       if (mode === "bongkar" && typeof navigator !== "undefined" && !navigator.onLine) throw new Error("offline");
+      if (mode === "bongkar") {
+        const info = await bongkarResi(id, k);
+        if (!info.ok) { h = { ok: false, pesan: info.pesan }; setLog((l) => [h, ...l].slice(0, 4)); return h; }
+        if (info.d.koli > 1 && info.d.resi === k.trim().toUpperCase().replace(/[\s_./\\]+/g, "-")) { setBalon({ kode: k, d: info.d }); setQty(info.d.turun > 0 ? info.d.turun : info.d.koli); h = { ok: true, pesan: `Resi ${info.d.resi}: isi jumlah koli yang turun.` }; setLog((l) => [h, ...l].slice(0, 4)); return h; }
+      }
       h = await pindaiManifest(id, mode, k);
     } catch {
       if (mode !== "bongkar") { h = { ok: false, pesan: "Tidak ada sinyal. Coba lagi saat online." }; }
@@ -34,8 +43,34 @@ export default function ManifestPindai({ id, mode }: { id: string; mode: "tambah
     if (h.ok) { router.refresh(); if (mode === "bongkar" && h.arah) { setSukses(h); setTimeout(() => setSukses((x) => (x === h ? null : x)), 1600); } }
     return h;
   };
+  const tetapkan = async () => {
+    if (!balon) return;
+    setSimpan(true);
+    const r = await bongkarResi(id, balon.kode, qty);
+    setSimpan(false);
+    if (!r.ok) { setLog((l) => [{ ok: false, pesan: r.pesan } as Hasil, ...l].slice(0, 4)); return; }
+    const kurang = r.d.koli - qty;
+    setLog((l) => [{ ok: true, pesan: `${r.d.resi}: ${qty} dari ${r.d.koli} koli turun${kurang > 0 ? `, ${kurang} koli kurang (dicatat sebagai selisih)` : ""}. ${r.d.scanned} dari ${r.d.expected} barang di manifest.` } as Hasil, ...l].slice(0, 4));
+    setSukses({ ok: true, pesan: "", arah: r.d.arah, kota: r.d.kota, tujuan: r.d.tujuan, resi: r.d.resi });
+    setTimeout(() => setSukses(null), 1600);
+    setBalon(null); router.refresh();
+  };
   return (
     <div className="mscan">
+      {balon && <BottomSheet open onClose={() => setBalon(null)} judul={`Resi ${balon.d.resi}`}>
+        <div className="stack">
+          <p style={{ margin: 0 }}>{balon.d.penerima ? <>Untuk <b>{balon.d.penerima}</b> · </> : null}resi ini terdaftar <b>{balon.d.koli} koli</b> di manifest.</p>
+          <p className="hint" style={{ margin: 0 }}>{balon.d.arah === "LOKAL" ? `Tujuan akhir di ${balon.d.kota ?? "kota ini"}: jadi stok siap diambil di gudang ini.` : `Lanjut ke ${balon.d.tujuan || "kota lain"}: jadi stok transit untuk didistribusikan Manajer Operasional.`}</p>
+          <label className="f" htmlFor="bongkar-qty">Berapa koli yang turun dari mobil?</label>
+          <div className="row">
+            <button type="button" className="btn ghost" aria-label="Kurangi" onClick={() => setQty((q) => Math.max(0, q - 1))}>−</button>
+            <input id="bongkar-qty" inputMode="numeric" value={qty} onChange={(e) => setQty(Math.min(balon.d.koli, Math.max(0, Number(e.target.value.replace(/\D/g, "")) || 0)))} style={{ textAlign: "center", fontSize: "1.6rem" }} />
+            <button type="button" className="btn ghost" aria-label="Tambah" onClick={() => setQty((q) => Math.min(balon.d.koli, q + 1))}>+</button>
+          </div>
+          <label className="kchip tbsama"><input type="checkbox" checked={qty === balon.d.koli} onChange={(e) => setQty(e.target.checked ? balon.d.koli : 0)} /> Semua {balon.d.koli} koli turun lengkap</label>
+          <button type="button" className="btn" disabled={simpan} onClick={tetapkan}>{simpan ? "Menyimpan…" : `Terima ${qty} dari ${balon.d.koli} koli`}</button>
+        </div>
+      </BottomSheet>}
       <form onSubmit={(e) => { e.preventDefault(); const k = kode.trim(); if (!k) return; start(async () => { const h = await kirim(k); if (h.ok) setKode(""); }); }} className="manualrow">
         <input value={kode} onChange={(e) => setKode(e.target.value)} placeholder={mode === "tambah" ? "Kode resi atau kode barang" : "Kode barang (…-01)"} autoCapitalize="characters" autoComplete="off" spellCheck={false} aria-label="Kode" />
         <button className="btn" disabled={pending || !kode.trim()}>{mode === "tambah" ? "Tambah" : "Cocokkan"}</button>
