@@ -318,7 +318,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("pemeriksaan tampil di detail: kondisi Penyok dan catatan", /Pemeriksaan fisik barang/.test(await text(p)) && /Penyok/.test(await text(p)) && /Sudut kardus penyok/.test(await text(p)));
     ok("AL1 kartu timbang di resi mengarah ke layar pindai (tanpa form berat panjang)", (await p.getByRole("link", { name: /Mulai menimbang/ }).count()) === 1 && (await p.locator("input[name=w0]").count()) === 0);
     await p.goto(`${BASE}/app/timbang?kode=${encodeURIComponent(resiNo + "-01")}`, { waitUntil: "networkidle" });
-    ok("AL2 layar timbang memuat data awal dari Kasir (isi barang) dan posisi barang 1 dari 2", /Barang uji/.test(await text(p)) && /Barang 1 dari 2/.test(await text(p)));
+    ok("AL2 layar timbang memuat data awal dari Kasir (isi barang) dan posisi barang 1 dari 2", /Barang uji/.test(await text(p)) && /BARANG KE\s+1\s+dari 2/.test(await text(p)));
     await p.fill("#berat", "10");
     r = await act(p, p.getByRole("button", { name: "Simpan dan timbang berikutnya" }));
     ok("AL3 barang 1 tersimpan, resi belum selesai", r.ok && /Barang 1 dari 2 tersimpan/.test(r.ok), JSON.stringify(r));

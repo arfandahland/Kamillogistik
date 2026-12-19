@@ -27,8 +27,9 @@ export default async function Timbang({ searchParams }: { searchParams: Promise<
     <main className="wrap narrow section stack tbpage">
       <BackLink />
       <header className="pghead">
-        <div><h1>Timbang barang</h1><p className="muted">Pindai barcode satu barang, isi berat dan ukurannya (akun kubikasi: ukuran saja), simpan. Ulangi sampai semua barang resi terukur.</p></div>
+        <div><h1>Timbang barang</h1><p className="muted">Pindai satu barang, isi berat dan ukurannya (akun kubikasi: ukuran saja), simpan. Layar langsung pindah ke barang berikutnya di resi yang sama, tanpa pindai ulang.</p></div>
       </header>
+      <p style={{ margin: 0 }}><Link href="/app/timbang/uji-kamera" className="muted">Uji ukur dengan kamera (percobaan)</Link></p>
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {(sp.e || r?.error) && <div className="err" role="alert">{sp.e ?? r?.error}</div>}
 
@@ -37,7 +38,7 @@ export default async function Timbang({ searchParams }: { searchParams: Promise<
           <section className="card tbhead">
             <div className="tbtop">
               <div><span className="muted">Resi</span><h2 className="resicode">{d.resiNo}</h2></div>
-              <div className="tbpil"><span className="pill">Barang {d.index} dari {d.total}</span>{d.fragile && <span className="pill warn">Rapuh</span>}</div>
+              <div className="tbkoli" aria-label={`Barang ${d.index} dari ${d.total}`}><small>BARANG KE</small><b>{d.index}</b><i>dari {d.total}</i>{d.fragile && <span className="pill warn">Rapuh</span>}</div>
             </div>
             <div className="stepbar" role="progressbar" aria-valuemin={0} aria-valuemax={d.total} aria-valuenow={sudah} aria-label={`${sudah} dari ${d.total} barang sudah ditimbang`}>
               {d.items.map((x, i) => <i key={x.barcode} className={x.weightKg != null ? "on" : ""} title={`Barang ${i + 1}`} />)}

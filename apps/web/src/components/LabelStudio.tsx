@@ -187,6 +187,7 @@ function Label({ d }: { d: LabelData }) {
           <small>{d.berat != null ? `${d.berat.toLocaleString("id-ID")} kg · ` : ""}{d.masukLabel}{d.korporat ? ` · ${d.korporat}` : ""}</small>
           <small>{d.tanggal}</small>
         </span>
+        {d.jenis === "barang" && <span className="lkoli" aria-label={`Barang ${d.item} dari ${d.total}`}><small>BARANG</small><b>{d.item}</b><i>/ {d.total}</i></span>}
       </footer>
       <small className="llacak">Lacak: {d.lacak.replace(/^https?:\/\//, "")} · pindai QR</small>
     </div>

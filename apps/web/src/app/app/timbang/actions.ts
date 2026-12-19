@@ -36,6 +36,12 @@ export async function timbangBarang(fd: FormData) {
     : jumlah > 1
       ? `${jumlah} barang sekaligus tersimpan (total ${Number(d.batchKg ?? 0).toLocaleString("id-ID")} kg${d.batchCbm ? `, ${Number(d.batchCbm).toLocaleString("id-ID", { maximumFractionDigits: 4 })} m³` : ""}). Tinggal ${d.remaining} barang lagi untuk resi ${d.resiNo}.`
       : `Barang ${d.index} dari ${d.total} tersimpan. Tinggal ${d.remaining} barang lagi untuk resi ${d.resiNo}.`;
+  if (!d.selesai) {
+    // Buka koli berikutnya yang belum ditimbang pada resi yang sama, supaya tidak perlu memindai ulang tiap koli.
+    const n = await staffRpc<{ items: { barcode: string; weightKg: number | null }[] }>("item_for_weighing", { p_code: kode });
+    const next = n.data?.items.find((x) => x.weightKg == null)?.barcode;
+    if (next) redirect(`/app/timbang?kode=${encodeURIComponent(next)}&ok=${encodeURIComponent(pesan)}`);
+  }
   redirect(`/app/timbang?ok=${encodeURIComponent(pesan)}`);
 }
 

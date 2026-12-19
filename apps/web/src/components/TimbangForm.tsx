@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import SubmitButton from "./SubmitButton";
 import { timbangBarang } from "@/app/app/timbang/actions";
 
@@ -11,6 +11,16 @@ export default function TimbangForm({ kode, mode, awal, sisa = 1, basis = null }
   const t = (n: number | null) => (n == null ? "" : String(n).replace(".", ","));
   const [berat, setBerat] = useState(t(awal.berat)); const [l, setL] = useState(t(awal.l)); const [w, setW] = useState(t(awal.w)); const [h, setH] = useState(t(awal.h));
   const [jumlah, setJumlah] = useState("1");
+  const [lalu, setLalu] = useState<{ l: string; w: string; h: string } | null>(null);
+  useEffect(() => { try { const x = sessionStorage.getItem("kamil.tb.ukuran"); if (x) setLalu(JSON.parse(x)); } catch { /* abaikan */ } }, []);
+  /** Enter pindah ke kolom berikutnya (berat, panjang, lebar, tinggi); Enter di tinggi menyimpan. */
+  const lanjut = (e: React.KeyboardEvent<HTMLFormElement>) => {
+    const el = e.target as HTMLInputElement;
+    if (e.key !== "Enter" || el.tagName !== "INPUT" || el.type === "checkbox") return;
+    const urut = Array.from(e.currentTarget.querySelectorAll<HTMLInputElement>("input[name=berat]:not([type=hidden]),input[name=l],input[name=w],input[name=h]"));
+    const i = urut.indexOf(el);
+    if (i >= 0 && i < urut.length - 1) { e.preventDefault(); const n = urut[i + 1]!; n.focus(); n.select(); }
+  };
   const kubik = basis === "M3"; // akun kubikasi: kolom kilogram disembunyikan total
   const pembagi = mode === "UDARA" ? 6000 : 4000;
   const hit = useMemo(() => {
@@ -22,7 +32,7 @@ export default function TimbangForm({ kode, mode, awal, sisa = 1, basis = null }
     return { n, totalKg: b != null ? b * n : null, totalCbm: cbmSatuan != null ? cbmSatuan * n : null, b, vol, tagih, ukuranSebagian: [l, w, h].some((x) => x.trim() !== "") && !(pl && pw && ph) };
   }, [berat, l, w, h, pembagi, jumlah, sisa]);
   return (
-    <form action={timbangBarang} className="tbform">
+    <form action={timbangBarang} className="tbform" onKeyDown={lanjut} onSubmit={() => { try { if (l && w && h) sessionStorage.setItem("kamil.tb.ukuran", JSON.stringify({ l, w, h })); } catch { /* abaikan */ } }}>
       <input type="hidden" name="kode" value={kode} />
       {kubik && <input type="hidden" name="berat" value="" />}
       {!kubik && <section className="tbblok">
@@ -37,6 +47,7 @@ export default function TimbangForm({ kode, mode, awal, sisa = 1, basis = null }
           <label><small>Lebar</small><span className="tbkecil"><input name="w" inputMode="decimal" required={kubik} autoComplete="off" placeholder="0" value={w} onChange={(e) => setW(e.target.value)} /><i>cm</i></span></label>
           <label><small>Tinggi</small><span className="tbkecil"><input name="h" inputMode="decimal" required={kubik} autoComplete="off" placeholder="0" value={h} onChange={(e) => setH(e.target.value)} /><i>cm</i></span></label>
         </div>
+        {lalu && !(l && w && h) && <button type="button" className="btn ghost tbulang" onClick={() => { setL(lalu.l); setW(lalu.w); setH(lalu.h); }}>Pakai ukuran barang sebelumnya ({lalu.l} × {lalu.w} × {lalu.h} cm)</button>}
         {hit.ukuranSebagian && <p className="err" role="alert" style={{ margin: 0 }}>Isi ketiga ukuran, atau kosongkan semuanya.</p>}
       </section>
       {sisa > 1 && (
