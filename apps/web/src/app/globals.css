@@ -3759,3 +3759,7 @@ body:has(.appshell) .chips.kapsul .chip .pill { flex: none; padding: 0 7px; min-
   body.sth-thermal .sth-total { font-size: 9px; } body.sth-thermal .sth-bayar { gap: 4px; } body.sth-thermal .sth-lencana { gap: 3px; } body.sth-thermal .sth-stempel { width: 70px; }
 }
 @media print { body.sth-thermal .sth-tabel th { font-size: 6px; padding: 2px 1px; } body.sth-thermal .sth-tabel td { font-size: 7px; } body.sth-thermal .sth-total { font-size: 8px; } body.sth-thermal .sth-ttd small { font-size: 6.5px !important; } body.sth-thermal .sth-tabel th:nth-child(6), body.sth-thermal .sth-tabel td:nth-child(6) { width: 20mm; } }
+/* Kotak centang rincian + PPN: mati = ringkas */
+.rinci-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; margin: 6px 0; border: 1px solid #99f6e4; background: #f0fdfa; color: #0f766e; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.rinci-toggle input { width: 18px; height: 18px; min-height: 0; accent-color: #0d9488; margin: 0; }
+.rinci-root[data-rinci="0"] .rinci-ppn, .rinci-root[data-rinci="0"] .rinci-detail { display: none; }

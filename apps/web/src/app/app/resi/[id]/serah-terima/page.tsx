@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { MODA_LABEL } from "@kamil/core";
+import RincianToggle from "@/components/RincianToggle";
 import KopDok from "@/components/KopDok";
 import BackLink from "@/components/BackLink";
 import { BarDok, QrDok } from "@/components/KodeDok";
@@ -71,7 +72,7 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
     `Pengirim: ${d.pengirim.nama} (${d.asal.kota})`, `Penerima: ${d.penerima.nama} (${d.tujuan.kota})`, ``,
     `Rincian barang:`, ...barang.map((b, i) => `${i + 1}. ${b.nama} x${b.qty}`),
     `Berat: ${kg ? `${kg.toLocaleString("id-ID")} kg` : "-"}${m3 ? ` / ${m3.toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³` : ""}`, ``,
-    `Total tagihan: ${rupiah(total)}`, `Status bayar: ${lunas ? "SUDAH DIBAYAR" : "BELUM DIBAYAR"}`, `Metode: ${RINGKAS_METODE[cara] ?? "Belum dicatat"}`,
+    ...(ppn > 0 ? [`Subtotal (DPP): ${rupiah(total - ppn)}`, `PPN 1,1%: ${rupiah(ppn)}`] : []), `Total tagihan: ${rupiah(total)}`, `Status bayar: ${lunas ? "SUDAH DIBAYAR" : "BELUM DIBAYAR"}`, `Metode: ${RINGKAS_METODE[cara] ?? "Belum dicatat"}`,
   ].join("\n");
 
   let no = 0;
@@ -80,7 +81,8 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
       <FlashToast />
       <BackLink href={`/app/resi/${id}`} ke="detail resi" />
       <SerahTerimaBar id={id} resiNo={d.resiNo} lunas={lunas} metode={cara} total={total} bisaCatat={bisaCatat} bisaUbah={bisaCatat && s.status !== "DELIVERED"} codOk={codOk} ringkasan={ringkasan} />
-      <article className="docprint sth-doc">
+      <RincianToggle />
+      <article className="docprint sth-doc rinci-root" data-rinci="1">
         <KopDok />
         <div className="sth-judul">
           <div>
@@ -111,13 +113,17 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
           <thead><tr><th>No</th><th>Nama / Deskripsi Barang</th><th className="r">Qty (Koli/Pcs)</th><th className="r">Berat (kg) / Volume</th><th className="r">Tarif</th><th className="r">Subtotal (Rp)</th></tr></thead>
           <tbody>
             {barang.map((b) => <tr key={b.nama}><td>{++no}</td><td>{b.nama}</td><td className="r">{b.qty}</td><td className="r">-</td><td className="r">-</td><td className="r">-</td></tr>)}
-            {ongkos && <tr className="sth-biaya"><td>{++no}</td><td>Ongkos kirim ({d.asal.kota} → {d.tujuan.kota})</td><td className="r">{d.koli}</td>
+            {ongkos && <tr className="sth-biaya rinci-detail"><td>{++no}</td><td>Ongkos kirim ({d.asal.kota} → {d.tujuan.kota})</td><td className="r">{d.koli}</td>
               <td className="r">{ongkos.qty.toLocaleString("id-ID")} {ongkos.satuan === "KG" ? "kg" : "m³"}</td><td className="r">{rupiah(ongkos.tarif)}/{ongkos.satuan === "KG" ? "kg" : "m³"}</td><td className="r">{rupiah(ongkos.sub)}</td></tr>}
-            {lain.map((b, i) => <tr key={i} className="sth-biaya"><td>{++no}</td><td>{b.ket}</td><td className="r">-</td><td className="r">-</td><td className="r">-</td><td className="r">{rupiah(b.jumlah)}</td></tr>)}
-            {ppn > 0 && <tr className="sth-biaya"><td>{++no}</td><td>PPN 1,1%</td><td className="r">-</td><td className="r">-</td><td className="r">-</td><td className="r">{rupiah(ppn)}</td></tr>}
-            {Math.abs(selisih) >= 1 && <tr className="sth-biaya"><td>{++no}</td><td>{selisih > 0 ? "Penyesuaian invoice" : "Potongan / diskon"}</td><td className="r">-</td><td className="r">-</td><td className="r">-</td><td className="r">{rupiah(selisih)}</td></tr>}
+            {lain.map((b, i) => <tr key={i} className="sth-biaya rinci-detail"><td>{++no}</td><td>{b.ket}</td><td className="r">-</td><td className="r">-</td><td className="r">-</td><td className="r">{rupiah(b.jumlah)}</td></tr>)}
+            
+            {Math.abs(selisih) >= 1 && <tr className="sth-biaya rinci-detail"><td>{++no}</td><td>{selisih > 0 ? "Penyesuaian invoice" : "Potongan / diskon"}</td><td className="r">-</td><td className="r">-</td><td className="r">-</td><td className="r">{rupiah(selisih)}</td></tr>}
           </tbody>
-          <tfoot><tr><td colSpan={5} className="r"><b>TOTAL TAGIHAN (Rp)</b> <span className="noprint"><Popover label="Rincian biaya" rata="kanan" pemicu={<span aria-hidden>ⓘ</span>}>{ongkos && <div className="pop-baris"><span>Ongkos kirim</span><b>{rupiah(ongkos.sub)}</b></div>}{lain.map((b, i) => <div key={i} className="pop-baris"><span>{b.ket}</span><b>{rupiah(b.jumlah)}</b></div>)}{ppn > 0 && <div className="pop-baris"><span>PPN 1,1%</span><b>{rupiah(ppn)}</b></div>}<div className="pop-baris"><span>Total</span><b>{rupiah(total)}</b></div></Popover></span></td><td className="r sth-total">{rupiah(total)}</td></tr></tfoot>
+          <tfoot>
+            <tr className="rinci-ppn"><td colSpan={5} className="r">Subtotal sebelum PPN (DPP)</td><td className="r">{rupiah(total - ppn)}</td></tr>
+            <tr className="rinci-ppn"><td colSpan={5} className="r">PPN 1,1%{ppn === 0 ? " (tidak dikenakan)" : ""}</td><td className="r">{rupiah(ppn)}</td></tr>
+            <tr><td colSpan={5} className="r"><b>TOTAL TAGIHAN (Rp)</b> <span className="noprint"><Popover label="Rincian biaya" rata="kanan" pemicu={<span aria-hidden>ⓘ</span>}>{ongkos && <div className="pop-baris"><span>Ongkos kirim</span><b>{rupiah(ongkos.sub)}</b></div>}{lain.map((b, i) => <div key={i} className="pop-baris"><span>{b.ket}</span><b>{rupiah(b.jumlah)}</b></div>)}{ppn > 0 && <div className="pop-baris"><span>PPN 1,1%</span><b>{rupiah(ppn)}</b></div>}<div className="pop-baris"><span>Total</span><b>{rupiah(total)}</b></div></Popover></span></td><td className="r sth-total">{rupiah(total)}</td></tr>
+          </tfoot>
         </table>
         {!ongkos && <p className="sth-catatan">Tagihan belum ditetapkan Kasir. Total memakai data yang ada di resi.</p>}
 

@@ -1,5 +1,6 @@
 import { teksJatuhTempo } from "@/lib/tagih";
 import Icon from "./Icon";
+import RincianToggle from "./RincianToggle";
 import { rupiah, tanggal, tanggalWaktu } from "@/lib/brand";
 
 export type InvoiceView = {
@@ -20,8 +21,13 @@ export default function InvoiceDocument({ inv, judul = "h1" }: { inv: InvoiceVie
   const Judul = judul;
   const st = STATUS[inv.status] ?? STATUS.UNPAID!;
   const c = inv.info.company;
+  const adaPpn = (l: { text: string }) => /\bPPN\b/i.test(l.text);
+  const ppn = inv.lines.filter(adaPpn).reduce((a, l) => a + l.amount, 0);
+  const baris = inv.lines.filter((l) => !adaPpn(l));
+  const dpp = inv.total - ppn;
   return (
-    <article className="inv-sheet">
+    <article className="inv-sheet rinci-root" data-rinci="1">
+      <RincianToggle />
       <header className="inv-head">
         <div className="inv-brand">
           <img src="/logo-sm.webp" width="110" height="87" alt="" />
@@ -42,9 +48,11 @@ export default function InvoiceDocument({ inv, judul = "h1" }: { inv: InvoiceVie
 
       <table className="inv-lines">
         <thead><tr><th>Rincian</th><th className="r">Jumlah</th></tr></thead>
-        <tbody>{inv.lines.map((l, i) => <tr key={i}><td>{l.text.replace(/(\d+\.\d+) (kg|m3|m³)/g, (_m, n, u) => `${Number(n).toLocaleString("id-ID", { maximumFractionDigits: 2 })} ${u}`).replace(/Rp(\d+)/g, (_m, n) => "Rp" + Number(n).toLocaleString("id-ID"))}</td><td className="r">{rupiah(l.amount)}</td></tr>)}</tbody>
+        <tbody>{baris.map((l, i) => <tr key={i}><td>{l.text.replace(/(\d+\.\d+) (kg|m3|m³)/g, (_m, n, u) => `${Number(n).toLocaleString("id-ID", { maximumFractionDigits: 2 })} ${u}`).replace(/Rp(\d+)/g, (_m, n) => "Rp" + Number(n).toLocaleString("id-ID"))}</td><td className="r">{rupiah(l.amount)}</td></tr>)}</tbody>
         <tfoot>
-          <tr><td>Total tagihan</td><td className="r">{rupiah(inv.total)}</td></tr>
+          <tr className="rinci-ppn"><td>Subtotal sebelum PPN (DPP)</td><td className="r">{rupiah(dpp)}</td></tr>
+          <tr className="rinci-ppn"><td>PPN 1,1%{ppn === 0 ? " (tidak dikenakan pada tagihan ini)" : ""}</td><td className="r">{rupiah(ppn)}</td></tr>
+          <tr><td>Total tagihan{ppn > 0 ? " (sudah termasuk PPN 1,1%)" : ""}</td><td className="r">{rupiah(inv.total)}</td></tr>
           {inv.paid > 0 && <tr><td>Sudah dibayar</td><td className="r">− {rupiah(inv.paid)}</td></tr>}
           <tr className="inv-due"><td>{inv.outstanding > 0 ? "Sisa yang harus dibayar" : "Sisa tagihan"}</td><td className="r">{rupiah(inv.outstanding)}</td></tr>
         </tfoot>
