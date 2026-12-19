@@ -31,7 +31,7 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
     : me.role === "FINANCE"
     ? PILAR_FINANCE.map((p) => ({ href: p.tabs[0]!.href, label: p.label, icon: p.icon, also: p.tabs.map((x) => x.href) }))
     : me.role === "FINANCE_CABANG"
-    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/bayar-tujuan", label: "Bayar tujuan", icon: "check" }, { href: "/app/kas", label: "Kas", icon: "lock" }]
+    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/bayar-tujuan", label: "Bayar tujuan", icon: "check" }, { href: "/app/kas", label: "Kas", icon: "lock" }, { href: "/app/pengeluaran", label: "Biaya", icon: "cash" }]
     : me.role === "MARKETING"
     ? [{ href: "/app/marketing", label: "Penjualan", icon: "chart" }, { href: "/app/marketing/prospek", label: "Prospek", icon: "users" }, { href: "/app/marketing/penawaran", label: "Penawaran", icon: "calc" }]
     : me.role === "KEPALA_CABANG"

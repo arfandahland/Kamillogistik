@@ -2411,6 +2411,21 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await ow.ctx.close();
   } catch (e) { ok("MO pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
+  // [PG] Pengeluaran cabang: Pemilik melihat (tanpa form catat), Kasir ditolak; barang di luar manifest tampil di Tugas Operasional
+  try {
+    const ow = await login(browser, "owner@uji.id", "Pemilik2026x", { width: 390, height: 844 }); const o = ow.page;
+    await o.goto(`${BASE}/app/pengeluaran`, { waitUntil: "networkidle" }); await o.waitForTimeout(600);
+    const t = await o.locator("body").innerText();
+    ok("PG1 Pemilik melihat halaman Pengeluaran cabang tanpa form catat", /Pengeluaran cabang/.test(t) && !/Simpan pengeluaran/.test(t));
+    await o.goto(`${BASE}/app/operasi`, { waitUntil: "networkidle" }); await o.waitForTimeout(400);
+    ok("PG2 Pemilik membuka Tugas operasional tanpa galat", !/Terjadi kesalahan|tidak boleh|Application error/i.test(await o.locator("body").innerText()));
+    await ow.ctx.close();
+    const ks = await login(browser, "kasir@uji.id"); const k = ks.page;
+    await k.goto(`${BASE}/app/pengeluaran`, { waitUntil: "networkidle" }); await k.waitForTimeout(400);
+    ok("PG3 Kasir ditolak masuk Pengeluaran cabang", !/Simpan pengeluaran|Per kategori/.test(await k.locator("body").innerText()) && !/\/app\/pengeluaran/.test(new URL(k.url()).pathname));
+    await ks.ctx.close();
+  } catch (e) { ok("PG pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
+
   await browser.close();
   const fail = results.filter((r) => !r.ok);
   console.log(`\n==== HASIL: ${results.length - fail.length}/${results.length} lolos ====`);

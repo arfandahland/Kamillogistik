@@ -70,9 +70,10 @@ export async function sortirPic(fd: FormData) {
   const id = str(fd, "id");
   const kode = str(fd, "kode");
   if (!kode) return back(id, "e", "Pindai atau ketik kode resi atau barcode barang.");
-  const r = await staffRpc<{ disortir: number; total: number }>("pic_sortir_scan", { p_id: id, p_code: kode });
+  const r = await staffRpc<{ disortir?: number; total?: number; asing?: boolean; resi?: string | null; manifestLain?: string | null }>("pic_sortir_scan", { p_id: id, p_code: kode });
   revalidatePath(`/app/manifest/${id}`);
   if (r.error) back(id, "e", r.error);
+  if (r.data?.asing) back(id, "e", `PERINGATAN: ${r.data.resi ? `barang resi ${r.data.resi}` : "kode ini"} TIDAK ada di manifest ini${r.data.manifestLain ? ` (tercatat di manifest ${r.data.manifestLain})` : ""}. Barang tetap boleh diangkut; sudah dilaporkan ke Kepala Operasional dan Pemilik untuk ditindaklanjuti.`);
   back(id, "ok", `Tersortir ${r.data?.disortir ?? 0} dari ${r.data?.total ?? 0} barang.`);
 }
 export async function sortirPicSemua(fd: FormData) {

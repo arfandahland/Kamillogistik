@@ -51,6 +51,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   const picAsal = role === "DEPO" && bn === m.origin.name, picTujuan = role === "DEPO" && bn === m.dest.name; // PIC kontainer/curah: terima, sortir, berlayar di asal; tiba dan bongkar di tujuan
   const picSaya = picAsal && m.status === "SEALED" ? ((await staffRpc<{ id: string; diterima: string | null }[]>("pic_manifest_saya")).data ?? []).find((x) => x.id === m.id) : undefined;
   const picSiap = !!picSaya?.diterima;
+  const asingM = role === "DEPO" || role === "KEPALA_OPS" || role === "OWNER" || role === "SUPER_ADMIN" ? (await staffRpc<{ id: string; kode: string; resi: string | null; manifestLain: string | null; status: string }[]>("asing_manifest", { p_id: m.id })).data ?? [] : [];
   const sortir = picSiap ? (await staffRpc<{ disortir: number; total: number }>("pic_sortir_status", { p_id: m.id })).data : null;
   const cur = STEPS.indexOf(m.status);
   const modaIcon = m.mode === "UDARA" ? "plane" : m.mode === "DARAT" ? "truck" : "ship";
@@ -223,6 +224,13 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             )}
           </section>
         )}
+
+        {asingM.length > 0 && (
+          <section className="card stack" aria-label="Barang di luar manifest" style={{ gap: 6, borderColor: "var(--st-bad, #be123c)" }}>
+            <b>Barang di luar manifest ini ({asingM.length})</b>
+            <ul className="rows">{asingM.map((a) => <li key={a.id}><span className="mono">{a.resi ?? a.kode}</span> <small className="muted">{a.manifestLain ? `tercatat di ${a.manifestLain}` : "tidak terdaftar di manifest mana pun"}</small> <span className={`pill ${a.status === "TERBUKA" ? "wait" : "done"}`}>{a.status === "TERBUKA" ? "Menunggu tindak lanjut" : "Sudah ditindak"}</span></li>)}</ul>
+            <small className="muted">Barang tetap diangkut. Kepala Operasional dan Pemilik sudah diberi tahu.</small>
+          </section>)}
 
         {m.status === "SEALED" && !m.pendingTo && (atOrigin || mvRole || picSiap) && (
           <form action={berangkatManifest} className="card rbsek"><input type="hidden" name="id" value={m.id} />

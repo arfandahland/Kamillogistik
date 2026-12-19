@@ -24,3 +24,13 @@ export async function tugaskanDriver(fd: FormData) {
   if (r.error || !r.data) redirect("/app/operasi?e=" + encodeURIComponent(r.error ?? "Gagal menugaskan driver."));
   redirect("/app/operasi?ok=" + encodeURIComponent(r.data.driverNama ? `Manifest ${r.data.kode} ditugaskan ke ${r.data.driverNama} dan otomatis diteruskan ke PIC (bila PIC jalurnya sudah ada).` : `Penugasan manifest ${r.data.kode} dicabut.`));
 }
+
+/** Kepala Operasional menutup laporan barang di luar manifest dengan catatan tindak lanjut. */
+export async function tindakAsing(fd: FormData) {
+  const id = String(fd.get("id") ?? "");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) redirect("/app/operasi?e=" + encodeURIComponent("Catatan tidak valid."));
+  const r = await staffRpc("ops_asing_tindak", { p_id: id, p_catatan: String(fd.get("catatan") ?? "") });
+  revalidatePath("/app/operasi");
+  if (r.error) redirect("/app/operasi?e=" + encodeURIComponent(r.error));
+  redirect("/app/operasi?ok=" + encodeURIComponent("Tindak lanjut barang di luar manifest tercatat."));
+}

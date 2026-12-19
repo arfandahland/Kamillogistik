@@ -9,7 +9,8 @@ import Daftar from "@/components/Daftar";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
 import { tanggalWaktu } from "@/lib/brand";
-import { serahkanManifest, tugaskanDriver } from "./actions";
+import TombolKonfirmasi from "@/components/ui/Konfirmasi";
+import { serahkanManifest, tugaskanDriver, tindakAsing } from "./actions";
 
 export const metadata: Metadata = { title: "Tugas Operasional" };
 export const dynamic = "force-dynamic";
@@ -23,6 +24,8 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
   const me = await requireRole(["KEPALA_OPS", "SUPER_ADMIN", "OWNER"]);
   const bisaSerah = me.role !== "OWNER"; // Pemilik hanya memantau
   const sp = await searchParams;
+  const asingQ = await staffRpc<{ id: string; kode: string; resi: string | null; manifestLain: string | null; manifest: string; cabang: string | null; pemindai: string | null; at: string }[]>("ops_asing_list");
+  const asing = asingQ.data ?? [];
   const [q, dp, st, sg] = await Promise.all([
     staffRpc<{ menunggu: Tunggu[]; diserahkan: Beres[] }>("ops_tugas_serah"),
     staffRpc<{ driver: { id: string; nama: string; manifest: number; resi: number }[]; manifest: { id: string; kode: string; moda: Moda; status: string; asal: string | null; tujuan: string | null; resi: number; driverId: string | null; driverNama: string | null }[]; mengendap: number }>("ops_driver_papan"),
@@ -41,6 +44,18 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <div className="pghead"><div><h1>Tugas operasional</h1><p className="muted">Serahkan manifest siap kirim ke PIC, dan tugaskan manifest ke Driver.</p></div></div>
+      {asing.length > 0 && (
+        <section className="card stack" aria-label="Barang di luar manifest" style={{ gap: 8, borderColor: "var(--st-bad, #be123c)" }}>
+          <b><Icon name="alert" size={18} /> {asing.length} barang di luar manifest perlu ditindak</b>
+          <p className="muted" style={{ margin: 0 }}>PIC memindai barang yang tidak ada di surat jalan. Barang tetap diangkut; tentukan masuk manifest apa dan catat tindak lanjutnya.</p>
+          {asing.slice(0, 20).map((a) => (
+            <form key={a.id} action={tindakAsing} className="card stack" style={{ gap: 6 }}>
+              <input type="hidden" name="id" value={a.id} />
+              <span><b className="mono">{a.resi ?? a.kode}</b> <small className="muted">dipindai di manifest {a.manifest}{a.cabang ? ` · ${a.cabang}` : ""}{a.pemindai ? ` · oleh ${a.pemindai}` : ""}{a.manifestLain ? ` · tercatat di ${a.manifestLain}` : " · tidak terdaftar di manifest mana pun"}</small></span>
+              {bisaSerah && (<><input name="catatan" required minLength={5} placeholder="Tindak lanjut: masuk manifest mana, sudah dikonfirmasi ke siapa" aria-label="Tindak lanjut" autoComplete="off" />
+                <TombolKonfirmasi className="btn sm" judul="Tutup laporan ini?" pesan="Catatan tindak lanjut Anda tersimpan di riwayat." labelYa="Ya, tutup" steps={["Menyimpan…"]}>Catat tindak lanjut</TombolKonfirmasi></>)}
+            </form>))}
+        </section>)}
       <StatRow items={[{ ikon: "layers", n: tunggu.length, label: "Menunggu diserahkan", sub: tunggu.length ? "Serahkan ke PIC" : "Semua sudah diserahkan", warm: tunggu.length > 0 }, { ikon: "check", n: beres.length, label: "Sudah diserahkan", sub: "20 terakhir" }]} />
       <div className="card stack" style={{ gap: 6 }}>
         <b>Yang perlu kamu lakukan</b>
