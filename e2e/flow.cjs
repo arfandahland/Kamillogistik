@@ -419,7 +419,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("BN3 balon: 1 dari 2 koli diterima, tercatat 1 dari 2 barang", /1 dari 2 barang/.test(await text(p)));
     await p.fill("input[aria-label=Kode]", resiNo); await p.getByRole("button", { name: "Cocokkan" }).click();
     await p.waitForSelector("#bongkar-qty", { timeout: 15000 }).catch(() => {});
-    await p.getByLabel(/turun lengkap/).check({ force: true }); await p.getByRole("button", { name: /Terima 2 dari 2 koli/ }).click();
+    await p.getByLabel(/turun lengkap/).evaluate((el) => el.click()); await p.getByRole("button", { name: /Terima 2 dari 2 koli/ }).click();
     await p.waitForFunction(() => /2 dari 2 barang/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
     ok("BN4 balon: ceklis semua koli turun lengkap", /2 dari 2 barang/.test(await text(p)));
     for (const n of ["01", "02"]) {
