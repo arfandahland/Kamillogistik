@@ -28,7 +28,7 @@ export default async function Timbang({ searchParams }: { searchParams: Promise<
     <main className="wrap narrow section stack tbpage">
       <BackLink />
       <header className="pghead">
-        <div><h1>Timbang barang</h1><p className="muted">Pindai satu barang, isi berat dan ukurannya (akun kubikasi: ukuran saja), simpan. Layar langsung pindah ke barang berikutnya di resi yang sama, tanpa pindai ulang.</p></div>
+        <div><h1>Timbang barang</h1><p className="muted">Pindai satu barang, isi berat dan ukurannya (akun kubikasi: ukuran saja), simpan. Balon timbang terbuka otomatis setelah barcode dipindai. Setelah simpan, pindai barang berikutnya. Beberapa petugas boleh menimbang bersamaan, bahkan dengan satu akun.</p></div>
       </header>
       <p style={{ margin: 0 }}><Link href="/app/timbang/uji-kamera" className="muted">Uji ukur dengan kamera (percobaan)</Link></p>
       {!d && sp.ok && <div className="ok" role="status">{sp.ok}</div>}

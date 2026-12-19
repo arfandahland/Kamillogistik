@@ -11,8 +11,9 @@ export default function TimbangForm({ kode, mode, awal, sisa = 1, basis = null }
   const t = (n: number | null) => (n == null ? "" : String(n).replace(".", ","));
   const [berat, setBerat] = useState(t(awal.berat)); const [l, setL] = useState(t(awal.l)); const [w, setW] = useState(t(awal.w)); const [h, setH] = useState(t(awal.h));
   const [jumlah, setJumlah] = useState("1");
+  const [lanjutOto, setLanjutOto] = useState(false);
   const [lalu, setLalu] = useState<{ l: string; w: string; h: string } | null>(null);
-  useEffect(() => { try { const x = sessionStorage.getItem("kamil.tb.ukuran"); if (x) setLalu(JSON.parse(x)); } catch { /* abaikan */ } }, []);
+  useEffect(() => { try { const x = sessionStorage.getItem("kamil.tb.ukuran"); if (x) setLalu(JSON.parse(x)); setLanjutOto(localStorage.getItem("kamil.tb.lanjut") === "1"); } catch { /* abaikan */ } }, []);
   /** Enter pindah ke kolom berikutnya (berat, panjang, lebar, tinggi); Enter di tinggi menyimpan. */
   const lanjut = (e: React.KeyboardEvent<HTMLFormElement>) => {
     const el = e.target as HTMLInputElement;
@@ -34,6 +35,7 @@ export default function TimbangForm({ kode, mode, awal, sisa = 1, basis = null }
   return (
     <form action={timbangBarang} className="tbform" onKeyDown={lanjut} onSubmit={() => { try { if (l && w && h) sessionStorage.setItem("kamil.tb.ukuran", JSON.stringify({ l, w, h })); } catch { /* abaikan */ } }}>
       <input type="hidden" name="kode" value={kode} />
+      <input type="hidden" name="lanjut" value={lanjutOto ? "1" : ""} />
       {kubik && <input type="hidden" name="berat" value="" />}
       {!kubik && <section className="tbblok">
         <label className="tbjudul" htmlFor="berat"><span className="tbno">1</span> Berat barang ini</label>
@@ -70,6 +72,7 @@ export default function TimbangForm({ kode, mode, awal, sisa = 1, basis = null }
         <div><small>Berat volume</small><b>{hit.vol != null ? `${fmt(hit.vol)} kg` : "-"}</b></div>
         <div className="tagih"><small>Berat tertagih</small><b>{hit.tagih != null ? `${fmt(hit.tagih)} kg` : "-"}</b></div>
       </section>)}
+      <label className="kchip tbsama"><input type="checkbox" checked={lanjutOto} onChange={(e) => { setLanjutOto(e.target.checked); try { localStorage.setItem("kamil.tb.lanjut", e.target.checked ? "1" : "0"); } catch { /* abaikan */ } }} /> Setelah simpan, langsung buka barang berikutnya (tanpa pindai)</label>
       <div className="tbaksi"><SubmitButton steps={["Memeriksa berat dan ukuran…", "Menyimpan data timbang…"]}>Simpan dan timbang berikutnya</SubmitButton></div>
     </form>
   );
