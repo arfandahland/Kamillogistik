@@ -1,3 +1,4 @@
+import Kosong from "@/components/ui/Kosong";
 import type { Metadata } from "next";
 import BatasData from "@/components/BatasData";
 import Link from "next/link";
@@ -82,7 +83,7 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
           </Link>
         ))} />
       <div>
-        {!r.error && rows.length === 0 && <div className="card"><p className="muted" style={{ margin: 0 }}>{OWNER_VIEW.includes(role ?? "") ? "Belum ada manifest." : bisaBuat ? "Belum ada manifest. Tekan Buat manifest untuk mulai memuat." : "Belum ada manifest untuk Anda."}</p></div>}
+        {!r.error && rows.length === 0 && <div className="card"><Kosong ikon="ship" judul="Belum ada manifest" teks={OWNER_VIEW.includes(role ?? "") ? "Manifest muncul di sini setelah Kasir membuat dan menyegelnya." : bisaBuat ? "Tekan Buat manifest untuk mulai memuat barang ke satu kota tujuan." : "Manifest yang sudah disegel Kasir dan menuju gudang Anda akan muncul di sini."} aksi={bisaBuat ? { href: "/app/manifest/baru", label: "Buat manifest" } : undefined} /></div>}
       </div>
     </main>
   );

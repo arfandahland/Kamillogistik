@@ -360,3 +360,9 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - Status LUNAS/BELUM LUNAS diambil dari pembayaran yang tercatat (loket/konfirmasi/invoice PAID), tidak bisa dibalik manual; tombol LUNAS membuka catat bayar. Metode bayar memakai `resi_set_bayar` (COD hanya Sulawesi Selatan).
 - Nomor HP ditutup bintang dan alamat tidak disalin ke WhatsApp (aturan privasi lama). "Salin Ringkasan WA" memuat nama, barang, total, status, metode.
 - Belum diuji di peramban/e2e; uji cetak A4 di perangkat nyata.
+
+## Audit daftar resi dan manifest (Des 2026)
+- Audit otomatis `e2e/audit-tampilan.cjs` (Kasir, Kepala Gudang; HP 390 dan desktop 1440): tidak ada geser samping, tidak ada gambar rusak; satu-satunya tombol <40px adalah lencana beranda (`a.homebadge`) dan `button.wzsemua`.
+- Daftar resi (`/app/riwayat`) rapi: kolom sejajar, status berlencana, paginasi "Menampilkan 1-7 dari 7".
+- Empty state manifest diseragamkan (ikon, teks, tombol Buat manifest untuk Kasir).
+- Utang: halaman Cari kosong sebelum mengetik (usulan: tampilkan resi terakhir); tangkapan layar `fullPage` tampak kosong karena animasi muncul-saat-gulir (bukan galat).
