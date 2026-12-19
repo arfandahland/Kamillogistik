@@ -80,6 +80,14 @@ export async function sortirPicSemua(fd: FormData) {
   const id = str(fd, "id");
   await hasil(id, "pic_sortir_semua", { p_id: id, p_alasan: str(fd, "alasan") }, "Semua barang tercatat sudah disortir sesuai surat jalan, beserta alasan Anda. Silakan tekan Berlayar.");
 }
+export async function kunciKontainer(fd: FormData) {
+  const id = str(fd, "id");
+  await hasil(id, "pic_kunci_kontainer", { p_id: id, p_kontainer: str(fd, "kontainer"), p_segel: str(fd, "segel"), p_foto: str(fd, "foto") || null }, "Kontainer dikunci. Nomor kontainer dan segel tercatat. Sekarang bisa menekan Berlayar.");
+}
+export async function bukaKunciKontainer(fd: FormData) {
+  const id = str(fd, "id");
+  await hasil(id, "pic_buka_kunci", { p_id: id, p_alasan: str(fd, "alasan") }, "Kunci dibuka. Koreksi isi kontainer, lalu kunci ulang sebelum Berlayar.");
+}
 export async function berangkatManifest(fd: FormData) {
   const id = str(fd, "id");
   await hasil(id, "manifest_depart", { p_id: id, p_carrier: str(fd, "pengangkut") || null, p_departure: waktu(fd, "berangkat"), p_eta: waktu(fd, "tiba"), p_confirm: fd.get("lanjut") === "on" }, "Tercatat: manifest sudah berangkat. Pelanggan melihat perkiraan tibanya.");

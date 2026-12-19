@@ -7,11 +7,12 @@ import Icon from "@/components/Icon";
 import BiayaManifest from "@/components/BiayaManifest";
 import SubmitButton from "@/components/SubmitButton";
 import ManifestPindai from "@/components/ManifestPindai";
+import FotoDokumen from "@/components/FotoDokumen";
 import ResiTambahBaris from "@/components/ResiTambahBaris";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import JagaAntreanBongkar from "@/components/JagaAntreanBongkar";
-import { isiCurah, terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
+import { kunciKontainer, bukaKunciKontainer, isiCurah, terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
 import Potong from "@/components/Potong";
 import BackLink from "@/components/BackLink";
 import ReconPanel, { type Recon } from "@/components/ReconPanel";
@@ -65,13 +66,14 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   const sopirList = dir.filter((u) => u.role === "CONTAINER_DRIVER" || u.role === "DRIVER");
   const gudangTujuan = dir.filter((u) => u.role === "HUB_MANAGER" && u.branchName === m.dest.name);
   const bongkar = m.status === "ARRIVED" && (atDest || picTujuan) && !m.pendingTo; // gudang tujuan membongkar langsung, tanpa syarat serah terima dari sopir
+  const kunci = !!m.modaDetail?.kunciAt;
   const kurang = m.totals.items - m.totals.scanned;
   const bukaKasus = m.cases.filter((c) => c.status === "OPEN");
   // Satu kalimat tugas berikutnya untuk peran yang sedang membuka halaman (null bila tidak ada tugas).
   const tugas: string | null =
     m.pendingToMe ? "Periksa muatan, lalu tekan \"Ya, manifest sudah saya terima\"."
     : m.status === "OPEN" && kasirAsal ? "Tambahkan resi yang sudah ditimbang, isi data pengangkutan, lalu segel manifest."
-    : m.status === "SEALED" && picAsal ? (picSiap ? (m.sjTujuan === "CURAH" && !m.modaDetail?.tonase ? "Isi tonase dan nama kapal, lalu sortir dan berangkatkan manifest." : "Sortir barang, lalu berangkatkan manifest.") : "Terima manifest dari gudang asal.")
+    : m.status === "SEALED" && picAsal ? (picSiap ? (m.sjTujuan === "CURAH" && !m.modaDetail?.tonase ? "Isi tonase dan nama kapal, lalu sortir dan berangkatkan manifest." : m.sjTujuan === "KONTAINER" && m.mode === "LAUT" && !kunci ? "Sortir barang, isi nomor kontainer dan segel lalu kunci kontainer, baru tekan Berlayar." : "Sortir barang, lalu berangkatkan manifest.") : "Terima manifest dari gudang asal.")
     : m.status === "SEALED" && atOrigin && (m.iAmHolder || !m.holder) && !m.pendingTo ? "Serahkan manifest ke sopir atau PIC."
     : m.status === "IN_TRANSIT" && (atDest || picTujuan || sopir) ? "Menunggu manifest tiba. Tandai tiba saat kapal atau truk sampai."
     : bongkar ? "Pindai barang satu per satu untuk membongkar manifest."
@@ -99,7 +101,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             {m.container && (<><dt>Kontainer / AWB</dt><dd>{m.container}</dd></>)}
             {m.carrier && (<><dt>{m.mode === "UDARA" ? "Penerbangan" : m.mode === "DARAT" ? "Truk" : "Kapal"}</dt><dd>{m.carrier}</dd></>)}
             {m.voyage && (<><dt>Nomor voyage</dt><dd>{m.voyage}</dd></>)}
-            {Object.entries(m.modaDetail ?? {}).map(([k, v]) => (<span key={k} style={{ display: "contents" }}><dt>{({ sopir: "Sopir", sopirHp: "HP sopir", segelBox: "Segel box", hubTransit: "Hub transit", smu: "SMU / AWB", maskapai: "Maskapai", penerbangan: "Penerbangan", xray: "X-Ray", berbahaya: "Barang berbahaya", reroute: "Alih penerbangan", kapalCurah: "Nama kapal curah", tonase: "Tonase (ton)" } as Record<string, string>)[k] ?? k}</dt><dd>{v}</dd></span>))}
+            {Object.entries(m.modaDetail ?? {}).filter(([k]) => !["kunciAt", "kunciOleh", "segelFoto"].includes(k)).map(([k, v]) => (<span key={k} style={{ display: "contents" }}><dt>{({ sopir: "Sopir", sopirHp: "HP sopir", segelBox: "Segel box", hubTransit: "Hub transit", smu: "SMU / AWB", maskapai: "Maskapai", penerbangan: "Penerbangan", xray: "X-Ray", berbahaya: "Barang berbahaya", reroute: "Alih penerbangan", kapalCurah: "Nama kapal curah", tonase: "Tonase (ton)" } as Record<string, string>)[k] ?? k}</dt><dd>{v}</dd></span>))}
             {m.portLoad && (<><dt>Pelabuhan muat</dt><dd>{m.portLoad}</dd></>)}
             {m.portUnload && (<><dt>Pelabuhan bongkar</dt><dd>{m.portUnload}</dd></>)}
             {m.seal && (<><dt>Nomor segel</dt><dd>{m.seal}</dd></>)}
@@ -231,6 +233,32 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             <ul className="rows">{asingM.map((a) => <li key={a.id}><span className="mono">{a.resi ?? a.kode}</span> <small className="muted">{a.manifestLain ? `tercatat di ${a.manifestLain}` : "tidak terdaftar di manifest mana pun"}</small> <span className={`pill ${a.status === "TERBUKA" ? "wait" : "done"}`}>{a.status === "TERBUKA" ? "Menunggu tindak lanjut" : "Sudah ditindak"}</span></li>)}</ul>
             <small className="muted">Barang tetap diangkut. Kepala Operasional dan Pemilik sudah diberi tahu.</small>
           </section>)}
+
+        {picAsal && picSiap && m.mode === "LAUT" && m.sjTujuan === "KONTAINER" && m.status === "SEALED" && (
+          kunci ? (
+            <section className="card stack" aria-label="Kontainer terkunci" style={{ gap: 8 }}>
+              <h2 className="cardh"><Icon name="lock" size={18} /> Kontainer terkunci</h2>
+              <dl className="kv"><dt>Nomor kontainer</dt><dd className="mono">{m.container}</dd><dt>Nomor segel</dt><dd className="mono">{m.seal}</dd><dt>Dikunci</dt><dd>{tanggalWaktu(m.modaDetail?.kunciAt ?? "")}{m.modaDetail?.kunciOleh ? ` oleh ${m.modaDetail.kunciOleh}` : ""}</dd></dl>
+              <details><summary className="btn ghost" style={{ cursor: "pointer" }}>Isi kontainer perlu dikoreksi? Buka kunci</summary>
+                <form action={bukaKunciKontainer} className="stack" style={{ gap: 6, marginTop: 8 }}><input type="hidden" name="id" value={m.id} />
+                  <label className="f" htmlFor="kunci-alasan">Alasan wajib diisi (tercatat di riwayat)</label>
+                  <input id="kunci-alasan" name="alasan" required minLength={10} placeholder="Contoh: ada koli yang harus dipindah ke kapal curah" autoComplete="off" />
+                  <TombolKonfirmasi judul="Buka kunci kontainer?" pesan="Kontainer harus dikunci ulang sebelum Berlayar. Alasan Anda dicatat." labelYa="Ya, buka kunci" steps={["Membuka kunci…"]}>Buka kunci</TombolKonfirmasi>
+                </form></details>
+            </section>
+          ) : (
+            <form action={kunciKontainer} className="card rbsek"><input type="hidden" name="id" value={m.id} />
+              <h2 className="cardh">Kunci kontainer</h2>
+              <p className="hint" style={{ marginTop: 0 }}>Isi nomor kontainer dan nomor segel asli (bukan nomor otomatis). Setelah dikunci, isi kontainer tidak bisa diubah Kasir dan Berlayar baru bisa ditekan.</p>
+              <div className="rbrow">
+                <div className="rbf"><label className="f" htmlFor="kc-no">Nomor kontainer</label><input id="kc-no" name="kontainer" required minLength={4} maxLength={20} defaultValue={m.container ?? ""} placeholder="Contoh: MSKU1234567" autoCapitalize="characters" autoComplete="off" /></div>
+                <div className="rbf"><label className="f" htmlFor="kc-segel">Nomor segel</label><input id="kc-segel" name="segel" required minLength={3} maxLength={40} defaultValue={m.seal && !m.seal.startsWith("AUTO-") ? m.seal : ""} autoCapitalize="characters" autoComplete="off" /></div>
+              </div>
+              <FotoDokumen label="Foto segel (boleh dilewati)" />
+              <SubmitButton steps={["Memeriksa nomor…", "Mengunci kontainer…"]}>Kunci kontainer</SubmitButton>
+            </form>
+          )
+        )}
 
         {m.status === "SEALED" && !m.pendingTo && (atOrigin || mvRole || picSiap) && (
           <form action={berangkatManifest} className="card rbsek"><input type="hidden" name="id" value={m.id} />

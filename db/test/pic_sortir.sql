@@ -59,3 +59,37 @@ RESET ROLE;
 DO $$ BEGIN
   ASSERT (SELECT status FROM public.manifests WHERE id = current_setting('t.sm')::uuid) = 'IN_TRANSIT', 'berlayar setelah sortir';
 END $$;
+
+-- Kunci kontainer (migrasi 176): PIC Kontainer wajib mengunci sebelum Berlayar; buka kunci wajib alasan.
+RESET ROLE;
+DO $$ DECLARE mid uuid; BEGIN
+  INSERT INTO manifests(origin_id, dest_id, status, mode, sj_tujuan, pic_user_id, pic_diterima_at, pic_diserahkan_at, code)
+  VALUES ((SELECT id FROM branches_partners WHERE code='MKS'), (SELECT id FROM branches_partners WHERE code='JKT'), 'SEALED', 'LAUT', 'KONTAINER',
+          '00000000-0000-0000-0000-0000000000d2', now(), now(), 'MNF-TEST-KUNCI') RETURNING id INTO mid;
+  PERFORM set_config('t.km', mid::text, false);
+END $$;
+SELECT t.as_user('00000000-0000-0000-0000-0000000000d2');
+SELECT t.fails($$select public.manifest_depart(current_setting('t.km')::uuid, 'Kapal Uji', now(), NULL, true)$$, 'Kunci kontainer dulu');
+SELECT t.fails($$select public.pic_kunci_kontainer(current_setting('t.km')::uuid, 'MSKU1234567', 'AUTO-MNF-1', NULL)$$, 'segel asli');
+SELECT t.fails($$select public.pic_kunci_kontainer(current_setting('t.km')::uuid, 'AB', 'SEG12345', NULL)$$, 'nomor kontainer');
+SELECT t.as_user('00000000-0000-0000-0000-0000000000d1');
+SELECT t.fails($$select public.pic_kunci_kontainer(current_setting('t.km')::uuid, 'MSKU1234567', 'SEG12345', NULL)$$, 'tidak diserahkan');
+SELECT t.as_user('00000000-0000-0000-0000-0000000000d2');
+DO $$ DECLARE r jsonb; BEGIN
+  r := public.pic_kunci_kontainer(current_setting('t.km')::uuid, 'msku1234567', 'SEG12345', NULL);
+  ASSERT (r->>'terkunci')::boolean AND r->>'kontainer' = 'MSKU1234567', 'kunci berhasil: ' || r::text;
+END $$;
+SELECT t.fails($$select public.pic_kunci_kontainer(current_setting('t.km')::uuid, 'MSKU1234567', 'SEG12345', NULL)$$, 'sudah dikunci');
+SELECT t.fails($$select public.pic_buka_kunci(current_setting('t.km')::uuid, 'pendek')$$, 'minimal 10 huruf');
+DO $$ BEGIN
+  PERFORM public.pic_buka_kunci(current_setting('t.km')::uuid, 'Isi kontainer perlu dikoreksi');
+END $$;
+RESET ROLE;
+DO $$ BEGIN ASSERT coalesce((SELECT moda_detail->>'kunciAt' FROM public.manifests WHERE id = current_setting('t.km')::uuid), '') = '', 'kunci terbuka'; END $$;
+SELECT t.as_user('00000000-0000-0000-0000-0000000000d2');
+DO $$ BEGIN
+  PERFORM public.pic_kunci_kontainer(current_setting('t.km')::uuid, 'MSKU1234567', 'SEG12345', NULL);
+  PERFORM public.manifest_depart(current_setting('t.km')::uuid, 'Kapal Uji', now(), NULL, true);
+END $$;
+RESET ROLE;
+DO $$ BEGIN ASSERT (SELECT status FROM public.manifests WHERE id = current_setting('t.km')::uuid) = 'IN_TRANSIT', 'berlayar setelah dikunci'; END $$;

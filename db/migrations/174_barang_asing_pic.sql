@@ -71,7 +71,7 @@ BEGIN
   RETURN (SELECT coalesce(jsonb_agg(jsonb_build_object('id', a.id, 'kode', a.kode, 'resi', a.resi_no, 'manifestLain', a.manifest_lain,
     'manifestId', a.manifest_id, 'manifest', m.code, 'cabang', b.name, 'pemindai', u.full_name, 'at', a.created_at) ORDER BY a.created_at DESC), '[]'::jsonb)
     FROM public.barang_asing a JOIN public.manifests m ON m.id = a.manifest_id
-    LEFT JOIN public.branches b ON b.id = a.branch_id LEFT JOIN public.users u ON u.id = a.scanned_by WHERE a.status = 'TERBUKA');
+    LEFT JOIN public.branches_partners b ON b.id = a.branch_id LEFT JOIN public.users u ON u.id = a.scanned_by WHERE a.status = 'TERBUKA');
 END $$;
 REVOKE ALL ON FUNCTION public.ops_asing_list() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.ops_asing_list() TO authenticated;

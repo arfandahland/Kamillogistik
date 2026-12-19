@@ -17,7 +17,7 @@ DO $$ DECLARE r jsonb; BEGIN
   ASSERT jsonb_array_length(r->'items') = 2, 'dua catatan';
 END $$;
 SELECT t.fails($$select public.pengeluaran_add(current_date + 1, 'BBM', 1000, NULL, 'HARIAN', NULL)$$, 'masa depan');
-SELECT t.fails($$select public.pengeluaran_add(current_date, 'BBM', 0, NULL, 'HARIAN', NULL)$$, 'check|jumlah|violates');
+SELECT t.fails($$select public.pengeluaran_add(current_date, 'BBM', 0, NULL, 'HARIAN', NULL)$$, 'violates');
 SELECT t.as_user(current_setting('t.fb')::uuid);
 DO $$ DECLARE r jsonb; BEGIN
   PERFORM public.pengeluaran_add(current_date, 'UPAH_BONGKAR_MUAT', 400000, 'Upah bongkar', 'HARIAN', NULL);
@@ -30,7 +30,7 @@ DO $$ DECLARE r jsonb; BEGIN
   ASSERT (r->>'total')::bigint = 2150000, 'Finance Pusat melihat semua cabang: ' || r::text;
   ASSERT jsonb_array_length(r->'perCabang') = 2, 'ringkasan per cabang';
 END $$;
-SELECT t.fails($$select public.pengeluaran_add(current_date, 'BBM', 1000, NULL, 'HARIAN', NULL)$$, 'tidak|izin|peran');
+SELECT t.fails($$select public.pengeluaran_add(current_date, 'BBM', 1000, NULL, 'HARIAN', NULL)$$, 'izin');
 SELECT t.as_user(current_setting('t.fa')::uuid);
 DO $$ DECLARE r jsonb; BEGIN
   r := public.pengeluaran_list(current_date - 1, current_date);
