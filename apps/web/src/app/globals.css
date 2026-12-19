@@ -3580,6 +3580,10 @@ body:has(.appshell) main > .ok[role="status"], body:has(.appshell) main > .stack
   body:has(.studio) .studio { display: block !important; gap: 0 !important; }
   body:has(.studio) .studio > *:not(.printonly) { display: none !important; }
   body:has(.studio) .sheet.printonly { position: static !important; }
+  /* Header, bar sapaan, dan elemen lain di dalam .appmain (sejajar dengan halaman) juga harus hilang, kalau tidak label turun sekitar 40% halaman. */
+  body:has(.studio) .appmain > *:not(:has(.studio)) { display: none !important; }
+  body:has(.studio) .appshell { display: block !important; padding: 0 !important; margin: 0 !important; }
+  body:has(.studio) .appmain { margin: 0 !important; padding: 0 !important; width: auto !important; max-width: none !important; display: block !important; }
 }
 
 /* Ringkasan singkat di atas daftar aksi (lembar menu baris resi) */
