@@ -27,6 +27,13 @@ export default function SerahTerimaBar({ id, resiNo, lunas, metode, total, bisaC
   };
   const unduh = async () => { setSibuk(true); try { await unduhGambar(); } catch { toast.err("Gagal membuat gambar. Coba lagi."); } setSibuk(false); };
   const cetak = () => window.print();
+  /** Cetak thermal 100x150 mm (A6): ukuran kertas disuntik sementara, tampilan dipadatkan lewat kelas body.sth-thermal. */
+  const cetakThermal = () => {
+    const st = document.createElement("style"); st.textContent = "@page{size:100mm 150mm;margin:3mm}";
+    document.head.appendChild(st); document.body.classList.add("sth-thermal");
+    const bersih = () => { st.remove(); document.body.classList.remove("sth-thermal"); window.removeEventListener("afterprint", bersih); };
+    window.addEventListener("afterprint", bersih); window.print();
+  };
   return (
     <>
       <div className="sth-bar noprint" role="toolbar" aria-label="Aksi bukti serah terima">
@@ -47,6 +54,7 @@ export default function SerahTerimaBar({ id, resiNo, lunas, metode, total, bisaC
         <div className="sth-kanan">
           <button type="button" className="btn ghost" onClick={salin}><Icon name="copy" size={18} /> Salin Ringkasan WA</button>
           <button type="button" className="btn ghost" onClick={unduh} disabled={sibuk}><Icon name="file" size={18} /> {sibuk ? "Membuat…" : "Unduh PDF / Gambar"}</button>
+          <button type="button" className="btn ghost" onClick={cetakThermal}><Icon name="print" size={18} /> Thermal 100×150</button>
           <button type="button" className="btn shine" onClick={cetak}><Icon name="print" size={18} /> Cetak Serah Terima</button>
         </div>
       </div>

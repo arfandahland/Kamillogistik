@@ -230,6 +230,16 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("penjelasan arti kode tampil", (await p.locator(".kodebox").count()) === 1 && (await p.locator(".tag.moda").innerText()).includes("Laut"));
     ok("penanda tahap: Tahap 1 dari 9 (resi dicatat setelah barang ada)", /Tahap 1 dari 9/.test(await text(p)));
     ok("AQ2 data awal lengkap tampil di detail resi: asuransi, rencana bayar, referensi", /Pakai asuransi/.test(await text(p)) && /COD/.test(await text(p)) && /PO-7788/.test(await text(p)));
+    // ST1-ST4: Bukti Serah Terima Barang (Kasir)
+    await p.goto(`${BASE}/app/resi/${resiId}/serah-terima`, { waitUntil: "networkidle" });
+    await p.waitForSelector(".sth-doc", { timeout: 15000 }).catch(() => {});
+    { const tx = await text(p);
+      ok("ST1 bukti serah terima: judul, nomor resi, total tagihan Rp1.000.000", /BUKTI SERAH TERIMA BARANG/.test(tx) && tx.includes(resiNo) && /1\.000\.000/.test(tx));
+      ok("ST2 belum dibayar: badge BELUM DIBAYAR, metode COD, stempel BELUM LUNAS, callout merah", /BELUM DIBAYAR/.test(tx) && /COD \(BAYAR DI TEMPAT\)/.test(tx) && (await p.locator("svg.sth-stempel.belum").count()) === 1 && (await p.locator(".callout.bad").count()) === 1);
+      ok("ST3 no HP disamarkan di dokumen (tanpa nomor utuh)", !/081234567890|082233445566|6281234567890/.test(tx));
+      await p.getByRole("button", { name: "Salin Ringkasan WA" }).first().click().catch(() => {});
+      ok("ST4 salin ringkasan memunculkan toast", await p.locator(".toast.ok").first().waitFor({ timeout: 5000 }).then(() => true).catch(() => false)); }
+    await p.goto(`${BASE}/app/resi/${resiId}`, { waitUntil: "networkidle" });
     { const pg2 = await kasir.ctx.newPage();
       await pg2.goto(`${BASE}/app/pusat?g=lain`, { waitUntil: "networkidle" });
       const pt = await pg2.locator("main").innerText();

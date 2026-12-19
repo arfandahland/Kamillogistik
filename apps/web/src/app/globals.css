@@ -3730,3 +3730,32 @@ body:has(.appshell) .chips.kapsul .chip .pill { flex: none; padding: 0 7px; min-
 .sth-pil.ok.on { color: #fff; } .sth-opsi { color: #e6fffa; } .sth-opsi input:disabled + * , .sth-opsi:has(input:disabled) { color: #94a3b8; }
 @media (max-width: 767px) { body:has(.sth-halaman) .tabbar { display: none; } }
 .sth-pil.ok:not(.on), .sth-pil.bad:not(.on) { background: transparent; }
+/* Cetak thermal 100x150 mm: padat, satu kolom, tanpa barcode/QR besar */
+@media print {
+  body.sth-thermal .sth-doc { font-size: 9px; padding: 0; border-top-width: 2px; }
+  body.sth-thermal .sth-doc h1 { font-size: 12px; } body.sth-thermal .sth-resi { font-size: 11px; }
+  body.sth-thermal .sth-grid2 { grid-template-columns: 1fr; gap: 4px; margin: 4px 0; } body.sth-thermal .sth-kotak { padding: 4px 6px; } body.sth-thermal .sth-kotak p { font-size: 9px; }
+  body.sth-thermal .sth-tabel { font-size: 8.5px; } body.sth-thermal .sth-tabel th, body.sth-thermal .sth-tabel td { padding: 2px 3px; }
+  body.sth-thermal .dok-kop-teks span, body.sth-thermal .sth-meta, body.sth-thermal .sth-judul svg, body.sth-thermal .dok-qr, body.sth-thermal .dok-bar { display: none; } body.sth-thermal .dok-kop-nama { font-size: 10px; } body.sth-thermal .dok-logo { width: 34px; height: auto; } body.sth-thermal .sth-tabel .r { white-space: nowrap; } body.sth-thermal .sth-total { font-size: 11px; } body.sth-thermal .sth-tabel tfoot td { font-size: 10px; }
+  body.sth-thermal .sth-bayar { min-height: 0; padding: 4px; margin: 6px 0; } body.sth-thermal .sth-stempel { width: 90px; }
+  body.sth-thermal .sth-badge { font-size: 9px; padding: 2px 6px; }
+  body.sth-thermal .sth-ttd { margin-top: 6px; gap: 4px; } body.sth-thermal .sth-ttd i { height: 30px; } body.sth-thermal .sth-ttd span, body.sth-thermal .sth-ttd small { font-size: 8px; }
+  body.sth-thermal .sth-klausul, body.sth-thermal .sth-judul + * { display: none; } body.sth-thermal .sth-judul svg { width: 48px; height: 48px; }
+}
+
+/* Cetak: tinggi halaman tidak boleh ditambah elemen tersembunyi (hindari halaman kedua kosong) */
+@media print {
+  html:has(.sth-doc), body:has(.sth-doc) { height: auto !important; max-height: 285mm; overflow: hidden !important; }
+  body:has(.sth-doc) .sth-halaman { padding: 0 !important; min-height: 0 !important; }
+}
+@media print { body:has(.sth-doc) .appshell, body:has(.sth-doc) .appshell > *, body:has(.sth-doc) main { min-height: 0 !important; height: auto !important; } }
+@media print {
+  body.sth-thermal .sth-tabel { table-layout: fixed; width: 100%; font-size: 7.5px; } body.sth-thermal .sth-tabel th, body.sth-thermal .sth-tabel td { padding: 2px; word-break: break-word; }
+  body.sth-thermal .sth-tabel th:nth-child(1), body.sth-thermal .sth-tabel td:nth-child(1) { width: 4mm; } body.sth-thermal .sth-tabel th:nth-child(3), body.sth-thermal .sth-tabel td:nth-child(3) { width: 9mm; }
+  body.sth-thermal .sth-tabel th:nth-child(4), body.sth-thermal .sth-tabel td:nth-child(4), body.sth-thermal .sth-tabel th:nth-child(5), body.sth-thermal .sth-tabel td:nth-child(5) { width: 15mm; }
+  body.sth-thermal .sth-tabel th:nth-child(6), body.sth-thermal .sth-tabel td:nth-child(6) { width: 17mm; }
+  body.sth-thermal .sth-kotak, body.sth-thermal .sth-bayar, body.sth-thermal .sth-doc { box-shadow: none !important; } body.sth-thermal .sth-kotak h2 { font-size: 9px; margin: 0 0 2px; }
+  body.sth-thermal .sth-ttd i { height: 22px; } body.sth-thermal .sth-ttd span { min-height: 0; } body.sth-thermal .sth-foot { font-size: 7px; margin: 3px 0 0; }
+  body.sth-thermal .sth-total { font-size: 9px; } body.sth-thermal .sth-bayar { gap: 4px; } body.sth-thermal .sth-lencana { gap: 3px; } body.sth-thermal .sth-stempel { width: 70px; }
+}
+@media print { body.sth-thermal .sth-tabel th { font-size: 6px; padding: 2px 1px; } body.sth-thermal .sth-tabel td { font-size: 7px; } body.sth-thermal .sth-total { font-size: 8px; } body.sth-thermal .sth-ttd small { font-size: 6.5px !important; } body.sth-thermal .sth-tabel th:nth-child(6), body.sth-thermal .sth-tabel td:nth-child(6) { width: 20mm; } }
