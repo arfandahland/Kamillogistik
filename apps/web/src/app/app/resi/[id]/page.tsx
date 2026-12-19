@@ -245,6 +245,12 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
             <p className="muted" style={{ margin: "6px 0 10px" }}>{action.hint}</p>
             <Link className="btn" href={s.manifest ? `/app/manifest/${s.manifest.id}` : "/app/manifest"}><Icon name="layers" size={20} /> {action.label}</Link></div>
         )}
+        {role === "HUB_MANAGER" && s.status === "AT_DEST_HUB" && here !== null && here === s.dest.name && (s.area?.regency ?? "").toLowerCase().includes((s.dest.city ?? "~").toLowerCase()) && (
+          <div id="ambil-gudang" className="card stack">
+            <h2 className="cardh">Penerima mengambil sendiri di gudang</h2>
+            <p className="muted" style={{ margin: 0 }}>Barang ini tujuan akhirnya kota ini. Isi nama orang yang mengambil, foto barang, dan tanda tangannya. Resi lalu selesai (diterima). Retail wajib sudah lunas.</p>
+            <PodForm id={s.id} action={catatTerima} defaultName={s.receiverName} disclaimer={s.details?.extra?.asuransi === false || s.details?.extra?.packingKayu === "TOLAK"} />
+          </div>)}
         {action?.kind === "pod" && <div id="bukti"><PodForm id={s.id} action={catatTerima} defaultName={s.receiverName} disclaimer={s.details?.extra?.asuransi === false || s.details?.extra?.packingKayu === "TOLAK"} /></div>}
 
         {atMine && ["ARRIVED_DEST_PORT", "AT_DEST_HUB", "OUT_FOR_DELIVERY"].includes(s.status) && ["HUB_MANAGER", "DRIVER"].includes(role ?? "") && !s.inspections.some((i) => i.stage === "DEST_HUB") && (

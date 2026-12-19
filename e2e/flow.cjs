@@ -428,6 +428,10 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("bongkar selesai: semua barang cocok, resi di gudang tujuan", r.ok && /Semua barang cocok/.test(r.ok), JSON.stringify(r));
     await p.goto(`${BASE}/app/stok?t=masuk`, { waitUntil: "networkidle" });
     { const tm = await text(p); ok("SM1 stok masuk: barang yang sudah dibongkar berlabel siap diambil atau transit", tm.includes(resiNo) && /Siap diambil di gudang|Transit, tunggu distribusi/.test(tm), tm.slice(0, 300)); }
+    if (/Siap diambil di gudang/.test(await text(p))) {
+      await p.getByRole("link", { name: new RegExp(resiNo) }).first().click(); await p.waitForURL(/\/app\/resi\//, { timeout: 30000 });
+      ok("SM2 resi siap diambil: Kepala Gudang tujuan melihat form pengambilan sendiri (nama, foto, tanda tangan)", (await p.locator("#ambil-gudang").count()) === 1 && /mengambil sendiri di gudang/.test(await text(p)));
+    } else console.log("  (SM2 dilewati: resi ini transit)");
     await p.goto(`${BASE}/app/manifest/${manifestId}/berita-acara`, { waitUntil: "networkidle" });
     const ba = await text(p);
     ok("AJ1 Berita Acara Bongkar memuat kode manifest, hitungan cocok, dan resi", /BERITA ACARA BONGKAR/.test(ba) && /diterima 2 \(cocok\)/.test(ba) && ba.includes(resiNo), ba.slice(0, 200));

@@ -159,6 +159,18 @@ DO $$ BEGIN
   ASSERT (SELECT status FROM manifests WHERE id = current_setting('t.m')::uuid) = 'UNLOADED', 'manifest selesai dibongkar';
   ASSERT (SELECT count(*) FROM discrepancy_cases WHERE status = 'OPEN') = 1, 'kasus selisih terbuka';
 END $$;
+-- Ambil sendiri di gudang (183): transit ditolak, tujuan akhir kota gudang diterima
+SELECT t.as_user('00000000-0000-0000-0000-00000000000b');
+SELECT t.fails($$select public.record_pod(current_setting('t.b')::uuid, 'Penerima B', 'data:image/jpeg;base64,' || repeat('A', 2000), 'data:image/png;base64,' || repeat('B', 1000), NULL, NULL, NULL, 'BAIK')$$, 'transit');
+RESET ROLE;
+UPDATE shipments SET dest_regency = 'Kota Makassar' WHERE id = current_setting('t.b')::uuid;
+SELECT t.as_user('00000000-0000-0000-0000-00000000000b');
+DO $$ DECLARE r jsonb; BEGIN
+  r := public.record_pod(current_setting('t.b')::uuid, 'Penerima B', 'data:image/jpeg;base64,' || repeat('A', 2000), 'data:image/png;base64,' || repeat('B', 1000), NULL, NULL, NULL, 'BAIK');
+  ASSERT r->>'status' = 'DELIVERED', 'diambil sendiri di gudang: ' || r::text;
+END $$;
+RESET ROLE;
+DO $$ BEGIN ASSERT (SELECT note FROM tracking_logs WHERE shipment_id = current_setting('t.b')::uuid AND status = 'DELIVERED') LIKE 'Diambil sendiri di gudang oleh Penerima B%', 'catatan lacak pengambilan di gudang'; END $$;
 -- Hanya kepala gudang tujuan yang bisa menyelesaikan selisih
 SELECT t.as_user('00000000-0000-0000-0000-00000000000a');
 SELECT t.fails($$select public.manifest_resolve_discrepancy(current_setting('t.case')::uuid, true, 'ditemukan')$$, 'izin');
