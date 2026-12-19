@@ -348,3 +348,9 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - Timbang kelompok memakai nama A, B, C… dengan tombol "Siapkan 10 kelompok (A–J)" dan "Isi sisa". Fitur "sama semua sisa koli" tetap ada.
 - Prototipe uji ukur kamera (`/app/timbang/uji-kamera`) hanya untuk uji akurasi; tidak menulis ke database. Belum dipakai untuk tagihan.
 - Pengeluaran cabang: akun Admin Keuangan Cabang (FINANCE_CABANG) per cabang sudah ada (mis. keuangancabang_jakarta@kamillogistik.com); yang dicatat langsung terlihat oleh Finance Pusat di /app/pengeluaran.
+
+## Tagihan dari timbang gudang, PPN, pesanan Sales (Des 2026)
+- Berat dari Kepala Gudang adalah titik tumpu. Kasir cabang pengirim menetapkan tagihan di halaman resi (panel "Tagihan dari timbang gudang", RPC `resi_set_tagihan`, migrasi 180): satuan kg/m³, dasar berat (terbesar otomatis / aktual / volume, minimal 50 atau 100 kg), harga satuan bebas, biaya lain (packing kayu, biaya pick up, asuransi, dll., maks 10 baris), PPN 1,1% opsional. Disimpan di `shipments.extra.tagihanKasir`; angka dihitung ulang di server.
+- Invoice tetap diterbitkan Finance Pusat (keputusan migrasi 103 tidak diubah). Form Finance terisi dari tagihan Kasir; Finance masih bisa mengubah. PPN opsional ada juga di form Finance (migrasi 178). Invoice belum lunas bisa "Terbitkan ulang" dengan PPN; yang sudah lunas tidak bisa.
+- Nama pengirim di resi opsional (default "Tanpa nama"); nama penerima tetap wajib.
+- Pesanan Sales (migrasi 179, `/app/sales/pesanan`): nama, alamat, HP pengirim dan penerima, tujuan, jumlah koli wajib; masuk antrean Kasir cabang yang sama di `/app/dari-depo` (kode `SL-…`), jumlah koli menentukan jumlah resi.

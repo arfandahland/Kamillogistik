@@ -19,8 +19,8 @@ export default function PengirimLangganan({ nama, hp }: { nama: string; hp: stri
   return (
     <div className="rbrow r23">
       <div className="rbf" style={{ position: "relative" }}>
-        <label className="f" htmlFor="pengirim">Nama pengirim</label>
-        <input id="pengirim" name="pengirim" required autoComplete="off" value={n} onChange={(e) => setN(e.target.value)} />
+        <label className="f" htmlFor="pengirim">Nama pengirim <small className="muted">(boleh dikosongkan)</small></label>
+        <input id="pengirim" name="pengirim" autoComplete="off" value={n} onChange={(e) => setN(e.target.value)} />
         {saran.length > 0 && (
           <ul className="card" role="listbox" aria-label="Pelanggan langganan" style={{ position: "absolute", zIndex: 5, left: 0, right: 0, top: "100%", margin: 0, padding: 4, listStyle: "none", maxHeight: 220, overflow: "auto" }}>
             {saran.map((p) => <li key={p.nama + p.hp}><button type="button" className="btn ghost" style={{ width: "100%", justifyContent: "space-between", textAlign: "left" }} onClick={() => pilih(p)}><span><b>{p.nama}</b><small className="muted"> · {p.hp ?? "tanpa HP"}</small></span><small className="muted">{p.resi} resi</small></button></li>)}

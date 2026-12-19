@@ -75,7 +75,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   const arahHref = (k: string) => `/app?${new URLSearchParams({ ...(k ? { a: k } : {}), ...(sp.s ? { s: sp.s } : {}), ...(q ? { q } : {}) })}`;
   return (
     <>
-    <PerluTindak items={[{ n: peran === "HUB_MANAGER" ? 0 : Number(kn?.data ?? 0), t: "kendala pengiriman terbuka", href: "/app/kendala" }, { n: dariDepo, t: "barang dari depo menunggu resi", href: "/app/dari-depo" }]} />
+    <PerluTindak items={[{ n: peran === "HUB_MANAGER" ? 0 : Number(kn?.data ?? 0), t: "kendala pengiriman terbuka", href: "/app/kendala" }, { n: dariDepo, t: "barang dari depo menunggu resi (termasuk pesanan Sales)", href: "/app/dari-depo" }]} />
     {hub?.data && <div className="wrap hubwrap"><HubDashboard d={hub.data} kendala={Number(kn?.data ?? 0)} transit={(srt?.data ?? []).length} /></div>}
     {kas?.data && <KasirDash d={kas.data} />}{sop?.data && <SopirDash d={sop.data} />}{dep?.data && <DepoDash d={dep.data} dariOps={dop?.data ?? []} jenis={me.data?.depoJenis ?? null} />}
     {hub?.error && <div className="wrap"><div className="err">{hub.error}</div></div>}

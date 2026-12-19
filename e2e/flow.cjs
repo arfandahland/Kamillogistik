@@ -644,6 +644,19 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     { const kx = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
       await kx.page.goto(`${BASE}/app/resi/${korId}`, { waitUntil: "networkidle" });
       ok("AQ0 Kasir tidak melihat form invoice untuk pelanggan korporat (hanya Finance)", (await kx.page.locator("#inv-harga").count()) === 0);
+      ok("AQ1 Kasir melihat panel tagihan dari timbang gudang", (await kx.page.locator("#tg-harga").count()) === 1 && /Tagihan dari timbang gudang/.test(await text(kx.page)));
+      await kx.page.fill("#tg-harga", "3000"); await kx.page.getByLabel(/Kenakan PPN/).check();
+      let rt = await act(kx.page, kx.page.getByRole("button", { name: "Simpan tagihan untuk Finance" }));
+      ok("AQ2 tagihan Kasir: 50 kg x Rp3.000 + PPN 1,1% = Rp151.650", rt.ok && /Rp151\.650/.test(rt.ok), JSON.stringify(rt));
+      { const fx = await login(browser, FIN, PASS, { width: 390, height: 844 });
+        await fx.page.goto(`${BASE}/app/resi/${korId}`, { waitUntil: "networkidle" });
+        ok("AQ3 form Finance terisi dari tagihan Kasir (harga 3000, PPN tercentang)", (await fx.page.inputValue("#inv-harga")) === "3000" && (await fx.page.getByLabel(/Kenakan PPN/).isChecked()));
+        await fx.ctx.close(); }
+      await kx.page.goto(`${BASE}/app/resi/${korId}`, { waitUntil: "networkidle" });
+      await kx.page.getByText(/Tagihan dari timbang gudang/).first().click();
+      await kx.page.getByLabel(/Kenakan PPN/).uncheck();
+      rt = await act(kx.page, kx.page.getByRole("button", { name: "Simpan tagihan untuk Finance" }));
+      ok("AQ4 Kasir mengubah tagihan tanpa PPN: Rp150.000", rt.ok && /Rp150\.000/.test(rt.ok), JSON.stringify(rt));
       await kx.ctx.close(); }
     r = await invoiceKasir(browser, FIN, korId, 10, 2000);
     ok("harga manual Finance (korporat): 10 kg ditagih minimal 50 kg x Rp2.000 = Rp100.000", r.ok && /Rp100\.000/.test(r.ok), JSON.stringify(r));

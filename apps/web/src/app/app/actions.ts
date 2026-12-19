@@ -154,11 +154,23 @@ export async function terbitkanInvoice(fd: FormData) {
   const hari = String(fd.get("tempo") ?? "").trim();
   const { data, error } = await staffRpc<{ invoiceNo: string; total: number }>("invoice_issue", {
     p_shipment: id, p_basis: String(fd.get("satuan") ?? "KG"), p_qty: num(String(fd.get("jumlah") ?? "").replace(",", ".")) ?? 0, p_unit_price: Math.round(num(String(fd.get("harga") ?? "").replace(/\D/g, "")) ?? 0),
-    p_lines: baris, p_due_days: hari && Number(hari) > 0 ? Math.max(1, Math.min(120, Math.round(Number(hari)))) : null, p_note: String(fd.get("catatan") ?? "").trim().slice(0, 300) || null,
+    p_lines: String(fd.get("ppn") ?? "") === "1" ? [...baris, { code: "PPN" }] : baris, p_due_days: hari && Number(hari) > 0 ? Math.max(1, Math.min(120, Math.round(Number(hari)))) : null, p_note: String(fd.get("catatan") ?? "").trim().slice(0, 300) || null,
   });
   revalidatePath("/app"); revalidatePath(`/app/resi/${id}`);
   if (error || !data) back(id, "e", error ?? "Gagal menerbitkan invoice");
   back(id, "ok", `Invoice ${data!.invoiceNo} sebesar Rp${data!.total.toLocaleString("id-ID")} diterbitkan.`);
+}
+
+export async function simpanTagihanKasir(fd: FormData) {
+  const id = String(fd.get("id"));
+  let baris: { label: string; amount: number }[] = [];
+  try { const j = JSON.parse(String(fd.get("baris") ?? "[]")); if (Array.isArray(j)) baris = j.filter((x) => x && String(x.label ?? "").trim() && Number(x.amount) > 0).map((x) => ({ label: String(x.label).trim().slice(0, 80), amount: Math.round(Number(x.amount)) })).slice(0, 10); } catch { /* abaikan */ }
+  const satuan = String(fd.get("satuan") ?? "KG") === "M3" ? "M3" : "KG";
+  const dasar = ["AKTUAL", "VOLUME"].includes(String(fd.get("dasar"))) ? String(fd.get("dasar")) : "TERBESAR";
+  const { data, error } = await staffRpc<{ total: number }>("resi_set_tagihan", { p_id: id, p_satuan: satuan, p_dasar: dasar, p_tarif: Math.round(num(String(fd.get("harga") ?? "").replace(",", ".")) ?? 0), p_lines: baris, p_ppn: String(fd.get("ppn") ?? "") === "1" });
+  revalidatePath("/app"); revalidatePath(`/app/resi/${id}`);
+  if (error || !data) back(id, "e", error ?? "Gagal menyimpan tagihan");
+  back(id, "ok", `Tagihan Rp${data!.total.toLocaleString("id-ID")} disimpan. Finance memakainya untuk menerbitkan invoice.`);
 }
 
 export async function serahkan(fd: FormData) {

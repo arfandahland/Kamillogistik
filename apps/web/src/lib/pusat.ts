@@ -22,6 +22,7 @@ const CODM: PusatItem = { href: "/app/cod", icon: "cash", t: "Setoran COD", d: "
 const HAPUS: PusatItem = { href: "/app/hapus-resi", icon: "trash", t: "Hapus resi", d: "Khusus Super Admin: bersihkan data contoh. Kasir cukup membatalkan resi." };
 const DIHUBUNGI: PusatItem = { href: "/app/tindak-lanjut", icon: "chat", t: "Perlu dihubungi", d: "Pelanggan yang menunggu kabar: belum dijemput, belum diantar, atau tagihan jatuh tempo." };
 const DARIDEPO: PusatItem = { href: "/app/dari-depo", icon: "down", t: "Barang dari depo", d: "Catatan barang yang datang langsung ke depo. Ambil, buat resi, dan hubungkan." };
+const PESANAN: PusatItem = { href: "/app/sales/pesanan", icon: "plus", t: "Pesanan ke Kasir", d: "Catat data pelanggan (nama, alamat, HP, jumlah koli). Langsung masuk antrean Kasir cabang Anda." };
 const ONGKIR: PusatItem = { href: "/ongkir", icon: "calc", t: "Hitung ongkir", d: "Kalkulator estimasi ongkir untuk menjawab pelanggan. Harga resi tetap ditentukan Kasir." };
 const KLAIM: PusatItem = { href: "/app/klaim", icon: "shield", t: "Klaim dan keluhan", d: "Laporan barang rusak, hilang, atau keluhan layanan beserta usulan penyelesaiannya." };
 const KENDALA: PusatItem = { href: "/app/kendala", icon: "alert", t: "Kendala pengiriman", d: "Salah sortir, barang rusak, gagal kirim, retur, dan barang ditahan." };
@@ -110,7 +111,7 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
     case "CONTAINER_DRIVER": return { judul: "Pusat Sopir", sapa: "Muatan yang Anda bawa.", grup: [
       AKUN] };
     case "CS_SALES": return { judul: "Pusat Layanan Pelanggan", sapa: "Pelanggan, pesanan, dan keluhan.", grup: [
-      G("layanan", "Layanan", "Pelanggan", "Hubungi, hitung ongkir, dan cari resi.", "users", [DIHUBUNGI, ONGKIR, CARI]), AKUN] };
+      G("layanan", "Layanan", "Pelanggan", "Pesanan ke Kasir, hubungi, hitung ongkir, dan cari resi.", "users", [PESANAN, DIHUBUNGI, ONGKIR, CARI]), AKUN] };
     case "FINANCE": return { judul: "Pusat Keuangan", sapa: "Uang masuk, tagihan, biaya, dan laporan.", grup: [
       G("dokumen", "", "Alat keuangan lainnya", "Komisi mitra, surat jalan balik dari MV, absensi, dan klaim.", "file", [KLAIM, CODM, { href: "/app/keuangan/belum-ditagih", icon: "file", t: "Resi belum ditagih", d: "Buat invoice dari resi Kasir. Retail bayar sebelum diantar, rekanan tempo setelah hard copy." }, { href: "/app/keuangan/input-absen", icon: "clock", t: "Input absensi", d: "Masukkan jam masuk dan pulang karyawan yang lupa absen, per cabang dan tanggal." }, { href: "/app/keuangan/komisi", icon: "bank", t: "Komisi mitra", d: "Ongkir dan komisi tiap mitra pada periode yang dipilih." }, { href: "/app/keuangan/sj", icon: "file", t: "SJ balik dari MV", d: "Surat jalan yang sudah diserahkan MV beserta tanda terimanya." }, { href: "/app/absen/qr", icon: "qr", t: "QR absensi", d: "Cetak QR resmi untuk semua cabang. Karyawan scan lalu isi kode dan PIN." }, { href: "/app/karyawan", icon: "user", t: "Data karyawan", d: "Daftar karyawan per cabang dan kode pegawai (dikelola HRD)." }, CARI]), AKUN] };
     case "HRD": return { judul: "Pusat HRD", sapa: "Rekrutmen dan kepegawaian.", grup: [

@@ -95,6 +95,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/ringkasan` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/riwayat` |  |  |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |
 | `/app/rute-hub` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `/app/sales/pesanan` |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/sandi` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/semua` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | pagar redirect: OWNER_VIEW |
 | `/app/serah` |  |  |  |  |  |  |  |  | ✔ | ✔ |  | ✔ |  |  |  | ✔ |  |  |  |
@@ -107,6 +108,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/terima/[id]` |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |  |
 | `/app/terlambat` | ✔ | ✔ |  |  |  |  | ✔ |  | ✔ | ✔ |  |  |  |  |  |  |  |  |  |
 | `/app/timbang` |  |  |  |  |  |  |  |  | ✔ |  | ✔ |  |  |  |  |  |  |  |  |
+| `/app/timbang/uji-kamera` |  |  |  |  |  |  |  |  | ✔ |  | ✔ |  |  |  |  |  |  |  |  |
 | `/app/tindak-lanjut` | ✔ | ✔ |  |  |  |  | ✔ |  | ✔ | ✔ |  |  |  |  |  |  |  |  |  |
 | `/app/tugas` |  |  |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |
 

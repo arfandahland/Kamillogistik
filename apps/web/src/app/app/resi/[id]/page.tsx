@@ -24,7 +24,7 @@ import TutupResiPanel from "@/components/TutupResiPanel";
 import TeruskanPanel from "@/components/TeruskanPanel";
 import { LABEL_PACKING } from "@/lib/ketentuan";
 import { catatTerima, lanjut, periksa, serahkan, terima, timbang } from "../../actions";
-import { simpanKetentuan } from "../../actions";
+import { simpanKetentuan, simpanTagihanKasir } from "../../actions";
 import { catatCod } from "../../cod/actions";
 import { kasirCatatBayar } from "../../bayar-tujuan/actions";
 import BackLink from "@/components/BackLink";
@@ -40,7 +40,7 @@ type Detail = {
   handovers: { id: string; state: string; fromName: string; toName: string; toMe: boolean; at: string }[];
   legs?: { seq: number; from: string; to: string; mode: string; note: string | null; at: string }[];
   at?: string | null;
-  details?: { contents: string | null; declaredValue: number | null; estWeightKg: number | null; packaging: string | null; fragile: boolean; extra?: { kodePt?: string; berbahaya?: boolean; skema?: string; muatan?: string; kontainer?: string; suratJalanKembali?: boolean; rincian?: { nama: string; qty: number }[]; jadwalJemput?: string; waktuJemput?: string; asuransi?: boolean; packingKayu?: string; ketentuanVer?: number; ketentuanSetuju?: boolean; caraBayar?: string; refPelanggan?: string; biayaLain?: { ket: string; jumlah: number }[] } } | null;
+  details?: { contents: string | null; declaredValue: number | null; estWeightKg: number | null; packaging: string | null; fragile: boolean; extra?: { kodePt?: string; berbahaya?: boolean; skema?: string; muatan?: string; kontainer?: string; suratJalanKembali?: boolean; rincian?: { nama: string; qty: number }[]; jadwalJemput?: string; waktuJemput?: string; asuransi?: boolean; packingKayu?: string; ketentuanVer?: number; ketentuanSetuju?: boolean; caraBayar?: string; refPelanggan?: string; biayaLain?: { ket: string; jumlah: number }[]; tagihanKasir?: { dasar?: string; satuan?: string; tarif?: number; ppnAktif?: boolean; lines?: { label: string; amount: number }[]; total?: number } } } | null;
   closed?: { at: string; byName: string | null; note: string | null; proofUrl: string | null; senderPhone: string | null } | null;
   invoice: { invoiceNo: string; total: number; status: string; dueDate: string | null; billingRule?: string | null; tempoDays?: number | null; hardcopyAt?: string | null; calc: any } | null;
 };
@@ -179,10 +179,19 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
           );
         })()}
 
+
+        {(role as string) === "MITRA_POS" && isOrigin && !["CREATED", "PICKED_UP", "AT_ORIGIN_HUB", "CANCELLED", "EXCEPTION", "DELIVERED"].includes(s.status) && !(s.invoice && s.invoice.status === "PAID") && (() => {
+          const aktual = s.items.reduce((a, x) => a + Number(x.weightKg ?? 0), 0), cm3 = s.items.reduce((a, x) => a + Number(x.lCm ?? 0) * Number(x.wCm ?? 0) * Number(x.hCm ?? 0), 0);
+          const div = s.mode === "UDARA" ? 6000 : 4000;
+          const tk = s.details?.extra?.tagihanKasir;
+          return <details className="card" open={!tk}><summary><b>Tagihan dari timbang gudang{tk?.total ? ` · Rp${Number(tk.total).toLocaleString("id-ID")}` : " (belum ditetapkan)"}</b></summary>
+            <InvoiceForm mode="kasir" aksi={simpanTagihanKasir} minKg={minKg} id={s.id} aktualKg={aktual} volumeKg={Math.round((cm3 / div) * 100) / 100} volumeM3={Math.round((cm3 / 1e6) * 10000) / 10000} ada={false} judul="Tetapkan tagihan (berat gudang jadi dasar)" basisKunci={s.companyBasis ?? null} udara={s.mode === "UDARA"} awal={tk} biayaAwal={Array.isArray(s.details?.extra?.biayaLain) ? s.details.extra.biayaLain : []} komponen={komponenHarga(s.details?.extra?.skema, s.details?.extra?.muatan, s.details?.extra?.kontainer)} />
+          </details>;
+        })()}
         {(role as string) === "FINANCE" && !["CREATED", "PICKED_UP", "AT_ORIGIN_HUB", "CANCELLED", "EXCEPTION"].includes(s.status) && (!s.invoice || s.invoice.status !== "PAID") && (() => {
           const aktual = s.items.reduce((a, x) => a + Number(x.weightKg ?? 0), 0), cm3 = s.items.reduce((a, x) => a + Number(x.lCm ?? 0) * Number(x.wCm ?? 0) * Number(x.hCm ?? 0), 0);
           const div = s.mode === "UDARA" ? 6000 : 4000;
-          return <InvoiceForm minKg={minKg} id={s.id} aktualKg={aktual} volumeKg={Math.round((cm3 / div) * 100) / 100} volumeM3={Math.round((cm3 / 1e6) * 10000) / 10000} ada={!!s.invoice} judul={s.invoice ? "Ubah invoice" : "Buat invoice"} basisKunci={s.companyBasis ?? null} udara={s.mode === "UDARA"} biayaAwal={Array.isArray(s.details?.extra?.biayaLain) ? s.details.extra.biayaLain : []} komponen={komponenHarga(s.details?.extra?.skema, s.details?.extra?.muatan, s.details?.extra?.kontainer)} dasar={[labelSkema(s.details?.extra?.skema), labelMuatan(s.details?.extra?.muatan), labelKontainer(s.details?.extra?.kontainer)].filter(Boolean).join(' · ')} />;
+          return <InvoiceForm minKg={minKg} id={s.id} aktualKg={aktual} volumeKg={Math.round((cm3 / div) * 100) / 100} volumeM3={Math.round((cm3 / 1e6) * 10000) / 10000} ada={!!s.invoice} judul={s.invoice ? "Ubah invoice" : "Buat invoice"} basisKunci={s.companyBasis ?? null} udara={s.mode === "UDARA"} awal={s.details?.extra?.tagihanKasir} biayaAwal={Array.isArray(s.details?.extra?.biayaLain) ? s.details.extra.biayaLain : []} komponen={komponenHarga(s.details?.extra?.skema, s.details?.extra?.muatan, s.details?.extra?.kontainer)} dasar={[labelSkema(s.details?.extra?.skema), labelMuatan(s.details?.extra?.muatan), labelKontainer(s.details?.extra?.kontainer)].filter(Boolean).join(' · ')} />;
         })()}
 
         {bayar && !["CANCELLED", "EXCEPTION"].includes(s.status) && (
