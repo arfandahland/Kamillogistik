@@ -18,10 +18,10 @@ export default function SerahTerimaBar({ id, resiNo, lunas, metode, total, bisaC
   const [sheet, setSheet] = useState(false);
   const [sibuk, setSibuk] = useState(false);
   const salin = async () => {
-    try { await navigator.clipboard.writeText(ringkasan); toast.ok("Berhasil disalin!"); }
+    try { await navigator.clipboard.writeText(ringkasan); toast.ok("Berhasil disalin! Ringkasan WA siap ditempel"); }
     catch {
       const t = document.createElement("textarea"); t.value = ringkasan; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select();
-      try { document.execCommand("copy"); toast.ok("Berhasil disalin!"); } catch { toast.err("Tidak bisa menyalin. Salin manual dari layar."); }
+      try { document.execCommand("copy"); toast.ok("Berhasil disalin! Ringkasan WA siap ditempel"); } catch { toast.err("Tidak bisa menyalin. Salin manual dari layar."); }
       t.remove();
     }
   };

@@ -3695,3 +3695,26 @@ body:has(.appshell) .chips.kapsul .chip .pill { flex: none; padding: 0 7px; min-
   .sth-stempel { animation: none; opacity: .95; } .sth-grid2 { grid-template-columns: 1fr 1fr; } .sth-ttd { grid-template-columns: repeat(3, 1fr); }
   .sth-tabel th { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .sth-doc, .sth-doc * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ===== KIT KOMPONEN: tooltip, popover, callout, skeleton, lencana status (palet Serah Terima) ===== */
+.tt { position: relative; display: inline-flex; }
+.tt-b { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); max-width: min(240px, 80vw); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #0f172a; color: #fff; font-size: 12px; line-height: 1; padding: 6px 9px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 60; }
+.tt:hover .tt-b, .tt:focus-within .tt-b { opacity: 1; }
+.pop { position: relative; display: inline-flex; }
+.pop-btn { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; }
+.pop-btn:hover { background: rgba(148, 163, 184, .2); } .pop-btn:focus-visible { outline: 2px solid #0d9488; outline-offset: 2px; }
+.pop-box { position: absolute; top: calc(100% + 8px); z-index: 60; width: max-content; max-width: min(300px, 86vw); background: #fff; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; font-size: 13px; box-shadow: 0 10px 30px rgba(15, 23, 42, .18); }
+.pop-box.kiri { left: 0; } .pop-box.kanan { right: 0; }
+.pop-box::before { content: ""; position: absolute; top: -6px; width: 10px; height: 10px; background: #fff; border-left: 1px solid #e2e8f0; border-top: 1px solid #e2e8f0; transform: rotate(45deg); }
+.pop-box.kiri::before { left: 16px; } .pop-box.kanan::before { right: 16px; }
+.pop-baris { display: flex; justify-content: space-between; gap: 16px; padding: 2px 0; font-variant-numeric: tabular-nums; }
+.callout { border-left: 4px solid var(--c, #2563eb); background: var(--cb, #eff6ff); color: #0f172a; border-radius: 8px; padding: 10px 12px; font-size: 13px; display: grid; gap: 2px; }
+.callout b { color: var(--c, #2563eb); } .callout.ok { --c: #0d9488; --cb: #f0fdfa; } .callout.warn { --c: #d97706; --cb: #fffbeb; } .callout.bad { --c: #dc2626; --cb: #fef2f2; }
+.skel { display: grid; gap: 10px; } .skel span { display: block; border-radius: 6px; background: linear-gradient(90deg, rgba(148, 163, 184, .18) 25%, rgba(148, 163, 184, .38) 50%, rgba(148, 163, 184, .18) 75%); background-size: 200% 100%; animation: skel 1.3s linear infinite; }
+@keyframes skel { to { background-position: -200% 0; } }
+.sth-badge.tf { color: #2563eb; background: #eff6ff; } .sth-badge.cod { color: #d97706; background: #fffbeb; } .sth-badge.tunai { color: #0f766e; background: #f0fdfa; }
+.sth-badge.ok { background: #f0fdfa; } .sth-badge.bad { background: #fef2f2; }
+.sth-doc, .sth-tabel td.r, .sth-resi { font-variant-numeric: tabular-nums; }
+.btn:focus-visible, .sth-pil:focus-visible, .sth-opsi:has(input:focus-visible) { outline: 2px solid #0d9488; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .skel span { animation: none; } }
+@media print { .tt-b, .pop-box, .pop, .callout.noprint, .skel { display: none !important; } }

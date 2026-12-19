@@ -6,6 +6,8 @@ import BackLink from "@/components/BackLink";
 import { BarDok, QrDok } from "@/components/KodeDok";
 import StempelBayar from "@/components/StempelBayar";
 import SerahTerimaBar from "@/components/SerahTerimaBar";
+import Callout from "@/components/ui/Callout";
+import Popover from "@/components/ui/Popover";
 import FlashToast from "@/components/FlashToast";
 import { tanggalWaktu, rupiah } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
@@ -115,14 +117,15 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
             {ppn > 0 && <tr className="sth-biaya"><td>{++no}</td><td>PPN 1,1%</td><td className="r">-</td><td className="r">-</td><td className="r">-</td><td className="r">{rupiah(ppn)}</td></tr>}
             {Math.abs(selisih) >= 1 && <tr className="sth-biaya"><td>{++no}</td><td>{selisih > 0 ? "Penyesuaian invoice" : "Potongan / diskon"}</td><td className="r">-</td><td className="r">-</td><td className="r">-</td><td className="r">{rupiah(selisih)}</td></tr>}
           </tbody>
-          <tfoot><tr><td colSpan={5} className="r"><b>TOTAL TAGIHAN (Rp)</b></td><td className="r sth-total">{rupiah(total)}</td></tr></tfoot>
+          <tfoot><tr><td colSpan={5} className="r"><b>TOTAL TAGIHAN (Rp)</b> <span className="noprint"><Popover label="Rincian biaya" rata="kanan" pemicu={<span aria-hidden>ⓘ</span>}>{ongkos && <div className="pop-baris"><span>Ongkos kirim</span><b>{rupiah(ongkos.sub)}</b></div>}{lain.map((b, i) => <div key={i} className="pop-baris"><span>{b.ket}</span><b>{rupiah(b.jumlah)}</b></div>)}{ppn > 0 && <div className="pop-baris"><span>PPN 1,1%</span><b>{rupiah(ppn)}</b></div>}<div className="pop-baris"><span>Total</span><b>{rupiah(total)}</b></div></Popover></span></td><td className="r sth-total">{rupiah(total)}</td></tr></tfoot>
         </table>
         {!ongkos && <p className="sth-catatan">Tagihan belum ditetapkan Kasir. Total memakai data yang ada di resi.</p>}
 
+        {!lunas && <div className="noprint"><Callout nada="bad" judul="Belum lunas">Tagihan {rupiah(total)} belum tercatat dibayar. Catat pembayaran lewat tombol LUNAS di bar atas sebelum barang diserahkan.</Callout></div>}
         <section className="sth-bayar" aria-label="Status pembayaran">
           <div className="sth-lencana">
             <span className={`sth-badge ${lunas ? "ok" : "bad"}`}>[ ✓ ] {lunas ? "SUDAH DIBAYAR" : "BELUM DIBAYAR"}</span>
-            <span className="sth-badge metode">{namaMetode}</span>
+            <span className={`sth-badge metode ${cara === "TRANSFER" ? "tf" : cara === "COD" ? "cod" : cara === "TUNAI" ? "tunai" : ""}`}>{namaMetode}</span>
             {lunasTgl && lunas && <small>Dibayar {tgl(lunasTgl)}</small>}
           </div>
           <StempelBayar lunas={lunas} tanggal={lunas && lunasTgl ? tgl(lunasTgl) : null} metode={RINGKAS_METODE[cara]} />
@@ -133,6 +136,7 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
           <div><span>Kasir / Admin Gudang</span><i /><small>{d.kasir ?? me.name ?? ""}</small></div>
           <div><span>Diterima Oleh<br />(Penerima)</span><i /><small>{topengNama(d.penerima.nama)}</small></div>
         </section>
+        <div className="sth-klausul"><Callout nada="info" judul="Kondisi barang">Penerima memeriksa jumlah dan kondisi barang saat diserahkan. Keberatan dicatat sebelum tanda tangan.</Callout></div>
         <p className="sth-foot">Barang telah diterima dalam kondisi baik dan lengkap.</p>
       </article>
     </main>
