@@ -3641,3 +3641,10 @@ body:has(.appshell) .chips.kapsul .chip .pill { flex: none; padding: 0 7px; min-
 .lkoli small { width: 100%; text-align: right; font-size: 2.4mm; font-weight: 800; letter-spacing: .3mm; color: #333; }
 .lkoli b { font-size: 13mm; font-weight: 900; color: #000; }
 .lkoli i { font-style: normal; font-size: 6mm; font-weight: 800; color: #000; }
+
+/* Balon timbang: form langsung terlihat, tombol simpan tidak menutupi kolom */
+.sheet-isi .tbaksi { position: static; }
+.sheet-isi .tbhead { padding: 10px 12px; }
+.sheet-isi .tbtop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tbring { min-width: 0; } .tbring b { display: block; font-size: 17px; line-height: 1.2; overflow-wrap: anywhere; } .tbring small { color: var(--muted); font-size: 13px; }
+.sheet-isi .tbkoli b { font-size: 48px; }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Pemindai from "@/components/PemindaiLoader";
 import TimbangForm from "@/components/TimbangForm";
+import TimbangBalon from "@/components/TimbangBalon";
 import TimbangKelompok from "@/components/TimbangKelompok";
 import Icon from "@/components/Icon";
 import { requireRole } from "@/lib/auth";
@@ -30,14 +31,17 @@ export default async function Timbang({ searchParams }: { searchParams: Promise<
         <div><h1>Timbang barang</h1><p className="muted">Pindai satu barang, isi berat dan ukurannya (akun kubikasi: ukuran saja), simpan. Layar langsung pindah ke barang berikutnya di resi yang sama, tanpa pindai ulang.</p></div>
       </header>
       <p style={{ margin: 0 }}><Link href="/app/timbang/uji-kamera" className="muted">Uji ukur dengan kamera (percobaan)</Link></p>
-      {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
-      {(sp.e || r?.error) && <div className="err" role="alert">{sp.e ?? r?.error}</div>}
+      {!d && sp.ok && <div className="ok" role="status">{sp.ok}</div>}
+      {!d && (sp.e || r?.error) && <div className="err" role="alert">{sp.e ?? r?.error}</div>}
 
       {d && (
-        <>
+        <TimbangBalon judul={`Timbang resi ${d.resiNo}`}>
+          {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
+          {(sp.e || r?.error) && <div className="err" role="alert">{sp.e ?? r?.error}</div>}
+
           <section className="card tbhead">
             <div className="tbtop">
-              <div><span className="muted">Resi</span><h2 className="resicode">{d.resiNo}</h2></div>
+              <div className="tbring"><b>{d.contents ?? "Barang"}</b><small>{d.destCity} · untuk {d.receiver}</small></div>
               <div className="tbkoli" aria-label={`Barang ${d.index} dari ${d.total}`}><small>BARANG KE</small><b>{d.index}</b><i>dari {d.total}</i>{d.fragile && <span className="pill warn">Rapuh</span>}</div>
             </div>
             <div className="stepbar" role="progressbar" aria-valuemin={0} aria-valuemax={d.total} aria-valuenow={sudah} aria-label={`${sudah} dari ${d.total} barang sudah ditimbang`}>
@@ -46,8 +50,8 @@ export default async function Timbang({ searchParams }: { searchParams: Promise<
             <small className="muted">{sudah} dari {d.total} barang sudah ditimbang</small>
           </section>
 
-          <section className="card">
-            <h2 className="cardh">Data dari Kasir</h2>
+          <details className="card">
+            <summary><b>Data lengkap dari Kasir</b></summary>
             <dl className="infogrid">
               <div><dt>Isi barang</dt><dd>{d.contents ?? "-"}</dd></div>
               <div><dt>Tujuan</dt><dd>{d.destCity}<small>untuk {d.receiver}</small></dd></div>
@@ -55,7 +59,7 @@ export default async function Timbang({ searchParams }: { searchParams: Promise<
               {d.declaredValue != null && <div><dt>Nilai barang</dt><dd>{rupiah(d.declaredValue)}</dd></div>}
               {d.note && <div><dt>Catatan</dt><dd>{d.note}</dd></div>}
             </dl>
-          </section>
+          </details>
 
           <section className="card">
             <h2 className="cardh">Data timbang</h2>
@@ -65,7 +69,7 @@ export default async function Timbang({ searchParams }: { searchParams: Promise<
               <>
                 {d.weightKg != null && <p className="hint" style={{ marginTop: 0 }}>Sudah tercatat {d.basis === "M3" ? `${(((d.lCm ?? 0) * (d.wCm ?? 0) * (d.hCm ?? 0)) / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 4 })} m³` : `${Number(d.weightKg).toLocaleString("id-ID")} kg`}. Simpan lagi untuk memperbaiki.</p>}
                 <TimbangForm key={d.barcode} kode={d.barcode} mode={d.mode} basis={d.basis ?? null} sisa={Math.max(0, d.total - d.weighed)} awal={{ berat: d.weightKg, l: d.lCm, w: d.wCm, h: d.hCm }} />
-                {d.total - d.weighed > 1 && <details className="card" style={{ marginTop: 10 }}><summary><b>Banyak kelompok sekaligus</b> <span className="muted">(barang A sekian koli, barang B sekian koli)</span></summary><div style={{ marginTop: 8 }}><TimbangKelompok key={`k-${d.barcode}`} kode={d.barcode} mode={d.mode} basis={d.basis ?? null} sisa={Math.max(0, d.total - d.weighed)} /></div></details>}
+                {d.total - d.weighed > 1 && <details className="card" open={d.total - d.weighed > 20} style={{ marginTop: 10 }}><summary><b>Banyak kelompok sekaligus</b> <span className="muted">(barang A sekian koli, barang B sekian koli)</span></summary><div style={{ marginTop: 8 }}><TimbangKelompok key={`k-${d.barcode}`} kode={d.barcode} mode={d.mode} basis={d.basis ?? null} sisa={Math.max(0, d.total - d.weighed)} /></div></details>}
               </>
             )}
           </section>
@@ -85,7 +89,7 @@ export default async function Timbang({ searchParams }: { searchParams: Promise<
             </ul>
             <Link href={`/app/resi/${d.resiId}`} className="btn ghost"><Icon name="arrow" size={18} /> Buka resi lengkap</Link>
           </section>
-        </>
+        </TimbangBalon>
       )}
 
       <section className="card">
