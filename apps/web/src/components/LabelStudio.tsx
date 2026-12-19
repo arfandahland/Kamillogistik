@@ -39,7 +39,7 @@ function KotakPotong({ d, cw, ch, bw, bh, garis, putar }: { d: LabelData | null;
   return (
     <div className={`lcell${garis ? " garis" : ""}`}>
       {d && (
-        <div className={`lcellin${bw === 76 && bh === 100 ? " s76" : ""}`} style={{ ["--lw" as string]: `${bw}mm`, ["--lh" as string]: `${bh}mm`, width: `${bw}mm`, height: `${bh}mm`, transform: `translate(-50%, -50%) ${putar ? "rotate(90deg) " : ""}scale(${s})` }}>
+        <div className={`lcellin${bw === 76 && bh === 100 ? " s76" : ""}`} style={{ ["--lw" as string]: `${bw}mm`, ["--lh" as string]: `${bh}mm`, width: `${bw}mm`, height: `${bh}mm`, zoom: s, transform: putar ? "rotate(90deg)" : undefined }}>
           <Label d={d} />
         </div>
       )}

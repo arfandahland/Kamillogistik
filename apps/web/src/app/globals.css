@@ -3559,9 +3559,10 @@ body:has(.appshell) main > .ok[role="status"], body:has(.appshell) main > .stack
 
 /* Lembar potong: beberapa label per kertas (printer biasa), tinggal digunting. Label diskalakan pas di tiap kotak. */
 .lsheet { display: grid; box-sizing: border-box; background: #fff; break-inside: avoid; page-break-inside: avoid; }
-.lcell { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+/* Label di tengah kotak potong dengan zoom + flex (bukan transform: transform membuat label halaman pertama meleset saat dicetak) */
+.lcell { position: relative; min-width: 0; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .lcell.garis { outline: 1px dashed #777; outline-offset: -0.5px; }
-.lcellin { position: absolute; left: 50%; top: 50%; transform-origin: center center; }
+.lcellin { position: static; flex: none; transform-origin: center center; }
 .lcellin .lbl { width: var(--lw); height: var(--lh); }
 .preview .lsheet { box-shadow: 0 6px 20px rgba(7, 47, 41, .25); margin-bottom: 12px; }
 .sheet.lembar-sheet { display: block; }
