@@ -3718,3 +3718,15 @@ body:has(.appshell) .chips.kapsul .chip .pill { flex: none; padding: 0 7px; min-
 .btn:focus-visible, .sth-pil:focus-visible, .sth-opsi:has(input:focus-visible) { outline: 2px solid #0d9488; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .skel span { animation: none; } }
 @media print { .tt-b, .pop-box, .pop, .callout.noprint, .skel { display: none !important; } }
+/* perbaikan hasil tangkapan layar: radio, tfoot, stempel */
+.sth-opsi { white-space: nowrap; flex-direction: row; line-height: 1; }
+.sth-opsi input[type=radio] { width: 16px; height: 16px; min-height: 0; min-width: 0; padding: 0; margin: 0; flex: none; }
+.sth-tabel td, .sth-tabel th { vertical-align: middle; }
+.sth-tabel tfoot td { white-space: nowrap; } .sth-tabel tfoot .pop-btn { min-height: 28px; min-width: 28px; }
+.sth-stempel { overflow: visible; }
+/* perbaikan 2: kontras bar atas, dan menu bawah aplikasi tidak menutupi tombol serah terima di HP */
+.sth-bar { color: #e6fffa; }
+.sth-pil { color: #e6fffa; } .sth-pil.bad:not(.on) { color: #cbd5e1; } .sth-pil.ok:not(.on) { color: #cbd5e1; }
+.sth-pil.ok.on { color: #fff; } .sth-opsi { color: #e6fffa; } .sth-opsi input:disabled + * , .sth-opsi:has(input:disabled) { color: #94a3b8; }
+@media (max-width: 767px) { body:has(.sth-halaman) .tabbar { display: none; } }
+.sth-pil.ok:not(.on), .sth-pil.bad:not(.on) { background: transparent; }
