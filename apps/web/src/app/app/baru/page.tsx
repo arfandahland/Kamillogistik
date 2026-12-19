@@ -195,7 +195,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
                 <label className="f" htmlFor="catatan">Catatan kondisi barang (boleh kosong)</label>
                 <input id="catatan" name="catatan" placeholder="Contoh: dus sedikit penyok" />
               </div>
-              <p className="hint">Berat dan ukuran bukan tugas Kasir: untuk barang umum, petugas gudang mencatatnya dengan memindai barcode tiap barang. Harga diisi Kasir saat membuat invoice. Data ini ikut terbaca semua petugas yang memproses resi.</p>
+              <p className="hint"><b>Berat dan harga boleh dikosongkan.</b> Harga sebenarnya ditentukan setelah ukuran dan berat diketahui di gudang; belum tahu ukurannya, tidak perlu diisi sekarang. Berat dan ukuran bukan tugas Kasir: untuk barang umum, petugas gudang mencatatnya dengan memindai barcode tiap barang. Harga diisi Kasir saat membuat invoice. Data ini ikut terbaca semua petugas yang memproses resi.</p>
             </section>
             <section className="rbsek rbblok" id="b5">
               <h2 className="tbjudul">Jadwal dan pembayaran</h2>

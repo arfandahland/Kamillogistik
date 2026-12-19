@@ -7,6 +7,7 @@ import Icon from "@/components/Icon";
 import BiayaManifest from "@/components/BiayaManifest";
 import SubmitButton from "@/components/SubmitButton";
 import ManifestPindai from "@/components/ManifestPindai";
+import ResiTambahBaris from "@/components/ResiTambahBaris";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import JagaAntreanBongkar from "@/components/JagaAntreanBongkar";
@@ -125,12 +126,11 @@ export default async function ManifestDetail({ params, searchParams }: { params:
           <>
             <div className="card"><h2 className="cardh">Tambah resi ke manifest</h2>
               <p className="muted" style={{ marginTop: 0 }}>Hanya resi yang sudah ditimbang, tujuan {m.dest.city}, jalur {MODA_LABEL[m.mode].toLowerCase()}.</p>
-              <ManifestPindai id={m.id} mode="tambah" />
-              {cands.length > 0 && (<><h3 style={{ marginTop: 18 }}>Siap dimuat ({cands.length})</h3>
-                <Potong kelas="cand" batas={5} satuan="resi" label="Lihat semua resi siap" items={cands.map((c) => (
-                  <form key={c.id} action={tambahResiForm}><input type="hidden" name="id" value={m.id} /><input type="hidden" name="kode" value={c.resiNo} />
-                    <span><code style={{ fontSize: 12.5, wordBreak: "break-all" }}>{c.resiNo}</code><br /><small>{c.receiver} · {c.items} barang · {Number(c.kg).toLocaleString("id-ID")} kg</small></span>
-                    <button className="btn ghost sm">Tambah</button></form>))} /></>)}
+              {cands.length > 0 ? (<><h3 style={{ marginTop: 6 }}>Resi siap dimuat ({cands.length})</h3>
+                <p className="hint" style={{ marginTop: 0 }}>Ketuk resi untuk melihat ringkasannya, lalu tekan Tambah. Tidak perlu memindai.</p>
+                <Potong kelas="cand" batas={8} satuan="resi" label="Lihat semua resi siap" items={cands.map((c) => <ResiTambahBaris key={c.id} c={c} manifestId={m.id} aksi={tambahResiForm} />)} /></>)
+                : <p className="hint" style={{ marginTop: 0 }}>Belum ada resi yang siap untuk jalur dan tujuan ini. Resi muncul di sini setelah diterima gudang, ditimbang, ditagih, dan lolos pemeriksaan. Cek antrean di beranda.</p>}
+              <details className="rbopsi" style={{ marginTop: 14 }}><summary>Punya label di tangan? Pindai atau ketik kode</summary><ManifestPindai id={m.id} mode="tambah" /></details>
             </div>
   {kasirAsal && m.mode === "LAUT" && ["OPEN", "SEALED"].includes(m.status) && (
             <form action={ikatJadwal} className="card rbsek">

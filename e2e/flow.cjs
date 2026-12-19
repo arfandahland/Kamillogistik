@@ -349,7 +349,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     r = await act(p, p.locator(".cand form").first().getByRole("button", { name: "Tambah" }));
     ok("resi ditambahkan dari daftar siap muat", r.ok && /Resi ditambahkan/.test(r.ok), JSON.stringify(r));
     ok("ringkasan manifest: 1 resi, 2 barang, 22 kg", /1 resi · 2 barang · 22 kg/.test(await text(p)));
-    await p.fill("input[aria-label=Kode]", "KML-JKT-MKS-LJ-261118-1400-0998-RF"); await p.getByRole("button", { name: "Tambah" }).first().click();
+    await p.locator("details.rbopsi summary").filter({ hasText: "Punya label" }).click(); await p.fill("input[aria-label=Kode]", "KML-JKT-MKS-LJ-261118-1400-0998-RF"); await p.locator(".mscan").getByRole("button", { name: "Tambah" }).click();
     await p.waitForSelector(".mlog li.bad", { timeout: 15000 }).catch(() => {});
     ok("kode yang tidak ada ditolak dengan pesan awam", /tidak dikenali|sudah ada|belum siap/i.test(await p.locator(".mlog li").first().innerText().catch(() => "")));
     await p.fill("#segel", "SEG-001");
@@ -1560,7 +1560,8 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       return (await sa.page.locator(".ok, .err").first().innerText().catch(() => ""));
     };
     ok("AO1 Super Admin membuat akun MV cabang Jakarta", /dibuat/.test(await buatMv("MV Jakarta Uji", "mv.jkt@uji.id", "MV", "Jakarta")));
-    ok("AO2 Super Admin membuat akun MV Master tanpa cabang", /dibuat/.test(await buatMv("MV Master Uji", "mv.master@uji.id", "MV_MASTER", "")));
+    await sa.page.goto(`${BASE}/app/petugas`, { waitUntil: "networkidle" }); await sa.page.locator("details.admnew summary").click();
+    ok("AO2 pilihan peran MV Master sudah tidak ada (verifikasi vendor lewat MV cabang)", (await sa.page.locator("select[name=peran] option[value=MV_MASTER]").count()) === 0);
     await sa.page.goto(`${BASE}/app/mv`, { waitUntil: "networkidle" });
     ok("AO3 Divisi MV muncul sebagai tab di topik Operasi untuk Super Admin", (await sa.page.locator(".tab-topik a[href='/app/mv']").count()) === 1);
     {
@@ -1757,14 +1758,14 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("AO7 vendor yang baru dicatat langsung muncul sebagai saran nama di alokasi", (await mv.page.locator("datalist#vd-LAUT option[value='Vendor Laut Uji']").count()) === 1);
     await mv.ctx.close();
 
-    const mm = await login(browser, "mv.master@uji.id", "Sandi2026a", { width: 390, height: 844 });
-    await mm.page.goto(`${BASE}/app/mv/vendor?s=BELUM_VERIFIKASI`, { waitUntil: "networkidle" });
-    const kartuV = mm.page.locator("details", { hasText: "Vendor Laut Uji" }).first();
-    await mm.page.goto(`${BASE}/app/mv/vendor`, { waitUntil: "networkidle" });
-    ok("AO8 MV Master hanya memantau: tidak ada tombol Verifikasi, Simpan vendor, atau bayar vendor", (await mm.page.getByRole("button", { name: /Verifikasi|Simpan vendor|Tandai dibayar|Nonaktifkan/i }).count()) === 0);
-    await mm.page.goto(`${BASE}/app/mv/penjualan`, { waitUntil: "networkidle" });
-    ok("AO9 MV Master melihat penjualan terpisah per cabang", /Cabang saya|Jakarta/.test(await text(mm.page)) && /Makassar/.test(await text(mm.page)) && /Surabaya/.test(await text(mm.page)));
-    await mm.ctx.close();
+
+
+
+
+
+
+
+
 
     const mv2 = await login(browser, "mv.jkt@uji.id", "Sandi2026a", { width: 390, height: 844 });
     await mv2.page.goto(`${BASE}/app/mv/alokasi?m=LAUT`, { waitUntil: "networkidle" });
@@ -1879,7 +1880,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
   console.log("\n[AK5] Setiap tautan menu tiap peran dapat dibuka (tidak ditolak, tidak dialihkan)");
   {
     const akunMenu = [["owner@uji.id", "Pemilik", "Pemilik2026x"], ["manajer@uji.id", "Kepala gudang"], ["kasir@uji.id", "Kasir"], ["gudang@uji.id", "Kepala gudang 2"], ["kurir@uji.id", "Kurir"], ["sopir@uji.id", "Sopir"],
-      ["finance@uji.id", "Finance"], ["hrd.uji@uji.id", "HRD", "Sandi2026a"], ["cs@uji.id", "CS"], ["mv.jkt@uji.id", "MV", "Sandi2026a"], ["mv.master@uji.id", "MV Master", "Sandi2026a"], ["konten.uji@uji.id", "Konten", "Sandi2026a"]];
+      ["finance@uji.id", "Finance"], ["hrd.uji@uji.id", "HRD", "Sandi2026a"], ["cs@uji.id", "CS"], ["mv.jkt@uji.id", "MV", "Sandi2026a"], ["konten.uji@uji.id", "Konten", "Sandi2026a"]];
     for (const [em, nama, pw] of akunMenu) {
       const s = await login(browser, em, pw || PASS);
       if (!s.loggedIn) { ok(`AK5 ${nama}: bisa masuk`, false, em); await s.ctx.close(); continue; }
@@ -1982,15 +1983,15 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await ow.ctx.close();
   } catch (e) { ok("AQ pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
-  console.log("\n[AR] MV cabang otonom, MV Master hanya baca, tab Finance, setoran COD, PWA, target sentuh HP");
   try {
-    const mm = await login(browser, "mv.master@uji.id", "Sandi2026a", { width: 390, height: 844 });
-    await mm.page.goto(`${BASE}/app/mv`, { waitUntil: "networkidle" });
-    const tm = await mm.page.locator("body").innerText();
-    ok("AR1 MV Master melihat beranda pemantau, bukan kerja harian", /MV Master \(pemantau\)/.test(tm) && /Bandingkan antar kota/.test(tm) && !/Verifikasi vendor/.test(tm), tm.slice(0, 160));
-    await mm.page.goto(`${BASE}/app/mv/alokasi`, { waitUntil: "networkidle" });
-    ok("AR2 MV Master tidak punya tombol Simpan alokasi atau isi HPP", (await mm.page.getByRole("button", { name: /Simpan HPP|Simpan alokasi|Isi HPP|Pilih vendor/i }).count()) === 0);
-    await mm.ctx.close();
+
+
+
+
+
+
+
+
     const mv = await login(browser, "mv.jkt@uji.id", "Sandi2026a", { width: 390, height: 844 });
     await mv.page.goto(`${BASE}/app/mv`, { waitUntil: "networkidle" });
     const tv = await mv.page.locator("body").innerText();
