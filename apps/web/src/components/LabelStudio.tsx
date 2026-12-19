@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Icon from "./Icon";
 import { waLink } from "@/lib/brand";
 import BtPrint from "./BtPrint";
+import { cetakBersih } from "@/lib/cetakBersih";
 
 export type LabelData = {
   resi: string; kode: string; jenis: "induk" | "barang"; item: number | null; total: number; berat: number | null;
@@ -249,6 +250,8 @@ export default function LabelStudio({ labels, resiId, jenisAwal, induks }: { lab
     try { await navigator.clipboard.writeText(induk.resi); setInfo("Kode resi disalin."); } catch { setInfo("Salin manual: " + induk.resi); }
   }
   const togglePilih = (i: number) => setPilih((s) => { const n = new Set(s); if (n.has(i)) n.delete(i); else n.add(i); return n; });
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const cetak = () => cetakBersih(sheetRef.current, u.page, ukuran === "a4" ? "6mm" : "0");
   const wa = waLink(`Halo, ini kode resi pengiriman Anda: ${induk.resi}\nLacak di ${induk.lacak}/${induk.resi}`);
 
   return (
@@ -335,8 +338,8 @@ export default function LabelStudio({ labels, resiId, jenisAwal, induks }: { lab
         {cara === "komputer" ? (
           <>
             <div className="studiobtns">
-              <button type="button" className="btn shine" onClick={() => window.print()} disabled={daftar.length === 0}><Icon name="print" size={22} /> Cetak {daftar.length} label{lembarMode ? ` (${lembarList.length} lembar)` : ""}</button>
-              <button type="button" className="btn ghost" onClick={() => { setInfo("Di jendela cetak, pilih tujuan “Simpan sebagai PDF”."); setTimeout(() => window.print(), 300); }} disabled={daftar.length === 0}><Icon name="file" size={20} /> Simpan sebagai PDF</button>
+              <button type="button" className="btn shine" onClick={cetak} disabled={daftar.length === 0}><Icon name="print" size={22} /> Cetak {daftar.length} label{lembarMode ? ` (${lembarList.length} lembar)` : ""}</button>
+              <button type="button" className="btn ghost" onClick={() => { setInfo("Di jendela cetak, pilih tujuan “Simpan sebagai PDF”."); setTimeout(cetak, 300); }} disabled={daftar.length === 0}><Icon name="file" size={20} /> Simpan sebagai PDF</button>
             </div>
             <p className="hint">Jendela cetak browser akan terbuka: pilih printer kantor, ukuran kertas sama dengan pilihan di atas, Margin “None/Tidak ada”, Skala 100%. Untuk banyak label dalam satu lembar, pilih “Lembar potong” di Ukuran kertas. Supaya langsung tercetak tanpa jendela, buka Chrome komputer kasir dengan opsi --kiosk-printing.</p>
           </>
@@ -361,7 +364,7 @@ export default function LabelStudio({ labels, resiId, jenisAwal, induks }: { lab
         {lembarMode && lembarList.length > PRATINJAU && <p className="muted" style={{ margin: "8px 0 0" }}>Pratinjau {PRATINJAU} lembar pertama dari {lembarList.length}. Semua lembar tetap dicetak.</p>}
       </div>
 
-      <div className={`sheet printonly${u.w === 76 && u.h === 100 ? " s76" : ""}`} style={{ ["--lw" as string]: `${u.w}mm`, ["--lh" as string]: `${u.h}mm`, ["--cols" as string]: u.cols }} aria-hidden="true">
+      <div ref={sheetRef} className={`sheet printonly${u.w === 76 && u.h === 100 ? " s76" : ""}`} style={{ ["--lw" as string]: `${u.w}mm`, ["--lh" as string]: `${u.h}mm`, ["--cols" as string]: u.cols }} aria-hidden="true">
         {lembarMode ? lembarList.map((g, i) => <LembarPotong key={`p-${i}`} isi={g} l={lm} bw={bw} bh={bh} />) : dua ? pasang(daftar).map(([x, y], i) => <LembarDua key={`p-${x.kode}-${i}`} a={x} b={y} />) : daftar.map((d, i) => <Label key={`p-${d.kode}-${i}`} d={d} />)}
       </div>
     </div>
