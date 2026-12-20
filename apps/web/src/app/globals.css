@@ -3783,3 +3783,11 @@ body:has(.appshell) .chips.kapsul .chip .pill { flex: none; padding: 0 7px; min-
   .sth-tabel th:nth-child(5), .sth-tabel td:nth-child(5) { width: 62px; }
   .sth-tabel th:nth-child(6), .sth-tabel td:nth-child(6) { width: 82px; }
 }
+
+/* Lonceng Tugas Saya di header */
+.hdrbell { position: relative; }
+.bellbadge { position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; display: grid; place-items: center; font: 700 11px/1 var(--mono, ui-monospace, monospace); background: var(--st-wait, #facc15); color: #1a1a1a; border: 2px solid rgba(6, 44, 38, .9); }
+.bellbadge.hot { background: var(--st-bad, #fb7185); color: #fff; }
+.sisi-tugas { display: none; }
+@media (min-width: 768px) { .sisi-tugas { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin: 0 0 8px; border-radius: 12px; font-weight: 700; color: var(--teal, #0d9488); background: var(--teal-soft, rgba(13, 148, 136, .1)); text-decoration: none; }
+  .sisi-tugas .bellbadge { position: static; margin-left: auto; } }

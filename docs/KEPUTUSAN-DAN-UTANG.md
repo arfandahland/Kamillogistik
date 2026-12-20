@@ -66,6 +66,8 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 
 - Cari: saat kolom kosong kini menampilkan 10 resi terbaru (20 Des 2026). Pencarian sendiri sudah di database (`staff_search`, batas 100).
 
+- Tugas Saya (20 Des 2026): lonceng di header HP, menu samping di komputer, dan halaman `/app/tugas-saya`. Angkanya dihitung langsung dari antrean yang sudah ada (serah terima, timbang, jemput, kas, kendala, perlu dihubungi, barang mengendap, selisih manifest, resi siap ditagih, PKS siap, invoice lewat tempo), tanpa tabel baru. Belum ada: notifikasi WhatsApp otomatis dan tugas Admin Keuangan Cabang, Depo, Sales.
+
 ## Gagasan yang disetujui untuk dipertimbangkan (belum dikerjakan)
 - Penghitung pemakaian halaman per peran selama 2 sampai 4 minggu.
 - Unggah bukti bayar oleh pelanggan dari halaman invoice (keputusan 'bukti bayar pelanggan' masih terbuka, begitu juga distribusi APK).
