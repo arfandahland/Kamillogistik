@@ -17,7 +17,7 @@ type PksSiap = { id: string; resiNo: string; mitra: string; pic: string | null; 
 const SUMBER: Record<string, string> = { SJ_KASIR: "SJ diterima Kasir", SJ_MV: "SJ diterima MV", SJ_FINANCE: "SJ diserahkan ke Finance", TANPA_SJ: "Tanpa surat jalan, dihitung sejak barang diterima" };
 export const metadata: Metadata = { title: "Resi belum ditagih" };
 type Row = { shipmentId: string; resiNo: string; origin: string; dest: string; sender: string; receiver: string; status: string; mode: string; company: string | null; rule: string; tempoDays: number | null;
-  caraBayar: string | null; createdAt: string; kg: number; ditimbang: boolean; siap: boolean };
+  caraBayar: string | null; createdAt: string; kg: number; ditimbang: boolean; siap: boolean; codMenunggu?: boolean };
 
 /** Finance membuat invoice dari resi yang sudah diterbitkan Kasir. Resi yang belum ditimbang ditandai, invoice dibuat setelah data timbang masuk. */
 export default async function BelumDitagih({ searchParams }: { searchParams: Promise<{ hal?: string; q?: string; s?: string }> }) {
@@ -69,7 +69,7 @@ export default async function BelumDitagih({ searchParams }: { searchParams: Pro
         <BatasData n={semua.length} batas={200} satuan="resi" />
         <Daftar tanpaCari p={sp.hal} path="/app/keuangan/belum-ditagih" params={{ q, s }} kelas="mvlist" satuan="resi" items={list.map((x) => (
           <div key={x.shipmentId} className="card mvsj">
-            <div className="mvsj-a"><b className="mvno">{x.resiNo}</b><span className={`pill ${x.siap ? "done" : "warn"}`}>{x.siap ? "Siap ditagih" : "Belum ditimbang"}</span></div>
+            <div className="mvsj-a"><b className="mvno">{x.resiNo}</b><span className={`pill ${x.siap ? "done" : "warn"}`}>{x.siap ? "Siap ditagih" : "Belum ditimbang"}</span>{x.codMenunggu && <span className="pill bad">COD: uang sudah diterima kurir, terbitkan invoice dulu</span>}</div>
             <small className="muted">{x.origin} → {x.dest} · {x.sender} → {x.receiver}</small>
             <small>{x.company ? <b>{x.company}</b> : "Retail"} · {SKEMA_NAMA[x.rule] ?? x.rule}{x.rule === "TEMPO" && x.tempoDays ? ` (${x.tempoDays} hari)` : ""}{x.caraBayar === "COD" ? " · COD" : ""} · {Number(x.kg).toLocaleString("id-ID")} kg · dibuat {tanggal(x.createdAt)}</small>
             {bisaBuat && x.siap && <Link href={`/app/resi/${x.shipmentId}#invoice-form`} className="btn green sm"><Icon name="file" size={18} /> Buat invoice</Link>}

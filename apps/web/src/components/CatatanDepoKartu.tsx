@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { aksiCatatanDepo } from "@/app/app/depo/actions";
 import { hpTampil } from "@/lib/brand";
 
-export type Catatan = { resiSemua?: { id: string; resiNo: string }[]; sumber?: string; alamatPengirim?: string | null; alamatPenerima?: string | null; id: string; code: string; pengirim: string; hpPengirim: string | null; penerima: string | null; hpPenerima: string | null; tujuan: string | null; barang: string; qty: number; beratKg: number | null; kontainer: string | null; kodePt?: string | null; berbahaya?: boolean; volumeM3?: number | null; beratKontainer?: number | null; catatan: string | null; status: "BARU" | "DIAMBIL" | "RESI_DIBUAT" | "BATAL"; shipmentId: string | null; resiNo: string | null; createdAt: string; dicatatOleh: string | null; catatanKasir: string | null };
+export type Catatan = { koliResi?: number; resiSemua?: { id: string; resiNo: string }[]; sumber?: string; alamatPengirim?: string | null; alamatPenerima?: string | null; id: string; code: string; pengirim: string; hpPengirim: string | null; penerima: string | null; hpPenerima: string | null; tujuan: string | null; barang: string; qty: number; beratKg: number | null; kontainer: string | null; kodePt?: string | null; berbahaya?: boolean; volumeM3?: number | null; beratKontainer?: number | null; catatan: string | null; status: "BARU" | "DIAMBIL" | "RESI_DIBUAT" | "BATAL"; shipmentId: string | null; resiNo: string | null; createdAt: string; dicatatOleh: string | null; catatanKasir: string | null };
 const ST: Record<string, string> = { BARU: "Menunggu Kasir", DIAMBIL: "Diambil Kasir", RESI_DIBUAT: "Resi dibuat", BATAL: "Dibatalkan" };
 const PILL: Record<string, string> = { BARU: "wait", DIAMBIL: "go", RESI_DIBUAT: "ok", BATAL: "bad" };
 
@@ -25,6 +25,7 @@ export default function CatatanDepoKartu({ c, peran }: { c: Catatan; peran: stri
       {c.catatan && <div className="muted">{c.catatan}</div>}
       <div className="muted">Dicatat {c.dicatatOleh ?? (c.sumber === "SALES" ? "Sales" : "Admin depo")} · {new Date(c.createdAt).toLocaleString("id-ID", { timeZone: "Asia/Makassar", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</div>
       {(c.resiSemua?.length ? c.resiSemua : c.resiNo && c.shipmentId ? [{ id: c.shipmentId, resiNo: c.resiNo }] : []).length > 0 && <div><b>{(c.resiSemua?.length ?? 1) > 1 ? `${c.resiSemua!.length} resi:` : "Resi:"}</b> {(c.resiSemua?.length ? c.resiSemua : [{ id: c.shipmentId!, resiNo: c.resiNo! }]).map((x, i) => <span key={x.id}>{i > 0 && ", "}<Link href={`/app/resi/${x.id}`}>{x.resiNo}</Link></span>)}</div>}
+      {(c.status === "RESI_DIBUAT" || c.status === "DIAMBIL") && (c.koliResi ?? 0) > 0 && <div className={(c.koliResi ?? 0) >= c.qty ? "ok" : "hint"} role="status">{c.koliResi} dari {c.qty} koli sudah dibuatkan resi{(c.koliResi ?? 0) >= c.qty ? ". Semua koli sudah tercakup; jangan buat resi lagi kecuali ada penerima atau tujuan lain." : `. Sisa ${c.qty - (c.koliResi ?? 0)} koli.`}</div>}
       {kasir && c.status === "RESI_DIBUAT" && <Link className="btn ghost" href={`/app/baru?depo=${c.id}`}>Tambah resi lagi untuk pesanan ini</Link>}
       {c.catatanKasir && <div className="muted">Catatan Kasir: {c.catatanKasir}</div>}
       {!selesai && (

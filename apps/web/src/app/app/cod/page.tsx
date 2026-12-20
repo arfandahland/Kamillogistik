@@ -9,7 +9,7 @@ import SubmitButton from "@/components/SubmitButton";
 import { konfirmasiCod, tolakCod } from "./actions";
 
 export const metadata: Metadata = { title: "Setoran COD" };
-type Row = { id: string; shipmentId: string; resiNo: string; invoiceNo: string; amount: number; status: string; collectedAt: string; note: string | null; by: string; receivedAmount: number | null; decisionNote: string | null };
+type Row = { id: string; shipmentId: string; resiNo: string; invoiceNo: string | null; amount: number; status: string; collectedAt: string; note: string | null; by: string; receivedAmount: number | null; decisionNote: string | null };
 const ST: Record<string, string> = { MENUNGGU: "Menunggu konfirmasi", DITERIMA: "Diterima", DITOLAK: "Ditolak" };
 
 export default async function Cod({ searchParams }: { searchParams: Promise<{ s?: string; e?: string; ok?: string; hal?: string }> }) {
@@ -23,7 +23,7 @@ export default async function Cod({ searchParams }: { searchParams: Promise<{ s?
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <BackLink />
       <div className="pghead"><div><h1>Setoran COD</h1>
-        <p className="muted">Kurir hanya mencatat uang COD yang diterima. Tagihan baru lunas setelah Finance mencocokkan uangnya.</p></div></div>
+        <p className="muted">Kurir hanya mencatat uang COD yang diterima, boleh sebelum invoice terbit. Yang mengonfirmasi uangnya adalah Finance Pusat (Kasir dan gudang hanya melihat). Tagihan baru lunas setelah Finance mencocokkan uangnya; bila invoice belum terbit, terbitkan dulu lewat Resi belum ditagih.</p></div></div>
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {(sp.e || r.error) && <div className="err" role="alert">{sp.e ?? r.error}</div>}
       <div className="chips">{Object.entries(ST).map(([k, v]) => <Link key={k} className={`chip${status === k ? " on" : ""}`} href={`/app/cod?s=${k}`}>{v}</Link>)}</div>
@@ -31,7 +31,7 @@ export default async function Cod({ searchParams }: { searchParams: Promise<{ s?
       <Daftar p={sp.hal} path="/app/cod" params={{ s: status }} satuan="setoran" kelas="stack" items={rows.map((c) => (
         <div key={c.id} className="card stack">
           <div className="row" style={{ justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
-            <div><Link href={`/app/resi/${c.shipmentId}`}><b>{c.resiNo}</b></Link><div className="muted small">{c.invoiceNo} · dicatat {c.by} · {tanggalWaktu(c.collectedAt)}</div></div>
+            <div><Link href={`/app/resi/${c.shipmentId}`}><b>{c.resiNo}</b></Link><div className="muted small">{c.invoiceNo ?? "invoice belum terbit"} · dicatat {c.by} · {tanggalWaktu(c.collectedAt)}</div></div>
             <div style={{ textAlign: "right" }}><b>{rupiah(c.amount)}</b><span className={`pill ${c.status === "DITERIMA" ? "ok" : c.status === "DITOLAK" ? "bad" : "wait"}`}>{ST[c.status]}</span></div>
           </div>
           {c.note && <p className="muted small">Catatan kurir: {c.note}</p>}

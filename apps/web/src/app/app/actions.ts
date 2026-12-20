@@ -93,11 +93,11 @@ export async function buatResi(fd: FormData) {
   { const m = await staffRpc("resi_set_sumber", { p_id: data.id, p_sumber: sumber, p_marketing: sumber === "MARKETING" ? mkt : null }); if (m.error) galatTgl = galatTgl || m.error; }
   // Catatan driver: tandai sudah diproses dan tautkan ke resi baru.
   const drv = String(fd.get("drv") ?? "");
-  if (/^[0-9a-f-]{36}$/i.test(drv)) { await staffRpc("driver_intake_set", { p_id: drv, p_action: "RESI", p_shipment: data.id }); revalidatePath("/app/dari-driver"); }
+  if (/^[0-9a-f-]{36}$/i.test(drv)) { const g = await staffRpc("driver_intake_set", { p_id: drv, p_action: "RESI", p_shipment: data.id }); if (g.error) galatTgl = galatTgl || `Resi dibuat, tetapi belum tertaut ke catatan driver: ${g.error}`; revalidatePath("/app/dari-driver"); }
   // Barang dari depo: hubungkan catatan Admin depo dengan resi yang baru dibuat (jejaknya tercatat di catatan itu).
   const depo = String(fd.get("depo") ?? "");
-  if (/^[0-9a-f-]{36}$/i.test(depo)) { await staffRpc("depo_intake_set", { p_id: depo, p_action: "RESI", p_shipment: data.id, p_note: null }); revalidatePath("/app/dari-depo"); }
-  if (galatTgl) back(data.id, "e", `Resi sudah dibuat, tetapi tanggalnya belum bisa diubah: ${galatTgl}`);
+  if (/^[0-9a-f-]{36}$/i.test(depo)) { const g = await staffRpc("depo_intake_set", { p_id: depo, p_action: "RESI", p_shipment: data.id, p_note: null }); if (g.error) galatTgl = galatTgl || `Resi dibuat, tetapi belum tertaut ke pesanan: ${g.error}. Tautkan manual lewat menu Barang dari depo.`; revalidatePath("/app/dari-depo"); }
+  if (galatTgl) back(data.id, "e", /tertaut/.test(galatTgl) ? galatTgl : `Resi sudah dibuat, tetapi tanggalnya belum bisa diubah: ${galatTgl}`);
   back(data.id, "ok", "Resi sudah dibuat. Berikan nomor resinya ke pengirim.");
 }
 
@@ -165,7 +165,7 @@ export async function simpanTagihanKasir(fd: FormData) {
   const id = String(fd.get("id"));
   let baris: { label: string; amount: number }[] = [];
   try { const j = JSON.parse(String(fd.get("baris") ?? "[]")); if (Array.isArray(j)) baris = j.filter((x) => x && String(x.label ?? "").trim() && Number(x.amount) > 0).map((x) => ({ label: String(x.label).trim().slice(0, 80), amount: Math.round(Number(x.amount)) })).slice(0, 10); } catch { /* abaikan */ }
-  const satuan = String(fd.get("satuan") ?? "KG") === "M3" ? "M3" : "KG";
+  const satuan = ({ M3: "M3", BORONGAN: "BORONGAN" } as Record<string, string>)[String(fd.get("satuan") ?? "KG")] ?? "KG";
   const dasar = ["AKTUAL", "VOLUME"].includes(String(fd.get("dasar"))) ? String(fd.get("dasar")) : "TERBESAR";
   const { data, error } = await staffRpc<{ total: number }>("resi_set_tagihan", { p_id: id, p_satuan: satuan, p_dasar: dasar, p_tarif: Math.round(num(String(fd.get("harga") ?? "").replace(",", ".")) ?? 0), p_lines: baris, p_ppn: String(fd.get("ppn") ?? "") === "1" });
   revalidatePath("/app"); revalidatePath(`/app/resi/${id}`);
@@ -186,6 +186,15 @@ export async function terimaSemuaSerah() {
   const { data, error } = await staffRpc<{ diterima: number }>("accept_handover_all");
   revalidatePath("/app");
   redirect(error ? `/app/serah?e=${encodeURIComponent(error)}` : `/app/serah?ok=${encodeURIComponent(`${data?.diterima ?? ""} barang sudah Anda terima. Sekarang semuanya tanggung jawab Anda.`)}`);
+}
+
+/** Pemberi menarik kembali, atau penerima menolak, serah terima yang masih menunggu. Alasan wajib. */
+export async function batalkanSerah(fd: FormData) {
+  const hid = String(fd.get("hid") ?? ""), alasan = String(fd.get("alasan") ?? "").trim();
+  if (!/^[0-9a-f-]{36}$/i.test(hid)) redirect("/app/serah?e=" + encodeURIComponent("Data tidak valid."));
+  const { data, error } = await staffRpc<{ state: string }>("handover_batal", { p_handover: hid, p_reason: alasan });
+  revalidatePath("/app"); revalidatePath("/app/serah");
+  redirect(error ? `/app/serah?e=${encodeURIComponent(error)}` : `/app/serah?ok=${encodeURIComponent(data?.state === "DITOLAK" ? "Serah terima ditolak. Barang tetap di pemberi." : "Serah terima ditarik kembali. Barang tetap di tangan Anda.")}`);
 }
 
 export async function terima(fd: FormData) {

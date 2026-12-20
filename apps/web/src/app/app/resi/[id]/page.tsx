@@ -40,7 +40,7 @@ type Detail = {
   handovers: { id: string; state: string; fromName: string; toName: string; toMe: boolean; at: string }[];
   legs?: { seq: number; from: string; to: string; mode: string; note: string | null; at: string }[];
   at?: string | null;
-  details?: { contents: string | null; declaredValue: number | null; estWeightKg: number | null; packaging: string | null; fragile: boolean; extra?: { kodePt?: string; berbahaya?: boolean; skema?: string; muatan?: string; kontainer?: string; suratJalanKembali?: boolean; rincian?: { nama: string; qty: number }[]; jadwalJemput?: string; waktuJemput?: string; asuransi?: boolean; packingKayu?: string; ketentuanVer?: number; ketentuanSetuju?: boolean; caraBayar?: string; refPelanggan?: string; biayaLain?: { ket: string; jumlah: number }[]; tagihanKasir?: { dasar?: string; satuan?: string; tarif?: number; ppnAktif?: boolean; lines?: { label: string; amount: number }[]; total?: number } } } | null;
+  details?: { contents: string | null; declaredValue: number | null; estWeightKg: number | null; packaging: string | null; fragile: boolean; extra?: { kodePt?: string; berbahaya?: boolean; skema?: string; muatan?: string; kontainer?: string; suratJalanKembali?: boolean; rincian?: { nama: string; qty: number }[]; jadwalJemput?: string; waktuJemput?: string; asuransi?: boolean; packingKayu?: string; ketentuanVer?: number; ketentuanSetuju?: boolean; caraBayar?: string; refPelanggan?: string; biayaLain?: { ket: string; jumlah: number }[]; tagihanKasir?: { aktualKg?: number; volumeKg?: number; dasar?: string; satuan?: string; tarif?: number; ppnAktif?: boolean; lines?: { label: string; amount: number }[]; total?: number } } } | null;
   closed?: { at: string; byName: string | null; note: string | null; proofUrl: string | null; senderPhone: string | null } | null;
   invoice: { invoiceNo: string; total: number; status: string; dueDate: string | null; billingRule?: string | null; tempoDays?: number | null; hardcopyAt?: string | null; calc: any } | null;
 };
@@ -186,14 +186,20 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
           const aktual = s.items.reduce((a, x) => a + Number(x.weightKg ?? 0), 0), cm3 = s.items.reduce((a, x) => a + Number(x.lCm ?? 0) * Number(x.wCm ?? 0) * Number(x.hCm ?? 0), 0);
           const div = s.mode === "UDARA" ? 6000 : 4000;
           const tk = s.details?.extra?.tagihanKasir;
-          return <details className="card" open={!tk}><summary><b>Tagihan dari timbang gudang{tk?.total ? ` · Rp${Number(tk.total).toLocaleString("id-ID")}` : " (belum ditetapkan)"}</b></summary>
+          const basi = !!tk && (Math.abs(Number(tk.aktualKg ?? 0) - aktual) > 0.001 || Math.abs(Number(tk.volumeKg ?? 0) - Math.round((cm3 / div) * 100) / 100) > 0.01);
+          return <details className="card" open={!tk || basi}><summary><b>Tagihan dari timbang gudang{tk?.total ? ` · Rp${Number(tk.total).toLocaleString("id-ID")}` : " (belum ditetapkan)"}</b>{basi && <span className="pill bad" style={{ marginLeft: 6 }}>Berat berubah, perlu update</span>}</summary>
+            {basi && <div className="err" role="alert">Berat atau ukuran resi berubah setelah tagihan ini disimpan (dulu {Number(tk?.aktualKg ?? 0).toLocaleString("id-ID")} kg, sekarang {aktual.toLocaleString("id-ID")} kg). Cek harga lalu simpan ulang agar Finance memakai angka yang benar.</div>}
             <InvoiceForm mode="kasir" aksi={simpanTagihanKasir} minKg={minKg} id={s.id} aktualKg={aktual} volumeKg={Math.round((cm3 / div) * 100) / 100} volumeM3={Math.round((cm3 / 1e6) * 10000) / 10000} ada={false} judul="Tetapkan tagihan (berat gudang jadi dasar)" basisKunci={s.companyBasis ?? null} udara={s.mode === "UDARA"} awal={tk} biayaAwal={Array.isArray(s.details?.extra?.biayaLain) ? s.details.extra.biayaLain : []} komponen={komponenHarga(s.details?.extra?.skema, s.details?.extra?.muatan, s.details?.extra?.kontainer)} />
           </details>;
         })()}
         {(role as string) === "FINANCE" && !["CREATED", "PICKED_UP", "AT_ORIGIN_HUB", "CANCELLED", "EXCEPTION"].includes(s.status) && (!s.invoice || s.invoice.status !== "PAID") && (() => {
           const aktual = s.items.reduce((a, x) => a + Number(x.weightKg ?? 0), 0), cm3 = s.items.reduce((a, x) => a + Number(x.lCm ?? 0) * Number(x.wCm ?? 0) * Number(x.hCm ?? 0), 0);
           const div = s.mode === "UDARA" ? 6000 : 4000;
-          return <InvoiceForm minKg={minKg} id={s.id} aktualKg={aktual} volumeKg={Math.round((cm3 / div) * 100) / 100} volumeM3={Math.round((cm3 / 1e6) * 10000) / 10000} ada={!!s.invoice} judul={s.invoice ? "Ubah invoice" : "Buat invoice"} basisKunci={s.companyBasis ?? null} udara={s.mode === "UDARA"} awal={s.details?.extra?.tagihanKasir} biayaAwal={Array.isArray(s.details?.extra?.biayaLain) ? s.details.extra.biayaLain : []} komponen={komponenHarga(s.details?.extra?.skema, s.details?.extra?.muatan, s.details?.extra?.kontainer)} dasar={[labelSkema(s.details?.extra?.skema), labelMuatan(s.details?.extra?.muatan), labelKontainer(s.details?.extra?.kontainer)].filter(Boolean).join(' · ')} />;
+          const tkF = s.details?.extra?.tagihanKasir;
+          const basiF = !!tkF && (Math.abs(Number(tkF.aktualKg ?? 0) - aktual) > 0.001 || Math.abs(Number(tkF.volumeKg ?? 0) - Math.round((cm3 / div) * 100) / 100) > 0.01);
+          return <>{!tkF && !s.invoice && <p className="hint" role="status" style={{ margin: 0 }}>Kasir belum menetapkan tagihan untuk resi ini. Sebaiknya tunggu tagihan Kasir; harga ditentukan Kasir.</p>}
+            {basiF && <div className="err" role="alert">Tagihan Kasir sudah basi: berat resi berubah dari {Number(tkF?.aktualKg ?? 0).toLocaleString("id-ID")} kg menjadi {aktual.toLocaleString("id-ID")} kg setelah tagihan disimpan. Minta Kasir memperbarui tagihan sebelum invoice diterbitkan.</div>}
+            <InvoiceForm minKg={minKg} id={s.id} aktualKg={aktual} volumeKg={Math.round((cm3 / div) * 100) / 100} volumeM3={Math.round((cm3 / 1e6) * 10000) / 10000} ada={!!s.invoice} judul={s.invoice ? "Ubah invoice" : "Buat invoice"} basisKunci={s.companyBasis ?? null} udara={s.mode === "UDARA"} awal={s.details?.extra?.tagihanKasir} biayaAwal={Array.isArray(s.details?.extra?.biayaLain) ? s.details.extra.biayaLain : []} komponen={komponenHarga(s.details?.extra?.skema, s.details?.extra?.muatan, s.details?.extra?.kontainer)} dasar={[labelSkema(s.details?.extra?.skema), labelMuatan(s.details?.extra?.muatan), labelKontainer(s.details?.extra?.kontainer)].filter(Boolean).join(' · ')} /></>;
         })()}
 
         {bayar && !["CANCELLED", "EXCEPTION"].includes(s.status) && (
@@ -250,7 +256,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
         {role === "HUB_MANAGER" && s.status === "AT_DEST_HUB" && here !== null && here === s.dest.name && (s.area?.regency ?? "").toLowerCase().includes((s.dest.city ?? "~").toLowerCase()) && (
           <div id="ambil-gudang" className="card stack">
             <h2 className="cardh">Penerima mengambil sendiri di gudang</h2>
-            <p className="muted" style={{ margin: 0 }}>Barang ini tujuan akhirnya kota ini. Isi nama orang yang mengambil, foto barang, dan tanda tangannya. Resi lalu selesai (diterima). Retail wajib sudah lunas.</p>
+            <p className="muted" style={{ margin: 0 }}>Barang ini tujuan akhirnya kota ini. Isi nama orang yang mengambil, foto barang, dan tanda tangannya. Resi lalu selesai (diterima). Status Sudah Bayar hanya tanda: bila belum lunas, tagih pembayarannya.</p>
             <PodForm id={s.id} action={catatTerima} defaultName={s.receiverName} disclaimer={s.details?.extra?.asuransi === false || s.details?.extra?.packingKayu === "TOLAK"} />
           </div>)}
         {action?.kind === "pod" && <div id="bukti"><PodForm id={s.id} action={catatTerima} defaultName={s.receiverName} disclaimer={s.details?.extra?.asuransi === false || s.details?.extra?.packingKayu === "TOLAK"} /></div>}
@@ -353,7 +359,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
         {s.details?.extra?.caraBayar === "COD" && ["DRIVER", "CONTAINER_DRIVER"].includes(role) && s.status !== "CANCELLED" && (
           <form action={catatCod} className="card stack">
             <h2>Uang COD</h2>
-            <p className="muted small">Catat uang yang Anda terima dari penerima. Ini hanya catatan: tagihan baru lunas setelah Finance mengonfirmasi uangnya. Serahkan uang ke Finance.</p>
+            <p className="muted small">Catat uang yang Anda terima dari penerima. Ini hanya catatan, boleh dibuat sebelum invoice terbit: tagihan baru lunas setelah Finance Pusat mengonfirmasi uangnya. Serahkan uang ke Finance.</p>
             <input type="hidden" name="id" value={s.id} />
             <div className="rbrow dua">
               <div className="rbf"><label className="f" htmlFor="cod-jumlah">Uang diterima (Rp)</label><input id="cod-jumlah" name="jumlah" inputMode="numeric" required /></div>
