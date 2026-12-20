@@ -3803,3 +3803,9 @@ body:has(.appshell) .hub > .stats.dash { margin-top: 4px; }
 /* Nilai kartu angka berupa teks panjang (mis. "Setelah hard copy") boleh turun baris, tidak terpotong */
 .stats.dash .stat b{overflow-wrap:anywhere;word-break:break-word;line-height:1.1}
 @media (max-width:520px){.stats.dash .stat b{font-size:clamp(17px,5.2vw,26px)}}
+
+/* Baris "Biaya lain" di HP: nama biaya satu baris penuh, jumlah + Hapus di bawahnya */
+@media (max-width:520px){
+  .biayabaris{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .biayabaris > input:first-child{grid-column:1 / -1}
+}

@@ -59,7 +59,7 @@ export default function InvoiceForm({ id, aktualKg, volumeKg, volumeM3, ada, jud
       <div className="stack" style={{ gap: 8 }}>
         <b>Biaya lain (boleh kosong)</b>
         {baris.map((b, i) => (
-          <div key={i} className="row">
+          <div key={i} className="row biayabaris">
             <input aria-label={`Nama biaya ${i + 1}`} value={b.label} onChange={(e) => setBaris((x) => x.map((y, j) => (j === i ? { ...y, label: e.target.value } : y)))} placeholder="Nama biaya" maxLength={80} />
             <input aria-label={`Jumlah biaya ${i + 1} (Rp)`} inputMode="numeric" value={b.amount} onChange={(e) => setBaris((x) => x.map((y, j) => (j === i ? { ...y, amount: e.target.value.replace(/[^\d]/g, "") } : y)))} placeholder="Rp" />
             <button type="button" className="btn ghost sm" aria-label={`Hapus biaya ${i + 1}`} onClick={() => setBaris((x) => x.filter((_, j) => j !== i))}>Hapus</button>
