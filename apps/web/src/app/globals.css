@@ -3763,3 +3763,23 @@ body:has(.appshell) .chips.kapsul .chip .pill { flex: none; padding: 0 7px; min-
 .rinci-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; margin: 6px 0; border: 1px solid #99f6e4; background: #f0fdfa; color: #0f766e; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
 .rinci-toggle input { width: 18px; height: 18px; min-height: 0; accent-color: #0d9488; margin: 0; }
 .rinci-root[data-rinci="0"] .rinci-ppn, .rinci-root[data-rinci="0"] .rinci-detail { display: none; }
+/* HP: tabel Serah Terima muat satu layar (kolom Subtotal tidak boleh terpotong) */
+@media (max-width: 560px) {
+  .sth-tabel { display: table; table-layout: fixed; width: 100%; overflow: visible; font-size: 11px; }
+  .sth-tabel th, .sth-tabel td { padding: 4px 3px; word-break: break-word; }
+  .sth-tabel th { font-size: 9.5px; line-height: 1.15; }
+  .sth-tabel th:nth-child(1), .sth-tabel td:nth-child(1) { width: 18px; text-align: center; }
+  .sth-tabel th:nth-child(3), .sth-tabel td:nth-child(3) { width: 34px; }
+  .sth-tabel th:nth-child(4), .sth-tabel td:nth-child(4) { width: 52px; }
+  .sth-tabel th:nth-child(5), .sth-tabel td:nth-child(5) { width: 64px; }
+  .sth-tabel th:nth-child(6), .sth-tabel td:nth-child(6) { width: 72px; }
+  .sth-total { font-size: 14px; }
+}
+@media (max-width: 560px) {
+  .sth-tabel td.r, .sth-tabel th.r { font-size: 10px; letter-spacing: -0.02em; }
+  .sth-tabel .sth-total { font-size: 12px; } .sth-tabel tfoot td { font-size: 11px; padding-right: 4px; }
+  .sth-tabel th:nth-child(1), .sth-tabel td:nth-child(1) { width: 24px; }
+  .sth-tabel th:nth-child(4), .sth-tabel td:nth-child(4) { width: 48px; }
+  .sth-tabel th:nth-child(5), .sth-tabel td:nth-child(5) { width: 62px; }
+  .sth-tabel th:nth-child(6), .sth-tabel td:nth-child(6) { width: 82px; }
+}

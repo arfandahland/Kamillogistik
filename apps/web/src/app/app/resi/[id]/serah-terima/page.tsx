@@ -71,7 +71,10 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
     `*BUKTI SERAH TERIMA BARANG*`, `No. Resi: ${d.resiNo}`, `Tanggal: ${tanggalWaktu(waktuSerah)}`, ``,
     `Pengirim: ${d.pengirim.nama} (${d.asal.kota})`, `Penerima: ${d.penerima.nama} (${d.tujuan.kota})`, ``,
     `Rincian barang:`, ...barang.map((b, i) => `${i + 1}. ${b.nama} x${b.qty}`),
-    `Berat: ${kg ? `${kg.toLocaleString("id-ID")} kg` : "-"}${m3 ? ` / ${m3.toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³` : ""}`, ``,
+    ...(ongkos
+      ? [`${ongkos.satuan === "KG" ? "Berat tagihan" : "Volume tagihan"}: ${ongkos.qty.toLocaleString("id-ID")} ${ongkos.satuan === "KG" ? "kg" : "m³"} (dasar tagihan: yang terbesar antara berat aktual dan berat volume)`,
+         `Berat aktual: ${kg ? `${kg.toLocaleString("id-ID")} kg` : "-"}${m3 ? ` · Volume: ${m3.toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³` : ""}`]
+      : [`Berat: ${kg ? `${kg.toLocaleString("id-ID")} kg` : "-"}${m3 ? ` / ${m3.toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³` : ""}`]), ``,
     ...(ppn > 0 ? [`Subtotal (DPP): ${rupiah(total - ppn)}`, `PPN 1,1%: ${rupiah(ppn)}`] : []), `Total tagihan: ${rupiah(total)}`, `Status bayar: ${lunas ? "SUDAH DIBAYAR" : "BELUM DIBAYAR"}`, `Metode: ${RINGKAS_METODE[cara] ?? "Belum dicatat"}`,
   ].join("\n");
 
