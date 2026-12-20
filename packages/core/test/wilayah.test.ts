@@ -29,4 +29,9 @@ describe("wilayah", () => {
     const pos = posisiHarga(bone, pairs)!;
     expect(pos.urut).toBe(3); expect(pos.total).toBe(3); expect(pos.termurah.destCity).toBe("Makassar");
   });
+  it("ejaan nama tujuan sesudah migrasi 152 tetap masuk wilayahnya", () => {
+    for (const [kota, slug] of [["Manokwari", "papua"], ["Boalemo", "gorontalo"], ["Parepare", "sulawesi-selatan"], ["Tolitoli", "sulawesi-tengah"], ["Baubau", "sulawesi-tenggara"], ["Bolaang Mongondow Utara", "sulawesi-utara"]] as const) {
+      expect(wilayahSlug(kota)).toBe(slug);
+    }
+  });
 });

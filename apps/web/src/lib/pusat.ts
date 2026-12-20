@@ -76,6 +76,7 @@ const KELOLA: Record<string, PusatItem> = Object.fromEntries([
   { href: "/app/tarif/riwayat", icon: "clock", t: "Riwayat harga", d: "Siapa mengubah harga, kapan, dari berapa ke berapa." },
   { href: "/app/konten", icon: "image", t: "Konten website", d: "Unggah dan atur foto dokumentasi dan testimoni yang tampil di beranda." },
   { href: "/app/pengaturan", icon: "sliders", t: "Pengaturan dan rekening", d: "Data perusahaan dan rekening bank yang tampil di invoice." },
+  { href: "/app/pemakaian", icon: "chart", t: "Pemakaian halaman", d: "Halaman mana yang paling sering dibuka tiap peran, untuk memutuskan fitur yang dipertahankan atau dibuang." },
   { href: "/app/catatan", icon: "list", t: "Catatan aktivitas", d: "Siapa mengubah apa dan kapan: akun, tarif, lamaran, konten." },
   { href: "/app/marketing/laporan", icon: "users", t: "Laporan marketing", d: "Resi, omzet, dan capaian target tiap sales marketing." },
   CARI, HAPUS,
@@ -93,7 +94,7 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
         G("orang", "Orang", "Petugas dan pegawai", "Akun petugas, karyawan, absensi, dan kepegawaian.", "users", K("/app/petugas", "/app/karyawan", "/app/pegawai", "/app/keuangan/kehadiran", "/app/absen/tinjau")),
         G("mitra", "Mitra", "Mitra, pelanggan, dan rekrutmen", "Gerai mitra, pelanggan korporat, calon mitra, dan lamaran kerja.", "store", K("/app/mitra", "/app/korporat", "/app/calon-mitra", "/app/lamaran")),
         G("harga", "Harga", "Harga dan rute", "Tarif master Kasir, harga publik, riwayat perubahan, dan hub transit.", "tag", K("/app/tarif", "/app/harga-publik", "/app/tarif/riwayat", "/app/rute-hub")),
-        G("sistem", "Sistem", "Website dan sistem", "Konten website, pengaturan, catatan aktivitas, dan pembersihan data.", "sliders", K("/app/konten", "/app/pengaturan", "/app/catatan", "/app/hapus-resi")),
+        G("sistem", "Sistem", "Website dan sistem", "Konten website, pengaturan, catatan aktivitas, dan pembersihan data.", "sliders", K("/app/konten", "/app/pengaturan", "/app/catatan", "/app/pemakaian", "/app/hapus-resi")),
         AKUN,
       ].map((g) => (role === "OWNER" ? { ...g, items: g.items.filter((i) => !HANYA_ADMIN.includes(i.href)) } : g)).filter((g) => g.items.length > 0);
       return { judul: "Kelola bisnis", sapa: "Semua pengaturan dikelompokkan menurut pekerjaannya. Setiap perubahan tercatat permanen.", grup };

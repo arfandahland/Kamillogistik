@@ -4,6 +4,7 @@ import Sidebar from "./Sidebar";
 import StaffHeader from "./StaffHeader";
 import { PERAN_CARI } from "@/lib/peranCari";
 import LoncengTugas from "./LoncengTugas";
+import PakaiHalaman from "./PakaiHalaman";
 import TabBar from "./TabBar";
 import Icon from "./Icon";
 import Gerak from "./Gerak";
@@ -111,6 +112,7 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
         {(owner || me.role === "FINANCE") && <TabTopik topik={topikTab(me.role)} pusat={owner} />}
         {children}
         <PaletPerintah items={samingTanda.map((t) => ({ href: t.href, label: t.label, icon: t.icon }))} bisaCari={PERAN_CARI.includes(me.role)} />
+        <PakaiHalaman />
         <Gerak />
         <PolesUI />
         <AutoLabel />

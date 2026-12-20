@@ -52,22 +52,25 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Rendah | Selfie "langsung" tidak bisa dibuktikan 100% | Peramban tidak bisa menjamin foto bukan hasil kamera virtual. Mitigasi: tanpa input file, waktu server, GPS, ID perangkat, deteksi perangkat bersama, dan tinjauan HRD. |
 | Tinggi | Aksi pemilik akun | Perlindungan kata sandi bocor (Supabase Auth), nonaktifkan akun uji `@kamil-uji.test`, ganti kata sandi sementara. |
 | Sedang | Pencarian dan paginasi sisi database | Daftar panjang masih disaring di klien. Perlu dipindah ke database begitu resi menumpuk. |
-| Sedang | Galat hidrasi #418 di Ringkasan harian | Penyebab belum ditemukan. |
 | Sedang | E2E sangat lambat (±80 menit) | Pecah jadi tes cepat untuk tiap push dan tes penuh untuk rilis. |
-| Sedang | Nama rute master Kasir salah eja | Contoh: Monokwari, Bolaemo, Pare-Pare, Pangkajene, Toli Toli, Bau Bau, "Mangondow …", "Kabupaten Gorontalo". Harganya sudah disamakan lewat alias, namanya belum diperbaiki. Rute Makassar → Jakarta belum cocok dengan Excel (Excel membedakan lima wilayah Jakarta). |
+| Selesai | Ejaan nama tujuan | Nama di database sudah dirapikan sejak migrasi 152. Pemetaan wilayah (`packages/core/src/service/wilayah.ts`) kini menerima ejaan baru dan lama (Manokwari, Boalemo, Parepare, Tolitoli, Baubau, Bolaang Mongondow); ada tesnya. Sisa: rute Makassar → Jakarta belum cocok dengan Excel (Excel membedakan lima wilayah Jakarta). |
 | Sedang | Pembagian rute antar per zona | Dispatcher baru bisa memberi label zona pada jemput; rute antar otomatis per zona belum ada. |
 | Selesai | `e2e/flow.cjs` (E2E penuh) sudah disesuaikan | Invoice kini lewat akun Finance Pusat; asersi lama (menu Kasir, form kendaraan, rute HRD, `/app/serah`) diperbarui. Run penuh Des 2026: 667 dari 670 lolos; 3 GAGAL sisanya adalah asersi usang dan sudah diperbaiki (belum dijalankan ulang penuh, ±80 menit). |
 | Selesai | E2E penuh dijalankan ulang 20 Des 2026 | 746 dari 747 lolos; satu gagal (ST4, salin ringkasan WA) karena tes tidak memberi izin papan klip dan menekan tombol yang tersembunyi di HP; tes dan pesan galat tombol Salin sudah diperbaiki. |
 | (lama) | E2E penuh belum dijalankan ulang | Sejak poles tampilan, menu, PWA, Dispatcher, Admin Depo, dan Finance baru `e2e/alur-baru.cjs` dan tes SQL yang dijalankan. |
 | Rendah | Timbang tetap ada di Admin Depo | Dipertahankan karena membantu validasi fisik; tinjau bila dianggap tidak relevan. |
 | Rendah | `docs/FITUR-PER-PERAN.md` usang | Sudah diberi tanda "Usang" di judulnya. Rujukan terkini: `MATRIKS-PERAN.md` (dibuat dari kode). |
-| Rendah | Tidak ada data pemakaian halaman | Tanpa itu sulit memutuskan fitur mana yang dibuang (kandidat: Peta pantauan, skor mitra, dashboard rekrutmen terpisah dari lamaran). |
+| Selesai (mulai mengumpulkan) | Data pemakaian halaman | Tanpa itu sulit memutuskan fitur mana yang dibuang (kandidat: Peta pantauan, skor mitra, dashboard rekrutmen terpisah dari lamaran). |
 
 - Cari: saat kolom kosong kini menampilkan 10 resi terbaru (20 Des 2026). Pencarian sendiri sudah di database (`staff_search`, batas 100).
 
 - Tugas Saya (20 Des 2026): lonceng di header HP, menu samping di komputer, dan halaman `/app/tugas-saya`. Angkanya dihitung langsung dari antrean yang sudah ada (serah terima, timbang, jemput, kas, kendala, perlu dihubungi, barang mengendap, selisih manifest, resi siap ditagih, PKS siap, invoice lewat tempo), tanpa tabel baru. Belum ada: notifikasi WhatsApp otomatis dan tugas Admin Keuangan Cabang, Depo, Sales.
 
 - Audit tampilan 20 Des 2026 (Kasir dan Kepala Gudang): target sentuh HP diperbaiki (halaman HP memakai zoom `--z`, jadi tinggi minimal dibagi `--z`); kartu angka di beranda Kepala Gudang tidak lagi menimpa kartu "Yang perlu kamu lakukan"; penanda KOSONG di audit adalah salah deteksi (isi ada di luar `<main>`), pemeriksa diperbaiki. Belum diaudit: form tagihan Kasir panjang di HP dan scroll bottom sheet.
+
+- Pemakaian halaman (migrasi 186, 20 Des 2026): tiap pindah halaman di `/app` dicatat ke `page_usage` (hari, peran, bentuk alamat dengan id diganti [id]; tanpa nama orang). Laporan di `/app/pemakaian` (Super Admin, Pemilik; menu Sistem). Tunggu 2 sampai 4 minggu sebelum memutuskan fitur yang dibuang.
+- Peringatan Supabase: `resi_siap_muat` dikunci search_path (migrasi 185). Tabel tanpa kebijakan RLS itu disengaja: semua akses lewat fungsi RPC SECURITY DEFINER. Perlindungan kata sandi bocor tetap aksi pemilik di dasbor Supabase.
+- Galat hidrasi #418 di Ringkasan harian tidak muncul pada uji 20 Des 2026 (Asia/Makassar dan UTC, HP dan komputer). Dugaan: ekstensi peramban atau terjemahan otomatis; pantau lewat log Vercel bila muncul lagi.
 
 ## Gagasan yang disetujui untuk dipertimbangkan (belum dikerjakan)
 - Penghitung pemakaian halaman per peran selama 2 sampai 4 minggu.

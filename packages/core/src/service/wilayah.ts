@@ -19,13 +19,13 @@ export const WILAYAH: Wilayah[] = [
 ];
 
 const KOTA: Record<string, string[]> = {
-  "sulawesi-selatan": ["Makassar", "Maros", "Pangkajene", "Barru", "Pare-Pare", "Pinrang", "Sidrap", "Gowa", "Takalar", "Jeneponto", "Bantaeng", "Bulukumba", "Selayar", "Bone", "Sinjai", "Enrekang", "Soppeng", "Wajo", "Palopo", "Luwu", "Luwu Utara", "Luwu Timur", "Toraja", "Toraja Utara"],
-  "sulawesi-tenggara": ["Kendari", "Kolaka Utara", "Kolaka", "Kolaka Timur", "Bombana", "Konawe", "Konawe Selatan", "Konawe Utara", "Muna", "Muna Barat", "Bau Bau", "Buton Utara", "Buton Tengah"],
+  "sulawesi-selatan": ["Makassar", "Maros", "Pangkajene", "Barru", "Pare-Pare", "Parepare", "Pinrang", "Sidrap", "Gowa", "Takalar", "Jeneponto", "Bantaeng", "Bulukumba", "Selayar", "Bone", "Sinjai", "Enrekang", "Soppeng", "Wajo", "Palopo", "Luwu", "Luwu Utara", "Luwu Timur", "Toraja", "Toraja Utara"],
+  "sulawesi-tenggara": ["Kendari", "Kolaka Utara", "Kolaka", "Kolaka Timur", "Bombana", "Konawe", "Konawe Selatan", "Konawe Utara", "Muna", "Muna Barat", "Bau Bau", "Baubau", "Buton Utara", "Buton Tengah"],
   "sulawesi-barat": ["Polewali Mandar", "Majene", "Mamasa", "Mamuju", "Mamuju Tengah", "Pasangkayu"],
-  "sulawesi-tengah": ["Donggala", "Palu", "Parigi", "Poso", "Luwuk Banggai", "Pendolo", "Morowali Utara", "Morowali", "Tojo Una-Una", "Sigi", "Toli Toli", "Parigi Moutong", "Buol"],
-  gorontalo: ["Bolaemo", "Bone Bolango", "Kabupaten Gorontalo", "Gorontalo Utara", "Pohuwato", "Kota Gorontalo"],
-  "sulawesi-utara": ["Minahasa", "Bitung", "Manado", "Tomohon", "Minahasa Utara", "Minahasa Selatan", "Minahasa Tenggara", "Kotamobagu", "Bolaang Mongondow", "Mangondow Utara", "Mangondow Timur", "Mangondow Selatan"],
-  papua: ["Jayapura", "Timika", "Nabire", "Biak", "Monokwari", "Merauke", "Sorong", "Wamena"],
+  "sulawesi-tengah": ["Donggala", "Palu", "Parigi", "Poso", "Luwuk Banggai", "Pendolo", "Morowali Utara", "Morowali", "Tojo Una-Una", "Sigi", "Toli Toli", "Tolitoli", "Parigi Moutong", "Buol"],
+  gorontalo: ["Boalemo", "Bolaemo", "Bone Bolango", "Kabupaten Gorontalo", "Gorontalo Utara", "Pohuwato", "Kota Gorontalo"],
+  "sulawesi-utara": ["Minahasa", "Bitung", "Manado", "Tomohon", "Minahasa Utara", "Minahasa Selatan", "Minahasa Tenggara", "Kotamobagu", "Bolaang Mongondow", "Mangondow Utara", "Mangondow Timur", "Mangondow Selatan", "Bolaang Mongondow Utara", "Bolaang Mongondow Timur", "Bolaang Mongondow Selatan"],
+  papua: ["Jayapura", "Timika", "Nabire", "Biak", "Manokwari", "Monokwari", "Merauke", "Sorong", "Wamena"],
   maluku: ["Ambon", "Tual", "Saumlaki"],
   "maluku-utara": ["Ternate", "Halmahera", "Sofifi"],
 };
