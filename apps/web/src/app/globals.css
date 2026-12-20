@@ -2659,7 +2659,7 @@ body:has(.appshell) .arahkartu .at { margin: 0; font-size: 14px; font-weight: 70
 body:has(.appshell) .arahkartu b { order: 3; font: 700 14px/1 var(--mono, monospace); font-variant-numeric: tabular-nums; justify-self: auto; padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--ac) 22%, transparent); }
 body:has(.appshell) .arahkartu small { display: none; }
 body:has(.appshell) .arahkartu:hover { transform: none; }
-body:has(.appshell) .homebadge.zero { min-height: 44px; padding: 8px 14px; border-radius: 14px; background: transparent; border: 1px solid var(--line); box-shadow: none; color: var(--muted); gap: 10px; }
+body:has(.appshell) .homebadge.zero { min-height: calc(44px / var(--z, 1)); padding: 8px 14px; border-radius: 14px; background: transparent; border: 1px solid var(--line); box-shadow: none; color: var(--muted); gap: 10px; }
 body:has(.appshell) .homebadge.zero .n { min-width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--st-ok) 22%, transparent); color: var(--st-ok); }
 body:has(.appshell) .homebadge.zero .t b { font-size: 14px; font-weight: 600; color: var(--ink); }
 body:has(.appshell) .homebadge.zero small { display: none; }
@@ -3791,3 +3791,11 @@ body:has(.appshell) .chips.kapsul .chip .pill { flex: none; padding: 0 7px; min-
 .sisi-tugas { display: none; }
 @media (min-width: 768px) { .sisi-tugas { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin: 0 0 8px; border-radius: 12px; font-weight: 700; color: var(--teal, #0d9488); background: var(--teal-soft, rgba(13, 148, 136, .1)); text-decoration: none; }
   .sisi-tugas .bellbadge { position: static; margin-left: auto; } }
+
+/* Target sentuh minimal 44px (audit tampilan HP) */
+/* Layar HP memakai zoom (--z), jadi ukuran dibagi --z agar tampil 44px nyata */
+body:has(.appshell) .homebadge { min-height: calc(44px / var(--z, 1)); }
+.wzsemua { min-height: calc(44px / var(--z, 1)); min-width: calc(44px / var(--z, 1)); display: inline-flex; align-items: center; justify-content: center; }
+
+/* Kartu angka di dalam .hub tidak boleh menimpa kartu di atasnya (margin negatif hanya untuk beranda tanpa kartu pembuka) */
+body:has(.appshell) .hub > .stats.dash { margin-top: 4px; }

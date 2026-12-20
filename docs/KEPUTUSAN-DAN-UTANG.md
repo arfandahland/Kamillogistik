@@ -60,13 +60,14 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Selesai | E2E penuh dijalankan ulang 20 Des 2026 | 746 dari 747 lolos; satu gagal (ST4, salin ringkasan WA) karena tes tidak memberi izin papan klip dan menekan tombol yang tersembunyi di HP; tes dan pesan galat tombol Salin sudah diperbaiki. |
 | (lama) | E2E penuh belum dijalankan ulang | Sejak poles tampilan, menu, PWA, Dispatcher, Admin Depo, dan Finance baru `e2e/alur-baru.cjs` dan tes SQL yang dijalankan. |
 | Rendah | Timbang tetap ada di Admin Depo | Dipertahankan karena membantu validasi fisik; tinjau bila dianggap tidak relevan. |
-| Rendah | Gaya `.hg-*` di `globals.css` | Sisa daftar harga publik yang sudah dicabut dari tampilan; aman dihapus. |
-| Rendah | `docs/FITUR-PER-PERAN.md` usang | Ditulis 22 Nov 2026, sebelum menu per topik. Rujukan terkini: `MATRIKS-PERAN.md` (dibuat dari kode). |
+| Rendah | `docs/FITUR-PER-PERAN.md` usang | Sudah diberi tanda "Usang" di judulnya. Rujukan terkini: `MATRIKS-PERAN.md` (dibuat dari kode). |
 | Rendah | Tidak ada data pemakaian halaman | Tanpa itu sulit memutuskan fitur mana yang dibuang (kandidat: Peta pantauan, skor mitra, dashboard rekrutmen terpisah dari lamaran). |
 
 - Cari: saat kolom kosong kini menampilkan 10 resi terbaru (20 Des 2026). Pencarian sendiri sudah di database (`staff_search`, batas 100).
 
 - Tugas Saya (20 Des 2026): lonceng di header HP, menu samping di komputer, dan halaman `/app/tugas-saya`. Angkanya dihitung langsung dari antrean yang sudah ada (serah terima, timbang, jemput, kas, kendala, perlu dihubungi, barang mengendap, selisih manifest, resi siap ditagih, PKS siap, invoice lewat tempo), tanpa tabel baru. Belum ada: notifikasi WhatsApp otomatis dan tugas Admin Keuangan Cabang, Depo, Sales.
+
+- Audit tampilan 20 Des 2026 (Kasir dan Kepala Gudang): target sentuh HP diperbaiki (halaman HP memakai zoom `--z`, jadi tinggi minimal dibagi `--z`); kartu angka di beranda Kepala Gudang tidak lagi menimpa kartu "Yang perlu kamu lakukan"; penanda KOSONG di audit adalah salah deteksi (isi ada di luar `<main>`), pemeriksa diperbaiki. Belum diaudit: form tagihan Kasir panjang di HP dan scroll bottom sheet.
 
 ## Gagasan yang disetujui untuk dipertimbangkan (belum dikerjakan)
 - Penghitung pemakaian halaman per peran selama 2 sampai 4 minggu.

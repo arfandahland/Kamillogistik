@@ -38,7 +38,7 @@ async function ukur(page, hp) {
       if (r.height < 40 && r.width > 0 && !(e.tagName === "A" && e.closest("main p"))) out.kecil.push(`${e.tagName.toLowerCase()}${e.className ? "." + String(e.className).split(" ")[0] : ""} ${Math.round(r.width)}x${Math.round(r.height)} "${(e.innerText || e.getAttribute("aria-label") || "").trim().slice(0, 24)}"`);
     });
     document.querySelectorAll("main *").forEach((e) => { if (!tampak(e)) return; const r = e.getBoundingClientRect(); if (r.right > vw + 2 || r.left < -2) { if (out.tepi.length < 6) out.tepi.push(`${e.tagName.toLowerCase()}.${String(e.className).split(" ")[0]} ${Math.round(r.left)}..${Math.round(r.right)}`); } });
-    const m = document.querySelector("main"); out.kosong = !m || m.innerText.trim().length < 40;
+    const m = document.querySelector("main") || document.querySelector(".appmain"); out.kosong = !m || m.innerText.trim().length < 40;
     document.querySelectorAll("img").forEach((i) => { if (i.complete && i.naturalWidth === 0) out.gambarRusak++; });
     out.kecil = out.kecil.slice(0, 8);
     return out;
