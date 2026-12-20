@@ -21,7 +21,7 @@ export default function SerahTerimaBar({ id, resiNo, lunas, metode, total, bisaC
     try { await navigator.clipboard.writeText(ringkasan); toast.ok("Berhasil disalin! Ringkasan WA siap ditempel"); }
     catch {
       const t = document.createElement("textarea"); t.value = ringkasan; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select();
-      try { document.execCommand("copy"); toast.ok("Berhasil disalin! Ringkasan WA siap ditempel"); } catch { toast.err("Tidak bisa menyalin. Salin manual dari layar."); }
+      try { if (document.execCommand("copy")) toast.ok("Berhasil disalin! Ringkasan WA siap ditempel"); else toast.err("Tidak bisa menyalin. Salin manual dari layar."); } catch { toast.err("Tidak bisa menyalin. Salin manual dari layar."); }
       t.remove();
     }
   };

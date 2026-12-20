@@ -57,11 +57,14 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Sedang | Nama rute master Kasir salah eja | Contoh: Monokwari, Bolaemo, Pare-Pare, Pangkajene, Toli Toli, Bau Bau, "Mangondow …", "Kabupaten Gorontalo". Harganya sudah disamakan lewat alias, namanya belum diperbaiki. Rute Makassar → Jakarta belum cocok dengan Excel (Excel membedakan lima wilayah Jakarta). |
 | Sedang | Pembagian rute antar per zona | Dispatcher baru bisa memberi label zona pada jemput; rute antar otomatis per zona belum ada. |
 | Selesai | `e2e/flow.cjs` (E2E penuh) sudah disesuaikan | Invoice kini lewat akun Finance Pusat; asersi lama (menu Kasir, form kendaraan, rute HRD, `/app/serah`) diperbarui. Run penuh Des 2026: 667 dari 670 lolos; 3 GAGAL sisanya adalah asersi usang dan sudah diperbaiki (belum dijalankan ulang penuh, ±80 menit). |
-| Sedang | E2E penuh belum dijalankan ulang | Sejak poles tampilan, menu, PWA, Dispatcher, Admin Depo, dan Finance baru `e2e/alur-baru.cjs` dan tes SQL yang dijalankan. |
+| Selesai | E2E penuh dijalankan ulang 20 Des 2026 | 746 dari 747 lolos; satu gagal (ST4, salin ringkasan WA) karena tes tidak memberi izin papan klip dan menekan tombol yang tersembunyi di HP; tes dan pesan galat tombol Salin sudah diperbaiki. |
+| (lama) | E2E penuh belum dijalankan ulang | Sejak poles tampilan, menu, PWA, Dispatcher, Admin Depo, dan Finance baru `e2e/alur-baru.cjs` dan tes SQL yang dijalankan. |
 | Rendah | Timbang tetap ada di Admin Depo | Dipertahankan karena membantu validasi fisik; tinjau bila dianggap tidak relevan. |
 | Rendah | Gaya `.hg-*` di `globals.css` | Sisa daftar harga publik yang sudah dicabut dari tampilan; aman dihapus. |
 | Rendah | `docs/FITUR-PER-PERAN.md` usang | Ditulis 22 Nov 2026, sebelum menu per topik. Rujukan terkini: `MATRIKS-PERAN.md` (dibuat dari kode). |
 | Rendah | Tidak ada data pemakaian halaman | Tanpa itu sulit memutuskan fitur mana yang dibuang (kandidat: Peta pantauan, skor mitra, dashboard rekrutmen terpisah dari lamaran). |
+
+- Cari: saat kolom kosong kini menampilkan 10 resi terbaru (20 Des 2026). Pencarian sendiri sudah di database (`staff_search`, batas 100).
 
 ## Gagasan yang disetujui untuk dipertimbangkan (belum dikerjakan)
 - Penghitung pemakaian halaman per peran selama 2 sampai 4 minggu.

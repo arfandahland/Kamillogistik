@@ -18,6 +18,9 @@ export default async function Cari({ searchParams }: { searchParams: Promise<{ q
   const sp = await searchParams;
   const q = (sp.q ?? "").trim().slice(0, 60);
   const r = q.length >= 2 ? await staffRpc<{ shipments: Hit[]; manifests: Man[] }>("staff_search", { p_q: q, p_limit: 100 }) : null;
+  // Kolom kosong: tampilkan 10 resi terbaru agar halaman tidak kosong (galat izin peran diabaikan).
+  const baru = q.length === 0 ? await staffRpc<{ id: string; resiNo: string; status: AnyStatus; origin: string; dest: string; senderName: string; receiverName: string }[]>("staff_list_shipments", { p_q: null, p_limit: 10 }) : null;
+  const terbaru = baru && !baru.error ? (baru.data ?? []).slice(0, 10) : [];
   const ships = r?.data?.shipments ?? [], mans = r?.data?.manifests ?? [];
   const gabung: ({ t: "m"; m: Man } | { t: "s"; s: Hit })[] = [...mans.map((m) => ({ t: "m" as const, m })), ...ships.map((s) => ({ t: "s" as const, s }))];
   const pg = halamanDari(gabung, sp.hal);
@@ -44,6 +47,18 @@ export default async function Cari({ searchParams }: { searchParams: Promise<{ q
         ))(it.s))}
         {r && !r.error && ships.length === 0 && mans.length === 0 && <div className="card" style={{ textAlign: "center" }}><b>Tidak ditemukan</b><p className="muted" style={{ margin: "4px 0 0" }}>Coba kata kunci lain atau lebih pendek.</p></div>}
       </div>
+      {terbaru.length > 0 && (
+        <section className="stack" aria-label="Resi terbaru">
+          <h2 style={{ fontSize: 15, margin: "4px 0 0" }}>Resi terbaru</h2>
+          <div className="stagger">
+            {terbaru.map((s) => (
+              <Link key={s.id} href={`/app/resi/${s.id}`} className="card resi lift"><span className="ic"><Icon name="ship" size={24} /></span>
+                <span className="meta"><span className="toprow"><b className="no">{s.resiNo}</b><span className="pill">{statusLabel(s.status)}</span></span>
+                  <small>{s.origin} → {s.dest}</small><small>{s.senderName} → {s.receiverName}</small></span></Link>
+            ))}
+          </div>
+        </section>
+      )}
       <Pager h={pg} path="/app/cari" params={{ q }} satuan="hasil" />
     </main>
   );
