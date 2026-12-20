@@ -42,5 +42,28 @@ DO $$ DECLARE j jsonb; BEGIN
   j := public.public_track(current_setting('t.rn'));
   ASSERT j->'pod'->>'receiverName' IS NOT NULL AND position('data:image' IN j::text) = 0, 'publik tidak melihat foto/tanda tangan';
 END $$;
+
+-- 188: foto lembar dibatasi cabang (asal/tujuan); pembaca di luar cabang ditolak
+RESET ROLE;
+SELECT set_config('t.lb_asal', origin_id::text, false), set_config('t.lb_tuj', dest_id::text, false) FROM public.shipments WHERE id = current_setting('t.sid')::uuid;
+SELECT set_config('t.lb_lain', (SELECT id::text FROM public.branches_partners WHERE code = 'SUB' AND id NOT IN (current_setting('t.lb_asal')::uuid, current_setting('t.lb_tuj')::uuid)), false);
+SELECT t.as_user('00000000-0000-0000-0000-000000000001');
+DO $$ BEGIN
+  PERFORM set_config('t.lb_hm', (public.owner_create_staff('hm.lain.lb@uji.id','HM Lain LB','HUB_MANAGER',current_setting('t.lb_lain')::uuid,'Sandi1234'))->>'userId', false);
+  PERFORM set_config('t.lb_fc', (public.owner_create_staff('fc.lain.lb@uji.id','FC Lain LB','FINANCE_CABANG',current_setting('t.lb_lain')::uuid,'Sandi1234'))->>'userId', false);
+  PERFORM set_config('t.lb_fct', (public.owner_create_staff('fc.tuj.lb@uji.id','FC Tuju LB','FINANCE_CABANG',current_setting('t.lb_tuj')::uuid,'Sandi1234'))->>'userId', false);
+END $$;
+SELECT t.as_user(current_setting('t.lb_hm')::uuid);
+SELECT t.fails($$select public.pod_lembar_simpan(current_setting('t.sid')::uuid, 'data:image/jpeg;base64,' || repeat('A', 500))$$, 'bukan milik cabang');
+SELECT t.as_user(current_setting('t.lb_fc')::uuid);
+SELECT t.fails($$select public.pod_lembar_info(current_setting('t.sid')::uuid)$$, 'bukan milik cabang');
+SELECT t.fails($$select public.pod_lembar_foto(current_setting('t.sid')::uuid)$$, 'bukan milik cabang');
+SELECT t.as_user('00000000-0000-0000-0000-000000000001');
+DO $$ BEGIN
+  PERFORM public.pod_lembar_simpan(current_setting('t.sid')::uuid, 'data:image/jpeg;base64,' || repeat('A', 500));
+  ASSERT public.pod_lembar_foto(current_setting('t.sid')::uuid) LIKE 'data:image/jpeg%', 'owner membaca foto lembar';
+END $$;
+SELECT t.as_user(current_setting('t.lb_fct')::uuid);
+DO $$ BEGIN ASSERT (public.pod_lembar_info(current_setting('t.sid')::uuid)->>'ada')::boolean, 'finance cabang tujuan melihat lembar'; END $$;
 RESET ROLE;
 \echo 'BUKTI TERIMA LOLOS'
