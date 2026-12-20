@@ -65,6 +65,7 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 - Cari: saat kolom kosong kini menampilkan 10 resi terbaru (20 Des 2026). Pencarian sendiri sudah di database (`staff_search`, batas 100).
 
 - Tugas Saya (20 Des 2026): lonceng di header HP, menu samping di komputer, dan halaman `/app/tugas-saya`. Angkanya dihitung langsung dari antrean yang sudah ada (serah terima, timbang, jemput, kas, kendala, perlu dihubungi, barang mengendap, selisih manifest, resi siap ditagih, PKS siap, invoice lewat tempo), tanpa tabel baru. Belum ada: notifikasi WhatsApp otomatis dan tugas Admin Keuangan Cabang, Depo, Sales.
+- Tugas Saya diperluas (20 Des 2026): Finance Cabang melihat "barang terkunci menunggu validasi bayar" (`bayar_tujuan_list`); Owner dan Super Admin melihat invoice lewat jatuh tempo. Depo dan Sales belum punya antrean khusus (Sales memakai "perlu dihubungi"). Notifikasi WhatsApp otomatis belum dibuat (butuh keputusan pemilik soal penyedia dan biaya).
 
 - Audit tampilan 20 Des 2026 (Kasir dan Kepala Gudang): target sentuh HP diperbaiki (halaman HP memakai zoom `--z`, jadi tinggi minimal dibagi `--z`); kartu angka di beranda Kepala Gudang tidak lagi menimpa kartu "Yang perlu kamu lakukan"; penanda KOSONG di audit adalah salah deteksi (isi ada di luar `<main>`), pemeriksa diperbaiki. Belum diaudit: form tagihan Kasir panjang di HP dan scroll bottom sheet.
 

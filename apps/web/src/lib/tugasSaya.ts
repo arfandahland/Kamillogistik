@@ -12,8 +12,9 @@ const angka = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v :
  */
 export async function ambilTugas(role: string): Promise<Tugas[]> {
   const aman = async <T,>(p: Promise<{ data: T | null; error?: string | null }>): Promise<T | null> => { try { const r = await p; return r.error ? null : r.data; } catch { return null; } };
-  const kasir = role === "MITRA_POS", hub = role === "HUB_MANAGER", fin = role === "FINANCE";
-  const [serah, tindak, kendala, kd, hd, intake, unbilled, pks, inv] = await Promise.all([
+  const kasir = role === "MITRA_POS", hub = role === "HUB_MANAGER", fin = role === "FINANCE", fincab = role === "FINANCE_CABANG";
+  const lihatInv = fin || role === "OWNER" || role === "SUPER_ADMIN";
+  const [serah, tindak, kendala, kd, hd, intake, unbilled, pks, inv, tujuan] = await Promise.all([
     aman(staffRpc<unknown[]>("my_pending_handovers")),
     ["MITRA_POS", "HUB_MANAGER", "CS_SALES"].includes(role) ? aman(staffRpc<{ count: number }>("followup_queue", { p_only_count: true })) : null,
     ["MITRA_POS", "HUB_MANAGER", "SUPER_ADMIN", "CS_SALES"].includes(role) ? aman(staffRpc<number>("issue_count")) : null,
@@ -22,7 +23,8 @@ export async function ambilTugas(role: string): Promise<Tugas[]> {
     kasir ? aman(staffRpc<{ counts: Record<string, number> }>("depo_intake_list", { p_status: "BARU" })) : null,
     fin ? aman(staffRpc<{ siap: boolean }[]>("invoice_unbilled", { p_q: null, p_limit: 200 })) : null,
     fin ? aman(staffRpc<{ siap: unknown[] }>("pks_antrean")) : null,
-    fin ? aman(staffRpc<{ status?: string }[]>("staff_list_invoices", { p_q: null, p_limit: 200 })) : null,
+    lihatInv ? aman(staffRpc<{ status?: string }[]>("staff_list_invoices", { p_q: null, p_limit: 200 })) : null,
+    fincab ? aman(staffRpc<{ belum: number }>("bayar_tujuan_list", { p_tab: "belum" })) : null,
   ]);
   const t: Tugas[] = [];
   const tambah = (n: number, teks: string, href: string, ikon: string, mendesak = false) => { if (n > 0) t.push({ n, teks, href, ikon, mendesak }); };
@@ -38,6 +40,7 @@ export async function ambilTugas(role: string): Promise<Tugas[]> {
     tambah(hd.mengendap?.length ?? 0, "barang diam di gudang lebih lama dari batas", "/app/gudang", "clock", true);
     tambah(hd.selisih?.length ?? 0, "selisih manifest belum ditutup", "/app/manifest", "shield", true);
   }
+  tambah(angka(tujuan?.belum), "barang di cabang tujuan terkunci, menunggu validasi bayar", "/app/bayar-tujuan", "check", true);
   tambah(angka(kendala), "kendala pengiriman belum selesai", "/app/kendala", "shield", true);
   tambah(angka(tindak?.count), "pelanggan perlu dihubungi", "/app/tindak-lanjut", "chat");
   if (Array.isArray(unbilled)) tambah(unbilled.filter((x) => x.siap).length, "resi siap ditagih (belum ada invoice)", "/app/keuangan/belum-ditagih", "file");
