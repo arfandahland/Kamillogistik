@@ -24,3 +24,14 @@ export async function ubahMetodeSerahTerima(fd: FormData) {
   if (error) kembali(id, "e", error);
   kembali(id, "ok", "Cara bayar diperbarui.");
 }
+
+/** Simpan foto lembar yang sudah ditandatangani penerima (gambar sudah dikecilkan di peramban). */
+export async function unggahLembar(fd: FormData) {
+  const id = s(fd, "id");
+  const foto = String(fd.get("foto") ?? "");
+  if (!foto) kembali(id, "e", "Pilih atau ambil foto lembarnya dulu.");
+  const { error } = await staffRpc("pod_lembar_simpan", { p_id: id, p_foto: foto });
+  revalidatePath(`/app/resi/${id}`);
+  if (error) kembali(id, "e", error);
+  kembali(id, "ok", "Foto lembar bertanda tangan tersimpan.");
+}

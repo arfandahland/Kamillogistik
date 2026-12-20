@@ -7,6 +7,8 @@ import BackLink from "@/components/BackLink";
 import { BarDok, QrDok } from "@/components/KodeDok";
 import StempelBayar from "@/components/StempelBayar";
 import SerahTerimaBar from "@/components/SerahTerimaBar";
+import FotoLembar from "@/components/FotoLembar";
+import { unggahLembar } from "./actions";
 import Callout from "@/components/ui/Callout";
 import Popover from "@/components/ui/Popover";
 import FlashToast from "@/components/FlashToast";
@@ -41,7 +43,7 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
   const { id } = await params;
   const me = (await getMe()).data;
   if (!me || !["MITRA_POS", "SUPER_ADMIN", "HUB_MANAGER"].includes(me.role as string)) redirect(`/app/resi/${id}?e=${encodeURIComponent("Bukti serah terima dibuka oleh Kasir atau Kepala Gudang.")}`);
-  const [rd, rs, rp] = await Promise.all([staffRpc<Doc>("pod_dokumen", { p_id: id }), staffRpc<Detail>("staff_get_shipment", { p_id: id }), staffRpc<Pay>("shipment_pay_info", { p_id: id })]);
+  const [rd, rs, rp, rl] = await Promise.all([staffRpc<Doc>("pod_dokumen", { p_id: id }), staffRpc<Detail>("staff_get_shipment", { p_id: id }), staffRpc<Pay>("shipment_pay_info", { p_id: id }), staffRpc<{ ada: boolean; at: string | null }>("pod_lembar_info", { p_id: id })]);
   if (rd.error || !rd.data || !rs.data) return <main className="wrap section stack"><BackLink href={`/app/resi/${id}`} ke="detail resi" /><div className="err">{rd.error ?? rs.error ?? "Resi tidak ditemukan."}</div></main>;
   const d = rd.data, s = rs.data, pay = rp.data;
   const ex = s.details?.extra ?? {};
@@ -148,6 +150,7 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
         <div className="sth-klausul"><Callout nada="info" judul="Kondisi barang">Penerima memeriksa jumlah dan kondisi barang saat diserahkan. Keberatan dicatat sebelum tanda tangan.</Callout></div>
         <p className="sth-foot">Barang telah diterima dalam kondisi baik dan lengkap.</p>
       </article>
+      {s.status === "DELIVERED" && <FotoLembar id={id} action={unggahLembar} sudah={!!rl.data?.ada} tanggal={rl.data?.at ? tgl(rl.data.at) : null} />}
     </main>
   );
 }
