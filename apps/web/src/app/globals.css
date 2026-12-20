@@ -3799,3 +3799,7 @@ body:has(.appshell) .homebadge { min-height: calc(44px / var(--z, 1)); }
 
 /* Kartu angka di dalam .hub tidak boleh menimpa kartu di atasnya (margin negatif hanya untuk beranda tanpa kartu pembuka) */
 body:has(.appshell) .hub > .stats.dash { margin-top: 4px; }
+
+/* Nilai kartu angka berupa teks panjang (mis. "Setelah hard copy") boleh turun baris, tidak terpotong */
+.stats.dash .stat b{overflow-wrap:anywhere;word-break:break-word;line-height:1.1}
+@media (max-width:520px){.stats.dash .stat b{font-size:clamp(17px,5.2vw,26px)}}

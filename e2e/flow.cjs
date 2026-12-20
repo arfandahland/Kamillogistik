@@ -240,6 +240,13 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
       await p.context().grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
       await p.locator("button:visible", { hasText: /Salin (Ringkasan )?WA/ }).first().click({ timeout: 5000 }).catch(() => {});
       ok("ST4 salin ringkasan memunculkan toast", await p.locator(".toast.ok").first().waitFor({ timeout: 5000 }).then(() => true).catch(() => false)); }
+    // TS1, CR1: Tugas Saya dan Cari (resi terbaru)
+    { const tg = await p.evaluate(async () => { const r = await fetch("/api/tugas", { cache: "no-store" }); return { s: r.status, j: await r.json() }; });
+      ok("TS1 API Tugas Saya menjawab untuk Kasir (jumlah tugas)", tg.s === 200 && typeof tg.j.n === "number", JSON.stringify(tg).slice(0, 120));
+      await p.goto(`${BASE}/app/tugas-saya`, { waitUntil: "networkidle" });
+      ok("TS2 halaman Tugas Saya terbuka (daftar tugas atau Semua beres)", /Tugas saya/.test(await text(p)) && (/Semua beres/.test(await text(p)) || /\n\d+\n/.test(await text(p))));
+      await p.goto(`${BASE}/app/cari`, { waitUntil: "networkidle" });
+      ok("CR1 Cari kosong menampilkan Resi terbaru memuat nomor resi", /Resi terbaru/.test(await text(p)) && (await text(p)).includes(resiNo)); }
     await p.goto(`${BASE}/app/resi/${resiId}`, { waitUntil: "networkidle" });
     { const pg2 = await kasir.ctx.newPage();
       await pg2.goto(`${BASE}/app/pusat?g=lain`, { waitUntil: "networkidle" });
