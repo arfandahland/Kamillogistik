@@ -33,3 +33,21 @@ END $$;
 SELECT t.fails($$select public.sales_intake_create('Budi','081234567891','Jl. A 1 Jakarta','Siti','081234567890','Jl. B 2','Makassar','Kain',2)$$, 'izin');
 SELECT t.as_user(current_setting('t.sl')::uuid);
 SELECT t.fails($$select public.depo_intake_set(current_setting('t.in')::uuid, 'AMBIL', NULL, NULL)$$, 'Kasir');
+
+-- 187: satu pesanan boleh punya banyak resi; satu resi hanya milik satu pesanan; yang dibatalkan tertutup
+SELECT t.as_user(current_setting('t.ks')::uuid);
+DO $$ DECLARE r jsonb; r2 jsonb; r3 jsonb; it jsonb; BEGIN
+  PERFORM public.depo_intake_set(current_setting('t.in')::uuid, 'AMBIL', NULL, NULL);
+  r := public.create_shipment_full(current_setting('t.mks3')::uuid,'LAUT','Budi','0811','Sari','0822','Jl. Perintis No. 1, Makassar','{"province":"Sulawesi Selatan","regency":"Kota Makassar","district":"Panakkukang","village":"Pandang","code":"73.71.07.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
+    '{"contents":"Kain","extra":{"asuransi":false,"packingKayu":"TOLAK","rincian":[{"nama":"Kain","qty":1}],"ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+  r2 := public.create_shipment_full(current_setting('t.mks3')::uuid,'LAUT','Budi','0811','Dewi','0833','Jl. Perintis No. 2, Makassar','{"province":"Sulawesi Selatan","regency":"Kota Makassar","district":"Panakkukang","village":"Pandang","code":"73.71.07.1001"}'::jsonb, 1, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
+    '{"contents":"Kain","extra":{"asuransi":false,"packingKayu":"TOLAK","rincian":[{"nama":"Kain","qty":1}],"ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+  PERFORM public.depo_intake_set(current_setting('t.in')::uuid, 'RESI', (r->>'id')::uuid, NULL);
+  PERFORM public.depo_intake_set(current_setting('t.in')::uuid, 'RESI', (r2->>'id')::uuid, NULL);
+  PERFORM public.depo_intake_set(current_setting('t.in')::uuid, 'RESI', (r2->>'id')::uuid, NULL); -- ulang tidak menggandakan
+  it := (SELECT x FROM jsonb_array_elements(public.depo_intake_list('RESI_DIBUAT')->'items') x WHERE x->>'id' = current_setting('t.in'));
+  ASSERT it->>'status' = 'RESI_DIBUAT' AND jsonb_array_length(it->'resiSemua') = 2, 'dua resi pada satu pesanan: ' || it::text;
+  ASSERT (it->>'shipmentId')::uuid = (r->>'id')::uuid, 'resi pertama tetap jadi resi utama';
+  PERFORM set_config('t.r2', r2->>'id', false);
+END $$;
+SELECT t.fails($$select public.depo_intake_set(current_setting('t.in')::uuid, 'BATAL', NULL, 'salah')$$, 'sudah selesai');

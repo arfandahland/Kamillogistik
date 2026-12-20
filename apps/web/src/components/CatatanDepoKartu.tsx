@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { aksiCatatanDepo } from "@/app/app/depo/actions";
 import { hpTampil } from "@/lib/brand";
 
-export type Catatan = { sumber?: string; alamatPengirim?: string | null; alamatPenerima?: string | null; id: string; code: string; pengirim: string; hpPengirim: string | null; penerima: string | null; hpPenerima: string | null; tujuan: string | null; barang: string; qty: number; beratKg: number | null; kontainer: string | null; kodePt?: string | null; berbahaya?: boolean; volumeM3?: number | null; beratKontainer?: number | null; catatan: string | null; status: "BARU" | "DIAMBIL" | "RESI_DIBUAT" | "BATAL"; shipmentId: string | null; resiNo: string | null; createdAt: string; dicatatOleh: string | null; catatanKasir: string | null };
+export type Catatan = { resiSemua?: { id: string; resiNo: string }[]; sumber?: string; alamatPengirim?: string | null; alamatPenerima?: string | null; id: string; code: string; pengirim: string; hpPengirim: string | null; penerima: string | null; hpPenerima: string | null; tujuan: string | null; barang: string; qty: number; beratKg: number | null; kontainer: string | null; kodePt?: string | null; berbahaya?: boolean; volumeM3?: number | null; beratKontainer?: number | null; catatan: string | null; status: "BARU" | "DIAMBIL" | "RESI_DIBUAT" | "BATAL"; shipmentId: string | null; resiNo: string | null; createdAt: string; dicatatOleh: string | null; catatanKasir: string | null };
 const ST: Record<string, string> = { BARU: "Menunggu Kasir", DIAMBIL: "Diambil Kasir", RESI_DIBUAT: "Resi dibuat", BATAL: "Dibatalkan" };
 const PILL: Record<string, string> = { BARU: "wait", DIAMBIL: "go", RESI_DIBUAT: "ok", BATAL: "bad" };
 
@@ -24,7 +24,8 @@ export default function CatatanDepoKartu({ c, peran }: { c: Catatan; peran: stri
       {(c.alamatPengirim || c.alamatPenerima) && <div className="muted">{c.alamatPengirim && <>Alamat pengirim: {c.alamatPengirim}. </>}{c.alamatPenerima && <>Alamat penerima: {c.alamatPenerima}.</>}</div>}
       {c.catatan && <div className="muted">{c.catatan}</div>}
       <div className="muted">Dicatat {c.dicatatOleh ?? (c.sumber === "SALES" ? "Sales" : "Admin depo")} · {new Date(c.createdAt).toLocaleString("id-ID", { timeZone: "Asia/Makassar", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</div>
-      {c.resiNo && c.shipmentId && <div><b>Resi:</b> <Link href={`/app/resi/${c.shipmentId}`}>{c.resiNo}</Link></div>}
+      {(c.resiSemua?.length ? c.resiSemua : c.resiNo && c.shipmentId ? [{ id: c.shipmentId, resiNo: c.resiNo }] : []).length > 0 && <div><b>{(c.resiSemua?.length ?? 1) > 1 ? `${c.resiSemua!.length} resi:` : "Resi:"}</b> {(c.resiSemua?.length ? c.resiSemua : [{ id: c.shipmentId!, resiNo: c.resiNo! }]).map((x, i) => <span key={x.id}>{i > 0 && ", "}<Link href={`/app/resi/${x.id}`}>{x.resiNo}</Link></span>)}</div>}
+      {kasir && c.status === "RESI_DIBUAT" && <Link className="btn ghost" href={`/app/baru?depo=${c.id}`}>Tambah resi lagi untuk pesanan ini</Link>}
       {c.catatanKasir && <div className="muted">Catatan Kasir: {c.catatanKasir}</div>}
       {!selesai && (
         <div className="stack" style={{ gap: 6 }}>
