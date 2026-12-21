@@ -12,7 +12,7 @@ import ResiTambahBaris from "@/components/ResiTambahBaris";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import JagaAntreanBongkar from "@/components/JagaAntreanBongkar";
-import { kunciKontainer, bukaKunciKontainer, pindahCurah, isiCurah, terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
+import { gudangTerimaManifest, setUkuranKontainer, kunciKontainer, bukaKunciKontainer, pindahCurah, isiCurah, terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
 import Potong from "@/components/Potong";
 import BackLink from "@/components/BackLink";
 import ReconPanel, { type Recon } from "@/components/ReconPanel";
@@ -23,7 +23,7 @@ type Place = { code: string; city: string; name: string };
 type JadwalRow = { id: string; kapal: string; voyage: string | null; asalKode: string; tujuanKode: string; etd: string; eta: string | null; status: string };
 type M = {
   id: string; code: string; status: "OPEN" | "SEALED" | "IN_TRANSIT" | "ARRIVED" | "UNLOADED"; mode: "LAUT" | "DARAT" | "UDARA"; seal: string | null; container: string | null; carrier: string | null; voyage?: string | null; scheduleId?: string | null; modaDetail?: Record<string, string>; portLoad?: string | null; portUnload?: string | null;
-  departureAt: string | null; eta: string | null; etaAuto?: boolean; etaMin?: string | null; sjTujuan?: "KONTAINER" | "CURAH" | null; note: string | null; createdAt: string; origin: Place; dest: Place; holder: string | null; picNama?: string | null; picAda?: boolean; iAmHolder: boolean; pendingTo: string | null; pendingToMe: boolean;
+  departureAt: string | null; eta: string | null; etaAuto?: boolean; etaMin?: string | null; sjTujuan?: "KONTAINER" | "CURAH" | null; note: string | null; createdAt: string; origin: Place; dest: Place; holder: string | null; picNama?: string | null; perluGudang?: boolean; gudangTerimaAt?: string | null; gudangTerimaOleh?: string | null; picTerimaCatatan?: string | null; picTerimaFoto?: boolean; picAda?: boolean; iAmHolder: boolean; pendingTo: string | null; pendingToMe: boolean;
   shipments: { id: string; resiNo: string; status: string; receiver: string; basis?: string | null; items: { barcode: string; kg: number | null; cbm?: number; scanned: boolean }[] }[];
   totals: { resi: number; items: number; scanned: number; kg: number; cbm?: number };
   cases: { id: string; expected: number; found: number; status: string; note: string | null }[];
@@ -68,6 +68,8 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   const bongkar = m.status === "ARRIVED" && (atDest || picTujuan) && !m.pendingTo; // gudang tujuan membongkar langsung, tanpa syarat serah terima dari sopir
   const kunci = !!m.modaDetail?.kunciAt;
   const kurang = m.totals.items - m.totals.scanned;
+  type Muatan = { kg: number; m3: number; ukuran: string | null; kapKg: number | null; kapM3: number | null; persenKg: number | null; persenM3: number | null; melebihi: boolean; barangTanpaUkuran: number };
+  const muatan = ["OPEN", "SEALED"].includes(m.status) && m.mode === "LAUT" && m.sjTujuan === "KONTAINER" && (kasirAsal || picAsal || ops || wh) ? (await staffRpc<Muatan>("manifest_muatan", { p_id: id })).data : null;
   const bukaKasus = m.cases.filter((c) => c.status === "OPEN");
   // Satu kalimat tugas berikutnya untuk peran yang sedang membuka halaman (null bila tidak ada tugas).
   const tugas: string | null =
@@ -200,6 +202,8 @@ export default async function ManifestDetail({ params, searchParams }: { params:
           <form action={terimaPic} className="card banner"><input type="hidden" name="id" value={m.id} />
             <b>Manifest ini diserahkan kepada Anda ({m.totals.resi} resi, {m.totals.items} barang).</b>
             <p className="muted" style={{ margin: "6px 0 10px" }}>Terima dari Driver, lalu sortir barang sesuai surat jalan {m.sjTujuan === "CURAH" ? "kapal curah" : "kapal kontainer"}. Setelah itu tekan Berlayar.</p>
+            <FotoDokumen label="Foto muatan dari Driver (atau isi catatan di bawah)" />
+            <div className="rbf"><label className="f" htmlFor="pic-catatan">Catatan serah terima (wajib bila tanpa foto, minimal 10 huruf)</label><input id="pic-catatan" name="catatan" autoComplete="off" placeholder="Contoh: dari Driver Andi, segel utuh, muatan lengkap" /></div>
             <SubmitButton steps={["Mencatat penerimaan…"]}>Ya, manifest sudah saya terima</SubmitButton>
           </form>
         )}
@@ -359,6 +363,40 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             <div className="rbf"><label className="f" htmlFor="eta-alasan">Alasan</label><input id="eta-alasan" name="alasan" required minLength={3} placeholder="Misalnya cuaca buruk atau antrean sandar" autoComplete="off" /></div>
             <SubmitButton className="btn ghost" steps={["Memeriksa manifest…", "Memperbarui semua resi…"]}>Perbarui perkiraan tiba</SubmitButton>
           </form>
+        )}
+
+        {m.status === "UNLOADED" && m.perluGudang && atDest && (
+          <form action={gudangTerimaManifest} className="card banner"><input type="hidden" name="id" value={m.id} />
+            <b>Barang sudah dibongkar PIC di pelabuhan. Sudah sampai di gudang?</b>
+            <p className="muted" style={{ margin: "6px 0 10px" }}>Tekan setelah barang fisik tiba di gudang Anda. Selama belum ditekan, tanggung jawab masih di PIC.</p>
+            <div className="rbf"><label className="f" htmlFor="gt-catatan">Catatan (boleh kosong)</label><input id="gt-catatan" name="catatan" autoComplete="off" placeholder="Contoh: tiba pukul 16.00, kondisi baik" /></div>
+            <SubmitButton steps={["Mencatat penerimaan gudang…"]}>Barang sudah diterima gudang</SubmitButton>
+          </form>
+        )}
+        {m.status === "UNLOADED" && m.perluGudang === false && m.gudangTerimaAt && (
+          <p className="hint">Diterima gudang oleh {m.gudangTerimaOleh ?? "-"} pada {tanggalWaktu(m.gudangTerimaAt)}.</p>
+        )}
+        {m.status === "UNLOADED" && m.perluGudang && !atDest && (
+          <p className="hint">Menunggu gudang tujuan menerima barang dari pelabuhan.</p>
+        )}
+        {m.picTerimaCatatan || m.picTerimaFoto ? (
+          <p className="hint">Bukti serah Driver ke PIC: {m.picTerimaFoto ? "foto tercatat" : ""}{m.picTerimaFoto && m.picTerimaCatatan ? "; " : ""}{m.picTerimaCatatan ?? ""}</p>
+        ) : null}
+        {muatan && m.mode === "LAUT" && m.sjTujuan === "KONTAINER" && (
+          <section className="card rbsek">
+            <h2 className="cardh">Muatan kontainer</h2>
+            <p className="muted" style={{ margin: "0 0 8px" }}>{muatan.kg} kg dan {muatan.m3} m³{muatan.ukuran ? ` dari kapasitas ${muatan.kapKg} kg dan ${muatan.kapM3} m³ (kontainer ${muatan.ukuran} kaki): ${muatan.persenKg}% berat, ${muatan.persenM3}% volume.` : ". Pilih ukuran kontainer untuk melihat sisa kapasitas."}</p>
+            {muatan.melebihi && <div className="err" role="alert"><b>Muatan melebihi kapasitas.</b> Pindahkan sebagian resi ke kontainer atau kapal curah lain sebelum dikunci.</div>}
+            {muatan.barangTanpaUkuran > 0 && <p className="hint">{muatan.barangTanpaUkuran} barang belum lengkap berat atau ukurannya, jadi hitungan bisa lebih kecil dari sebenarnya.</p>}
+            {m.status === "SEALED" && !kunci && (kasirAsal || picAsal) && (
+              <form action={setUkuranKontainer} className="rbrow"><input type="hidden" name="id" value={m.id} />
+                <div className="rbf"><label className="f" htmlFor="ukuran">Ukuran kontainer</label>
+                  <select id="ukuran" name="ukuran" defaultValue={muatan.ukuran ?? "20"}><option value="20">20 kaki</option><option value="40">40 kaki</option><option value="40HC">40 kaki High Cube</option></select></div>
+                <SubmitButton className="btn ghost" steps={["Menyimpan ukuran…"]}>Simpan ukuran</SubmitButton>
+              </form>
+            )}
+            <p className="hint">Resi belum bisa dipecah per koli: satu resi masuk utuh ke satu kontainer. Resi yang tidak muat dipindah utuh ke kapal curah.</p>
+          </section>
         )}
 
         {bongkar && (

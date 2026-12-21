@@ -64,7 +64,7 @@ export async function terimaManifest(fd: FormData) {
 }
 export async function terimaPic(fd: FormData) {
   const id = str(fd, "id");
-  await hasil(id, "pic_terima_manifest", { p_id: id }, "Manifest diterima. Sortir barang sesuai surat jalan, lalu tekan Berlayar.");
+  await hasil(id, "pic_terima_manifest", { p_id: id, p_foto: str(fd, "foto") || null, p_catatan: str(fd, "catatan") || null }, "Manifest diterima. Sortir barang sesuai surat jalan, lalu tekan Berlayar.");
 }
 export async function sortirPic(fd: FormData) {
   const id = str(fd, "id");
@@ -213,4 +213,13 @@ export async function buatManifestOtomatis(fd: FormData) {
   const lewat = r.data.dilewati > 0 ? `, ${r.data.dilewati} resi dilewati (periksa kendalanya)` : "";
   const banyak = (r.data.jumlahManifest ?? 1) > 1 ? ` Resi dipisah ${r.data.jumlahManifest} manifest sesuai jenis kapal (kontainer dan curah); manifest lainnya ada di daftar.` : "";
   back(r.data.id, "ok", `Manifest ${r.data.code}: ${r.data.ditambah} resi sudah dimasukkan${lewat}.${banyak} Periksa muatan lalu segel.`);
+}
+
+export async function gudangTerimaManifest(fd: FormData) {
+  const id = str(fd, "id");
+  await hasil(id, "manifest_gudang_terima", { p_id: id, p_catatan: str(fd, "catatan") || null }, "Barang sudah diterima gudang. Tercatat atas nama Anda beserta waktunya.");
+}
+export async function setUkuranKontainer(fd: FormData) {
+  const id = str(fd, "id");
+  await hasil(id, "manifest_set_ukuran", { p_id: id, p_ukuran: str(fd, "ukuran") }, "Ukuran kontainer tersimpan.");
 }

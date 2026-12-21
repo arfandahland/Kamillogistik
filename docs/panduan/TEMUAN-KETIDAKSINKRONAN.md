@@ -1,6 +1,6 @@
 # Temuan: aturan dan fungsi yang tidak sinkron (alur depo, 21 Des 2026)
 
-Hasil menelusuri alur PIC Depo dari kode dan fungsi database terbaru (bukan dari dokumen). Pembaruan 21 Des 2026: temuan 1, 2, 3, 4, 6, 7, 8, 9, 10 dan 13 sudah diperbaiki (migrasi 194 dan perubahan layar); temuan 5, 11 dan 12 belum dibangun karena butuh keputusan pemilik dan langkah baru (lihat catatan di tiap bagian). Tiap temuan punya usulan dan siapa yang memutuskan.
+Hasil menelusuri alur PIC Depo dari kode dan fungsi database terbaru (bukan dari dokumen). Pembaruan 21 Des 2026: temuan 1, 2, 3, 4, 6, 7, 8, 9, 10 dan 13 sudah diperbaiki (migrasi 194 dan perubahan layar); temuan 5, 11 dan 12 dibangun di migrasi 195 (12 sebagian: kapasitas dihitung, pecah per koli belum). Tiap temuan punya usulan dan siapa yang memutuskan.
 
 Tingkat: **Tinggi** = bisa merusak kontrol atau data nyata; **Sedang** = membingungkan atau bisa menimbulkan selisih; **Rendah** = istilah atau tampilan.
 
@@ -74,7 +74,7 @@ Tingkat: **Tinggi** = bisa merusak kontrol atau data nyata; **Sedang** = membing
 
 ## 5. Pelabuhan tujuan ke gudang tujuan tidak tercatat (Tinggi)
 
-> **Status: BELUM DIBANGUN: perlu keputusan pemilik (tambah status Dalam perjalanan ke gudang atau terima aturan bahwa PIC bertanggung jawab sampai barang fisik diterima gudang). Untuk sementara aturan ini dipakai: PIC bertanggung jawab sampai barang diterima gudang tujuan.**
+> **Status: SUDAH DIBANGUN (195): setelah PIC selesai membongkar, Kepala Gudang tujuan menekan Barang sudah diterima gudang; tercatat nama dan waktu. Status resi tidak berubah (tetap di gudang tujuan), yang dicatat adalah penerimaan fisik.**
 
 **Kondisi di Makassar (asal):** ada penugasan Driver dari gudang ke depo, surat jalan QR, dan PIC menerima.
 
@@ -130,13 +130,13 @@ Tingkat: **Tinggi** = bisa merusak kontrol atau data nyata; **Sedang** = membing
 
 ## 11. Bukti serah terima Driver ke PIC (Rendah)
 
-> **Status: BELUM DIBANGUN: butuh keputusan (foto atau tanda tangan saat Driver menyerahkan ke PIC).**
+> **Status: SUDAH DIBANGUN (195): PIC wajib foto muatan atau catatan minimal 10 huruf saat menerima manifest dari Driver.**
 
 Rencana 18 Des menyebut bukti serah terima dengan foto dan tanda tangan driver dan PIC (opsional). Yang ada: PIC menekan terima, tercatat waktu dan nama; driver yang ditugaskan tercatat di manifest tetapi tidak menekan apa pun. Tombol "Pindai manifest" di beranda Driver membuka pemindai umum tanpa fungsi serah terima.
 
 ## 12. Kapasitas kontainer dan pemecahan resi (Sedang)
 
-> **Status: BELUM DIBANGUN: butuh perancangan pembagian per koli dan data kapasitas kontainer; tetap di catatan utang.**
+> **Status: SEBAGIAN (195): ukuran kontainer (20, 40, 40HC) dipilih, muatan kg dan m3 dihitung dan diperingatkan bila melebihi. BELUM: memecah satu resi per koli ke beberapa kontainer.**
 
 Sudah dicatat sebagai utang disengaja: kapasitas kontainer (20 ft, 40 ft, 40 HC) tidak dihitung; pemindahan ke curah hanya per resi utuh. Untuk kiriman besar satu resi bisa lebih besar dari sisa kontainer, dan PIC tidak punya jalan lain selain memindahkan seluruh resi.
 

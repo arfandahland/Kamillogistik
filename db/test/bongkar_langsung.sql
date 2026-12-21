@@ -37,6 +37,10 @@ DO $$ BEGIN
   ASSERT (SELECT status FROM public.shipments WHERE id = current_setting('t.dl')::uuid) = 'AT_DEST_HUB', 'resi sampai di gudang tujuan';
   ASSERT (SELECT unload_method FROM public.manifests WHERE id = current_setting('t.dm')::uuid) = 'ALL', 'cara bongkar tercatat: terima semua';
 END $$;
+-- 195: bongkar oleh Kepala gudang tidak perlu penerimaan gudang lagi
+SELECT t.as_user('00000000-0000-0000-0000-00000000000b');
+SELECT t.fails($$select public.manifest_gudang_terima(current_setting('t.dm')::uuid)$$, 'tidak menunggu diterima gudang');
+RESET ROLE;
 -- Serah terima yang sedang menunggu tetap menahan bongkar
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 DO $$ DECLARE a jsonb; BEGIN

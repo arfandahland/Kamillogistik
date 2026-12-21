@@ -52,7 +52,13 @@ SELECT t.as_user('00000000-0000-0000-0000-0000000000c6');
 DO $$ BEGIN ASSERT public.pic_manifest_saya()::text NOT LIKE '%MNF-JKT-MKS-L-261215-0900-91-AL%', 'PIC cabang lain tidak melihat manifest ini'; END $$;
 SELECT t.fails($$select public.pic_terima_manifest(current_setting('t.alur_m')::uuid)$$, 'tidak diserahkan kepada Anda');
 SELECT t.as_user('00000000-0000-0000-0000-0000000000c2');
-DO $$ BEGIN ASSERT (public.pic_terima_manifest(current_setting('t.alur_m')::uuid)->>'ok')::boolean, 'PIC menerima manifest'; END $$;
+SELECT t.fails($$select public.pic_terima_manifest(current_setting('t.alur_m')::uuid)$$, 'Bukti serah terima wajib');
+SELECT t.fails($$select public.pic_terima_manifest(current_setting('t.alur_m')::uuid, NULL, 'pendek')$$, 'Bukti serah terima wajib');
+DO $$ BEGIN ASSERT (public.pic_terima_manifest(current_setting('t.alur_m')::uuid, NULL, 'Dari Driver Alur, segel utuh, muatan lengkap')->>'ok')::boolean, 'PIC menerima manifest dengan catatan'; END $$;
+DO $$ BEGIN ASSERT public.manifest_get(current_setting('t.alur_m')::uuid)->>'picTerimaCatatan' LIKE 'Dari Driver Alur%', 'catatan bukti tampil di detail manifest';
+  ASSERT (public.manifest_muatan(current_setting('t.alur_m')::uuid)->>'kg')::numeric >= 0, 'muatan dihitung';
+  ASSERT (public.manifest_set_ukuran(current_setting('t.alur_m')::uuid, '20')->>'kapKg')::numeric = 24000, 'ukuran 20 kaki: kapasitas 24 ton'; END $$;
+SELECT t.fails($$select public.manifest_set_ukuran(current_setting('t.alur_m')::uuid, '99')$$, 'Ukuran kontainer');
 RESET ROLE;
 DO $$ BEGIN ASSERT (SELECT pic_diterima_at FROM manifests WHERE id = current_setting('t.alur_m')::uuid) IS NOT NULL, 'waktu terima PIC tercatat'; END $$;
 

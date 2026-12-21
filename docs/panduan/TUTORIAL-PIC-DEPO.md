@@ -39,6 +39,7 @@ Kamu bertugas di nomor 6, 7, dan 8.
 3. Cocokkan kota tujuan, jumlah resi, jumlah barang, dan tulisan **Serahkan ke PIC Kontainer**.
 
 ### C3. Terima
+- Ambil **foto muatan dari Driver**, atau tulis catatan (minimal 10 huruf, misalnya nama Driver dan kondisi segel). Salah satunya wajib.
 - Tekan **Ya, manifest sudah saya terima** setelah segel dan jumlah diperiksa.
 - Hasil: `pic_diterima_at` terisi. Tanggung jawab pindah ke kamu. Dicatat di riwayat.
 - Syarat: manifest harus diserahkan kepadamu (oleh Kepala Operasional) dan berstatus `SEALED`.
@@ -159,3 +160,8 @@ Kamu bertugas di nomor 6, 7, dan 8.
 | Barang di luar manifest | Barang masuk ke muatan yang salah | Biarkan tercatat; Kepala Operasional menindaklanjuti |
 | "Manifest ini untuk PIC …" saat tandai tiba | Jenis PIC berbeda dari jenis manifest | Serahkan ke PIC jenis yang benar |
 | Kamera tidak tersedia | Izin kamera ditolak di peramban | Izinkan kamera, atau ketik kode manual |
+
+
+## Tambahan (migrasi 195)
+- **Kapasitas kontainer:** di halaman manifest PIC Kontainer melihat kartu Muatan kontainer (kg dan m³ dibanding kapasitas). Pilih ukuran 20, 40, atau 40HC. Bila melebihi, pindahkan resi utuh ke kapal curah. Satu resi belum bisa dipecah per koli.
+- **Setelah bongkar di pelabuhan tujuan:** PIC selesai tugasnya, tetapi barang baru dianggap sampai setelah Kepala Gudang tujuan menekan *Barang sudah diterima gudang*. Sampai itu, tanggung jawab barang masih di PIC.

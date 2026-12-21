@@ -417,3 +417,9 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - `manifest_get` memuat `picNama` dan `picAda`. Surat jalan menampilkan "Menyusul (dikunci PIC)" selama segel masih `AUTO-…`.
 - Belum dibangun: (5) langkah pelabuhan ke gudang tujuan (sementara PIC bertanggung jawab sampai barang diterima gudang), (11) bukti Driver ke PIC, (12) kapasitas kontainer dan pecah per koli.
 - Akun driver produksi (JKT, MKS, SUB) dipulihkan: kata sandi sementara diatur ulang, identitas login diperbaiki, kunci percobaan login dibersihkan. Pemilik wajib mengganti kata sandi setelah masuk.
+
+## Penerimaan gudang, bukti serah PIC, kapasitas kontainer (migrasi 195, 21 Des 2026)
+- Setelah PIC selesai membongkar di pelabuhan tujuan, manifest ditandai `perlu_gudang`; Kepala Gudang tujuan menekan "Barang sudah diterima gudang" (`manifest_gudang_terima`), tercatat nama dan waktu. Status resi tidak ditambah (tetap AT_DEST_HUB); selama belum ditekan tanggung jawab di PIC.
+- `pic_terima_manifest(p_id, p_foto, p_catatan)`: PIC wajib foto muatan atau catatan minimal 10 huruf. Foto disimpan di `manifest_serah_bukti` (diambil lewat `manifest_serah_bukti_foto`), catatan di manifest.
+- Kapasitas: `manifest_set_ukuran` (20 / 40 / 40HC; kapasitas 24 ton 33 m3, 26 ton 67 m3, 26 ton 76 m3) dan `manifest_muatan` (jumlah kg dan m3 dari berat dan ukuran barang). Hanya peringatan di layar, tidak memblokir.
+- Utang tersisa: memecah satu resi per koli ke beberapa kontainer.
