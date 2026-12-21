@@ -40,7 +40,18 @@ DO $$ BEGIN ASSERT public.tertinggal_list()::text LIKE '%tertunda%' OR public.te
 RESET ROLE;
 UPDATE manifest_items SET unload_scanned_at = now() WHERE manifest_id = current_setting('t.tm')::uuid;
 UPDATE manifests SET status = 'UNLOADED', perlu_gudang = true, unloaded_at = now() WHERE id = current_setting('t.tm')::uuid;
+RESET ROLE;
+INSERT INTO staff_invites(email, full_name, role, branch_id) VALUES ('drv-mks-tj@x.id','Driver Tujuan Uji','DRIVER',(SELECT id FROM branches_partners WHERE code='MKS'));
+INSERT INTO auth.users(id,email) VALUES ('00000000-0000-0000-0000-0000000000f2','drv-mks-tj@x.id');
 SELECT t.as_user('00000000-0000-0000-0000-00000000000b');
+SELECT t.fails($$select public.manifest_gudang_terima(current_setting('t.tm')::uuid)$$, 'Catat dulu Driver');
+SELECT t.fails($$select public.manifest_set_driver_tujuan(current_setting('t.tm')::uuid, '00000000-0000-0000-0000-0000000000f1')$$, 'Driver tidak ditemukan di cabang tujuan');
+DO $$ DECLARE r jsonb; BEGIN
+  ASSERT public.manifest_driver_tujuan_opsi(current_setting('t.tm')::uuid)::text LIKE '%Driver Tujuan Uji%', 'daftar Driver tujuan';
+  r := public.manifest_set_driver_tujuan(current_setting('t.tm')::uuid, '00000000-0000-0000-0000-0000000000f2');
+  ASSERT r->>'nama' = 'Driver Tujuan Uji', 'Driver tujuan tercatat';
+  ASSERT public.manifest_get(current_setting('t.tm')::uuid)::text LIKE '%Driver Tujuan Uji%', 'detail manifest memuat Driver tujuan';
+END $$;
 SELECT t.fails($$select public.manifest_gudang_terima(current_setting('t.tm')::uuid)$$, 'belum dipindai di gudang');
 SELECT t.fails($$select public.manifest_gudang_scan(current_setting('t.tm')::uuid, 'KODE-ASING-1')$$, 'tidak termasuk muatan');
 DO $$ DECLARE r jsonb; BEGIN

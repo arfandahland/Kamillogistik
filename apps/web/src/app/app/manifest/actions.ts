@@ -219,6 +219,11 @@ export async function gudangTerimaManifest(fd: FormData) {
   const id = str(fd, "id");
   await hasil(id, "manifest_gudang_terima", { p_id: id, p_catatan: str(fd, "catatan") || null }, "Barang sudah diterima gudang. Tercatat atas nama Anda beserta waktunya.");
 }
+export async function setDriverTujuan(fd: FormData) {
+  const id = str(fd, "id");
+  const drv = str(fd, "driver");
+  await hasil(id, "manifest_set_driver_tujuan", { p_id: id, p_driver: /^[0-9a-f-]{36}$/i.test(drv) ? drv : null }, "Driver pengantar tercatat.");
+}
 export async function setUkuranKontainer(fd: FormData) {
   const id = str(fd, "id");
   await hasil(id, "manifest_set_ukuran", { p_id: id, p_ukuran: str(fd, "ukuran") }, "Ukuran kontainer tersimpan.");

@@ -43,6 +43,7 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | POD cetak | Kasir mencetak POD (surat serah terima) dari detail resi; driver membawanya, penerima menandatangani. Memuat pilihan layanan, klausul ketentuan berversi, dan kolom kondisi barang. Saat driver mencatat bukti terima di aplikasi, kondisi barang (baik / ada catatan) wajib diisi. | Des 2026 |
 | Menu Finance | Lima tombol: Ringkasan, Pemasukan, Pengeluaran, Klaim, Laporan. | Des 2026 |
 | Menu Kapal | Halaman `/app/kapal` (hanya baca): tiap jadwal kapal beserta manifest yang terikat, plus daftar manifest laut yang belum terikat kapal. Ada di menu bawah Kasir, Kepala Ops, PIC, Kepala Gudang, Kepala Cabang; di Pusat untuk MV, Finance, Finance Cabang, Owner, Super Admin. Jadwal tetap dibuat Kasir di `/app/manifest/jadwal`. Cabang hanya melihat kapal yang menyentuh cabangnya (Kasir: asal saja). Migrasi 197. | Des 2026 |
+| Driver tujuan | Driver cabang tujuan yang membawa barang dari pelabuhan ke gudang dicatat per orang di manifest (nama, waktu, pencatat; masuk audit). Dicatat Kepala Ops, PIC, atau Kepala Gudang cabang tujuan setelah kapal berangkat. Wajib sebelum Kepala Gudang menekan "diterima gudang". Migrasi 198. | Des 2026 |
 | Data harga v2 | 86 baris tanpa provinsi di berkas diisi "Jawa Tengah". Baris Kerinci yang kembar diberi label "Kerinci (Riau)". Kota yang memang muncul dua kali dengan tarif berbeda dibiarkan seperti di berkas. | Des 2026 |
 
 ## Utang teknis dan hal yang belum selesai

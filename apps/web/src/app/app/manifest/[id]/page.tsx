@@ -12,7 +12,7 @@ import ResiTambahBaris from "@/components/ResiTambahBaris";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import JagaAntreanBongkar from "@/components/JagaAntreanBongkar";
-import { tundaBelumTersortir, gudangTerimaManifest, setUkuranKontainer, kunciKontainer, bukaKunciKontainer, pindahCurah, isiCurah, terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
+import { tundaBelumTersortir, gudangTerimaManifest, setDriverTujuan, setUkuranKontainer, kunciKontainer, bukaKunciKontainer, pindahCurah, isiCurah, terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
 import Potong from "@/components/Potong";
 import BackLink from "@/components/BackLink";
 import ReconPanel, { type Recon } from "@/components/ReconPanel";
@@ -23,7 +23,7 @@ type Place = { code: string; city: string; name: string };
 type JadwalRow = { id: string; kapal: string; voyage: string | null; asalKode: string; tujuanKode: string; etd: string; eta: string | null; status: string };
 type M = {
   id: string; code: string; status: "OPEN" | "SEALED" | "IN_TRANSIT" | "ARRIVED" | "UNLOADED"; mode: "LAUT" | "DARAT" | "UDARA"; seal: string | null; container: string | null; carrier: string | null; voyage?: string | null; scheduleId?: string | null; modaDetail?: Record<string, string>; portLoad?: string | null; portUnload?: string | null;
-  departureAt: string | null; eta: string | null; etaAuto?: boolean; etaMin?: string | null; sjTujuan?: "KONTAINER" | "CURAH" | null; note: string | null; createdAt: string; origin: Place; dest: Place; holder: string | null; picNama?: string | null; perluGudang?: boolean; gudangTerimaAt?: string | null; gudangTerimaOleh?: string | null; picTerimaCatatan?: string | null; picTerimaFoto?: boolean; picAda?: boolean; iAmHolder: boolean; pendingTo: string | null; pendingToMe: boolean;
+  departureAt: string | null; eta: string | null; etaAuto?: boolean; etaMin?: string | null; sjTujuan?: "KONTAINER" | "CURAH" | null; note: string | null; createdAt: string; origin: Place; dest: Place; holder: string | null; picNama?: string | null; perluGudang?: boolean; driverTujuanNama?: string | null; driverTujuanAt?: string | null; gudangTerimaAt?: string | null; gudangTerimaOleh?: string | null; picTerimaCatatan?: string | null; picTerimaFoto?: boolean; picAda?: boolean; iAmHolder: boolean; pendingTo: string | null; pendingToMe: boolean;
   shipments: { id: string; resiNo: string; status: string; receiver: string; basis?: string | null; items: { barcode: string; kg: number | null; cbm?: number; scanned: boolean }[] }[];
   totals: { resi: number; items: number; scanned: number; kg: number; cbm?: number };
   cases: { id: string; expected: number; found: number; status: string; note: string | null }[];
@@ -71,6 +71,8 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   type Muatan = { kg: number; m3: number; ukuran: string | null; kapKg: number | null; kapM3: number | null; persenKg: number | null; persenM3: number | null; melebihi: boolean; barangTanpaUkuran: number };
   const muatan = ["OPEN", "SEALED"].includes(m.status) && m.mode === "LAUT" && m.sjTujuan === "KONTAINER" && (kasirAsal || picAsal || ops || wh) ? (await staffRpc<Muatan>("manifest_muatan", { p_id: id })).data : null;
   const gudangSt = m.status === "UNLOADED" && m.perluGudang && atDest ? (await staffRpc<{ scanned: number; expected: number }>("manifest_gudang_status", { p_id: id })).data : null;
+  const bisaDriverTujuan = atDest && ["IN_TRANSIT", "ARRIVED", "UNLOADED"].includes(m.status) && !m.gudangTerimaAt && (ops || wh || role === "DEPO" || role === "SUPER_ADMIN");
+  const driverTujuanOpsi = bisaDriverTujuan ? (await staffRpc<{ id: string; nama: string }[]>("manifest_driver_tujuan_opsi", { p_id: id })).data ?? [] : [];
   const bukaKasus = m.cases.filter((c) => c.status === "OPEN");
   // Satu kalimat tugas berikutnya untuk peran yang sedang membuka halaman (null bila tidak ada tugas).
   const tugas: string | null =
@@ -375,6 +377,17 @@ export default async function ManifestDetail({ params, searchParams }: { params:
           </form>
         )}
 
+        {bisaDriverTujuan && (
+          <form action={setDriverTujuan} className="card rbsek"><input type="hidden" name="id" value={m.id} />
+            <h2 className="cardh">Driver pengantar ke gudang</h2>
+            <p className="hint" style={{ margin: 0 }}>Catat siapa Driver yang membawa barang dari pelabuhan ke gudang. Wajib sebelum gudang menekan diterima, supaya tanggung jawab tiap tahap jelas.</p>
+            {m.driverTujuanNama && <p style={{ margin: "6px 0" }}>Tercatat: <b>{m.driverTujuanNama}</b>{m.driverTujuanAt ? ` (${tanggalWaktu(m.driverTujuanAt)})` : ""}</p>}
+            <div className="rbf"><label className="f" htmlFor="drv-tj">Driver</label>
+              <select id="drv-tj" name="driver" required defaultValue=""><option value="" disabled>Pilih Driver…</option>{driverTujuanOpsi.map((d) => <option key={d.id} value={d.id}>{d.nama}</option>)}</select></div>
+            <SubmitButton steps={["Mencatat Driver…"]}>{m.driverTujuanNama ? "Ganti Driver" : "Catat Driver"}</SubmitButton>
+          </form>
+        )}
+        {m.driverTujuanNama && !bisaDriverTujuan && <p className="hint">Barang diantar dari pelabuhan ke gudang oleh Driver {m.driverTujuanNama}{m.driverTujuanAt ? ` (${tanggalWaktu(m.driverTujuanAt)})` : ""}.</p>}
         {m.status === "UNLOADED" && m.perluGudang && atDest && (
           <form action={gudangTerimaManifest} className="card banner"><input type="hidden" name="id" value={m.id} />
             <b>Barang sudah dibongkar PIC di pelabuhan. Sudah sampai di gudang?</b>
