@@ -37,15 +37,15 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
     : me.role === "MARKETING"
     ? [{ href: "/app/marketing", label: "Penjualan", icon: "chart" }, { href: "/app/marketing/prospek", label: "Prospek", icon: "users" }, { href: "/app/marketing/penawaran", label: "Penawaran", icon: "calc" }]
     : me.role === "KEPALA_CABANG"
-    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/arus", label: "Arus", icon: "ship" }, { href: "/app/kendala", label: "Kendala", icon: "alert" }, { href: "/app/marketing/laporan", label: "Marketing", icon: "users", also: ["/app/marketing"] }]
+    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/arus", label: "Arus", icon: "ship" }, { href: "/app/kendala", label: "Kendala", icon: "alert" }, { href: "/app/marketing/laporan", label: "Marketing", icon: "users", also: ["/app/marketing"] }, { href: "/app/kapal", label: "Kapal", icon: "ship" }]
     : me.role === "KEPALA_OPS"
-    ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/manifest", label: "Manifest", icon: "ship" }]
+    ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/kapal", label: "Kapal", icon: "ship" }]
     : me.role === "MITRA_POS"
-    ? [{ href: "/app/baru", label: "Resi", icon: "plus" }, { href: "/app/dari-driver", label: "Driver", icon: "truck", also: ["/app/dari-depo"] }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/cari", label: "Cari", icon: "search" }, { href: "/app/log", label: "Riwayat", icon: "clock", also: ["/app/ops"] }]
+    ? [{ href: "/app/baru", label: "Resi", icon: "plus" }, { href: "/app/dari-driver", label: "Driver", icon: "truck", also: ["/app/dari-depo"] }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/kapal", label: "Kapal", icon: "ship" }, { href: "/app/cari", label: "Cari", icon: "search" }, { href: "/app/log", label: "Riwayat", icon: "clock", also: ["/app/ops"] }]
     : me.role === "DRIVER"
     ? [{ href: "/app", label: "Tugas", icon: "box", also: ["/app/tugas"] }, { href: "/app/serah", label: "Serah", icon: "swap", badge: pending }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }, { href: "/app/catat", label: "Catat", icon: "plus" }, { href: "/app/riwayat", label: "Riwayat", icon: "chart" }]
     : me.role === "DEPO"
-    ? [{ href: "/app", label: "Beranda", icon: "home", also: ["/app/depo/masuk", "/app/depo/langsung"] }, { href: "/app/depo/muat", label: "Muat", icon: "box" }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }, { href: "/app/manifest", label: "Manifest", icon: "layers" }]
+    ? [{ href: "/app", label: "Beranda", icon: "home", also: ["/app/depo/masuk", "/app/depo/langsung"] }, { href: "/app/depo/muat", label: "Muat", icon: "box" }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/kapal", label: "Kapal", icon: "ship" }]
     : me.role === "CS_SALES"
     ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/klaim", label: "Klaim", icon: "shield" }]
     : me.role === "MV" || me.role === "MV_MASTER"
@@ -59,6 +59,7 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
         ...(me.role === "HUB_MANAGER" ? [{ href: "/app/stok", label: "Stok", icon: "box" }] : []),
         ...(me.role === "MITRA_POS" ? [{ href: "/app/baru", label: "Resi baru", icon: "plus" }] : []),
         ...(["MITRA_POS", "HUB_MANAGER", "CONTAINER_DRIVER"].includes(me.role) ? [{ href: "/app/manifest", label: "Manifest", icon: "layers" }] : []),
+        ...(me.role === "HUB_MANAGER" ? [{ href: "/app/kapal", label: "Kapal", icon: "ship" }] : []),
         ...(me.role !== "MITRA_POS" ? [{ href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }] : []),
         ...(!["MITRA_POS", "HUB_MANAGER", "DRIVER"].includes(me.role) ? [{ href: "/app/serah", label: "Serah", icon: "swap", badge: pending }] : []),
       ];

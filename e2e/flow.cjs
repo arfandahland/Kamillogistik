@@ -2400,7 +2400,9 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     const ksd = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 }); const kp = ksd.page;
     await kp.goto(`${BASE}/app/baru`, { waitUntil: "networkidle" });
     const tabs = await kp.locator(".tabbar a").allInnerTexts();
-    ok("DK2 Menu bawah Kasir memuat 5 tab: Resi, Driver, Manifest, Cari, Riwayat", tabs.map((t) => t.replace(/\d+|\s+/g, "")).filter(Boolean).join(",").startsWith("Resi,Driver,Manifest,Cari,Riwayat") && !(await kp.evaluate(() => document.documentElement.scrollWidth > innerWidth)), JSON.stringify(tabs));
+    ok("DK2 Menu bawah Kasir memuat 6 tab: Resi, Driver, Manifest, Kapal, Cari, Riwayat", tabs.map((t) => t.replace(/\d+|\s+/g, "")).filter(Boolean).join(",").startsWith("Resi,Driver,Manifest,Kapal,Cari,Riwayat") && !(await kp.evaluate(() => document.documentElement.scrollWidth > innerWidth)), JSON.stringify(tabs));
+    await kp.goto(`${BASE}/app/kapal`, { waitUntil: "networkidle" });
+    ok("DK2b Kasir membuka menu Kapal (jadwal dan manifest terikat)", /Atur jadwal kapal/.test(await kp.locator("main").innerText()), (await kp.locator("main").innerText()).slice(0, 150));
     await kp.goto(`${BASE}/app/dari-driver`, { waitUntil: "networkidle" });
     const isi = await kp.locator("main").innerText();
     ok("DK3 Kasir melihat kiriman driver dengan tanda PERLU DILENGKAPI", /Pengirim Catatan Driver/.test(isi) && /PERLU DILENGKAPI/.test(isi), isi.slice(0, 200));
