@@ -252,6 +252,17 @@ export default function LabelStudio({ labels, resiId, jenisAwal, induks }: { lab
   }
   const togglePilih = (i: number) => setPilih((s) => { const n = new Set(s); if (n.has(i)) n.delete(i); else n.add(i); return n; });
   const sheetRef = useRef<HTMLDivElement>(null);
+  /** Halaman uji: kotak persis ukuran label dengan penggaris 50 mm. Bila hasil cetak tidak setebal ukurannya, pengaturan kertas/skala printer yang salah, bukan aplikasi. */
+  const cetakUji = () => {
+    const w = u.w, h = u.h;
+    const d = document.createElement("div");
+    d.className = "sheet printonly";
+    d.style.cssText = "display:grid;margin:0;padding:0";
+    d.innerHTML = `<div style="width:${w - 0.6}mm;height:${h - 0.6}mm;border:0.6mm solid #000;box-sizing:border-box;position:relative;font:3.4mm/1.3 sans-serif;color:#000;padding:2mm"><b>UJI UKURAN ${w} × ${h} mm</b><br>Garis di bawah harus tepat 50 mm bila diukur penggaris.<div style="margin-top:3mm;width:50mm;height:0;border-top:0.8mm solid #000"></div><div style="position:absolute;left:0;top:0;width:10mm;height:10mm;border-right:0.4mm solid #000;border-bottom:0.4mm solid #000"></div><div style="position:absolute;right:0;bottom:0;width:10mm;height:10mm;border-left:0.4mm solid #000;border-top:0.4mm solid #000"></div><div style="position:absolute;left:2mm;bottom:2mm">Pojok kiri atas dan kanan bawah harus terlihat utuh.</div></div>`;
+    document.body.appendChild(d);
+    cetakBersih(d, u.page, "0");
+    setTimeout(() => d.remove(), 8000);
+  };
   const cetak = () => cetakBersih(sheetRef.current, u.page, ukuran === "a4" ? "6mm" : "0");
   const wa = waLink(`Halo, ini kode resi pengiriman Anda: ${induk.resi}\nLacak di ${induk.lacak}/${induk.resi}`);
 
@@ -341,6 +352,7 @@ export default function LabelStudio({ labels, resiId, jenisAwal, induks }: { lab
             <div className="studiobtns">
               <button type="button" className="btn shine" onClick={cetak} disabled={daftar.length === 0}><Icon name="print" size={22} /> Cetak {daftar.length} label{lembarMode ? ` (${lembarList.length} lembar)` : ""}</button>
               <button type="button" className="btn ghost" onClick={() => { setInfo("Di jendela cetak, pilih tujuan “Simpan sebagai PDF”."); setTimeout(cetak, 300); }} disabled={daftar.length === 0}><Icon name="file" size={20} /> Simpan sebagai PDF</button>
+              <button type="button" className="btn ghost" onClick={cetakUji}><Icon name="print" size={20} /> Cetak halaman uji ukuran</button>
             </div>
             <p className="hint">Jendela cetak browser akan terbuka: pilih printer kantor, ukuran kertas sama dengan pilihan di atas, Margin “None/Tidak ada”, Skala 100%. Untuk banyak label dalam satu lembar, pilih “Lembar potong” di Ukuran kertas. Printer Zebra ZD230: di Pengaturan Printer Windows buat ukuran kertas 100 × 150 mm (Printing Preferences, Stock, Size), jenis media “Label with gaps”, lalu kalibrasi sekali. Di jendela cetak Chrome pilih ukuran kertas yang sama, Skala 100% (bukan “Fit/Sesuaikan”), Margin None, matikan Header dan footer. Supaya langsung tercetak tanpa jendela, buka Chrome komputer kasir dengan opsi --kiosk-printing.</p>
           </>
