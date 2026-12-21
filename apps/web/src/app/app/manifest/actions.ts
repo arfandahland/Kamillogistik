@@ -223,3 +223,18 @@ export async function setUkuranKontainer(fd: FormData) {
   const id = str(fd, "id");
   await hasil(id, "manifest_set_ukuran", { p_id: id, p_ukuran: str(fd, "ukuran") }, "Ukuran kontainer tersimpan.");
 }
+
+export async function tundaBelumTersortir(fd: FormData) {
+  const id = str(fd, "id");
+  const r = await staffRpc<{ resiDitunda: number; koliDitunda: number }>("pic_tunda_belum_tersortir", { p_id: id, p_alasan: str(fd, "alasan") });
+  revalidatePath("/app/manifest"); revalidatePath(`/app/manifest/${id}`); revalidatePath("/app");
+  if (r.error) back(id, "e", r.error);
+  back(id, "ok", `${r.data?.resiDitunda ?? 0} resi ditandai tertunda dan dilepas dari manifest. Kasir dan Owner melihatnya di daftar barang tertunda. Sisanya siap Berlayar.`);
+}
+/** Kepala Gudang tujuan memindai barang yang turun dari mobil (stok siap distribusi). */
+export async function pindaiGudang(id: string, kode: string): Promise<{ ok: boolean; pesan: string }> {
+  const r = await staffRpc<{ scanned: number; expected: number }>("manifest_gudang_scan", { p_id: id, p_code: kode });
+  if (r.error || !r.data) return { ok: false, pesan: r.error ?? "Gagal." };
+  revalidatePath(`/app/manifest/${id}`);
+  return { ok: true, pesan: `Cocok. ${r.data.scanned} dari ${r.data.expected} barang sudah terpindai di gudang.` };
+}

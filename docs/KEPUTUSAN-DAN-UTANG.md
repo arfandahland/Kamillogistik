@@ -423,3 +423,9 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - `pic_terima_manifest(p_id, p_foto, p_catatan)`: PIC wajib foto muatan atau catatan minimal 10 huruf. Foto disimpan di `manifest_serah_bukti` (diambil lewat `manifest_serah_bukti_foto`), catatan di manifest.
 - Kapasitas: `manifest_set_ukuran` (20 / 40 / 40HC; kapasitas 24 ton 33 m3, 26 ton 67 m3, 26 ton 76 m3) dan `manifest_muatan` (jumlah kg dan m3 dari berat dan ukuran barang). Hanya peringatan di layar, tidak memblokir.
 - Utang tersisa: memecah satu resi per koli ke beberapa kontainer.
+
+## Alur scan: barang tertunda dan scan di gudang tujuan (migrasi 196, 21 Des 2026)
+- Arahan pemilik: PIC memindai surat jalan Driver, lalu tiap barang yang turun dari mobil. Barang terikat manifest yang tidak terbawa Driver dianggap **tertunda**: PIC menekan "Tunda yang belum tersortir" (`pic_tunda_belum_tersortir`, alasan 10 huruf). Resi yang belum lengkap dilepas dari manifest, ditandai `tertinggal_at`, muncul sebagai peringatan dan di daftar tertinggal (Kasir, Kepala Gudang, Kepala Ops, Owner, Super Admin: `tertinggal_list`), lalu dijadwalkan ulang tanpa resi baru. Resi lain tetap Berlayar.
+- Di tujuan, setelah PIC membongkar, Kepala Gudang memindai tiap barang yang turun dari mobil (`manifest_gudang_scan`, kolom `manifest_items.gudang_scanned_at`). `manifest_gudang_terima` meminta catatan 10 huruf bila ada barang belum dipindai.
+- Alur lain yang sudah ada dan cocok dengan arahan: Kepala Ops menugaskan Driver, PIC menerima lewat scan surat jalan, resi transit (mis. Mamuju) diteruskan lewat resi terusan dan alokasi MV (armada Kamil atau vendor), MV menyelesaikan dengan foto penerima, Finance memantau belum bayar dan jatuh tempo PKS.
+- Belum ada: Driver tujuan (mis. Makassar) yang membawa barang dari pelabuhan ke gudang tidak dicatat per orang; hanya penerimaan gudang yang tercatat.

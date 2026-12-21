@@ -12,7 +12,7 @@ import ResiTambahBaris from "@/components/ResiTambahBaris";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import JagaAntreanBongkar from "@/components/JagaAntreanBongkar";
-import { gudangTerimaManifest, setUkuranKontainer, kunciKontainer, bukaKunciKontainer, pindahCurah, isiCurah, terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
+import { tundaBelumTersortir, gudangTerimaManifest, setUkuranKontainer, kunciKontainer, bukaKunciKontainer, pindahCurah, isiCurah, terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
 import Potong from "@/components/Potong";
 import BackLink from "@/components/BackLink";
 import ReconPanel, { type Recon } from "@/components/ReconPanel";
@@ -70,6 +70,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   const kurang = m.totals.items - m.totals.scanned;
   type Muatan = { kg: number; m3: number; ukuran: string | null; kapKg: number | null; kapM3: number | null; persenKg: number | null; persenM3: number | null; melebihi: boolean; barangTanpaUkuran: number };
   const muatan = ["OPEN", "SEALED"].includes(m.status) && m.mode === "LAUT" && m.sjTujuan === "KONTAINER" && (kasirAsal || picAsal || ops || wh) ? (await staffRpc<Muatan>("manifest_muatan", { p_id: id })).data : null;
+  const gudangSt = m.status === "UNLOADED" && m.perluGudang && atDest ? (await staffRpc<{ scanned: number; expected: number }>("manifest_gudang_status", { p_id: id })).data : null;
   const bukaKasus = m.cases.filter((c) => c.status === "OPEN");
   // Satu kalimat tugas berikutnya untuk peran yang sedang membuka halaman (null bila tidak ada tugas).
   const tugas: string | null =
@@ -205,6 +206,15 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             <FotoDokumen label="Foto muatan dari Driver (atau isi catatan di bawah)" />
             <div className="rbf"><label className="f" htmlFor="pic-catatan">Catatan serah terima (wajib bila tanpa foto, minimal 10 huruf)</label><input id="pic-catatan" name="catatan" autoComplete="off" placeholder="Contoh: dari Driver Andi, segel utuh, muatan lengkap" /></div>
             <SubmitButton steps={["Mencatat penerimaan…"]}>Ya, manifest sudah saya terima</SubmitButton>
+          </form>
+        )}
+
+        {picSiap && sortir && sortir.disortir > 0 && sortir.disortir < sortir.total && !kunci && (
+          <form action={tundaBelumTersortir} className="card rbsek"><input type="hidden" name="id" value={m.id} />
+            <h2 className="cardh">Ada barang yang tidak terbawa Driver?</h2>
+            <p className="muted" style={{ margin: "0 0 8px" }}>{sortir.total - sortir.disortir} barang belum tersortir. Resi yang belum lengkap dilepas dari manifest dan ditandai <b>tertunda</b>; Kasir dan Owner melihatnya, lalu dijadwalkan ulang ke manifest berikutnya. Sisanya bisa Berlayar.</p>
+            <div className="rbf"><label className="f" htmlFor="tunda-alasan">Alasan (minimal 10 huruf)</label><input id="tunda-alasan" name="alasan" required minLength={10} autoComplete="off" placeholder="Contoh: dus 3 tidak ikut dibawa Driver" /></div>
+            <SubmitButton className="btn ghost" steps={["Menunda barang yang belum tersortir…"]}>Tunda yang belum tersortir</SubmitButton>
           </form>
         )}
 
@@ -369,7 +379,9 @@ export default async function ManifestDetail({ params, searchParams }: { params:
           <form action={gudangTerimaManifest} className="card banner"><input type="hidden" name="id" value={m.id} />
             <b>Barang sudah dibongkar PIC di pelabuhan. Sudah sampai di gudang?</b>
             <p className="muted" style={{ margin: "6px 0 10px" }}>Tekan setelah barang fisik tiba di gudang Anda. Selama belum ditekan, tanggung jawab masih di PIC.</p>
-            <div className="rbf"><label className="f" htmlFor="gt-catatan">Catatan (boleh kosong)</label><input id="gt-catatan" name="catatan" autoComplete="off" placeholder="Contoh: tiba pukul 16.00, kondisi baik" /></div>
+            {gudangSt && <><p style={{ margin: "0 0 6px" }}><b>{gudangSt.scanned} dari {gudangSt.expected} barang</b> sudah dipindai di gudang. Pindai tiap barang yang turun dari mobil Driver.</p>
+              <ManifestPindai id={m.id} mode="gudang" /></>}
+            <div className="rbf"><label className="f" htmlFor="gt-catatan">{gudangSt && gudangSt.scanned < gudangSt.expected ? "Catatan (wajib bila ada barang belum dipindai, minimal 10 huruf)" : "Catatan (boleh kosong)"}</label><input id="gt-catatan" name="catatan" autoComplete="off" minLength={gudangSt && gudangSt.scanned < gudangSt.expected ? 10 : undefined} required={!!gudangSt && gudangSt.scanned < gudangSt.expected} placeholder="Contoh: tiba pukul 16.00, kondisi baik" /></div>
             <SubmitButton steps={["Mencatat penerimaan gudang…"]}>Barang sudah diterima gudang</SubmitButton>
           </form>
         )}

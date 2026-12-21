@@ -4,14 +4,14 @@ import { useRouter } from "next/navigation";
 import Pemindai from "./PemindaiLoader";
 import Icon from "./Icon";
 import ArahBadge from "./ui/ArahBadge";
-import { pindaiManifest, bongkarResi, type InfoBongkar } from "@/app/app/manifest/actions";
+import { pindaiManifest, pindaiGudang, bongkarResi, type InfoBongkar } from "@/app/app/manifest/actions";
 import BottomSheet from "./ui/BottomSheet";
 import { tambahAntrean } from "@/lib/offline/queue";
 
 type Hasil = Awaited<ReturnType<typeof pindaiManifest>>;
 
 /** Tambah resi ke manifest (atau cocokkan barang saat bongkar) dengan ketik kode atau pindai kamera beruntun. */
-export default function ManifestPindai({ id, mode }: { id: string; mode: "tambah" | "bongkar" }) {
+export default function ManifestPindai({ id, mode }: { id: string; mode: "tambah" | "bongkar" | "gudang" }) {
   const router = useRouter();
   const [kode, setKode] = useState("");
   const [kamera, setKamera] = useState(false);
@@ -25,12 +25,18 @@ export default function ManifestPindai({ id, mode }: { id: string; mode: "tambah
     let h: Hasil;
     try {
       if (mode === "bongkar" && typeof navigator !== "undefined" && !navigator.onLine) throw new Error("offline");
+      if (mode === "gudang") {
+        h = await pindaiGudang(id, k);
+        setLog((l) => [h, ...l].slice(0, 4));
+        if (h.ok) router.refresh();
+        return h;
+      }
       if (mode === "bongkar") {
         const info = await bongkarResi(id, k);
         if (!info.ok) { h = { ok: false, pesan: info.pesan }; setLog((l) => [h, ...l].slice(0, 4)); return h; }
         if (info.d.koli > 1 && info.d.resi === k.trim().toUpperCase().replace(/[\s_./\\]+/g, "-")) { setBalon({ kode: k, d: info.d }); setQty(info.d.turun > 0 ? info.d.turun : info.d.koli); h = { ok: true, pesan: `Resi ${info.d.resi}: isi jumlah koli yang turun.` }; setLog((l) => [h, ...l].slice(0, 4)); return h; }
       }
-      h = await pindaiManifest(id, mode, k);
+      h = await pindaiManifest(id, mode as "tambah" | "bongkar", k);
     } catch {
       if (mode !== "bongkar") { h = { ok: false, pesan: "Tidak ada sinyal. Coba lagi saat online." }; }
       else {
