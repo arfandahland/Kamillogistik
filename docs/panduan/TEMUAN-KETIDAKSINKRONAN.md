@@ -1,0 +1,120 @@
+# Temuan: aturan dan fungsi yang tidak sinkron (alur depo, 21 Des 2026)
+
+Hasil menelusuri alur PIC Depo dari kode dan fungsi database terbaru (bukan dari dokumen). Belum ada yang diubah. Tiap temuan punya usulan dan siapa yang memutuskan.
+
+Tingkat: **Tinggi** = bisa merusak kontrol atau data nyata; **Sedang** = membingungkan atau bisa menimbulkan selisih; **Rendah** = istilah atau tampilan.
+
+## Ringkasan
+
+| No | Temuan | Tingkat | Keputusan |
+|---|---|---|---|
+| 1 | Kepala Operasional dan MV bisa memberangkatkan tanpa sortir dan kunci PIC | Tinggi | Pemilik |
+| 2 | Tonase dan nama kapal curah tidak wajib sebelum Berlayar | Sedang | Pemilik |
+| 3 | Di tujuan, "Semua lengkap" tanpa alasan; di asal, "Semua sesuai" wajib alasan | Tinggi | Pemilik |
+| 4 | Kasir masih bisa menimpa nomor kontainer setelah PIC mengunci | Tinggi | Teknis |
+| 5 | Perjalanan pelabuhan tujuan ke gudang tujuan tidak tercatat | Tinggi | Pemilik |
+| 6 | Jenis PIC (Kontainer/Curah) hanya dicek saat "tiba", tidak saat bongkar | Sedang | Teknis |
+| 7 | Surat jalan yang dicetak sebelum kunci memuat segel `AUTO-…` | Sedang | Teknis |
+| 8 | Panduan awal PIC usang dan istilah "kurir" tersisa | Rendah | Teknis |
+| 9 | Menu dan teks "Muat" dan "Barang akan tiba" tidak sesuai alur sekarang | Sedang | Teknis |
+| 10 | Pemilihan PIC otomatis selalu orang pertama menurut abjad | Rendah | Pemilik |
+| 11 | Bukti serah terima Driver ke PIC hanya "PIC menekan terima" | Rendah | Pemilik (sudah di catatan utang) |
+| 12 | Kapasitas kontainer tidak dihitung, resi tidak bisa dipecah per koli | Sedang | Pemilik (sudah di catatan utang) |
+
+---
+
+## 1. Berangkat tanpa sortir dan kunci (Tinggi)
+
+**Aturan yang tertulis:** sebelum Berlayar, PIC wajib menerima, mensortir semua barang, dan (kontainer) mengunci kontainer dengan nomor kontainer dan segel asli.
+
+**Yang terjadi di kode:** `manifest_depart` menerima peran `KEPALA_OPS`, `MV`, dan `DEPO`. Pemeriksaan "sudah diterima PIC" dan "semua tersortir" hanya berlaku bila yang menekan adalah `DEPO`. Pemeriksaan kunci kontainer hanya berlaku bila PIC sudah menekan terima. Tombol berangkat juga tampil untuk Kepala Operasional di cabang asal dan untuk MV.
+
+**Akibatnya:** manifest kontainer bisa berangkat dengan segel sementara `AUTO-…`, tanpa sortir, tanpa nomor kontainer asli.
+
+**Usulan:** bila manifest sudah diserahkan ke PIC, hanya PIC yang boleh menekan Berlayar; Kepala Operasional dan MV hanya boleh bila belum ada PIC. Atau izinkan dengan alasan tertulis yang tercatat.
+
+## 2. Tonase curah tidak wajib (Sedang)
+
+**Aturan:** keputusan 18 Des: PIC Curah menandai muatan dan jadwal; tugas di layar berbunyi "Isi tonase dan nama kapal, lalu sortir dan berangkatkan".
+
+**Kode:** `manifest_depart` tidak memeriksa `tonase` maupun `kapalCurah`. Tombol Berlayar tetap jalan.
+
+**Usulan:** wajibkan tonase dan nama kapal untuk `sj_tujuan = 'CURAH'` sebelum Berlayar (satu baris pemeriksaan, sama pola dengan kunci kontainer).
+
+## 3. "Semua lengkap" di tujuan tanpa alasan (Tinggi)
+
+**Di asal:** "Semua sesuai" wajib alasan minimal 10 huruf, konfirmasi, dan masuk audit (migrasi 173).
+
+**Di tujuan:** tombol hijau "Semua N barang lengkap dan baik" memanggil `manifest_accept_all` lalu `manifest_finish_unload` tanpa alasan dan tanpa memindai satu pun barang. Satu ketukan menandai semua diterima, termasuk barang yang sebenarnya tidak ada.
+
+**Akibatnya:** selisih yang seharusnya terdeteksi di pelabuhan tujuan bisa lolos, dan barang tertinggal tidak pernah ditandai.
+
+**Usulan:** samakan dengan di asal: alasan wajib bila tidak ada barang yang dipindai, atau syaratkan minimal sebagian dipindai (misalnya 10 persen atau satu per resi) sebelum tombol hijau aktif.
+
+## 4. Kasir bisa menimpa nomor kontainer setelah dikunci (Tinggi)
+
+**Aturan:** setelah dikunci PIC, isi kontainer tidak bisa diubah; hanya PIC yang bisa membuka (alasan tertulis).
+
+**Kode:** `manifest_unseal` memeriksa `kunciAt` (benar). Tetapi `manifest_update` (form "Data pengangkutan" Kasir) hanya memeriksa status `OPEN` atau `SEALED`, tidak memeriksa `kunciAt`. Kolom `container_no` bisa diganti Kasir setelah PIC mengunci, tanpa jejak alasan.
+
+**Usulan:** `manifest_update` menolak ubah nomor kontainer bila `kunciAt` terisi.
+
+## 5. Pelabuhan tujuan ke gudang tujuan tidak tercatat (Tinggi)
+
+**Kondisi di Makassar (asal):** ada penugasan Driver dari gudang ke depo, surat jalan QR, dan PIC menerima.
+
+**Kondisi di Jakarta (tujuan):** setelah PIC menyelesaikan bongkar, `manifest_finish_unload` langsung mengubah resi menjadi `AT_DEST_HUB` (di gudang tujuan) dan memberi tanggung jawab ke Kepala Gudang. Secara fisik barang masih di pelabuhan. Tidak ada driver, truk, foto, atau penerimaan Kepala Gudang untuk perjalanan pelabuhan ke gudang.
+
+**Akibatnya:** bila barang hilang atau rusak di jalan itu, tidak ada pihak yang tercatat bertanggung jawab. Pelanggan melihat "di gudang" padahal belum.
+
+**Usulan (pilih satu):**
+- A. Tambah status "Diantar ke gudang" dengan driver ditugaskan dan Kepala Gudang menekan terima saat tiba (mirip alur asal).
+- B. Biarkan seperti sekarang dan tulis tegas sebagai aturan: PIC tujuan bertanggung jawab sampai barang diterima fisik di gudang.
+
+## 6. Jenis PIC hanya dicek saat tiba (Sedang)
+
+`manifest_arrive` menolak PIC dengan jenis berbeda. `manifest_accept_all` dan `manifest_finish_unload` tidak memeriksa jenis, hanya cabang. Daftar Masuk (`depo_inbound`) menampilkan semua manifest menuju cabang tanpa menyaring jenis, jadi PIC Curah melihat manifest kontainer dan sebaliknya.
+
+**Usulan:** saring daftar menurut jenis, dan pasang pemeriksaan jenis yang sama di bongkar.
+
+## 7. Surat jalan membawa segel sementara (Sedang)
+
+`manifest_seal` mengisi segel `AUTO-<kode>` untuk kontainer. Setelah PIC mengunci, segel diganti nomor asli. Surat jalan yang sudah dicetak atau dikirim WA sebelum kunci tetap memuat `AUTO-…`, sehingga berbeda dengan fisik di tujuan.
+
+**Usulan:** surat jalan menampilkan "Segel menyusul (dikunci PIC)" selama belum dikunci, dan cetak ulang otomatis setelah dikunci.
+
+## 8. Panduan awal PIC dan istilah (Rendah)
+
+- Panduan awal PIC (`lib/panduanAwal.ts`) masih menyebut tugas "memvalidasi fisik" dan tidak menyebut terima manifest, sortir, kunci kontainer, Berlayar, tiba, bongkar.
+- Panduan awal Kepala Operasional menyebut "lihat kurir" di Armada. Panduan lama Sopir Kontainer (peran sudah digabung ke Driver, migrasi 133) masih ada.
+- Label "Dijemput kurir" di form resi (`CaraMasukField`). Istilah resmi sudah "Driver".
+- Website publik "Kurir kami" tidak diubah (sudah diberitahukan).
+
+## 9. Menu "Muat" dan "Barang akan tiba" (Sedang)
+
+- Halaman **Muat** ("Barang siap muat") masih menjelaskan "Cocokkan fisiknya saat dimuat ke kontainer", padahal muatan dibentuk Kasir dalam manifest dan PIC bekerja dari manifest. Kartu beranda "Lanjut muat… barang siap dimuat ke kontainer" mengarahkan ke konsep lama.
+- Halaman **Barang akan tiba** juga memuat manifest yang akan DIBERANGKATKAN dari cabang asal (bagian "Diserahkan Kepala Operasional"), jadi namanya membingungkan PIC asal.
+
+**Usulan:** ganti nama menjadi "Tugas manifest" (asal: terima dan sortir, tujuan: tiba dan bongkar), dan jadikan Muat hanya daftar informasi atau hapus.
+
+## 10. PIC otomatis selalu yang pertama (Rendah)
+
+`ops_serah_manifest` dan `ops_tugaskan_driver` memilih PIC `ORDER BY full_name LIMIT 1` di cabang dan jenis yang cocok. Bila satu depo punya beberapa PIC, yang kebagian selalu orang yang sama. Fungsi sudah menerima parameter PIC tertentu, tetapi layar Kepala Operasional belum menyediakan pilihan.
+
+**Usulan:** pilihan PIC di layar Kepala Operasional, atau pembagian bergilir.
+
+## 11. Bukti serah terima Driver ke PIC (Rendah)
+
+Rencana 18 Des menyebut bukti serah terima dengan foto dan tanda tangan driver dan PIC (opsional). Yang ada: PIC menekan terima, tercatat waktu dan nama; driver yang ditugaskan tercatat di manifest tetapi tidak menekan apa pun. Tombol "Pindai manifest" di beranda Driver membuka pemindai umum tanpa fungsi serah terima.
+
+## 12. Kapasitas kontainer dan pemecahan resi (Sedang)
+
+Sudah dicatat sebagai utang disengaja: kapasitas kontainer (20 ft, 40 ft, 40 HC) tidak dihitung; pemindahan ke curah hanya per resi utuh. Untuk kiriman besar satu resi bisa lebih besar dari sisa kontainer, dan PIC tidak punya jalan lain selain memindahkan seluruh resi.
+
+---
+
+## Urutan perbaikan yang disarankan
+
+1. **Segera, tanpa mengubah alur bisnis:** nomor 4 (kunci kontainer vs Kasir), 6 (jenis PIC), 2 (tonase wajib), 8 (teks panduan). Semuanya kecil dan aman.
+2. **Perlu keputusan Pemilik:** nomor 1, 3, 5.
+3. **Nanti:** nomor 7, 9, 10, 11, 12.

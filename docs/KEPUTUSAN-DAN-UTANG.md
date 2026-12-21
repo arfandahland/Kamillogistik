@@ -408,3 +408,6 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 
 ## Jalan pintas timbang per kelompok (migrasi 193, 21 Des 2026)
 - Di layar Timbang, kartu "Kelompok cepat" menampilkan tiap kelompok (berat + ukuran sama) yang sudah tercatat di resi (`timbang_kelompok_resi`, maksimal 12). Satu tombol (+1, +5, +10, +20, +30, +40, +50, atau Semua sisa) menyamakan barang berikutnya lewat `measure_items_bulk`, tanpa mengetik ulang. Form timbang utama juga punya tombol jumlah cepat (5 sampai 50) dan tombol simpan menyebut jumlah barang. Ttetap tersedia: "Banyak kelompok sekaligus" untuk menyusun kelompok baru dari awal.
+
+## Panduan PIC Depo dan temuan ketidaksinkronan (21 Des 2026)
+- Narasi pengisi suara, tutorial tertulis PIC Kontainer dan PIC Curah (contoh Makassar ke Jakarta), dan daftar 12 temuan ada di `docs/panduan/`. Temuan nomor 1, 3, dan 5 (berangkat tanpa sortir/kunci oleh Kepala Operasional atau MV, bongkar "Semua lengkap" tanpa alasan, dan perjalanan pelabuhan ke gudang tujuan yang tidak tercatat) menunggu keputusan Pemilik. Belum ada kode yang diubah untuk temuan ini.
