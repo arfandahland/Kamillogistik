@@ -10,6 +10,8 @@ import { BarDok, QrDok } from "@/components/KodeDok";
 import { tanggalWaktu } from "@/lib/brand";
 import { staffRpc } from "@/lib/supabase/server";
 import BackLink from "@/components/BackLink";
+/** Segel otomatis (AUTO-…) bukan segel asli: PIC mengisi segel asli saat mengunci kontainer. */
+const segel = (s: string | null) => (!s ? "-" : s.startsWith("AUTO-") ? "Menyusul (dikunci PIC)" : s);
 
 export const metadata: Metadata = { title: "Cetak Manifest" };
 export const dynamic = "force-dynamic";
@@ -41,7 +43,7 @@ export default async function CetakManifest({ params, searchParams }: { params: 
         <table><tbody>
           <tr><th>Asal</th><td>{m.origin.name} ({m.origin.city})</td><th>Tujuan</th><td>{m.dest.name} ({m.dest.city})</td></tr>
           <tr><th>Kontainer / AWB</th><td>{m.container ?? "-"}</td><th>{m.mode === "UDARA" ? "Penerbangan" : m.mode === "DARAT" ? "Truk" : "Kapal"}</th><td>{m.carrier ?? "-"}</td></tr>
-          <tr><th>Nomor segel</th><td>{m.seal ?? (m.sjTujuan === "CURAH" ? "Kapal curah, tanpa segel" : "-")}</td><th>Berangkat / tiba</th><td>{m.departureAt ? tanggalWaktu(m.departureAt) : "-"} / {m.eta ? tanggalWaktu(m.eta) : "-"}</td></tr>
+          <tr><th>Nomor segel</th><td>{m.sjTujuan === "CURAH" && !m.seal ? "Kapal curah, tanpa segel" : segel(m.seal)}</td><th>Berangkat / tiba</th><td>{m.departureAt ? tanggalWaktu(m.departureAt) : "-"} / {m.eta ? tanggalWaktu(m.eta) : "-"}</td></tr>
         </tbody></table>
         <table className="dok-resi"><thead><tr><th>No</th><th>Kode resi / kode barang</th>{!pelayaran && <th>Pengirim → Penerima</th>}{!pelayaran && <th>Isi barang</th>}<th className="num">Koli</th>{!pelayaran && <th className="num">Berat</th>}<th className="num">Kubikasi</th><th>Cek</th></tr></thead>
           <tbody>{m.shipments.map((s, i) => {

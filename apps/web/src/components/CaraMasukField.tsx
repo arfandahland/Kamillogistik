@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Icon from "./Icon";
 
-/** Dua cara barang masuk: dijemput kurir, atau diantar sendiri oleh pelanggan ke gudang/gerai. */
+/** Dua cara barang masuk: dijemput driver, atau diantar sendiri oleh pelanggan ke gudang/gerai. */
 export default function CaraMasukField({ kotaAsal }: { kotaAsal?: string }) {
   const [v, setV] = useState<"PICKUP" | "DROPOFF">("PICKUP");
   return (
@@ -12,8 +12,8 @@ export default function CaraMasukField({ kotaAsal }: { kotaAsal?: string }) {
         <label className={`masukopt ${v === "PICKUP" ? "on" : ""}`}>
           <input type="radio" name="masuk" value="PICKUP" checked={v === "PICKUP"} onChange={() => setV("PICKUP")} />
           <span className="ci"><Icon name="truck" size={24} /></span>
-          <b>Dijemput kurir</b>
-          <small>Kurir kami datang mengambil barang ke alamat penjemputan.</small>
+          <b>Dijemput driver</b>
+          <small>Driver kami datang mengambil barang ke alamat penjemputan.</small>
         </label>
         <label className={`masukopt ${v === "DROPOFF" ? "on" : ""}`}>
           <input type="radio" name="masuk" value="DROPOFF" checked={v === "DROPOFF"} onChange={() => setV("DROPOFF")} />

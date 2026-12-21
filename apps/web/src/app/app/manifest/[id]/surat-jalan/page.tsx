@@ -11,6 +11,8 @@ import { BarDok, QrDok } from "@/components/KodeDok";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { staffRpc } from "@/lib/supabase/server";
 import BackLink from "@/components/BackLink";
+/** Segel otomatis (AUTO-…) bukan segel asli: PIC mengisi segel asli saat mengunci kontainer. */
+const segel = (s: string | null) => (!s ? "-" : s.startsWith("AUTO-") ? "Menyusul (dikunci PIC)" : s);
 
 export const metadata: Metadata = { title: "Surat Jalan Pelabuhan" };
 export const dynamic = "force-dynamic";
@@ -39,7 +41,7 @@ export default async function SuratJalan({ params }: { params: Promise<{ id: str
         <div style={{ background: "#fff", padding: 10, borderRadius: 12, width: "min(260px, 70vw)" }} dangerouslySetInnerHTML={{ __html: qrSvg(m.code).replace("<svg ", '<svg style="width:100%;height:auto" ') }} />
         <b style={{ fontFamily: "var(--mono)", wordBreak: "break-all" }}>{m.code}</b>
         <div className="small">{m.origin.city} → {m.dest.city} · {m.totals.resi} resi · {m.totals.items} barang</div>
-        <div className="small">{m.container ? `Kontainer ${m.container}` : "Curah"} · Segel {m.seal ?? "-"}{m.voyage ? ` · Voyage ${m.voyage}` : ""}</div>
+        <div className="small">{m.container ? `Kontainer ${m.container}` : "Curah"} · Segel {segel(m.seal)}{m.voyage ? ` · Voyage ${m.voyage}` : ""}</div>
         <div className="small">Perkiraan tiba {m.eta ? tanggalWaktu(m.eta) : "-"}</div>
         <p className="small" style={{ margin: 0 }}>Tunjukkan layar ini ke petugas. Petugas memindai QR untuk membuka manifest.</p>
       </section>
@@ -59,7 +61,7 @@ export default async function SuratJalan({ params }: { params: Promise<{ id: str
           <tr><th>Asal</th><td>{m.origin.name} ({m.origin.city})</td><th>Tujuan</th><td>{m.dest.name} ({m.dest.city})</td></tr>
           <tr><th>{alat}</th><td>{m.carrier ?? "-"}</td><th>Nomor voyage</th><td>{m.voyage ?? "-"}</td></tr>
           <tr><th>{m.mode === "UDARA" ? "Bandara muat" : "Pelabuhan muat"}</th><td>{m.portLoad ?? "-"}</td><th>{m.mode === "UDARA" ? "Bandara bongkar" : "Pelabuhan bongkar"}</th><td>{m.portUnload ?? "-"}</td></tr>
-          <tr><th>Kontainer / AWB</th><td>{m.container ?? "-"}</td><th>Nomor segel</th><td>{m.seal ?? "-"}</td></tr>
+          <tr><th>Kontainer / AWB</th><td>{m.container ?? "-"}</td><th>Nomor segel</th><td>{segel(m.seal)}</td></tr>
           {m.mode === "DARAT" && <tr><th>Sopir</th><td>{md.sopir ?? "-"}{md.sopirHp ? ` · ${md.sopirHp}` : ""}</td><th>Segel box / hub transit</th><td>{md.segelBox ?? "-"} / {md.hubTransit ?? "-"}</td></tr>}
           {m.mode === "UDARA" && <><tr><th>Nomor SMU</th><td>{md.smu ?? "-"}</td><th>Maskapai / penerbangan</th><td>{md.maskapai ?? "-"} {md.penerbangan ?? ""}</td></tr>
             <tr><th>X-Ray</th><td>{({ LOLOS: "Lolos", BELUM: "Belum diperiksa", DITAHAN: "Ditahan" } as Record<string, string>)[md.xray ?? ""] ?? "-"}</td><th>Barang berbahaya ditahan</th><td>{md.berbahaya ?? "Tidak ada"}{md.reroute ? ` · alih: ${md.reroute}` : ""}</td></tr></>}

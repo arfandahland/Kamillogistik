@@ -162,7 +162,7 @@ export async function isiCurah(fd: FormData) {
 
 export async function terimaSemuaManifest(fd: FormData) {
   const id = str(fd, "id");
-  const r = await staffRpc<{ scanned: number }>("manifest_accept_all", { p_id: id });
+  const r = await staffRpc<{ scanned: number }>("manifest_accept_all", { p_id: id, p_alasan: str(fd, "alasan") || null });
   revalidatePath(`/app/manifest/${id}`);
   if (r.error) back(id, "e", r.error);
   back(id, "ok", `Semua ${r.data?.scanned ?? ""} barang diterima sesuai manifest. Periksa lagi bila ada yang rusak, lalu tekan Selesai membongkar.`);
@@ -171,7 +171,7 @@ export async function terimaSemuaManifest(fd: FormData) {
 /** Satu tombol: semua barang lengkap dan baik sesuai daftar manifest. Menandai semua diterima lalu menyelesaikan pembongkaran. */
 export async function bongkarSemuaLengkap(fd: FormData) {
   const id = str(fd, "id");
-  const a = await staffRpc<{ scanned: number }>("manifest_accept_all", { p_id: id });
+  const a = await staffRpc<{ scanned: number }>("manifest_accept_all", { p_id: id, p_alasan: str(fd, "alasan") || null });
   if (a.error) { revalidatePath(`/app/manifest/${id}`); back(id, "e", a.error); }
   const f = await staffRpc<{ resiSelesai: number }>("manifest_finish_unload", { p_id: id, p_note: null });
   revalidatePath("/app/manifest"); revalidatePath(`/app/manifest/${id}`); revalidatePath("/app");

@@ -24,7 +24,7 @@ export default async function DepoMasuk({ searchParams }: { searchParams: Promis
     <main className="wrap narrow stack" style={{ paddingTop: 8 }}>
       <BackLink />
       <h1>Barang akan tiba</h1>
-      <p className="muted" style={{ marginTop: -6 }}>Manifest yang menuju depo Anda. Cocokkan nomor kontainer dan kode segel dengan fisik, buka manifest untuk melihat rincian isi, lalu catat bila ada selisih.</p>
+      <p className="muted" style={{ marginTop: -6 }}>Daftar ini memuat manifest yang akan Anda terima dan berangkatkan di kota asal (bagian Diserahkan Kepala Operasional) serta yang menuju depo Anda di kota tujuan. Cocokkan nomor kontainer dan kode segel dengan fisik, buka manifest untuk melihat rincian isi, lalu catat bila ada selisih.</p>
       {q.error && <div className="err" role="alert">{q.error}</div>}
       {dariOps.length > 0 && (
         <section className="stack" aria-label="Diserahkan Kepala Operasional">

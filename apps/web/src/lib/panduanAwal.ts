@@ -9,8 +9,9 @@ const PINDAI: LangkahTur = { judul: "Pindai label barang", teks: "Arahkan kamera
 
 export const TUR: Record<string, LangkahTur[]> = {
   DEPO: [
-    { judul: "Selamat datang, Admin depo", teks: "Tugas Anda memvalidasi fisik barang di kontainer, manifest, dan depo. Resi dan harga dibuat Kasir; tagihan diurus Finance." },
-    { judul: "Barang akan tiba dan siap muat", teks: "Akan tiba menampilkan manifest, nomor kontainer, dan kode segel untuk dicocokkan. Muat menampilkan barang yang dinyatakan siap kirim oleh gudang." },
+    { judul: "Selamat datang, PIC Depo", teks: "Anda PIC Kontainer atau PIC Curah. Tugas Anda: menerima manifest dari Driver, menyortir barang sesuai surat jalan, mengunci kontainer (PIC Kontainer) atau mengisi kapal dan tonase (PIC Curah), lalu menekan Berlayar." },
+    { judul: "Terima, sortir, kunci", teks: "Buka manifest dari beranda: tekan terima, pindai resi atau barang untuk menyortir, lalu kunci kontainer dengan nomor kontainer dan segel asli. Berlayar baru aktif setelah semuanya selesai." },
+    { judul: "Berlayar dan tiba", teks: "Hanya Anda yang menekan Berlayar untuk manifest yang diserahkan ke Anda. Di pelabuhan tujuan, tekan Sudah sandar, lalu bongkar. Bila ada barang belum dipindai, isi alasan (minimal 10 huruf)." },
     { judul: "Barang langsung ke depo", teks: "Bila barang datang langsung, catat data awalnya di Langsung. Catatan otomatis diteruskan ke Kasir yang membuat resinya." },
     { judul: "Selisih muatan", teks: "Di rincian manifest, catat barang yang kurang (dengan catatan detail) atau barang fisik yang belum terdata. Tidak perlu membuat resi baru." },
   ],
@@ -36,12 +37,6 @@ export const TUR: Record<string, LangkahTur[]> = {
     { judul: "Bukti terima", teks: "Saat barang sampai ke penerima, buka resinya, isi kondisi barang, foto, dan tanda tangan penerima. Wajib agar tidak jadi masalah di kemudian hari." },
     AKUN,
   ],
-  CONTAINER_DRIVER: [
-    { judul: "Selamat datang, Sopir kontainer", teks: "Anda mengangkut muatan sesuai manifest. Ikuti langkah singkat ini." },
-    { judul: "Manifest tugas Anda", teks: "Muatan yang diserahkan ke Anda muncul di menu Manifest. Periksa jumlahnya sebelum berangkat.", sasaran: ["a[href='/app/manifest']"], tuju: { href: "/app/manifest", label: "Buka Manifest" } },
-    { judul: "Terima dan serahkan", teks: "Terima muatan dari Kepala gudang dan serahkan di tujuan lewat Serah terima. Keduanya dikonfirmasi.", sasaran: ["a[href='/app/serah']"] },
-    AKUN,
-  ],
   KEPALA_CABANG: [
     { judul: "Selamat datang, Kepala Cabang", teks: "Anda memantau kinerja dan proses cabang Anda sendiri. Semua halaman hanya untuk dilihat; pekerjaan harian dikerjakan petugas masing-masing." },
     { judul: "Beranda cabang", teks: "Beranda memuat resi, barang yang akan tiba, kendala terbuka, kehadiran hari ini, kas, dan tagihan cabang Anda." },
@@ -51,7 +46,7 @@ export const TUR: Record<string, LangkahTur[]> = {
   KEPALA_OPS: [
     { judul: "Selamat datang, Kepala Operasional", teks: "Anda memimpin operasional gudang: memilih dan menyerahkan manifest siap kirim ke PIC Kontainer atau PIC Curah." },
     { judul: "Tugas serah manifest", teks: "Manifest yang sudah disegel muncul di Tugas. Sistem memilih PIC yang cocok otomatis; cukup ketuk Serahkan.", sasaran: ["a[href='/app/operasi']"] },
-    { judul: "Armada", teks: "Di Armada, lihat kurir yang bebas atau bertugas. Resi kini dicatat Kasir setelah barang ada, jadi tidak ada lagi pesanan jemput dari website." },
+    { judul: "Armada", teks: "Di Armada, lihat driver yang bebas atau bertugas. Resi kini dicatat Kasir setelah barang ada, jadi tidak ada lagi pesanan jemput dari website." },
     AKUN,
   ],
   FINANCE_CABANG: [

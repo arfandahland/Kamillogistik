@@ -53,6 +53,11 @@ DO $$ DECLARE r jsonb; BEGIN
   ASSERT (r->>'disortir')::int = 2, 'status sortir';
   r := public.pic_sortir_semua(current_setting('t.sm')::uuid, 'Barang dipindai massal lewat forklift');
   ASSERT (r->>'total')::int = 2, 'semua sesuai';
+END $$;
+-- 194: kapal curah wajib punya nama kapal dan tonase sebelum Berlayar
+SELECT t.fails($$select public.manifest_depart(current_setting('t.sm')::uuid, 'Kapal Uji', now(), NULL, true)$$, 'tonase curah');
+DO $$ BEGIN
+  PERFORM public.manifest_curah_set(current_setting('t.sm')::uuid, 'KM Uji Curah', 10);
   PERFORM public.manifest_depart(current_setting('t.sm')::uuid, 'Kapal Uji', now(), NULL, true);
 END $$;
 RESET ROLE;

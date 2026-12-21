@@ -411,3 +411,9 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 
 ## Panduan PIC Depo dan temuan ketidaksinkronan (21 Des 2026)
 - Narasi pengisi suara, tutorial tertulis PIC Kontainer dan PIC Curah (contoh Makassar ke Jakarta), dan daftar 12 temuan ada di `docs/panduan/`. Temuan nomor 1, 3, dan 5 (berangkat tanpa sortir/kunci oleh Kepala Operasional atau MV, bongkar "Semua lengkap" tanpa alasan, dan perjalanan pelabuhan ke gudang tujuan yang tidak tercatat) menunggu keputusan Pemilik. Belum ada kode yang diubah untuk temuan ini.
+
+## Perbaikan temuan alur depo (migrasi 194, 21 Des 2026)
+- Setelah manifest diserahkan ke PIC, hanya PIC yang menekan Berlayar (Ops dan MV tidak lagi, tombolnya disembunyikan). Berlayar curah wajib nama kapal dan tonase. Nomor kontainer tidak bisa diubah Kasir setelah PIC mengunci. "Semua lengkap" di tujuan wajib alasan minimal 10 huruf bila ada barang belum dipindai (dicatat di audit `manifest_accept_all`). Jenis PIC dicek juga saat bongkar. Pemilihan PIC otomatis mengutamakan yang manifest aktifnya paling sedikit.
+- `manifest_get` memuat `picNama` dan `picAda`. Surat jalan menampilkan "Menyusul (dikunci PIC)" selama segel masih `AUTO-…`.
+- Belum dibangun: (5) langkah pelabuhan ke gudang tujuan (sementara PIC bertanggung jawab sampai barang diterima gudang), (11) bukti Driver ke PIC, (12) kapasitas kontainer dan pecah per koli.
+- Akun driver produksi (JKT, MKS, SUB) dipulihkan: kata sandi sementara diatur ulang, identitas login diperbaiki, kunci percobaan login dibersihkan. Pemilik wajib mengganti kata sandi setelah masuk.

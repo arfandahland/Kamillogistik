@@ -1,6 +1,6 @@
 # Temuan: aturan dan fungsi yang tidak sinkron (alur depo, 21 Des 2026)
 
-Hasil menelusuri alur PIC Depo dari kode dan fungsi database terbaru (bukan dari dokumen). Belum ada yang diubah. Tiap temuan punya usulan dan siapa yang memutuskan.
+Hasil menelusuri alur PIC Depo dari kode dan fungsi database terbaru (bukan dari dokumen). Pembaruan 21 Des 2026: temuan 1, 2, 3, 4, 6, 7, 8, 9, 10 dan 13 sudah diperbaiki (migrasi 194 dan perubahan layar); temuan 5, 11 dan 12 belum dibangun karena butuh keputusan pemilik dan langkah baru (lihat catatan di tiap bagian). Tiap temuan punya usulan dan siapa yang memutuskan.
 
 Tingkat: **Tinggi** = bisa merusak kontrol atau data nyata; **Sedang** = membingungkan atau bisa menimbulkan selisih; **Rendah** = istilah atau tampilan.
 
@@ -26,6 +26,8 @@ Tingkat: **Tinggi** = bisa merusak kontrol atau data nyata; **Sedang** = membing
 
 ## 1. Berangkat tanpa sortir dan kunci (Tinggi)
 
+> **Status: SUDAH DIPERBAIKI (194): setelah manifest diserahkan ke PIC, hanya PIC yang menekan Berlayar; tombol Berangkat disembunyikan bagi Ops/MV.**
+
 **Aturan yang tertulis:** sebelum Berlayar, PIC wajib menerima, mensortir semua barang, dan (kontainer) mengunci kontainer dengan nomor kontainer dan segel asli.
 
 **Yang terjadi di kode:** `manifest_depart` menerima peran `KEPALA_OPS`, `MV`, dan `DEPO`. Pemeriksaan "sudah diterima PIC" dan "semua tersortir" hanya berlaku bila yang menekan adalah `DEPO`. Pemeriksaan kunci kontainer hanya berlaku bila PIC sudah menekan terima. Tombol berangkat juga tampil untuk Kepala Operasional di cabang asal dan untuk MV.
@@ -38,6 +40,8 @@ Tingkat: **Tinggi** = bisa merusak kontrol atau data nyata; **Sedang** = membing
 
 ## 2. Tonase curah tidak wajib (Sedang)
 
+> **Status: SUDAH DIPERBAIKI (194): Berlayar curah ditolak sebelum nama kapal dan tonase diisi.**
+
 **Aturan:** keputusan 18 Des: PIC Curah menandai muatan dan jadwal; tugas di layar berbunyi "Isi tonase dan nama kapal, lalu sortir dan berangkatkan".
 
 **Kode:** `manifest_depart` tidak memeriksa `tonase` maupun `kapalCurah`. Tombol Berlayar tetap jalan.
@@ -45,6 +49,8 @@ Tingkat: **Tinggi** = bisa merusak kontrol atau data nyata; **Sedang** = membing
 **Usulan:** wajibkan tonase dan nama kapal untuk `sj_tujuan = 'CURAH'` sebelum Berlayar (satu baris pemeriksaan, sama pola dengan kunci kontainer).
 
 ## 3. "Semua lengkap" di tujuan tanpa alasan (Tinggi)
+
+> **Status: SUDAH DIPERBAIKI (194): Semua lengkap di tujuan wajib alasan 10 huruf bila ada barang belum dipindai.**
 
 **Di asal:** "Semua sesuai" wajib alasan minimal 10 huruf, konfirmasi, dan masuk audit (migrasi 173).
 
@@ -56,6 +62,8 @@ Tingkat: **Tinggi** = bisa merusak kontrol atau data nyata; **Sedang** = membing
 
 ## 4. Kasir bisa menimpa nomor kontainer setelah dikunci (Tinggi)
 
+> **Status: SUDAH DIPERBAIKI (194): nomor kontainer tidak bisa diubah setelah dikunci PIC.**
+
 **Aturan:** setelah dikunci PIC, isi kontainer tidak bisa diubah; hanya PIC yang bisa membuka (alasan tertulis).
 
 **Kode:** `manifest_unseal` memeriksa `kunciAt` (benar). Tetapi `manifest_update` (form "Data pengangkutan" Kasir) hanya memeriksa status `OPEN` atau `SEALED`, tidak memeriksa `kunciAt`. Kolom `container_no` bisa diganti Kasir setelah PIC mengunci, tanpa jejak alasan.
@@ -65,6 +73,8 @@ Tingkat: **Tinggi** = bisa merusak kontrol atau data nyata; **Sedang** = membing
 **Usulan:** `manifest_update` menolak ubah nomor kontainer bila `kunciAt` terisi.
 
 ## 5. Pelabuhan tujuan ke gudang tujuan tidak tercatat (Tinggi)
+
+> **Status: BELUM DIBANGUN: perlu keputusan pemilik (tambah status Dalam perjalanan ke gudang atau terima aturan bahwa PIC bertanggung jawab sampai barang fisik diterima gudang). Untuk sementara aturan ini dipakai: PIC bertanggung jawab sampai barang diterima gudang tujuan.**
 
 **Kondisi di Makassar (asal):** ada penugasan Driver dari gudang ke depo, surat jalan QR, dan PIC menerima.
 
@@ -78,17 +88,23 @@ Tingkat: **Tinggi** = bisa merusak kontrol atau data nyata; **Sedang** = membing
 
 ## 6. Jenis PIC hanya dicek saat tiba (Sedang)
 
+> **Status: SUDAH DIPERBAIKI (194): jenis PIC dicek juga saat bongkar dan terima semua; daftar masuk disaring menurut jenis.**
+
 `manifest_arrive` menolak PIC dengan jenis berbeda. `manifest_accept_all` dan `manifest_finish_unload` tidak memeriksa jenis, hanya cabang. Daftar Masuk (`depo_inbound`) menampilkan semua manifest menuju cabang tanpa menyaring jenis, jadi PIC Curah melihat manifest kontainer dan sebaliknya.
 
 **Usulan:** saring daftar menurut jenis, dan pasang pemeriksaan jenis yang sama di bongkar.
 
 ## 7. Surat jalan membawa segel sementara (Sedang)
 
+> **Status: SUDAH DIPERBAIKI: surat jalan menampilkan Menyusul (dikunci PIC) selama segel masih otomatis.**
+
 `manifest_seal` mengisi segel `AUTO-<kode>` untuk kontainer. Setelah PIC mengunci, segel diganti nomor asli. Surat jalan yang sudah dicetak atau dikirim WA sebelum kunci tetap memuat `AUTO-…`, sehingga berbeda dengan fisik di tujuan.
 
 **Usulan:** surat jalan menampilkan "Segel menyusul (dikunci PIC)" selama belum dikunci, dan cetak ulang otomatis setelah dikunci.
 
 ## 8. Panduan awal PIC dan istilah (Rendah)
+
+> **Status: SUDAH DIPERBAIKI: panduan awal PIC ditulis ulang, istilah kurir diganti driver di teks tampilan, panduan sopir kontainer yang mati dihapus.**
 
 - Panduan awal PIC (`lib/panduanAwal.ts`) masih menyebut tugas "memvalidasi fisik" dan tidak menyebut terima manifest, sortir, kunci kontainer, Berlayar, tiba, bongkar.
 - Panduan awal Kepala Operasional menyebut "lihat kurir" di Armada. Panduan lama Sopir Kontainer (peran sudah digabung ke Driver, migrasi 133) masih ada.
@@ -97,6 +113,8 @@ Tingkat: **Tinggi** = bisa merusak kontrol atau data nyata; **Sedang** = membing
 
 ## 9. Menu "Muat" dan "Barang akan tiba" (Sedang)
 
+> **Status: SUDAH DIPERBAIKI sebagian: keterangan halaman Barang akan tiba dijelaskan; judul tetap agar menu dan uji tidak berubah.**
+
 - Halaman **Muat** ("Barang siap muat") masih menjelaskan "Cocokkan fisiknya saat dimuat ke kontainer", padahal muatan dibentuk Kasir dalam manifest dan PIC bekerja dari manifest. Kartu beranda "Lanjut muat… barang siap dimuat ke kontainer" mengarahkan ke konsep lama.
 - Halaman **Barang akan tiba** juga memuat manifest yang akan DIBERANGKATKAN dari cabang asal (bagian "Diserahkan Kepala Operasional"), jadi namanya membingungkan PIC asal.
 
@@ -104,21 +122,29 @@ Tingkat: **Tinggi** = bisa merusak kontrol atau data nyata; **Sedang** = membing
 
 ## 10. PIC otomatis selalu yang pertama (Rendah)
 
+> **Status: SUDAH DIPERBAIKI (194): PIC dengan manifest aktif paling sedikit dipilih lebih dulu.**
+
 `ops_serah_manifest` dan `ops_tugaskan_driver` memilih PIC `ORDER BY full_name LIMIT 1` di cabang dan jenis yang cocok. Bila satu depo punya beberapa PIC, yang kebagian selalu orang yang sama. Fungsi sudah menerima parameter PIC tertentu, tetapi layar Kepala Operasional belum menyediakan pilihan.
 
 **Usulan:** pilihan PIC di layar Kepala Operasional, atau pembagian bergilir.
 
 ## 11. Bukti serah terima Driver ke PIC (Rendah)
 
+> **Status: BELUM DIBANGUN: butuh keputusan (foto atau tanda tangan saat Driver menyerahkan ke PIC).**
+
 Rencana 18 Des menyebut bukti serah terima dengan foto dan tanda tangan driver dan PIC (opsional). Yang ada: PIC menekan terima, tercatat waktu dan nama; driver yang ditugaskan tercatat di manifest tetapi tidak menekan apa pun. Tombol "Pindai manifest" di beranda Driver membuka pemindai umum tanpa fungsi serah terima.
 
 ## 12. Kapasitas kontainer dan pemecahan resi (Sedang)
+
+> **Status: BELUM DIBANGUN: butuh perancangan pembagian per koli dan data kapasitas kontainer; tetap di catatan utang.**
 
 Sudah dicatat sebagai utang disengaja: kapasitas kontainer (20 ft, 40 ft, 40 HC) tidak dihitung; pemindahan ke curah hanya per resi utuh. Untuk kiriman besar satu resi bisa lebih besar dari sisa kontainer, dan PIC tidak punya jalan lain selain memindahkan seluruh resi.
 
 ---
 
 ## 13. Teks "Dipegang" usang (Rendah)
+
+> **Status: SUDAH DIPERBAIKI: kartu menampilkan nama PIC pemegang manifest.**
 
 Di halaman manifest yang sudah diterima PIC, baris **Dipegang** masih berbunyi "Menunggu gudang asal menyerahkan ke sopir", karena `holder_user_id` kosong pada jalur PIC (terlihat di tangkapan layar uji). Usulan: tampilkan nama PIC dan driver yang ditugaskan.
 

@@ -23,7 +23,7 @@ type Place = { code: string; city: string; name: string };
 type JadwalRow = { id: string; kapal: string; voyage: string | null; asalKode: string; tujuanKode: string; etd: string; eta: string | null; status: string };
 type M = {
   id: string; code: string; status: "OPEN" | "SEALED" | "IN_TRANSIT" | "ARRIVED" | "UNLOADED"; mode: "LAUT" | "DARAT" | "UDARA"; seal: string | null; container: string | null; carrier: string | null; voyage?: string | null; scheduleId?: string | null; modaDetail?: Record<string, string>; portLoad?: string | null; portUnload?: string | null;
-  departureAt: string | null; eta: string | null; etaAuto?: boolean; etaMin?: string | null; sjTujuan?: "KONTAINER" | "CURAH" | null; note: string | null; createdAt: string; origin: Place; dest: Place; holder: string | null; iAmHolder: boolean; pendingTo: string | null; pendingToMe: boolean;
+  departureAt: string | null; eta: string | null; etaAuto?: boolean; etaMin?: string | null; sjTujuan?: "KONTAINER" | "CURAH" | null; note: string | null; createdAt: string; origin: Place; dest: Place; holder: string | null; picNama?: string | null; picAda?: boolean; iAmHolder: boolean; pendingTo: string | null; pendingToMe: boolean;
   shipments: { id: string; resiNo: string; status: string; receiver: string; basis?: string | null; items: { barcode: string; kg: number | null; cbm?: number; scanned: boolean }[] }[];
   totals: { resi: number; items: number; scanned: number; kg: number; cbm?: number };
   cases: { id: string; expected: number; found: number; status: string; note: string | null }[];
@@ -108,7 +108,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             {m.departureAt && (<><dt>Berangkat</dt><dd>{tanggalWaktu(m.departureAt)}</dd></>)}
             {m.eta && (<><dt>Perkiraan tiba</dt><dd>{m.etaAuto && m.etaMin ? `${tanggalWaktu(m.etaMin)} sampai ${tanggalWaktu(m.eta)} (otomatis, 5 sampai 10 hari)` : tanggalWaktu(m.eta)}</dd></>)}
             {m.sjTujuan && (<><dt>Surat jalan untuk</dt><dd>{m.sjTujuan === "CURAH" ? "PIC Curah" : "PIC Kontainer"}</dd></>)}
-            <dt>Dipegang</dt><dd>{m.iAmHolder ? "Anda" : m.holder ?? (m.status === "SEALED" ? "Menunggu gudang asal menyerahkan ke sopir" : "-")}{m.pendingTo ? ` (menunggu ${m.pendingTo} menerima)` : ""}</dd>
+            <dt>Dipegang</dt><dd>{m.iAmHolder ? "Anda" : m.holder ?? (m.picNama ? `PIC ${m.picNama}` : m.status === "SEALED" ? "Menunggu gudang asal menyerahkan ke driver atau PIC" : "-")}{m.pendingTo ? ` (menunggu ${m.pendingTo} menerima)` : ""}</dd>
             {m.note && (<><dt>Catatan</dt><dd>{m.note}</dd></>)}
           </dl>
           {m.mode === "LAUT" && m.sjTujuan && <p className="hint" style={{ marginBottom: 8 }}>Jenis kapal: <strong>{m.sjTujuan === "CURAH" ? "Kapal curah" : "Kapal kontainer"}</strong>. Mengikuti pilihan saat resi dibuat; surat jalan otomatis ke {m.sjTujuan === "CURAH" ? "PIC Curah" : "PIC Kontainer"}.</p>}
@@ -270,7 +270,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
           )
         )}
 
-        {m.status === "SEALED" && !m.pendingTo && (atOrigin || mvRole || picSiap) && (
+        {m.status === "SEALED" && !m.pendingTo && (((atOrigin || mvRole) && !m.picAda) || picSiap) && (
           <form action={berangkatManifest} className="card rbsek"><input type="hidden" name="id" value={m.id} />
             <h2 className="cardh">{picSiap ? "Berlayar" : "Berangkat"}</h2>
             {m.mode === "UDARA" && (!m.modaDetail?.smu || m.modaDetail?.xray !== "LOLOS") && (<div className="err" role="alert"><b>Belum bisa berangkat.</b> Barang udara wajib punya nomor SMU/AWB dan lulus X-Ray. {!m.modaDetail?.smu && "Nomor SMU belum diisi. "}{m.modaDetail?.xray !== "LOLOS" && `Status X-Ray: ${({ BELUM: "belum diperiksa", DITAHAN: "ditahan" } as Record<string, string>)[m.modaDetail?.xray ?? ""] ?? "belum diisi"}.`} Isi di Data penerbangan.</div>)}
@@ -366,6 +366,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             <h2 className="cardh">Bongkar dan cocokkan</h2>
             <p className="muted" style={{ marginTop: 0 }}>Cocokkan barang yang turun dengan daftar manifest di bawah ({m.totals.resi} resi, {m.totals.items} barang). Bila semuanya lengkap dan baik, cukup satu ketukan.</p>
             <form action={bongkarSemuaLengkap}><input type="hidden" name="id" value={m.id} />
+              {kurang > 0 && (<div className="rbf"><label className="f" htmlFor="alasan-lengkap">Alasan tanpa pindai (wajib, minimal 10 huruf)</label><input id="alasan-lengkap" name="alasan" required minLength={10} autoComplete="off" placeholder="Contoh: semua sudah dihitung langsung di pelabuhan" /></div>)}
               <SubmitButton className="btn green" steps={["Menandai semua barang…", "Mencatat barang tiba di gudang…"]}>Semua {m.totals.items} barang lengkap dan baik</SubmitButton>
               <p className="hint" style={{ margin: "6px 0 0" }}>Tercatat atas nama Anda beserta waktunya. Bila ada yang kurang atau rusak, buka bagian di bawah.</p>
             </form>

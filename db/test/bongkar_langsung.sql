@@ -24,8 +24,10 @@ SELECT t.as_user('00000000-0000-0000-0000-00000000000b');
 DO $$ BEGIN ASSERT public.manifest_arrive(current_setting('t.dm')::uuid)->>'status' = 'ARRIVED', 'Kepala gudang tujuan menandai tiba'; END $$;
 -- Staf gudang Makassar membongkar dengan satu tombol, tanpa serah terima dan tanpa pindai
 SELECT t.as_user('00000000-0000-0000-0000-00000000000a');
+SELECT t.fails($$select public.manifest_accept_all(current_setting('t.dm')::uuid)$$, 'belum dipindai');
+SELECT t.fails($$select public.manifest_accept_all(current_setting('t.dm')::uuid, 'pendek')$$, 'belum dipindai');
 DO $$ DECLARE r jsonb; BEGIN
-  r := public.manifest_accept_all(current_setting('t.dm')::uuid);
+  r := public.manifest_accept_all(current_setting('t.dm')::uuid, 'Semua sudah dicek langsung di pelabuhan');
   ASSERT (r->>'scanned')::int = 2 AND (r->>'expected')::int = 2, 'terima semua sesuai manifest';
   r := public.manifest_finish_unload(current_setting('t.dm')::uuid, NULL);
   ASSERT r->>'status' = 'UNLOADED' AND (r->>'resiSelesai')::int = 1 AND r->>'selisih' = 'false', 'bongkar selesai tanpa selisih';
