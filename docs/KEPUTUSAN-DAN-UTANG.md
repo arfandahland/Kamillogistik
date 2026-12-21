@@ -378,3 +378,14 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - Daftar resi (`/app/riwayat`) rapi: kolom sejajar, status berlencana, paginasi "Menampilkan 1-7 dari 7".
 - Empty state manifest diseragamkan (ikon, teks, tombol Buat manifest untuk Kasir).
 - Utang: halaman Cari kosong sebelum mengetik (usulan: tampilkan resi terakhir); tangkapan layar `fullPage` tampak kosong karena animasi muncul-saat-gulir (bukan galat).
+
+## Perbaikan temuan audit alur (migrasi 189, 21 Des 2026)
+- Kasir tidak bisa membatalkan resi yang uang loketnya sudah tercatat atau yang punya setoran COD menunggu (pengembalian dana lewat Pemilik).
+- Gerbang "belum lunas" saat ambil sendiri di gudang dicabut lagi: sesuai keputusan 135, hanya tanda, bukan kunci.
+- Kurir boleh mencatat uang COD sebelum invoice terbit. Finance Pusat yang mengonfirmasi, memakai invoice aktif saat itu. Antrean Finance menandai "COD menunggu invoice".
+- Serah terima antar petugas: pemberi bisa menarik, penerima bisa menolak (status DIBATALKAN/DITOLAK, alasan wajib).
+- Antrean pesanan depo/Sales: batas 1000, yang aktif di atas, dihitung koli yang sudah dibuatkan resi.
+- Kasir boleh menetapkan tagihan BORONGAN tanpa data timbang (kendaraan, alat berat).
+- Revisi tujuan resi COD ke luar Sulawesi Selatan ditolak.
+- Hapus permanen resi (Super Admin) tidak menghapus pesanan induk; hanya melepas tautan.
+- Tagihan Kasir ditandai basi bila bobot resi berubah setelahnya; Finance diberi peringatan.
