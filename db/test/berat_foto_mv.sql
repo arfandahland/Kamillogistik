@@ -47,6 +47,30 @@ DO $$ DECLARE r jsonb; BEGIN
   ASSERT (r->>'total')::bigint = 750000, 'Finance mengetik 40 kg tetap ditagih 250 kg terbesar (250 x 3000): ' || r::text;
 END $$;
 
+-- 191: terbesar PER BARANG. Resi 2 barang: A = 40 kg (kecil), B = 10 kg tapi volume 100x100x100 = 250 kg.
+-- Dulu: terbesar dari jumlah (50 kg aktual vs 250 kg volume) = 250. Sekarang: 40 + 250 = 290 kg.
+SELECT t.as_user(current_setting('t.ka')::uuid);
+DO $$ DECLARE r jsonb; BEGIN
+  r := public.create_shipment_full(current_setting('t.mk')::uuid,'LAUT','Budi','0811','Rina','0844','Jl. Perintis No. 3, Makassar','{"province":"Sulawesi Selatan","regency":"Kota Makassar","district":"Panakkukang","village":"Pandang","code":"73.71.07.1001"}'::jsonb, 2, NULL, NULL, 'DROPOFF', NULL, NULL, NULL,
+    '{"contents":"Campur","extra":{"asuransi":false,"packingKayu":"TOLAK","rincian":[{"nama":"Campur","qty":2}],"ketentuanSetuju":true,"ketentuanVer":1,"suratJalanKembali":false,"caraBayar":"TRANSFER"}}'::jsonb);
+  PERFORM set_config('t.r3', r->>'id', false);
+END $$;
+RESET ROLE;
+UPDATE public.shipment_items SET weight_kg = 40, l_cm = 10, w_cm = 10, h_cm = 10 WHERE barcode = (SELECT min(barcode) FROM public.shipment_items WHERE shipment_id = current_setting('t.r3')::uuid);
+UPDATE public.shipment_items SET weight_kg = 10, l_cm = 100, w_cm = 100, h_cm = 100 WHERE barcode = (SELECT max(barcode) FROM public.shipment_items WHERE shipment_id = current_setting('t.r3')::uuid);
+UPDATE public.shipments SET status = 'SORTED_INVOICED' WHERE id = current_setting('t.r3')::uuid;
+SELECT t.as_user(current_setting('t.ka')::uuid);
+DO $$ DECLARE r jsonb; BEGIN
+  r := public.resi_set_tagihan(current_setting('t.r3')::uuid, 'KG', 'TERBESAR', 1000, '[]'::jsonb, false);
+  ASSERT (r->>'qty')::numeric = 290, 'terbesar per barang: 40 + 250 = 290 kg, bukan 250: ' || r::text;
+END $$;
+SELECT t.as_user(current_setting('t.fi')::uuid);
+DO $$ DECLARE r jsonb; BEGIN
+  r := public.invoice_issue(current_setting('t.r3')::uuid, 'KG', 1, 1000, '[]'::jsonb, NULL, NULL);
+  ASSERT (r->>'total')::bigint = 290000, 'invoice Finance juga 290 kg per barang: ' || r::text;
+END $$;
+RESET ROLE;
+
 -- ===== 2. Foto barang =====
 SELECT t.as_user(current_setting('t.hb')::uuid);
 DO $$ DECLARE r jsonb; BEGIN

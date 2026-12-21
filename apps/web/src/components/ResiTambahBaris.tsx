@@ -18,7 +18,7 @@ export default function ResiTambahBaris({ c, manifestId, aksi }: { c: Cand; mani
       </button>
       <form action={aksi}><input type="hidden" name="id" value={manifestId} /><input type="hidden" name="kode" value={c.resiNo} /><button className="btn sm">Tambah</button></form>
       <BottomSheet open={buka} onClose={() => setBuka(false)} judul={`Resi ${c.resiNo}`}>
-        <dl className="ringkas">
+        <dl className="ringkas-dl">
           <div><dt>Penerima</dt><dd>{c.receiver}</dd></div>
           <div><dt>Jumlah barang</dt><dd>{c.items}</dd></div>
           <div><dt>Berat</dt><dd>{kg}</dd></div>

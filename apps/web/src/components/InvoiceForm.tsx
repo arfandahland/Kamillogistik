@@ -10,12 +10,13 @@ const rp = (n: number) => "Rp" + Math.round(n).toLocaleString("id-ID");
 const SARAN = ["Ongkos jemput", "Ongkir antar ke alamat", "Packing kayu", "Biaya pick up", "Asuransi", "Biaya lain"];
 
 /** Kasir menerbitkan invoice: harga satuan diisi manual (per kg, per m3, atau borongan) + baris biaya bebas. Tanpa tarif otomatis. */
-export default function InvoiceForm({ id, aktualKg, volumeKg, volumeM3, ada, judul, basisKunci = null, udara = false, biayaAwal = [], minKg = 50, komponen, dasar = "", aksi, mode = "finance", awal: tk }: { aksi?: (fd: FormData) => Promise<void>; mode?: "finance" | "kasir"; awal?: TagihanKasir; komponen?: { baris: string[]; borongan: boolean }; dasar?: string; minKg?: number; biayaAwal?: { ket: string; jumlah: number }[]; id: string; aktualKg: number; volumeKg: number; volumeM3: number; ada: boolean; judul: string; basisKunci?: "KG" | "M3" | null; udara?: boolean }) {
+export default function InvoiceForm({ id, aktualKg, volumeKg, terbesarKg, volumeM3, ada, judul, basisKunci = null, udara = false, biayaAwal = [], minKg = 50, komponen, dasar = "", aksi, mode = "finance", awal: tk }: { aksi?: (fd: FormData) => Promise<void>; mode?: "finance" | "kasir"; awal?: TagihanKasir; komponen?: { baris: string[]; borongan: boolean }; dasar?: string; minKg?: number; biayaAwal?: { ket: string; jumlah: number }[]; id: string; aktualKg: number; volumeKg: number; terbesarKg?: number; volumeM3: number; ada: boolean; judul: string; basisKunci?: "KG" | "M3" | null; udara?: boolean }) {
   const MIN_KG = minKg; // berat tagih minimal: 50 kg (dekat) atau 100 kg (pelosok), berapa pun ukuran dan timbangannya
   const awal: "KG" | "M3" = udara ? "KG" : basisKunci ?? "KG";
   const [satuan, setSatuan] = useState<"KG" | "M3" | "BORONGAN">(awal);
   // Berat tagih FIX (arahan pemilik): selalu yang terbesar dari berat aktual dan berat volume, dibulatkan ke atas, minimal MIN_KG.
-  const kgFix = Math.ceil(Math.max(aktualKg, volumeKg, MIN_KG));
+  const kgTerbesar = terbesarKg ?? Math.max(aktualKg, volumeKg);
+  const kgFix = Math.ceil(Math.max(kgTerbesar, MIN_KG));
   const [jumlah, setJumlah] = useState(awal === "M3" ? String(volumeM3 ? Math.max(0.01, volumeM3) : "") : String(kgFix));
   const [harga, setHarga] = useState(tk?.tarif ? String(tk.tarif) : "");
   const [ppn, setPpn] = useState(!!tk?.ppnAktif);
@@ -45,11 +46,12 @@ export default function InvoiceForm({ id, aktualKg, volumeKg, volumeM3, ada, jud
       {(basisKunci || udara) && <p className="hint" style={{ margin: 0 }}>{udara ? "Pengiriman udara ditagih per kg (standar IATA)." : `Pelanggan ini ditagih per ${basisKunci === "KG" ? "kg" : "m³"} sesuai kontraknya.`}</p>}
       {satuan === "KG" && (
         <div className="beratfix" aria-label="Rincian berat tagih">
-          <div><small>Berat aktual</small><b className="mono">{aktualKg.toLocaleString("id-ID")} kg</b></div>
-          <div><small>Berat volume</small><b className="mono">{volumeKg.toLocaleString("id-ID")} kg</b></div>
+          <div><small>Berat aktual (jumlah)</small><b className="mono">{aktualKg.toLocaleString("id-ID")} kg</b></div>
+          <div><small>Berat volume (jumlah)</small><b className="mono">{volumeKg.toLocaleString("id-ID")} kg</b></div>
+          <div><small>Terbesar per barang</small><b className="mono">{kgTerbesar.toLocaleString("id-ID")} kg</b></div>
           <div><small>Minimal</small><b className="mono">{MIN_KG.toLocaleString("id-ID")} kg</b></div>
           <div className="fix"><small>Berat tagih (fix)</small><b className="mono">{kgFix.toLocaleString("id-ID")} kg</b></div>
-          <p className="hint">Yang ditagih selalu berat terbesar dari timbangan gudang (aktual atau volume), dibulatkan ke atas, dan paling sedikit {MIN_KG} kg.{kgFix === MIN_KG && Math.max(aktualKg, volumeKg) < MIN_KG ? ` Barang ini di bawah ${MIN_KG} kg, jadi ditagih ${MIN_KG} kg.` : volumeKg > aktualKg ? " Barang ini kena berat volume." : " Barang ini kena berat aktual."}</p>
+          <p className="hint">Tiap barang ditagih berat yang terbesar antara timbangan dan volumenya, lalu dijumlahkan, dibulatkan ke atas, dan paling sedikit {MIN_KG} kg.{kgFix === MIN_KG && kgTerbesar < MIN_KG ? ` Total di bawah ${MIN_KG} kg, jadi ditagih ${MIN_KG} kg.` : ""}</p>
         </div>
       )}
       {satuan !== "BORONGAN" && <><label className="f" htmlFor={mode === "kasir" ? "tg-jumlah" : "inv-jumlah"}>Jumlah dari timbangan gudang ({satuan === "KG" ? "kg" : "m³"})</label>

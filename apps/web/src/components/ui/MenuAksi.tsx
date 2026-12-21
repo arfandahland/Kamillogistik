@@ -20,7 +20,7 @@ export default function MenuAksi({ judul = "Aksi", aksi, label = "Aksi lainnya",
     <>
       <button type="button" className={teks ? "btn ghost sm" : "iconbtn"} aria-label={label} aria-haspopup="dialog" onClick={() => setBuka(true)}><Icon name="more" size={22} />{teks}</button>
       <BottomSheet open={buka} onClose={() => setBuka(false)} judul={judul}>
-        {ringkas && ringkas.length > 0 && <dl className="ringkas">{ringkas.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+        {ringkas && ringkas.length > 0 && <dl className="ringkas-dl">{ringkas.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
         <ul className="aksilist">
           {aksi.map((a, i) => {
             const isi = <><span className="aksiico"><Icon name={a.ikon ?? (a.salin ? "copy" : a.wa ? "share" : "arrow")} size={20} /></span><span className="aksitx"><b>{a.t}</b>{a.d && <small>{a.d}</small>}</span></>;

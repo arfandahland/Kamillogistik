@@ -123,8 +123,8 @@ SELECT t.fails($$select public.measure_shipment((select v::uuid from t.state whe
 SELECT t.fails($$select public.measure_shipment((select v::uuid from t.state where k='sid'),'[{"weightKg":-1},{"weightKg":2}]')$$, 'Berat');
 DO $$ DECLARE m jsonb; BEGIN
   m := public.measure_shipment((SELECT v::uuid FROM t.state WHERE k='sid'),
-    '[{"weightKg":5,"lCm":80,"wCm":50,"hCm":50},{"weightKg":3}]');
-  ASSERT (m->>'weighed')::boolean AND (m->>'totalKg')::numeric = 8 AND (m->>'volumeKg')::numeric = 50, 'data timbang: ' || m::text;
+    '[{"weightKg":5,"lCm":80,"wCm":47,"hCm":50},{"weightKg":3}]');
+  ASSERT (m->>'weighed')::boolean AND (m->>'totalKg')::numeric = 8 AND (m->>'volumeKg')::numeric = 47, 'data timbang: ' || m::text;
 END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000001');
 DO $$ BEGIN INSERT INTO t.state VALUES ('finpusat', (public.owner_create_staff('finpusat@x.id','Finance Pusat Alur','FINANCE',NULL,'Sandi1234'))->>'userId'); END $$;
