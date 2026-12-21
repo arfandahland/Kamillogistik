@@ -100,6 +100,7 @@ psql_run "-d $DB" < test/marketing.sql
 psql_run "-d $DB" < test/depo_jenis.sql
 psql_run "-d $DB" < test/tertunda_gudang.sql
 psql_run "-d $DB" < test/menu_kapal.sql
+psql_run "-d $DB" < test/alur_lengkap.sql
 psql_run "-d $DB" < test/kasir_keuangan.sql
 psql_run "-d $DB" < test/pengeluaran.sql
 psql_run "-d $DB" < test/resi_terusan.sql
