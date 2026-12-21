@@ -11,6 +11,9 @@ export function cetakBersih(el: HTMLElement | null, page: string, margin = "0"):
 html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; color: #000 !important; height: auto !important; min-height: 0 !important; overflow: visible !important; display: block !important; }
 body::before, body::after { content: none !important; display: none !important; }
 html body .sheet.printonly > :last-child, html body .sheet.printonly > :last-child .lbl:last-child { break-after: auto !important; page-break-after: auto !important; }
+/* Tinggi label dikurangi 0,6 mm supaya pembulatan printer tidak mendorong sisa ke halaman kedua (penyebab label kosong ekstra di printer thermal). */
+html body .sheet.printonly .lbl:not(.lhalf) { height: calc(var(--lh) - 0.6mm) !important; max-height: calc(var(--lh) - 0.6mm) !important; }
+html body .sheet.printonly .lpair { height: calc(var(--lh) - 0.6mm) !important; }
 html body .sheet.printonly { display: grid !important; position: static !important; visibility: visible !important; transform: none !important; gap: 0 !important; margin: 0 !important; padding: 0 !important; }`;
     const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${document.title.replace(/[<>&]/g, "")}</title><base href="${location.origin}/">${links}<style>${gaya}</style></head><body>${el.outerHTML}</body></html>`;
     const f = document.createElement("iframe");
