@@ -124,7 +124,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
                   <input id="hp_penerima" name="hp_penerima" inputMode="tel" placeholder="Contoh: 0812 3456 7890" required defaultValue={dr?.hpPenerima ?? ""} />
                 </div>
               </div>
-              <p className="hint">Wajib diisi dan benar. Dipakai kurir dan tim untuk menghubungi penerima.</p>
+              <p className="hint">Wajib diisi dan benar. Dipakai driver dan tim untuk menghubungi penerima.</p>
               <div className="rbf">
                 <label className="f" htmlFor="alamat">Alamat lengkap penerima (jalan, nomor, patokan)</label>
                 <textarea id="alamat" name="alamat" required minLength={5} defaultValue={dr?.alamatPenerima ?? ""} />
@@ -217,7 +217,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
                 <label className="f" htmlFor="refpel">Nomor referensi pelanggan, misalnya PO (boleh kosong)</label>
                 <input id="refpel" name="refpel" maxLength={60} autoComplete="off" />
               </div>
-              <p className="hint">Semua isian di atas ikut terbaca petugas gudang, kurir, dan Finance pada resi ini.</p>
+              <p className="hint">Semua isian di atas ikut terbaca petugas gudang, driver, dan Finance pada resi ini.</p>
             </section>
           </LangkahResi>
         </form>

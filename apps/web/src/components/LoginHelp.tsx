@@ -11,7 +11,7 @@ const OPSI: Opsi[] = [
   { id: "terkunci", judul: "Akun terkunci", ket: "Terlalu banyak percobaan masuk", icon: "lock",
     pesan: (c) => `${sapa} Akun saya terkunci karena terlalu banyak percobaan masuk. Mohon dibantu membukanya.${c}\n\nTerima kasih.` },
   { id: "baru", judul: "Akun belum terdaftar", ket: "Petugas baru, minta didaftarkan", icon: "user",
-    pesan: (c) => `${sapa} Saya belum punya akun aplikasi dan mohon didaftarkan.${c}\n\nNama lengkap:\nPeran (kurir / gudang / kasir / lainnya):\nBekerja di (cabang atau mitra):\n\nTerima kasih.` },
+    pesan: (c) => `${sapa} Saya belum punya akun aplikasi dan mohon didaftarkan.${c}\n\nNama lengkap:\nPeran (driver / gudang / kasir / lainnya):\nBekerja di (cabang atau mitra):\n\nTerima kasih.` },
   { id: "error", judul: "Tidak bisa dibuka", ket: "Halaman macet atau muncul galat", icon: "alert",
     pesan: (c) => `${sapa} Aplikasi tidak bisa saya buka atau macet saat masuk.${c}\n\nYang terlihat di layar:\nPerangkat (merek HP):\n\nTerima kasih.` },
   { id: "lain", judul: "Pertanyaan lain", ket: "Tanya tentang penggunaan aplikasi", icon: "chat",

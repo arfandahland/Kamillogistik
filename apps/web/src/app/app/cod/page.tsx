@@ -23,7 +23,7 @@ export default async function Cod({ searchParams }: { searchParams: Promise<{ s?
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <BackLink />
       <div className="pghead"><div><h1>Setoran COD</h1>
-        <p className="muted">Kurir hanya mencatat uang COD yang diterima, boleh sebelum invoice terbit. Yang mengonfirmasi uangnya adalah Finance Pusat (Kasir dan gudang hanya melihat). Tagihan baru lunas setelah Finance mencocokkan uangnya; bila invoice belum terbit, terbitkan dulu lewat Resi belum ditagih.</p></div></div>
+        <p className="muted">Driver hanya mencatat uang COD yang diterima, boleh sebelum invoice terbit. Yang mengonfirmasi uangnya adalah Finance Pusat (Kasir dan gudang hanya melihat). Tagihan baru lunas setelah Finance mencocokkan uangnya; bila invoice belum terbit, terbitkan dulu lewat Resi belum ditagih.</p></div></div>
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {(sp.e || r.error) && <div className="err" role="alert">{sp.e ?? r.error}</div>}
       <div className="chips">{Object.entries(ST).map(([k, v]) => <Link key={k} className={`chip${status === k ? " on" : ""}`} href={`/app/cod?s=${k}`}>{v}</Link>)}</div>
@@ -34,7 +34,7 @@ export default async function Cod({ searchParams }: { searchParams: Promise<{ s?
             <div><Link href={`/app/resi/${c.shipmentId}`}><b>{c.resiNo}</b></Link><div className="muted small">{c.invoiceNo ?? "invoice belum terbit"} · dicatat {c.by} · {tanggalWaktu(c.collectedAt)}</div></div>
             <div style={{ textAlign: "right" }}><b>{rupiah(c.amount)}</b><span className={`pill ${c.status === "DITERIMA" ? "ok" : c.status === "DITOLAK" ? "bad" : "wait"}`}>{ST[c.status]}</span></div>
           </div>
-          {c.note && <p className="muted small">Catatan kurir: {c.note}</p>}
+          {c.note && <p className="muted small">Catatan driver: {c.note}</p>}
           {c.status !== "MENUNGGU" && <p className="muted small">{c.status === "DITERIMA" ? `Diterima Finance ${rupiah(c.receivedAmount ?? c.amount)}` : "Ditolak"}{c.decisionNote ? `: ${c.decisionNote}` : ""}</p>}
           {bisa && c.status === "MENUNGGU" && (
             <div className="stack">

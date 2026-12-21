@@ -84,7 +84,7 @@ export default async function PodCetak({ params }: { params: Promise<{ id: strin
         <p style={{ margin: "4px 0" }}><Kotak on={false} /> Baik dan lengkap &nbsp;&nbsp; <Kotak on={false} /> Ada catatan: ______________________________________________</p>
         <div className="podttd">
           <div><span>Pengirim</span><i /><small>{d.pengirim.nama}</small></div>
-          <div><span>Driver / kurir</span><i /><small>Nama &amp; tanda tangan</small></div>
+          <div><span>Driver / driver</span><i /><small>Nama &amp; tanda tangan</small></div>
           <div><span>Penerima</span><i /><small>{d.penerima.nama}<br />Tanggal: ____ / ____ / ________</small></div>
         </div>
         <p className="podfoot">Dicetak oleh {d.kasir ?? me.name ?? "Kasir"} · ketentuan versi {p.ketentuanVer ?? "-"}{p.ketentuanAt ? ` disetujui ${tanggalWaktu(p.ketentuanAt)}` : ""} · Simpan lembar bertanda tangan sebagai arsip.</p>

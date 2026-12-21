@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { staffRpc } from "@/lib/supabase/server";
 
-const ST = ["BARU", "DIHUBUNGI", "DIJADWALKAN", "SELESAI", "BATAL"]; // DITUGASKAN dan DIJEMPUT hanya lewat penugasan dan laporan kurir
+const ST = ["BARU", "DIHUBUNGI", "DIJADWALKAN", "SELESAI", "BATAL"]; // DITUGASKAN dan DIJEMPUT hanya lewat penugasan dan laporan driver
 export async function ubahJemput(id: string, status: string, catatan: string): Promise<{ ok: boolean; error?: string }> {
   if (!/^[0-9a-f-]{36}$/i.test(id) || !ST.includes(status)) return { ok: false, error: "Data tidak valid." };
   const { error } = await staffRpc("staff_pickup_set", { p_id: id, p_status: status, p_note: catatan.slice(0, 500) || null });
@@ -26,7 +26,7 @@ export async function catatJemput(fd: FormData) {
 }
 
 const UUID = /^[0-9a-f-]{36}$/i;
-/** Kurir melapor hasil tugas jemputnya: DIJEMPUT atau GAGAL (alasan wajib). */
+/** Driver melapor hasil tugas jemputnya: DIJEMPUT atau GAGAL (alasan wajib). */
 export async function laporTugasJemput(id: string, aksi: "DIJEMPUT" | "GAGAL", catatan: string): Promise<{ ok: boolean; error?: string }> {
   if (!UUID.test(id) || !["DIJEMPUT", "GAGAL"].includes(aksi)) return { ok: false, error: "Data tidak valid." };
   const { error } = await staffRpc("staff_pickup_progress", { p_id: id, p_action: aksi, p_note: catatan.slice(0, 300) || null });

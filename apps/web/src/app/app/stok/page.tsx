@@ -27,7 +27,7 @@ const FILTER_MASUK: { k: string; t: string; ket: string }[] = [
   { k: "semua", t: "Semua barang masuk", ket: "Semua barang yang menuju gudang ini, dari kota mana pun" },
   { k: "belum_berangkat", t: "Belum berangkat", ket: "Masih di kota asal, belum dimuat atau belum berangkat" },
   { k: "dalam_perjalanan", t: "Dalam perjalanan", ket: "Sedang menuju gudang ini" },
-  { k: "siap_ambil", t: "Siap diambil di gudang", ket: "Sudah tiba dan tujuan akhirnya kota ini: siap diambil penerima atau diantar kurir" },
+  { k: "siap_ambil", t: "Siap diambil di gudang", ket: "Sudah tiba dan tujuan akhirnya kota ini: siap diambil penerima atau diantar driver" },
   { k: "transit", t: "Transit, tunggu distribusi", ket: "Sudah tiba tetapi tujuan akhirnya kota lain: tanggung jawab Manajer Operasional untuk diteruskan" },
   { k: "sudah_tiba", t: "Semua yang sudah tiba", ket: "Semua barang yang sudah sampai di gudang ini" },
 ];

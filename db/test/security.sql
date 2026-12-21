@@ -50,12 +50,22 @@ DO $$ DECLARE r jsonb; BEGIN
   ASSERT (r->>'total')::bigint = 750000 + 50000 + 120000, 'm3 x harga + baris biaya bebas: ' || r::text;
   r := public.invoice_issue(current_setting('t.sid')::uuid, 'BORONGAN', 99, 900000);   -- diterbitkan ulang selagi belum dibayar
   ASSERT (r->>'total')::bigint = 900000, 'borongan: jumlah dianggap 1';
+END $$;
+-- 190: berat KG diambil dari timbangan gudang (terbesar aktual/volume, dibulatkan ke atas, minimal 50 kg), bukan ketikan Finance.
+RESET ROLE;
+UPDATE public.shipment_items SET weight_kg = NULL, l_cm = NULL, w_cm = NULL, h_cm = NULL WHERE shipment_id = current_setting('t.sid')::uuid;
+UPDATE public.shipment_items SET weight_kg = 20 WHERE id = (SELECT id FROM public.shipment_items WHERE shipment_id = current_setting('t.sid')::uuid ORDER BY barcode LIMIT 1);
+SELECT t.as_user(current_setting('t.finsec')::uuid);
+DO $$ DECLARE r jsonb; BEGIN
   r := public.invoice_issue(current_setting('t.sid')::uuid, 'KG', 20, 1000);
   ASSERT (r->>'total')::bigint = 50000, 'berat tagih minimal 50 kg: 20 kg ditagih 50 kg';
+END $$;
+RESET ROLE;
+UPDATE public.shipment_items SET weight_kg = 80.5 WHERE id = (SELECT id FROM public.shipment_items WHERE shipment_id = current_setting('t.sid')::uuid ORDER BY barcode LIMIT 1);
+SELECT t.as_user(current_setting('t.finsec')::uuid);
+DO $$ DECLARE r jsonb; BEGIN
   r := public.invoice_issue(current_setting('t.sid')::uuid, 'KG', 55, 1000);
-  ASSERT (r->>'total')::bigint = 55000, 'tanpa pembulatan: 55 kg tetap 55 kg';
-  r := public.invoice_issue(current_setting('t.sid')::uuid, 'KG', 80.5, 1000);
-  ASSERT (r->>'total')::bigint = 80500, 'di atas minimal mengikuti timbangan';
+  ASSERT (r->>'total')::bigint = 81000, 'ketikan Finance diabaikan: timbangan 80,5 kg dibulatkan ke atas 81 kg: ' || r::text;
 END $$;
 RESET ROLE;
 DO $$ BEGIN

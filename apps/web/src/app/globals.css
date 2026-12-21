@@ -3809,3 +3809,18 @@ body:has(.appshell) .hub > .stats.dash { margin-top: 4px; }
   .biayabaris{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
   .biayabaris > input:first-child{grid-column:1 / -1}
 }
+
+/* Berat tagih fix (190): aktual, volume, minimal, dan berat yang ditagih */
+.beratfix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.beratfix > div { padding: 10px 8px; border-radius: 12px; background: var(--teal-soft); text-align: center; min-width: 0; }
+.beratfix small { display: block; font-size: 12px; color: var(--muted); }
+.beratfix b { display: block; font-size: 17px; white-space: nowrap; }
+.beratfix .fix { outline: 2px solid var(--st-ok, var(--teal)); }
+.beratfix .fix b { color: var(--st-ok, var(--teal-dark)); font-size: 19px; }
+.beratfix .hint { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 520px) { .beratfix { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Foto barang dari gudang (190) */
+.fotobarang { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.fotobarang figure { margin: 0; }
+.fotobarang img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--line, rgba(255,255,255,.15)); display: block; }
+.fotobarang figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }

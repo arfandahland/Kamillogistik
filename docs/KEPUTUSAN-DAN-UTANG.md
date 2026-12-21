@@ -389,3 +389,9 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - Revisi tujuan resi COD ke luar Sulawesi Selatan ditolak.
 - Hapus permanen resi (Super Admin) tidak menghapus pesanan induk; hanya melepas tautan.
 - Tagihan Kasir ditandai basi bila bobot resi berubah setelahnya; Finance diberi peringatan.
+
+## Berat tagih terbesar, foto barang, Driver, dan MV menyelesaikan kiriman vendor (migrasi 190, 21 Des 2026)
+- **Berat tagih FIX = berat terbesar** dari timbangan gudang (aktual atau volume; pembagi laut/darat 4000, udara 6000), dibulatkan ke atas, paling sedikit berat minimum zona (50 kg; Papua/Maluku/NTT 100 kg). Contoh: timbang 17 kg ditagih 50 kg. Pilihan "aktual saja" dan "volume saja" dihapus dari form Kasir dan Finance; server memaksa aturan ini di `resi_set_tagihan` dan `invoice_issue` (angka ketikan Finance untuk per kg diabaikan bila data timbang ada). Per m³ dan Borongan tetap ada.
+- **Foto barang (opsional)** saat timbang dan ukur: Kepala Gudang, staf gudang, Depo, Kasir, dan Super Admin bisa menambah sampai 12 foto per resi (`foto_barang_simpan`). Semua petugas yang boleh melihat resi bisa melihat fotonya di halaman resi. Hanya pengunggah atau Super Admin yang bisa menghapus.
+- **Driver:** istilah "Kurir" di aplikasi petugas diganti "Driver". Satu peran Driver menjemput barang baru, mengantar dari gudang sampai ke pelanggan, dan wajib foto penerima plus tanda tangan (sopir kontainer sudah digabung di migrasi 133).
+- **MV dan mitra vendor:** bila jalur tidak bisa dilayani armada Kamil, MV mengerahkan vendor. Setelah barang diterima di tujuan, MV cukup mengunggah foto penerima (dari SJ balik atau kiriman vendor) di Alokasi; `mv_selesai_terima` membuat bukti terima (sumber MV, tanpa tanda tangan), status resi jadi Diterima, dan alokasi Selesai. Hanya leg terakhir dan hanya MV cabang yang bertanggung jawab.

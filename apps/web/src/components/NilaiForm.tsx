@@ -26,7 +26,7 @@ export default function NilaiForm({ resi, ulasanUrl }: { resi: string; ulasanUrl
       </div>
       {n > 0 && <>
         <label className="f" htmlFor="komentar">Komentar (boleh kosong)</label>
-        <textarea id="komentar" name="komentar" value={kom} onChange={(e) => setKom(e.target.value)} rows={2} maxLength={300} placeholder="Contoh: kurirnya ramah dan tepat waktu" />
+        <textarea id="komentar" name="komentar" value={kom} onChange={(e) => setKom(e.target.value)} rows={2} maxLength={300} placeholder="Contoh: drivernya ramah dan tepat waktu" />
         <label className="f" htmlFor="hp">4 angka terakhir nomor HP pengirim atau penerima</label>
         <input id="hp" name="hp" value={hp} onChange={(e) => setHp(e.target.value.replace(/\D/g, ""))} inputMode="numeric" maxLength={4} pattern="[0-9]{4}" required placeholder="Contoh: 7890" autoComplete="off" />
         <p className="hint">Untuk memastikan yang menilai adalah pemilik barang.</p>

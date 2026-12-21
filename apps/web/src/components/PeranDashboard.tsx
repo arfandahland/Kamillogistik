@@ -145,8 +145,8 @@ export type KurirData = {
 };
 export function KurirDash({ d }: { d: KurirData }) {
   return (
-    <section className="hub stack wrap" aria-label="Dashboard kurir">
-      <h1 className="sr-only">Dashboard kurir</h1>
+    <section className="hub stack wrap" aria-label="Dashboard driver">
+      <h1 className="sr-only">Dashboard driver</h1>
       <StatRow items={[
         { ikon: "truck", n: d.dibawa.length, label: "Di tangan saya" },
         { ikon: "swap", n: d.menunggu, label: "Menunggu diterima", sub: d.menunggu > 0 ? "Ketuk untuk terima" : undefined, href: "/app/serah", warm: d.menunggu > 0 },
@@ -159,7 +159,7 @@ export function KurirDash({ d }: { d: KurirData }) {
             <Potong tag="ul" kelas="rows" batas={5} items={d.dibawa.map((r) => { const tujuan = r.alamat ?? r.alamatJemput; const w = waNumber(r.hpPenerima); return (
               <li key={r.id}><Link href={`/app/resi/${r.id}`}><b>{r.resiNo}</b><small>{STATUS_LABEL[r.status] ?? r.status} · {r.penerima}{tujuan ? ` · ${tujuan}` : ""}</small></Link>
                 {tujuan && <a className="mini" href={peta(tujuan)} target="_blank" rel="noopener noreferrer" aria-label={`Buka peta ${r.resiNo}`}><Icon name="pin" size={16} /></a>}
-                {w && <a className="mini" href={`https://wa.me/${w}?text=${encodeURIComponent(`Halo ${r.penerima.split(" ")[0]}, kurir Kamil Logistik membawa kiriman resi ${r.resiNo}. Boleh dipastikan alamat dan waktu Anda ada di lokasi?`)}`} target="_blank" rel="noopener noreferrer" aria-label={`Chat penerima ${r.resiNo}`}><Icon name="chat" size={16} /></a>}</li>); })} />)}
+                {w && <a className="mini" href={`https://wa.me/${w}?text=${encodeURIComponent(`Halo ${r.penerima.split(" ")[0]}, driver Kamil Logistik membawa kiriman resi ${r.resiNo}. Boleh dipastikan alamat dan waktu Anda ada di lokasi?`)}`} target="_blank" rel="noopener noreferrer" aria-label={`Chat penerima ${r.resiNo}`}><Icon name="chat" size={16} /></a>}</li>); })} />)}
         </Kartu>
         <Kartu ikon="chart" judul="7 hari terakhir" lipat>
           <dl className="infogrid tiga"><div><dt>Diantar</dt><dd>{d.minggu.diantar}</dd></div><div><dt>Dijemput</dt><dd>{d.minggu.dijemput}</dd></div><div><dt>Langkah</dt><dd>{d.hariIni.langkah}<small>hari ini</small></dd></div></dl>

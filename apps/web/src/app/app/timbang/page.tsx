@@ -10,6 +10,7 @@ import { rupiah } from "@/lib/brand";
 import { staffRpc } from "@/lib/supabase/server";
 import { cariBarangTimbang } from "./actions";
 import BackLink from "@/components/BackLink";
+import FotoBarangKartu from "@/components/FotoBarangKartu";
 
 export const metadata: Metadata = { title: "Timbang Barang" };
 export const dynamic = "force-dynamic";
@@ -18,7 +19,7 @@ type Info = { resiId: string; resiNo: string; status: string; barcode: string; i
 
 /** Timbang cepat: pindai barcode satu barang, isi berat dan ukurannya, simpan, lalu pindai berikutnya. Resi otomatis "Sudah ditimbang" bila semua barang tercatat. */
 export default async function Timbang({ searchParams }: { searchParams: Promise<{ kode?: string; ok?: string; e?: string }> }) {
-  await requireRole(["HUB_MANAGER", "DEPO"]);
+  const me = await requireRole(["HUB_MANAGER", "DEPO"]);
   const sp = await searchParams;
   const kode = (sp.kode ?? "").trim().slice(0, 80);
   const r = kode ? await staffRpc<Info>("item_for_weighing", { p_code: kode }) : null;
@@ -73,6 +74,8 @@ export default async function Timbang({ searchParams }: { searchParams: Promise<
               </>
             )}
           </section>
+
+          <FotoBarangKartu resi={d.resiId} role={me.role} kembali={`/app/timbang?kode=${encodeURIComponent(d.barcode)}`} catatanAwal={`Barang ${d.index} dari ${d.total}`} judul="Foto barang (opsional)" />
 
           <section className="card">
             <h2 className="cardh">Semua barang di resi ini</h2>

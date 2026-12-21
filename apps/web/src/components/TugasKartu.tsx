@@ -8,7 +8,7 @@ import { hpTampil } from "@/lib/brand";
 export type Tugas = { id: string; code: string; name: string; phone: string; city: string; address: string; destination: string; service: string; barang: string; beratKg: number | null; tanggal: string | null; note: string | null; catatan: string | null; zone: string | null };
 const peta = (alamat: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(alamat)}`;
 
-/** Kartu satu tugas jemput untuk Kurir: peta, WhatsApp, lalu lapor Sudah dijemput atau Gagal (alasan wajib). */
+/** Kartu satu tugas jemput untuk Driver: peta, WhatsApp, lalu lapor Sudah dijemput atau Gagal (alasan wajib). */
 export default function TugasKartu({ t }: { t: Tugas }) {
   const [gagal, setGagal] = useState(false); const [alasan, setAlasan] = useState(""); const [err, setErr] = useState(""); const [pending, start] = useTransition(); const router = useRouter();
   const wa = waNumber(t.phone);
@@ -23,7 +23,7 @@ export default function TugasKartu({ t }: { t: Tugas }) {
       <div className="muted">{hpTampil(t.phone)}</div>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         <a className="btn ghost" href={peta(`${t.address}, ${t.city}`)} target="_blank" rel="noopener noreferrer">Buka peta</a>
-        {wa && <a className="btn ghost" href={`https://wa.me/${wa}?text=${encodeURIComponent(`Halo ${t.name.split(" ")[0]}, saya kurir Kamil Logistik untuk jemputan ${t.code}. Boleh dipastikan Anda ada di lokasi?`)}`} target="_blank" rel="noopener noreferrer">Chat pelanggan</a>}
+        {wa && <a className="btn ghost" href={`https://wa.me/${wa}?text=${encodeURIComponent(`Halo ${t.name.split(" ")[0]}, saya driver Kamil Logistik untuk jemputan ${t.code}. Boleh dipastikan Anda ada di lokasi?`)}`} target="_blank" rel="noopener noreferrer">Chat pelanggan</a>}
       </div>
       {!gagal ? (
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>

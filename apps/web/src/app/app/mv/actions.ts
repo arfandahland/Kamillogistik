@@ -115,6 +115,16 @@ export async function ubahStatusAlokasi(fd: FormData) {
   if (error) go(back, "e", error);
   go(back, "ok", status === "BERANGKAT" ? "Dicatat: barang berangkat." : status === "TIBA" ? "Dicatat: barang tiba." : "Pengiriman ditandai selesai.");
 }
+/** Kiriman lewat mitra vendor sudah sampai: MV mengunggah foto penerima (dari surat jalan balik/vendor) dan menyelesaikan resi. */
+export async function selesaikanVendor(fd: FormData) {
+  const back = balik(fd, "/app/mv/alokasi");
+  const foto = String(fd.get("foto") ?? "");
+  if (!foto) go(back, "e", "Ambil atau pilih foto penerima barang dulu.");
+  const { error } = await staffRpc("mv_selesai_terima", { p_alloc: uuid(str(fd, "alloc")), p_receiver: str(fd, "penerima"), p_photo: foto, p_note: str(fd, "catatan") || null });
+  segar(); revalidatePath("/app", "layout");
+  if (error) go(back, "e", error);
+  go(back, "ok", "Resi selesai: barang diterima, foto penerima tersimpan.");
+}
 export async function kunciHpp(fd: FormData) {
   const back = balik(fd, "/app/mv/alokasi"), kunci = str(fd, "kunci") === "1";
   const { error } = await staffRpc("hpp_match", { p_alloc: uuid(str(fd, "alloc")), p_locked: kunci, p_reason: str(fd, "alasan") || null });

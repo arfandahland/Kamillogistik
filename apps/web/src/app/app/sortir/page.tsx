@@ -23,7 +23,7 @@ export default async function Sortir({ searchParams }: { searchParams: Promise<{
     <main className="wrap section stack">
       <BackLink />
       <h1>Sortir tujuan akhir</h1>
-      <p className="muted" style={{ margin: 0 }}>Barang yang sudah dibongkar di gudang ini, dikelompokkan menurut kabupaten atau kota penerima. Buka resi untuk meneruskannya ke gudang lain bila tujuan akhir masih jauh, atau antar lewat kurir bila dekat.</p>
+      <p className="muted" style={{ margin: 0 }}>Barang yang sudah dibongkar di gudang ini, dikelompokkan menurut kabupaten atau kota penerima. Buka resi untuk meneruskannya ke gudang lain bila tujuan akhir masih jauh, atau antar lewat driver bila dekat.</p>
       {r.error && <div className="err">{r.error}</div>}
       {!r.error && rows.length === 0 && <div className="card kosong-kartu"><span className="kosong-ik"><Icon name="check" size={28} /></span><b>Semua barang sudah disortir</b><p className="muted" style={{ margin: "4px 0 0" }}>Belum ada barang yang menunggu disortir.</p></div>}
       <Daftar p={sp.hal} path="/app/sortir" satuan="wilayah" kelas="stack" ukuran={6} items={[...grup.entries()].map(([k, list]) => (

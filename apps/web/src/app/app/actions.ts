@@ -166,7 +166,7 @@ export async function simpanTagihanKasir(fd: FormData) {
   let baris: { label: string; amount: number }[] = [];
   try { const j = JSON.parse(String(fd.get("baris") ?? "[]")); if (Array.isArray(j)) baris = j.filter((x) => x && String(x.label ?? "").trim() && Number(x.amount) > 0).map((x) => ({ label: String(x.label).trim().slice(0, 80), amount: Math.round(Number(x.amount)) })).slice(0, 10); } catch { /* abaikan */ }
   const satuan = ({ M3: "M3", BORONGAN: "BORONGAN" } as Record<string, string>)[String(fd.get("satuan") ?? "KG")] ?? "KG";
-  const dasar = ["AKTUAL", "VOLUME"].includes(String(fd.get("dasar"))) ? String(fd.get("dasar")) : "TERBESAR";
+  const dasar = "TERBESAR"; // berat tagih selalu terbesar (aktual atau volume), minimal zona
   const { data, error } = await staffRpc<{ total: number }>("resi_set_tagihan", { p_id: id, p_satuan: satuan, p_dasar: dasar, p_tarif: Math.round(num(String(fd.get("harga") ?? "").replace(",", ".")) ?? 0), p_lines: baris, p_ppn: String(fd.get("ppn") ?? "") === "1" });
   revalidatePath("/app"); revalidatePath(`/app/resi/${id}`);
   if (error || !data) back(id, "e", error ?? "Gagal menyimpan tagihan");

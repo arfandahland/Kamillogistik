@@ -30,7 +30,7 @@ export default function TeruskanPanel({ id, status, role, branchName, destName, 
           <summary><b>Teruskan ke gudang lain</b> <span className="muted">(tujuan akhir masih jauh)</span></summary>
           <form action={teruskanResi} className="stack" style={{ marginTop: 10 }}>
             <input type="hidden" name="id" value={id} />
-            <p className="hint" style={{ margin: 0 }}>Nomor resi tetap sama. Bila tujuan akhir masih di kota ini atau sekitarnya, cukup antar lewat kurir, tidak perlu diteruskan.</p>
+            <p className="hint" style={{ margin: 0 }}>Nomor resi tetap sama. Bila tujuan akhir masih di kota ini atau sekitarnya, cukup antar lewat driver, tidak perlu diteruskan.</p>
             <label className="f" htmlFor="tr-ke">Gudang berikutnya</label>
             <select id="tr-ke" name="ke" required defaultValue={finalDest && hubs.some((h) => h.id === finalDest.id) ? finalDest.id : ""}><option value="" disabled>Pilih gudang…</option>{hubs.map((h) => <option key={h.id} value={h.id}>{h.city} · {h.name}</option>)}</select>
             <label className="f" htmlFor="tr-moda">Lewat apa?</label>

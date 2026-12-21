@@ -25,6 +25,7 @@ import TeruskanPanel from "@/components/TeruskanPanel";
 import { LABEL_PACKING } from "@/lib/ketentuan";
 import { catatTerima, lanjut, periksa, serahkan, terima, timbang } from "../../actions";
 import { simpanKetentuan, simpanTagihanKasir } from "../../actions";
+import FotoBarangKartu from "@/components/FotoBarangKartu";
 import { catatCod } from "../../cod/actions";
 import { kasirCatatBayar } from "../../bayar-tujuan/actions";
 import BackLink from "@/components/BackLink";
@@ -61,7 +62,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
   const role = me.data.role as Actor;
   const invId = s.invoice && SEES_MONEY.includes(role) ? (await staffRpc<{ id: string }[]>("staff_list_invoices", { p_q: s.resiNo, p_limit: 1 })).data?.[0]?.id : undefined;
   const uangRole = ["MITRA_POS", "FINANCE_CABANG", "FINANCE", "SUPER_ADMIN", "OWNER", "HUB_MANAGER", "DRIVER", "CS_SALES", "DEPO"].includes(role as string);
-  const minKg = (role as string) === "FINANCE" ? (await staffRpc<number>("resi_berat_min", { p_id: id })).data ?? 50 : 50;
+  const minKg = ["FINANCE", "MITRA_POS", "SUPER_ADMIN"].includes(role as string) ? (await staffRpc<number>("resi_berat_min", { p_id: id })).data ?? 50 : 50;
   const bayar = uangRole ? (await staffRpc<PayInfo>("shipment_pay_info", { p_id: id })).data : null;
   const klaimResi = ["MITRA_POS", "FINANCE", "SUPER_ADMIN", "OWNER", "CS_SALES"].includes(role as string) ? (await staffRpc<{ kode: string; jenis: string; status: string; at: string }[]>("shipment_claims", { p_id: id })).data ?? [] : [];
   const mktNama = (await staffRpc<Record<string, string>>("marketing_nama_resi", { p_ids: [id] })).data?.[id] ?? null;
@@ -110,7 +111,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
               const n = hp ? normalizePhone(hp) : null;
               if (perluTopeng(role)) return <div key={peran} className="fu"><span><b>{peran}</b><small>{nama} · {topengHp(hp)} (nomor disembunyikan untuk peran Anda)</small></span></div>;
               if (!n || !n.ok) return <div key={peran} className="fu none"><b>{peran}</b><small>Nomor HP belum ada atau tidak valid. Minta kasir melengkapi.</small></div>;
-              const pesan = `Halo ${nama}, kami dari Kamil Logistik. Kabar paket ${s.resiNo} (${s.origin.city} → ${s.dest.city}): ${statusLabel(s.status, s.mode)}. ${kind === "penerima" && s.status === "OUT_FOR_DELIVERY" ? "Kurir kami sedang menuju alamat Anda, mohon siap menerima. " : ""}Pantau di ${SITE_URL}/lacak/${s.resiNo}`;
+              const pesan = `Halo ${nama}, kami dari Kamil Logistik. Kabar paket ${s.resiNo} (${s.origin.city} → ${s.dest.city}): ${statusLabel(s.status, s.mode)}. ${kind === "penerima" && s.status === "OUT_FOR_DELIVERY" ? "Driver kami sedang menuju alamat Anda, mohon siap menerima. " : ""}Pantau di ${SITE_URL}/lacak/${s.resiNo}`;
               return (
                 <div key={peran} className="fu"><span><b>{peran}</b><small>{nama} · {n.display}</small></span>
                   <a className="btn sm wabtn" href={chatLink(n.wa, pesan)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> Chat</a>
@@ -206,7 +207,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
           <div className="card stack">
             <h2 style={{ margin: 0 }}>Pembayaran</h2>
             {bayar.tidakPerlu === "PKS" && <p className="muted small" style={{ margin: 0 }}>Mitra PKS: tidak ada gerbang bayar. Finance Pusat menagih lewat invoice dengan tempo 30 hari setelah Surat Jalan Kembali terkonfirmasi.</p>}
-            {bayar.tidakPerlu === "COD" && <p className="muted small" style={{ margin: 0 }}>COD: uang dibayar ke kurir saat barang diantar, lalu disetor lewat Setoran COD.</p>}
+            {bayar.tidakPerlu === "COD" && <p className="muted small" style={{ margin: 0 }}>COD: uang dibayar ke driver saat barang diantar, lalu disetor lewat Setoran COD.</p>}
             {bayar.gerbang && (
               <div className="row" style={{ gap: 8, alignItems: "flex-start", flexDirection: "column" }}>
                 <span className={`pill ${bayar.sudahBayar ? "ok" : "bad"}`}>{bayar.sudahBayar ? "Sudah bayar" : "Belum bayar"}</span>
@@ -387,6 +388,8 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
             : <div className="card"><h2>Barang ({s.items.length})</h2><p className="ringkasan1">{ringkasan}</p>{baris}</div>;
         })()}
 
+        <FotoBarangKartu resi={s.id} role={role as string} kembali={`/app/resi/${s.id}`} selesai={["DELIVERED", "CANCELLED"].includes(s.status)} />
+
         {s.invoice && SEES_MONEY.includes(role) && (
           <div className="card">
             <h2>Tagihan</h2>
@@ -426,7 +429,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
             </dl>
             <div className="podgrid">
               <figure><img src={pod.photo} alt={`Foto barang diterima ${pod.receiverName}`} /><figcaption>Foto barang</figcaption></figure>
-              {pod.source === "VENDOR" ? <p className="hint">Dikonfirmasi pengangkut lewat link khusus, tanpa tanda tangan.</p> : <figure><img className="sigimg" src={pod.signature} alt={`Tanda tangan ${pod.receiverName}`} /><figcaption>Tanda tangan</figcaption></figure>}
+              {pod.source === "VENDOR" || pod.source === "MV" ? <p className="hint">{pod.source === "MV" ? "Diantar mitra vendor; foto penerima diunggah dan dikonfirmasi divisi MV." : "Dikonfirmasi pengangkut lewat link khusus, tanpa tanda tangan."}</p> : <figure><img className="sigimg" src={pod.signature} alt={`Tanda tangan ${pod.receiverName}`} /><figcaption>Tanda tangan</figcaption></figure>}
             </div>
           </Ringkas>
         )}

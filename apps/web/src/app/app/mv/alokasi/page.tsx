@@ -15,6 +15,7 @@ import { daftarCabang, daftarWilayah } from "@/lib/mvdata";
 import { ALOK_FILTER, ALOK_STATUS, DOK_JENIS, MODA_NAMA, MV_BACA, MV_SEMUA_CABANG, MV_TULIS, SJ_STATUS, href, pilih, rp, uuidOk, type ResiAlokasi, type Vendor } from "@/lib/mv";
 import { buatLinkVendor, cabutLinkVendor, kunciHpp, simpanAlokasi, simpanHpp, tambahLeg, tandaiLunasVendor, ubahStatusAlokasi } from "../actions";
 import { SITE_URL } from "@/lib/site";
+import MvSelesaiForm from "@/components/MvSelesaiForm";
 
 export const metadata: Metadata = { title: "Alokasi dan HPP" };
 type Riwayat = { old: number | null; new: number; reason: string | null; by: string | null; at: string };
@@ -144,13 +145,19 @@ export default async function Alokasi({ searchParams }: { searchParams: Promise<
         )}
         {tulis && x.mode === "DARAT" && !a && <p className="hint">Pilih vendor atau armada internal dulu, setelah itu HPP bisa diisi.</p>}
         <div className="mvact">
-          {tulis && a && lanjut && (
+          {tulis && a && lanjut && !(!a.internal && ["BERANGKAT", "TIBA"].includes(a.status)) && (
             <form action={ubahStatusAlokasi}><input type="hidden" name="back" value={back} /><input type="hidden" name="alloc" value={a.id} /><input type="hidden" name="status" value={lanjut[0]} /><SubmitButton className="btn" steps={["Menyimpan status…"]}>{lanjut[1]}</SubmitButton></form>
           )}
           {a && x.mode === "DARAT" && a.hpp != null && !a.locked && ["FINANCE", "SUPER_ADMIN"].includes(me.role) && (
             <form action={kunciHpp}><input type="hidden" name="back" value={back} /><input type="hidden" name="alloc" value={a.id} /><input type="hidden" name="kunci" value="1" /><SubmitButton className="btn green" steps={["Mengunci HPP…"]}><Icon name="lock" size={18} /> Sudah dicocokkan (kunci HPP)</SubmitButton></form>
           )}
         </div>
+        {tulis && a && !a.internal && ["BERANGKAT", "TIBA"].includes(a.status) && !["DELIVERED", "CANCELLED"].includes(x.shipStatus) && (
+          <MvSelesaiForm alloc={a.id} back={backR} />
+        )}
+        {tulis && a && !a.internal && a.status === "BERANGKAT" && (
+          <form action={ubahStatusAlokasi}><input type="hidden" name="back" value={back} /><input type="hidden" name="alloc" value={a.id} /><input type="hidden" name="status" value="TIBA" /><SubmitButton className="btn ghost" steps={["Menyimpan status…"]}>Tandai tiba saja (belum ada foto penerima)</SubmitButton></form>
+        )}
         {a?.locked && master && (
           <form action={kunciHpp} className="mvform mvkotak">
             <b>Buka kunci HPP</b>

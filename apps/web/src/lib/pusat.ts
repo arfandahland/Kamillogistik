@@ -18,7 +18,7 @@ const G = (slug: string, tab: string, judul: string, ket: string, icon: string, 
 const AKUN = G("akun", "", "Akun saya", "Data diri, kata sandi, dan bantuan.", "user", [{ href: "/app/akun", icon: "user", t: "Akun dan panduan", d: "Profil, ganti kata sandi, panduan penggunaan, dan keluar." }]);
 const CARI: PusatItem = { href: "/app/cari", icon: "search", t: "Cari resi", d: "Ketik nomor resi atau nama pengirim dan penerima." };
 const SERAH: PusatItem = { href: "/app/serah", icon: "swap", t: "Serah terima", d: "Terima atau serahkan barang ke petugas lain dengan tombol konfirmasi." };
-const CODM: PusatItem = { href: "/app/cod", icon: "cash", t: "Setoran COD", d: "Uang COD yang dicatat kurir. Finance mencocokkan uangnya sebelum tagihan lunas." };
+const CODM: PusatItem = { href: "/app/cod", icon: "cash", t: "Setoran COD", d: "Uang COD yang dicatat driver. Finance mencocokkan uangnya sebelum tagihan lunas." };
 const HAPUS: PusatItem = { href: "/app/hapus-resi", icon: "trash", t: "Hapus resi", d: "Khusus Super Admin: bersihkan data contoh. Kasir cukup membatalkan resi." };
 const DIHUBUNGI: PusatItem = { href: "/app/tindak-lanjut", icon: "chat", t: "Perlu dihubungi", d: "Pelanggan yang menunggu kabar: belum dijemput, belum diantar, atau tagihan jatuh tempo." };
 const DARIDEPO: PusatItem = { href: "/app/dari-depo", icon: "down", t: "Barang dari depo", d: "Catatan barang yang datang langsung ke depo. Ambil, buat resi, dan hubungkan." };
@@ -58,7 +58,7 @@ const KELOLA: Record<string, PusatItem> = Object.fromEntries([
   { href: "/app/margin", icon: "tag", t: "Margin manifest dan rute", d: "Pendapatan dikurangi biaya kapal, armada, dan pelabuhan per manifest dan per rute." },
   { href: "/app/keuangan/komisi", icon: "bank", t: "Komisi mitra (gerai)", d: "Ongkir dan komisi tiap mitra pada periode yang dipilih." },
   { href: "/app/laporan", icon: "chart", t: "Laporan lengkap", d: "Omzet, piutang, rute, kinerja mitra, jemput dan klaim per periode. Unduh Excel untuk pembukuan." },
-  { href: "/app/petugas", icon: "user", t: "Petugas", d: "Buat akun, ganti sandi, atau nonaktifkan kurir, gudang, kasir, MV, dan lainnya." },
+  { href: "/app/petugas", icon: "user", t: "Petugas", d: "Buat akun, ganti sandi, atau nonaktifkan driver, gudang, kasir, MV, dan lainnya." },
   { href: "/app/keuangan/input-absen", icon: "clock", t: "Input absensi", d: "Masukkan jam masuk dan pulang karyawan yang lupa absen, per cabang dan tanggal." },
   { href: "/app/keuangan/kehadiran", icon: "clock", t: "Rekap kehadiran", d: "Hadir, terlambat, tanpa absen pulang, dan di luar lokasi per cabang, langsung dari absensi karyawan." },
   { href: "/app/karyawan", icon: "user", t: "Karyawan dan absensi", d: "Data karyawan per cabang beserta kode dan PIN absen. Dikelola HRD." },
@@ -107,7 +107,7 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
       G("lain", "", "Alat bantu depo", "Cari resi. Kendala dilaporkan dari kartu resi.", "grid", [CARI]), AKUN] };
     case "HUB_MANAGER": return { judul: "Pusat Gudang", sapa: "Timbang, penempatan, sortir, dan kendala di gudang cabang Anda.", grup: [
       G("gudang", "Gudang", "Barang di gudang", "Isi berat barang, tempatkan, sortir, dan tangani kendala.", "layers", [TIMBANG, GUDANG, SORTIR, KENDALA, ARUS, CARI]), AKUN] };
-    case "DRIVER": return { judul: "Pusat Kurir", sapa: "Tugas jemput dan antar Anda.", grup: [
+    case "DRIVER": return { judul: "Pusat Driver", sapa: "Tugas jemput dan antar Anda.", grup: [
       G("lain", "Lainnya", "Setoran", "Setoran COD dari penerima. Kendala dilaporkan dari kartu resi.", "grid", [CODM]), AKUN] };
     case "CONTAINER_DRIVER": return { judul: "Pusat Sopir", sapa: "Muatan yang Anda bawa.", grup: [
       AKUN] };

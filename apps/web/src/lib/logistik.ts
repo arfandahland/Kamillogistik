@@ -6,7 +6,7 @@ export type Kontainer = "20" | "40" | "40HC";
 export const SKEMA: { v: Skema; t: string; d: string; jemput: boolean; antar: boolean }[] = [
   { v: "DTD", t: "DTD · Door to Door", d: "Dijemput di alamat pengirim, diantar sampai alamat penerima.", jemput: true, antar: true },
   { v: "DTP", t: "DTP · Door to Port", d: "Dijemput di alamat pengirim, penerima mengambil sendiri di gudang atau pelabuhan tujuan.", jemput: true, antar: false },
-  { v: "PTD", t: "PTD · Port to Door", d: "Pengirim mengantar ke gudang atau pelabuhan asal, kurir mengantar sampai alamat penerima.", jemput: false, antar: true },
+  { v: "PTD", t: "PTD · Port to Door", d: "Pengirim mengantar ke gudang atau pelabuhan asal, driver mengantar sampai alamat penerima.", jemput: false, antar: true },
   { v: "PTP", t: "PTP · Port to Port", d: "Antar gudang atau pelabuhan asal ke gudang atau pelabuhan tujuan saja.", jemput: false, antar: false },
 ];
 

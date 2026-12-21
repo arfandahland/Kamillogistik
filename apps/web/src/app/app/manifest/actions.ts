@@ -101,7 +101,7 @@ export async function serahkanKurirSemua(fd: FormData) {
   const r = await staffRpc<{ diserahkan: number }>("handover_bulk", { p_manifest: id, p_to_user: str(fd, "kurir") });
   revalidatePath(`/app/manifest/${id}`);
   if (r.error) back(id, "e", r.error);
-  back(id, "ok", `${r.data?.diserahkan ?? ""} resi diserahkan ke kurir. Kurir tinggal menerima semuanya di menu Serah terima.`);
+  back(id, "ok", `${r.data?.diserahkan ?? ""} resi diserahkan ke driver. Driver tinggal menerima semuanya di menu Serah terima.`);
 }
 export async function tibaManifest(fd: FormData) {
   const id = str(fd, "id");

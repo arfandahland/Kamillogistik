@@ -143,7 +143,7 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
         </section>
 
         <section className="sth-ttd" aria-label="Pengesahan">
-          <div><span>Diserahkan Oleh<br />(Driver / Kurir)</span><i /><small>Nama &amp; tanda tangan</small></div>
+          <div><span>Diserahkan Oleh<br />(Driver / Driver)</span><i /><small>Nama &amp; tanda tangan</small></div>
           <div><span>Kasir / Admin Gudang</span><i /><small>{d.kasir ?? me.name ?? ""}</small></div>
           <div><span>Diterima Oleh<br />(Penerima)</span><i /><small>{topengNama(d.penerima.nama)}</small></div>
         </section>

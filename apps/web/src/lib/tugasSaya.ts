@@ -44,8 +44,8 @@ export async function ambilTugas(role: string): Promise<Tugas[]> {
   tambah(angka(tujuan?.belum), "barang di cabang tujuan terkunci, menunggu validasi bayar", "/app/bayar-tujuan", "check", true);
   tambah(angka(kendala), "kendala pengiriman belum selesai", "/app/kendala", "shield", true);
   tambah(angka(tindak?.count), "pelanggan perlu dihubungi", "/app/tindak-lanjut", "chat");
-  if (Array.isArray(cod)) tambah(cod.length, "setoran COD kurir menunggu konfirmasi Finance", "/app/cod", "cash", true);
-  if (Array.isArray(unbilled)) tambah(unbilled.filter((x) => x.codMenunggu).length, "resi COD sudah diterima kurir tapi belum ber-invoice", "/app/keuangan/belum-ditagih", "file", true);
+  if (Array.isArray(cod)) tambah(cod.length, "setoran COD driver menunggu konfirmasi Finance", "/app/cod", "cash", true);
+  if (Array.isArray(unbilled)) tambah(unbilled.filter((x) => x.codMenunggu).length, "resi COD sudah diterima driver tapi belum ber-invoice", "/app/keuangan/belum-ditagih", "file", true);
   if (Array.isArray(unbilled)) tambah(unbilled.filter((x) => x.siap).length, "resi siap ditagih (belum ada invoice)", "/app/keuangan/belum-ditagih", "file");
   tambah(Array.isArray(pks?.siap) ? pks.siap.length : 0, "tagihan PKS siap terbit", "/app/keuangan/belum-ditagih", "file");
   if (Array.isArray(inv)) tambah(inv.filter((x) => x.status === "OVERDUE").length, "invoice lewat jatuh tempo", "/app/tagihan", "cash", true);

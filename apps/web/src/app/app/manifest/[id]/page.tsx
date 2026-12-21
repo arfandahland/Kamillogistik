@@ -386,11 +386,11 @@ export default async function ManifestDetail({ params, searchParams }: { params:
 
         {m.status === "UNLOADED" && atDest && dir.filter((u) => u.role === "DRIVER" && u.branchName === m.dest.name).length > 0 && (
           <form action={serahkanKurirSemua} className="card rbsek"><input type="hidden" name="id" value={m.id} />
-            <h2 className="cardh">Serahkan semua ke kurir</h2>
-            <p className="muted" style={{ marginTop: 0 }}>Semua resi manifest ini yang masih di gudang tujuan diserahkan ke satu kurir sekaligus. Kurir menerimanya dengan satu ketukan di menu Serah terima.</p>
-            <div className="rbf"><label className="f" htmlFor="kurir">Kurir</label>
-              <select id="kurir" name="kurir" required defaultValue="">{[<option key="" value="">Pilih kurir</option>, ...dir.filter((u) => u.role === "DRIVER" && u.branchName === m.dest.name).map((u) => <option key={u.id} value={u.id}>{u.name}</option>)]}</select></div>
-            <SubmitButton steps={["Memeriksa resi…", "Menyerahkan semua resi…"]}>Serahkan semua ke kurir</SubmitButton>
+            <h2 className="cardh">Serahkan semua ke driver</h2>
+            <p className="muted" style={{ marginTop: 0 }}>Semua resi manifest ini yang masih di gudang tujuan diserahkan ke satu driver sekaligus. Driver menerimanya dengan satu ketukan di menu Serah terima.</p>
+            <div className="rbf"><label className="f" htmlFor="kurir">Driver</label>
+              <select id="kurir" name="kurir" required defaultValue="">{[<option key="" value="">Pilih driver</option>, ...dir.filter((u) => u.role === "DRIVER" && u.branchName === m.dest.name).map((u) => <option key={u.id} value={u.id}>{u.name}</option>)]}</select></div>
+            <SubmitButton steps={["Memeriksa resi…", "Menyerahkan semua resi…"]}>Serahkan semua ke driver</SubmitButton>
           </form>
         )}
         {m.status === "UNLOADED" && (role === "HUB_MANAGER" || OWNER_VIEW.includes(role) || role === "FINANCE") && (
