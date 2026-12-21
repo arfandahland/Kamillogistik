@@ -19,6 +19,7 @@ Tingkat: **Tinggi** = bisa merusak kontrol atau data nyata; **Sedang** = membing
 | 9 | Menu dan teks "Muat" dan "Barang akan tiba" tidak sesuai alur sekarang | Sedang | Teknis |
 | 10 | Pemilihan PIC otomatis selalu orang pertama menurut abjad | Rendah | Pemilik |
 | 11 | Bukti serah terima Driver ke PIC hanya "PIC menekan terima" | Rendah | Pemilik (sudah di catatan utang) |
+| 13 | Kartu manifest masih bertuliskan "Menunggu gudang asal menyerahkan ke sopir" setelah PIC menerima | Rendah | Teknis |
 | 12 | Kapasitas kontainer tidak dihitung, resi tidak bisa dipecah per koli | Sedang | Pemilik (sudah di catatan utang) |
 
 ---
@@ -29,7 +30,9 @@ Tingkat: **Tinggi** = bisa merusak kontrol atau data nyata; **Sedang** = membing
 
 **Yang terjadi di kode:** `manifest_depart` menerima peran `KEPALA_OPS`, `MV`, dan `DEPO`. Pemeriksaan "sudah diterima PIC" dan "semua tersortir" hanya berlaku bila yang menekan adalah `DEPO`. Pemeriksaan kunci kontainer hanya berlaku bila PIC sudah menekan terima. Tombol berangkat juga tampil untuk Kepala Operasional di cabang asal dan untuk MV.
 
-**Akibatnya:** manifest kontainer bisa berangkat dengan segel sementara `AUTO-…`, tanpa sortir, tanpa nomor kontainer asli.
+**Akibatnya:** manifest bisa berangkat dengan segel sementara `AUTO-…`, tanpa sortir, tanpa nomor kontainer asli.
+
+**Sudah dibuktikan** di database uji (21 Des): Kepala Operasional Makassar memberangkatkan manifest curah yang belum diterima PIC, tanpa sortir dan tanpa tonase; hasilnya berhasil (`IN_TRANSIT`). Bila PIC sudah menekan terima, kunci kontainer ikut diperiksa untuk semua peran, tetapi sortir tetap hanya diperiksa untuk PIC.
 
 **Usulan:** bila manifest sudah diserahkan ke PIC, hanya PIC yang boleh menekan Berlayar; Kepala Operasional dan MV hanya boleh bila belum ada PIC. Atau izinkan dengan alasan tertulis yang tercatat.
 
@@ -56,6 +59,8 @@ Tingkat: **Tinggi** = bisa merusak kontrol atau data nyata; **Sedang** = membing
 **Aturan:** setelah dikunci PIC, isi kontainer tidak bisa diubah; hanya PIC yang bisa membuka (alasan tertulis).
 
 **Kode:** `manifest_unseal` memeriksa `kunciAt` (benar). Tetapi `manifest_update` (form "Data pengangkutan" Kasir) hanya memeriksa status `OPEN` atau `SEALED`, tidak memeriksa `kunciAt`. Kolom `container_no` bisa diganti Kasir setelah PIC mengunci, tanpa jejak alasan.
+
+**Sudah dibuktikan** di database uji: setelah kunci, Kasir Makassar mengubah nomor kontainer dari `MSKU1234567` menjadi `XXXX9999999` dan berhasil.
 
 **Usulan:** `manifest_update` menolak ubah nomor kontainer bila `kunciAt` terisi.
 
@@ -113,8 +118,14 @@ Sudah dicatat sebagai utang disengaja: kapasitas kontainer (20 ft, 40 ft, 40 HC)
 
 ---
 
+## 13. Teks "Dipegang" usang (Rendah)
+
+Di halaman manifest yang sudah diterima PIC, baris **Dipegang** masih berbunyi "Menunggu gudang asal menyerahkan ke sopir", karena `holder_user_id` kosong pada jalur PIC (terlihat di tangkapan layar uji). Usulan: tampilkan nama PIC dan driver yang ditugaskan.
+
+---
+
 ## Urutan perbaikan yang disarankan
 
-1. **Segera, tanpa mengubah alur bisnis:** nomor 4 (kunci kontainer vs Kasir), 6 (jenis PIC), 2 (tonase wajib), 8 (teks panduan). Semuanya kecil dan aman.
+1. **Segera, tanpa mengubah alur bisnis:** nomor 4 (kunci kontainer vs Kasir), 6 (jenis PIC), 2 (tonase wajib), 8 dan 13 (teks). Semuanya kecil dan aman.
 2. **Perlu keputusan Pemilik:** nomor 1, 3, 5.
 3. **Nanti:** nomor 7, 9, 10, 11, 12.
