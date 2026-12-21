@@ -97,6 +97,16 @@ DO $$ DECLARE r jsonb; BEGIN
 END $$;
 RESET ROLE;
 
+-- 193: daftar kelompok berat+ukuran yang sudah tercatat di resi (jalan pintas timbang)
+SELECT t.as_user(current_setting('t.hb')::uuid);
+DO $$ DECLARE g jsonb; BEGIN
+  g := public.timbang_kelompok_resi(current_setting('t.r3')::uuid);
+  ASSERT jsonb_array_length(g) = 2, 'dua kelompok berbeda di resi r3: ' || g::text;
+END $$;
+SELECT t.as_user(current_setting('t.dr')::uuid);
+SELECT t.fails($$select public.timbang_kelompok_resi(current_setting('t.r3')::uuid)$$, 'izin');
+RESET ROLE;
+
 -- ===== 2. Foto barang =====
 SELECT t.as_user(current_setting('t.hb')::uuid);
 DO $$ DECLARE r jsonb; BEGIN

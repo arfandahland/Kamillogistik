@@ -342,7 +342,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     r = await act(p, p.getByRole("button", { name: "Simpan dan timbang berikutnya" }));
     ok("AL3 barang 1 tersimpan, resi belum selesai", r.ok && /Barang 1 dari 2 tersimpan/.test(r.ok), JSON.stringify(r));
     await p.goto(`${BASE}/app/timbang?kode=${encodeURIComponent(resiNo + "-02")}`, { waitUntil: "networkidle" });
-    await p.fill("#berat", "12"); await p.fill("input[name=l]", "40"); await p.fill("input[name=w]", "30"); await p.fill("input[name=h]", "20");
+    await p.fill("#berat", "12"); await p.fill(".tbform input[name=l]", "40"); await p.fill(".tbform input[name=w]", "30"); await p.fill(".tbform input[name=h]", "20");
     r = await act(p, p.getByRole("button", { name: "Simpan dan timbang berikutnya" }));
     ok("gudang menyimpan data timbang dan diteruskan ke Kasir (otomatis Sudah ditimbang)", r.ok && /Semua 2 barang/.test(r.ok) && /22 kg/.test(r.ok), JSON.stringify(r));
     require("child_process").spawnSync("su", ["postgres", "-c", `psql -At -q -X -d ${require("fs").readFileSync(__dirname + "/.dbname", "utf8").trim()}`], { input: `UPDATE shipments SET origin_qc_status = 'LOLOS', origin_qc_at = now() WHERE id = '${resiId}' AND origin_qc_status IS NULL;`, encoding: "utf8" }); // jalur timbang lama belum lewat QC gudang: diloloskan agar bisa dimanifestkan

@@ -4,6 +4,7 @@ import Pemindai from "@/components/PemindaiLoader";
 import TimbangForm from "@/components/TimbangForm";
 import TimbangBalon from "@/components/TimbangBalon";
 import TimbangKelompok from "@/components/TimbangKelompok";
+import TimbangKelompokCepat, { type KelompokTercatat } from "@/components/TimbangKelompokCepat";
 import Icon from "@/components/Icon";
 import { requireRole } from "@/lib/auth";
 import { rupiah } from "@/lib/brand";
@@ -24,6 +25,7 @@ export default async function Timbang({ searchParams }: { searchParams: Promise<
   const kode = (sp.kode ?? "").trim().slice(0, 80);
   const r = kode ? await staffRpc<Info>("item_for_weighing", { p_code: kode }) : null;
   const d = r?.data ?? null;
+  const kel = d ? (await staffRpc<KelompokTercatat[]>("timbang_kelompok_resi", { p_shipment: d.resiId })).data ?? [] : [];
   const sudah = d ? d.items.filter((x) => x.weightKg != null).length : 0;
   return (
     <main className="wrap narrow section stack tbpage">
@@ -61,6 +63,8 @@ export default async function Timbang({ searchParams }: { searchParams: Promise<
               {d.note && <div><dt>Catatan</dt><dd>{d.note}</dd></div>}
             </dl>
           </details>
+
+          {d.bisa && <TimbangKelompokCepat kode={d.barcode} kelompok={kel} sisa={Math.max(0, d.total - d.weighed)} kubik={d.basis === "M3"} />}
 
           <section className="card">
             <h2 className="cardh">Data timbang</h2>

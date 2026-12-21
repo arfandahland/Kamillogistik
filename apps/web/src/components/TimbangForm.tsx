@@ -56,7 +56,10 @@ export default function TimbangForm({ kode, mode, awal, sisa = 1, basis = null }
         <section className="tbblok">
           <div className="tbjudul"><span className="tbno">3</span> Barang lain ukurannya sama? <small>sisa {sisa} barang di resi ini</small></div>
           <label className="kchip tbsama"><input type="checkbox" checked={jumlah === String(sisa)} onChange={(e) => setJumlah(e.target.checked ? String(sisa) : "1")} /> Ya, semua {sisa} barang yang belum ditimbang sama dengan ini</label>
-          <label className="tbjudul" htmlFor="jumlah"><small>Atau hanya sebagian: jumlah barang dengan berat dan ukuran sama</small></label>
+          <div className="kcbtn" role="group" aria-label="Pilih jumlah barang yang sama">
+            {[5, 10, 20, 30, 40, 50].filter((n) => n < sisa).map((n) => <button key={n} type="button" className={`btn ghost ${jumlah === String(n) ? "on" : ""}`} onClick={() => setJumlah(String(n))}>{n} barang</button>)}
+          </div>
+          <label className="tbjudul" htmlFor="jumlah"><small>Atau ketik jumlah barang dengan berat dan ukuran sama</small></label>
           <div className="tbkecil"><input id="jumlah" name="jumlah" inputMode="numeric" autoComplete="off" value={jumlah} onChange={(e) => setJumlah(e.target.value.replace(/\D/g, ""))} aria-describedby="tb-jml" /><i>barang</i></div>
           <p className="hint" id="tb-jml" style={{ margin: 0 }}>{hit.n > 1 ? `${hit.n} barang × ${hit.b != null ? fmt(hit.b) : "?"} kg = ${hit.totalKg != null ? fmt(hit.totalKg) : "-"} kg${hit.totalCbm != null ? ` · ${fmt(hit.totalCbm)} m³` : ""}. Sistem mencatat semuanya sekaligus.` : "Biarkan 1 bila hanya menimbang satu barang."}</p>
         </section>
@@ -73,7 +76,7 @@ export default function TimbangForm({ kode, mode, awal, sisa = 1, basis = null }
         <div className="tagih"><small>Berat tertagih</small><b>{hit.tagih != null ? `${fmt(hit.tagih)} kg` : "-"}</b></div>
       </section>)}
       <label className="kchip tbsama"><input type="checkbox" checked={lanjutOto} onChange={(e) => { setLanjutOto(e.target.checked); try { localStorage.setItem("kamil.tb.lanjut", e.target.checked ? "1" : "0"); } catch { /* abaikan */ } }} /> Setelah simpan, langsung buka barang berikutnya (tanpa pindai)</label>
-      <div className="tbaksi"><SubmitButton steps={["Memeriksa berat dan ukuran…", "Menyimpan data timbang…"]}>Simpan dan timbang berikutnya</SubmitButton></div>
+      <div className="tbaksi"><SubmitButton steps={["Memeriksa berat dan ukuran…", "Menyimpan data timbang…"]}>{hit.n > 1 ? `Simpan ${hit.n} barang sekaligus` : "Simpan dan timbang berikutnya"}</SubmitButton></div>
     </form>
   );
 }
