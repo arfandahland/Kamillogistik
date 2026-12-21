@@ -3824,3 +3824,7 @@ body:has(.appshell) .hub > .stats.dash { margin-top: 4px; }
 .fotobarang figure { margin: 0; }
 .fotobarang img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--line, rgba(255,255,255,.15)); display: block; }
 .fotobarang figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+
+/* Penanda tahap resi: label tidak boleh terpotong di tengah kata ("Ditimban g"); tahap melebar sesuai label, strip tetap bisa digeser. */
+body:has(.appshell) :where(main, .appmain) .sstep { flex: 1 0 auto; min-width: 74px; padding-inline: 2px; }
+body:has(.appshell) :where(main, .appmain) .sstep small { overflow-wrap: normal; word-break: keep-all; hyphens: none; }
