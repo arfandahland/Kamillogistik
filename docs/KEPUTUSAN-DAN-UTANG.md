@@ -401,3 +401,7 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - Tagihan Kasir yang disimpan sebelum 191 (tanpa `terbesarKg`) ditandai "perlu update" agar disimpan ulang.
 - Bug tampilan: kelas `.ringkas` dipakai ganda (bagian lipat `Ringkas` dan daftar ringkasan lembar menu). Daftar menu diganti `.ringkas-dl`; bagian lipat kembali satu kolom penuh (isi daftar barang tidak lagi terjepit 82 px).
 - Akun driver produksi: `driver_andi_jakarta@`, `driver_arif_makassar@` (pola `driver_<nama>_<kota>`). Surabaya masih `kurir_surabaya@` menunggu nama driver.
+
+## Kasir mengubah berat tagih sesuai surat jalan mitra/korporat (migrasi 192, 21 Des 2026)
+- Berat tagih default tetap dari gudang (terbesar per barang, minimal 50 kg dekat / 100 kg Maluku, NTT, Papua). Kasir boleh mencentang "Ikuti surat jalan mitra atau perusahaan pengirim" lalu mengetik berat sesuai surat jalan (naik atau turun), wajib isi alasan atau nomor surat jalan (5 sampai 200 huruf); berat tidak boleh di bawah minimum zona. Hanya untuk satuan per kg.
+- `resi_set_tagihan(..., p_berat, p_alasan)` menyimpan `beratManual`, `beratGudangKg`, `alasanBerat` di tagihan Kasir dan mencatatnya di audit. `invoice_issue` (Finance) memakai berat Kasir bila `beratManual`; calc_snapshot invoice memuat penanda dan alasan. Menyimpan ulang tanpa centang mengembalikan berat gudang.

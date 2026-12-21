@@ -167,7 +167,11 @@ export async function simpanTagihanKasir(fd: FormData) {
   try { const j = JSON.parse(String(fd.get("baris") ?? "[]")); if (Array.isArray(j)) baris = j.filter((x) => x && String(x.label ?? "").trim() && Number(x.amount) > 0).map((x) => ({ label: String(x.label).trim().slice(0, 80), amount: Math.round(Number(x.amount)) })).slice(0, 10); } catch { /* abaikan */ }
   const satuan = ({ M3: "M3", BORONGAN: "BORONGAN" } as Record<string, string>)[String(fd.get("satuan") ?? "KG")] ?? "KG";
   const dasar = "TERBESAR"; // berat tagih selalu terbesar (aktual atau volume), minimal zona
-  const { data, error } = await staffRpc<{ total: number }>("resi_set_tagihan", { p_id: id, p_satuan: satuan, p_dasar: dasar, p_tarif: Math.round(num(String(fd.get("harga") ?? "").replace(",", ".")) ?? 0), p_lines: baris, p_ppn: String(fd.get("ppn") ?? "") === "1" });
+  // Kasir boleh mengubah berat mengikuti surat jalan mitra atau korporat (hanya per kg); alasan wajib, dicek di database.
+  const ikutiSj = satuan === "KG" && String(fd.get("ikuti_sj") ?? "") === "1";
+  const beratSj = ikutiSj ? num(String(fd.get("berat") ?? "").replace(",", ".")) : null;
+  if (ikutiSj && (beratSj == null || beratSj <= 0)) back(id, "e", "Isi berat sesuai surat jalan, atau matikan pilihan ikuti surat jalan.");
+  const { data, error } = await staffRpc<{ total: number }>("resi_set_tagihan", { p_id: id, p_satuan: satuan, p_dasar: dasar, p_tarif: Math.round(num(String(fd.get("harga") ?? "").replace(",", ".")) ?? 0), p_lines: baris, p_ppn: String(fd.get("ppn") ?? "") === "1", p_berat: beratSj, p_alasan: ikutiSj ? String(fd.get("alasan_berat") ?? "").trim() : null });
   revalidatePath("/app"); revalidatePath(`/app/resi/${id}`);
   if (error || !data) back(id, "e", error ?? "Gagal menyimpan tagihan");
   back(id, "ok", `Tagihan Rp${data!.total.toLocaleString("id-ID")} disimpan. Finance memakainya untuk menerbitkan invoice.`);

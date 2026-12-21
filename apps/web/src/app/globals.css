@@ -3828,3 +3828,10 @@ body:has(.appshell) .hub > .stats.dash { margin-top: 4px; }
 /* Penanda tahap resi: label tidak boleh terpotong di tengah kata ("Ditimban g"); tahap melebar sesuai label, strip tetap bisa digeser. */
 body:has(.appshell) :where(main, .appmain) .sstep { flex: 1 0 auto; min-width: 74px; padding-inline: 2px; }
 body:has(.appshell) :where(main, .appmain) .sstep small { overflow-wrap: normal; word-break: keep-all; hyphens: none; }
+
+/* Kasir: ikuti surat jalan mitra/korporat (ubah berat tagih) */
+.sjfix { display: grid; gap: 10px; padding: 12px 14px; border: 1px dashed var(--line, rgba(255,255,255,.2)); border-radius: 16px; }
+.sjcek { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; cursor: pointer; }
+.sjcek input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--teal, #0d9488); }
+.sjcek span { display: grid; gap: 2px; } .sjcek small { color: var(--muted); font-size: 12.5px; }
+.beratfix .fix { grid-column: 1 / -1; }

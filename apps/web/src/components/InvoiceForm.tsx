@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import SubmitButton from "./SubmitButton";
 import { terbitkanInvoice } from "@/app/app/actions";
 
-export type TagihanKasir = { dasar?: string; satuan?: string; tarif?: number; ppnAktif?: boolean; lines?: { label: string; amount: number }[]; total?: number };
+export type TagihanKasir = { qty?: number; beratManual?: boolean; beratGudangKg?: number; alasanBerat?: string; dasar?: string; satuan?: string; tarif?: number; ppnAktif?: boolean; lines?: { label: string; amount: number }[]; total?: number };
 
 type Baris = { label: string; amount: string };
 const rp = (n: number) => "Rp" + Math.round(n).toLocaleString("id-ID");
@@ -16,7 +16,15 @@ export default function InvoiceForm({ id, aktualKg, volumeKg, terbesarKg, volume
   const [satuan, setSatuan] = useState<"KG" | "M3" | "BORONGAN">(awal);
   // Berat tagih FIX (arahan pemilik): selalu yang terbesar dari berat aktual dan berat volume, dibulatkan ke atas, minimal MIN_KG.
   const kgTerbesar = terbesarKg ?? Math.max(aktualKg, volumeKg);
-  const kgFix = Math.ceil(Math.max(kgTerbesar, MIN_KG));
+  const kgGudang = Math.ceil(Math.max(kgTerbesar, MIN_KG));
+  // Kasir boleh mengikuti surat jalan mitra atau korporat (berat mereka sering lebih tinggi); tersimpan di tagihan Kasir dan dipakai Finance.
+  const manualAwal = !!tk?.beratManual && Number(tk?.qty) > 0;
+  const [ikutiSj, setIkutiSj] = useState(mode === "kasir" && manualAwal);
+  const [beratSj, setBeratSj] = useState(manualAwal ? String(tk?.qty) : String(kgGudang));
+  const [alasanSj, setAlasanSj] = useState(tk?.alasanBerat ?? "");
+  const beratSjNum = Number(beratSj.replace(",", ".")) || 0;
+  // Finance memakai berat Kasir bila Kasir sudah mengikuti surat jalan; selain itu berat gudang.
+  const kgFix = mode === "finance" && manualAwal ? Number(tk?.qty) : ikutiSj && beratSjNum > 0 ? Math.ceil(beratSjNum) : kgGudang;
   const [jumlah, setJumlah] = useState(awal === "M3" ? String(volumeM3 ? Math.max(0.01, volumeM3) : "") : String(kgFix));
   const [harga, setHarga] = useState(tk?.tarif ? String(tk.tarif) : "");
   const [ppn, setPpn] = useState(!!tk?.ppnAktif);
@@ -27,7 +35,8 @@ export default function InvoiceForm({ id, aktualKg, volumeKg, terbesarKg, volume
     return [...ada, ...tambah].slice(0, 10);
   });
   const ganti = (s: "KG" | "M3" | "BORONGAN") => { setSatuan(s); setJumlah(s === "KG" ? String(kgFix) : s === "M3" ? String(volumeM3 ? Math.max(0.01, volumeM3) : "") : "1"); };
-  const ongkos = useMemo(() => (satuan === "BORONGAN" ? 1 : Number(jumlah.replace(",", ".")) || 0) * (Number(harga.replace(/\D/g, "")) || 0), [satuan, jumlah, harga]);
+  const qtyHitung = satuan === "KG" && mode === "kasir" && ikutiSj ? Math.ceil(beratSjNum) : Number(jumlah.replace(",", ".")) || 0;
+  const ongkos = useMemo(() => (satuan === "BORONGAN" ? 1 : qtyHitung) * (Number(harga.replace(/\D/g, "")) || 0), [satuan, qtyHitung, harga]);
   const tambahan = baris.reduce((a, b) => a + (Number(b.amount.replace(/\D/g, "")) || 0), 0);
   const nilaiPpn = ppn ? Math.round((ongkos + tambahan) * 0.011) : 0;
   const kirim = JSON.stringify(baris.map((b) => ({ label: b.label, amount: Number(b.amount.replace(/\D/g, "")) || 0 })));
@@ -54,8 +63,23 @@ export default function InvoiceForm({ id, aktualKg, volumeKg, terbesarKg, volume
           <p className="hint">Tiap barang ditagih berat yang terbesar antara timbangan dan volumenya, lalu dijumlahkan, dibulatkan ke atas, dan paling sedikit {MIN_KG} kg.{kgFix === MIN_KG && kgTerbesar < MIN_KG ? ` Total di bawah ${MIN_KG} kg, jadi ditagih ${MIN_KG} kg.` : ""}</p>
         </div>
       )}
-      {satuan !== "BORONGAN" && <><label className="f" htmlFor={mode === "kasir" ? "tg-jumlah" : "inv-jumlah"}>Jumlah dari timbangan gudang ({satuan === "KG" ? "kg" : "m³"})</label>
-        <input id={mode === "kasir" ? "tg-jumlah" : "inv-jumlah"} name="jumlah" inputMode="decimal" value={jumlah} readOnly aria-readonly="true" className="terkunci" /><p className="hint" style={{ margin: 0 }}>{!Number(jumlah.replace(",", ".")) ? "Gudang belum mencatat ukuran barang untuk satuan ini. Pilih satuan lain atau tunggu gudang." : (satuan === "KG" ? `Angka ini dari timbangan petugas gudang dan tidak bisa diubah Kasir. Berat yang ditagih minimal ${MIN_KG} kg untuk tujuan ini, berapa pun ukuran barangnya.` : "Angka ini dari ukuran yang dicatat petugas gudang dan tidak bisa diubah Kasir.")}</p></>}
+      {mode === "kasir" && satuan === "KG" && (
+        <div className="sjfix">
+          <label className="sjcek"><input type="checkbox" name="ikuti_sj" value="1" checked={ikutiSj} onChange={(e) => { setIkutiSj(e.target.checked); if (e.target.checked && !Number(beratSj)) setBeratSj(String(kgGudang)); }} /> <span><b>Ikuti surat jalan mitra atau perusahaan pengirim</b><small>Pakai bila berat di surat jalan mereka lebih tinggi (atau berbeda) dari timbangan gudang. Berat gudang tetap tercatat.</small></span></label>
+          {ikutiSj && (
+            <div className="stack" style={{ gap: 8 }}>
+              <label className="f" htmlFor="tg-berat-sj">Berat sesuai surat jalan (kg)</label>
+              <input id="tg-berat-sj" name="berat" inputMode="decimal" value={beratSj} onChange={(e) => setBeratSj(e.target.value.replace(/[^\d.,]/g, ""))} required autoComplete="off" />
+              <p className="hint" style={{ margin: 0 }}>Berat gudang: {kgGudang.toLocaleString("id-ID")} kg. Paling sedikit {MIN_KG} kg.{beratSjNum > 0 && Math.ceil(beratSjNum) < MIN_KG ? <b> Berat di bawah minimum, tidak bisa disimpan.</b> : beratSjNum > 0 && Math.ceil(beratSjNum) < kgGudang ? <b> Lebih rendah dari timbangan gudang; pastikan sesuai surat jalan.</b> : ""}</p>
+              <label className="f" htmlFor="tg-alasan-sj">Alasan atau nomor surat jalan (wajib)</label>
+              <input id="tg-alasan-sj" name="alasan_berat" value={alasanSj} onChange={(e) => setAlasanSj(e.target.value)} maxLength={200} required minLength={5} placeholder="Contoh: Sesuai SJ mitra No. 1234" />
+            </div>
+          )}
+        </div>
+      )}
+      {mode === "finance" && manualAwal && satuan === "KG" && <p className="hint" style={{ margin: 0 }}>Berat mengikuti Kasir: {Number(tk?.qty).toLocaleString("id-ID")} kg (gudang {Number(tk?.beratGudangKg ?? 0).toLocaleString("id-ID")} kg). Alasan: {tk?.alasanBerat}.</p>}
+      {satuan !== "BORONGAN" && <><label className="f" htmlFor={mode === "kasir" ? "tg-jumlah" : "inv-jumlah"}>{satuan === "KG" && mode === "kasir" && ikutiSj ? "Jumlah yang ditagih (kg)" : `Jumlah dari timbangan gudang (${satuan === "KG" ? "kg" : "m³"})`}</label>
+        <input id={mode === "kasir" ? "tg-jumlah" : "inv-jumlah"} name="jumlah" inputMode="decimal" value={satuan === "KG" && mode === "kasir" && ikutiSj ? String(qtyHitung) : mode === "finance" && manualAwal && satuan === "KG" ? String(kgFix) : jumlah} readOnly aria-readonly="true" className="terkunci" /><p className="hint" style={{ margin: 0 }}>{!Number(jumlah.replace(",", ".")) ? "Gudang belum mencatat ukuran barang untuk satuan ini. Pilih satuan lain atau tunggu gudang." : (satuan === "KG" && mode === "kasir" && ikutiSj ? `Mengikuti surat jalan (berat gudang ${kgGudang.toLocaleString("id-ID")} kg).` : satuan === "KG" ? `Angka ini dari timbangan petugas gudang dan tidak bisa diubah Kasir. Berat yang ditagih minimal ${MIN_KG} kg untuk tujuan ini, berapa pun ukuran barangnya.` : "Angka ini dari ukuran yang dicatat petugas gudang dan tidak bisa diubah Kasir.")}</p></>}
       {satuan === "BORONGAN" && <input type="hidden" name="jumlah" value="1" />}
       <label className="f" htmlFor={mode === "kasir" ? "tg-harga" : "inv-harga"}>{satuan === "BORONGAN" ? "Harga borongan (Rp)" : `Harga per ${satuan === "KG" ? "kg" : "m³"} (Rp)`}</label>
       <input id={mode === "kasir" ? "tg-harga" : "inv-harga"} name="harga" inputMode="numeric" value={harga} onChange={(e) => setHarga(e.target.value.replace(/[^\d]/g, ""))} placeholder="Contoh: 2500" required />

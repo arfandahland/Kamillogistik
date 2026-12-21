@@ -71,6 +71,32 @@ DO $$ DECLARE r jsonb; BEGIN
 END $$;
 RESET ROLE;
 
+-- 192: Kasir mengubah berat mengikuti surat jalan mitra/korporat (r3: gudang 290 kg).
+SELECT t.as_user(current_setting('t.ka')::uuid);
+SELECT t.fails($$select public.resi_set_tagihan(current_setting('t.r3')::uuid, 'KG', 'TERBESAR', 1000, '[]'::jsonb, false, 320, NULL)$$, 'alasan');
+SELECT t.fails($$select public.resi_set_tagihan(current_setting('t.r3')::uuid, 'KG', 'TERBESAR', 1000, '[]'::jsonb, false, 30, 'SJ mitra 123')$$, 'paling sedikit 50');
+DO $$ DECLARE r jsonb; BEGIN
+  r := public.resi_set_tagihan(current_setting('t.r3')::uuid, 'KG', 'TERBESAR', 1000, '[]'::jsonb, false, 320, 'Sesuai SJ mitra No. 123');
+  ASSERT (r->>'qty')::numeric = 320 AND (r->>'total')::bigint = 320000, 'berat Kasir 320 kg dipakai: ' || r::text;
+END $$;
+RESET ROLE;
+DO $$ DECLARE e jsonb; BEGIN
+  e := (SELECT extra->'tagihanKasir' FROM public.shipments WHERE id = current_setting('t.r3')::uuid);
+  ASSERT (e->>'beratManual')::boolean AND (e->>'beratGudangKg')::numeric = 290 AND e->>'alasanBerat' = 'Sesuai SJ mitra No. 123', 'berat gudang dan alasan tersimpan: ' || e::text;
+END $$;
+SELECT t.as_user(current_setting('t.fi')::uuid);
+DO $$ DECLARE r jsonb; BEGIN
+  r := public.invoice_issue(current_setting('t.r3')::uuid, 'KG', 1, 1000, '[]'::jsonb, NULL, NULL);
+  ASSERT (r->>'total')::bigint = 320000, 'invoice Finance mengikuti berat Kasir 320 kg: ' || r::text;
+END $$;
+-- Kasir menyimpan ulang tanpa berat manual: kembali ke berat gudang
+SELECT t.as_user(current_setting('t.ka')::uuid);
+DO $$ DECLARE r jsonb; BEGIN
+  r := public.resi_set_tagihan(current_setting('t.r3')::uuid, 'KG', 'TERBESAR', 1000, '[]'::jsonb, false);
+  ASSERT (r->>'qty')::numeric = 290, 'tanpa berat manual kembali ke berat gudang: ' || r::text;
+END $$;
+RESET ROLE;
+
 -- ===== 2. Foto barang =====
 SELECT t.as_user(current_setting('t.hb')::uuid);
 DO $$ DECLARE r jsonb; BEGIN
