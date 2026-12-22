@@ -15,10 +15,10 @@ export const metadata: Metadata = { title: "Daftar Tagihan" };
 
 type Row = { mitra?: string | null; pic?: string | null; hpPic?: string | null; sjNo?: string | null; senderPhone?: string | null; token?: string; id: string; invoiceNo: string; resiNo: string; customer: string; total: number; paid: number; outstanding: number; dueDate: string | null; billingRule?: string | null; tempoDays?: number | null; hardcopyAt?: string | null; status: string };
 const TABS = [
-  { k: "belum", t: "Belum dibayar" }, { k: "telat", t: "Lewat tempo" }, { k: "lunas", t: "Lunas" }, { k: "semua", t: "Semua" },
+  { k: "belum", t: "Belum dibayar" }, { k: "telat", t: "Lewat tempo" }, { k: "gagal", t: "Gagal bayar" }, { k: "lunas", t: "Lunas" }, { k: "semua", t: "Semua" },
 ] as const;
 const LABEL: Record<string, { t: string; cls: string }> = {
-  UNPAID: { t: "Belum dibayar", cls: "new" }, PARTIAL: { t: "Dibayar sebagian", cls: "part" }, OVERDUE: { t: "Lewat tempo", cls: "late" }, PAID: { t: "Lunas", cls: "done" },
+  UNPAID: { t: "Belum dibayar", cls: "new" }, PARTIAL: { t: "Dibayar sebagian", cls: "part" }, OVERDUE: { t: "Lewat tempo", cls: "late" }, GAGAL_BAYAR: { t: "Gagal bayar", cls: "late" }, PAID: { t: "Lunas", cls: "done" },
 };
 
 export default async function Tagihan({ searchParams }: { searchParams: Promise<{ s?: string; q?: string; hal?: string }> }) {
@@ -27,9 +27,10 @@ export default async function Tagihan({ searchParams }: { searchParams: Promise<
   const tab = TABS.find((t) => t.k === sp.s)?.k ?? "belum", q = (sp.q ?? "").trim();
   const [r, rek] = await Promise.all([staffRpc<Row[]>("staff_list_invoices", { p_q: q || null, p_limit: 200 }), staffRpc<Rekening[]>("finance_rekening")]);
   const all = r.data ?? [];
-  const rows = all.filter((x) => tab === "semua" ? true : tab === "lunas" ? x.status === "PAID" : tab === "telat" ? x.status === "OVERDUE" : x.status !== "PAID");
+  const rows = all.filter((x) => tab === "semua" ? true : tab === "lunas" ? x.status === "PAID" : tab === "telat" ? x.status === "OVERDUE" : tab === "gagal" ? x.status === "GAGAL_BAYAR" : x.status !== "PAID");
   const open = rows.reduce((x, r2) => x + r2.outstanding, 0);
   const telat = all.filter((x) => x.status === "OVERDUE").length;
+  const gagalN = all.filter((x) => x.status === "GAGAL_BAYAR").length;
   const belumN = all.filter((x) => x.status !== "PAID").length;
   const lunasN = all.filter((x) => x.status === "PAID").length;
   const totalBelum = all.filter((x) => x.status !== "PAID").reduce((x, r2) => x + r2.outstanding, 0);
@@ -51,6 +52,7 @@ export default async function Tagihan({ searchParams }: { searchParams: Promise<
         { ikon: "cash", n: rupiah(totalBelum), label: "Total belum dibayar", warm: totalBelum > 0 },
         { ikon: "file", n: belumN, label: "Tagihan terbuka", href: "/app/tagihan?s=belum" },
         { ikon: "alert", n: telat, label: "Lewat tempo", warm: telat > 0, href: "/app/tagihan?s=telat" },
+        { ikon: "alert", n: gagalN, label: "Gagal bayar", warm: gagalN > 0, href: "/app/tagihan?s=gagal" },
         { ikon: "check", n: lunasN, label: "Sudah lunas", href: "/app/tagihan?s=lunas" },
       ]} />
       <div className="rtools">

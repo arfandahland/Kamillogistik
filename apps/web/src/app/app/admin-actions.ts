@@ -141,3 +141,13 @@ export async function simpanBank(fd: FormData) {
   if (error) go("/app/pengaturan", "e", error);
   go("/app/pengaturan", "ok", "Rekening tersimpan. Rekening aktif langsung tampil di invoice.");
 }
+
+/** Finance menandai atau menghapus tanda gagal bayar pada tagihan. */
+export async function gagalBayar(fd: FormData) {
+  const id = str(fd, "id"), back = `/app/tagihan/${id}`;
+  const batal = str(fd, "batal") === "1";
+  const { error } = await staffRpc("invoice_gagal_bayar", { p_id: id, p_note: str(fd, "alasan") || null, p_batal: batal });
+  revalidatePath("/app", "layout");
+  if (error) go(back, "e", error);
+  go(back, "ok", batal ? "Tanda gagal bayar dihapus." : "Tagihan ditandai gagal bayar.");
+}

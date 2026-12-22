@@ -24,7 +24,7 @@ type JadwalRow = { id: string; kapal: string; voyage: string | null; asalKode: s
 type M = {
   id: string; code: string; status: "OPEN" | "SEALED" | "IN_TRANSIT" | "ARRIVED" | "UNLOADED"; mode: "LAUT" | "DARAT" | "UDARA"; seal: string | null; container: string | null; carrier: string | null; voyage?: string | null; scheduleId?: string | null; modaDetail?: Record<string, string>; portLoad?: string | null; portUnload?: string | null;
   departureAt: string | null; eta: string | null; etaAuto?: boolean; etaMin?: string | null; sjTujuan?: "KONTAINER" | "CURAH" | null; note: string | null; createdAt: string; origin: Place; dest: Place; holder: string | null; picNama?: string | null; perluGudang?: boolean; driverTujuanNama?: string | null; driverTujuanAt?: string | null; gudangTerimaAt?: string | null; gudangTerimaOleh?: string | null; picTerimaCatatan?: string | null; picTerimaFoto?: boolean; picAda?: boolean; iAmHolder: boolean; pendingTo: string | null; pendingToMe: boolean;
-  shipments: { id: string; resiNo: string; status: string; receiver: string; basis?: string | null; items: { barcode: string; kg: number | null; cbm?: number; scanned: boolean }[] }[];
+  shipments: { id: string; resiNo: string; status: string; receiver: string; tipe?: string; lunas?: boolean | null; sjKembali?: boolean | null; basis?: string | null; items: { barcode: string; kg: number | null; cbm?: number; scanned: boolean }[] }[];
   totals: { resi: number; items: number; scanned: number; kg: number; cbm?: number };
   cases: { id: string; expected: number; found: number; status: string; note: string | null }[];
   recon?: Recon[];
@@ -484,10 +484,20 @@ export default async function ManifestDetail({ params, searchParams }: { params:
 
         <div className="card">
           <h2 className="cardh">Isi manifest ({m.totals.resi})</h2>
+          {m.shipments.some((x) => x.tipe != null) && (() => {
+            const hit = (t: string) => m.shipments.filter((x) => x.tipe === t).length;
+            const lunas = m.shipments.filter((x) => x.lunas).length, sj = m.shipments.filter((x) => x.sjKembali).length;
+            return <p className="hint" style={{ margin: "0 0 8px" }}>Retail {hit("BIASA")} · Korporat {hit("KORPORAT")} · Mitra {hit("MITRA")}{hit("BELUM") > 0 ? ` · Belum diisi ${hit("BELUM")}` : ""} · Lunas {lunas} · Belum lunas {m.shipments.length - lunas} · Surat jalan balik {sj}</p>;
+          })()}
           {m.shipments.length === 0 ? <p className="muted" style={{ margin: 0 }}>Belum ada resi.</p> : (
             <Potong tag="ul" kelas="shiplist" batas={6} satuan="resi" items={m.shipments.map((s) => (
               <li key={s.id}>
-                <div className="sh1"><span><Link href={`/app/resi/${s.id}`}><code>{s.resiNo}</code></Link><br /><small className="muted">{s.receiver}</small></span>
+                <div className="sh1"><span><Link href={`/app/resi/${s.id}`}><code>{s.resiNo}</code></Link><br /><small className="muted">{s.receiver}</small>
+                  {s.tipe != null && <span style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 4 }}>
+                    <span className={`pill ${s.tipe === "BELUM" ? "bad" : ""}`}>{s.tipe === "KORPORAT" ? "Korporat" : s.tipe === "MITRA" ? "Mitra" : s.tipe === "BIASA" ? "Retail" : "Tipe belum diisi"}</span>
+                    <span className={`pill ${s.lunas ? "done" : "bad"}`}>{s.lunas ? "Lunas" : "Belum lunas"}</span>
+                    {s.sjKembali && <span className="pill">Surat jalan balik</span>}
+                  </span>}</span>
                   {m.status === "OPEN" && kasirAsal && <form action={keluarkanResi}><input type="hidden" name="id" value={m.id} /><input type="hidden" name="resi" value={s.id} /><button className="btn ghost sm" aria-label={`Keluarkan ${s.resiNo}`}>Keluarkan</button></form>}</div>
                 <div className="itemchips">{s.items.map((it) => <span key={it.barcode} className={`itemchip ${m.status === "ARRIVED" || m.status === "UNLOADED" ? (it.scanned ? "ok" : "miss") : ""}`}>{it.barcode.split("-").pop()} · {s.basis === "M3" ? `${Number(it.cbm ?? 0).toLocaleString("id-ID", { maximumFractionDigits: 4 })} m³` : it.kg != null ? `${Number(it.kg).toLocaleString("id-ID")} kg` : "?"}{m.status === "ARRIVED" || m.status === "UNLOADED" ? (it.scanned ? " ✓" : " ✗") : ""}</span>)}</div>
               </li>))} />

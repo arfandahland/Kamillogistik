@@ -37,6 +37,7 @@ async function isiWilayah(p, nama = "area") {
   await tunggu(`${b}-desa`); const v = await p.$eval(`${b}-desa option:nth-child(2)`, (o) => o.value); await p.selectOption(`${b}-desa`, v);
   if (nama === "area" && (await p.locator("input[name=skema]").count()) > 0) { await p.locator("label", { has: p.locator("input[name=skema][value=DTD]") }).click(); }
   if (nama === "area" && (await p.locator("input[name=sumber]").count()) > 0) { await p.locator("label", { has: p.locator("input[name=sumber][value=LANGSUNG]") }).click(); }
+  if (nama === "area" && (await p.locator("input[name=tipePelanggan]").count()) > 0 && !(await p.locator("input[name=tipePelanggan]:checked").count())) { await p.locator("label", { has: p.locator("input[name=tipePelanggan][value=BIASA]") }).click(); }
   if (nama === "area" && (await p.locator("input[name=sj]").count()) > 0) { await p.locator("label", { has: p.locator("input[name=sj][value=tidak]") }).click(); }
   if (nama === "area" && (await p.locator("input[name=packing]").count()) > 0) {
     await p.locator("label", { has: p.locator("input[name=packing][value=TIDAK_PERLU]") }).click();

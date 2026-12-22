@@ -30,6 +30,7 @@ export async function buatResi(fd: FormData) {
   let area: unknown = null;
   try { area = JSON.parse(String(fd.get("area") ?? "")); } catch { area = null; }
   if (!area || typeof area !== "object") redirect(`/app/baru?e=${encodeURIComponent("Pilih alamat tujuan sampai kelurahan atau desa (provinsi, kabupaten atau kota, kecamatan, kelurahan atau desa).")}`);
+  if (!TIPE_SAH.includes(String(fd.get("tipePelanggan") ?? ""))) redirect(`/app/baru?e=${encodeURIComponent("Pilih jenis pelanggan: Retail, Korporat, atau Mitra.")}`);
   const kd = (k: string) => String(fd.get(`kd_${k}`) ?? "").trim().slice(0, 80);
   const kategori = ["KENDARAAN", "ALAT_BERAT"].includes(String(fd.get("kategori"))) ? String(fd.get("kategori")) : "UMUM";
   // Tagihan perkiraan dihitung ulang di server dari isian Kasir; angka dari layar tidak dipercaya.

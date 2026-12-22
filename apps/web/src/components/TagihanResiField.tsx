@@ -7,7 +7,7 @@ const angka = (s: string) => Number(s.replace(",", ".")) || 0;
 
 /** Tagihan perkiraan di resi: tipe pelanggan, dasar hitung (terbesar, aktual, volume, kubikasi P×L×T/1.000.000), tarif. Tercetak di resi pelanggan. */
 export default function TagihanResiField() {
-  const [tipe, setTipe] = useState("BIASA");
+  const [tipe, setTipe] = useState("");
   const [dasar, setDasar] = useState("TERBESAR");
   const [berat, setBerat] = useState(""); const [p, setP] = useState(""); const [l, setL] = useState(""); const [t, setT] = useState(""); const [tarif, setTarif] = useState("");
   const [m3t, setM3t] = useState(""); const [moda, setModa] = useState("LAUT"); const [koli, setKoli] = useState(1);
@@ -25,8 +25,9 @@ export default function TagihanResiField() {
   return (
     <fieldset className="rbf tagihanresi" aria-label="Tagihan perkiraan">
       <legend className="f">Tagihan untuk pelanggan (tercetak di resi)</legend>
+      <p className="hint" style={{ margin: 0 }}>Pilih jenis pelanggan: Retail (pelanggan biasa), Korporat, atau Mitra. Wajib diisi.</p>
       <div className="kchips" role="radiogroup" aria-label="Tipe pelanggan">
-        {Object.entries(TIPE_LABEL).map(([k, v]) => <label key={k} className={`kchip ${tipe === k ? "on" : ""}`}><input type="radio" name="tipePelanggan" value={k} checked={tipe === k} onChange={() => setTipe(k)} /> {v}</label>)}
+        {Object.entries(TIPE_LABEL).map(([k, v]) => <label key={k} className={`kchip ${tipe === k ? "on" : ""}`}><input type="radio" name="tipePelanggan" required value={k} checked={tipe === k} onChange={() => setTipe(k)} /> {v}</label>)}
       </div>
       <div className="kchips" role="radiogroup" aria-label="Dasar hitung">
         {Object.entries(DASAR_LABEL).map(([k, v]) => <label key={k} className={`kchip ${dasar === k ? "on" : ""}`}><input type="radio" name="tgDasar" value={k} checked={dasar === k} onChange={() => setDasar(k)} /> {v}</label>)}

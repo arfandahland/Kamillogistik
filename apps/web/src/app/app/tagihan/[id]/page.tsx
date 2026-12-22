@@ -8,15 +8,15 @@ import { staffRpc } from "@/lib/supabase/server";
 import { waNumber } from "@/lib/publicRpc";
 import StatRow from "@/components/StatRow";
 import { rupiah, tanggal } from "@/lib/brand";
-import { aturTempo, batalkanBayar, catatBayar, hardcopyDiterima } from "../../admin-actions";
+import { aturTempo, batalkanBayar, catatBayar, hardcopyDiterima, gagalBayar } from "../../admin-actions";
 import { requireRole } from "@/lib/auth";
 import { SKEMA_NAMA, teksJatuhTempo, teksPengingat } from "@/lib/tagih";
 import BackLink from "@/components/BackLink";
 import TombolKonfirmasi from "@/components/ui/Konfirmasi";
 
 export const metadata: Metadata = { title: "Detail Tagihan" };
-const STATUS: Record<string, { t: string; cls: string }> = { UNPAID: { t: "Belum dibayar", cls: "new" }, PARTIAL: { t: "Dibayar sebagian", cls: "part" }, OVERDUE: { t: "Lewat tempo", cls: "late" }, PAID: { t: "Lunas", cls: "done" } };
-type Detail = InvoiceView & { id: string; token: string; shipmentId: string; senderPhone: string | null };
+const STATUS: Record<string, { t: string; cls: string }> = { UNPAID: { t: "Belum dibayar", cls: "new" }, PARTIAL: { t: "Dibayar sebagian", cls: "part" }, OVERDUE: { t: "Lewat tempo", cls: "late" }, PAID: { t: "Lunas", cls: "done" }, GAGAL_BAYAR: { t: "Gagal bayar", cls: "late" } };
+type Detail = InvoiceView & { gagalBayarAt?: string | null; gagalBayarNote?: string | null; id: string; token: string; shipmentId: string; senderPhone: string | null };
 
 export default async function TagihanDetail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ ok?: string; e?: string }> }) {
   const { id } = await params; const sp = await searchParams;
@@ -86,6 +86,25 @@ export default async function TagihanDetail({ params, searchParams }: { params: 
                 </form>
               )}
             </section>
+          )}
+          {inv.outstanding > 0 && ["FINANCE", "SUPER_ADMIN"].includes(me.role) && (
+            <form action={gagalBayar} className="card rbsek no-print">
+              <h2 className="cardh">Gagal bayar</h2>
+              <input type="hidden" name="id" value={inv.id} />
+              {inv.gagalBayarAt ? (
+                <>
+                  <p className="err" role="alert" style={{ margin: 0 }}>Ditandai gagal bayar: {inv.gagalBayarNote}</p>
+                  <input type="hidden" name="batal" value="1" />
+                  <SubmitButton className="btn ghost" steps={["Menghapus tanda…"]}>Hapus tanda gagal bayar</SubmitButton>
+                </>
+              ) : (
+                <>
+                  <p className="hint">Tandai bila tagihan gagal dibayar (cek atau transfer ditolak, pelanggan tidak merespons). Tagihan tetap terbuka dan masuk daftar Gagal bayar.</p>
+                  <div className="rbf"><label className="f" htmlFor="gb-al">Alasan (wajib)</label><input id="gb-al" name="alasan" required minLength={5} maxLength={300} autoComplete="off" placeholder="Contoh: cek kosong, pelanggan tidak bisa dihubungi" /></div>
+                  <SubmitButton className="btn ghost danger-outline" steps={["Menandai…"]}>Tandai gagal bayar</SubmitButton>
+                </>
+              )}
+            </form>
           )}
           {inv.outstanding > 0 && (
             <form action={catatBayar} className="card rbsek no-print">

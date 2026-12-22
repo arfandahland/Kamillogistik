@@ -3,7 +3,7 @@ export type Dasar = "TERBESAR" | "AKTUAL" | "VOLUME" | "KUBIKASI";
 export type Tagihan = { dasar: Dasar; satuan: "KG" | "M3"; qty: number; tarif: number; ongkos: number; beratKg?: number; volumeKg?: number; m3?: number };
 
 export const DASAR_LABEL: Record<string, string> = { TERBESAR: "Terbesar otomatis", AKTUAL: "Berat aktual", VOLUME: "Berat volume", KUBIKASI: "Kubikasi (m³)" };
-export const TIPE_LABEL: Record<string, string> = { BIASA: "Pelanggan biasa", KORPORAT: "Korporat", MITRA: "Mitra" };
+export const TIPE_LABEL: Record<string, string> = { BIASA: "Retail (pelanggan biasa)", KORPORAT: "Korporat", MITRA: "Mitra" };
 export const TIPE_SAH = ["BIASA", "KORPORAT", "MITRA"];
 
 /** Pembagi berat volume standar kurir: udara 6000, darat dan laut 4000 (1 m³ = 250 kg). */

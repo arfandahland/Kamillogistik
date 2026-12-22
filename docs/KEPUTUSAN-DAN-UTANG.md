@@ -443,3 +443,16 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - Kasir cabang asal bisa mengubah jumlah koli resi yang salah cetak (`shipment_koli_ubah`), wajib dengan catatan alasan. Ada di kartu "Tambah / kurangi koli" pada detail resi.
 - Hanya bila resi masih CREATED / PICKED_UP / AT_ORIGIN_HUB dan belum masuk manifest; tidak bisa bila tagihan sudah dibayar. Setelah itu: Kepala Gudang menimbang ulang, atau batalkan resi dan buat baru.
 - Tambah: koli baru bernomor lanjutan. Kurang: koli bernomor paling besar dihapus. Tercatat di riwayat perubahan dan riwayat lacak resi. Label perlu dicetak ulang.
+
+## Keuangan: gagal bayar, tipe pelanggan, lunas di manifest (22 Des 2026, migrasi 202)
+- **Gagal bayar**: Finance menandai tagihan yang gagal ditagih (alasan wajib, `invoice_gagal_bayar`). Penanda, bukan status tabel: tagihan tetap UNPAID/PARTIAL, lunas otomatis menghapus tampilannya. Ada tab dan kartu "Gagal bayar" di /app/tagihan.
+- **Detail manifest** menampilkan per resi: jenis pelanggan (Retail, Korporat, Mitra), Lunas / Belum lunas, dan "Surat jalan balik", plus ringkasan jumlahnya. Hanya untuk Owner, Super Admin, Kasir, Kepala Ops. Lunas = invoice PAID atau pembayaran tercatat >= total tagihan Kasir.
+- **Kasir wajib memilih jenis pelanggan** (Retail / Korporat / Mitra) saat membuat resi; tidak ada pilihan awal lagi.
+- Patokan surat jalan balik adalah tanda "Surat jalan kembali" yang diisi Kasir di resi.
+
+### Antrean permintaan Finance (belum dibangun, urutan usulan)
+1. Surat jalan balik dan BAST: hitung berapa yang seharusnya kembali (dari tanda Kasir) vs yang diserahkan ke Finance per tanggal surat jalan; Bu Fira (Finance) mencocokkan detailnya.
+2. Pengeluaran lebih detail (kategori, bukti, penerima, cabang, periode) di /app/pengeluaran.
+3. Inventaris kantor di akun Keuangan Cabang (daftar aset, kondisi, penanggung jawab, nilai).
+4. PDF KPI dan performa penggunaan bulanan dan tahunan.
+5. Laporan pajak: laba rugi, pengeluaran, faktur pajak.
