@@ -468,3 +468,7 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 ## Migrasi 204: Pengeluaran lebih detail (22 Des 2026)
 - Tiap catatan pengeluaran kini bisa memuat: dibayar ke siapa (wajib untuk sewa, upah bongkar muat, servis, pelabuhan), nomor nota/faktur, cara bayar (tunai/transfer/kasbon), PPN di dalam jumlah, dan acuan (plat kendaraan, resi, manifest). Halaman punya filter kategori dan kartu total PPN (bahan laporan pajak berikutnya).
 - Belum ada: ubah catatan (hanya batal dengan alasan), unduh Excel/PDF pengeluaran, dan foto nota yang bisa dibuka dari daftar.
+
+## Migrasi 205: Inventaris kantor (22 Des 2026)
+- Halaman `/app/inventaris`: Admin Keuangan Cabang mencatat barang kantor (kode otomatis INV-CABANG-0001, kategori, jumlah, kondisi, letak, penanggung jawab, nomor seri/plat, tanggal dan harga beli). Finance Pusat, Pemilik, Super Admin melihat semua cabang. Tidak ada hapus: barang "dilepas" (dijual, rusak berat, hilang, dihibahkan) dengan keterangan, tetap tersimpan.
+- Belum ada: foto barang, penyusutan nilai, stok opname berkala, unduh Excel.

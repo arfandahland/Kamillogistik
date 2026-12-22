@@ -32,6 +32,7 @@ const MANIFEST: PusatItem = { href: "/app/manifest", icon: "layers", t: "Manifes
 const TIMBANG: PusatItem = { href: "/app/timbang", icon: "scale", t: "Timbang barang", d: "Pindai barcode tiap barang, isi berat dan ukurannya." };
 const ARUS: PusatItem = { href: "/app/arus", icon: "ship", t: "Barang masuk dan keluar", d: "Pisahkan barang yang masuk, ada di sini, keluar, dan selesai di cabang Anda." };
 const PENGELUARAN_CABANG: PusatItem = { href: "/app/pengeluaran", icon: "cash", t: "Pengeluaran cabang", d: "Catat bensin, upah, listrik, dan pengeluaran lain cabang. Langsung terlihat oleh Finance Pusat." };
+const INVENTARIS: PusatItem = { href: "/app/inventaris", icon: "layers", t: "Inventaris kantor", d: "Catat barang kantor cabang: komputer, printer, kendaraan, perabot, kondisi dan penanggung jawabnya." };
 const KAS: PusatItem = { href: "/app/kas", icon: "lock", t: "Tutup kas", d: "Hitung uang tunai, tutup kas harian, dan kirim ke Finance Pusat untuk dicocokkan." };
 const BAYARTUJ: PusatItem = { href: "/app/bayar-tujuan", icon: "check", t: "Bayar tujuan", d: "Tandai Sudah Bayar untuk barang retail yang tiba di cabang Anda sebelum diserahkan ke penerima." };
 const GUDANG: PusatItem = { href: "/app/gudang", icon: "layers", t: "Penempatan dan QC", d: "Tempatkan resi ke Gudang 1 atau 2, lalu periksa kondisi barang." };
@@ -104,7 +105,7 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
     case "MITRA_POS": return { judul: "Pusat Kasir", sapa: "Semua alat Kasir, dikelompokkan menurut pekerjaannya.", grup: [
       G("lain", "Lainnya", "Pelanggan, kas, dan masalah", "Hubungi pelanggan, tutup kas harian, kendala resi cabang Anda, setoran COD (hanya baca), barang dari depo, dan arus barang cabang.", "grid", [DIHUBUNGI, CARI, KAS, KENDALA, CODM, DARIDEPO, ARUS]), AKUN] };
     case "FINANCE_CABANG": return { judul: "Pusat Keuangan Cabang", sapa: "Pembayaran barang di cabang tujuan dan tutup kas.", grup: [
-      G("uang", "", "Uang cabang", "Validasi pembayaran, tutup kas, dan catat pengeluaran.", "cash", [BAYARTUJ, KAS, PENGELUARAN_CABANG, KAPAL, { href: "/app/marketing/laporan", icon: "users", t: "Laporan marketing", d: "Resi cabang Anda per marketing, lengkap dengan omzet." }]), AKUN] };
+      G("uang", "", "Uang cabang", "Validasi pembayaran, tutup kas, dan catat pengeluaran.", "cash", [BAYARTUJ, KAS, PENGELUARAN_CABANG, INVENTARIS, KAPAL, { href: "/app/marketing/laporan", icon: "users", t: "Laporan marketing", d: "Resi cabang Anda per marketing, lengkap dengan omzet." }]), AKUN] };
     case "DEPO": return { judul: "Pusat Depo", sapa: "Validasi fisik barang di kontainer, manifest, dan depo. Resi dibuat Kasir.", grup: [
       G("lain", "", "Alat bantu depo", "Cari resi. Kendala dilaporkan dari kartu resi.", "grid", [CARI]), AKUN] };
     case "HUB_MANAGER": return { judul: "Pusat Gudang", sapa: "Timbang, penempatan, sortir, dan kendala di gudang cabang Anda.", grup: [
@@ -148,7 +149,7 @@ export function tabsGrup(role: string, klaim: string[] = []) {
 export const PILAR_FINANCE: { slug: string; label: string; icon: string; tabs: { href: string; label: string }[] }[] = [
   { slug: "ringkasan", label: "Ringkasan", icon: "cash", tabs: [{ href: "/app/keuangan", label: "Ringkasan dan kas" }] },
   { slug: "pemasukan", label: "Pemasukan", icon: "down", tabs: [{ href: "/app/tagihan", label: "Semua tagihan" }, { href: "/app/keuangan/belum-ditagih", label: "Siap terbit invoice" }, { href: "/app/kas", label: "Tutup kas cabang" }, { href: "/app/cod", label: "Setoran COD" }] },
-  { slug: "pengeluaran", label: "Pengeluaran", icon: "bank", tabs: [{ href: "/app/pengeluaran", label: "Pengeluaran cabang" }, { href: "/app/margin", label: "Biaya manifest dan margin" }, { href: "/app/keuangan/komisi", label: "Komisi mitra" }, { href: "/app/keuangan/input-absen", label: "Input absensi" }, { href: "/app/keuangan/kehadiran", label: "Rekap kehadiran" }] },
+  { slug: "pengeluaran", label: "Pengeluaran", icon: "bank", tabs: [{ href: "/app/pengeluaran", label: "Pengeluaran cabang" }, { href: "/app/inventaris", label: "Inventaris kantor" }, { href: "/app/margin", label: "Biaya manifest dan margin" }, { href: "/app/keuangan/komisi", label: "Komisi mitra" }, { href: "/app/keuangan/input-absen", label: "Input absensi" }, { href: "/app/keuangan/kehadiran", label: "Rekap kehadiran" }] },
   { slug: "klaim", label: "Klaim", icon: "shield", tabs: [{ href: "/app/klaim", label: "Klaim ganti rugi" }] },
   { slug: "laporan", label: "Laporan", icon: "chart", tabs: [{ href: "/app/laporan", label: "Laporan lengkap" }, { href: "/app/laba-rugi", label: "Laba rugi per resi" }, { href: "/app/marketing/laporan", label: "Laporan marketing" }] },
 ];
