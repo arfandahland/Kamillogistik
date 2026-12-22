@@ -30,6 +30,7 @@ export default async function BaruManifest({ searchParams }: { searchParams: Pro
               <option value="" disabled>Pilih kota tujuan…</option>
               {tujuan.map((t) => <option key={t.code} value={t.code}>{t.city} ({t.code})</option>)}
             </select>
+            <p className="hint">Barang ke Sulawesi dan Indonesia Timur yang singgah di Makassar bisa masuk manifest ke Makassar (lewat hub), atau langsung ke kota akhirnya bila diangkut tanpa singgah. Rute asli resi dikembalikan bila resi dikeluarkan dari manifest.</p>
           </div>
           <fieldset className="choicebox"><legend>Jalur</legend>
             <div className="masukopts three">
