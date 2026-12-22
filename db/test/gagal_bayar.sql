@@ -59,4 +59,12 @@ END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 SELECT t.fails($$select public.finance_pajak_rekap(current_date, current_date)$$, 'izin');
 RESET ROLE;
+-- 207: lunas manifest mengabaikan pembayaran dibatalkan dan menghitung konfirmasi Bayar Tujuan
+RESET ROLE;
+INSERT INTO shipment_pay_gate(shipment_id, method, amount, confirmed_by) SELECT current_setting('t.gs')::uuid, 'TUNAI', 1, '00000000-0000-0000-0000-000000000002' ON CONFLICT DO NOTHING;
+SELECT t.as_user('00000000-0000-0000-0000-000000000002');
+DO $$ BEGIN
+  ASSERT (public.manifest_get(current_setting('t.gm')::uuid)->'shipments'->0->>'lunas')::boolean = true, 'konfirmasi bayar tujuan dihitung lunas';
+END $$;
+RESET ROLE;
 SELECT 'GAGAL BAYAR LOLOS' AS hasil;

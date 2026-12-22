@@ -21,7 +21,7 @@ async function tangkap<T>(buat: (el: HTMLElement, opsi: { pixelRatio: number; ba
   el.style.width = "794px"; el.style.maxWidth = "794px"; el.style.margin = "0";
   try {
     await new Promise((r) => requestAnimationFrame(() => r(null)));
-    const hasil = await buat(el, { pixelRatio: 2, backgroundColor: "#ffffff", cacheBust: true, width: 794, filter: (n) => !(n instanceof HTMLElement && n.classList.contains("noprint")) });
+    const hasil = await buat(el, { pixelRatio: el.scrollHeight > 6000 ? 1 : 2, backgroundColor: "#ffffff", cacheBust: true, width: 794, filter: (n) => !(n instanceof HTMLElement && n.classList.contains("noprint")) });
     return { hasil, el };
   } finally {
     el.classList.remove("dok-tangkap");

@@ -90,33 +90,33 @@ export default async function LaporanKpi({ searchParams }: { searchParams: Promi
             <KopDok />
             <h1>LAPORAN KPI DAN PERFORMA</h1>
             <p><b>{judulPeriode}</b> · {tanggal(dari)} sampai {tanggal(sampai)}{sampai < sampaiPenuh ? " (periode berjalan)" : ""}<br />Pembanding: {judulLalu}. Dibuat {tanggal(hariIni)}.</p>
-            <table data-noresp>
+            <div style={{ overflowX: "auto" }}><table data-noresp>
               <thead><tr><th>Indikator</th><th className="num">{judulPeriode}</th><th className="num">{judulLalu}</th><th className="num">Perubahan</th></tr></thead>
               <tbody>{baris.map((b) => {
                 const a = b.n(k), z = kp ? b.n(kp) : null;
                 return <tr key={b.t}><td>{b.t}</td><td className="num"><b>{b.f(k)}</b></td><td className="num">{kp ? b.f(kp) : "-"}</td><td className="num">{a != null && z != null ? delta(a, z) : "-"}</td></tr>;
               })}</tbody>
-            </table>
+            </table></div>
             {tahunan && (
               <>
                 <h2 style={{ marginTop: 14 }}>Per bulan</h2>
-                <table data-noresp><thead><tr><th>Bulan</th><th className="num">Resi dibuat</th><th className="num">Omzet</th></tr></thead>
+                <div style={{ overflowX: "auto" }}><table data-noresp><thead><tr><th>Bulan</th><th className="num">Resi dibuat</th><th className="num">Omzet</th></tr></thead>
                   <tbody>{bulanan.map((b) => <tr key={b.nama}><td>{b.nama}</td><td className="num">{num(b.resi)}</td><td className="num">{rupiah(b.omzet)}</td></tr>)}
-                    <tr><td><b>Jumlah</b></td><td className="num"><b>{num(bulanan.reduce((a, b) => a + b.resi, 0))}</b></td><td className="num"><b>{rupiah(bulanan.reduce((a, b) => a + b.omzet, 0))}</b></td></tr></tbody></table>
+                    <tr><td><b>Jumlah</b></td><td className="num"><b>{num(bulanan.reduce((a, b) => a + b.resi, 0))}</b></td><td className="num"><b>{rupiah(bulanan.reduce((a, b) => a + b.omzet, 0))}</b></td></tr></tbody></table></div>
               </>
             )}
             {r.data.cabang.length > 0 && (
               <>
                 <h2 style={{ marginTop: 14 }}>Per cabang</h2>
-                <table data-noresp><thead><tr><th>Cabang</th><th className="num">Resi</th><th className="num">Sampai</th><th className="num">Omzet</th></tr></thead>
-                  <tbody>{r.data.cabang.slice(0, 10).map((c) => <tr key={c.k}><td>{c.k}</td><td className="num">{num(c.n)}</td><td className="num">{num(c.terkirim)}</td><td className="num">{rupiah(c.omzet ?? 0)}</td></tr>)}</tbody></table>
+                <div style={{ overflowX: "auto" }}><table data-noresp><thead><tr><th>Cabang</th><th className="num">Resi</th><th className="num">Sampai</th><th className="num">Omzet</th></tr></thead>
+                  <tbody>{r.data.cabang.slice(0, 10).map((c) => <tr key={c.k}><td>{c.k}</td><td className="num">{num(c.n)}</td><td className="num">{num(c.terkirim)}</td><td className="num">{rupiah(c.omzet ?? 0)}</td></tr>)}</tbody></table></div>
               </>
             )}
             {r.data.rute.length > 0 && (
               <>
                 <h2 style={{ marginTop: 14 }}>Rute terbanyak</h2>
-                <table data-noresp><thead><tr><th>Rute</th><th className="num">Resi</th><th className="num">Omzet</th></tr></thead>
-                  <tbody>{r.data.rute.slice(0, 8).map((c) => <tr key={c.k}><td>{c.k}</td><td className="num">{num(c.n)}</td><td className="num">{rupiah(c.omzet ?? 0)}</td></tr>)}</tbody></table>
+                <div style={{ overflowX: "auto" }}><table data-noresp><thead><tr><th>Rute</th><th className="num">Resi</th><th className="num">Omzet</th></tr></thead>
+                  <tbody>{r.data.rute.slice(0, 8).map((c) => <tr key={c.k}><td>{c.k}</td><td className="num">{num(c.n)}</td><td className="num">{rupiah(c.omzet ?? 0)}</td></tr>)}</tbody></table></div>
               </>
             )}
             <p className="muted" style={{ marginTop: 12, fontSize: 12 }}>Omzet = total tagihan yang dibuat pada periode. Uang masuk = pembayaran yang diterima pada periode. Piutang dihitung per hari laporan dibuat.</p>

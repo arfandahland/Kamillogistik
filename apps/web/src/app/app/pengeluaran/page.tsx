@@ -3,12 +3,13 @@ import Icon from "@/components/Icon";
 import BackLink from "@/components/BackLink";
 import Daftar from "@/components/Daftar";
 import FotoDokumen from "@/components/FotoDokumen";
+import VendorWajib from "@/components/VendorWajib";
 import SubmitButton from "@/components/SubmitButton";
 import StatRow from "@/components/StatRow";
 import TombolKonfirmasi from "@/components/ui/Konfirmasi";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
-import { rupiah, tanggal } from "@/lib/brand";
+import { rupiah, tanggal, tanggalWita } from "@/lib/brand";
 import { KATEGORI_PENGELUARAN } from "@/lib/pengeluaran";
 import { catatPengeluaran, batalPengeluaran } from "./actions";
 
@@ -20,15 +21,15 @@ type Isi = { total: number; perKategori: { kategori: string; jumlah: number }[];
 const CARA: Record<string, string> = { TUNAI: "Tunai", TRANSFER: "Transfer", KASBON: "Kasbon (belum dibayar)" };
 const PERIODE: Record<string, string> = { HARIAN: "Harian", MINGGUAN: "Mingguan", BULANAN: "Bulanan" };
 
-const iso = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const iso = (d: Date) => d.toISOString().slice(0, 10);
 
 /** Pengeluaran cabang: dicatat Admin Keuangan Cabang (opsional), dilihat Finance Pusat, Pemilik, dan Super Admin. */
 export default async function Pengeluaran({ searchParams }: { searchParams: Promise<{ p?: string; k?: string; ok?: string; e?: string; hal?: string }> }) {
   const me = await requireRole(["FINANCE_CABANG", "FINANCE", "SUPER_ADMIN", "OWNER"]);
   const sp = await searchParams;
   const bisaCatat = me.role === "FINANCE_CABANG" || me.role === "SUPER_ADMIN";
-  const hariIni = new Date(), p = ["hari", "minggu", "bulan"].includes(sp.p ?? "") ? sp.p! : "bulan";
-  const dari = new Date(hariIni); if (p === "minggu") dari.setDate(dari.getDate() - 6); else if (p === "bulan") dari.setDate(1);
+  const hariIni = new Date(`${tanggalWita()}T00:00:00Z`), p = ["hari", "minggu", "bulan"].includes(sp.p ?? "") ? sp.p! : "bulan";
+  const dari = new Date(hariIni); if (p === "minggu") dari.setUTCDate(dari.getUTCDate() - 6); else if (p === "bulan") dari.setUTCDate(1);
   const q = await staffRpc<Isi>("pengeluaran_list", { p_dari: iso(dari), p_sampai: iso(hariIni), p_cabang: null });
   const kat = sp.k && KATEGORI_PENGELUARAN[sp.k] ? sp.k : "";
   const d = q.data ? { ...q.data, items: kat ? q.data.items.filter((x) => x.kategori === kat) : q.data.items } : q.data;
@@ -59,6 +60,7 @@ export default async function Pengeluaran({ searchParams }: { searchParams: Prom
             <div className="rbf"><label className="f" htmlFor="pg-jml">Jumlah (rupiah)</label><input id="pg-jml" name="jumlah" inputMode="numeric" required autoComplete="off" placeholder="Contoh: 250000" /></div>
             <div className="rbf"><label className="f" htmlFor="pg-ket">Keterangan (boleh kosong)</label><input id="pg-ket" name="ket" maxLength={300} autoComplete="off" placeholder="Contoh: bensin mobil box rute pelabuhan" /></div>
             <div className="rbrow">
+              <VendorWajib kategoriId="pg-kat" vendorId="pg-ven" kategori={["SEWA", "UPAH_BONGKAR_MUAT", "SERVIS_KENDARAAN", "PELABUHAN"]} />
               <div className="rbf"><label className="f" htmlFor="pg-ven">Dibayar ke (vendor atau nama)</label><input id="pg-ven" name="vendor" maxLength={120} autoComplete="off" placeholder="Wajib untuk sewa, upah, servis, pelabuhan" /></div>
               <div className="rbf"><label className="f" htmlFor="pg-not">Nomor nota / faktur</label><input id="pg-not" name="noNota" maxLength={60} autoComplete="off" /></div>
             </div>

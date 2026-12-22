@@ -87,7 +87,7 @@ export default async function TagihanDetail({ params, searchParams }: { params: 
               )}
             </section>
           )}
-          {inv.outstanding > 0 && ["FINANCE", "SUPER_ADMIN"].includes(me.role) && (
+          {inv.outstanding > 0 && inv.status !== "VOID" && ["FINANCE", "SUPER_ADMIN"].includes(me.role) && (
             <form action={gagalBayar} className="card rbsek no-print">
               <h2 className="cardh">Gagal bayar</h2>
               <input type="hidden" name="id" value={inv.id} />

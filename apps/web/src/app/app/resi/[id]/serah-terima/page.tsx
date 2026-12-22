@@ -117,7 +117,7 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
         <table className="sth-tabel">
           <thead><tr><th>No</th><th>Nama / Deskripsi Barang</th><th className="r">Qty (Koli/Pcs)</th><th className="r">Berat (kg) / Volume</th><th className="r">Tarif</th><th className="r">Subtotal (Rp)</th></tr></thead>
           <tbody>
-            {barang.map((b) => <tr key={b.nama}><td>{++no}</td><td>{b.nama}</td><td className="r">{b.qty}</td><td className="r">-</td><td className="r">-</td><td className="r">-</td></tr>)}
+            {barang.map((b, i) => <tr key={`${i}-${b.nama}`}><td>{++no}</td><td>{b.nama}</td><td className="r">{b.qty}</td><td className="r">-</td><td className="r">-</td><td className="r">-</td></tr>)}
             {ongkos && <tr className="sth-biaya rinci-detail"><td>{++no}</td><td>Ongkos kirim ({d.asal.kota} → {d.tujuan.kota})</td><td className="r">{d.koli}</td>
               <td className="r">{ongkos.qty.toLocaleString("id-ID")} {ongkos.satuan === "KG" ? "kg" : "m³"}</td><td className="r">{rupiah(ongkos.tarif)}/{ongkos.satuan === "KG" ? "kg" : "m³"}</td><td className="r">{rupiah(ongkos.sub)}</td></tr>}
             {lain.map((b, i) => <tr key={i} className="sth-biaya rinci-detail"><td>{++no}</td><td>{b.ket}</td><td className="r">-</td><td className="r">-</td><td className="r">-</td><td className="r">{rupiah(b.jumlah)}</td></tr>)}

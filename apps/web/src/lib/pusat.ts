@@ -48,6 +48,11 @@ const KELOLA: Record<string, PusatItem> = Object.fromEntries([
   { href: "/app/semua", icon: "list", t: "Semua resi", d: "Daftar seluruh resi dengan pencarian dan saringan status." },
   { href: "/app/peta", icon: "pin", t: "Peta pantauan", d: "Posisi muatan antar kota, muatan yang terlambat, dan kota yang tertahan." },
   MANIFEST,
+  PENGELUARAN_CABANG,
+  INVENTARIS,
+  { href: "/app/keuangan/cek-sj", icon: "file", t: "Cek SJ balik dan BAST", d: "Cocokkan surat jalan wajib kembali (patokan Kasir) dengan yang sudah di Finance, dan BAST yang sudah difoto, per tanggal." },
+  { href: "/app/keuangan/pajak", icon: "file", t: "Laporan pajak", d: "PPN keluaran dan masukan, laba rugi ringkas, bulanan atau tahunan, bisa diunduh PDF." },
+  { href: "/app/laporan/kpi", icon: "chart", t: "Laporan KPI dan performa", d: "Angka kerja dan keuangan per bulan atau tahun dibanding periode sebelumnya, unduh PDF." },
   KAPAL,
   { href: "/app/mv", icon: "truck", t: "Divisi MV", d: "Alokasi pengiriman keluar, HPP, pemantauan, dan dokumen tiap divisi." },
   DIHUBUNGI, KENDALA, TERLAMBAT, KLAIM,
@@ -93,7 +98,7 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
     case "SUPER_ADMIN": case "OWNER": {
       const grup = [
         G("operasional", "Operasi", "Operasional harian", "Pantau muatan, pelanggan, dan masalah.", "truck", K("/app/keputusan", "/app/ringkasan", "/app/laporan-shift", "/app/peta", "/app/semua", "/app/manifest", "/app/kapal", "/app/mv", "/app/tindak-lanjut", "/app/kendala", "/app/terlambat", "/app/jemput", "/app/klaim", "/app/cari")),
-        G("uang", "Uang", "Uang dan laporan", "Pemasukan, piutang, margin, dan komisi.", "cash", K("/app/keuangan", "/app/keuangan/belum-ditagih", "/app/tagihan", "/app/kas", "/app/bayar-tujuan", "/app/laba-rugi", "/app/margin", "/app/marketing/laporan", "/app/keuangan/komisi", "/app/laporan")),
+        G("uang", "Uang", "Uang dan laporan", "Pemasukan, piutang, margin, dan komisi.", "cash", K("/app/keuangan", "/app/keuangan/belum-ditagih", "/app/tagihan", "/app/kas", "/app/bayar-tujuan", "/app/laba-rugi", "/app/margin", "/app/marketing/laporan", "/app/keuangan/komisi", "/app/laporan", "/app/laporan/kpi", "/app/keuangan/pajak", "/app/keuangan/cek-sj", "/app/pengeluaran", "/app/inventaris")),
         G("orang", "Orang", "Petugas dan pegawai", "Akun petugas, karyawan, absensi, dan kepegawaian.", "users", K("/app/petugas", "/app/karyawan", "/app/pegawai", "/app/keuangan/kehadiran", "/app/absen/tinjau")),
         G("mitra", "Mitra", "Mitra, pelanggan, dan rekrutmen", "Gerai mitra, pelanggan korporat, calon mitra, dan lamaran kerja.", "store", K("/app/mitra", "/app/korporat", "/app/calon-mitra", "/app/lamaran")),
         G("harga", "Harga", "Harga dan rute", "Tarif master Kasir, harga publik, riwayat perubahan, dan hub transit.", "tag", K("/app/tarif", "/app/harga-publik", "/app/tarif/riwayat", "/app/rute-hub")),
@@ -151,7 +156,7 @@ export const PILAR_FINANCE: { slug: string; label: string; icon: string; tabs: {
   { slug: "pemasukan", label: "Pemasukan", icon: "down", tabs: [{ href: "/app/tagihan", label: "Semua tagihan" }, { href: "/app/keuangan/belum-ditagih", label: "Siap terbit invoice" }, { href: "/app/kas", label: "Tutup kas cabang" }, { href: "/app/cod", label: "Setoran COD" }] },
   { slug: "pengeluaran", label: "Pengeluaran", icon: "bank", tabs: [{ href: "/app/pengeluaran", label: "Pengeluaran cabang" }, { href: "/app/inventaris", label: "Inventaris kantor" }, { href: "/app/margin", label: "Biaya manifest dan margin" }, { href: "/app/keuangan/komisi", label: "Komisi mitra" }, { href: "/app/keuangan/input-absen", label: "Input absensi" }, { href: "/app/keuangan/kehadiran", label: "Rekap kehadiran" }] },
   { slug: "klaim", label: "Klaim", icon: "shield", tabs: [{ href: "/app/klaim", label: "Klaim ganti rugi" }] },
-  { slug: "laporan", label: "Laporan", icon: "chart", tabs: [{ href: "/app/laporan", label: "Laporan lengkap" }, { href: "/app/laba-rugi", label: "Laba rugi per resi" }, { href: "/app/marketing/laporan", label: "Laporan marketing" }] },
+  { slug: "laporan", label: "Laporan", icon: "chart", tabs: [{ href: "/app/laporan", label: "Laporan lengkap" }, { href: "/app/laba-rugi", label: "Laba rugi per resi" }, { href: "/app/laporan/kpi", label: "KPI bulanan dan tahunan" }, { href: "/app/keuangan/pajak", label: "Laporan pajak" }, { href: "/app/keuangan/cek-sj", label: "Cek SJ dan BAST" }, { href: "/app/marketing/laporan", label: "Laporan marketing" }] },
 ];
 
 export function topikTab(role: string): { slug: string; judul: string; tabs: { href: string; label: string }[] }[] {

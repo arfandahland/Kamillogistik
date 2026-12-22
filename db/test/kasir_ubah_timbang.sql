@@ -30,4 +30,19 @@ UPDATE shipments SET status = 'LOADED' WHERE id = current_setting('t.kt')::uuid;
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 SELECT t.fails($$select public.kasir_ubah_timbang_koli(current_setting('t.kt')::uuid, jsonb_build_array(jsonb_build_object('barcode', current_setting('t.b1'), 'kg', 13, 'l', 60, 'w', 40, 'h', 30)), 'sudah dimuat')$$, 'sebelum masuk manifest');
 RESET ROLE;
+-- 207: koli lain yang belum ditimbang tidak menggagalkan perbaikan koli yang keliru
+RESET ROLE;
+UPDATE shipments SET status = 'AT_ORIGIN_HUB' WHERE id = current_setting('t.kt')::uuid;
+DO $$ BEGIN
+  PERFORM set_config('t.b2', (SELECT barcode FROM shipment_items WHERE shipment_id = current_setting('t.kt')::uuid AND barcode <> current_setting('t.b1') ORDER BY barcode LIMIT 1), false);
+  UPDATE shipment_items SET weight_kg = NULL, l_cm = NULL, w_cm = NULL, h_cm = NULL WHERE barcode = current_setting('t.b2');
+END $$;
+SELECT t.as_user('00000000-0000-0000-0000-000000000002');
+DO $$ BEGIN
+  PERFORM public.kasir_ubah_timbang_koli(current_setting('t.kt')::uuid, jsonb_build_array(
+    jsonb_build_object('barcode', current_setting('t.b1'), 'kg', 14, 'l', 60, 'w', 40, 'h', 30),
+    jsonb_build_object('barcode', current_setting('t.b2'))), 'Koreksi koli 1, koli 2 belum ditimbang');
+END $$;
+RESET ROLE;
+DO $$ BEGIN ASSERT (SELECT weight_kg FROM shipment_items WHERE barcode = current_setting('t.b1')) = 14, 'koli 1 berubah'; END $$;
 SELECT 'KASIR UBAH TIMBANG LOLOS' AS hasil;
