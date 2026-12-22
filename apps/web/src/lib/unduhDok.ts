@@ -37,33 +37,45 @@ export async function unduhGambar() {
 }
 
 const enc = new TextEncoder();
-/** PDF sungguhan (A4, satu halaman) berisi dokumen sebagai gambar JPEG tajam, tanpa pustaka tambahan. */
-function buatPdf(jpeg: Uint8Array, pxW: number, pxH: number): Blob {
+type Halaman = { jpeg: Uint8Array; pxW: number; pxH: number };
+/** PDF sungguhan (A4) berisi dokumen sebagai gambar JPEG tajam; dokumen panjang dipotong per halaman. Tanpa pustaka tambahan. */
+export function buatPdf(hal: Halaman[]): Blob {
   const W = 595.28, H = 841.89, M = 28;
-  const sk = Math.min((W - 2 * M) / pxW, (H - 2 * M) / pxH);
-  const w = pxW * sk, h = pxH * sk, x = (W - w) / 2, y = H - M - h;
-  const isi = `q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm /Im0 Do Q`;
   const bagian: Uint8Array[] = []; const ofs: number[] = []; let n = 0;
   const tulis = (b: Uint8Array | string) => { const u = typeof b === "string" ? enc.encode(b) : b; bagian.push(u); n += u.length; };
   const obj = (i: number, f: () => void) => { ofs[i] = n; tulis(`${i} 0 obj\n`); f(); tulis("\nendobj\n"); };
+  const idHal = (i: number) => 3 + i * 3;
   tulis("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
   obj(1, () => tulis("<< /Type /Catalog /Pages 2 0 R >>"));
-  obj(2, () => tulis("<< /Type /Pages /Kids [3 0 R] /Count 1 >>"));
-  obj(3, () => tulis(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
-  obj(4, () => { tulis(`<< /Type /XObject /Subtype /Image /Width ${pxW} /Height ${pxH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`); tulis(jpeg); tulis("\nendstream"); });
-  obj(5, () => tulis(`<< /Length ${isi.length} >>\nstream\n${isi}\nendstream`));
-  const xref = n;
-  tulis(`xref\n0 6\n0000000000 65535 f \n` + [1, 2, 3, 4, 5].map((i) => String(ofs[i]).padStart(10, "0") + " 00000 n \n").join(""));
-  tulis(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  obj(2, () => tulis(`<< /Type /Pages /Kids [${hal.map((_, i) => `${idHal(i)} 0 R`).join(" ")}] /Count ${hal.length} >>`));
+  hal.forEach((h, i) => {
+    const sk = (W - 2 * M) / h.pxW, w = h.pxW * sk, ht = h.pxH * sk, y = H - M - ht;
+    const isi = `q ${w.toFixed(2)} 0 0 ${ht.toFixed(2)} ${M.toFixed(2)} ${y.toFixed(2)} cm /Im0 Do Q`;
+    obj(idHal(i), () => tulis(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 ${idHal(i) + 1} 0 R >> >> /Contents ${idHal(i) + 2} 0 R >>`));
+    obj(idHal(i) + 1, () => { tulis(`<< /Type /XObject /Subtype /Image /Width ${h.pxW} /Height ${h.pxH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${h.jpeg.length} >>\nstream\n`); tulis(h.jpeg); tulis("\nendstream"); });
+    obj(idHal(i) + 2, () => tulis(`<< /Length ${isi.length} >>\nstream\n${isi}\nendstream`));
+  });
+  const total = 3 + hal.length * 3, xref = n;
+  tulis(`xref\n0 ${total}\n0000000000 65535 f \n` + Array.from({ length: total - 1 }, (_, i) => String(ofs[i + 1]).padStart(10, "0") + " 00000 n \n").join(""));
+  tulis(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
   return new Blob(bagian as BlobPart[], { type: "application/pdf" });
 }
 
 export async function unduhPdf() {
   const { toCanvas } = await import("html-to-image");
   const { hasil: kanvas, el } = await tangkap((e, o) => toCanvas(e, o));
-  const jpg = await new Promise<Blob | null>((ok) => kanvas.toBlob(ok, "image/jpeg", 0.92));
-  if (!jpg) throw new Error("Gagal membuat PDF");
-  simpan(buatPdf(new Uint8Array(await jpg.arrayBuffer()), kanvas.width, kanvas.height), `${nama(el)}.pdf`);
+  // Satu halaman A4 memuat tinggi tertentu pada lebar kanvas; sisanya masuk halaman berikutnya.
+  const tinggiHal = Math.floor(kanvas.width * ((841.89 - 56) / (595.28 - 56)));
+  const hal: Halaman[] = [];
+  for (let y = 0; y < kanvas.height; y += tinggiHal) {
+    const h = Math.min(tinggiHal, kanvas.height - y);
+    const c = document.createElement("canvas"); c.width = kanvas.width; c.height = h;
+    const g = c.getContext("2d")!; g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, h); g.drawImage(kanvas, 0, y, kanvas.width, h, 0, 0, kanvas.width, h);
+    const jpg = await new Promise<Blob | null>((ok) => c.toBlob(ok, "image/jpeg", 0.92));
+    if (!jpg) throw new Error("Gagal membuat PDF");
+    hal.push({ jpeg: new Uint8Array(await jpg.arrayBuffer()), pxW: c.width, pxH: h });
+  }
+  simpan(buatPdf(hal), `${nama(el)}.pdf`);
 }
 
 const teks = (e: Element) => ((e as HTMLElement).innerText ?? e.textContent ?? "").replace(/\s+/g, " ").trim();

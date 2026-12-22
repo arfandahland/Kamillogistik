@@ -472,3 +472,7 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 ## Migrasi 205: Inventaris kantor (22 Des 2026)
 - Halaman `/app/inventaris`: Admin Keuangan Cabang mencatat barang kantor (kode otomatis INV-CABANG-0001, kategori, jumlah, kondisi, letak, penanggung jawab, nomor seri/plat, tanggal dan harga beli). Finance Pusat, Pemilik, Super Admin melihat semua cabang. Tidak ada hapus: barang "dilepas" (dijual, rusak berat, hilang, dihibahkan) dengan keterangan, tetap tersimpan.
 - Belum ada: foto barang, penyusutan nilai, stok opname berkala, unduh Excel.
+
+## Laporan KPI bulanan dan tahunan, PDF (22 Des 2026)
+- Halaman `/app/laporan/kpi` (Finance, Owner, Super Admin): pilih bulan (6 bulan terakhir) atau tahun; tabel indikator (resi, barang sampai, lama kirim, batal, bermasalah, omzet, uang masuk, piutang, komisi, jemputan, klaim) dibanding periode sebelumnya, ditambah per bulan (tahunan), per cabang, dan rute terbanyak. Memakai RPC `owner_report` yang sudah ada, tanpa migrasi.
+- Tombol "Unduh PDF" membuat PDF A4 di browser; dokumen panjang dipotong per halaman (potongan bisa jatuh di tengah baris tabel). Utang: PDF berbasis gambar (teks tidak bisa disalin) dan belum ada KPI per karyawan atau target.
