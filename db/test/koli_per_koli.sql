@@ -31,7 +31,7 @@ SELECT t.as_user('00000000-0000-0000-0000-00000000000b');
 SELECT t.fails($$select public.manifest_koli_ditemukan(current_setting('t.kc')::uuid, ARRAY['KODE-ASING-9'], 'ditemukan di lini')$$, 'tidak termasuk koli');
 SELECT t.fails($$select public.manifest_koli_ditemukan(current_setting('t.kc')::uuid, ARRAY[]::text[], 'ditemukan di lini')$$, 'kode koli');
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
-SELECT t.fails($$select public.manifest_koli_ditemukan(current_setting('t.kc')::uuid, ARRAY['X'], 'ditemukan di lini')$$, 'izin');
+SELECT t.fails($$select public.manifest_koli_ditemukan(current_setting('t.kc')::uuid, ARRAY['X'], 'ditemukan di lini')$$, 'bukan untuk gudang Anda');
 RESET ROLE;
 DO $$ BEGIN PERFORM set_config('t.kb', (SELECT array_to_string(array_agg(i.barcode ORDER BY i.barcode), ',') FROM manifest_items mi JOIN shipment_items i ON i.id = mi.shipment_item_id WHERE mi.manifest_id = current_setting('t.km')::uuid AND mi.unload_scanned_at IS NULL), false); END $$;
 SELECT t.as_user('00000000-0000-0000-0000-00000000000b');

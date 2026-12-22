@@ -88,7 +88,7 @@ DO $$ BEGIN ASSERT public.advance_shipment(current_setting('t.rcod')::uuid, 'OUT
 SELECT t.as_user(current_setting('t.fs')::uuid);
 SELECT t.fails($$select public.bayar_tujuan_set(current_setting('t.r1')::uuid, 'TUNAI', 40000)$$, 'bukan tujuan');
 SELECT t.as_user(current_setting('t.kj')::uuid);
-SELECT t.fails($$select public.bayar_tujuan_set(current_setting('t.r1')::uuid, 'TUNAI', 40000)$$, 'izin');
+SELECT t.fails($$select public.bayar_tujuan_set(current_setting('t.r1')::uuid, 'TUNAI', 40000)$$, 'bukan tujuan');
 SELECT t.as_user(current_setting('t.fm')::uuid);
 DO $$ DECLARE l jsonb; BEGIN
   l := public.bayar_tujuan_list('belum');

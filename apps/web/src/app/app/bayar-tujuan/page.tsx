@@ -14,11 +14,11 @@ type Row = { id: string; resiNo: string; pengirim: string; penerima: string; asa
 const METODE: Record<string, string> = { TUNAI: "Tunai", TRANSFER: "Transfer", SUDAH_DI_ASAL: "Sudah dibayar di asal" };
 
 export default async function BayarTujuan({ searchParams }: { searchParams: Promise<{ tab?: string; ok?: string; e?: string; hal?: string }> }) {
-  const me = await requireRole(["FINANCE_CABANG", "SUPER_ADMIN", "OWNER", "FINANCE"]);
+  const me = await requireRole(["MITRA_POS", "FINANCE_CABANG", "SUPER_ADMIN", "OWNER", "FINANCE"]);
   const sp = await searchParams;
   const tab = sp.tab === "sudah" ? "sudah" : "belum";
   const r = await staffRpc<{ belum: number; items: Row[] }>("bayar_tujuan_list", { p_tab: tab });
-  const bisa = me.role === "FINANCE_CABANG" || me.role === "SUPER_ADMIN";
+  const bisa = me.role === "MITRA_POS" || me.role === "FINANCE_CABANG" || me.role === "SUPER_ADMIN";
   const rows = r.data?.items ?? [];
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>

@@ -21,13 +21,13 @@ type Isi = { ringkas: { jenis: number; unit: number; nilai: number; bermasalah: 
 
 /** Inventaris kantor: dicatat Admin Keuangan Cabang, dilihat Finance Pusat, Pemilik, dan Super Admin. Tidak ada hapus; barang dilepas dengan alasan. */
 export default async function Inventaris({ searchParams }: { searchParams: Promise<{ s?: string; k?: string; ok?: string; e?: string; hal?: string }> }) {
-  const me = await requireRole(["FINANCE_CABANG", "FINANCE", "SUPER_ADMIN", "OWNER"]);
+  const me = await requireRole(["MITRA_POS", "FINANCE_CABANG", "FINANCE", "SUPER_ADMIN", "OWNER"]);
   const sp = await searchParams;
-  const bisaCatat = me.role === "FINANCE_CABANG" || me.role === "SUPER_ADMIN";
+  const bisaCatat = me.role === "MITRA_POS" || me.role === "FINANCE_CABANG" || me.role === "SUPER_ADMIN";
   const dilepas = sp.s === "DILEPAS", kat = sp.k && KATEGORI[sp.k] ? sp.k : "";
   const q = await staffRpc<Isi>("inventaris_list", { p_status: dilepas ? "DILEPAS" : "AKTIF", p_kategori: kat || null });
   const d = q.data;
-  const semuaCabang = me.role !== "FINANCE_CABANG";
+  const semuaCabang = me.role !== "FINANCE_CABANG" && me.role !== "MITRA_POS";
   const hariIni = tanggalWita();
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>

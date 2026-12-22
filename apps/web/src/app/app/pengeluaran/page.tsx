@@ -25,16 +25,16 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 
 /** Pengeluaran cabang: dicatat Admin Keuangan Cabang (opsional), dilihat Finance Pusat, Pemilik, dan Super Admin. */
 export default async function Pengeluaran({ searchParams }: { searchParams: Promise<{ p?: string; k?: string; ok?: string; e?: string; hal?: string }> }) {
-  const me = await requireRole(["FINANCE_CABANG", "FINANCE", "SUPER_ADMIN", "OWNER"]);
+  const me = await requireRole(["MITRA_POS", "FINANCE_CABANG", "FINANCE", "SUPER_ADMIN", "OWNER"]);
   const sp = await searchParams;
-  const bisaCatat = me.role === "FINANCE_CABANG" || me.role === "SUPER_ADMIN";
+  const bisaCatat = me.role === "MITRA_POS" || me.role === "FINANCE_CABANG" || me.role === "SUPER_ADMIN";
   const hariIni = new Date(`${tanggalWita()}T00:00:00Z`), p = ["hari", "minggu", "bulan"].includes(sp.p ?? "") ? sp.p! : "bulan";
   const dari = new Date(hariIni); if (p === "minggu") dari.setUTCDate(dari.getUTCDate() - 6); else if (p === "bulan") dari.setUTCDate(1);
   const q = await staffRpc<Isi>("pengeluaran_list", { p_dari: iso(dari), p_sampai: iso(hariIni), p_cabang: null });
   const kat = sp.k && KATEGORI_PENGELUARAN[sp.k] ? sp.k : "";
   const d = q.data ? { ...q.data, items: kat ? q.data.items.filter((x) => x.kategori === kat) : q.data.items } : q.data;
   const ppnTotal = d ? d.items.filter((x) => x.status === "AKTIF").reduce((a, x) => a + Number(x.ppn || 0), 0) : 0;
-  const semuaCabang = me.role !== "FINANCE_CABANG";
+  const semuaCabang = me.role !== "FINANCE_CABANG" && me.role !== "MITRA_POS";
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <BackLink />

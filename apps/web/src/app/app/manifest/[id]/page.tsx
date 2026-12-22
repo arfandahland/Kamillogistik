@@ -42,8 +42,8 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   const [me, r] = await Promise.all([getMe(), staffRpc<M>("manifest_get", { p_id: id })]);
   if (r.error || !r.data || !me.data) return <main className="wrap section stack"><BackLink href="/app/manifest" /><div className="err">{r.error ?? "Manifest tidak ditemukan."}</div></main>;
   const m = r.data, role = me.data.role, bn = me.data.branchName;
-  const wh = role === "HUB_MANAGER";
-  const kepala = role === "HUB_MANAGER"; // serah terima dan bongkar di kota tujuan adalah tugas Kepala gudang
+  const wh = role === "HUB_MANAGER" || role === "MITRA_POS"; // gerai: akun Kasir menjalankan gudang tujuannya sendiri
+  const kepala = role === "HUB_MANAGER" || role === "MITRA_POS"; // serah terima dan bongkar di kota tujuan adalah tugas Kepala gudang
   const ops = role === "KEPALA_OPS"; // melepas manifest di kota asal (serah ke sopir dan berangkat) hanya tugas Kepala operasional
   const kasirAsal = role === "MITRA_POS" && bn === m.origin.name; // isi, data pengangkutan, dan segel manifest ditentukan Kasir cabang asal
   const jadwalPilihan = kasirAsal && m.mode === "LAUT" && ["OPEN", "SEALED"].includes(m.status) ? ((await staffRpc<JadwalRow[]>("jadwal_kapal_list", { p_scope: "AKTIF" })).data ?? []).filter((x) => x.status === "OPEN" && x.asalKode === m.origin.code && x.tujuanKode === m.dest.code || x.id === m.scheduleId) : [];
@@ -457,7 +457,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             <SubmitButton steps={["Memeriksa resi…", "Menyerahkan semua resi…"]}>Serahkan semua ke driver</SubmitButton>
           </form>
         )}
-        {m.status === "UNLOADED" && (role === "HUB_MANAGER" || OWNER_VIEW.includes(role) || role === "FINANCE") && (
+        {m.status === "UNLOADED" && (kepala || OWNER_VIEW.includes(role) || role === "FINANCE") && (
           <Link href={`/app/manifest/${m.id}/berita-acara`} className="btn ghost">Berita Acara Bongkar (cetak)</Link>
         )}
 
@@ -466,7 +466,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             <h2 style={{ marginTop: 0 }}>Ada selisih jumlah barang</h2>
             {bukaKasus.map((c) => (
               <div key={c.id}><p>Seharusnya {c.expected} barang, yang diterima {c.found}. <i className="muted">{c.note}</i></p>
-                {role === "HUB_MANAGER" && atDest ? (
+                {kepala && atDest ? (
                   <>
                   <form action={koliDitemukan} style={{ marginBottom: 12 }}><input type="hidden" name="id" value={m.id} /><input type="hidden" name="kasus" value={c.id} />
                     <p style={{ margin: "0 0 6px" }}><b>Koli belum tiba</b> (centang yang ditemukan menyusul)</p>

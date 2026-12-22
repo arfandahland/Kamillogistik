@@ -45,7 +45,7 @@ const jam = (iso: string) => new Date(iso).toLocaleTimeString("id-ID", { timeZon
 const num = (n: number) => new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 }).format(n);
 
 export default async function Stok({ searchParams }: { searchParams: Promise<{ t?: string; f?: string; hal?: string }> }) {
-  await requireRole(["HUB_MANAGER"]);
+  await requireRole(["HUB_MANAGER", "MITRA_POS"]);
   const sp = await searchParams;
   const tab = sp.t === "masuk" ? "masuk" : "keluar";
   const [r, rm] = await Promise.all([staffRpc<Data>("gudang_stok"), staffRpc<{ rows: Masuk[] }>("gudang_masuk")]);
