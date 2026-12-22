@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MODA_LABEL } from "@kamil/core";
 import PrintButton from "@/components/PrintButton";
 import KopDok from "@/components/KopDok";
+import FootDok from "@/components/FootDok";
 import BackLink from "@/components/BackLink";
 import { BarDok, QrDok } from "@/components/KodeDok";
 import { tanggalWaktu, rupiah } from "@/lib/brand";
@@ -88,6 +89,7 @@ export default async function PodCetak({ params }: { params: Promise<{ id: strin
           <div><span>Penerima</span><i /><small>{d.penerima.nama}<br />Tanggal: ____ / ____ / ________</small></div>
         </div>
         <p className="podfoot">Dicetak oleh {d.kasir ?? me.name ?? "Kasir"} · ketentuan versi {p.ketentuanVer ?? "-"}{p.ketentuanAt ? ` disetujui ${tanggalWaktu(p.ketentuanAt)}` : ""} · Simpan lembar bertanda tangan sebagai arsip.</p>
+        <FootDok />
       </article>
     </main>
   );

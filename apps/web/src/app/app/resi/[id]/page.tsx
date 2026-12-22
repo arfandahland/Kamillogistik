@@ -315,7 +315,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
         <RevisiPanel s={s} role={isOrigin ? role : "VIEW"} />
         </div>
         <div className="dkol">
-        {role === "MITRA_POS" && isOrigin && <UbahCepat id={s.id} status={s.status} caraBayar={s.details?.extra?.caraBayar ?? null} tujuanSulsel={/^sulawesi selatan$/i.test(s.area?.province ?? "")} />}
+        {role === "MITRA_POS" && isOrigin && <UbahCepat id={s.id} status={s.status} caraBayar={s.details?.extra?.caraBayar ?? null} tujuanSulsel />}
         {role === "MITRA_POS" && isOrigin && !["DELIVERED", "CANCELLED"].includes(s.status) && (
           <details className="card ringkas-ket" open={!s.details?.extra?.ketentuanSetuju}>
             <summary><b>{s.details?.extra?.ketentuanSetuju ? "Ubah pilihan packing kayu dan asuransi" : "Pilihan packing kayu dan asuransi belum dicatat"}</b></summary>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { MODA_LABEL } from "@kamil/core";
 import PrintButton from "@/components/PrintButton";
 import KopDok from "@/components/KopDok";
+import FootDok from "@/components/FootDok";
 import Icon from "@/components/Icon";
 import { tanggalWaktu } from "@/lib/brand";
 import { staffRpc } from "@/lib/supabase/server";
@@ -50,6 +51,7 @@ export default async function BeritaAcara({ params }: { params: Promise<{ id: st
           <div style={{ flex: 1, textAlign: "center" }}><div style={{ height: 56, borderBottom: "1px solid #000" }} /><small>Sopir / pengangkut</small></div>
           <div style={{ flex: 1, textAlign: "center" }}><div style={{ height: 56, borderBottom: "1px solid #000" }} /><small>Penerima gudang tujuan</small></div>
         </div>
+        <FootDok />
       </article>
     </main>
   );

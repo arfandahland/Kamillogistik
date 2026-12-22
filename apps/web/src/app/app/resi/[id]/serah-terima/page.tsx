@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { MODA_LABEL } from "@kamil/core";
 import RincianToggle from "@/components/RincianToggle";
 import KopDok from "@/components/KopDok";
+import FootDok from "@/components/FootDok";
 import BackLink from "@/components/BackLink";
 import { BarDok, QrDok } from "@/components/KodeDok";
 import StempelBayar from "@/components/StempelBayar";
@@ -65,7 +66,7 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
   const m3 = s.items.reduce((a, x) => a + (Number(x.lCm ?? 0) * Number(x.wCm ?? 0) * Number(x.hCm ?? 0)) / 1e6, 0);
   const waktuSerah = s.events?.find((e) => e.status === "DELIVERED")?.at ?? new Date().toISOString();
   const bisaCatat = me.role === "MITRA_POS" || me.role === "SUPER_ADMIN";
-  const codOk = /^sulawesi selatan$/i.test(s.area?.province ?? "");
+  const codOk = true; // aturan armada Kamil dijaga di database
 
   const barang = d.rincian.length ? d.rincian : [{ nama: d.isi ?? "Barang kiriman", qty: d.koli }];
   const ringkasan = [
@@ -124,8 +125,8 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
             {Math.abs(selisih) >= 1 && <tr className="sth-biaya rinci-detail"><td>{++no}</td><td>{selisih > 0 ? "Penyesuaian invoice" : "Potongan / diskon"}</td><td className="r">-</td><td className="r">-</td><td className="r">-</td><td className="r">{rupiah(selisih)}</td></tr>}
           </tbody>
           <tfoot>
-            <tr className="rinci-ppn"><td colSpan={5} className="r">Subtotal sebelum PPN (DPP)</td><td className="r">{rupiah(total - ppn)}</td></tr>
-            <tr className="rinci-ppn"><td colSpan={5} className="r">PPN 1,1%{ppn === 0 ? " (tidak dikenakan)" : ""}</td><td className="r">{rupiah(ppn)}</td></tr>
+            <tr className={`rinci-ppn${ppn > 0 ? " ada-ppn" : ""}`}><td colSpan={5} className="r">Subtotal sebelum PPN (DPP)</td><td className="r">{rupiah(total - ppn)}</td></tr>
+            <tr className={`rinci-ppn${ppn > 0 ? " ada-ppn" : ""}`}><td colSpan={5} className="r">PPN 1,1%{ppn === 0 ? " (tidak dikenakan)" : ""}</td><td className="r">{rupiah(ppn)}</td></tr>
             <tr><td colSpan={5} className="r"><b>TOTAL TAGIHAN (Rp)</b> <span className="noprint"><Popover label="Rincian biaya" rata="kanan" pemicu={<span aria-hidden>ⓘ</span>}>{ongkos && <div className="pop-baris"><span>Ongkos kirim</span><b>{rupiah(ongkos.sub)}</b></div>}{lain.map((b, i) => <div key={i} className="pop-baris"><span>{b.ket}</span><b>{rupiah(b.jumlah)}</b></div>)}{ppn > 0 && <div className="pop-baris"><span>PPN 1,1%</span><b>{rupiah(ppn)}</b></div>}<div className="pop-baris"><span>Total</span><b>{rupiah(total)}</b></div></Popover></span></td><td className="r sth-total">{rupiah(total)}</td></tr>
           </tfoot>
         </table>
@@ -148,6 +149,7 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
         </section>
         <div className="sth-klausul"><Callout nada="info" judul="Kondisi barang">Penerima memeriksa jumlah dan kondisi barang saat diserahkan. Keberatan dicatat sebelum tanda tangan.</Callout></div>
         <p className="sth-foot">Barang telah diterima dalam kondisi baik dan lengkap.</p>
+        <FootDok />
       </article>
       {s.status === "DELIVERED" && <FotoLembar id={id} action={unggahLembar} sudah={!!rl.data?.ada} tanggal={rl.data?.at ? tgl(rl.data.at) : null} />}
     </main>

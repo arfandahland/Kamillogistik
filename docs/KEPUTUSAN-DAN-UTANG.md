@@ -499,3 +499,9 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 
 ## BAST untuk pelanggan tidak disensor (arahan pemilik, 22 Des 2026)
 - Dokumen Bukti Serah Terima (BAST) yang diserahkan ke pelanggan menampilkan nama dan nomor WhatsApp pengirim dan penerima LENGKAP (tanpa topeng). Ini mengecualikan aturan "data pelanggan cetak tersamar" hanya untuk halaman `/app/resi/[id]/serah-terima`; label resi dan dokumen lain tetap tersamar. Berlaku juga pada PDF dan gambar hasil unduh.
+
+## COD, tugas driver, PPN di BAST, merek dokumen (arahan pemilik, 22 Des 2026, migrasi 212 dan 213)
+- COD tidak lagi khusus Sulawesi Selatan: boleh ke tujuan yang diantar armada Kamil sendiri. Kolom `branches_partners.armada_sendiri` (bawaan: semua HUB true, mitra false); pemilik mengubahnya lewat `owner_set_armada_sendiri` (belum ada tombol di layar, utang kecil). Tujuan yang diantar vendor mitra tetap ditolak. Sulawesi Selatan tetap boleh.
+- Kepala Operasional kini bisa menugaskan driver ke manifest yang masih OPEN (sebelumnya hanya yang sudah disegel, sehingga manifest Jakarta tidak muncul di papan).
+- Baris PPN di BAST dan invoice tidak lagi bisa disembunyikan oleh kotak "Rincian lengkap" bila PPN benar-benar dikenakan.
+- Semua dokumen cetak memuat situs kamillogistik.com dan slogan di kop dan penutup (`KopDok`, `FootDok`); label menambahkan situs di kepala.

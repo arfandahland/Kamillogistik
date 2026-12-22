@@ -5,6 +5,7 @@ import Link from "next/link";
 import { MANIFEST_STATUS_LABEL, MODA_LABEL } from "@kamil/core";
 import PrintButton from "@/components/PrintButton";
 import KopDok from "@/components/KopDok";
+import FootDok from "@/components/FootDok";
 import Icon from "@/components/Icon";
 import { BarDok, QrDok } from "@/components/KodeDok";
 import { tanggalWaktu } from "@/lib/brand";
@@ -56,6 +57,7 @@ export default async function CetakManifest({ params, searchParams }: { params: 
             <tr><th colSpan={pelayaran ? 1 : 3}>Total ({m.totals.resi} resi)</th><th className="num">{m.totals.items}</th>{!pelayaran && <th className="num">{Number(m.totals.kg).toLocaleString("id-ID")} kg</th>}<th className="num">{Number(m.totals.cbm ?? 0).toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³</th><th /></tr></tbody></table>
         <div className="sign"><div>Gudang asal<br /><small>nama dan tanda tangan</small></div><div>Sopir / pengangkut<br /><small>nama dan tanda tangan</small></div><div>Gudang tujuan<br /><small>nama dan tanda tangan</small></div></div>
         <p style={{ fontSize: 11, marginTop: 10 }}>Dicetak dari aplikasi Kamil Logistik. Pindai QR di atas untuk membuka manifest ini.</p>
+        <FootDok />
       </article>
     </main>
   );

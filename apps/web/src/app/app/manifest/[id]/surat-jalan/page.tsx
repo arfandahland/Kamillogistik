@@ -5,6 +5,7 @@ import Link from "next/link";
 import { MODA_LABEL } from "@kamil/core";
 import PrintButton from "@/components/PrintButton";
 import KopDok from "@/components/KopDok";
+import FootDok from "@/components/FootDok";
 import Icon from "@/components/Icon";
 import { qrSvg } from "@/lib/barcode";
 import { BarDok, QrDok } from "@/components/KodeDok";
@@ -74,6 +75,7 @@ export default async function SuratJalan({ params }: { params: Promise<{ id: str
         <p style={{ fontSize: 12 }}>Muatan di atas diserahkan dalam keadaan tersegel sesuai nomor segel. Selisih jumlah atau segel rusak dicatat pada saat serah terima.</p>
         <div className="sign"><div>Gudang asal<br /><small>nama dan tanda tangan</small></div><div>Sopir / pengangkut<br /><small>nama dan tanda tangan</small></div><div>Petugas pelabuhan<br /><small>nama, stempel, tanda tangan</small></div></div>
         {!lautan && <p style={{ fontSize: 11, marginTop: 10 }}>Dicetak dari aplikasi Kamil Logistik. Pindai QR di atas untuk membuka manifest ini.</p>}
+        <FootDok />
       </article>
     </main>
   );

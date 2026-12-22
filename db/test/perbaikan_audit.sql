@@ -28,7 +28,7 @@ DO $$ BEGIN PERFORM public.kasir_catat_bayar(current_setting('t.r1')::uuid, 'TUN
 SELECT t.fails($$select public.shipment_cancel(current_setting('t.r1')::uuid, 'salah input')$$, 'sudah tercatat di loket');
 
 -- #13: resi COD tidak boleh dipindah tujuan ke luar Sulawesi Selatan
-SELECT t.fails($$select public.shipment_revise(current_setting('t.r2')::uuid, '{"area":{"province":"DKI Jakarta","regency":"Kota Jakarta Pusat","district":"Tanah Abang","village":"Bendungan Hilir","code":"31.71.01.1001"}}'::jsonb, 'pindah')$$, 'COD hanya untuk tujuan Sulawesi Selatan');
+SELECT t.fails($$select public.shipment_revise(current_setting('t.r2')::uuid, '{"area":{"province":"DKI Jakarta","regency":"Kota Jakarta Pusat","district":"Tanah Abang","village":"Bendungan Hilir","code":"31.71.01.1001"}}'::jsonb, 'pindah')$$, 'COD hanya untuk tujuan yang diantar armada');
 
 -- #9: borongan tanpa data timbang
 RESET ROLE;

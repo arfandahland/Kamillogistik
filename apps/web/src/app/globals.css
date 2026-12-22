@@ -3762,7 +3762,7 @@ body:has(.appshell) .chips.kapsul .chip .pill { flex: none; padding: 0 7px; min-
 /* Kotak centang rincian + PPN: mati = ringkas */
 .rinci-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; margin: 6px 0; border: 1px solid #99f6e4; background: #f0fdfa; color: #0f766e; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
 .rinci-toggle input { width: 18px; height: 18px; min-height: 0; accent-color: #0d9488; margin: 0; }
-.rinci-root[data-rinci="0"] .rinci-ppn, .rinci-root[data-rinci="0"] .rinci-detail { display: none; }
+.rinci-root[data-rinci="0"] .rinci-ppn:not(.ada-ppn), .rinci-root[data-rinci="0"] .rinci-detail { display: none; } /* PPN yang benar-benar dikenakan tidak boleh disembunyikan */
 /* HP: tabel Serah Terima muat satu layar (kolom Subtotal tidak boleh terpotong) */
 @media (max-width: 560px) {
   .sth-tabel { display: table; table-layout: fixed; width: 100%; overflow: visible; font-size: 11px; }
@@ -3850,3 +3850,7 @@ body:has(.appshell) :where(main, .appmain) .sstep small { overflow-wrap: normal;
 .dok-tangkap.sth-doc .sth-bayar { flex-direction: row !important; align-items: center !important; }
 .dok-tangkap.sth-doc .sth-stempel { max-width: 46% !important; align-self: auto !important; }
 .dok-tangkap.sth-doc .sth-ttd { grid-template-columns: repeat(3, 1fr) !important; }
+
+/* Merek di dokumen cetak: situs dan slogan */
+.dok-kop-web { color: #0d5246; font-weight: 600; }
+.dok-foot { margin-top: 14px; padding-top: 8px; border-top: 1px solid #0d5246; text-align: center; font-size: 11px; color: #0d5246; line-height: 1.5; }

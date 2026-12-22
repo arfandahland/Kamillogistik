@@ -12,6 +12,7 @@ export default function KopDok() {
         <span>{PERUSAHAAN.merek} · {PERUSAHAAN.tagline}</span>
         <span>{alamatLengkap(k)}</span>
         <span>WhatsApp {wa.tampil} · {PERUSAHAAN.email}</span>
+        <span className="dok-kop-web">kamillogistik.com · Best Price, Best Service</span>
       </div>
     </header>
   );

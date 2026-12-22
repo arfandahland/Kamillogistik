@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PrintButton from "@/components/PrintButton";
 import KopDok from "@/components/KopDok";
+import FootDok from "@/components/FootDok";
 import BackLink from "@/components/BackLink";
 import MvPesan from "@/components/MvPesan";
 import { requireRole } from "@/lib/auth";
@@ -46,6 +47,7 @@ export default async function TandaTerima({ params, searchParams }: { params: Pr
           </div>
         )}
         <p style={{ fontSize: 11, marginTop: 10 }}>Dicetak dari aplikasi Kamil Logistik. Simpan satu lembar untuk arsip.</p>
+        <FootDok />
       </article>
     </main>
   );

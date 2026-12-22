@@ -35,8 +35,8 @@ export default async function UbahCepat({ id, status, caraBayar, tujuanSulsel }:
               <legend className="f">Cara bayar</legend>
               <label className="kchip"><input type="radio" name="bayar" value="TRANSFER" defaultChecked={cara === "TRANSFER"} required /> Transfer</label>
               <label className="kchip"><input type="radio" name="bayar" value="TUNAI" defaultChecked={cara === "TUNAI"} /> Tunai (cash)</label>
-              <label className="kchip" style={tujuanSulsel ? undefined : { opacity: 0.5 }}><input type="radio" name="bayar" value="COD" defaultChecked={cara === "COD"} disabled={!tujuanSulsel} /> COD</label>
-              {!tujuanSulsel && <p className="hint" style={{ flexBasis: "100%", margin: 0 }}>COD hanya untuk tujuan Sulawesi Selatan.</p>}
+              <label className="kchip" ><input type="radio" name="bayar" value="COD" defaultChecked={cara === "COD"} /> COD</label>
+              <p className="hint" style={{ flexBasis: "100%", margin: 0 }}>COD hanya untuk tujuan yang diantar armada Kamil Logistik.</p>
             </fieldset>
             <SubmitButton className="btn green block" steps={["Menyimpan cara bayar…"]}>Simpan cara bayar</SubmitButton>
           </form>

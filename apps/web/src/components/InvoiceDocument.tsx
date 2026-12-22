@@ -31,7 +31,7 @@ export default function InvoiceDocument({ inv, judul = "h1" }: { inv: InvoiceVie
       <header className="inv-head">
         <div className="inv-brand">
           <img src="/logo-sm.webp" width="110" height="87" alt="" />
-          <div><b>{c.name ?? "Kamil Logistik"}</b><small>{c.address || "Jasa pengiriman barang"}</small><small>{c.phone ? `WhatsApp ${c.phone}` : ""}</small></div>
+          <div><b>{c.name ?? "Kamil Logistik"}</b><small>{c.address || "Jasa pengiriman barang"}</small><small>{c.phone ? `WhatsApp ${c.phone}` : ""}</small><small>kamillogistik.com · Best Price, Best Service</small></div>
         </div>
         <div className="inv-title"><Judul>INVOICE</Judul><span className={`inv-stamp ${st.cls}`}>{st.t}</span></div>
       </header>
@@ -50,8 +50,8 @@ export default function InvoiceDocument({ inv, judul = "h1" }: { inv: InvoiceVie
         <thead><tr><th>Rincian</th><th className="r">Jumlah</th></tr></thead>
         <tbody>{baris.map((l, i) => <tr key={i}><td>{l.text.replace(/(\d+\.\d+) (kg|m3|m³)/g, (_m, n, u) => `${Number(n).toLocaleString("id-ID", { maximumFractionDigits: 2 })} ${u}`).replace(/Rp(\d+)/g, (_m, n) => "Rp" + Number(n).toLocaleString("id-ID"))}</td><td className="r">{rupiah(l.amount)}</td></tr>)}</tbody>
         <tfoot>
-          <tr className="rinci-ppn"><td>Subtotal sebelum PPN (DPP)</td><td className="r">{rupiah(dpp)}</td></tr>
-          <tr className="rinci-ppn"><td>PPN 1,1%{ppn === 0 ? " (tidak dikenakan pada tagihan ini)" : ""}</td><td className="r">{rupiah(ppn)}</td></tr>
+          <tr className={`rinci-ppn${ppn > 0 ? " ada-ppn" : ""}`}><td>Subtotal sebelum PPN (DPP)</td><td className="r">{rupiah(dpp)}</td></tr>
+          <tr className={`rinci-ppn${ppn > 0 ? " ada-ppn" : ""}`}><td>PPN 1,1%{ppn === 0 ? " (tidak dikenakan pada tagihan ini)" : ""}</td><td className="r">{rupiah(ppn)}</td></tr>
           <tr><td>Total tagihan{ppn > 0 ? " (sudah termasuk PPN 1,1%)" : ""}</td><td className="r">{rupiah(inv.total)}</td></tr>
           {inv.paid > 0 && <tr><td>Sudah dibayar</td><td className="r">− {rupiah(inv.paid)}</td></tr>}
           <tr className="inv-due"><td>{inv.outstanding > 0 ? "Sisa yang harus dibayar" : "Sisa tagihan"}</td><td className="r">{rupiah(inv.outstanding)}</td></tr>
