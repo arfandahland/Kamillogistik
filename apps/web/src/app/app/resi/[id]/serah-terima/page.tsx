@@ -14,7 +14,6 @@ import Popover from "@/components/ui/Popover";
 import FlashToast from "@/components/FlashToast";
 import { tanggalWaktu, rupiah } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
-import { topengNama, topengHp } from "@/lib/topeng";
 
 export const metadata: Metadata = { title: "Bukti Serah Terima Barang" };
 export const dynamic = "force-dynamic";
@@ -102,14 +101,14 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
         <section className="sth-grid2" aria-label="Pengirim dan penerima">
           <div className="sth-kotak">
             <h2>Pengirim</h2>
-            <p><b>{topengNama(d.pengirim.nama)}</b></p>
-            <p>WhatsApp: {d.pengirim.telp ? topengHp(d.pengirim.telp) : "-"}</p>
+            <p><b>{d.pengirim.nama}</b></p>
+            <p>WhatsApp: {d.pengirim.telp ?? "-"}</p>
             <p>Cabang asal: {d.asal.nama} ({d.asal.kota})</p>
           </div>
           <div className="sth-kotak">
             <h2>Penerima</h2>
-            <p><b>{topengNama(d.penerima.nama)}</b></p>
-            <p>WhatsApp: {d.penerima.telp ? topengHp(d.penerima.telp) : "-"}</p>
+            <p><b>{d.penerima.nama}</b></p>
+            <p>WhatsApp: {d.penerima.telp ?? "-"}</p>
             <p>Tujuan: {d.penerima.wilayah || d.tujuan.kota}</p>
           </div>
         </section>
@@ -145,7 +144,7 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
         <section className="sth-ttd" aria-label="Pengesahan">
           <div><span>Diserahkan Oleh<br />(Driver / Driver)</span><i /><small>Nama &amp; tanda tangan</small></div>
           <div><span>Kasir / Admin Gudang</span><i /><small>{d.kasir ?? me.name ?? ""}</small></div>
-          <div><span>Diterima Oleh<br />(Penerima)</span><i /><small>{topengNama(d.penerima.nama)}</small></div>
+          <div><span>Diterima Oleh<br />(Penerima)</span><i /><small>{d.penerima.nama}</small></div>
         </section>
         <div className="sth-klausul"><Callout nada="info" judul="Kondisi barang">Penerima memeriksa jumlah dan kondisi barang saat diserahkan. Keberatan dicatat sebelum tanda tangan.</Callout></div>
         <p className="sth-foot">Barang telah diterima dalam kondisi baik dan lengkap.</p>
