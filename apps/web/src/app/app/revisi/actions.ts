@@ -57,3 +57,14 @@ export async function ubahKoli(fd: FormData) {
   if (r.error) back(id, "e", r.error);
   back(id, "ok", "Jumlah koli diubah dan tercatat di riwayat. Cetak ulang label koli yang baru.");
 }
+
+export async function ubahTimbangKoli(fd: FormData) {
+  const id = str(fd, "id");
+  const n = Number(str(fd, "n")) || 0;
+  const num = (k: string) => { const v = str(fd, k).replace(",", "."); return v === "" ? null : Number(v); };
+  const items = Array.from({ length: n }, (_, i) => ({ barcode: str(fd, `bc_${i}`), kg: num(`kg_${i}`), l: num(`l_${i}`), w: num(`w_${i}`), h: num(`h_${i}`) })).filter((x) => x.barcode);
+  const r = await staffRpc("kasir_ubah_timbang_koli", { p_id: id, p_items: items, p_reason: str(fd, "alasan") });
+  revalidatePath(`/app/resi/${id}`); revalidatePath("/app");
+  if (r.error) back(id, "e", r.error);
+  back(id, "ok", "Berat dan ukuran koli diperbarui dan tercatat di riwayat. Cek ulang tagihan bila perlu.");
+}

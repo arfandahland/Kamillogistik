@@ -6,6 +6,7 @@ import { penerimaDisarankan } from "@/lib/penerimaSerah";
 import { rupiah, tanggalWaktu } from "@/lib/brand";
 import { SITE_URL } from "@/lib/site";
 import SubmitButton from "@/components/SubmitButton";
+import { ubahTimbangKoli } from "@/app/app/revisi/actions";
 import MenuAksi from "@/components/ui/MenuAksi";
 import Icon from "@/components/Icon";
 import ResiStepper from "@/components/ResiStepper";
@@ -383,12 +384,35 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
               <span className="tbn">{i + 1}</span>
               <span className="bk"><b>…{it.barcode.slice(-6)}</b><small>{it.barcode}{it.note ? ` · ${it.note}` : ""}</small></span>
               <span className={`bst ${it.weightKg != null ? "sudah" : "tunda"}`}>{it.weightKg != null ? (s.companyBasis === "M3" ? `${((Number(it.lCm ?? 0) * Number(it.wCm ?? 0) * Number(it.hCm ?? 0)) / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 4 })} m³` : `${Number(it.weightKg).toLocaleString("id-ID")} kg`) : "belum ditimbang"}</span>
+              {it.weightKg != null && <small className="muted" style={{ gridColumn: "1 / -1" }}>{s.companyBasis === "M3" ? "" : `Berat ${Number(it.weightKg).toLocaleString("id-ID")} kg · `}{it.lCm != null && it.wCm != null && it.hCm != null ? `Ukuran ${Number(it.lCm)} × ${Number(it.wCm)} × ${Number(it.hCm)} cm · Volume ${((Number(it.lCm) * Number(it.wCm) * Number(it.hCm)) / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 4 })} m³ · Berat volume ${((Number(it.lCm) * Number(it.wCm) * Number(it.hCm)) / (s.mode === "UDARA" ? 6000 : 4000)).toLocaleString("id-ID", { maximumFractionDigits: 2 })} kg` : "Ukuran belum diisi"}</small>}
             </div>
           ));
           return s.items.length > 3
             ? <Ringkas judul="Barang" lencana={s.items.length} ringkas={ringkasan}><div className="brs2">{baris}</div></Ringkas>
             : <div className="card"><h2>Barang ({s.items.length})</h2><p className="ringkasan1">{ringkasan}</p>{baris}</div>;
         })()}
+
+        {(role as string) === "MITRA_POS" && isOrigin && ["AT_ORIGIN_HUB", "SORTED_INVOICED"].includes(s.status) && !s.manifest && (
+          <details className="card revisi">
+            <summary><b>Perbaiki berat / ukuran koli</b> <span className="muted">(bila data timbang gudang keliru)</span></summary>
+            <form action={ubahTimbangKoli} className="stack" style={{ marginTop: 10 }}>
+              <input type="hidden" name="id" value={s.id} /><input type="hidden" name="n" value={s.items.length} />
+              <p className="hint" style={{ margin: 0 }}>Ubah angka koli yang keliru saja. Ukuran diisi lengkap (P, L, T dalam cm) atau dikosongkan semua. Perubahan tercatat di riwayat.</p>
+              {s.items.map((it, i) => (
+                <div key={it.barcode} className="rbf"><input type="hidden" name={`bc_${i}`} value={it.barcode} />
+                  <b>Koli …{it.barcode.slice(-3)}</b>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 8 }}>
+                    <label className="f" htmlFor={`kg_${i}`}>Berat (kg)<input id={`kg_${i}`} name={`kg_${i}`} inputMode="decimal" defaultValue={it.weightKg ?? ""} /></label>
+                    <label className="f" htmlFor={`l_${i}`}>P (cm)<input id={`l_${i}`} name={`l_${i}`} inputMode="decimal" defaultValue={it.lCm ?? ""} /></label>
+                    <label className="f" htmlFor={`w_${i}`}>L (cm)<input id={`w_${i}`} name={`w_${i}`} inputMode="decimal" defaultValue={it.wCm ?? ""} /></label>
+                    <label className="f" htmlFor={`h_${i}`}>T (cm)<input id={`h_${i}`} name={`h_${i}`} inputMode="decimal" defaultValue={it.hCm ?? ""} /></label>
+                  </div>
+                </div>))}
+              <label className="f" htmlFor="tk-al">Catatan alasan (wajib)</label><input id="tk-al" name="alasan" required minLength={3} maxLength={300} autoComplete="off" placeholder="Contoh: sesuai surat jalan pengirim" />
+              <SubmitButton steps={["Memeriksa angka…", "Menyimpan perbaikan…"]}>Simpan perbaikan</SubmitButton>
+            </form>
+          </details>
+        )}
 
         <FotoBarangKartu resi={s.id} role={role as string} kembali={`/app/resi/${s.id}`} selesai={["DELIVERED", "CANCELLED"].includes(s.status)} />
 

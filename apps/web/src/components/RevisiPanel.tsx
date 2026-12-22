@@ -7,7 +7,7 @@ import { batalkanResi, ubahResi, ubahKoli } from "@/app/app/revisi/actions";
 import TombolKonfirmasi from "./ui/Konfirmasi";
 
 type Rev = { id: string; kind: "UBAH" | "BATAL"; changes: Record<string, { dari: string | null; ke: string | null }>; reason: string | null; oleh: string | null; at: string };
-const NAMA: Record<string, string> = { area: "Alamat tujuan (wilayah)", koli: "Jumlah koli", vehicle: "Data kendaraan", sender_name: "Nama pengirim", sender_phone: "HP pengirim", receiver_name: "Nama penerima", receiver_phone: "HP penerima", receiver_address: "Alamat penerima", pickup_address: "Alamat jemput" };
+const NAMA: Record<string, string> = { area: "Alamat tujuan (wilayah)", koli: "Jumlah koli", timbang: "Berat dan ukuran koli", vehicle: "Data kendaraan", sender_name: "Nama pengirim", sender_phone: "HP pengirim", receiver_name: "Nama penerima", receiver_phone: "HP penerima", receiver_address: "Alamat penerima", pickup_address: "Alamat jemput" };
 type D = { id: string; status: string; pickupType: "PICKUP" | "DROPOFF"; pickupAddress: string | null; senderName: string; senderPhone: string | null; receiverName: string; receiverPhone: string | null; receiverAddress: string | null; area?: Area | null; vehicle?: Record<string, string> | null; manifest?: unknown };
 
 /** Revisi dan pembatalan resi (Kasir saja) serta riwayat perubahan (semua petugas yang melihat resi). */
