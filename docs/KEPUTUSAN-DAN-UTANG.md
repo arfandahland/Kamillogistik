@@ -432,3 +432,9 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - Di tujuan, setelah PIC membongkar, Kepala Gudang memindai tiap barang yang turun dari mobil (`manifest_gudang_scan`, kolom `manifest_items.gudang_scanned_at`). `manifest_gudang_terima` meminta catatan 10 huruf bila ada barang belum dipindai.
 - Alur lain yang sudah ada dan cocok dengan arahan: Kepala Ops menugaskan Driver, PIC menerima lewat scan surat jalan, resi transit (mis. Mamuju) diteruskan lewat resi terusan dan alokasi MV (armada Kamil atau vendor), MV menyelesaikan dengan foto penerima, Finance memantau belum bayar dan jatuh tempo PKS.
 - Belum ada: Driver tujuan (mis. Makassar) yang membawa barang dari pelabuhan ke gudang tidak dicatat per orang; hanya penerimaan gudang yang tercatat.
+
+## Pemisahan barang per koli saat tiba (22 Des 2026, migrasi 199)
+- Bila resi tiba sebagian, riwayat resi mencatat "x dari y koli tiba" dan layar manifest menandai koli yang belum tiba (✗).
+- Kepala Gudang tujuan bisa mencentang KOLI TERTENTU yang ditemukan menyusul (`manifest_koli_ditemukan`) tanpa menyelesaikan seluruh manifest. Resi yang kolinya sudah lengkap otomatis lanjut ke gudang; resi lain tetap tertahan. Kasus selisih tertutup sendiri bila semua koli ada.
+- Tombol lama "Barang ditemukan / Tidak ditemukan" tetap ada untuk menyelesaikan seluruh kasus sekaligus.
+- Nomor resi tetap satu (koli per manifest, bukan resi anak). Memecah satu resi ke beberapa kontainer sebelum berlayar belum dibangun.

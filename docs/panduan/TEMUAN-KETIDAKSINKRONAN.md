@@ -136,7 +136,7 @@ Rencana 18 Des menyebut bukti serah terima dengan foto dan tanda tangan driver d
 
 ## 12. Kapasitas kontainer dan pemecahan resi (Sedang)
 
-> **Status: SEBAGIAN (195): ukuran kontainer (20, 40, 40HC) dipilih, muatan kg dan m3 dihitung dan diperingatkan bila melebihi. BELUM: memecah satu resi per koli ke beberapa kontainer.**
+> **Status: SEBAGIAN (195): ukuran kontainer (20, 40, 40HC) dipilih, muatan kg dan m3 dihitung dan diperingatkan bila melebihi. Per koli saat tiba sudah (199). BELUM: memecah satu resi per koli ke beberapa kontainer sebelum berlayar.**
 
 Sudah dicatat sebagai utang disengaja: kapasitas kontainer (20 ft, 40 ft, 40 HC) tidak dihitung; pemindahan ke curah hanya per resi utuh. Untuk kiriman besar satu resi bisa lebih besar dari sisa kontainer, dan PIC tidak punya jalan lain selain memindahkan seluruh resi.
 

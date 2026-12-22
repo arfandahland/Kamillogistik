@@ -12,7 +12,7 @@ import ResiTambahBaris from "@/components/ResiTambahBaris";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import JagaAntreanBongkar from "@/components/JagaAntreanBongkar";
-import { tundaBelumTersortir, gudangTerimaManifest, setDriverTujuan, setUkuranKontainer, kunciKontainer, bukaKunciKontainer, pindahCurah, isiCurah, terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
+import { tundaBelumTersortir, gudangTerimaManifest, setDriverTujuan, koliDitemukan, setUkuranKontainer, kunciKontainer, bukaKunciKontainer, pindahCurah, isiCurah, terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
 import Potong from "@/components/Potong";
 import BackLink from "@/components/BackLink";
 import ReconPanel, { type Recon } from "@/components/ReconPanel";
@@ -467,9 +467,15 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             {bukaKasus.map((c) => (
               <div key={c.id}><p>Seharusnya {c.expected} barang, yang diterima {c.found}. <i className="muted">{c.note}</i></p>
                 {role === "HUB_MANAGER" && atDest ? (
+                  <>
+                  <form action={koliDitemukan} style={{ marginBottom: 12 }}><input type="hidden" name="id" value={m.id} /><input type="hidden" name="kasus" value={c.id} />
+                    <p style={{ margin: "0 0 6px" }}><b>Koli belum tiba</b> (centang yang ditemukan menyusul)</p>
+                    <div className="itemchips">{m.shipments.flatMap((s) => s.items.filter((it) => !it.scanned).map((it) => <label key={it.barcode} className="itemchip miss"><input type="checkbox" name="koli" value={it.barcode} /> {s.resiNo} · koli {it.barcode.split("-").pop()}</label>))}</div>
+                    <div className="rbf"><label className="f" htmlFor={`catk-${c.id}`}>Di mana koli ditemukan</label><input id={`catk-${c.id}`} name="catatan" required autoComplete="off" placeholder="Contoh: terselip di kontainer sebelah" /></div>
+                    <button className="btn ghost">Tandai koli ditemukan</button></form>
                   <form action={selesaikanSelisih}><input type="hidden" name="id" value={m.id} /><input type="hidden" name="kasus" value={c.id} />
                     <div className="rbf"><label className="f" htmlFor="catatan2">Catatan penyelesaian</label><input id="catatan2" name="catatan" required autoComplete="off" placeholder="Contoh: barang ditemukan di kontainer sebelah" /></div>
-                    <div className="resiact"><button name="hasil" value="ditemukan" className="btn">Barang ditemukan</button><button name="hasil" value="hilang" className="btn ghost">Tidak ditemukan</button></div></form>
+                    <div className="resiact"><button name="hasil" value="ditemukan" className="btn">Barang ditemukan</button><button name="hasil" value="hilang" className="btn ghost">Tidak ditemukan</button></div></form></>
                 ) : <small className="muted">Menunggu kepala gudang {m.dest.city} menyelesaikan.</small>}
               </div>
             ))}

@@ -114,6 +114,12 @@ export async function selesaiBongkar(fd: FormData) {
   if (r.error) back(id, "e", r.error);
   back(id, "ok", r.data?.selisih ? `Pembongkaran selesai, tetapi ada selisih (${r.data.found} dari ${r.data.expected} barang). Kasus selisih dicatat untuk kepala gudang.` : "Pembongkaran selesai. Semua barang cocok dan sudah tercatat di gudang tujuan.");
 }
+export async function koliDitemukan(fd: FormData) {
+  const id = str(fd, "id");
+  const kode = fd.getAll("koli").map((x) => String(x)).filter(Boolean);
+  if (kode.length === 0) back(id, "e", "Centang koli yang ditemukan.");
+  await hasil(id, "manifest_koli_ditemukan", { p_case: str(fd, "kasus"), p_barcodes: kode, p_note: str(fd, "catatan") }, `${kode.length} koli ditandai sudah ditemukan.`);
+}
 export async function selesaikanSelisih(fd: FormData) {
   const id = str(fd, "id");
   await hasil(id, "manifest_resolve_discrepancy", { p_case: str(fd, "kasus"), p_found: str(fd, "hasil") === "ditemukan", p_note: str(fd, "catatan") }, "Kasus selisih diselesaikan.");
