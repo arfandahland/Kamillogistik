@@ -2282,7 +2282,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     // Kasir tidak boleh membuka halaman Gudang
     const ks = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
     await ks.page.goto(`${BASE}/app/gudang`, { waitUntil: "networkidle" });
-    ok("AX13 Kasir tidak bisa membuka halaman Gudang (dialihkan)", !/\/app\/gudang/.test(ks.page.url()));
+    ok("AX13 Kasir gerai bisa membuka halaman Gudang (satu akun gerai mengelola barang tiba)", /\/app\/gudang/.test(ks.page.url()) && /Penempatan dan QC gudang/.test(await ks.page.locator("body").innerText()));
     await ks.ctx.close();
   } catch (e) { ok("AX pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
@@ -2379,7 +2379,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     // Kasir tidak boleh membuka halaman Gudang
     const ks = await login(browser, "kasir@uji.id", PASS, { width: 390, height: 844 });
     await ks.page.goto(`${BASE}/app/gudang`, { waitUntil: "networkidle" });
-    ok("AX13 Kasir tidak bisa membuka halaman Gudang (dialihkan)", !/\/app\/gudang/.test(ks.page.url()));
+    ok("AX13 Kasir gerai bisa membuka halaman Gudang (satu akun gerai mengelola barang tiba)", /\/app\/gudang/.test(ks.page.url()) && /Penempatan dan QC gudang/.test(await ks.page.locator("body").innerText()));
     await ks.ctx.close();
   } catch (e) { ok("AX pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 
@@ -2472,7 +2472,7 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     await ow.ctx.close();
     const ks = await login(browser, "kasir@uji.id"); const k = ks.page;
     await k.goto(`${BASE}/app/pengeluaran`, { waitUntil: "networkidle" }); await k.waitForTimeout(400);
-    ok("PG3 Kasir ditolak masuk Pengeluaran cabang", !/Simpan pengeluaran|Per kategori/.test(await k.locator("body").innerText()) && !/\/app\/pengeluaran/.test(new URL(k.url()).pathname));
+    ok("PG3 Kasir gerai bisa membuka Pengeluaran cabang (satu akun gerai)", /Pengeluaran cabang/.test(await k.locator("body").innerText()) && /\/app\/pengeluaran/.test(new URL(k.url()).pathname));
     await ks.ctx.close();
   } catch (e) { ok("PG pemeriksaan berjalan sampai selesai", false, String(e.message || e).slice(0, 200)); }
 

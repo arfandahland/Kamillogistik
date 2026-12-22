@@ -203,6 +203,17 @@ export async function tandaiBacaVendor(fd: FormData) {
   redirect(back);
 }
 
+/** MV memotret lembar BAST bertanda tangan penerima (barang yang dibawa vendor mitra). Foto sudah dikecilkan di peramban. */
+export async function unggahLembarMv(fd: FormData) {
+  const back = balik(fd, "/app/mv/mitra");
+  const foto = String(fd.get("foto") ?? "");
+  if (!foto) go(back, "e", "Pilih atau ambil foto lembarnya dulu.");
+  const { error } = await staffRpc("pod_lembar_simpan", { p_id: uuid(str(fd, "id")), p_foto: foto });
+  segar();
+  if (error) go(back, "e", error);
+  go(back, "ok", "Foto lembar BAST bertanda tangan tersimpan.");
+}
+
 /* ---------- Serah surat jalan ke vendor mitra ---------- */
 export async function serahSjVendor(fd: FormData) {
   const back = balik(fd, "/app/mv/mitra");

@@ -11,7 +11,8 @@ import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
 import { rupiah, tanggalWaktu } from "@/lib/brand";
 import { MODA_NAMA, MV_BACA, MV_TULIS, SJ_STATUS, href, pilih } from "@/lib/mv";
-import { serahSjVendor } from "../actions";
+import FotoLembar from "@/components/FotoLembar";
+import { serahSjVendor, unggahLembarMv } from "../actions";
 
 export const metadata: Metadata = { title: "Pantau Mitra" };
 const TAHAP = [["BELUM_SERAH", "Belum diserahkan"], ["DI_VENDOR", "Di tangan vendor"], ["TIBA", "Tiba, SJ belum kembali"], ["SJ_KEMBALI", "SJ sudah kembali"], ["TERLAMBAT", "SJ terlambat"]] as const;
@@ -28,6 +29,7 @@ export default async function PantauMitra({ searchParams }: { searchParams: Prom
   const semua = r.data?.items ?? [];
   const pg = halamanDari(semua, sp.hal);
   const items = pg.tampil;
+  const lembar = bisaUbah ? await Promise.all(items.map(async (i) => (i.tahap === "TIBA" || i.tahap === "SJ_KEMBALI" ? (await staffRpc<{ ada: boolean; at: string | null }>("pod_lembar_info", { p_id: i.shipmentId })).data : null))) : [];
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <BackLink href="/app/mv" ke="beranda MV" />
@@ -44,7 +46,7 @@ export default async function PantauMitra({ searchParams }: { searchParams: Prom
       </form>
       {items.length === 0 ? <div className="card" style={{ textAlign: "center" }}><b>Belum ada barang di tahap ini</b><p className="muted" style={{ margin: "4px 0 0" }}>Pilih vendor mitra di <Link href="/app/mv/alokasi">Alokasi dan HPP</Link>; resinya akan muncul di sini.</p></div> : (
         <div className="stack stagger">
-          {items.map((i) => (
+          {items.map((i, n) => (
             <article key={i.allocId} className="card rbsek">
               <header style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
                 <Link href={`/app/mv/alokasi?r=${i.shipmentId}#r-${i.shipmentId}`}><b className="mono">{i.resiNo}</b></Link>
@@ -63,6 +65,11 @@ export default async function PantauMitra({ searchParams }: { searchParams: Prom
                 <details className="potong">
                   <summary><span className="p-buka">Foto bukti serah terima</span><span className="p-tutup">Tutup</span></summary>
                   <FormDokumen shipment={i.shipmentId} back={back} master={false} />
+                </details>)}
+              {bisaUbah && lembar[n] && (
+                <details className="potong">
+                  <summary><span className="p-buka">Foto lembar BAST bertanda tangan{lembar[n]!.ada ? " (sudah ada)" : ""}</span><span className="p-tutup">Tutup</span></summary>
+                  <FotoLembar id={i.shipmentId} action={unggahLembarMv} sudah={lembar[n]!.ada} tanggal={lembar[n]!.at ? tanggalWaktu(lembar[n]!.at!) : null} />
                 </details>)}
               {i.tahap !== "BELUM_SERAH" && <p style={{ margin: 0 }}><Link className="btn ghost" href={`/app/mv/sj?q=${encodeURIComponent(i.resiNo)}`}>Lihat SJ balik</Link></p>}
             </article>))}
