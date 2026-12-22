@@ -456,3 +456,6 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 3. Inventaris kantor di akun Keuangan Cabang (daftar aset, kondisi, penanggung jawab, nilai).
 4. PDF KPI dan performa penggunaan bulanan dan tahunan.
 5. Laporan pajak: laba rugi, pengeluaran, faktur pajak.
+
+## Perbaikan unduh gambar Bukti Serah Terima (22 Des 2026)
+- Gambar/PDF terpotong di kanan karena margin tengah dokumen ikut tersalin ke gambar dan tata letak HP (tabel bergulir) terpakai. Kini saat unduh, dokumen dipaksa selebar kertas (794 px), tanpa margin, dengan tata letak penuh (kelas `dok-tangkap`). Berlaku untuk semua dokumen yang memakai unduh gambar.

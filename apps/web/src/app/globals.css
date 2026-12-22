@@ -3842,3 +3842,11 @@ body:has(.appshell) :where(main, .appmain) .sstep small { overflow-wrap: normal;
 .kchead { display: grid; gap: 2px; } .kchead b { font-size: 18px; } .kchead small { color: var(--muted); font-size: 13px; }
 .kcbtn { display: flex; flex-wrap: wrap; gap: 8px; } .kcbtn .btn { min-height: 44px; padding-inline: 14px; width: auto; }
 .kcbtn .btn.on { outline: 2px solid var(--teal, #0d9488); }
+
+/* Tangkap dokumen jadi gambar: pakai tata letak kertas penuh walau layar HP (media query HP dimatikan). */
+.dok-tangkap { overflow: visible !important; }
+.dok-tangkap.sth-doc .sth-tabel { display: table !important; overflow: visible !important; }
+.dok-tangkap.sth-doc .sth-grid2 { grid-template-columns: 1fr 1fr !important; }
+.dok-tangkap.sth-doc .sth-bayar { flex-direction: row !important; align-items: center !important; }
+.dok-tangkap.sth-doc .sth-stempel { max-width: 46% !important; align-self: auto !important; }
+.dok-tangkap.sth-doc .sth-ttd { grid-template-columns: repeat(3, 1fr) !important; }

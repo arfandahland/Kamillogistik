@@ -16,9 +16,19 @@ const simpan = (blob: Blob, file: string) => {
 export async function unduhGambar() {
   const el = target(); if (!el) throw new Error("Dokumen tidak ditemukan");
   const { toBlob } = await import("html-to-image");
-  const blob = await toBlob(el, { pixelRatio: 2, backgroundColor: "#ffffff", cacheBust: true, filter: (n) => !(n instanceof HTMLElement && n.classList.contains("noprint")) });
-  if (!blob) throw new Error("Gagal membuat gambar");
-  simpan(blob, `${nama(el)}.png`);
+  // Gambar selalu selebar kertas (794 px), tanpa margin tengah dan tanpa tata letak HP, supaya tidak terpotong di layar sempit maupun lebar.
+  const awal = { width: el.style.width, maxWidth: el.style.maxWidth, margin: el.style.margin };
+  el.classList.add("dok-tangkap");
+  el.style.width = "794px"; el.style.maxWidth = "794px"; el.style.margin = "0";
+  try {
+    await new Promise((r) => requestAnimationFrame(() => r(null)));
+    const blob = await toBlob(el, { pixelRatio: 2, backgroundColor: "#ffffff", cacheBust: true, width: 794, filter: (n) => !(n instanceof HTMLElement && n.classList.contains("noprint")) });
+    if (!blob) throw new Error("Gagal membuat gambar");
+    simpan(blob, `${nama(el)}.png`);
+  } finally {
+    el.classList.remove("dok-tangkap");
+    el.style.width = awal.width; el.style.maxWidth = awal.maxWidth; el.style.margin = awal.margin;
+  }
 }
 
 const teks = (e: Element) => ((e as HTMLElement).innerText ?? e.textContent ?? "").replace(/\s+/g, " ").trim();
