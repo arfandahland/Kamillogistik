@@ -438,3 +438,8 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - Kepala Gudang tujuan bisa mencentang KOLI TERTENTU yang ditemukan menyusul (`manifest_koli_ditemukan`) tanpa menyelesaikan seluruh manifest. Resi yang kolinya sudah lengkap otomatis lanjut ke gudang; resi lain tetap tertahan. Kasus selisih tertutup sendiri bila semua koli ada.
 - Tombol lama "Barang ditemukan / Tidak ditemukan" tetap ada untuk menyelesaikan seluruh kasus sekaligus.
 - Nomor resi tetap satu (koli per manifest, bukan resi anak). Memecah satu resi ke beberapa kontainer sebelum berlayar belum dibangun.
+
+## Kasir tambah / kurangi koli (22 Des 2026, migrasi 200)
+- Kasir cabang asal bisa mengubah jumlah koli resi yang salah cetak (`shipment_koli_ubah`), wajib dengan catatan alasan. Ada di kartu "Tambah / kurangi koli" pada detail resi.
+- Hanya bila resi masih CREATED / PICKED_UP / AT_ORIGIN_HUB dan belum masuk manifest; tidak bisa bila tagihan sudah dibayar. Setelah itu: Kepala Gudang menimbang ulang, atau batalkan resi dan buat baru.
+- Tambah: koli baru bernomor lanjutan. Kurang: koli bernomor paling besar dihapus. Tercatat di riwayat perubahan dan riwayat lacak resi. Label perlu dicetak ulang.

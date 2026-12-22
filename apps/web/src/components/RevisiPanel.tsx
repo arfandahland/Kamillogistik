@@ -3,11 +3,11 @@ import { tanggalWaktu } from "@/lib/brand";
 import SubmitButton from "./SubmitButton";
 import WilayahField, { type Area } from "./WilayahField";
 import DataKendaraan from "./DataKendaraan";
-import { batalkanResi, ubahResi } from "@/app/app/revisi/actions";
+import { batalkanResi, ubahResi, ubahKoli } from "@/app/app/revisi/actions";
 import TombolKonfirmasi from "./ui/Konfirmasi";
 
 type Rev = { id: string; kind: "UBAH" | "BATAL"; changes: Record<string, { dari: string | null; ke: string | null }>; reason: string | null; oleh: string | null; at: string };
-const NAMA: Record<string, string> = { area: "Alamat tujuan (wilayah)", vehicle: "Data kendaraan", sender_name: "Nama pengirim", sender_phone: "HP pengirim", receiver_name: "Nama penerima", receiver_phone: "HP penerima", receiver_address: "Alamat penerima", pickup_address: "Alamat jemput" };
+const NAMA: Record<string, string> = { area: "Alamat tujuan (wilayah)", koli: "Jumlah koli", vehicle: "Data kendaraan", sender_name: "Nama pengirim", sender_phone: "HP pengirim", receiver_name: "Nama penerima", receiver_phone: "HP penerima", receiver_address: "Alamat penerima", pickup_address: "Alamat jemput" };
 type D = { id: string; status: string; pickupType: "PICKUP" | "DROPOFF"; pickupAddress: string | null; senderName: string; senderPhone: string | null; receiverName: string; receiverPhone: string | null; receiverAddress: string | null; area?: Area | null; vehicle?: Record<string, string> | null; manifest?: unknown };
 
 /** Revisi dan pembatalan resi (Kasir saja) serta riwayat perubahan (semua petugas yang melihat resi). */
@@ -17,10 +17,23 @@ export default async function RevisiPanel({ s, role }: { s: D; role: string }) {
   const kasir = role === "MITRA_POS";
   const bisaUbah = kasir && !["OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED", "EXCEPTION"].includes(s.status);
   const bisaBatal = kasir && ["CREATED", "PICKED_UP", "AT_ORIGIN_HUB", "SORTED_INVOICED"].includes(s.status) && !s.manifest;
-  if (!bisaUbah && riwayat.length === 0) return null;
+  const bisaKoli = kasir && ["CREATED", "PICKED_UP", "AT_ORIGIN_HUB"].includes(s.status) && !s.manifest;
+  if (!bisaUbah && !bisaKoli && riwayat.length === 0) return null;
   const awal = (k: string, v: string | null) => <input type="hidden" name={`awal_${k}`} value={v ?? ""} />;
   return (
     <>
+      {bisaKoli && (
+        <details className="card revisi">
+          <summary><b>Tambah / kurangi koli</b> <span className="muted">(label salah cetak)</span></summary>
+          <form action={ubahKoli} className="stack" style={{ marginTop: 10 }}>
+            <input type="hidden" name="id" value={s.id} />
+            <p className="hint" style={{ margin: 0 }}>Isi jumlah koli yang benar. Koli baru bernomor lanjutan; pengurangan menghapus koli bernomor paling besar. Hanya bisa sebelum resi ditimbang dan masuk manifest.</p>
+            <label className="f" htmlFor="kl-j">Jumlah koli yang benar</label><input id="kl-j" name="jumlah" type="number" inputMode="numeric" min={1} max={1000} required />
+            <label className="f" htmlFor="kl-a">Catatan alasan (wajib)</label><input id="kl-a" name="alasan" required minLength={3} maxLength={300} autoComplete="off" placeholder="Contoh: label tercetak kurang dua" />
+            <SubmitButton steps={["Memeriksa resi…", "Mengubah jumlah koli…"]}>Simpan jumlah koli</SubmitButton>
+          </form>
+        </details>
+      )}
       {bisaUbah && (
         <details className="card revisi">
           <summary><b>Revisi data resi</b> <span className="muted">(alamat, nama, HP)</span></summary>

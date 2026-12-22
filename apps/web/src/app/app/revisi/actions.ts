@@ -48,3 +48,12 @@ export async function ubahBayar(fd: FormData) {
   if (r.error) back(id, "e", r.error);
   back(id, "ok", "Cara bayar diperbarui.");
 }
+
+export async function ubahKoli(fd: FormData) {
+  const id = str(fd, "id");
+  const jumlah = Number(str(fd, "jumlah"));
+  const r = await staffRpc("shipment_koli_ubah", { p_id: id, p_jumlah: Number.isFinite(jumlah) ? Math.trunc(jumlah) : 0, p_reason: str(fd, "alasan") });
+  revalidatePath(`/app/resi/${id}`); revalidatePath("/app");
+  if (r.error) back(id, "e", r.error);
+  back(id, "ok", "Jumlah koli diubah dan tercatat di riwayat. Cetak ulang label koli yang baru.");
+}
