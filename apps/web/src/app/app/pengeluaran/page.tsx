@@ -16,20 +16,23 @@ export const metadata: Metadata = { title: "Pengeluaran Cabang" };
 export const dynamic = "force-dynamic";
 
 type Isi = { total: number; perKategori: { kategori: string; jumlah: number }[]; perCabang: { cabang: string; jumlah: number }[];
-  items: { id: string; tanggal: string; kategori: string; jumlah: number; ket: string | null; periode: string; status: string; alasanBatal: string | null; cabang: string; pencatat: string | null; adaFoto: boolean }[] };
+  items: { id: string; tanggal: string; kategori: string; jumlah: number; ket: string | null; periode: string; status: string; alasanBatal: string | null; cabang: string; pencatat: string | null; adaFoto: boolean; vendor: string | null; noNota: string | null; caraBayar: string | null; ppn: number; acuan: string | null }[] };
+const CARA: Record<string, string> = { TUNAI: "Tunai", TRANSFER: "Transfer", KASBON: "Kasbon (belum dibayar)" };
 const PERIODE: Record<string, string> = { HARIAN: "Harian", MINGGUAN: "Mingguan", BULANAN: "Bulanan" };
 
 const iso = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
 /** Pengeluaran cabang: dicatat Admin Keuangan Cabang (opsional), dilihat Finance Pusat, Pemilik, dan Super Admin. */
-export default async function Pengeluaran({ searchParams }: { searchParams: Promise<{ p?: string; ok?: string; e?: string; hal?: string }> }) {
+export default async function Pengeluaran({ searchParams }: { searchParams: Promise<{ p?: string; k?: string; ok?: string; e?: string; hal?: string }> }) {
   const me = await requireRole(["FINANCE_CABANG", "FINANCE", "SUPER_ADMIN", "OWNER"]);
   const sp = await searchParams;
   const bisaCatat = me.role === "FINANCE_CABANG" || me.role === "SUPER_ADMIN";
   const hariIni = new Date(), p = ["hari", "minggu", "bulan"].includes(sp.p ?? "") ? sp.p! : "bulan";
   const dari = new Date(hariIni); if (p === "minggu") dari.setDate(dari.getDate() - 6); else if (p === "bulan") dari.setDate(1);
   const q = await staffRpc<Isi>("pengeluaran_list", { p_dari: iso(dari), p_sampai: iso(hariIni), p_cabang: null });
-  const d = q.data;
+  const kat = sp.k && KATEGORI_PENGELUARAN[sp.k] ? sp.k : "";
+  const d = q.data ? { ...q.data, items: kat ? q.data.items.filter((x) => x.kategori === kat) : q.data.items } : q.data;
+  const ppnTotal = d ? d.items.filter((x) => x.status === "AKTIF").reduce((a, x) => a + Number(x.ppn || 0), 0) : 0;
   const semuaCabang = me.role !== "FINANCE_CABANG";
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
@@ -37,9 +40,13 @@ export default async function Pengeluaran({ searchParams }: { searchParams: Prom
       <div className="pghead"><div><h1>Pengeluaran cabang</h1><p className="muted">{bisaCatat ? "Catat pengeluaran cabang kapan pun diperlukan. Tidak wajib, tetapi semua yang dicatat langsung terlihat oleh Finance Pusat." : "Semua pengeluaran yang dicatat Admin Keuangan tiap cabang."}</p></div></div>
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}{(sp.e || q.error) && <div className="err" role="alert">{sp.e ?? q.error}</div>}
       <nav className="chips kapsul" aria-label="Periode">
-        {[["hari", "Hari ini"], ["minggu", "7 hari"], ["bulan", "Bulan ini"]].map(([k, t]) => <a key={k} href={`/app/pengeluaran?p=${k}`} className={`chip ${p === k ? "on" : ""}`} aria-current={p === k ? "page" : undefined}>{t}</a>)}
+        {[["hari", "Hari ini"], ["minggu", "7 hari"], ["bulan", "Bulan ini"]].map(([k, t]) => <a key={k} href={`/app/pengeluaran?p=${k}${kat ? `&k=${kat}` : ""}`} className={`chip ${p === k ? "on" : ""}`} aria-current={p === k ? "page" : undefined}>{t}</a>)}
       </nav>
-      {d && <StatRow items={[{ ikon: "cash", n: rupiah(d.total), label: "Total pengeluaran", sub: `${iso(dari)} sampai ${iso(hariIni)}` }, { ikon: "list", n: d.items.filter((x) => x.status === "AKTIF").length, label: "Catatan aktif" }]} />}
+      <form method="get" className="card mvfilter"><input type="hidden" name="p" value={p} />
+        <div className="rbf"><label className="f" htmlFor="pg-fk">Kategori</label><select id="pg-fk" name="k" defaultValue={kat}><option value="">Semua kategori</option>{Object.entries(KATEGORI_PENGELUARAN).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+        <button className="btn ghost"><Icon name="search" size={18} /> Tampilkan</button>
+      </form>
+      {d && <StatRow items={[{ ikon: "cash", n: rupiah(d.items.filter((x) => x.status === "AKTIF").reduce((a, x) => a + x.jumlah, 0)), label: kat ? `Total ${KATEGORI_PENGELUARAN[kat]}` : "Total pengeluaran", sub: `${iso(dari)} sampai ${iso(hariIni)}` }, { ikon: "list", n: d.items.filter((x) => x.status === "AKTIF").length, label: "Catatan aktif" }, { ikon: "file", n: rupiah(ppnTotal), label: "Termasuk PPN", sub: "dari nota yang mencantumkan PPN" }]} />}
       {bisaCatat && (
         <details className="card admnew" open={!!sp.e}>
           <summary><Icon name="plus" size={20} /> Catat pengeluaran</summary>
@@ -51,6 +58,15 @@ export default async function Pengeluaran({ searchParams }: { searchParams: Prom
             <div className="rbf"><label className="f" htmlFor="pg-kat">Kategori</label><select id="pg-kat" name="kategori" required defaultValue="BBM">{Object.entries(KATEGORI_PENGELUARAN).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
             <div className="rbf"><label className="f" htmlFor="pg-jml">Jumlah (rupiah)</label><input id="pg-jml" name="jumlah" inputMode="numeric" required autoComplete="off" placeholder="Contoh: 250000" /></div>
             <div className="rbf"><label className="f" htmlFor="pg-ket">Keterangan (boleh kosong)</label><input id="pg-ket" name="ket" maxLength={300} autoComplete="off" placeholder="Contoh: bensin mobil box rute pelabuhan" /></div>
+            <div className="rbrow">
+              <div className="rbf"><label className="f" htmlFor="pg-ven">Dibayar ke (vendor atau nama)</label><input id="pg-ven" name="vendor" maxLength={120} autoComplete="off" placeholder="Wajib untuk sewa, upah, servis, pelabuhan" /></div>
+              <div className="rbf"><label className="f" htmlFor="pg-not">Nomor nota / faktur</label><input id="pg-not" name="noNota" maxLength={60} autoComplete="off" /></div>
+            </div>
+            <div className="rbrow">
+              <div className="rbf"><label className="f" htmlFor="pg-cb">Cara bayar</label><select id="pg-cb" name="caraBayar" defaultValue=""><option value="">Belum dicatat</option>{Object.entries(CARA).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+              <div className="rbf"><label className="f" htmlFor="pg-ppn">PPN di dalam jumlah (rupiah)</label><input id="pg-ppn" name="ppn" inputMode="numeric" autoComplete="off" placeholder="Kosongkan bila tanpa PPN" /></div>
+            </div>
+            <div className="rbf"><label className="f" htmlFor="pg-ac">Untuk apa / acuan (plat kendaraan, resi, manifest)</label><input id="pg-ac" name="acuan" maxLength={80} autoComplete="off" placeholder="Contoh: DD 1234 XY atau MNF-0012" /></div>
             <FotoDokumen bolehUnggah label="Foto nota (boleh kosong)" />
             <SubmitButton className="btn green" steps={["Menyimpan…"]}>Simpan pengeluaran</SubmitButton>
           </form>
@@ -66,6 +82,7 @@ export default async function Pengeluaran({ searchParams }: { searchParams: Prom
           <article key={x.id} className="card stack" style={{ gap: 4, opacity: x.status === "BATAL" ? 0.6 : 1 }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}><b>{KATEGORI_PENGELUARAN[x.kategori] ?? x.kategori}</b><b className="mono">{rupiah(x.jumlah)}</b></div>
             <small className="muted">{tanggal(x.tanggal)} · {PERIODE[x.periode]}{semuaCabang ? ` · ${x.cabang}` : ""}{x.pencatat ? ` · ${x.pencatat}` : ""}{x.adaFoto ? " · ada foto nota" : ""}</small>
+            {(x.vendor || x.noNota || x.caraBayar || x.acuan || x.ppn > 0) && <small>{[x.vendor && `Dibayar ke ${x.vendor}`, x.noNota && `Nota ${x.noNota}`, x.caraBayar && CARA[x.caraBayar], x.acuan && `Acuan ${x.acuan}`, x.ppn > 0 && `PPN ${rupiah(x.ppn)}`].filter(Boolean).join(" · ")}</small>}
             {x.ket && <span>{x.ket}</span>}
             {x.status === "BATAL" ? <span className="pill bad">Dibatalkan: {x.alasanBatal}</span> : bisaCatat && (
               <form action={batalPengeluaran} className="stack" style={{ gap: 6 }}><input type="hidden" name="id" value={x.id} />

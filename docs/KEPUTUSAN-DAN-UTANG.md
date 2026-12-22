@@ -464,3 +464,7 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 ## Migrasi 203: Cek SJ balik dan BAST untuk Finance (22 Des 2026)
 - Halaman `/app/keuangan/cek-sj` (Finance, Owner, Super Admin): per tanggal resi, jumlah SJ wajib kembali (patokan = pilihan Kasir) dibanding yang sudah diterima MV dan sudah diserahkan ke Finance; jumlah resi terkirim dibanding lembar BAST bertanda tangan yang sudah difoto. Di bawahnya daftar resi yang belum cocok. RPC `finance_sj_bast_rekap`.
 - Tanggal yang dipakai: tanggal resi dibuat (WITA). Belum ada filter cabang di halaman (RPC sudah mendukung).
+
+## Migrasi 204: Pengeluaran lebih detail (22 Des 2026)
+- Tiap catatan pengeluaran kini bisa memuat: dibayar ke siapa (wajib untuk sewa, upah bongkar muat, servis, pelabuhan), nomor nota/faktur, cara bayar (tunai/transfer/kasbon), PPN di dalam jumlah, dan acuan (plat kendaraan, resi, manifest). Halaman punya filter kategori dan kartu total PPN (bahan laporan pajak berikutnya).
+- Belum ada: ubah catatan (hanya batal dengan alasan), unduh Excel/PDF pengeluaran, dan foto nota yang bisa dibuka dari daftar.

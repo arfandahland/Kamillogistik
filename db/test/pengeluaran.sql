@@ -20,7 +20,7 @@ SELECT t.fails($$select public.pengeluaran_add(current_date + 1, 'BBM', 1000, NU
 SELECT t.fails($$select public.pengeluaran_add(current_date, 'BBM', 0, NULL, 'HARIAN', NULL)$$, 'violates');
 SELECT t.as_user(current_setting('t.fb')::uuid);
 DO $$ DECLARE r jsonb; BEGIN
-  PERFORM public.pengeluaran_add(current_date, 'UPAH_BONGKAR_MUAT', 400000, 'Upah bongkar', 'HARIAN', NULL);
+  PERFORM public.pengeluaran_add(current_date, 'UPAH_BONGKAR_MUAT', 400000, 'Upah bongkar', 'HARIAN', NULL, 'Pak Rudi (borongan)', NULL, 'TUNAI', 0, NULL);
   r := public.pengeluaran_list(current_date - 1, current_date);
   ASSERT (r->>'total')::bigint = 400000, 'cabang lain hanya melihat miliknya: ' || r::text;
 END $$;
@@ -39,3 +39,15 @@ DO $$ DECLARE r jsonb; BEGIN
 END $$;
 SELECT t.fails($$select public.pengeluaran_batal(gen_random_uuid(), 'x')$$, 'alasan');
 RESET ROLE;
+-- Detail pengeluaran (migrasi 204)
+SELECT t.as_user(current_setting('t.fa')::uuid);
+SELECT t.fails($$select public.pengeluaran_add(current_date, 'SEWA', 5000000, NULL, 'BULANAN', NULL)$$, 'penerima pembayaran');
+SELECT t.fails($$select public.pengeluaran_add(current_date, 'BBM', 100000, NULL, 'HARIAN', NULL, NULL, NULL, 'KARTU', 0, NULL)$$, 'Cara bayar');
+SELECT t.fails($$select public.pengeluaran_add(current_date, 'BBM', 100000, NULL, 'HARIAN', NULL, NULL, NULL, 'TUNAI', 200000, NULL)$$, 'PPN');
+DO $$ DECLARE r jsonb; BEGIN
+  PERFORM public.pengeluaran_add(current_date, 'SEWA', 5550000, 'Sewa gudang Des', 'BULANAN', NULL, 'PT Gudang Maju', 'INV-8812', 'TRANSFER', 550000, 'Gudang Daan Mogot');
+  r := public.pengeluaran_list(current_date - 1, current_date);
+  ASSERT r->'items' @> '[{"vendor":"PT Gudang Maju","noNota":"INV-8812","caraBayar":"TRANSFER","ppn":550000,"acuan":"Gudang Daan Mogot"}]'::jsonb, 'detail tersimpan dan tampil: ' || r::text;
+END $$;
+RESET ROLE;
+SELECT 'PENGELUARAN DETAIL LOLOS' AS hasil;
