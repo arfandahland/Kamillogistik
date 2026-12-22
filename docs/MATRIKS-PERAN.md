@@ -45,6 +45,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/keuangan/kehadiran` | ✔ | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/keuangan/komisi` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/keuangan` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `/app/keuangan/pajak` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/keuangan/sj` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/klaim` | ✔ | ✔ |  | ✔ |  |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/konten` | ✔ |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |

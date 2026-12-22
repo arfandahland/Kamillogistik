@@ -47,4 +47,16 @@ SELECT t.fails($$select public.finance_sj_bast_rekap(current_date, current_date 
 SELECT t.as_user('00000000-0000-0000-0000-000000000002');
 SELECT t.fails($$select public.finance_sj_bast_rekap(current_date, current_date, NULL)$$, 'izin');
 RESET ROLE;
+-- Rekap pajak (migrasi 206): PPN keluaran dari tagihan Kasir
+RESET ROLE;
+UPDATE shipments SET extra = coalesce(extra,'{}'::jsonb) || jsonb_build_object('tagihanKasir', jsonb_build_object('total', 101100, 'ppn', 1100, 'at', now())) WHERE id = current_setting('t.gs')::uuid;
+SELECT t.as_user('00000000-0000-0000-0000-0000000000f5');
+DO $$ DECLARE j jsonb; BEGIN
+  j := public.finance_pajak_rekap(current_date - 1, current_date + 1);
+  ASSERT (j->'keluaran'->>'ppn')::bigint >= 1100, 'PPN keluaran terhitung: ' || j::text;
+  ASSERT j->'keluaran'->'items' @> jsonb_build_array(jsonb_build_object('dpp', 100000, 'ppn', 1100, 'total', 101100)), 'DPP = total - PPN: ' || j::text;
+END $$;
+SELECT t.as_user('00000000-0000-0000-0000-000000000002');
+SELECT t.fails($$select public.finance_pajak_rekap(current_date, current_date)$$, 'izin');
+RESET ROLE;
 SELECT 'GAGAL BAYAR LOLOS' AS hasil;

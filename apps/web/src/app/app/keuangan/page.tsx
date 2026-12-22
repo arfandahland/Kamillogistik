@@ -57,6 +57,7 @@ export default async function Keuangan({ searchParams }: { searchParams: Promise
       </div>
       <div className="admgrid">
         <Link href="/app/keuangan/sj" className="card lift admcard"><span className="ic"><Icon name="file" size={26} /></span><span><b>SJ dari MV</b><small>Surat jalan balik yang sudah diserahkan Divisi MV, lengkap dengan tanda terimanya.</small></span><Icon name="arrow" size={20} /></Link>
+        <Link href="/app/keuangan/pajak" className="card lift admcard"><span className="ic"><Icon name="file" size={26} /></span><span><b>Laporan pajak</b><small>PPN keluaran dan masukan, laba rugi ringkas, bulanan atau tahunan, bisa diunduh PDF.</small></span><Icon name="arrow" size={20} /></Link>
         <Link href="/app/keuangan/cek-sj" className="card lift admcard"><span className="ic"><Icon name="file" size={26} /></span><span><b>Cek SJ balik dan BAST</b><small>Cocokkan SJ wajib kembali (patokan Kasir) dengan yang sudah di Finance, dan BAST yang sudah difoto, per tanggal.</small></span><Icon name="arrow" size={20} /></Link>
         <Link href="/app/mv/alokasi" className="card lift admcard"><span className="ic"><Icon name="truck" size={26} /></span><span><b>HPP vendor</b><small>Biaya angkut darat per resi. Cocokkan dengan tagihan vendor lalu kunci HPP-nya.</small></span><Icon name="arrow" size={20} /></Link>
       </div>

@@ -476,3 +476,7 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 ## Laporan KPI bulanan dan tahunan, PDF (22 Des 2026)
 - Halaman `/app/laporan/kpi` (Finance, Owner, Super Admin): pilih bulan (6 bulan terakhir) atau tahun; tabel indikator (resi, barang sampai, lama kirim, batal, bermasalah, omzet, uang masuk, piutang, komisi, jemputan, klaim) dibanding periode sebelumnya, ditambah per bulan (tahunan), per cabang, dan rute terbanyak. Memakai RPC `owner_report` yang sudah ada, tanpa migrasi.
 - Tombol "Unduh PDF" membuat PDF A4 di browser; dokumen panjang dipotong per halaman (potongan bisa jatuh di tengah baris tabel). Utang: PDF berbasis gambar (teks tidak bisa disalin) dan belum ada KPI per karyawan atau target.
+
+## Migrasi 206: Laporan pajak (22 Des 2026)
+- Halaman `/app/keuangan/pajak` (Finance, Owner, Super Admin), bulanan atau tahunan, unduh PDF atau cetak: ringkasan PPN (keluaran dari tagihan Kasir atau invoice Finance, masukan dari kolom PPN pengeluaran, estimasi kurang/lebih bayar), laba rugi ringkas (pendapatan di luar PPN dikurangi HPP, biaya manifest, pengeluaran cabang), daftar PPN keluaran dan masukan. RPC `finance_pajak_rekap`.
+- Batas: estimasi, bukan faktur pajak resmi; NPWP pelanggan (terenkripsi) tidak dicetak; belum ada ekspor CSV format e-Faktur/Coretax, PPh final/badan, atau PPN dibebaskan per jenis layanan. PPN masukan hanya dari pengeluaran yang kolom PPN-nya diisi.

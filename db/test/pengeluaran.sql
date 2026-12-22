@@ -50,4 +50,12 @@ DO $$ DECLARE r jsonb; BEGIN
   ASSERT r->'items' @> '[{"vendor":"PT Gudang Maju","noNota":"INV-8812","caraBayar":"TRANSFER","ppn":550000,"acuan":"Gudang Daan Mogot"}]'::jsonb, 'detail tersimpan dan tampil: ' || r::text;
 END $$;
 RESET ROLE;
+-- Rekap pajak: PPN masukan dari pengeluaran (migrasi 206)
+SELECT t.as_user(current_setting('t.fc')::uuid);
+DO $$ DECLARE j jsonb; BEGIN
+  j := public.finance_pajak_rekap(current_date - 1, current_date);
+  ASSERT (j->'masukan'->>'ppn')::bigint = 550000, 'PPN masukan: ' || j::text;
+  ASSERT (j->'labaRugi'->>'pengeluaran')::bigint > 5000000, 'pengeluaran masuk laba rugi: ' || j::text;
+END $$;
+RESET ROLE;
 SELECT 'PENGELUARAN DETAIL LOLOS' AS hasil;
