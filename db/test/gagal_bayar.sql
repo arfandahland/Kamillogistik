@@ -36,4 +36,15 @@ DO $$ BEGIN
   ASSERT public.staff_list_invoices(NULL, 'INV-GB-1', 50)->0->>'status' = 'UNPAID', 'kembali UNPAID';
 END $$;
 RESET ROLE;
+-- Rekap SJ balik dan BAST (migrasi 203)
+SELECT t.as_user('00000000-0000-0000-0000-0000000000f5');
+DO $$ DECLARE j jsonb; BEGIN
+  j := public.finance_sj_bast_rekap(current_date - 1, current_date + 1, NULL);
+  ASSERT (j->'harian'->0->>'sj_wajib')::int >= 1, 'SJ wajib terhitung: ' || j::text;
+  ASSERT j->'rincian' @> jsonb_build_array(jsonb_build_object('id', current_setting('t.gs'), 'kurangSj', true)), 'resi SJ wajib yang belum diserahkan muncul: ' || j::text;
+END $$;
+SELECT t.fails($$select public.finance_sj_bast_rekap(current_date, current_date - 3, NULL)$$, 'Rentang');
+SELECT t.as_user('00000000-0000-0000-0000-000000000002');
+SELECT t.fails($$select public.finance_sj_bast_rekap(current_date, current_date, NULL)$$, 'izin');
+RESET ROLE;
 SELECT 'GAGAL BAYAR LOLOS' AS hasil;

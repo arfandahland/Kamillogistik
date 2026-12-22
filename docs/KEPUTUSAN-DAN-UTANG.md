@@ -460,3 +460,7 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 ## Perbaikan unduh gambar Bukti Serah Terima (22 Des 2026)
 - Gambar/PDF terpotong di kanan karena margin tengah dokumen ikut tersalin ke gambar dan tata letak HP (tabel bergulir) terpakai. Kini saat unduh, dokumen dipaksa selebar kertas (794 px), tanpa margin, dengan tata letak penuh (kelas `dok-tangkap`). Berlaku untuk semua dokumen yang memakai unduh gambar.
 - Tombol "Unduh PDF" kini menghasilkan PDF sungguhan (A4, satu halaman, tanpa pustaka tambahan); "Unduh Gambar" tetap menghasilkan PNG. Keduanya memakai penangkapan selebar kertas yang sama.
+
+## Migrasi 203: Cek SJ balik dan BAST untuk Finance (22 Des 2026)
+- Halaman `/app/keuangan/cek-sj` (Finance, Owner, Super Admin): per tanggal resi, jumlah SJ wajib kembali (patokan = pilihan Kasir) dibanding yang sudah diterima MV dan sudah diserahkan ke Finance; jumlah resi terkirim dibanding lembar BAST bertanda tangan yang sudah difoto. Di bawahnya daftar resi yang belum cocok. RPC `finance_sj_bast_rekap`.
+- Tanggal yang dipakai: tanggal resi dibuat (WITA). Belum ada filter cabang di halaman (RPC sudah mendukung).
