@@ -33,6 +33,7 @@ export default async function Timbang({ searchParams }: { searchParams: Promise<
       <header className="pghead">
         <div><h1>Timbang barang</h1><p className="muted">Pindai satu barang, isi berat dan ukurannya (akun kubikasi: ukuran saja), simpan. Balon timbang terbuka otomatis setelah barcode dipindai. Setelah simpan, pindai barang berikutnya. Beberapa petugas boleh menimbang bersamaan, bahkan dengan satu akun.</p></div>
       </header>
+      <p style={{ margin: 0 }}><Link className="btn" href="/app/timbang/banyak">Timbang banyak resi sekaligus (berat sama, satu foto)</Link></p>
       <p style={{ margin: 0 }}><Link href="/app/timbang/uji-kamera" className="muted">Uji ukur dengan kamera (percobaan)</Link></p>
       {!d && sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {!d && (sp.e || r?.error) && <div className="err" role="alert">{sp.e ?? r?.error}</div>}

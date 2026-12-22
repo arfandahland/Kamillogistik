@@ -69,3 +69,16 @@ export async function timbangKelompok(fd: FormData) {
   revalidatePath("/app");
   redirect(`/app/timbang?ok=${encodeURIComponent(`${baris.length} kelompok tersimpan: ${selesaiKoli} koli, ${totalKg.toLocaleString("id-ID")} kg, ${totalM3.toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³.${terakhir?.selesai ? ` Semua barang resi ${terakhir.resiNo} sudah ditimbang.` : ""}`)}`);
 }
+
+/** Timbang banyak resi dengan data sama sekaligus, satu foto dipakai bersama. */
+export async function timbangBanyak(fd: FormData) {
+  const resi = String(fd.get("resi") ?? "").split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 200);
+  const num = (k: string) => { const v = String(fd.get(k) ?? "").trim().replace(",", "."); return v === "" ? null : Number(v); };
+  const foto = String(fd.get("foto") ?? "") || null;
+  const gagal = (m: string) => redirect(`/app/timbang/banyak?e=${encodeURIComponent(m)}`);
+  if (resi.length === 0) gagal("Pilih minimal satu resi.");
+  const r = await staffRpc<{ resi: number; koli: number; totalKg: number; selesai: number; foto: boolean }>("timbang_banyak_resi", { p_resi: resi, p_weight: num("berat") ?? 0, p_l: num("l"), p_w: num("w"), p_h: num("h"), p_foto: foto, p_catatan: null });
+  revalidatePath("/app");
+  if (r.error || !r.data) gagal(r.error ?? "Gagal menyimpan.");
+  redirect(`/app/timbang/banyak?ok=${encodeURIComponent(`${r.data!.resi} resi tersimpan: ${r.data!.koli} koli, ${Number(r.data!.totalKg).toLocaleString("id-ID")} kg${r.data!.foto ? ", foto tercatat di tiap resi" : ""}. ${r.data!.selesai} resi selesai ditimbang.`)}`);
+}

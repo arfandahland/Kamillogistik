@@ -505,3 +505,7 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - Kepala Operasional kini bisa menugaskan driver ke manifest yang masih OPEN (sebelumnya hanya yang sudah disegel, sehingga manifest Jakarta tidak muncul di papan).
 - Baris PPN di BAST dan invoice tidak lagi bisa disembunyikan oleh kotak "Rincian lengkap" bila PPN benar-benar dikenakan.
 - Semua dokumen cetak memuat situs kamillogistik.com dan slogan di kop dan penutup (`KopDok`, `FootDok`); label menambahkan situs di kepala.
+
+## Manifest tanpa isi dua kali, timbang banyak resi (permintaan pemilik, 22 Des 2026, migrasi 214)
+- Buat manifest: bila jadwal kapal dipilih, kolom nama kapal, perkiraan berangkat, dan tiba disembunyikan karena otomatis mengikuti jadwal. Tanpa jadwal, ketiganya boleh kosong (tiba dihitung otomatis).
+- Timbang banyak resi: halaman `/app/timbang/banyak`. Petugas gudang memilih resi yang beratnya sama, mengisi berat/ukuran sekali, memotret sekali. Semua koli belum ditimbang di resi terpilih tercatat, resi lengkap otomatis "Sudah ditimbang", dan foto disimpan satu kali (`timbang_foto_bersama`) lalu dirujuk dari tiap resi. Maksimal 200 resi sekali simpan; semua-atau-tidak sama sekali.
