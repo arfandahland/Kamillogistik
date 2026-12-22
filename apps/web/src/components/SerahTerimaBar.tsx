@@ -4,7 +4,7 @@ import Icon from "./Icon";
 import BottomSheet from "./ui/BottomSheet";
 import SubmitButton from "./SubmitButton";
 import { useToast } from "./Toast";
-import { unduhGambar } from "@/lib/unduhDok";
+import { unduhGambar, unduhPdf } from "@/lib/unduhDok";
 import { catatBayarSerahTerima, ubahMetodeSerahTerima } from "@/app/app/resi/[id]/serah-terima/actions";
 
 const METODE: { k: string; t: string }[] = [{ k: "TRANSFER", t: "TF (Transfer)" }, { k: "COD", t: "COD" }, { k: "TUNAI", t: "Tunai di Kasir" }];
@@ -26,6 +26,7 @@ export default function SerahTerimaBar({ id, resiNo, lunas, metode, total, bisaC
     }
   };
   const unduh = async () => { setSibuk(true); try { await unduhGambar(); } catch { toast.err("Gagal membuat gambar. Coba lagi."); } setSibuk(false); };
+  const unduhP = async () => { setSibuk(true); try { await unduhPdf(); } catch { toast.err("Gagal membuat PDF. Coba lagi."); } setSibuk(false); };
   const cetak = () => window.print();
   /** Cetak thermal 100x150 mm (A6): ukuran kertas disuntik sementara, tampilan dipadatkan lewat kelas body.sth-thermal. */
   const cetakThermal = () => {
@@ -53,7 +54,8 @@ export default function SerahTerimaBar({ id, resiNo, lunas, metode, total, bisaC
         </div>
         <div className="sth-kanan">
           <button type="button" className="btn ghost" onClick={salin}><Icon name="copy" size={18} /> Salin Ringkasan WA</button>
-          <button type="button" className="btn ghost" onClick={unduh} disabled={sibuk}><Icon name="file" size={18} /> {sibuk ? "Membuat…" : "Unduh PDF / Gambar"}</button>
+          <button type="button" className="btn ghost" onClick={unduhP} disabled={sibuk}><Icon name="file" size={18} /> {sibuk ? "Membuat…" : "Unduh PDF"}</button>
+          <button type="button" className="btn ghost" onClick={unduh} disabled={sibuk}><Icon name="file" size={18} /> {sibuk ? "Membuat…" : "Unduh Gambar"}</button>
           <button type="button" className="btn ghost" onClick={cetakThermal}><Icon name="print" size={18} /> Thermal 100×150</button>
           <button type="button" className="btn shine" onClick={cetak}><Icon name="print" size={18} /> Cetak Serah Terima</button>
         </div>

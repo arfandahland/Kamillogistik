@@ -13,22 +13,57 @@ const simpan = (blob: Blob, file: string) => {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 };
 
-export async function unduhGambar() {
+/** Menangkap dokumen sebagai kanvas selebar kertas (794 px), lepas dari margin tengah dan tata letak HP. */
+async function tangkap<T>(buat: (el: HTMLElement, opsi: { pixelRatio: number; backgroundColor: string; cacheBust: boolean; width: number; filter: (n: Node) => boolean }) => Promise<T>): Promise<{ hasil: T; el: HTMLElement }> {
   const el = target(); if (!el) throw new Error("Dokumen tidak ditemukan");
-  const { toBlob } = await import("html-to-image");
-  // Gambar selalu selebar kertas (794 px), tanpa margin tengah dan tanpa tata letak HP, supaya tidak terpotong di layar sempit maupun lebar.
   const awal = { width: el.style.width, maxWidth: el.style.maxWidth, margin: el.style.margin };
   el.classList.add("dok-tangkap");
   el.style.width = "794px"; el.style.maxWidth = "794px"; el.style.margin = "0";
   try {
     await new Promise((r) => requestAnimationFrame(() => r(null)));
-    const blob = await toBlob(el, { pixelRatio: 2, backgroundColor: "#ffffff", cacheBust: true, width: 794, filter: (n) => !(n instanceof HTMLElement && n.classList.contains("noprint")) });
-    if (!blob) throw new Error("Gagal membuat gambar");
-    simpan(blob, `${nama(el)}.png`);
+    const hasil = await buat(el, { pixelRatio: 2, backgroundColor: "#ffffff", cacheBust: true, width: 794, filter: (n) => !(n instanceof HTMLElement && n.classList.contains("noprint")) });
+    return { hasil, el };
   } finally {
     el.classList.remove("dok-tangkap");
     el.style.width = awal.width; el.style.maxWidth = awal.maxWidth; el.style.margin = awal.margin;
   }
+}
+
+export async function unduhGambar() {
+  const { toBlob } = await import("html-to-image");
+  const { hasil: blob, el } = await tangkap((e, o) => toBlob(e, o));
+  if (!blob) throw new Error("Gagal membuat gambar");
+  simpan(blob, `${nama(el)}.png`);
+}
+
+const enc = new TextEncoder();
+/** PDF sungguhan (A4, satu halaman) berisi dokumen sebagai gambar JPEG tajam, tanpa pustaka tambahan. */
+function buatPdf(jpeg: Uint8Array, pxW: number, pxH: number): Blob {
+  const W = 595.28, H = 841.89, M = 28;
+  const sk = Math.min((W - 2 * M) / pxW, (H - 2 * M) / pxH);
+  const w = pxW * sk, h = pxH * sk, x = (W - w) / 2, y = H - M - h;
+  const isi = `q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm /Im0 Do Q`;
+  const bagian: Uint8Array[] = []; const ofs: number[] = []; let n = 0;
+  const tulis = (b: Uint8Array | string) => { const u = typeof b === "string" ? enc.encode(b) : b; bagian.push(u); n += u.length; };
+  const obj = (i: number, f: () => void) => { ofs[i] = n; tulis(`${i} 0 obj\n`); f(); tulis("\nendobj\n"); };
+  tulis("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  obj(1, () => tulis("<< /Type /Catalog /Pages 2 0 R >>"));
+  obj(2, () => tulis("<< /Type /Pages /Kids [3 0 R] /Count 1 >>"));
+  obj(3, () => tulis(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
+  obj(4, () => { tulis(`<< /Type /XObject /Subtype /Image /Width ${pxW} /Height ${pxH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`); tulis(jpeg); tulis("\nendstream"); });
+  obj(5, () => tulis(`<< /Length ${isi.length} >>\nstream\n${isi}\nendstream`));
+  const xref = n;
+  tulis(`xref\n0 6\n0000000000 65535 f \n` + [1, 2, 3, 4, 5].map((i) => String(ofs[i]).padStart(10, "0") + " 00000 n \n").join(""));
+  tulis(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(bagian as BlobPart[], { type: "application/pdf" });
+}
+
+export async function unduhPdf() {
+  const { toCanvas } = await import("html-to-image");
+  const { hasil: kanvas, el } = await tangkap((e, o) => toCanvas(e, o));
+  const jpg = await new Promise<Blob | null>((ok) => kanvas.toBlob(ok, "image/jpeg", 0.92));
+  if (!jpg) throw new Error("Gagal membuat PDF");
+  simpan(buatPdf(new Uint8Array(await jpg.arrayBuffer()), kanvas.width, kanvas.height), `${nama(el)}.pdf`);
 }
 
 const teks = (e: Element) => ((e as HTMLElement).innerText ?? e.textContent ?? "").replace(/\s+/g, " ").trim();
