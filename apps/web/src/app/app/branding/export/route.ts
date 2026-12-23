@@ -1,5 +1,4 @@
 import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import LandingView from "@/components/LandingView";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import { qrSvg } from "@/lib/barcode";
@@ -18,6 +17,7 @@ export async function GET(req: Request) {
   // Foto dan logo diambil lewat fungsi publik hanya bila profil aktif; untuk ekspor memakai tautan absolut ke halaman publik.
   const foto = d.adaFoto ? `${SITE_URL}/p/${d.slug}/foto` : undefined;
   const logo = d.adaLogo ? `${SITE_URL}/p/${d.slug}/logo` : `${SITE_URL}/logo.webp`;
+  const { renderToStaticMarkup } = await import("react-dom/server");
   const body = renderToStaticMarkup(createElement(LandingView, { d, fotoSrc: foto, logoSrc: logo, qr: qrSvg(`${SITE_URL}/p/${d.slug}`), base: SITE_URL, statik: true }));
   const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${d.nama.replace(/[<>&]/g, "")} | Kamil Logistik Express</title><style>body{margin:0;background:#041219}${LANDING_CSS}</style></head><body>${body}<script>document.querySelectorAll("form[data-cek]").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();var v=(f.resi.value||"").trim();if(v)location.href="${SITE_URL}/lacak/"+encodeURIComponent(v)})})</script></body></html>`;
   return Response.json({ html, nama: d.slug });
