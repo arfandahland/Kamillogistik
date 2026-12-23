@@ -3889,3 +3889,26 @@ body:has(.lp-wrap) { background: #062c26; }
 .lpqr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
 .lpqr-item { display: grid; gap: 6px; justify-items: center; text-align: center; padding: 10px; border: 1px solid var(--line, #d1d5db); border-radius: 12px; background: #fff; color: #111; }
 .lpqr-item .lpqr-kode { width: 130px; height: 130px; } .lpqr-item .lpqr-kode svg { width: 100%; height: 100%; display: block; }
+
+/* LABEL RINCI 150x100 mm (tanpa merek Kamil) */
+.ld-pratinjau { overflow-x: auto; max-width: 100%; }
+.ld-sheet { width: max-content; background: #fff; border: 1px solid #999; }
+.ld150 { width: 150mm; height: 100mm; box-sizing: border-box; display: grid; grid-template-columns: 62mm 1fr; gap: 3mm; padding: 3mm; background: #fff; color: #000; font-family: system-ui, "Segoe UI", Roboto, sans-serif; font-size: 8pt; line-height: 1.25; overflow: hidden; border: 0.4mm solid #000; }
+.ld-kiri, .ld-kanan { display: flex; flex-direction: column; gap: 1.6mm; min-width: 0; }
+.ld-rute { display: flex; align-items: baseline; gap: 2mm; font-size: 18pt; font-weight: 800; letter-spacing: .02em; }
+.ld-rute em { margin-left: auto; font-style: normal; font-size: 8pt; font-weight: 700; border: 0.3mm solid #000; padding: 0.4mm 1.6mm; }
+.ld-kota { font-size: 8pt; font-weight: 600; }
+.ld-bar { height: 15mm; } .ld-bar svg { width: 100%; height: 100%; display: block; }
+.ld-kode { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 9pt; font-weight: 700; text-align: center; word-break: break-all; }
+.ld-pihak { margin: 0; display: grid; grid-template-columns: 14mm 1fr; gap: 0.8mm 1.6mm; }
+.ld-pihak dt { font-weight: 700; } .ld-pihak dd { margin: 0; overflow-wrap: anywhere; }
+.ld-tbl { width: 100%; border-collapse: collapse; font-size: 7.5pt; font-variant-numeric: tabular-nums; }
+.ld-tbl th, .ld-tbl td { border: 0.25mm solid #000; padding: 0.7mm 1.2mm; text-align: right; }
+.ld-tbl th:first-child, .ld-tbl td:first-child { text-align: left; }
+.ld-tbl thead th { background: #e5e5e5; font-weight: 700; }
+.ld-tbl tfoot td { font-weight: 800; background: #f0f0f0; }
+.ld-tbl td[colspan] { text-align: left; font-style: italic; }
+.ld-tagih { border: 0.4mm solid #000; padding: 1.4mm 2mm; font-size: 10pt; } .ld-tagih small { font-size: 6.5pt; display: block; }
+.ld-bawah { display: flex; gap: 2.5mm; align-items: center; margin-top: auto; }
+.ld-qr { width: 20mm; height: 20mm; flex: none; } .ld-qr svg { width: 100%; height: 100%; display: block; }
+.ld-meta { display: flex; flex-direction: column; gap: 0.6mm; font-size: 7pt; }

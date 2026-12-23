@@ -36,6 +36,7 @@ export default async function Cetak({ params, searchParams }: { params: Promise<
           ))}
         </nav>
       )}
+      <p style={{ margin: 0 }}><Link className="btn ghost" href={`/app/resi/${id}/label-detail`}>Label rinci 150×100 mm (tanpa merek)</Link></p>
       <LabelStudio labels={labels} resiId={s.id} jenisAwal={besar ? "induk" : undefined} />
     </main>
   );
