@@ -41,6 +41,6 @@ END $$;
 SELECT t.fails($$select public.timbang_banyak_resi(ARRAY[current_setting('t.no1')], 30)$$, 'sudah selesai ditimbang');
 SELECT t.fails($$select public.timbang_banyak_resi(ARRAY['TIDAKADA-1'], 30)$$, 'tidak ditemukan');
 SELECT t.as_user(current_setting('t.ka')::uuid);
-SELECT t.fails($$select public.timbang_banyak_resi(ARRAY[current_setting('t.no3')], 30)$$, 'izin');
+SELECT t.fails($$select public.timbang_banyak_resi(ARRAY[current_setting('t.no3')], 30)$$, 'Kepala Gudang');
 RESET ROLE;
 SELECT 'TIMBANG BANYAK RESI LOLOS' AS hasil;

@@ -116,8 +116,8 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/tarif/riwayat` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/terima/[id]` |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |  |
 | `/app/terlambat` | ✔ | ✔ |  |  |  |  | ✔ |  | ✔ | ✔ |  |  |  |  |  |  |  |  |  |
-| `/app/timbang/banyak` | ✔ |  |  |  |  |  |  |  | ✔ |  | ✔ |  | ✔ |  |  |  |  |  |  |
-| `/app/timbang` |  |  |  |  |  |  |  |  | ✔ |  | ✔ |  |  |  |  |  |  |  |  |
+| `/app/timbang/banyak` | ✔ |  |  |  |  |  |  |  | ✔ | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |
+| `/app/timbang` |  |  |  |  |  |  |  |  | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |
 | `/app/timbang/uji-kamera` |  |  |  |  |  |  |  |  | ✔ |  | ✔ |  |  |  |  |  |  |  |  |
 | `/app/tindak-lanjut` | ✔ | ✔ |  |  |  |  | ✔ |  | ✔ | ✔ |  |  |  |  |  |  |  |  |  |
 | `/app/tugas-saya` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |

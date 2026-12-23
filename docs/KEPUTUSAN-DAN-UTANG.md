@@ -520,3 +520,6 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - Halaman publik `/p/<nama>`, bio-link `/p/<nama>/bio`. Gaya landing ada di `lib/landingCss.ts` (satu sumber untuk halaman, pratinjau, ekspor). Warna navy/teal/emas khusus halaman ini atas permintaan pemilik.
 - Nama owner mengikuti arahan terbaru: "Prasetya Adimakayasa, S.H." (pesan sebelumnya menulis "Prastya"); ubah di editor bila salah. Alamat cabang kosong sampai diisi; statistik bawaan bisa diubah.
 - Label rinci 150x100 mm tanpa merek: `/app/resi/[id]/label-detail`.
+
+## Gerai menimbang sendiri (23 Des 2026, migrasi 218)
+- Kasir gerai yang cabangnya tidak punya Kepala Gudang atau staf gudang aktif boleh menimbang dan mengisi ukuran barang di asal (halaman Timbang, Timbang banyak resi, tombol di detail resi). Bila cabang punya Kepala Gudang aktif, Kasir ditolak; koreksi tetap lewat Ubah berat/ukuran. Penentu: `_gerai_tanpa_gudang()`.

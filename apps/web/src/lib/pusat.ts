@@ -109,7 +109,7 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
       return { judul: "Kelola bisnis", sapa: "Semua pengaturan dikelompokkan menurut pekerjaannya. Setiap perubahan tercatat permanen.", grup };
     }
     case "MITRA_POS": return { judul: "Pusat Kasir", sapa: "Semua alat Kasir, dikelompokkan menurut pekerjaannya.", grup: [
-      G("lain", "Lainnya", "Pelanggan, kas, dan masalah", "Hubungi pelanggan, tutup kas harian, kendala resi cabang Anda, setoran COD (hanya baca), barang dari depo, dan arus barang cabang.", "grid", [DIHUBUNGI, CARI, KAS, KENDALA, CODM, DARIDEPO, ARUS]),
+      G("lain", "Lainnya", "Pelanggan, kas, dan masalah", "Hubungi pelanggan, tutup kas harian, kendala resi cabang Anda, setoran COD (hanya baca), barang dari depo, dan arus barang cabang.", "grid", [{ ...TIMBANG, d: "Khusus gerai tanpa Kepala Gudang: Kasir menimbang dan mengisi ukuran barang di asal." }, DIHUBUNGI, CARI, KAS, KENDALA, CODM, DARIDEPO, ARUS]),
       G("tiba", "Barang tiba", "Gerai tujuan", "Bongkar manifest yang tiba di gerai Anda (lewat Manifest), tempatkan dan periksa barangnya, dan lihat stok gerai.", "layers", [MANIFEST, GUDANG, { href: "/app/stok", icon: "layers", t: "Stok gerai", d: "Barang yang masuk dan keluar dari gerai Anda hari ini." }]),
       G("uang", "Uang gerai", "Bayar tujuan, pengeluaran, inventaris", "Validasi pembayaran barang yang tiba di gerai Anda, catat pengeluaran gerai, dan inventaris kantor.", "cash", [BAYARTUJ, PENGELUARAN_CABANG, INVENTARIS]), AKUN] };
     case "FINANCE_CABANG": return { judul: "Pusat Keuangan Cabang", sapa: "Pembayaran barang di cabang tujuan dan tutup kas.", grup: [

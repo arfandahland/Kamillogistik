@@ -8,7 +8,7 @@ import { timbangBanyak } from "../actions";
 export const metadata: Metadata = { title: "Timbang Banyak Resi" };
 
 export default async function TimbangBanyakHalaman({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string }> }) {
-  await requireRole(["HUB_MANAGER", "WAREHOUSE", "DEPO", "SUPER_ADMIN"]);
+  await requireRole(["HUB_MANAGER", "WAREHOUSE", "DEPO", "SUPER_ADMIN", "MITRA_POS"]);
   const sp = await searchParams;
   const r = await staffRpc<ResiAntre[]>("timbang_antrean");
   return (
