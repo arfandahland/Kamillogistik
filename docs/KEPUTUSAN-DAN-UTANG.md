@@ -509,3 +509,8 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 ## Manifest tanpa isi dua kali, timbang banyak resi (permintaan pemilik, 22 Des 2026, migrasi 214)
 - Buat manifest: bila jadwal kapal dipilih, kolom nama kapal, perkiraan berangkat, dan tiba disembunyikan karena otomatis mengikuti jadwal. Tanpa jadwal, ketiganya boleh kosong (tiba dihitung otomatis).
 - Timbang banyak resi: halaman `/app/timbang/banyak`. Petugas gudang memilih resi yang beratnya sama, mengisi berat/ukuran sekali, memotret sekali. Semua koli belum ditimbang di resi terpilih tercatat, resi lengkap otomatis "Sudah ditimbang", dan foto disimpan satu kali (`timbang_foto_bersama`) lalu dirujuk dari tiap resi. Maksimal 200 resi sekali simpan; semua-atau-tidak sama sekali.
+
+## Landing profil, QR, dan penyesuaian (23 Des 2026)
+- Landing profil: tabel `landing_profil`, halaman publik `/p/<nama>` (profil awal `/p/prastya`), generator di `/app/landing` (Super Admin dan Pemilik) dengan QR ke halaman dan ke 4 media sosial. Jabatan dan uraian profil awal bersifat umum; Super Admin perlu mengisi yang sebenarnya.
+- Migrasi 216: tagihan Kasir dihitung ulang otomatis saat berat/ukuran koli diubah; Finance, Finance cabang, dan Kepala cabang boleh melihat manifest (hanya baca); Super Admin tanpa cabang mencatat pengeluaran/inventaris di cabang Jakarta.
+- Belum dikerjakan: label 150x100 tanpa merek, gerai tanpa Kepala Gudang menimbang sendiri, sistem agen kecil/utama (fee 25% dan 10%), definisi laba usaha di laporan pajak.
