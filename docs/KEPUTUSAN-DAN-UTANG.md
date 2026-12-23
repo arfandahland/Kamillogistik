@@ -514,3 +514,9 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - Landing profil: tabel `landing_profil`, halaman publik `/p/<nama>` (profil awal `/p/prastya`), generator di `/app/landing` (Super Admin dan Pemilik) dengan QR ke halaman dan ke 4 media sosial. Jabatan dan uraian profil awal bersifat umum; Super Admin perlu mengisi yang sebenarnya.
 - Migrasi 216: tagihan Kasir dihitung ulang otomatis saat berat/ukuran koli diubah; Finance, Finance cabang, dan Kepala cabang boleh melihat manifest (hanya baca); Super Admin tanpa cabang mencatat pengeluaran/inventaris di cabang Jakarta.
 - Belum dikerjakan: label 150x100 tanpa merek, gerai tanpa Kepala Gudang menimbang sendiri, sistem agen kecil/utama (fee 25% dan 10%), definisi laba usaha di laporan pajak.
+
+## Branding & Profil Web (23 Des 2026, migrasi 217)
+- Menu `/app/branding` (hanya Super Admin; Pemilik tidak): tab 1 Generator Profil Website (editor terbelah dengan pratinjau desktop/HP, tema, bagian aktif, cabang, kontak, sosial, foto dengan penentu posisi wajah, logo, simpan, publish, salin/unduh HTML), tab 2 Generator QR/Barcode (bio-link, profil, vCard, kustom, Code128; logo di tengah, koreksi galat tinggi, gaya hitam-putih atau teal-navy emas, unduh PNG/SVG).
+- Halaman publik `/p/<nama>`, bio-link `/p/<nama>/bio`. Gaya landing ada di `lib/landingCss.ts` (satu sumber untuk halaman, pratinjau, ekspor). Warna navy/teal/emas khusus halaman ini atas permintaan pemilik.
+- Nama owner mengikuti arahan terbaru: "Prasetya Adimakayasa, S.H." (pesan sebelumnya menulis "Prastya"); ubah di editor bila salah. Alamat cabang kosong sampai diisi; statistik bawaan bisa diubah.
+- Label rinci 150x100 mm tanpa merek: `/app/resi/[id]/label-detail`.

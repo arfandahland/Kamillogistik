@@ -82,7 +82,7 @@ const KELOLA: Record<string, PusatItem> = Object.fromEntries([
   { href: "/app/tarif", icon: "calc", t: "Tarif dan rute", d: "Ubah harga, minimal berat, dan jadwal. Website langsung memakai harga baru." },
   { href: "/app/harga-publik", icon: "tag", t: "Harga publik", d: "Daftar harga per kota sebagai acuan estimasi di kalkulator ongkir pelanggan (harga resi tetap ditentukan Kasir). Ubah tarif, minimal, estimasi, atau tambah kota." },
   { href: "/app/tarif/riwayat", icon: "clock", t: "Riwayat harga", d: "Siapa mengubah harga, kapan, dari berapa ke berapa." },
-  { href: "/app/landing", icon: "qr", t: "Landing profil dan QR", d: "Buat halaman profil bisnis atau tokoh dengan tautan sendiri di kamillogistik.com, lengkap dengan QR ke halaman dan ke 4 media sosial Kamil Logistik." },
+  { href: "/app/branding", icon: "qr", t: "Branding & Profil Web", d: "Generator profil website (landing page) dengan pratinjau langsung, serta generator QR Code dan Barcode untuk media sosial, kartu nama digital, dan tautan kustom. Hanya Super Admin." },
   { href: "/app/konten", icon: "image", t: "Konten website", d: "Unggah dan atur foto dokumentasi dan testimoni yang tampil di beranda." },
   { href: "/app/pengaturan", icon: "sliders", t: "Pengaturan dan rekening", d: "Data perusahaan dan rekening bank yang tampil di invoice." },
   { href: "/app/pemakaian", icon: "chart", t: "Pemakaian halaman", d: "Halaman mana yang paling sering dibuka tiap peran, untuk memutuskan fitur yang dipertahankan atau dibuang." },
@@ -92,7 +92,7 @@ const KELOLA: Record<string, PusatItem> = Object.fromEntries([
 ].map((i) => [i.href, i]));
 const K = (...h: string[]) => h.map((x) => KELOLA[x]!).filter(Boolean);
 /** Halaman yang hanya boleh diubah Super Admin; Pemilik hanya memantau. */
-const HANYA_ADMIN = ["/app/mitra", "/app/petugas", "/app/pengaturan", "/app/korporat", "/app/calon-mitra", "/app/rekrutmen", "/app/lamaran", "/app/konten", "/app/hapus-resi"];
+const HANYA_ADMIN = ["/app/mitra", "/app/petugas", "/app/pengaturan", "/app/korporat", "/app/calon-mitra", "/app/rekrutmen", "/app/lamaran", "/app/konten", "/app/branding", "/app/hapus-resi"];
 
 function grupPusatAsli(role: string): { judul: string; sapa: string; grup: PusatGrup[] } {
   switch (role) {
@@ -103,7 +103,7 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
         G("orang", "Orang", "Petugas dan pegawai", "Akun petugas, karyawan, absensi, dan kepegawaian.", "users", K("/app/petugas", "/app/karyawan", "/app/pegawai", "/app/keuangan/kehadiran", "/app/absen/tinjau")),
         G("mitra", "Mitra", "Mitra, pelanggan, dan rekrutmen", "Gerai mitra, pelanggan korporat, calon mitra, dan lamaran kerja.", "store", K("/app/mitra", "/app/korporat", "/app/calon-mitra", "/app/lamaran")),
         G("harga", "Harga", "Harga dan rute", "Tarif master Kasir, harga publik, riwayat perubahan, dan hub transit.", "tag", K("/app/tarif", "/app/harga-publik", "/app/tarif/riwayat", "/app/rute-hub")),
-        G("sistem", "Sistem", "Website dan sistem", "Konten website, pengaturan, catatan aktivitas, dan pembersihan data.", "sliders", K("/app/landing", "/app/konten", "/app/pengaturan", "/app/catatan", "/app/pemakaian", "/app/hapus-resi")),
+        G("sistem", "Sistem", "Website dan sistem", "Konten website, pengaturan, catatan aktivitas, dan pembersihan data.", "sliders", K("/app/branding", "/app/konten", "/app/pengaturan", "/app/catatan", "/app/pemakaian", "/app/hapus-resi")),
         AKUN,
       ].map((g) => (role === "OWNER" ? { ...g, items: g.items.filter((i) => !HANYA_ADMIN.includes(i.href)) } : g)).filter((g) => g.items.length > 0);
       return { judul: "Kelola bisnis", sapa: "Semua pengaturan dikelompokkan menurut pekerjaannya. Setiap perubahan tercatat permanen.", grup };
