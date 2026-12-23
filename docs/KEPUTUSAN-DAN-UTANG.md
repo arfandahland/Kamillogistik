@@ -523,3 +523,7 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 
 ## Gerai menimbang sendiri (23 Des 2026, migrasi 218)
 - Kasir gerai yang cabangnya tidak punya Kepala Gudang atau staf gudang aktif boleh menimbang dan mengisi ukuran barang di asal (halaman Timbang, Timbang banyak resi, tombol di detail resi). Bila cabang punya Kepala Gudang aktif, Kasir ditolak; koreksi tetap lewat Ubah berat/ukuran. Penentu: `_gerai_tanpa_gudang()`.
+
+## Perbaikan 219 (24 Des 2026)
+- Migrasi 216 membuat `kasir_ubah_timbang_koli` error ("l is ambiguous") pada resi yang sudah punya tagihan Kasir. Diperbaiki di 219 dan kini ada tes (`kasir_ubah_timbang.sql`).
+- Utang terbuka: sistem agen kecil/utama (fee 25%/10%) menunggu rancangan rekening; definisi laba usaha di laporan pajak menunggu keputusan pemilik; e2e penuh belum selesai di lingkungan ini.

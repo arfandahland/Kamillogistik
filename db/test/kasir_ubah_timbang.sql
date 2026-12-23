@@ -45,4 +45,21 @@ DO $$ BEGIN
 END $$;
 RESET ROLE;
 DO $$ BEGIN ASSERT (SELECT weight_kg FROM shipment_items WHERE barcode = current_setting('t.b1')) = 14, 'koli 1 berubah'; END $$;
+-- 216: tagihan Kasir dihitung ulang otomatis saat berat koli diubah
+RESET ROLE;
+UPDATE shipments SET status = 'SORTED_INVOICED' WHERE id = current_setting('t.kt')::uuid;
+UPDATE shipment_items SET weight_kg = 10, l_cm = 10, w_cm = 10, h_cm = 10 WHERE shipment_id = current_setting('t.kt')::uuid;
+SELECT t.as_user('00000000-0000-0000-0000-000000000002');
+DO $$ BEGIN
+  PERFORM public.resi_set_tagihan(current_setting('t.kt')::uuid, 'KG', 'TERBESAR', 1000, '[]'::jsonb, false);
+END $$;
+RESET ROLE;
+SELECT set_config('t.tg1', (SELECT extra->'tagihanKasir'->>'aktualKg' FROM shipments WHERE id = current_setting('t.kt')::uuid), false);
+SELECT t.as_user('00000000-0000-0000-0000-000000000002');
+DO $$ BEGIN PERFORM public.kasir_ubah_timbang_koli(current_setting('t.kt')::uuid, jsonb_build_array(jsonb_build_object('barcode', current_setting('t.b1'), 'kg', 30, 'l', 10, 'w', 10, 'h', 10)), 'Timbangan salah baca'); END $$;
+RESET ROLE;
+DO $$ BEGIN
+  ASSERT (SELECT extra->'tagihanKasir' FROM shipments WHERE id = current_setting('t.kt')::uuid) IS NOT NULL, 'tagihan Kasir ada';
+  ASSERT coalesce((SELECT extra->'tagihanKasir'->>'aktualKg' FROM shipments WHERE id = current_setting('t.kt')::uuid),'') IS DISTINCT FROM coalesce(current_setting('t.tg1'),'x'), 'tagihan berubah mengikuti berat baru: ' || (SELECT (extra->'tagihanKasir')::text FROM shipments WHERE id = current_setting('t.kt')::uuid);
+END $$;
 SELECT 'KASIR UBAH TIMBANG LOLOS' AS hasil;
