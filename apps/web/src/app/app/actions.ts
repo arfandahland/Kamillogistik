@@ -178,6 +178,18 @@ export async function simpanTagihanKasir(fd: FormData) {
   back(id, "ok", `Tagihan Rp${data!.total.toLocaleString("id-ID")} disimpan. Finance memakainya untuk menerbitkan invoice.`);
 }
 
+/** Kendaraan dan alat berat: Kasir mengisi harga per unit. Tanpa timbang dan ukuran; jumlah unit = jumlah barang pada resi. */
+export async function simpanTagihanUnit(fd: FormData) {
+  const id = String(fd.get("id"));
+  let baris: { label: string; amount: number }[] = [];
+  try { const j = JSON.parse(String(fd.get("baris") ?? "[]")); if (Array.isArray(j)) baris = j.filter((x) => x && String(x.label ?? "").trim() && Number(x.amount) > 0).map((x) => ({ label: String(x.label).trim().slice(0, 80), amount: Math.round(Number(x.amount)) })).slice(0, 10); } catch { /* tanpa baris */ }
+  const harga = Math.round(num(String(fd.get("harga") ?? "").replace(/\D/g, "")) ?? 0);
+  const { data, error } = await staffRpc<{ total: number; qty: number }>("resi_set_tagihan_unit", { p_id: id, p_harga: harga, p_lines: baris, p_ppn: String(fd.get("ppn") ?? "") === "1" });
+  revalidatePath("/app"); revalidatePath(`/app/resi/${id}`);
+  if (error || !data) back(id, "e", error ?? "Gagal menyimpan tagihan per unit");
+  back(id, "ok", `Tagihan ${data!.qty} unit sebesar Rp${data!.total.toLocaleString("id-ID")} disimpan tanpa timbang. Finance memakainya untuk menerbitkan invoice.`);
+}
+
 export async function serahkan(fd: FormData) {
   const id = String(fd.get("id"));
   const to = String(fd.get("ke_lain") || fd.get("ke") || "");

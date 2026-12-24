@@ -535,3 +535,9 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - **Posisi driver** (`/app/lokasi-driver`): hanya terkirim saat driver membuka Tugas Saya, menekan Bagikan lokasi, dan mengizinkan lokasi (tiap 60 detik). Bukan pelacakan latar belakang; tidak ada ETA otomatis dan belum tampil ke pelanggan.
 - Portal pelanggan: tombol Pesan penjemputan baru.
 - Sudah ada sebelumnya (tidak dibangun ulang): pelacakan publik dengan garis waktu, foto bukti terima, dan perkiraan tiba; klaim dengan usulan dan persetujuan ganti rugi; catatan aktivitas (`/app/catatan`); portal pelanggan.
+
+## Kendaraan dan alat berat: tagih per UNIT (24 Des 2026, migrasi 221)
+- Arahan pemilik: kendaraan dan alat berat dihargai per unit, tanpa berat, ukuran, atau volume. Kasir mengisi harga per unit di kartu "Tagih per unit" pada detail resi (resi sudah di gudang asal, belum masuk manifest). Jumlah unit = jumlah barang pada resi. Tagihan = unit x harga + biaya lain (+ PPN 1,1% bila dipilih).
+- Tidak ada langkah timbang: `resi_set_tagihan_unit` memberi berat 0 pada barang sebagai penanda selesai, memajukan status ke Sudah diproses, dan menandai `extra.jenisBarang = 'UNIT'`. Finance menerbitkan invoice dengan satuan UNIT (`invoice_issue`).
+- Label rinci menulis "Ditagih per unit" untuk resi seperti ini. Jenis unit (motor, truk, ekskavator) belum dicatat terpisah; isi nama unit di kolom isi barang resi.
+- Ditunda atas permintaan pemilik: aturan singgah di hub tujuan saat Kasir menginput resi (contoh Jakarta ke Bulukumba lewat Makassar) dan kewajiban foto terima plus cek surat jalan kembali oleh MV. Perlu analisis terpisah.

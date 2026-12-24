@@ -25,7 +25,7 @@ import TutupResiPanel from "@/components/TutupResiPanel";
 import TeruskanPanel from "@/components/TeruskanPanel";
 import { LABEL_PACKING } from "@/lib/ketentuan";
 import { catatTerima, lanjut, periksa, serahkan, terima, timbang } from "../../actions";
-import { simpanKetentuan, simpanTagihanKasir } from "../../actions";
+import { simpanKetentuan, simpanTagihanKasir, simpanTagihanUnit } from "../../actions";
 import FotoBarangKartu from "@/components/FotoBarangKartu";
 import { catatCod } from "../../cod/actions";
 import { kasirCatatBayar } from "../../bayar-tujuan/actions";
@@ -42,7 +42,7 @@ type Detail = {
   handovers: { id: string; state: string; fromName: string; toName: string; toMe: boolean; at: string }[];
   legs?: { seq: number; from: string; to: string; mode: string; note: string | null; at: string }[];
   at?: string | null;
-  details?: { contents: string | null; declaredValue: number | null; estWeightKg: number | null; packaging: string | null; fragile: boolean; extra?: { kodePt?: string; berbahaya?: boolean; skema?: string; muatan?: string; kontainer?: string; suratJalanKembali?: boolean; rincian?: { nama: string; qty: number }[]; jadwalJemput?: string; waktuJemput?: string; asuransi?: boolean; packingKayu?: string; ketentuanVer?: number; ketentuanSetuju?: boolean; caraBayar?: string; refPelanggan?: string; biayaLain?: { ket: string; jumlah: number }[]; tagihanKasir?: { terbesarKg?: number; aktualKg?: number; volumeKg?: number; dasar?: string; satuan?: string; tarif?: number; ppnAktif?: boolean; lines?: { label: string; amount: number }[]; total?: number } } } | null;
+  details?: { contents: string | null; declaredValue: number | null; estWeightKg: number | null; packaging: string | null; fragile: boolean; extra?: { jenisBarang?: string; kodePt?: string; berbahaya?: boolean; skema?: string; muatan?: string; kontainer?: string; suratJalanKembali?: boolean; rincian?: { nama: string; qty: number }[]; jadwalJemput?: string; waktuJemput?: string; asuransi?: boolean; packingKayu?: string; ketentuanVer?: number; ketentuanSetuju?: boolean; caraBayar?: string; refPelanggan?: string; biayaLain?: { ket: string; jumlah: number }[]; tagihanKasir?: { terbesarKg?: number; aktualKg?: number; volumeKg?: number; dasar?: string; satuan?: string; tarif?: number; ppnAktif?: boolean; lines?: { label: string; amount: number }[]; total?: number } } } | null;
   closed?: { at: string; byName: string | null; note: string | null; proofUrl: string | null; senderPhone: string | null } | null;
   invoice: { invoiceNo: string; total: number; status: string; dueDate: string | null; billingRule?: string | null; tempoDays?: number | null; hardcopyAt?: string | null; calc: any } | null;
 };
@@ -185,7 +185,15 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
         })()}
 
 
-        {(role as string) === "MITRA_POS" && isOrigin && !["CREATED", "PICKED_UP", "AT_ORIGIN_HUB", "CANCELLED", "EXCEPTION", "DELIVERED"].includes(s.status) && !(s.invoice && s.invoice.status === "PAID") && (() => {
+        {(role as string) === "MITRA_POS" && isOrigin && ["AT_ORIGIN_HUB", "SORTED_INVOICED"].includes(s.status) && !s.manifest && !(s.invoice && s.invoice.status === "PAID") && (() => {
+          const tu = s.details?.extra?.tagihanKasir;
+          const unit = s.details?.extra?.jenisBarang === "UNIT";
+          return <details className="card" open={unit || !tu}><summary><b>{unit ? `Tagihan per unit · Rp${Number(tu?.total ?? 0).toLocaleString("id-ID")}` : "Kendaraan atau alat berat? Tagih per unit tanpa timbang"}</b></summary>
+            <p className="muted" style={{ marginTop: 0 }}>Untuk kendaraan, alat berat, dan barang besar yang dihargai per unit. Tidak perlu berat, ukuran, atau hitung volume. Jumlah unit mengikuti jumlah barang pada resi ({s.items.length} unit).</p>
+            <InvoiceForm mode="kasir" aksi={simpanTagihanUnit} id={s.id} aktualKg={0} volumeKg={0} volumeM3={0} ada={false} judul="Tagihan per unit" awal={unit ? tu : { satuan: "UNIT", qty: s.items.length }} />
+          </details>;
+        })()}
+        {(role as string) === "MITRA_POS" && isOrigin && s.details?.extra?.jenisBarang !== "UNIT" && !["CREATED", "PICKED_UP", "AT_ORIGIN_HUB", "CANCELLED", "EXCEPTION", "DELIVERED"].includes(s.status) && !(s.invoice && s.invoice.status === "PAID") && (() => {
           const aktual = s.items.reduce((a, x) => a + Number(x.weightKg ?? 0), 0), cm3 = s.items.reduce((a, x) => a + Number(x.lCm ?? 0) * Number(x.wCm ?? 0) * Number(x.hCm ?? 0), 0);
           const div = s.mode === "UDARA" ? 6000 : 4000;
           const terbesar = s.items.reduce((a, x) => a + Math.max(Number(x.weightKg ?? 0), (Number(x.lCm ?? 0) * Number(x.wCm ?? 0) * Number(x.hCm ?? 0)) / div), 0);

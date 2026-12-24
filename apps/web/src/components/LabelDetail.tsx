@@ -7,12 +7,13 @@ const MAKS_BARIS = 8;
 /** Label rinci 150x100 mm per resi: tanpa stempel dan merek Kamil. Memuat rute, kode, pihak, isi, ukuran dan volume tiap koli, dan total. Data pelanggan tetap tertutup seperti label lain. */
 export default function LabelDetail({ induk, items, mode }: { induk: LabelData; items: DetailResi["items"]; mode: "LAUT" | "DARAT" | "UDARA" }) {
   const div = mode === "UDARA" ? 6000 : 4000;
+  const perUnit = items.length > 0 && items.every((it) => Number(it.weightKg) === 0 && !it.lCm);
   const baris = items.map((it, i) => {
     const l = Number(it.lCm) || 0, w = Number(it.wCm) || 0, h = Number(it.hCm) || 0;
     const cm3 = l && w && h ? l * w * h : null;
-    return { no: i + 1, kg: it.weightKg != null ? Number(it.weightKg) : null, ukuran: cm3 ? `${f(l, 1)}×${f(w, 1)}×${f(h, 1)}` : "-", m3: cm3 ? cm3 / 1e6 : null, vol: cm3 ? cm3 / div : null };
+    return { no: i + 1, kg: !perUnit && it.weightKg != null ? Number(it.weightKg) : null, ukuran: cm3 ? `${f(l, 1)}×${f(w, 1)}×${f(h, 1)}` : "-", m3: cm3 ? cm3 / 1e6 : null, vol: cm3 ? cm3 / div : null };
   });
-  const totKg = baris.every((b) => b.kg != null) ? baris.reduce((a, b) => a + (b.kg ?? 0), 0) : null;
+  const totKg = !perUnit && baris.every((b) => b.kg != null) ? baris.reduce((a, b) => a + (b.kg ?? 0), 0) : null;
   const totM3 = baris.length && baris.every((b) => b.m3 != null) ? baris.reduce((a, b) => a + (b.m3 ?? 0), 0) : null;
   const totVol = baris.length && baris.every((b) => b.vol != null) ? baris.reduce((a, b) => a + (b.vol ?? 0), 0) : null;
   const tagih = totKg != null || totVol != null ? Math.max(totKg ?? 0, totVol ?? 0) : null;
@@ -41,7 +42,7 @@ export default function LabelDetail({ induk, items, mode }: { induk: LabelData; 
           </tbody>
           <tfoot><tr><td>{items.length} koli</td><td>{totKg != null ? f(totKg) : "-"}</td><td>Total</td><td>{totM3 != null ? f(totM3, 3) : "-"}</td><td>{totVol != null ? f(totVol) : "-"}</td></tr></tfoot>
         </table>
-        <div className="ld-tagih">Berat tagih: <b>{tagih != null ? `${f(tagih)} kg` : "belum lengkap"}</b><small> (terbesar dari berat aktual dan volume, pembagi {div})</small></div>
+        <div className="ld-tagih">{perUnit ? <>Ditagih: <b>per unit</b><small> ({items.length} unit, tanpa timbang dan ukuran)</small></> : <>Berat tagih: <b>{tagih != null ? `${f(tagih)} kg` : "belum lengkap"}</b><small> (terbesar dari berat aktual dan volume, pembagi {div})</small></>}</div>
         <div className="ld-bawah">
           <div className="ld-qr" role="img" aria-label={`QR ${induk.resi}`} dangerouslySetInnerHTML={{ __html: induk.qr }} />
           <div className="ld-meta">
