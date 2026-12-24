@@ -5,6 +5,7 @@ import Icon from "@/components/Icon";
 import BackLink from "@/components/BackLink";
 import { getMe } from "@/lib/supabase/server";
 import { ambilTugas } from "@/lib/tugasSaya";
+import BagikanLokasi from "@/components/BagikanLokasi";
 
 export const metadata: Metadata = { title: "Tugas Saya" };
 
@@ -16,6 +17,7 @@ export default async function TugasSaya() {
     <main className="wrap narrow stack" style={{ paddingTop: 8 }}>
       <BackLink />
       <h1>Tugas saya</h1>
+      {(me.role === "DRIVER" || me.role === "CONTAINER_DRIVER") && <BagikanLokasi />}
       <p className="muted" style={{ marginTop: -6 }}>Yang sedang menunggu Anda. Angka dihitung langsung dari antrean, jadi selalu sama dengan isi halamannya.</p>
       {t.length === 0 ? (
         <div className="card" style={{ textAlign: "center" }}><b>Semua beres</b><p className="muted" style={{ margin: "4px 0 0" }}>Tidak ada yang menunggu Anda sekarang.</p></div>

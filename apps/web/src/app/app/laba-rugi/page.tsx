@@ -14,6 +14,7 @@ type Lap = {
   resi: { id: string; resiNo: string; mode: string; asal: string; tujuan: string; pendapatan: number; hpp: number; biayaManifest: number; margin: number; tanpaBiaya: boolean }[];
   rute: (Grup & { asal: string; tujuan: string })[];
   moda: (Grup & { mode: string })[];
+  cabang: (Grup & { cabang: string })[];
   kapal: { nama: string; kontainer: string; mode: string; resi: number; pendapatan: number; biayaManifest: number; margin: number }[];
 };
 const MODA: Record<string, string> = { LAUT: "Laut", DARAT: "Darat", UDARA: "Udara" };
@@ -54,6 +55,13 @@ export default async function LabaRugi({ searchParams }: { searchParams: Promise
             <table><thead><tr><th>Moda</th><th>Resi</th><th>Pendapatan</th><th>Biaya</th><th>Laba</th></tr></thead>
               <tbody>{d.moda.map((x) => <tr key={x.mode}><td><b>{MODA[x.mode] ?? x.mode}</b></td><td>{x.resi}</td><td>{rupiah(x.pendapatan)}</td><td>{rupiah(x.biaya)}</td><td className={warna(x.margin)}><b>{rupiah(x.margin)}</b></td></tr>)}
                 {d.moda.length === 0 && <tr><td colSpan={5} className="muted">Belum ada resi bertagihan pada periode ini.</td></tr>}</tbody></table>
+          </div>
+
+          <h2 style={{ margin: "6px 2px -4px" }}>Per cabang asal</h2>
+          <div className="card" style={{ overflowX: "auto" }}>
+            <table><thead><tr><th>Cabang</th><th>Resi</th><th>Pendapatan</th><th>Biaya</th><th>Laba</th></tr></thead>
+              <tbody>{(d.cabang ?? []).map((x) => <tr key={x.cabang}><td><b>{x.cabang}</b></td><td>{x.resi}</td><td>{rupiah(x.pendapatan)}</td><td>{rupiah(x.biaya)}</td><td className={warna(x.margin)}><b>{rupiah(x.margin)}</b></td></tr>)}
+                {(d.cabang ?? []).length === 0 && <tr><td colSpan={5} className="muted">Belum ada resi bertagihan pada periode ini.</td></tr>}</tbody></table>
           </div>
 
           <h2 style={{ margin: "6px 2px -4px" }}>Per rute</h2>

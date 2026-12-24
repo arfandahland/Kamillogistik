@@ -55,6 +55,7 @@ export default async function Portal({ params }: { params: Promise<{ token: stri
           </Link>))}
         {p.shipments.length === 0 && <div className="card"><p className="muted" style={{ margin: 0 }}>Belum ada pengiriman.</p></div>}
       </div>
+      <a className="btn" href="/jemput"><Icon name="truck" size={20} /> Pesan penjemputan baru</a>
       <a className="btn ghost" href={waLink(`Halo Kamil Logistik, saya dari ${p.name}.`)}><Icon name="chat" size={20} /> Hubungi tim Kamil Logistik</a>
     </main>
   );

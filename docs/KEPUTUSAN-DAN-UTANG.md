@@ -527,3 +527,11 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 ## Perbaikan 219 (24 Des 2026)
 - Migrasi 216 membuat `kasir_ubah_timbang_koli` error ("l is ambiguous") pada resi yang sudah punya tagihan Kasir. Diperbaiki di 219 dan kini ada tes (`kasir_ubah_timbang.sql`).
 - Utang terbuka: sistem agen kecil/utama (fee 25%/10%) menunggu rancangan rekening; definisi laba usaha di laporan pajak menunggu keputusan pemilik; e2e penuh belum selesai di lingkungan ini.
+
+## Fitur baru 24 Des 2026 (migrasi 220)
+- **Umur piutang** (`/app/piutang`, Super Admin, Owner, Finance): sisa tagihan = total invoice dikurangi alokasi pembayaran yang tidak dibatalkan; jatuh tempo = `due_date` atau tanggal invoice + tempo. Kelompok: belum jatuh tempo, 1-7, 8-30, 31-60, lebih dari 60 hari.
+- **Laba per cabang asal**: kunci `cabang` ditambahkan ke `profit_report`, tampil di `/app/laba-rugi`.
+- **Pesan WhatsApp** (`/app/wa`): TANPA API WhatsApp. Sistem menyiapkan kalimat (kabar status dan pengingat bayar), petugas menekan Kirim (membuka wa.me dengan pesan terisi) lalu menandai terkirim. Tanpa pesan ganda (kunci unik jenis+kode). Utang: pengiriman otomatis penuh perlu penyedia API WhatsApp berbayar dan token; belum dibuat.
+- **Posisi driver** (`/app/lokasi-driver`): hanya terkirim saat driver membuka Tugas Saya, menekan Bagikan lokasi, dan mengizinkan lokasi (tiap 60 detik). Bukan pelacakan latar belakang; tidak ada ETA otomatis dan belum tampil ke pelanggan.
+- Portal pelanggan: tombol Pesan penjemputan baru.
+- Sudah ada sebelumnya (tidak dibangun ulang): pelacakan publik dengan garis waktu, foto bukti terima, dan perkiraan tiba; klaim dengan usulan dan persetujuan ganti rugi; catatan aktivitas (`/app/catatan`); portal pelanggan.
