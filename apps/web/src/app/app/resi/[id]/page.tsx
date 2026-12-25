@@ -74,6 +74,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
   // Langkah hanya muncul bagi petugas cabang tempat resi SEDANG berada (atau pemegang barang). Sopir kontainer bekerja lewat manifest.
   const atMine = !viewOnly && (role === "CONTAINER_DRIVER" || s.iAmHolder || (here !== null && here === (s.at ?? s.origin.name)));
   const isOrigin = here !== null && here === s.origin.name;
+  const unitResi = !!s.vehicle || s.details?.extra?.jenisBarang === "UNIT"; // kendaraan, alat berat, dan barang besar ditagih per unit: tanpa kartu tagihan berbasis berat
   const action = atMine ? nextAction(role, s.status, s.pickupType) : null;
   const pendingToMe = viewOnly ? undefined : s.handovers.find((h) => h.state === "PENDING_ACK" && h.toMe);
   const pending = s.handovers.find((h) => h.state === "PENDING_ACK");
@@ -187,13 +188,13 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
 
         {(role as string) === "MITRA_POS" && isOrigin && ["AT_ORIGIN_HUB", "SORTED_INVOICED"].includes(s.status) && !s.manifest && !(s.invoice && s.invoice.status === "PAID") && (() => {
           const tu = s.details?.extra?.tagihanKasir;
-          const unit = s.details?.extra?.jenisBarang === "UNIT";
-          return <details className="card" open={unit || !tu}><summary><b>{unit ? `Tagihan per unit · Rp${Number(tu?.total ?? 0).toLocaleString("id-ID")}` : "Kendaraan atau alat berat? Tagih per unit tanpa timbang"}</b></summary>
+          const unit = unitResi;
+          return <details className="card" open={unit || !tu}><summary><b>{unit ? (tu?.total ? `Tagihan per unit · Rp${Number(tu.total).toLocaleString("id-ID")}` : "Tagihan per unit (belum ditetapkan)") : "Kendaraan atau alat berat? Tagih per unit tanpa timbang"}</b></summary>
             <p className="muted" style={{ marginTop: 0 }}>Untuk kendaraan, alat berat, dan barang besar yang dihargai per unit. Tidak perlu berat, ukuran, atau hitung volume. Jumlah unit mengikuti jumlah barang pada resi ({s.items.length} unit).</p>
             <InvoiceForm mode="kasir" aksi={simpanTagihanUnit} id={s.id} aktualKg={0} volumeKg={0} volumeM3={0} ada={false} judul="Tagihan per unit" awal={unit ? tu : { satuan: "UNIT", qty: s.items.length }} />
           </details>;
         })()}
-        {(role as string) === "MITRA_POS" && isOrigin && s.details?.extra?.jenisBarang !== "UNIT" && !["CREATED", "PICKED_UP", "AT_ORIGIN_HUB", "CANCELLED", "EXCEPTION", "DELIVERED"].includes(s.status) && !(s.invoice && s.invoice.status === "PAID") && (() => {
+        {(role as string) === "MITRA_POS" && isOrigin && !unitResi && !["CREATED", "PICKED_UP", "AT_ORIGIN_HUB", "CANCELLED", "EXCEPTION", "DELIVERED"].includes(s.status) && !(s.invoice && s.invoice.status === "PAID") && (() => {
           const aktual = s.items.reduce((a, x) => a + Number(x.weightKg ?? 0), 0), cm3 = s.items.reduce((a, x) => a + Number(x.lCm ?? 0) * Number(x.wCm ?? 0) * Number(x.hCm ?? 0), 0);
           const div = s.mode === "UDARA" ? 6000 : 4000;
           const terbesar = s.items.reduce((a, x) => a + Math.max(Number(x.weightKg ?? 0), (Number(x.lCm ?? 0) * Number(x.wCm ?? 0) * Number(x.hCm ?? 0)) / div), 0);
@@ -209,7 +210,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
           const div = s.mode === "UDARA" ? 6000 : 4000;
           const terbesar = s.items.reduce((a, x) => a + Math.max(Number(x.weightKg ?? 0), (Number(x.lCm ?? 0) * Number(x.wCm ?? 0) * Number(x.hCm ?? 0)) / div), 0);
           const tkF = s.details?.extra?.tagihanKasir;
-          const basiF = !!tkF && (Math.abs(Number(tkF.terbesarKg ?? -1) - Math.round(terbesar * 100) / 100) > 0.01 || Math.abs(Number(tkF.aktualKg ?? 0) - aktual) > 0.001 || Math.abs(Number(tkF.volumeKg ?? 0) - Math.round((cm3 / div) * 100) / 100) > 0.01);
+          const basiF = !!tkF && tkF.satuan !== "UNIT" && (Math.abs(Number(tkF.terbesarKg ?? -1) - Math.round(terbesar * 100) / 100) > 0.01 || Math.abs(Number(tkF.aktualKg ?? 0) - aktual) > 0.001 || Math.abs(Number(tkF.volumeKg ?? 0) - Math.round((cm3 / div) * 100) / 100) > 0.01);
           return <>{!tkF && !s.invoice && <p className="hint" role="status" style={{ margin: 0 }}>Kasir belum menetapkan tagihan untuk resi ini. Sebaiknya tunggu tagihan Kasir; harga ditentukan Kasir.</p>}
             {basiF && <div className="err" role="alert">Tagihan Kasir sudah basi: berat resi berubah dari {Number(tkF?.aktualKg ?? 0).toLocaleString("id-ID")} kg menjadi {aktual.toLocaleString("id-ID")} kg setelah tagihan disimpan. Minta Kasir memperbarui tagihan sebelum invoice diterbitkan.</div>}
             <InvoiceForm minKg={minKg} id={s.id} aktualKg={aktual} terbesarKg={Math.round(terbesar * 100) / 100} volumeKg={Math.round((cm3 / div) * 100) / 100} volumeM3={Math.round((cm3 / 1e6) * 10000) / 10000} ada={!!s.invoice} judul={s.invoice ? "Ubah invoice" : "Buat invoice"} basisKunci={s.companyBasis ?? null} udara={s.mode === "UDARA"} awal={s.details?.extra?.tagihanKasir} biayaAwal={Array.isArray(s.details?.extra?.biayaLain) ? s.details.extra.biayaLain : []} komponen={komponenHarga(s.details?.extra?.skema, s.details?.extra?.muatan, s.details?.extra?.kontainer)} dasar={[labelSkema(s.details?.extra?.skema), labelMuatan(s.details?.extra?.muatan), labelKontainer(s.details?.extra?.kontainer)].filter(Boolean).join(' · ')} /></>;

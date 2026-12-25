@@ -549,3 +549,6 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 ## Unduh PDF dan gambar di semua dokumen serah terima (25 Des 2026)
 - `PrintButton` kini menampilkan Cetak, **Unduh PDF** (A4, dokumen panjang terbagi per halaman), Unduh gambar (PNG), dan Unduh Excel. Berlaku untuk Berita Acara Bongkar, Tanda Terima MV, POD, Surat Jalan, dan Manifest. Bukti Serah Terima per resi sudah punya PDF dan gambar sendiri.
 - Uji: mesin `lib/unduhDok.ts` dijalankan di Chromium pada dokumen contoh (PDF 2 halaman dan PNG terbentuk). Belum diuji di halaman produksi dengan login.
+
+## Resi kendaraan dan alat berat: kartu tagihan berbasis berat dihapus (25 Des 2026)
+- Untuk resi yang punya data kendaraan atau alat berat (atau sudah bertanda tagihan per unit), kartu "Tagihan dari timbang gudang" tidak tampil lagi; yang ada hanya kartu "Tagih per unit". Peringatan "tagihan basi" di sisi Finance tidak berlaku untuk tagihan per unit.
