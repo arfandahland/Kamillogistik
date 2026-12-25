@@ -31,6 +31,12 @@ export default function JenisKiriman({ umum }: { umum: ReactNode }) {
             <label className="f" htmlFor="jumlah">Jumlah unit</label>
             <input id="jumlah" name="jumlah" type="number" inputMode="numeric" min={1} max={100} defaultValue={1} required />
           </div>
+          <div className="rbf">
+            <label className="f" htmlFor="harga_unit">Harga per unit, Rp</label>
+            <input id="harga_unit" name="harga_unit" inputMode="numeric" required placeholder="Contoh: 5000000" autoComplete="off" />
+            <p className="hint">Tagihan = jumlah unit × harga ini. Tanpa timbang dan tanpa ukuran. Biaya lain (muat, packing) diisi di bagian Biaya lain-lain.</p>
+          </div>
+          <label className="rbcek"><input type="checkbox" name="ppn_unit" value="1" /> Tambah PPN 1,1%</label>
         </>
       )}
     </>

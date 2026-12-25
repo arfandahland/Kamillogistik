@@ -541,3 +541,7 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - Tidak ada langkah timbang: `resi_set_tagihan_unit` memberi berat 0 pada barang sebagai penanda selesai, memajukan status ke Sudah diproses, dan menandai `extra.jenisBarang = 'UNIT'`. Finance menerbitkan invoice dengan satuan UNIT (`invoice_issue`).
 - Label rinci menulis "Ditagih per unit" untuk resi seperti ini. Jenis unit (motor, truk, ekskavator) belum dicatat terpisah; isi nama unit di kolom isi barang resi.
 - Ditunda atas permintaan pemilik: aturan singgah di hub tujuan saat Kasir menginput resi (contoh Jakarta ke Bulukumba lewat Makassar) dan kewajiban foto terima plus cek surat jalan kembali oleh MV. Perlu analisis terpisah.
+
+## Harga per unit di form Buat resi (25 Des 2026, migrasi 222)
+- Untuk Kendaraan dan Alat berat, Kasir mengisi "Harga per unit" langsung di form Buat resi (plus opsi PPN 1,1%). Setelah resi dibuat, tagihan per unit otomatis tersimpan (`resi_set_tagihan_unit`), biaya lain-lain ikut masuk. Kartu "Tagih per unit" di detail resi tetap ada untuk mengoreksi.
+- Perbaikan galat produksi: halaman Serah terima gagal dibuka (TypeError toLocaleString) pada resi tagihan per unit karena kunci `ongkos` tidak tersimpan. Migrasi 222 mengisi data lama dan memperbaiki fungsinya; halaman kini mengenal satuan unit.

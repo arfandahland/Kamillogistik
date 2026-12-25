@@ -20,6 +20,7 @@ RESET ROLE;
 DO $$ BEGIN
   ASSERT (SELECT status FROM shipments WHERE id = current_setting('t.un')::uuid) = 'SORTED_INVOICED', 'maju ke sudah diproses tanpa timbang';
   ASSERT (SELECT count(*) FROM shipment_items WHERE shipment_id = current_setting('t.un')::uuid AND weight_kg IS NULL) = 0, 'tidak ada barang menunggu timbang';
+  ASSERT (SELECT (extra->'tagihanKasir'->>'ongkos')::bigint FROM shipments WHERE id = current_setting('t.un')::uuid) = 15000000, 'ongkos tersimpan untuk halaman serah terima';
   ASSERT (SELECT extra->>'jenisBarang' FROM shipments WHERE id = current_setting('t.un')::uuid) = 'UNIT', 'ditandai jenis unit';
 END $$;
 -- Finance menerbitkan invoice per unit

@@ -32,7 +32,7 @@ type Detail = {
   details?: { extra?: { caraBayar?: string; tagihanKasir?: Kasir; tagihan?: { satuan: "KG" | "M3"; qty: number; tarif: number; ongkos: number } } } | null;
   events?: { status: string; at: string }[];
 };
-type Kasir = { satuan: "KG" | "M3"; qty: number; tarif: number; ongkos: number; lines?: { label: string; amount: number }[]; ppn?: number; total: number };
+type Kasir = { satuan: "KG" | "M3" | "UNIT"; qty: number; tarif: number; ongkos?: number; lines?: { label: string; amount: number }[]; ppn?: number; total: number };
 type Pay = { tidakPerlu: string | null; sudahBayar: boolean; konfirmasi: { metode: string; jumlah: number | null; at: string } | null; loket: { metode: string; jumlah: number; at: string }[] | null };
 
 const NAMA_METODE: Record<string, string> = { TRANSFER: "TRANSFER (TF)", COD: "COD (BAYAR DI TEMPAT)", TUNAI: "TUNAI LANGSUNG DI KASIR", TAGIH: "DITAGIH (INVOICE)" };
@@ -50,7 +50,7 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
   const tk = ex.tagihanKasir, est = ex.tagihan;
 
   // Rincian tagihan: pakai tagihan Kasir dari timbang gudang; jika belum ada, perkiraan di resi + biaya lain bawaan resi.
-  const ongkos = tk ? { satuan: tk.satuan, qty: tk.qty, tarif: tk.tarif, sub: tk.ongkos } : est ? { satuan: est.satuan, qty: est.qty, tarif: est.tarif, sub: est.ongkos } : null;
+  const ongkos = tk ? { satuan: tk.satuan, qty: tk.qty, tarif: tk.tarif, sub: tk.ongkos ?? tk.qty * tk.tarif } : est ? { satuan: est.satuan, qty: est.qty, tarif: est.tarif, sub: est.ongkos } : null;
   const lain = tk ? (tk.lines ?? []).map((l) => ({ ket: l.label, jumlah: l.amount })) : d.biayaLain;
   const ppn = tk?.ppn ?? 0;
   const hitung = (ongkos?.sub ?? 0) + lain.reduce((a, b) => a + b.jumlah, 0) + ppn;
@@ -74,7 +74,7 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
     `Pengirim: ${d.pengirim.nama} (${d.asal.kota})`, `Penerima: ${d.penerima.nama} (${d.tujuan.kota})`, ``,
     `Rincian barang:`, ...barang.map((b, i) => `${i + 1}. ${b.nama} x${b.qty}`),
     ...(ongkos
-      ? [`${ongkos.satuan === "KG" ? "Berat tagihan" : "Volume tagihan"}: ${ongkos.qty.toLocaleString("id-ID")} ${ongkos.satuan === "KG" ? "kg" : "m³"} (dasar tagihan: yang terbesar antara berat aktual dan berat volume)`,
+      ? [ongkos.satuan === "UNIT" ? `Ditagih per unit: ${ongkos.qty.toLocaleString("id-ID")} unit` : `${ongkos.satuan === "KG" ? "Berat tagihan" : "Volume tagihan"}: ${ongkos.qty.toLocaleString("id-ID")} ${ongkos.satuan === "KG" ? "kg" : "m³"} (dasar tagihan: yang terbesar antara berat aktual dan berat volume)`,
          `Berat aktual: ${kg ? `${kg.toLocaleString("id-ID")} kg` : "-"}${m3 ? ` · Volume: ${m3.toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³` : ""}`]
       : [`Berat: ${kg ? `${kg.toLocaleString("id-ID")} kg` : "-"}${m3 ? ` / ${m3.toLocaleString("id-ID", { maximumFractionDigits: 3 })} m³` : ""}`]), ``,
     ...(ppn > 0 ? [`Subtotal (DPP): ${rupiah(total - ppn)}`, `PPN 1,1%: ${rupiah(ppn)}`] : []), `Total tagihan: ${rupiah(total)}`, `Status bayar: ${lunas ? "SUDAH DIBAYAR" : "BELUM DIBAYAR"}`, `Metode: ${RINGKAS_METODE[cara] ?? "Belum dicatat"}`,
@@ -119,7 +119,7 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
           <tbody>
             {barang.map((b, i) => <tr key={`${i}-${b.nama}`}><td>{++no}</td><td>{b.nama}</td><td className="r">{b.qty}</td><td className="r">-</td><td className="r">-</td><td className="r">-</td></tr>)}
             {ongkos && <tr className="sth-biaya rinci-detail"><td>{++no}</td><td>Ongkos kirim ({d.asal.kota} → {d.tujuan.kota})</td><td className="r">{d.koli}</td>
-              <td className="r">{ongkos.qty.toLocaleString("id-ID")} {ongkos.satuan === "KG" ? "kg" : "m³"}</td><td className="r">{rupiah(ongkos.tarif)}/{ongkos.satuan === "KG" ? "kg" : "m³"}</td><td className="r">{rupiah(ongkos.sub)}</td></tr>}
+              <td className="r">{ongkos.qty.toLocaleString("id-ID")} {ongkos.satuan === "KG" ? "kg" : ongkos.satuan === "UNIT" ? "unit" : "m³"}</td><td className="r">{rupiah(ongkos.tarif)}/{ongkos.satuan === "KG" ? "kg" : ongkos.satuan === "UNIT" ? "unit" : "m³"}</td><td className="r">{rupiah(ongkos.sub)}</td></tr>}
             {lain.map((b, i) => <tr key={i} className="sth-biaya rinci-detail"><td>{++no}</td><td>{b.ket}</td><td className="r">-</td><td className="r">-</td><td className="r">-</td><td className="r">{rupiah(b.jumlah)}</td></tr>)}
             
             {Math.abs(selisih) >= 1 && <tr className="sth-biaya rinci-detail"><td>{++no}</td><td>{selisih > 0 ? "Penyesuaian invoice" : "Potongan / diskon"}</td><td className="r">-</td><td className="r">-</td><td className="r">-</td><td className="r">{rupiah(selisih)}</td></tr>}

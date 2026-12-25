@@ -83,6 +83,14 @@ export async function buatResi(fd: FormData) {
   });
   if (error || !data) redirect(`/app/baru?e=${encodeURIComponent(error ?? "Gagal membuat resi")}`);
   revalidatePath("/app");
+  // Kendaraan dan alat berat: tagihan langsung per unit dari harga yang diisi Kasir (tanpa timbang dan ukuran).
+  let galatUnit = "";
+  if (kategori !== "UMUM") {
+    const hargaUnit = Math.round(Number(String(fd.get("harga_unit") ?? "").replace(/\D/g, "")) || 0);
+    const lain = fd.getAll("bl_ket").map((k, i) => ({ label: String(k ?? "").trim().slice(0, 80), amount: Math.round(Number(String(fd.getAll("bl_jml")[i] ?? "").replace(/\D/g, "")) || 0) })).concat(packingBiaya.map((b) => ({ label: b.ket, amount: b.jumlah }))).filter((b) => b.label.length >= 2 && b.amount > 0).slice(0, 10);
+    const u = await staffRpc("resi_set_tagihan_unit", { p_id: data.id, p_harga: hargaUnit, p_lines: lain, p_ppn: String(fd.get("ppn_unit") ?? "") === "1" });
+    if (u.error) galatUnit = `Resi sudah dibuat, tetapi tagihan per unit belum tersimpan: ${u.error} Isi lewat kartu "Tagih per unit" di halaman resi.`;
+  }
   // Tanggal resi manual (barang menyusul): hanya diterapkan bila diisi dan bukan hari ini.
   const tgl = String(fd.get("tgl_resi") ?? "");
   let galatTgl = "";
@@ -98,6 +106,7 @@ export async function buatResi(fd: FormData) {
   // Barang dari depo: hubungkan catatan Admin depo dengan resi yang baru dibuat (jejaknya tercatat di catatan itu).
   const depo = String(fd.get("depo") ?? "");
   if (/^[0-9a-f-]{36}$/i.test(depo)) { const g = await staffRpc("depo_intake_set", { p_id: depo, p_action: "RESI", p_shipment: data.id, p_note: null }); if (g.error) galatTgl = galatTgl || `Resi dibuat, tetapi belum tertaut ke pesanan: ${g.error}. Tautkan manual lewat menu Barang dari depo.`; revalidatePath("/app/dari-depo"); }
+  if (galatUnit) back(data.id, "e", galatUnit);
   if (galatTgl) back(data.id, "e", /tertaut/.test(galatTgl) ? galatTgl : `Resi sudah dibuat, tetapi tanggalnya belum bisa diubah: ${galatTgl}`);
   back(data.id, "ok", "Resi sudah dibuat. Berikan nomor resinya ke pengirim.");
 }
