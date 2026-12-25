@@ -545,3 +545,7 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 ## Harga per unit di form Buat resi (25 Des 2026, migrasi 222)
 - Untuk Kendaraan dan Alat berat, Kasir mengisi "Harga per unit" langsung di form Buat resi (plus opsi PPN 1,1%). Setelah resi dibuat, tagihan per unit otomatis tersimpan (`resi_set_tagihan_unit`), biaya lain-lain ikut masuk. Kartu "Tagih per unit" di detail resi tetap ada untuk mengoreksi.
 - Perbaikan galat produksi: halaman Serah terima gagal dibuka (TypeError toLocaleString) pada resi tagihan per unit karena kunci `ongkos` tidak tersimpan. Migrasi 222 mengisi data lama dan memperbaiki fungsinya; halaman kini mengenal satuan unit.
+
+## Unduh PDF dan gambar di semua dokumen serah terima (25 Des 2026)
+- `PrintButton` kini menampilkan Cetak, **Unduh PDF** (A4, dokumen panjang terbagi per halaman), Unduh gambar (PNG), dan Unduh Excel. Berlaku untuk Berita Acara Bongkar, Tanda Terima MV, POD, Surat Jalan, dan Manifest. Bukti Serah Terima per resi sudah punya PDF dan gambar sendiri.
+- Uji: mesin `lib/unduhDok.ts` dijalankan di Chromium pada dokumen contoh (PDF 2 halaman dan PNG terbentuk). Belum diuji di halaman produksi dengan login.
