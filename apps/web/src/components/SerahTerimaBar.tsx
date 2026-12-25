@@ -61,6 +61,8 @@ export default function SerahTerimaBar({ id, resiNo, lunas, metode, total, bisaC
         </div>
       </div>
       <div className="sth-bawah noprint">
+        <button type="button" className="btn ghost" onClick={unduhP} disabled={sibuk}><Icon name="file" size={18} /> {sibuk ? "Membuat…" : "Unduh PDF"}</button>
+        <button type="button" className="btn ghost" onClick={unduh} disabled={sibuk}><Icon name="file" size={18} /> {sibuk ? "Membuat…" : "Unduh Gambar"}</button>
         <button type="button" className="btn ghost" onClick={salin}><Icon name="copy" size={18} /> Salin WA</button>
         <button type="button" className="btn shine" onClick={cetak}><Icon name="print" size={18} /> Cetak Serah Terima</button>
       </div>

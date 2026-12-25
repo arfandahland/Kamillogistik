@@ -3664,8 +3664,9 @@ body:has(.appshell) .chips.kapsul .chip .pill { flex: none; padding: 0 7px; min-
 .sth-bawah { display: none; }
 @media (max-width: 767px) {
   .sth-bar .sth-kanan { display: none; }
-  .sth-bawah { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 10px; padding: 10px max(16px, env(safe-area-inset-left, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(6, 44, 38, .96); border-top: 1px solid rgba(255, 255, 255, .14); }
-  .sth-bawah .btn { min-height: 48px; justify-content: center; } .sth-bawah .btn:first-child { flex: 0 0 35%; } .sth-bawah .btn:last-child { flex: 1 1 65%; }
+  .sth-bawah { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px max(16px, env(safe-area-inset-left, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(6, 44, 38, .96); border-top: 1px solid rgba(255, 255, 255, .14); }
+  .sth-bawah .btn { min-height: 46px; justify-content: center; padding-inline: 8px; }
+  .sth-halaman { padding-bottom: 170px; }
 }
 .sth-doc { position: relative; background: #fff; color: #0f172a; border-top: 6px solid var(--sth-teal); max-width: 794px; margin-inline: auto; width: 100%; box-sizing: border-box; }
 .sth-judul { display: flex; justify-content: space-between; gap: 12px; align-items: start; margin-top: 8px; }

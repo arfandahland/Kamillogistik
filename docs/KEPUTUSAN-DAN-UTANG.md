@@ -552,3 +552,6 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 
 ## Resi kendaraan dan alat berat: kartu tagihan berbasis berat dihapus (25 Des 2026)
 - Untuk resi yang punya data kendaraan atau alat berat (atau sudah bertanda tagihan per unit), kartu "Tagihan dari timbang gudang" tidak tampil lagi; yang ada hanya kartu "Tagih per unit". Peringatan "tagihan basi" di sisi Finance tidak berlaku untuk tagihan per unit.
+
+## Unduh PDF dan gambar di Bukti Serah Terima versi HP (25 Des 2026)
+- Di HP, bilah atas disembunyikan sehingga tombol Unduh PDF dan Unduh Gambar tidak terlihat. Bilah bawah kini berisi empat tombol (Unduh PDF, Unduh Gambar, Salin WA, Cetak Serah Terima) dalam dua baris.
