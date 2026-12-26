@@ -562,3 +562,8 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - **Singgah di hub (arahan awal, belum dibangun):** cabang utama Jakarta, Surabaya, Makassar. Barang ke Indonesia timur biasanya dikirim dulu ke Makassar lalu disortir sesuai tujuan. Bila muatan FCL (satu kontainer penuh), boleh langsung ke tujuan akhir (contoh Morowali). Saat sortir di Makassar, petugas memilih per barang: armada Kamil (driver penutup laporan terima) atau mitra vendor MV (divisi MV cabang tujuan menutup laporan dan memastikan surat jalan kembali).
 - **Tes e2e penuh:** dikerjakan paling akhir. **Uji lokasi driver dengan HP petugas:** dianalisis bersama belakangan.
 - **Koreksi peran:** semua peran dianalisis dulu, pemilik menjawab pertanyaan semuanya sekaligus (lihat docs/PERTANYAAN-PER-PERAN.md).
+
+## Jawaban pemilik soal singgah di hub (26 Des 2026, belum dibangun)
+- **Harga:** satu harga final untuk pelanggan, ditetapkan Kasir sejak awal (contoh Jakarta ke Bulukumba). Biaya ruas lanjutan dicatat sebagai biaya perusahaan. Tambahan ke pelanggan hanya bila ada kondisi khusus di belakang.
+- **FCL langsung ke tujuan:** ditentukan Kasir saat membuat resi.
+- **Alarm gudang transit:** barang yang menunggu di Makassar (atau gudang transit lain) harus diberi peringatan setelah 3 sampai 5 hari. Usulan rincian: kuning mulai hari ke-3, merah mulai hari ke-5.
