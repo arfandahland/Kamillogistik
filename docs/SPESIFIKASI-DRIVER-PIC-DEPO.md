@@ -11,7 +11,7 @@ Belum ada satu pun isi dokumen ini yang dikerjakan. Status diambil dari pembacaa
 | 2 | Antrean offline **membuang** data yang ditolak server setelah 5 kali coba, tanpa memberi tahu. | **Sudah diperbaiki**: data ditolak tetap tersimpan beserta alasannya. |
 | 3 | Halaman petugas tidak disimpan di HP. Offline hanya berlaku untuk halaman yang sudah terbuka. | Driver tanpa sinyal tidak bisa membuka daftar tugas. |
 | 4 | Driver bisa **mengambil sendiri** tugas jemput. | Bertentangan dengan aturan penugasan oleh Manajer Operasional. |
-| 5 | Aplikasi masih **punya COD** (pilihan bayar di resi, halaman Setoran COD, gerbang bayar juga mati sejak migrasi 135). | Bertentangan dengan "tidak pernah ada COD". |
+| 5 | Aplikasi masih **punya COD** (pilihan bayar di resi, halaman Setoran COD, gerbang bayar juga mati sejak migrasi 135). | Bertentangan dengan "tidak pernah ada COD". **Selesai (migrasi 228): COD ditutup dan barang belum lunas terkunci.** |
 | 6 | Lokasi hanya terkirim bila Driver menekan tombol dan halaman tetap terbuka. | Belum otomatis. |
 
 ## 1. Driver
@@ -20,7 +20,7 @@ Belum ada satu pun isi dokumen ini yang dikerjakan. Status diambil dari pembacaa
 
 1. **Tugas dibuat** dari resi (jemput) atau manifest (antar). Status: menunggu penugasan.
 2. **Manajer Operasional menugaskan** ke Driver, dengan melihat beban tiap Driver. (Ada untuk manifest; **Ubah** untuk jemput: hapus ambil sendiri.)
-3. **Cek lunas** saat menugaskan antar. Resi belum lunas tampil merah "BELUM LUNAS" dan tidak bisa ditugaskan. (Keduanya **Baru**: gerbang bayar saat ini **mati** sejak migrasi 135 atas keputusan pemilik, barang belum lunas hanya diberi tanda.)
+3. **Cek lunas** saat menugaskan antar. Resi belum lunas tampil merah "BELUM LUNAS" dan tidak bisa ditugaskan. (Keduanya **Baru**: gerbang bayar saat ini **mati** sejak migrasi 135 atas keputusan pemilik, barang belum lunas hanya diberi tanda.) **Kunci belum lunas sudah berlaku (migrasi 228); penugasan oleh Manajer Operasional belum.**
 4. Driver **menerima tugas**, atau menolak dengan alasan.
 5. **Muat**: pindai Surat Jalan atau barang. Jumlah koli dihitung (bagian 3.3).
 6. **Jemput**: isi Catat (barang, koli, foto). Kasir membuat resi dari catatan itu. **Antar**: status Dalam pengantaran.
@@ -32,7 +32,7 @@ Barang rusak saat jemput atau serah: foto wajib, sama seperti di gudang (**Baru*
 ### 1.2 Pembayaran
 
 - Barang hanya boleh dilepas bila lunas, atau pelanggan tempo (PKS) yang ditagih Finance.
-- Penghapusan COD menyentuh resi lama. Resi COD yang masih berjalan harus diselesaikan dulu; baru pilihan COD ditutup untuk resi baru. Riwayatnya tetap disimpan.
+- Penghapusan COD menyentuh resi lama. Resi COD yang masih berjalan harus diselesaikan dulu; baru pilihan COD ditutup untuk resi baru. Riwayatnya tetap disimpan. **Selesai (migrasi 228).**
 
 ### 1.3 Offline tanpa tabrakan data
 
@@ -150,7 +150,7 @@ Pindai Resi Induk tidak lagi otomatis menandai semua koli di Depo, gudang tujuan
 
 ## 5. Keputusan yang dibutuhkan
 
-1. **COD ditutup?** Sebelumnya (22 Des) COD diperluas ke semua tujuan armada Kamil; catatan baru menyebut tidak pernah ada COD.
+1. **COD ditutup?** Sebelumnya (22 Des) COD diperluas ke semua tujuan armada Kamil; catatan baru menyebut tidak pernah ada COD. **Diputuskan: ditutup (migrasi 228).**
 2. **Android** dibuatkan untuk GPS latar belakang? Semua Driver memakai Android?
 3. **Jemput**: benar tidak boleh lagi diambil sendiri oleh Driver?
 4. **Tarif kendaraan**: harga awal yang boleh diubah Kasir, atau dikunci?

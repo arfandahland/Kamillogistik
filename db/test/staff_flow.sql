@@ -29,6 +29,11 @@ BEGIN
   PERFORM set_config('request.jwt.claim.sub', coalesce(old, ''), true);
   RETURN r;
 END $f$;
+-- Menandai semua resi yang ada sebagai Sudah Bayar (migrasi 228: barang belum lunas tidak boleh keluar).
+CREATE FUNCTION t.bayar() RETURNS void LANGUAGE plpgsql SECURITY DEFINER AS $f$
+BEGIN
+  INSERT INTO public.shipment_pay_gate(shipment_id, method, confirmed_by) SELECT id, 'TRANSFER', '00000000-0000-0000-0000-000000000001' FROM public.shipments ON CONFLICT DO NOTHING;
+END $f$;
 GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA t TO PUBLIC;
 CREATE TABLE t.state (k text PRIMARY KEY, v text);
 GRANT ALL ON t.state TO PUBLIC;

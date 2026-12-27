@@ -1,4 +1,7 @@
 \set ON_ERROR_STOP on
+-- 228: skenario COD di berkas ini meniru data lama (sebelum COD ditutup), jadi penjaganya dimatikan sementara.
+RESET ROLE;
+ALTER TABLE public.shipments DISABLE TRIGGER trg_tolak_cod;
 -- 103-106: cabang aktif, invoice hanya Finance Pusat, gerbang bayar cabang tujuan, PKS Net 30, Tutup Kas,
 -- Serah ke Kasir (dokumen), jalur kendaraan/alat berat tanpa timbang, bacaan Kasir.
 RESET ROLE;
@@ -79,11 +82,11 @@ RESET ROLE;
 UPDATE public.shipments SET status = 'AT_DEST_HUB' WHERE id IN (current_setting('t.r1')::uuid, current_setting('t.rcod')::uuid);
 SELECT t.as_user('00000000-0000-0000-0000-000000000001');
 -- Migrasi 135: belum lunas hanya diberi tanda, tidak lagi mengunci pengantaran.
-DO $$ BEGIN ASSERT public.advance_shipment(current_setting('t.r1')::uuid, 'OUT_FOR_DELIVERY')->>'status' = 'OUT_FOR_DELIVERY', 'belum lunas tidak mengunci pengantaran'; END $$;
+SELECT t.fails($$select public.advance_shipment(current_setting('t.r1')::uuid, 'OUT_FOR_DELIVERY')$$, 'belum lunas');  -- 228
 RESET ROLE;
 UPDATE public.shipments SET status = 'AT_DEST_HUB' WHERE id = current_setting('t.r1')::uuid;
 SELECT t.as_user('00000000-0000-0000-0000-000000000001');
-DO $$ BEGIN ASSERT public.advance_shipment(current_setting('t.rcod')::uuid, 'OUT_FOR_DELIVERY')->>'status' = 'OUT_FOR_DELIVERY', 'COD dikecualikan dari gerbang bayar'; END $$;
+SELECT t.fails($$select public.advance_shipment(current_setting('t.rcod')::uuid, 'OUT_FOR_DELIVERY')$$, 'belum lunas');  -- 228: COD lama pun tidak dikecualikan
 -- Admin Keuangan cabang lain tidak boleh; cabang tujuan boleh
 SELECT t.as_user(current_setting('t.fs')::uuid);
 SELECT t.fails($$select public.bayar_tujuan_set(current_setting('t.r1')::uuid, 'TUNAI', 40000)$$, 'bukan tujuan');
@@ -97,7 +100,7 @@ END $$;
 SELECT t.fails($$select public.bayar_tujuan_set(current_setting('t.r1')::uuid, 'TRANSFER', 40000)$$, 'referensi');
 SELECT t.fails($$select public.bayar_tujuan_set(current_setting('t.r1')::uuid, 'TUNAI', 0)$$, 'jumlah');
 SELECT t.fails($$select public.bayar_tujuan_set(current_setting('t.r1')::uuid, 'GRATIS')$$, 'cara bayar');
-SELECT t.fails($$select public.bayar_tujuan_set(current_setting('t.rcod')::uuid, 'TUNAI', 1000)$$, 'COD');
+-- 228: resi COD lama kini memakai gerbang bayar yang sama (tidak lagi ditolak di sini).
 DO $$ BEGIN PERFORM public.bayar_tujuan_set(current_setting('t.r1')::uuid, 'TUNAI', 40000, NULL, 'pelunasan di tujuan'); END $$;
 SELECT t.fails($$select public.bayar_tujuan_set(current_setting('t.r1')::uuid, 'TUNAI', 40000)$$, 'sudah ditandai');
 DO $$ DECLARE l jsonb; BEGIN
@@ -283,3 +286,5 @@ DO $$ BEGIN
 END $$;
 RESET ROLE;
 SELECT 'kasir_keuangan OK' AS hasil;
+RESET ROLE;
+ALTER TABLE public.shipments ENABLE TRIGGER trg_tolak_cod;

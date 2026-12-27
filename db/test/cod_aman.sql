@@ -1,4 +1,7 @@
 \set ON_ERROR_STOP on
+-- 228: skenario COD di berkas ini meniru data lama (sebelum COD ditutup), jadi penjaganya dimatikan sementara.
+RESET ROLE;
+ALTER TABLE public.shipments DISABLE TRIGGER trg_tolak_cod;
 -- 086: setoran COD aman. Kurir mencatat, Finance mengonfirmasi lewat record_payment.
 RESET ROLE;
 SELECT set_config('t.mkss', (SELECT id::text FROM public.branches_partners WHERE code = 'MKS'), false);
@@ -65,3 +68,5 @@ SELECT t.fails($$select public.shipment_issue_guard()$$, 'permission denied');
 SELECT t.as_user(current_setting('t.kur')::uuid);
 SELECT t.fails($$select count(*) from public.invoices$$, 'permission denied');
 RESET ROLE;
+RESET ROLE;
+ALTER TABLE public.shipments ENABLE TRIGGER trg_tolak_cod;

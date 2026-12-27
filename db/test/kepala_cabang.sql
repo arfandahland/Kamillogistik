@@ -1,4 +1,7 @@
 \set ON_ERROR_STOP on
+-- 228: skenario COD di berkas ini meniru data lama (sebelum COD ditutup), jadi penjaganya dimatikan sementara.
+RESET ROLE;
+ALTER TABLE public.shipments DISABLE TRIGGER trg_tolak_cod;
 -- 110: Kepala Cabang hanya melihat cabangnya sendiri; COD tidak lagi untuk gudang.
 RESET ROLE;
 SELECT set_config('t.mks', (SELECT id::text FROM public.branches_partners WHERE code='MKS'), false),
@@ -53,3 +56,5 @@ SELECT t.fails($$select public.cod_list('MENUNGGU')$$, 'izin');
 SELECT t.fails($$select public.cod_collect(current_setting('t.kcr')::uuid, 1000)$$, 'izin');
 RESET ROLE;
 SELECT 'kepala_cabang OK' AS hasil;
+RESET ROLE;
+ALTER TABLE public.shipments ENABLE TRIGGER trg_tolak_cod;

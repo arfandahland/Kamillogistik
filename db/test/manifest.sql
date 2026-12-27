@@ -165,6 +165,10 @@ SELECT t.fails($$select public.record_pod(current_setting('t.b')::uuid, 'Penerim
 RESET ROLE;
 UPDATE shipments SET dest_regency = 'Kota Makassar' WHERE id = current_setting('t.b')::uuid;
 SELECT t.as_user('00000000-0000-0000-0000-00000000000b');
+SELECT t.fails($$select public.record_pod(current_setting('t.b')::uuid, 'Penerima B', 'data:image/jpeg;base64,' || repeat('A', 2000), 'data:image/png;base64,' || repeat('B', 1000), NULL, NULL, NULL, 'BAIK')$$, 'belum lunas');
+RESET ROLE;
+SELECT t.bayar();
+SELECT t.as_user('00000000-0000-0000-0000-00000000000b');
 DO $$ DECLARE r jsonb; BEGIN
   r := public.record_pod(current_setting('t.b')::uuid, 'Penerima B', 'data:image/jpeg;base64,' || repeat('A', 2000), 'data:image/png;base64,' || repeat('B', 1000), NULL, NULL, NULL, 'BAIK');
   ASSERT r->>'status' = 'DELIVERED', 'diambil sendiri di gudang: ' || r::text;

@@ -5,7 +5,7 @@ import SumberPelanggan from "./SumberPelanggan";
 import { ubahBayar, ubahSumber } from "@/app/app/revisi/actions";
 
 const NAMA_SUMBER: Record<string, string> = { OWNER: "Dari Owner", MARKETING: "Marketing", LANGSUNG: "Datang langsung" };
-const NAMA_BAYAR: Record<string, string> = { TRANSFER: "Transfer", COD: "COD", TUNAI: "Tunai (cash)", TAGIH: "Ditagih" };
+const NAMA_BAYAR: Record<string, string> = { TRANSFER: "Transfer", COD: "COD (lama)", TUNAI: "Tunai (cash)", TAGIH: "Ditagih" };
 
 /** Tombol ubah cepat untuk Kasir: sumber pelanggan dan cara bayar pada resi yang sudah dibuat. */
 export default async function UbahCepat({ id, status, caraBayar, tujuanSulsel }: { id: string; status: string; caraBayar?: string | null; tujuanSulsel: boolean }) {
@@ -35,8 +35,6 @@ export default async function UbahCepat({ id, status, caraBayar, tujuanSulsel }:
               <legend className="f">Cara bayar</legend>
               <label className="kchip"><input type="radio" name="bayar" value="TRANSFER" defaultChecked={cara === "TRANSFER"} required /> Transfer</label>
               <label className="kchip"><input type="radio" name="bayar" value="TUNAI" defaultChecked={cara === "TUNAI"} /> Tunai (cash)</label>
-              <label className="kchip" ><input type="radio" name="bayar" value="COD" defaultChecked={cara === "COD"} /> COD</label>
-              <p className="hint" style={{ flexBasis: "100%", margin: 0 }}>COD hanya untuk tujuan yang diantar armada Kamil Logistik.</p>
             </fieldset>
             <SubmitButton className="btn green block" steps={["Menyimpan cara bayar…"]}>Simpan cara bayar</SubmitButton>
           </form>

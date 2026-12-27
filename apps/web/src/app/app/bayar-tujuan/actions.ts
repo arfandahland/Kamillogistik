@@ -15,6 +15,15 @@ export async function tandaiSudahBayar(fd: FormData) {
   go("/app/bayar-tujuan", "ok", "Resi ditandai Sudah Bayar. Barang boleh diserahkan ke penerima.");
 }
 
+/** Pintu darurat: Pemilik melepas barang belum lunas, dengan alasan yang tercatat. */
+export async function lepasBarang(fd: FormData) {
+  const id = str(fd, "id"), back = `/app/resi/${id}`;
+  const { error } = await staffRpc("owner_lepas_barang", { p_shipment: id, p_alasan: str(fd, "alasan") });
+  revalidatePath("/app", "layout");
+  if (error) go(back, "e", error);
+  go(back, "ok", "Barang dilepas. Tagihannya tetap belum dibayar dan harus ditagih.");
+}
+
 /** Kasir cabang asal mencatat pembayaran di loket (tanpa invoice; Finance Pusat yang menerbitkan invoicenya). */
 export async function kasirCatatBayar(fd: FormData) {
   const id = str(fd, "id"), back = `/app/resi/${id}`;

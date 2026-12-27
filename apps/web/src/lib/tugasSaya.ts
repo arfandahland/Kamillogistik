@@ -14,18 +14,17 @@ export async function ambilTugas(role: string): Promise<Tugas[]> {
   const aman = async <T,>(p: Promise<{ data: T | null; error?: string | null }>): Promise<T | null> => { try { const r = await p; return r.error ? null : r.data; } catch { return null; } };
   const kasir = role === "MITRA_POS", hub = role === "HUB_MANAGER", fin = role === "FINANCE", fincab = role === "FINANCE_CABANG";
   const lihatInv = fin || role === "OWNER" || role === "SUPER_ADMIN";
-  const [serah, tindak, kendala, kd, hd, intake, unbilled, pks, inv, tujuan, cod] = await Promise.all([
+  const [serah, tindak, kendala, kd, hd, intake, unbilled, pks, inv, tujuan] = await Promise.all([
     aman(staffRpc<unknown[]>("my_pending_handovers")),
     ["MITRA_POS", "HUB_MANAGER", "CS_SALES"].includes(role) ? aman(staffRpc<{ count: number }>("followup_queue", { p_only_count: true })) : null,
     ["MITRA_POS", "HUB_MANAGER", "SUPER_ADMIN", "CS_SALES"].includes(role) ? aman(staffRpc<number>("issue_count")) : null,
     kasir ? aman(staffRpc<KasirData>("kasir_dashboard")) : null,
     hub ? aman(staffRpc<HubData>("hub_dashboard", {})) : null,
     kasir ? aman(staffRpc<{ counts: Record<string, number> }>("depo_intake_list", { p_status: "BARU" })) : null,
-    fin ? aman(staffRpc<{ siap: boolean; codMenunggu?: boolean }[]>("invoice_unbilled", { p_q: null, p_limit: 200 })) : null,
+    fin ? aman(staffRpc<{ siap: boolean }[]>("invoice_unbilled", { p_q: null, p_limit: 200 })) : null,
     fin ? aman(staffRpc<{ siap: unknown[] }>("pks_antrean")) : null,
     lihatInv ? aman(staffRpc<{ status?: string }[]>("staff_list_invoices", { p_q: null, p_limit: 200 })) : null,
     fincab ? aman(staffRpc<{ belum: number }>("bayar_tujuan_list", { p_tab: "belum" })) : null,
-    fin ? aman(staffRpc<unknown[]>("cod_list", { p_status: "MENUNGGU" })) : null,
   ]);
   const t: Tugas[] = [];
   const tambah = (n: number, teks: string, href: string, ikon: string, mendesak = false) => { if (n > 0) t.push({ n, teks, href, ikon, mendesak }); };
@@ -44,8 +43,6 @@ export async function ambilTugas(role: string): Promise<Tugas[]> {
   tambah(angka(tujuan?.belum), "barang di cabang tujuan terkunci, menunggu validasi bayar", "/app/bayar-tujuan", "check", true);
   tambah(angka(kendala), "kendala pengiriman belum selesai", "/app/kendala", "shield", true);
   tambah(angka(tindak?.count), "pelanggan perlu dihubungi", "/app/tindak-lanjut", "chat");
-  if (Array.isArray(cod)) tambah(cod.length, "setoran COD driver menunggu konfirmasi Finance", "/app/cod", "cash", true);
-  if (Array.isArray(unbilled)) tambah(unbilled.filter((x) => x.codMenunggu).length, "resi COD sudah diterima driver tapi belum ber-invoice", "/app/keuangan/belum-ditagih", "file", true);
   if (Array.isArray(unbilled)) tambah(unbilled.filter((x) => x.siap).length, "resi siap ditagih (belum ada invoice)", "/app/keuangan/belum-ditagih", "file");
   tambah(Array.isArray(pks?.siap) ? pks.siap.length : 0, "tagihan PKS siap terbit", "/app/keuangan/belum-ditagih", "file");
   if (Array.isArray(inv)) tambah(inv.filter((x) => x.status === "OVERDUE").length, "invoice lewat jatuh tempo", "/app/tagihan", "cash", true);

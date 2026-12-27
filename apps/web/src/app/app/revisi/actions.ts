@@ -40,7 +40,7 @@ export async function ubahSumber(fd: FormData) {
   if (r.error) back(id, "e", r.error);
   back(id, "ok", "Sumber pelanggan diperbarui.");
 }
-/** Kasir mengubah cara bayar resi (Transfer, COD, atau Tunai). */
+/** Kasir mengubah cara bayar resi (Transfer atau Tunai). */
 export async function ubahBayar(fd: FormData) {
   const id = str(fd, "id");
   const r = await staffRpc("resi_set_bayar", { p_id: id, p_cara: str(fd, "bayar") });

@@ -1,4 +1,7 @@
 \set ON_ERROR_STOP on
+-- 228: skenario COD di berkas ini meniru data lama (sebelum COD ditutup), jadi penjaganya dimatikan sementara.
+RESET ROLE;
+ALTER TABLE public.shipments DISABLE TRIGGER trg_tolak_cod;
 -- Perbaikan temuan audit alur (migrasi 189): batal resi dengan uang loket, COD tanpa invoice, borongan, serah terima ditarik/ditolak, revisi tujuan COD, hapus permanen tidak menghapus pesanan.
 RESET ROLE;
 SELECT set_config('t.jk', (SELECT id::text FROM public.branches_partners WHERE code='JKT'), false), set_config('t.mk', (SELECT id::text FROM public.branches_partners WHERE code='MKS'), false);
@@ -110,4 +113,6 @@ DO $$ BEGIN
   ASSERT EXISTS (SELECT 1 FROM public.depo_intakes WHERE id = current_setting('t.in')::uuid AND shipment_id IS NULL), 'pesanan induk tetap ada, tautan dilepas';
   ASSERT NOT EXISTS (SELECT 1 FROM public.shipments WHERE id = current_setting('t.r1')::uuid), 'resi terhapus';
 END $$;
+RESET ROLE;
+ALTER TABLE public.shipments ENABLE TRIGGER trg_tolak_cod;
 \echo 'PERBAIKAN AUDIT LOLOS'

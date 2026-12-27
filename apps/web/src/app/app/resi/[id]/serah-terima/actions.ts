@@ -16,7 +16,7 @@ export async function catatBayarSerahTerima(fd: FormData) {
   kembali(id, "ok", "Pembayaran tercatat. Status berubah menjadi LUNAS bila jumlahnya cukup.");
 }
 
-/** Ubah cara bayar resi (Transfer, Tunai, COD). Aturan COD (hanya Sulawesi Selatan) dijaga di database. */
+/** Ubah cara bayar resi (Transfer atau Tunai). COD ditolak database. */
 export async function ubahMetodeSerahTerima(fd: FormData) {
   const id = s(fd, "id");
   const { error } = await staffRpc("resi_set_bayar", { p_id: id, p_cara: s(fd, "bayar") });

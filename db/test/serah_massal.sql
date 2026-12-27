@@ -22,6 +22,19 @@ UPDATE public.shipments SET status = 'AT_DEST_HUB', manifest_id = current_settin
 UPDATE public.manifests SET status = 'UNLOADED', dest_id = current_setting('t.mkss')::uuid WHERE id = current_setting('t.mm')::uuid;
 SELECT t.as_user(current_setting('t.kmks')::uuid);
 SELECT t.fails($$select public.handover_bulk(current_setting('t.mm')::uuid, '00000000-0000-0000-0000-000000000002')$$, 'kurir');
+-- 228: belum lunas tidak diserahkan ke Driver; yang lunas tetap jalan dan sisanya dilaporkan.
+SELECT t.fails($$select public.handover_bulk(current_setting('t.mm')::uuid, current_setting('t.kur')::uuid)$$, 'belum lunas');
+RESET ROLE;
+INSERT INTO public.shipment_pay_gate(shipment_id, method, confirmed_by) VALUES (current_setting('t.sa')::uuid, 'TRANSFER', '00000000-0000-0000-0000-000000000001');
+SELECT t.as_user(current_setting('t.kmks')::uuid);
+DO $$ DECLARE r jsonb; BEGIN
+  r := public.handover_bulk(current_setting('t.mm')::uuid, current_setting('t.kur')::uuid);
+  ASSERT (r->>'diserahkan')::int = 1 AND (r->>'terkunci')::int = 1, 'satu diserahkan, satu terkunci: ' || r::text;
+END $$;
+RESET ROLE;
+DELETE FROM public.handover_events WHERE shipment_id = current_setting('t.sa')::uuid;
+SELECT t.bayar();
+SELECT t.as_user(current_setting('t.kmks')::uuid);
 DO $$ BEGIN ASSERT (public.handover_bulk(current_setting('t.mm')::uuid, current_setting('t.kur')::uuid)->>'diserahkan')::int = 2, 'dua resi diserahkan sekaligus'; END $$;
 SELECT t.as_user(current_setting('t.kur')::uuid);
 DO $$ BEGIN

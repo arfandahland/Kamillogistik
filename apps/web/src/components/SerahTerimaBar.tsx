@@ -7,11 +7,11 @@ import { useToast } from "./Toast";
 import { unduhGambar, unduhPdf } from "@/lib/unduhDok";
 import { catatBayarSerahTerima, ubahMetodeSerahTerima } from "@/app/app/resi/[id]/serah-terima/actions";
 
-const METODE: { k: string; t: string }[] = [{ k: "TRANSFER", t: "TF (Transfer)" }, { k: "COD", t: "COD" }, { k: "TUNAI", t: "Tunai di Kasir" }];
+const METODE: { k: string; t: string }[] = [{ k: "TRANSFER", t: "TF (Transfer)" }, { k: "TUNAI", t: "Tunai di Kasir" }];
 
 /** Bilah aksi Bukti Serah Terima: status bayar, cara bayar, salin ringkasan WA, unduh, cetak. Disembunyikan saat cetak. */
-export default function SerahTerimaBar({ id, resiNo, lunas, metode, total, bisaCatat, bisaUbah, codOk, ringkasan }: {
-  id: string; resiNo: string; lunas: boolean; metode: string; total: number; bisaCatat: boolean; bisaUbah: boolean; codOk: boolean; ringkasan: string;
+export default function SerahTerimaBar({ id, resiNo, lunas, metode, total, bisaCatat, bisaUbah, ringkasan }: {
+  id: string; resiNo: string; lunas: boolean; metode: string; total: number; bisaCatat: boolean; bisaUbah: boolean; ringkasan: string;
 }) {
   const toast = useToast();
   const formMetode = useRef<HTMLFormElement>(null);
@@ -46,8 +46,8 @@ export default function SerahTerimaBar({ id, resiNo, lunas, metode, total, bisaC
           <form ref={formMetode} action={ubahMetodeSerahTerima} className="sth-metode" aria-label="Cara bayar">
             <input type="hidden" name="id" value={id} />
             {METODE.map((m) => (
-              <label key={m.k} className={`sth-opsi ${metode === m.k ? "on" : ""}`} style={m.k === "COD" && !codOk ? { opacity: 0.5 } : undefined} title={m.k === "COD" && !codOk ? "COD hanya untuk tujuan Sulawesi Selatan" : undefined}>
-                <input type="radio" name="bayar" value={m.k} defaultChecked={metode === m.k} disabled={!bisaUbah || (m.k === "COD" && !codOk)} onChange={() => formMetode.current?.requestSubmit()} /> {m.t}
+              <label key={m.k} className={`sth-opsi ${metode === m.k ? "on" : ""}`}>
+                <input type="radio" name="bayar" value={m.k} defaultChecked={metode === m.k} disabled={!bisaUbah} onChange={() => formMetode.current?.requestSubmit()} /> {m.t}
               </label>
             ))}
           </form>

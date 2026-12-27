@@ -66,7 +66,6 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
   const m3 = s.items.reduce((a, x) => a + (Number(x.lCm ?? 0) * Number(x.wCm ?? 0) * Number(x.hCm ?? 0)) / 1e6, 0);
   const waktuSerah = s.events?.find((e) => e.status === "DELIVERED")?.at ?? new Date().toISOString();
   const bisaCatat = me.role === "MITRA_POS" || me.role === "SUPER_ADMIN";
-  const codOk = true; // aturan armada Kamil dijaga di database
 
   const barang = d.rincian.length ? d.rincian : [{ nama: d.isi ?? "Barang kiriman", qty: d.koli }];
   const ringkasan = [
@@ -85,7 +84,7 @@ export default async function SerahTerima({ params }: { params: Promise<{ id: st
     <main className="wrap section stack sth-halaman">
       <FlashToast />
       <BackLink href={`/app/resi/${id}`} ke="detail resi" />
-      <SerahTerimaBar id={id} resiNo={d.resiNo} lunas={lunas} metode={cara} total={total} bisaCatat={bisaCatat} bisaUbah={bisaCatat && s.status !== "DELIVERED"} codOk={codOk} ringkasan={ringkasan} />
+      <SerahTerimaBar id={id} resiNo={d.resiNo} lunas={lunas} metode={cara} total={total} bisaCatat={bisaCatat} bisaUbah={bisaCatat && s.status !== "DELIVERED"} ringkasan={ringkasan} />
       <RincianToggle />
       <article className="docprint sth-doc rinci-root" data-rinci="1">
         <KopDok />

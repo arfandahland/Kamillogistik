@@ -3,17 +3,16 @@ import type { Data } from "./panduan-lanjutan";
 /** Artikel 61 sampai 70: kiriman khusus, persiapan, pelacakan, biaya, dan bisnis. Tanpa angka tarif: perkiraan biaya selalu lewat kalkulator ongkir. */
 export const DATA_D: Data[] = [
   {
-    s: "kirim-barang-cod-di-sulawesi-selatan", t: "Kirim Barang COD di Sulawesi Selatan: Cara Kerja dan Syarat", h: "Kirim barang COD di Sulawesi Selatan: cara kerja, syarat, dan hal yang perlu dipahami",
-    d: "Cara kerja kiriman COD (bayar di tempat) untuk tujuan di Sulawesi Selatan: siapa yang membayar, kapan uang dicatat, dan tips agar penerima siap saat barang tiba.",
-    i: "COD berarti biaya dibayar penerima ketika barang tiba. Layanan ini membantu penjual dan pembeli yang belum terbiasa transfer, tetapi hanya tersedia untuk tujuan tertentu di Sulawesi Selatan.",
+    s: "kirim-barang-cod-di-sulawesi-selatan", t: "Apakah Bisa Kirim Barang COD? Cara Bayar di Kamil Logistik", h: "COD tidak lagi tersedia: cara membayar kiriman Anda",
+    d: "Kamil Logistik tidak melayani COD (bayar tunai ke kurir). Pembayaran lewat transfer atau tunai di kantor cabang, dan barang diserahkan setelah tagihan lunas.",
+    i: "Kami tidak lagi melayani COD. Uang tidak dibayarkan kepada Driver. Anda tetap bisa memilih siapa yang membayar: pengirim di kantor asal, atau penerima lewat transfer ke rekening perusahaan sebelum barang diserahkan.",
     b: [
-      ["Apa itu COD pada ekspedisi", "Pada COD, pengirim tidak membayar di awal. Biaya dibayar penerima saat barang diserahkan, dan uangnya dicatat petugas yang mengantar."],
-      ["Di mana COD tersedia", "COD kami batasi untuk tujuan di Sulawesi Selatan. Untuk tujuan lain, pembayaran dilakukan di awal lewat transfer atau tunai. Pastikan alamat tujuan Anda termasuk dengan bertanya lewat WhatsApp."],
-      ["Hal yang perlu disiapkan penerima", "Penerima perlu siap membayar saat barang tiba dan bisa dihubungi.", ["Nomor telepon aktif di label barang.", "Uang tunai atau kesiapan transfer saat petugas datang.", "Seseorang yang ada di alamat pada jam antar."]],
-      ["Mencegah kiriman COD gagal", "Kabari penerima bahwa barang berstatus COD dan sebutkan perkiraan nominalnya. Kiriman COD yang ditolak membuat barang kembali dan menambah biaya."],
-      ["Pelacakan tetap berlaku", "Seperti kiriman lain, resi COD bisa dilacak tanpa login sehingga pengirim dan penerima tahu posisi barang."],
+      ["Cara membayar", "Pembayaran dilakukan lewat transfer atau tunai di kantor cabang.", ["Pengirim membayar di kantor asal saat menyerahkan barang.", "Penerima membayar di kota tujuan lewat transfer ke rekening perusahaan atau di kantor cabang."]],
+      ["Kapan barang diserahkan", "Barang yang belum lunas disimpan di gudang tujuan. Setelah pembayaran dikonfirmasi, barang bisa diantar atau diambil."],
+      ["Jangan membayar ke Driver", "Driver tidak menerima uang. Bayar hanya ke rekening resmi perusahaan atau di kantor cabang, dan simpan bukti bayarnya."],
+      ["Pelacakan", "Resi bisa dilacak tanpa login sehingga pengirim dan penerima tahu posisi barang."],
     ],
-    f: [["Siapa yang membayar ongkir pada COD?", "Penerima membayar saat barang tiba, sesuai nominal yang disepakati dan tercantum pada resi."], ["Apakah COD tersedia ke semua kota?", "Tidak. COD hanya untuk tujuan tertentu di Sulawesi Selatan. Konfirmasi tujuan Anda sebelum mengirim."]],
+    f: [["Apakah bisa COD?", "Tidak. COD tidak tersedia untuk semua tujuan."], ["Bolehkah penerima yang membayar ongkir?", "Boleh. Penerima membayar lewat transfer atau di kantor cabang tujuan sebelum barang diserahkan."]],
     l: ["cargo-darat", "cargo-laut"],
   },
   {

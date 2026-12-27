@@ -38,6 +38,7 @@ SELECT x::uuid, 'AT_DEST_HUB', (SELECT name FROM branches_partners WHERE id = cu
 FROM unnest(ARRAY[current_setting('t.r1'), current_setting('t.r2')]) x;
 UPDATE shipments SET qc_status = 'LOLOS' WHERE id IN (current_setting('t.r1')::uuid, current_setting('t.r2')::uuid);
 SELECT t.as_user(current_setting('t.hm')::uuid);
+SELECT t.bayar();  -- 228: lunas dulu sebelum barang keluar
 DO $$ DECLARE l jsonb; a jsonb; BEGIN
   l := public.sortir_list();
   ASSERT (l->>'hub')::boolean AND jsonb_array_length(l->'resi') >= 2, 'antrean sortir berisi dua resi: ' || l::text;

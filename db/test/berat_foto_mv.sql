@@ -144,6 +144,7 @@ SELECT t.fails($$select public.mv_selesai_terima(current_setting('t.al')::uuid, 
 SELECT t.as_user(current_setting('t.mvm')::uuid);
 SELECT t.fails($$select public.mv_selesai_terima(current_setting('t.al')::uuid, 'Sari', 'data:image/jpeg;base64,/9j/AAAA', NULL)$$, 'bukan tanggung jawab');
 SELECT t.as_user(current_setting('t.mv')::uuid);
+SELECT t.bayar();  -- 228: lunas dulu sebelum barang keluar
 DO $$ DECLARE r jsonb; BEGIN
   r := public.mv_selesai_terima(current_setting('t.al')::uuid, 'Sari', 'data:image/jpeg;base64,/9j/AAAA', NULL);
   ASSERT r->>'status' = 'DELIVERED', 'selesai: ' || r::text;

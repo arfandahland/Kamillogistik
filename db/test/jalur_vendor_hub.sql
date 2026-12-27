@@ -38,6 +38,7 @@ RESET ROLE;
 DO $$ BEGIN ASSERT (SELECT dest_id = current_setting('t.tl')::uuid AND leg_from_id = current_setting('t.mk')::uuid FROM shipments WHERE id = current_setting('t.rs')::uuid), 'diteruskan: leg dari Makassar ke kota akhir'; END $$;
 -- MV Makassar mengalokasikan leg ke vendor
 SELECT t.as_user(current_setting('t.mm')::uuid);
+SELECT t.bayar();  -- 228: lunas dulu sebelum barang keluar
 DO $$ DECLARE a jsonb; BEGIN
   a := public.mv_alloc_add_leg(current_setting('t.rs')::uuid, current_setting('t.vk')::uuid, false, 'Vendor sesuai PKS');
   PERFORM set_config('t.al', a->>'id', false);

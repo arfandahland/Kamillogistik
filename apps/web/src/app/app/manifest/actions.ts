@@ -107,10 +107,10 @@ export async function berangkatManifest(fd: FormData) {
 }
 export async function serahkanKurirSemua(fd: FormData) {
   const id = str(fd, "id");
-  const r = await staffRpc<{ diserahkan: number }>("handover_bulk", { p_manifest: id, p_to_user: str(fd, "kurir") });
+  const r = await staffRpc<{ diserahkan: number; terkunci?: number }>("handover_bulk", { p_manifest: id, p_to_user: str(fd, "kurir") });
   revalidatePath(`/app/manifest/${id}`);
   if (r.error) back(id, "e", r.error);
-  back(id, "ok", `${r.data?.diserahkan ?? ""} resi diserahkan ke driver. Driver tinggal menerima semuanya di menu Serah terima.`);
+  back(id, "ok", `${r.data?.diserahkan ?? ""} resi diserahkan ke driver. Driver tinggal menerima semuanya di menu Serah terima.${r.data?.terkunci ? ` ${r.data.terkunci} resi TIDAK diserahkan karena belum lunas.` : ""}`);
 }
 export async function tibaManifest(fd: FormData) {
   const id = str(fd, "id");

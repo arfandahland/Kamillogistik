@@ -27,8 +27,8 @@ import { LABEL_PACKING } from "@/lib/ketentuan";
 import { catatTerima, lanjut, periksa, serahkan, terima, timbang } from "../../actions";
 import { simpanKetentuan, simpanTagihanKasir, simpanTagihanUnit } from "../../actions";
 import FotoBarangKartu from "@/components/FotoBarangKartu";
-import { catatCod } from "../../cod/actions";
-import { kasirCatatBayar } from "../../bayar-tujuan/actions";
+import TombolKonfirmasi from "@/components/ui/Konfirmasi";
+import { kasirCatatBayar, lepasBarang } from "../../bayar-tujuan/actions";
 import BackLink from "@/components/BackLink";
 
 type Detail = {
@@ -47,7 +47,7 @@ type Detail = {
   invoice: { invoiceNo: string; total: number; status: string; dueDate: string | null; billingRule?: string | null; tempoDays?: number | null; hardcopyAt?: string | null; calc: any } | null;
 };
 
-type PayInfo = { gerbang: boolean; tidakPerlu: string | null; sudahBayar: boolean; konfirmasi: { metode: string; jumlah: number | null; at: string; oleh: string | null; catatan: string | null } | null; loket: { metode: string; jumlah: number; referensi: string | null; at: string; oleh: string | null; jenis: string }[] | null };
+type PayInfo = { gerbang: boolean; tidakPerlu: string | null; sudahBayar: boolean; konfirmasi: { metode: string; jumlah: number | null; at: string; oleh: string | null; catatan: string | null } | null; loket: { metode: string; jumlah: number; referensi: string | null; at: string; oleh: string | null; jenis: string }[] | null; darurat?: { at: string; alasan: string; oleh: string | null } | null };
 const METODE_BAYAR: Record<string, string> = { TUNAI: "Tunai", TRANSFER: "Transfer", SUDAH_DI_ASAL: "Sudah dibayar di asal" };
 
 type Pod = { source?: string; receiverName: string; photo: string; signature: string; signedAt: string; lat: number | null; lng: number | null; by: string | null; condition?: string | null; conditionNote?: string | null; paperSigned?: boolean };
@@ -220,11 +220,18 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
           <div className="card stack">
             <h2 style={{ margin: 0 }}>Pembayaran</h2>
             {bayar.tidakPerlu === "PKS" && <p className="muted small" style={{ margin: 0 }}>Mitra PKS: tidak ada gerbang bayar. Finance Pusat menagih lewat invoice dengan tempo 30 hari setelah Surat Jalan Kembali terkonfirmasi.</p>}
-            {bayar.tidakPerlu === "COD" && <p className="muted small" style={{ margin: 0 }}>COD: uang dibayar ke driver saat barang diantar, lalu disetor lewat Setoran COD.</p>}
             {bayar.gerbang && (
               <div className="row" style={{ gap: 8, alignItems: "flex-start", flexDirection: "column" }}>
-                <span className={`pill ${bayar.sudahBayar ? "ok" : "bad"}`}>{bayar.sudahBayar ? "Sudah bayar" : "Belum bayar"}</span>
-                <span className="muted small">{bayar.sudahBayar ? "Pembayaran sudah dikonfirmasi." : "Belum lunas: tetap boleh diantar, tagih pembayarannya (Admin Keuangan cabang tujuan menandai Sudah Bayar bila sudah diterima)."}</span>
+                <span className={`pill ${bayar.sudahBayar ? "ok" : "bad"}`}>{bayar.sudahBayar ? "Sudah lunas" : "BELUM LUNAS"}</span>
+                <span className="muted small">{bayar.sudahBayar ? "Pembayaran sudah tercatat." : "Barang terkunci: tidak boleh keluar dari gudang tujuan sebelum lunas (Admin Keuangan cabang tujuan menandai Sudah Bayar, atau Kasir cabang asal mencatat pembayarannya)."}</span>
+                {bayar.darurat && <span className="err">Dilepas darurat oleh {bayar.darurat.oleh ?? "Pemilik"} · {tanggalWaktu(bayar.darurat.at)} · {bayar.darurat.alasan}. Tagihan belum dibayar.</span>}
+                {!bayar.sudahBayar && !bayar.darurat && ["OWNER", "SUPER_ADMIN"].includes(role as string) && s.status !== "DELIVERED" && (
+                  <details><summary className="btn ghost sm" style={{ cursor: "pointer" }}>Lepas barang (darurat)</summary>
+                    <form action={lepasBarang} className="stack" style={{ gap: 6, marginTop: 8 }}><input type="hidden" name="id" value={s.id} />
+                      <label className="f" htmlFor="lepas-alasan">Alasan (wajib, tercatat di riwayat)</label>
+                      <input id="lepas-alasan" name="alasan" required minLength={10} maxLength={300} autoComplete="off" />
+                      <TombolKonfirmasi judul="Lepas barang yang belum lunas?" pesan="Barang boleh keluar walaupun belum dibayar. Tagihannya tetap harus ditagih." labelYa="Ya, lepas" steps={["Mencatat…"]}>Lepas barang ini</TombolKonfirmasi>
+                    </form></details>)}
               </div>
             )}
             {bayar.konfirmasi && <p className="muted small" style={{ margin: 0 }}>Dikonfirmasi {bayar.konfirmasi.oleh ?? "Admin Keuangan"} · {METODE_BAYAR[bayar.konfirmasi.metode] ?? bayar.konfirmasi.metode}{bayar.konfirmasi.jumlah ? ` ${rupiah(bayar.konfirmasi.jumlah)}` : ""} · {tanggalWaktu(bayar.konfirmasi.at)}{bayar.konfirmasi.catatan ? ` · ${bayar.konfirmasi.catatan}` : ""}</p>}
@@ -370,18 +377,6 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
           </LipatHP>
         )}
 
-        {s.details?.extra?.caraBayar === "COD" && ["DRIVER", "CONTAINER_DRIVER"].includes(role) && s.status !== "CANCELLED" && (
-          <form action={catatCod} className="card stack">
-            <h2>Uang COD</h2>
-            <p className="muted small">Catat uang yang Anda terima dari penerima. Ini hanya catatan, boleh dibuat sebelum invoice terbit: tagihan baru lunas setelah Finance Pusat mengonfirmasi uangnya. Serahkan uang ke Finance.</p>
-            <input type="hidden" name="id" value={s.id} />
-            <div className="rbrow dua">
-              <div className="rbf"><label className="f" htmlFor="cod-jumlah">Uang diterima (Rp)</label><input id="cod-jumlah" name="jumlah" inputMode="numeric" required /></div>
-              <div className="rbf"><label className="f" htmlFor="cod-cat">Catatan</label><input id="cod-cat" name="catatan" maxLength={200} /></div>
-            </div>
-            <SubmitButton className="btn">Catat COD diterima</SubmitButton>
-          </form>
-        )}
 
         {(() => {
           const sudah = s.items.filter((x) => x.weightKg != null).length;

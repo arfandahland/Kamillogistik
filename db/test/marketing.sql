@@ -1,4 +1,7 @@
 \set ON_ERROR_STOP on
+-- 228: skenario COD di berkas ini meniru data lama (sebelum COD ditutup), jadi penjaganya dimatikan sementara.
+RESET ROLE;
+ALTER TABLE public.shipments DISABLE TRIGGER trg_tolak_cod;
 -- 114: Sales Marketing (akun, Kasir memilih marketing per resi, dasbor/laporan/target, batas hak akses).
 RESET ROLE;
 SELECT set_config('t.jkt', (SELECT id::text FROM public.branches_partners WHERE code='JKT'), false),
@@ -83,4 +86,5 @@ SELECT t.as_user(current_setting('t.ma')::uuid);
 SELECT t.fails($$select public.resi_set_bayar(current_setting('t.r2')::uuid, 'TRANSFER')$$, 'izin');
 RESET ROLE;
 DO $$ BEGIN ASSERT (SELECT extra->>'caraBayar' FROM public.shipments WHERE id = current_setting('t.r2')::uuid) = 'COD', 'cara bayar tersimpan COD'; END $$;
-
+RESET ROLE;
+ALTER TABLE public.shipments ENABLE TRIGGER trg_tolak_cod;

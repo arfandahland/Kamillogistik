@@ -8,7 +8,7 @@ export const ROLE_MENUS: Record<string, string[]> = {
   HUB_MANAGER: ["Beranda", "Timbang", "Pindai", "Sortir", "Pusat"],
   DEPO_CURAH: ["Beranda", "Masuk", "Pindai", "Muat", "Pusat"],
   DEPO_KONTAINER: ["Beranda", "Masuk", "Pindai", "Muat", "Pusat"],
-  DRIVER: ["Beranda", "Tugas", "Pindai", "COD", "Akun"],
+  DRIVER: ["Beranda", "Tugas", "Pindai", "Akun"],
   FINANCE: ["Beranda", "Tagihan", "Keuangan", "Laporan", "Pusat"],
   CS_SALES: ["Beranda", "Cari", "Jemput", "Klaim", "Terlambat", "Pusat"],
   MARKETING: ["Penjualan", "Prospek", "Penawaran", "Akun"],

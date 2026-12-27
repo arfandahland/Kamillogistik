@@ -92,6 +92,7 @@ SELECT t.fails($$select public.shipment_close(current_setting('t.ra')::uuid, 'x'
 SELECT t.as_user('00000000-0000-0000-0000-00000000000b');
 SELECT t.fails($$select public.shipment_close(current_setting('t.ra')::uuid, NULL, 'javascript:alert(1)')$$, 'https');
 SELECT t.fails($$select public.shipment_close(current_setting('t.ra')::uuid, NULL, 'http://contoh.id/bukti')$$, 'https');
+SELECT t.bayar();  -- 228: lunas dulu sebelum barang keluar
 DO $$ DECLARE g jsonb; BEGIN
   PERFORM public.shipment_close(current_setting('t.ra')::uuid, 'Foto di grup WA tujuan', 'https://drive.contoh.id/f/abc123');
   g := public.staff_get_shipment(current_setting('t.ra')::uuid);

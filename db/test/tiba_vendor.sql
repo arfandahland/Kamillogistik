@@ -37,6 +37,7 @@ SELECT t.as_anon();
 SELECT t.fails($$select public.vendor_link_deliver(repeat('cd', 24), '', 'data:image/jpeg;base64,/9j/BBBB', NULL, 'Sopir Vendor')$$, 'nama penerima');
 SELECT t.fails($$select public.vendor_link_deliver(repeat('cd', 24), 'Siti', 'data:image/png;base64,AAAA', NULL, 'Sopir Vendor')$$, 'JPEG');
 -- Migrasi 135: resi belum lunas hanya diberi tanda; link vendor tetap bisa menyerahkan barang.
+SELECT t.bayar();  -- 228: lunas dulu sebelum barang keluar
 DO $$ BEGIN ASSERT public.vendor_link_deliver(repeat('ef', 24), 'Siti', 'data:image/jpeg;base64,/9j/CCCC', NULL, 'Sopir Vendor')->>'status' = 'DELIVERED', 'belum lunas tidak mengunci link vendor'; END $$;
 -- berhasil
 DO $$ DECLARE r jsonb; BEGIN
