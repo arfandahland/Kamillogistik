@@ -584,4 +584,4 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - **Stok:** Kepala Gudang langsung melihat barang yang sudah ditimbang dan siap diproses lanjut.
 - **Sortir:** Kepala Gudang yang memilih armada Kamil atau MV (migrasi 225). Darat langsung dari Jakarta ke Kalimantan: vendor diatur MV.
 - **Kendala tersering:** barang rusak atau cacat saat diterima gudang, dijemput driver, atau diserahkan ke Manajer Operasional. Foto kondisi tersedia di layar Terima barang (belum diwajibkan, menunggu keputusan).
-- **Belum selesai:** merapikan ulang formulir Buat resi (Kasir).
+- **Formulir Buat resi:** isian tidak hilang bila server menolak; nomor WhatsApp dan jumlah rincian diperiksa sebelum lanjut; skema layanan dua kolom; isian jarang dipakai (biaya lain-lain, kode PT, barang berbahaya) dilipat.

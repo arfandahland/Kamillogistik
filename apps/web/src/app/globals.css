@@ -3929,3 +3929,8 @@ body:has(.lp-wrap) { background: #062c26; }
 .kelkotak { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 0; min-width: 0; }
 .pil2 button { min-height: 52px; border: 0; border-radius: 99px; background: transparent; font: inherit; font-weight: 800; color: var(--ink); cursor: pointer; }
 .pil2 button.on { background: var(--grad-teal, #0d9488); color: #fff; }
+
+/* Skema layanan di form resi: dua kolom supaya ringkas di HP. */
+.kchips.skema4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kchips.skema4 > legend, .kchips.skema4 > .hint { grid-column: 1 / -1; }
+.rbopsi > * + * { margin-top: 10px; }

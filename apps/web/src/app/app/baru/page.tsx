@@ -15,6 +15,7 @@ import MetodeBayar from "@/components/MetodeBayar";
 import RincianBarang from "@/components/RincianBarang";
 import SuratJalanField from "@/components/SuratJalanField";
 import SumberPelanggan from "@/components/SumberPelanggan";
+import FormTahan from "@/components/FormTahan";
 import LangkahResi from "@/components/LangkahResi";
 import { randomUUID } from "node:crypto";
 import { buatResi } from "../actions";
@@ -81,7 +82,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
         </div>)}
       {e && <div className="err" role="alert">{e}</div>}
       {tujuan.length === 0 ? <section className="card"><p className="muted" style={{ margin: 0 }}>Belum ada gudang tujuan yang aktif. Hubungi pemilik.</p></section> : (
-        <form className="rbform" action={buatResi}>
+        <FormTahan className="rbform" action={buatResi}>
           <input type="hidden" name="ref" value={randomUUID()} />
           <input type="hidden" name="masuk" value="DROPOFF" />
           {dep && <input type="hidden" name="depo" value={dep.id} />}
@@ -185,21 +186,21 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
                 <p className="hint" style={{ margin: 0 }}>Bila memakai asuransi, isi Nilai barang di atas dan catat biayanya di Biaya lain-lain.</p>
                 <label className="rbcek"><input type="checkbox" name="setuju" required /> Pelanggan sudah diberi tahu ketentuan pengiriman (packing kayu, asuransi, batas tanggung jawab) dan menyetujui pilihannya.</label>
               </fieldset>
-              <fieldset className="rbf rincian" aria-label="Biaya lain-lain">
-                <legend className="f">Biaya lain-lain (boleh kosong)</legend>
-                <p className="hint" style={{ margin: 0 }}>Misalnya packing kayu, buruh bongkar, asuransi, atau penerusan daerah. Terhitung ke tagihan pelanggan lewat invoice Finance Pusat.</p>
+              <details className="rbopsi">
+                <summary>Biaya lain-lain (boleh kosong)</summary>
+                <p className="hint" style={{ margin: 0 }}>Misalnya packing kayu, buruh bongkar, asuransi, atau penerusan daerah. Masuk ke tagihan pelanggan.</p>
                 {[0, 1, 2].map((i) => (
                   <div className="rbrow rincian-baris" key={i}>
                     <input name="bl_ket" maxLength={80} placeholder={i === 0 ? "Keterangan, mis. Packing kayu" : "Keterangan"} aria-label={`Keterangan biaya lain ${i + 1}`} />
                     <input name="bl_jml" inputMode="numeric" placeholder="Rp" aria-label={`Jumlah biaya lain ${i + 1} (Rp)`} />
                   </div>
                 ))}
-              </fieldset>
+              </details>
               <div className="rbf">
                 <label className="f" htmlFor="catatan">Catatan kondisi barang (boleh kosong)</label>
                 <input id="catatan" name="catatan" placeholder="Contoh: dus sedikit penyok" />
               </div>
-              <p className="hint"><b>Berat dan harga boleh dikosongkan.</b> Harga sebenarnya ditentukan setelah ukuran dan berat diketahui di gudang; belum tahu ukurannya, tidak perlu diisi sekarang. Berat dan ukuran bukan tugas Kasir: untuk barang umum, petugas gudang mencatatnya dengan memindai barcode tiap barang. Harga diisi Kasir saat membuat invoice. Data ini ikut terbaca semua petugas yang memproses resi.</p>
+              <p className="hint"><b>Berat dan ukuran tidak perlu diisi Kasir.</b> Petugas gudang yang mencatatnya.</p>
             </section>
             <section className="rbsek rbblok" id="b5">
               <h2 className="tbjudul">Jadwal dan pembayaran</h2>
@@ -221,7 +222,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
               <p className="hint">Semua isian di atas ikut terbaca petugas gudang, driver, dan Finance pada resi ini.</p>
             </section>
           </LangkahResi>
-        </form>
+        </FormTahan>
       )}
       {kasir && (
         <section className="stack" aria-label="Antrean gudang dan stok resi">

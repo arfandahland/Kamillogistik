@@ -11,7 +11,11 @@ export default function RincianBarang() {
       const f = document.getElementById("rincian-barang");
       const q = Array.from(f?.querySelectorAll<HTMLInputElement>("input[name=rin_qty]") ?? []);
       setTotal(q.reduce((a, i) => a + (Number(i.value) || 0), 0));
-      setKoli(Number((document.getElementById("jumlah") as HTMLInputElement | null)?.value) || 1);
+      const jml = Number((document.getElementById("jumlah") as HTMLInputElement | null)?.value) || 1;
+      setKoli(jml);
+      // Kasir tidak bisa lanjut selama rincian belum cocok dengan jumlah koli.
+      const t = q.reduce((a, i) => a + (Number(i.value) || 0), 0);
+      q[0]?.setCustomValidity(t > 0 && t !== jml ? `Jumlah rincian ${t}, jumlah barang ${jml}. Harus sama.` : "");
     };
     hitung();
     document.addEventListener("input", hitung);

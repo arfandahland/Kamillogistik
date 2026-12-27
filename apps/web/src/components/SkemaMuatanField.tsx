@@ -19,7 +19,7 @@ export default function SkemaMuatanField({ kodePt = "", berbahaya = false }: { k
   const aktif = pilihan.some((m) => m.v === muatan) ? muatan : (pilihan[0]?.v ?? "LCL");
   return (
     <>
-      <fieldset className="kchips rbf" aria-label="Skema layanan">
+      <fieldset className="kchips rbf skema4" aria-label="Skema layanan">
         <legend className="f">Skema layanan</legend>
         {SKEMA.map((s) => (
           <label key={s.v} className={`kchip ${skema === s.v ? "on" : ""}`}><input type="radio" name="skema" value={s.v} checked={skema === s.v} onChange={() => setSkema(s.v)} required /> <b>{s.v}</b></label>
@@ -43,16 +43,15 @@ export default function SkemaMuatanField({ kodePt = "", berbahaya = false }: { k
           </div>
         )}
       </div>
-      <div className="rbrow">
+      <details className="rbopsi" open={!!kodePt || berbahaya}>
+        <summary>Kiriman perusahaan atau barang berbahaya (boleh dilewati)</summary>
         <div className="rbf">
           <label className="f" htmlFor="kodePt">Kode atau nama PT (korporat/mitra)</label>
           <input id="kodePt" name="kodePt" defaultValue={kodePt} maxLength={40} autoComplete="off" placeholder="Contoh: CBN" />
           <small className="hint">Isi bila barang kiriman langsung perusahaan atau mitra. Cukup kodenya.</small>
         </div>
-        <div className="rbf">
-          <label className="kchip" style={{ alignSelf: "end" }}><input type="checkbox" name="berbahaya" value="true" defaultChecked={berbahaya} /> Barang berbahaya</label>
-        </div>
-      </div>
+        <label className="kchip"><input type="checkbox" name="berbahaya" value="true" defaultChecked={berbahaya} /> Barang berbahaya</label>
+      </details>
     </>
   );
 }
