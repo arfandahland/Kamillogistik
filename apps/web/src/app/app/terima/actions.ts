@@ -6,7 +6,7 @@ import { staffRpc } from "@/lib/supabase/server";
 /** Satu langkah: terima, ukur tiap barang, QC, dan tempatkan. Resi lalu otomatis menjadi stok siap muat. */
 export async function prosesGudangAsal(fd: FormData) {
   const id = String(fd.get("id") ?? "");
-  const n = Math.min(500, Math.max(0, Number(fd.get("n") ?? 0)));
+  const n = Math.min(1000, Math.max(0, Number(fd.get("n") ?? 0)));
   const items: Record<string, string>[] = [];
   for (let i = 0; i < n; i++) {
     const kode = String(fd.get(`k${i}`) ?? "");
