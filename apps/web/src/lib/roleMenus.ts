@@ -6,8 +6,8 @@
 export const ROLE_MENUS: Record<string, string[]> = {
   MITRA_POS: ["Beranda", "Resi", "Pindai", "Kas", "Pusat"],
   HUB_MANAGER: ["Beranda", "Timbang", "Pindai", "Sortir", "Pusat"],
-  DEPO_CURAH: ["Beranda", "Masuk", "Pindai", "Muat", "Pusat"],
-  DEPO_KONTAINER: ["Beranda", "Masuk", "Pindai", "Muat", "Pusat"],
+  DEPO_CURAH: ["Beranda", "Akan tiba", "Muatan", "Pindai", "Masuk", "Kapal"],
+  DEPO_KONTAINER: ["Beranda", "Akan tiba", "Kontainer", "Pindai", "Masuk", "Kapal"],
   DRIVER: ["Beranda", "Tugas", "Pindai", "Akun"],
   FINANCE: ["Beranda", "Tagihan", "Keuangan", "Laporan", "Pusat"],
   CS_SALES: ["Beranda", "Cari", "Jemput", "Klaim", "Terlambat", "Pusat"],

@@ -45,7 +45,7 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
     : me.role === "DRIVER"
     ? [{ href: "/app", label: "Tugas", icon: "box", also: ["/app/tugas"] }, { href: "/app/serah", label: "Serah", icon: "swap", badge: pending }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }, { href: "/app/catat", label: "Catat", icon: "plus" }, { href: "/app/riwayat", label: "Riwayat", icon: "chart" }]
     : me.role === "DEPO"
-    ? [{ href: "/app", label: "Beranda", icon: "home", also: ["/app/depo/masuk", "/app/depo/langsung"] }, { href: "/app/depo/muat", label: "Muat", icon: "box" }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/kapal", label: "Kapal", icon: "ship" }]
+    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/depo/masuk", label: "Akan tiba", icon: "down" }, { href: "/app/depo/muat", label: me.depoJenis === "CURAH" ? "Muatan" : "Kontainer", icon: "box", also: ["/app/manifest", "/app/timbang"] }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }, { href: "/app/depo/langsung", label: "Masuk", icon: "plus" }, { href: "/app/kapal", label: "Kapal", icon: "ship" }]
     : me.role === "CS_SALES"
     ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/klaim", label: "Klaim", icon: "shield" }]
     : me.role === "MV" || me.role === "MV_MASTER"

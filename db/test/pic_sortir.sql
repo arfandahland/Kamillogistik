@@ -125,10 +125,16 @@ END $$;
 SELECT t.as_user('00000000-0000-0000-0000-0000000000d1');
 SELECT t.fails($$select public.pic_pindah_curah(current_setting('t.pm')::uuid, current_setting('t.prb'), 'penuh')$$, 'tidak diserahkan');
 SELECT t.as_user('00000000-0000-0000-0000-0000000000d2');
-SELECT t.fails($$select public.pic_pindah_curah(current_setting('t.pm')::uuid, 'KML-TIDAK-ADA-0000', 'penuh')$$, 'tidak ada di manifest');
+SELECT t.fails($$select public.pic_pindah_curah(current_setting('t.pm')::uuid, 'KML-TIDAK-ADA-0000', 'Kontainer penuh')$$, 'tidak ada di manifest');
+SELECT t.fails($$select public.pic_pindah_curah(current_setting('t.pm')::uuid, current_setting('t.prb'), 'penuh')$$, 'Alasan pemindahan wajib');
 DO $$ DECLARE r jsonb; BEGIN
   r := public.pic_pindah_curah(current_setting('t.pm')::uuid, current_setting('t.prb'), 'Kontainer sudah penuh');
   ASSERT (r->>'koli')::int = 1 AND (r->>'sisaResi')::int = 1, 'resi pindah: ' || r::text;
+END $$;
+DO $$ DECLARE v jsonb; BEGIN
+  ASSERT EXISTS (SELECT 1 FROM jsonb_array_elements(public.depo_alihan()) x WHERE x->>'resiNo' = current_setting('t.prb')), '230: tampil di daftar alihan';
+  v := public.manifest_verifikasi(current_setting('t.pm')::uuid);
+  ASSERT v ? 'resi' AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements(v->'resi') x WHERE x->>'resiNo' = current_setting('t.prb')) AND jsonb_array_length(v->'resi') >= 1, '230: lembar verifikasi: ' || v::text;
 END $$;
 RESET ROLE;
 DO $$ BEGIN
@@ -139,7 +145,7 @@ DO $$ BEGIN
 END $$;
 SELECT t.as_user('00000000-0000-0000-0000-0000000000d2');
 -- Resi terakhir tidak boleh dikeluarkan (manifest kosong), dan setelah dikunci pemindahan ditolak
-SELECT t.fails($$select public.pic_pindah_curah(current_setting('t.pm')::uuid, current_setting('t.pra'), 'penuh')$$, 'satu-satunya resi');
+SELECT t.fails($$select public.pic_pindah_curah(current_setting('t.pm')::uuid, current_setting('t.pra'), 'Kontainer penuh')$$, 'satu-satunya resi');
 DO $$ BEGIN PERFORM public.pic_kunci_kontainer(current_setting('t.pm')::uuid, 'MSKU7654321', 'SEG98765', NULL); END $$;
-SELECT t.fails($$select public.pic_pindah_curah(current_setting('t.pm')::uuid, current_setting('t.prb'), 'penuh')$$, 'sudah dikunci');
+SELECT t.fails($$select public.pic_pindah_curah(current_setting('t.pm')::uuid, current_setting('t.prb'), 'Kontainer penuh')$$, 'sudah dikunci');
 RESET ROLE;

@@ -10,9 +10,9 @@ const PINDAI: LangkahTur = { judul: "Pindai label barang", teks: "Arahkan kamera
 export const TUR: Record<string, LangkahTur[]> = {
   DEPO: [
     { judul: "Selamat datang, PIC Depo", teks: "Anda PIC Kontainer atau PIC Curah. Tugas Anda: menerima manifest dari Driver, menyortir barang sesuai surat jalan, mengunci kontainer (PIC Kontainer) atau mengisi kapal dan tonase (PIC Curah), lalu menekan Berlayar." },
-    { judul: "Terima, sortir, kunci", teks: "Buka manifest dari beranda: tekan terima, pindai resi atau barang untuk menyortir, lalu kunci kontainer dengan nomor kontainer dan segel asli. Berlayar baru aktif setelah semuanya selesai." },
+    { judul: "Terima, sortir, kunci", teks: "Buka menu Akan tiba: pilih manifest, tekan terima, pindai resi atau barang untuk menyortir, lalu kunci kontainer dengan nomor kontainer dan segel asli. Berlayar baru aktif setelah semuanya selesai." },
     { judul: "Berlayar dan tiba", teks: "Hanya Anda yang menekan Berlayar untuk manifest yang diserahkan ke Anda. Di pelabuhan tujuan, tekan Sudah sandar, lalu bongkar. Bila ada barang belum dipindai, isi alasan (minimal 10 huruf)." },
-    { judul: "Barang langsung ke depo", teks: "Bila barang datang langsung, catat data awalnya di Langsung. Catatan otomatis diteruskan ke Kasir yang membuat resinya." },
+    { judul: "Barang langsung ke depo", teks: "Bila barang datang langsung, catat data awalnya di menu Masuk. Catatan otomatis diteruskan ke Kasir yang membuat resinya." },
     { judul: "Selisih muatan", teks: "Di rincian manifest, catat barang yang kurang (dengan catatan detail) atau barang fisik yang belum terdata. Tidak perlu membuat resi baru." },
   ],
   MITRA_POS: [
