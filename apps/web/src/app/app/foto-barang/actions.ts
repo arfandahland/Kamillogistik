@@ -31,3 +31,12 @@ export async function hapusFotoBarang(fd: FormData) {
   if (error) kembali(ke, "e", error);
   kembali(ke, "ok", "Foto barang dihapus.");
 }
+
+export async function tampilFotoBarang(fd: FormData) {
+  const id = s(fd, "id"), resi = s(fd, "resi"), ke = s(fd, "kembali") || `/app/resi/${resi}`;
+  const tampil = s(fd, "tampil") === "1";
+  const { error } = await staffRpc("foto_barang_publik", { p_id: id, p_publik: tampil });
+  revalidatePath(`/app/resi/${resi}`);
+  if (error) kembali(ke, "e", error);
+  kembali(ke, "ok", tampil ? "Foto sekarang bisa dilihat pelanggan di Lacak Resi." : "Foto disembunyikan dari pelanggan.");
+}

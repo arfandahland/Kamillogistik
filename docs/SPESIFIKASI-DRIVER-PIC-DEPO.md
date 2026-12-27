@@ -145,7 +145,7 @@ Pindai Resi Induk tidak lagi otomatis menandai semua koli di Depo, gudang tujuan
 1. Temuan 1 dan 2 (hitungan koli dan data offline yang terbuang).
 2. Penugasan hanya oleh Manajer Operasional, peringatan belum lunas, penutupan COD.
 3. PIC Depo: hitung per tumpukan, ukur di depo, pemisahan menu, alihan ke curah, cetakan. **Selesai (migrasi 227 dan 230), kecuali pilih kontainer dari daftar.**
-4. Tarif kendaraan dan foto untuk pelanggan.
+4. Tarif kendaraan dan foto untuk pelanggan. **Selesai (migrasi 231 dan 232).** Foto wajib untuk unit kendaraan belum dipaksakan.
 5. Offline penuh, lalu aplikasi Android untuk GPS.
 
 ## 5. Keputusan yang dibutuhkan

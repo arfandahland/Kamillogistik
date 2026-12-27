@@ -38,7 +38,7 @@ export default async function Track({ params }: P) {
 
   const t = r.body as PublicTrack;
   const nilai = t.status === "DELIVERED" ? await publicRpc<{ canRate: boolean; rated: boolean; stars: number | null }>("public_rating_state", { p_resi: t.resi }) : null;
-  const extra = await publicRpc<{ podPhoto: string | null; via: { hub: string; tujuanAkhir: string } | null; vendorEvents: { label: string; at: string }[]; jadwal?: { kapal: string | null; voyage: string | null; berangkat: string | null; tiba: string | null; pelabuhanMuat: string | null; pelabuhanBongkar: string | null; terjadwal: boolean } | null }>("public_track_extra", { p_resi: t.resi });
+  const extra = await publicRpc<{ podPhoto: string | null; via: { hub: string; tujuanAkhir: string } | null; vendorEvents: { label: string; at: string }[]; foto?: string[]; jadwal?: { kapal: string | null; voyage: string | null; berangkat: string | null; tiba: string | null; pelabuhanMuat: string | null; pelabuhanBongkar: string | null; terjadwal: boolean } | null }>("public_track_extra", { p_resi: t.resi });
   const items = [
     ...t.history.map((h, i) => ({ ...h, kind: i === t.history.length - 1 ? "now" : "done" })),
     ...t.upcoming.map((u) => ({ ...u, detail: "", at: "", location: null as string | null, kind: "todo" })),
@@ -85,6 +85,17 @@ export default async function Track({ params }: P) {
         )}
         {extra?.via && <p style={{ marginTop: 12 }}><Icon name="ship" size={18} /> Barang singgah di hub <b>{extra.via.hub}</b>, lalu diteruskan ke <b>{extra.via.tujuanAkhir}</b>.</p>}
       </div>
+
+      {extra?.foto && extra.foto.length > 0 && (
+        <div className="card">
+          <h2>Foto barang</h2>
+          <div className="fotobarang">
+            {extra.foto.map((f, i) => (
+              <figure key={f}><a href={`/lacak/${encodeURIComponent(t.resi)}/foto/${f}`} target="_blank" rel="noopener">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={`/lacak/${encodeURIComponent(t.resi)}/foto/${f}`} alt={`Foto barang ${i + 1}`} loading="lazy" /></a></figure>
+            ))}
+          </div>
+        </div>
+      )}
 
       {extra && extra.vendorEvents.length > 0 && (
         <div className="card">
