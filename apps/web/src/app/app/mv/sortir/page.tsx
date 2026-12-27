@@ -45,13 +45,15 @@ export default async function SortirMv({ searchParams }: { searchParams: Promise
               <SubmitButton className="btn green" steps={["Menyimpan vendor…"]}>Pilih vendor</SubmitButton>
             </form>
           )}
-          {tulis && x.allocId && x.mode === "DARAT" && x.hpp == null && x.allocStatus === "VENDOR_DIPILIH" && (
+          {tulis && x.allocId && x.hpp == null && x.allocStatus !== "SELESAI" && (
             <form action={simpanHpp} className="stack">
               <input type="hidden" name="back" value={BACK} /><input type="hidden" name="alloc" value={x.allocId} />
-              <div className="rbf"><label className="f" htmlFor={`h-${x.id}`}>HPP (Rp)</label><input id={`h-${x.id}`} name="hpp" inputMode="numeric" required autoComplete="off" /></div>
+              <div className="rbf"><label className="f" htmlFor={`h-${x.id}`}>HPP ruas ini (Rp)</label><input id={`h-${x.id}`} name="hpp" inputMode="numeric" required autoComplete="off" />
+                <p className="hint">{x.mode === "DARAT" ? "Wajib diisi sebelum surat jalan diserahkan." : "Biaya vendor dari gudang hub ke penerima."}</p></div>
               <SubmitButton className="btn ghost" steps={["Menyimpan HPP…"]}>Simpan HPP</SubmitButton>
             </form>
           )}
+          {x.hpp != null && <p className="muted" style={{ margin: 0 }}>HPP ruas ini: <span className="mono">Rp {x.hpp.toLocaleString("id-ID")}</span></p>}
           {tulis && x.allocId && (x.allocStatus === "HPP_DIISI" || (x.allocStatus === "VENDOR_DIPILIH" && x.mode !== "DARAT")) && (
             <form action={serahSjVendor} className="stack">
               <input type="hidden" name="back" value={BACK} /><input type="hidden" name="alloc" value={x.allocId} />
