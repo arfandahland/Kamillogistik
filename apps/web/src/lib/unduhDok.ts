@@ -7,7 +7,16 @@ const nama = (el: HTMLElement) => {
   const k = (el.querySelector(".mono, b") as HTMLElement | null)?.innerText ?? "";
   return slug(`${j}-${k}`);
 };
+type Jembatan = { simpan: (nama: string, jenis: string, base64: string) => void };
 const simpan = (blob: Blob, file: string) => {
+  // Aplikasi Android Driver tidak bisa mengunduh lewat tautan blob: berkas diserahkan ke aplikasinya.
+  const app = (window as unknown as { KamilAndroid?: Jembatan }).KamilAndroid;
+  if (app) {
+    const r = new FileReader();
+    r.onload = () => app.simpan(file, blob.type, String(r.result).split(",")[1] ?? "");
+    r.readAsDataURL(blob);
+    return;
+  }
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = file; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);

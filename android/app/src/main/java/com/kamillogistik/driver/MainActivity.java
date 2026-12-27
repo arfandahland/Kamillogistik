@@ -9,9 +9,14 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.os.PowerManager;
+import android.print.PrintManager;
 import android.provider.MediaStore;
 import android.provider.Settings;
+import android.util.Base64;
+import android.webkit.JavascriptInterface;
+import android.widget.Toast;
 import android.webkit.CookieManager;
 import android.webkit.GeolocationPermissions;
 import android.webkit.PermissionRequest;
@@ -23,6 +28,10 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+
 /** Menampilkan aplikasi petugas Kamil dan menyalakan pengiriman lokasi otomatis. */
 public class MainActivity extends Activity {
     static final String SITUS = "https://kamillogistik.com";
@@ -30,7 +39,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private ValueCallback<Uri[]> pilihBerkas;
     private Uri fotoKamera;
-    private boolean sudahTanya;
+    private boolean sudahTanya, sedangCetak;
 
     @Override
     protected void onCreate(Bundle keadaan) {
@@ -45,6 +54,7 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setUserAgentString(s.getUserAgentString() + " KamilDriver/1.0");
         CookieManager.getInstance().setAcceptCookie(true);
+        web.addJavascriptInterface(new Jembatan(), "KamilAndroid");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -59,6 +69,8 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView v, String url) {
                 CookieManager.getInstance().flush();
+                // Peramban di dalam aplikasi tidak punya dialog cetak sendiri.
+                v.evaluateJavascript("window.print=function(){KamilAndroid.cetak()}", null);
                 String jalur = Uri.parse(url).getPath();
                 if (jalur != null && jalur.startsWith("/app")) siapkanLokasi();
             }
@@ -112,6 +124,51 @@ public class MainActivity extends Activity {
 
         if (keadaan == null) web.loadUrl(SITUS + "/app");
         else web.restoreState(keadaan);
+    }
+
+    /** Dipanggil oleh halaman: simpan berkas hasil "Unduh" dan cetak. Hanya situs Kamil yang dimuat di sini. */
+    private class Jembatan {
+        @JavascriptInterface
+        public void simpan(String nama, String jenis, String base64) {
+            try {
+                byte[] isi = Base64.decode(base64, Base64.DEFAULT);
+                String aman = nama.replaceAll("[^A-Za-z0-9._ -]", "-");
+                if (Build.VERSION.SDK_INT >= 29) {
+                    ContentValues nilai = new ContentValues();
+                    nilai.put(MediaStore.Downloads.DISPLAY_NAME, aman);
+                    nilai.put(MediaStore.Downloads.MIME_TYPE, jenis);
+                    Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, nilai);
+                    try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(isi); }
+                    kabari("Tersimpan di folder Unduhan: " + aman);
+                } else {
+                    try (OutputStream o = new FileOutputStream(new File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), aman))) { o.write(isi); }
+                    kabari("Tersimpan: " + aman);
+                }
+            } catch (Exception e) {
+                kabari("Gagal menyimpan berkas.");
+            }
+        }
+
+        @JavascriptInterface
+        public void cetak() {
+            runOnUiThread(() -> {
+                sedangCetak = true;
+                getSystemService(PrintManager.class).print("Kamil Logistik", web.createPrintDocumentAdapter("Kamil Logistik"), null);
+            });
+        }
+    }
+
+    private void kabari(String teks) {
+        runOnUiThread(() -> Toast.makeText(this, teks, Toast.LENGTH_LONG).show());
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean fokus) {
+        super.onWindowFocusChanged(fokus);
+        if (fokus && sedangCetak) {
+            sedangCetak = false;
+            web.evaluateJavascript("window.dispatchEvent(new Event('afterprint'))", null);
+        }
     }
 
     private static boolean dariSitus(Uri u) {
