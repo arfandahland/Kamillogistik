@@ -71,8 +71,13 @@ public class MainActivity extends Activity {
                 CookieManager.getInstance().flush();
                 // Peramban di dalam aplikasi tidak punya dialog cetak sendiri.
                 v.evaluateJavascript("window.print=function(){KamilAndroid.cetak()}", null);
-                String jalur = Uri.parse(url).getPath();
-                if (jalur != null && jalur.startsWith("/app")) siapkanLokasi();
+                periksaHalaman(url);
+            }
+
+            // Pindah halaman sesudah login terjadi tanpa memuat ulang, jadi onPageFinished tidak terpanggil.
+            @Override
+            public void doUpdateVisitedHistory(WebView v, String url, boolean muatUlang) {
+                periksaHalaman(url);
             }
 
             @Override
@@ -169,6 +174,12 @@ public class MainActivity extends Activity {
             sedangCetak = false;
             web.evaluateJavascript("window.dispatchEvent(new Event('afterprint'))", null);
         }
+    }
+
+    private void periksaHalaman(String url) {
+        Uri u = Uri.parse(url);
+        String jalur = u.getPath();
+        if (dariSitus(u) && jalur != null && (jalur.equals("/app") || jalur.startsWith("/app/"))) siapkanLokasi();
     }
 
     private static boolean dariSitus(Uri u) {
