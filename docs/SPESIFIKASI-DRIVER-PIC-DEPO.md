@@ -151,7 +151,7 @@ Pindai Resi Induk tidak lagi otomatis menandai semua koli di Depo, gudang tujuan
 ## 5. Keputusan yang dibutuhkan
 
 1. **COD ditutup?** Sebelumnya (22 Des) COD diperluas ke semua tujuan armada Kamil; catatan baru menyebut tidak pernah ada COD. **Diputuskan: ditutup (migrasi 228).**
-2. **Android** dibuatkan untuk GPS latar belakang? Semua Driver memakai Android?
+2. **Android**: **Diputuskan: semua Driver memakai Android (folder `android/`, migrasi 233).**
 3. **Jemput**: benar tidak boleh lagi diambil sendiri oleh Driver?
 4. **Tarif kendaraan**: **Diputuskan: harga awal, boleh diubah Kasir (migrasi 231).**
 5. **Sebagian koli** pernah perlu dipindah ke curah?

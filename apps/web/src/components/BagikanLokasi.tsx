@@ -7,6 +7,8 @@ export default function BagikanLokasi() {
   const [aktif, setAktif] = useState(false);
   const [info, setInfo] = useState("");
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [diApp, setDiApp] = useState(false);
+  useEffect(() => setDiApp(navigator.userAgent.includes("KamilDriver")), []);
   const kirim = () => {
     if (!("geolocation" in navigator)) { setInfo("Perangkat ini tidak mendukung lokasi."); return; }
     navigator.geolocation.getCurrentPosition(
@@ -20,6 +22,10 @@ export default function BagikanLokasi() {
     timer.current = setInterval(kirim, 60000);
     return () => { if (timer.current) clearInterval(timer.current); };
   }, [aktif]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (diApp) return (
+    <div className="card stack"><b>Lokasi otomatis</b>
+      <p className="muted" style={{ margin: 0 }}>Aplikasi mengirim posisi Anda ke kantor selama ada tugas, juga saat layar mati. Tidak perlu menekan apa pun.</p></div>
+  );
   return (
     <div className="card stack">
       <b>Bagikan lokasi ke kantor</b>

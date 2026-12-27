@@ -1,0 +1,31 @@
+plugins { id "com.android.application" }
+
+// Kunci tanda tangan TIDAK disimpan di repo. Isi lewat variabel lingkungan saat membangun versi rilis.
+def kunci = System.getenv("KAMIL_KEYSTORE")
+
+android {
+    namespace "com.kamillogistik.driver"
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.kamillogistik.driver"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    signingConfigs {
+        if (kunci) rilis {
+            storeFile file(kunci)
+            storePassword System.getenv("KAMIL_KEYSTORE_PASS")
+            keyAlias "kamil"
+            keyPassword System.getenv("KAMIL_KEYSTORE_PASS")
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (kunci) signingConfig signingConfigs.rilis
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
