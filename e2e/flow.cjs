@@ -2250,13 +2250,16 @@ const noOverflow = async (page, label) => ok(`${label}: tanpa geser samping`, !(
     ok("AX5 Antrean QC memuat dua resi, resi ketiga tetap pending", /KML-GX-0001/.test(t2) && /KML-GX-0002/.test(t2) && !/KML-GX-0003/.test(t2));
     // QC rusak tanpa catatan ditolak server
     const f2 = g.locator("form", { has: g.locator("text=KML-GX-0002") }).first();
+    const fotoRusak = { name: "rusak.png", mimeType: "image/png", buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhWpXpQAAAABJRU5ErkJggg==", "base64") };
     await f2.locator("select[name=hasil]").selectOption("RUSAK");
+    await f2.locator("input[type=file]").setInputFiles(fotoRusak); await f2.locator("input[name=foto][value^=data]").waitFor({ state: "attached" });
     await Promise.all([g.waitForURL(/e=/, { timeout: 60000 }), f2.locator("button[type=submit]").click()]);
     ok("AX6 QC rusak tanpa catatan ditolak dengan pesan jelas", /Jelaskan kondisi/.test(await g.locator(".err").first().innerText()));
     // QC rusak dengan catatan dan lolos
     await g.goto(`${BASE}/app/gudang?tab=qc`, { waitUntil: "networkidle" });
     const f2b = g.locator("form", { has: g.locator("text=KML-GX-0002") }).first();
     await f2b.locator("select[name=hasil]").selectOption("RUSAK");
+    await f2b.locator("input[type=file]").setInputFiles(fotoRusak); await f2b.locator("input[name=foto][value^=data]").waitFor({ state: "attached" });
     await f2b.locator("textarea[name=catatan]").fill("1 dus penyok di sudut");
     await Promise.all([g.waitForURL(/ok=/, { timeout: 60000 }), f2b.locator("button[type=submit]").click()]);
     ok("AX7 QC rusak dengan catatan tersimpan", /Hasil QC tersimpan/.test(await g.locator(".ok").first().innerText()));

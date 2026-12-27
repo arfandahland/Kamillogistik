@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import SubmitButton from "./SubmitButton";
 import Icon from "./Icon";
-import { muatGambar } from "@/lib/imageTools";
+import { kecilkanFoto } from "@/lib/imageTools";
 import { simpanFotoBarang } from "@/app/app/foto-barang/actions";
 
 /** Ambil foto barang yang ditimbang/diukur (opsional), kecilkan di HP (JPEG), lalu simpan ke resi. */
@@ -15,18 +15,7 @@ export default function FotoBarang({ resi, kembali, catatanAwal = "", sisa }: { 
   async function pilih(f: File | undefined) {
     setErr(""); if (!f) return; setSibuk(true);
     try {
-      const c = await muatGambar(f);
-      let sisi = 1280, q = 0.78, out = "";
-      for (let i = 0; i < 5; i++) {
-        const sk = Math.min(1, sisi / Math.max(c.width, c.height));
-        const t = document.createElement("canvas"); t.width = Math.round(c.width * sk); t.height = Math.round(c.height * sk);
-        t.getContext("2d")!.drawImage(c, 0, 0, t.width, t.height);
-        out = t.toDataURL("image/jpeg", q);
-        if (out.length < 600_000) break;
-        sisi = Math.round(sisi * 0.8); q = Math.max(0.55, q - 0.08);
-      }
-      if (out.length >= 780_000) throw new Error("Foto terlalu besar. Ambil ulang.");
-      setFoto(out);
+      setFoto(await kecilkanFoto(f));
     } catch (e) { setErr(e instanceof Error ? e.message : "Foto tidak bisa dibaca. Coba ambil ulang."); }
     setSibuk(false);
   }

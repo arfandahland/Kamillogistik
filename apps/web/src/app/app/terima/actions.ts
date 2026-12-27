@@ -2,6 +2,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { staffRpc } from "@/lib/supabase/server";
+import { denganFotoRusak } from "@/lib/fotoRusak";
 
 /** Satu langkah: terima, ukur tiap barang, QC, dan tempatkan. Resi lalu otomatis menjadi stok siap muat. */
 export async function prosesGudangAsal(fd: FormData) {
@@ -13,9 +14,10 @@ export async function prosesGudangAsal(fd: FormData) {
     if (!kode) continue;
     items.push({ barcode: kode, berat: String(fd.get(`b${i}`) ?? "").replace(",", "."), l: String(fd.get(`l${i}`) ?? "").replace(",", "."), w: String(fd.get(`w${i}`) ?? "").replace(",", "."), h: String(fd.get(`t${i}`) ?? "").replace(",", ".") });
   }
-  const r = await staffRpc<{ resiNo: string; kg: number; gudang: string | null }>("gudang_asal_proses", {
-    p_id: id, p_items: items, p_gudang: String(fd.get("gudang") ?? "") || null, p_qc: String(fd.get("qc") ?? ""), p_catatan: String(fd.get("catatan") ?? "").trim() || null,
-  });
+  const qc = String(fd.get("qc") ?? "");
+  const r = await denganFotoRusak(fd, id, "asal", qc, () => staffRpc<{ resiNo: string; kg: number; gudang: string | null }>("gudang_asal_proses", {
+    p_id: id, p_items: items, p_gudang: String(fd.get("gudang") ?? "") || null, p_qc: qc, p_catatan: String(fd.get("catatan") ?? "").trim() || null,
+  }));
   revalidatePath("/app");
   if (r.error || !r.data) redirect(`/app/terima/${id}?e=${encodeURIComponent(r.error ?? "Gagal menyimpan")}`);
   const d = r.data!;

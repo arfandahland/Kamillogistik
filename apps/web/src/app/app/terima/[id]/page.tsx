@@ -45,7 +45,7 @@ export default async function Terima({ params, searchParams }: { params: Promise
           ) : (
             <ProsesGudangForm id={d.id} items={d.items} kubik={d.basis === "M3"} mode={d.mode} gudang={d.gudang} bisaUbah={d.bisaUbah} gudangAwal={d.gudangId} />
           )}
-          <FotoBarangKartu resi={d.id} role={me.role} kembali={`/app/terima/${d.id}`} catatanAwal="" judul="Foto barang rusak atau cacat (bila ada)" />
+          <FotoBarangKartu resi={d.id} role={me.role} kembali={`/app/terima/${d.id}`} catatanAwal="" />
         </>
       )}
     </main>

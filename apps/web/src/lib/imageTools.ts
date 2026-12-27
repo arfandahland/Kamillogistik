@@ -120,3 +120,19 @@ export function olah(sumber: HTMLCanvasElement, o: Opsi): Hasil {
   while (url.length > MAKS_CHAR && q > 0.4) { q -= 0.08; url = out.toDataURL("image/jpeg", q); }
   return { dataUrl: url, catatan, lebar: out.width, tinggi: out.height };
 }
+
+/** Kecilkan foto di HP menjadi JPEG (data URL) di bawah batas yang diterima server. */
+export async function kecilkanFoto(f: File): Promise<string> {
+  const c = await muatGambar(f);
+  let sisi = 1280, q = 0.78, out = "";
+  for (let i = 0; i < 5; i++) {
+    const sk = Math.min(1, sisi / Math.max(c.width, c.height));
+    const t = document.createElement("canvas"); t.width = Math.round(c.width * sk); t.height = Math.round(c.height * sk);
+    t.getContext("2d")!.drawImage(c, 0, 0, t.width, t.height);
+    out = t.toDataURL("image/jpeg", q);
+    if (out.length < 600_000) break;
+    sisi = Math.round(sisi * 0.8); q = Math.max(0.55, q - 0.08);
+  }
+  if (out.length >= 780_000) throw new Error("Foto terlalu besar. Ambil ulang.");
+  return out;
+}

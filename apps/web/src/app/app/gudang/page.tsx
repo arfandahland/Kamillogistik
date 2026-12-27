@@ -1,3 +1,4 @@
+import FotoRusak from "@/components/FotoRusak";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -99,6 +100,7 @@ export default async function Gudang({ searchParams }: { searchParams: Promise<{
                 <option value="KURANG">Kurang koli</option>
               </select>
               <textarea name="catatan" rows={2} placeholder="Catatan kondisi (wajib bila rusak atau kurang koli)" aria-label="Catatan kondisi" />
+              <FotoRusak />
               <button type="submit" className="btn">Simpan hasil QC</button>
             </form>
           ))} />

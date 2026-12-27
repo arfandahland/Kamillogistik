@@ -2,6 +2,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { staffRpc } from "@/lib/supabase/server";
+import { denganFotoRusak } from "@/lib/fotoRusak";
 
 function kembali(tipe: "ok" | "e", pesan: string, tab = "placement"): never {
   revalidatePath("/app/gudang");
@@ -20,7 +21,8 @@ export async function tempatkanResi(fd: FormData) {
 
 /** Simpan hasil QC tujuan satu resi. */
 export async function simpanQc(fd: FormData) {
-  const { error } = await staffRpc("gudang_qc", { p_id: String(fd.get("id")), p_hasil: String(fd.get("hasil") ?? ""), p_catatan: String(fd.get("catatan") ?? "") || null });
+  const id = String(fd.get("id")), hasil = String(fd.get("hasil") ?? "");
+  const { error } = await denganFotoRusak(fd, id, "tujuan", hasil, () => staffRpc("gudang_qc", { p_id: id, p_hasil: hasil, p_catatan: String(fd.get("catatan") ?? "") || null }));
   if (error) kembali("e", error, "qc");
   kembali("ok", "Hasil QC tersimpan. Resi siap diteruskan.", "qc");
 }

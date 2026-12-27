@@ -1,4 +1,5 @@
 "use client";
+import FotoRusak from "./FotoRusak";
 import { useRef, useState } from "react";
 import SubmitButton from "./SubmitButton";
 import { prosesGudangAsal } from "@/app/app/terima/actions";
@@ -116,6 +117,7 @@ export default function ProsesGudangForm({ id, items, kubik, mode, gudang, bisaU
           <option value="KURANG">Kurang koli: lanjut dengan catatan</option>
         </select>
         <textarea name="catatan" rows={2} required={qc !== "LOLOS"} placeholder={qc === "LOLOS" ? "Catatan (boleh kosong)" : "Jelaskan kondisi barang (wajib)"} aria-label="Catatan QC" />
+        <FotoRusak aktif={qc === "RUSAK"} />
       </section>
       {gudang.length > 0 && (
         <section className="card stack" ref={(el) => { refs.current[3] = el; }} hidden={step !== 3}>

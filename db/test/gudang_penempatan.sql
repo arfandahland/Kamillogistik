@@ -30,7 +30,11 @@ DO $$ DECLARE r jsonb; BEGIN
   ASSERT (SELECT count(*) FROM jsonb_array_elements(r->'pending') x WHERE x->>'resiNo' LIKE 'TST-G-%') = 0 AND (SELECT count(*) FROM jsonb_array_elements(r->'qc') x WHERE x->>'resiNo' LIKE 'TST-G-%') = 2, 'pindah ke antrean QC';
 END $$;
 SELECT t.fails($$select public.gudang_qc(current_setting('t.r1')::uuid, 'RUSAK', '')$$, 'Jelaskan kondisi');
-SELECT public.gudang_qc(current_setting('t.r1')::uuid, 'LOLOS');
+SELECT t.fails($$select public.gudang_qc(current_setting('t.r1')::uuid, 'RUSAK', 'dus sobek')$$, 'wajib difoto');
+SELECT public.foto_barang_simpan(current_setting('t.r1')::uuid, 'data:image/jpeg;base64,AAAA', NULL, 'foto biasa');
+SELECT t.fails($$select public.gudang_qc(current_setting('t.r1')::uuid, 'RUSAK', 'dus sobek')$$, 'wajib difoto');
+SELECT public.foto_barang_simpan(current_setting('t.r1')::uuid, 'data:image/jpeg;base64,AAAA', NULL, 'Kerusakan (tujuan): dus sobek');
+SELECT public.gudang_qc(current_setting('t.r1')::uuid, 'RUSAK', 'dus sobek');
 SELECT public.gudang_qc(current_setting('t.r2')::uuid, 'KURANG', 'kurang 1 koli');
 DO $$ BEGIN
   ASSERT (SELECT count(*) FROM jsonb_array_elements(public.gudang_papan()->'qc') x WHERE x->>'resiNo' LIKE 'TST-G-%') = 0, 'QC selesai';
