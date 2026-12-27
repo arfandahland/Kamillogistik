@@ -19,29 +19,38 @@ DO $$ DECLARE r jsonb; BEGIN
 END $$;
 -- Kasir bukan driver
 SELECT t.fails($$select public.driver_tugas()$$, 'izin');
--- Driver 1 melihat tugas jemput otomatis (hanya yang PICKUP)
+-- Sebelum ditugaskan: Driver tidak melihat dan tidak bisa menjemput
+SELECT t.as_user(current_setting('t.dr1')::uuid);
+DO $$ BEGIN
+  ASSERT NOT EXISTS (SELECT 1 FROM jsonb_array_elements(public.driver_tugas()->'jemput') x WHERE x->>'id' = current_setting('t.rt')), '229: belum ditugaskan, tidak tampil di Driver';
+END $$;
+SELECT t.inspect(current_setting('t.rt')::uuid, 'PICKUP');
+SELECT t.fails($$select public.advance_shipment(current_setting('t.rt')::uuid, 'PICKED_UP')$$, 'belum ditugaskan');
+SELECT t.fails($$select public.ops_tugaskan_jemput(current_setting('t.rt')::uuid, current_setting('t.dr1')::uuid)$$, 'izin');
+-- Manajer Operasional (Super Admin juga boleh) menugaskan ke Driver 1
+SELECT t.as_user('00000000-0000-0000-0000-000000000001');
+DO $$ BEGIN
+  ASSERT EXISTS (SELECT 1 FROM jsonb_array_elements(public.ops_jemput_papan()->'jemput') x WHERE x->>'id' = current_setting('t.rt') AND x->>'driverId' IS NULL), 'masuk papan jemput';
+  PERFORM public.ops_tugaskan_jemput(current_setting('t.rt')::uuid, current_setting('t.dr1')::uuid);
+END $$;
+SELECT t.fails($$select public.ops_tugaskan_jemput(current_setting('t.rd')::uuid, current_setting('t.dr1')::uuid)$$, 'tidak perlu dijemput');
 SELECT t.as_user(current_setting('t.dr1')::uuid);
 DO $$ DECLARE d jsonb; BEGIN
   d := public.driver_tugas();
-  ASSERT EXISTS (SELECT 1 FROM jsonb_array_elements(d->'jemput') x WHERE x->>'id' = current_setting('t.rt')), 'resi jemput otomatis jadi tugas: ' || d::text;
+  ASSERT EXISTS (SELECT 1 FROM jsonb_array_elements(d->'jemput') x WHERE x->>'id' = current_setting('t.rt')), 'tugas tampil di Driver yang ditugaskan';
   ASSERT NOT EXISTS (SELECT 1 FROM jsonb_array_elements(d->'jemput') x WHERE x->>'id' = current_setting('t.rd')), 'resi diantar sendiri bukan tugas jemput';
   ASSERT (SELECT x->>'alamat' FROM jsonb_array_elements(d->'jemput') x WHERE x->>'id' = current_setting('t.rt')) = 'Jl. Jemput No. 5', 'alamat jemput terbawa';
   ASSERT (SELECT x->>'jadwal' FROM jsonb_array_elements(d->'jemput') x WHERE x->>'id' = current_setting('t.rt')) = '2026-12-20', 'jadwal terbawa';
-  PERFORM public.driver_ambil_jemput(current_setting('t.rt')::uuid);
-  ASSERT (SELECT (x->>'saya')::boolean FROM jsonb_array_elements(public.driver_tugas()->'jemput') x WHERE x->>'id' = current_setting('t.rt')), 'tugas diambil driver 1';
 END $$;
--- Driver 2 tidak melihat tugas yang sudah diambil dan tidak bisa merebutnya
 SELECT t.as_user(current_setting('t.dr2')::uuid);
 DO $$ BEGIN
-  ASSERT NOT EXISTS (SELECT 1 FROM jsonb_array_elements(public.driver_tugas()->'jemput') x WHERE x->>'id' = current_setting('t.rt')), 'tugas yang diambil driver lain tersembunyi';
+  ASSERT NOT EXISTS (SELECT 1 FROM jsonb_array_elements(public.driver_tugas()->'jemput') x WHERE x->>'id' = current_setting('t.rt')), 'driver lain tidak melihat';
 END $$;
-SELECT t.fails($$select public.driver_ambil_jemput(current_setting('t.rt')::uuid)$$, 'driver lain');
-SELECT t.fails($$select public.driver_ambil_jemput(current_setting('t.rt')::uuid, false)$$, 'bukan milik');
--- Driver 1 melepas, driver 2 kini melihatnya lagi
-SELECT t.as_user(current_setting('t.dr1')::uuid);
-DO $$ BEGIN PERFORM public.driver_ambil_jemput(current_setting('t.rt')::uuid, false); END $$;
+SELECT t.fails($$select public.advance_shipment(current_setting('t.rt')::uuid, 'PICKED_UP')$$, 'belum ditugaskan');
+-- Dialihkan ke Driver 2
+SELECT t.as_user('00000000-0000-0000-0000-000000000001');
+DO $$ BEGIN PERFORM public.ops_tugaskan_jemput(current_setting('t.rt')::uuid, current_setting('t.dr2')::uuid); END $$;
 SELECT t.as_user(current_setting('t.dr2')::uuid);
 DO $$ BEGIN
-  ASSERT EXISTS (SELECT 1 FROM jsonb_array_elements(public.driver_tugas()->'jemput') x WHERE x->>'id' = current_setting('t.rt')), 'tugas dilepas kembali ke antrean';
+  ASSERT EXISTS (SELECT 1 FROM jsonb_array_elements(public.driver_tugas()->'jemput') x WHERE x->>'id' = current_setting('t.rt')), 'tugas dialihkan ke driver 2';
 END $$;
-SELECT t.fails($$select public.driver_ambil_jemput(current_setting('t.rd')::uuid)$$, 'tidak perlu dijemput');

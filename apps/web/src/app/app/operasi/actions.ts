@@ -34,3 +34,14 @@ export async function tindakAsing(fd: FormData) {
   if (r.error) redirect("/app/operasi?e=" + encodeURIComponent(r.error));
   redirect("/app/operasi?ok=" + encodeURIComponent("Tindak lanjut barang di luar manifest tercatat."));
 }
+
+/** Tugaskan (atau alihkan) satu jemputan ke Driver. Driver kosong = cabut penugasan. */
+export async function tugaskanJemput(fd: FormData) {
+  const id = String(fd.get("id") ?? "");
+  const drv = String(fd.get("driver") ?? "");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) redirect("/app/operasi?t=driver&e=" + encodeURIComponent("Resi tidak valid."));
+  const r = await staffRpc<{ driverNama: string | null; resi: string }>("ops_tugaskan_jemput", { p_shipment: id, p_driver: /^[0-9a-f-]{36}$/i.test(drv) ? drv : null });
+  revalidatePath("/app/operasi");
+  if (r.error || !r.data) redirect("/app/operasi?t=driver&e=" + encodeURIComponent(r.error ?? "Gagal menugaskan driver."));
+  redirect("/app/operasi?t=driver&ok=" + encodeURIComponent(r.data.driverNama ? `Jemput ${r.data.resi} ditugaskan ke ${r.data.driverNama}.` : `Penugasan jemput ${r.data.resi} dicabut.`));
+}

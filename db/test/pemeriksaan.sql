@@ -20,6 +20,7 @@ SELECT t.fails($$select public.record_inspection(current_setting('t.pi')::uuid,'
 SELECT t.fails($$select public.record_inspection(current_setting('t.pi')::uuid,'PICKUP','pakaian','KARDUS','["BAIK"]'::jsonb,NULL,jsonb_build_array('data:image/jpeg;base64,AAAA'),5)$$, 'beda dengan resi');
 SELECT t.fails($$select public.record_inspection(current_setting('t.pi')::uuid,'ORIGIN_HUB','pakaian','KARDUS','["BAIK"]'::jsonb,NULL,jsonb_build_array('data:image/jpeg;base64,AAAA'))$$, 'gudang');
 SELECT t.fails($$select public.advance_shipment(current_setting('t.pi')::uuid,'PICKED_UP')$$, 'pemeriksaan barang');
+SELECT t.tugaskan(current_setting('t.pi')::uuid, ('00000000-0000-0000-0000-000000000003')::uuid);  -- 229: ditugaskan dulu
 DO $$ DECLARE r jsonb; d jsonb; BEGIN
   r := public.record_inspection(current_setting('t.pi')::uuid,'PICKUP','Pakaian 2 koli','KARDUS','["PENYOK"]'::jsonb,'Sudut kardus penyok kecil',jsonb_build_array('data:image/jpeg;base64,AAAA','data:image/jpeg;base64,BBBB'),2,-6.2,106.8);
   ASSERT (r->>'problem')::boolean AND (r->>'photos')::int = 2, 'tersimpan dengan penanda masalah: ' || r::text;

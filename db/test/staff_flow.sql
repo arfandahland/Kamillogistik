@@ -34,6 +34,9 @@ CREATE FUNCTION t.bayar() RETURNS void LANGUAGE plpgsql SECURITY DEFINER AS $f$
 BEGIN
   INSERT INTO public.shipment_pay_gate(shipment_id, method, confirmed_by) SELECT id, 'TRANSFER', '00000000-0000-0000-0000-000000000001' FROM public.shipments ON CONFLICT DO NOTHING;
 END $f$;
+-- Penugasan jemput oleh Kepala Operasional (migrasi 229), jalan pintas untuk skenario lama.
+CREATE FUNCTION t.tugaskan(sid uuid, drv uuid) RETURNS void LANGUAGE plpgsql SECURITY DEFINER AS $f$
+BEGIN UPDATE public.shipments SET pickup_driver_id = drv WHERE id = sid; END $f$;
 GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA t TO PUBLIC;
 CREATE TABLE t.state (k text PRIMARY KEY, v text);
 GRANT ALL ON t.state TO PUBLIC;
@@ -88,6 +91,7 @@ DO $$ BEGIN ASSERT jsonb_array_length(public.staff_list_shipments()) = 1, 'drive
 SELECT t.fails($$select public.advance_shipment((select v::uuid from t.state where k='sid'),'AT_ORIGIN_HUB')$$, 'belum waktunya');
 SELECT t.fails($$select public.advance_shipment((select v::uuid from t.state where k='sid'),'PICKED_UP')$$, 'pemeriksaan barang');
 SELECT t.inspect((SELECT v::uuid FROM t.state WHERE k='sid'), 'PICKUP');
+SELECT t.tugaskan((SELECT v::uuid FROM t.state WHERE k='sid'), '00000000-0000-0000-0000-000000000003');
 SELECT public.advance_shipment((SELECT v::uuid FROM t.state WHERE k='sid'), 'PICKED_UP', NULL, NULL, '11111111-1111-1111-1111-111111111111');
 DO $$ DECLARE r jsonb; BEGIN
   r := public.advance_shipment((SELECT v::uuid FROM t.state WHERE k='sid'), 'PICKED_UP', NULL, NULL, '11111111-1111-1111-1111-111111111111');

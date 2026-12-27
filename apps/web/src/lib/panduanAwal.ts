@@ -32,7 +32,7 @@ export const TUR: Record<string, LangkahTur[]> = {
   ],
   DRIVER: [
     { judul: "Selamat datang, Driver", teks: "Anda menjemput barang dari pengirim dan mengantarnya ke penerima. Ikuti langkah singkat ini." },
-    { judul: "Tugas muncul otomatis", teks: "Bila ada tugas penjemputan yang sudah ditetapkan, tugasnya tampil di Beranda. Ketuk Ambil tugas supaya driver lain tidak menjemput barang yang sama.", sasaran: ["a[href='/app']"] },
+    { judul: "Tugas dari Kepala Operasional", teks: "Tugas jemput dan antar tampil di Beranda setelah ditugaskan kepada Anda.", sasaran: ["a[href='/app']"] },
     { judul: "Jemput dan serahkan", teks: "Di rumah pengirim, buka resinya lalu catat kondisi barang. Sesudah itu antar ke gudang dan serahkan lewat menu Serah.", sasaran: ["a[href='/app/serah']"] },
     { judul: "Bukti terima", teks: "Saat barang sampai ke penerima, buka resinya, isi kondisi barang, foto, dan tanda tangan penerima. Wajib agar tidak jadi masalah di kemudian hari." },
     AKUN,

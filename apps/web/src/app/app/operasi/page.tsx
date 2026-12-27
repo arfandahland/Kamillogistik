@@ -10,7 +10,7 @@ import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
 import { tanggalWaktu } from "@/lib/brand";
 import TombolKonfirmasi from "@/components/ui/Konfirmasi";
-import { serahkanManifest, tugaskanDriver, tindakAsing } from "./actions";
+import { serahkanManifest, tugaskanDriver, tugaskanJemput, tindakAsing } from "./actions";
 
 export const metadata: Metadata = { title: "Tugas Operasional" };
 export const dynamic = "force-dynamic";
@@ -20,7 +20,7 @@ type Beres = { id: string; kode: string; moda: Moda; tujuanSj: string | null; tu
 const JALUR: Record<string, string> = { KONTAINER: "PIC Kontainer", CURAH: "PIC Curah" };
 
 /** Kepala Operasional: manifest siap kirim yang menunggu diserahkan ke PIC. PIC dipilih otomatis; cukup satu ketukan. */
-export default async function Operasi({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string; hal?: string; hd?: string; hs?: string; t?: string }> }) {
+export default async function Operasi({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string; hal?: string; hd?: string; hs?: string; hj?: string; t?: string }> }) {
   const me = await requireRole(["KEPALA_OPS", "SUPER_ADMIN", "OWNER"]);
   const bisaSerah = me.role !== "OWNER"; // Pemilik hanya memantau
   const sp = await searchParams;
@@ -32,6 +32,8 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
     staffRpc<{ siap: { id: string; resiNo: string; receiver: string; tujuan: string; koli: number; kg: number; gudang: string | null }[]; bermasalah: { id: string; resiNo: string; receiver: string; tujuan: string; catatan: string | null }[] }>("ops_stok"),
     me.role === "KEPALA_OPS" ? staffRpc<{ id: string; code: string; mode: string; origin: string; dest: string; resi: number; carrier: string | null }[]>("manifest_list", { p_status: "SEALED", p_limit: 50 }) : Promise.resolve({ data: [] as { id: string; code: string; mode: string; origin: string; dest: string; resi: number; carrier: string | null }[], error: null }),
   ]);
+  const jp = await staffRpc<{ jemput: { id: string; resiNo: string; pengirim: string; alamat: string | null; asal: string; tujuan: string; koli: number; jadwal: string | null; waktu: string | null; driverId: string | null; driverNama: string | null }[]; driver: { id: string; nama: string; cabang: string | null; resi: number }[] }>("ops_jemput_papan");
+  const jemput = jp.data?.jemput ?? [], jemputBaru = jemput.filter((j) => !j.driverId).length;
   const berangkat = sg.data ?? [];
   const drivers = dp.data?.driver ?? [], mans = dp.data?.manifest ?? [];
   const siap = st.data?.siap ?? [], bermasalah = st.data?.bermasalah ?? [];
@@ -43,7 +45,7 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
   );
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
-      <div className="pghead"><div><h1>Tugas operasional</h1><p className="muted">Serahkan manifest siap kirim ke PIC, dan tugaskan manifest ke Driver.</p></div></div>
+      <div className="pghead"><div><h1>Tugas operasional</h1><p className="muted">Serahkan manifest siap kirim ke PIC, dan tugaskan jemputan serta manifest ke Driver.</p></div></div>
       {asing.length > 0 && (
         <section className="card stack" aria-label="Barang di luar manifest" style={{ gap: 8, borderColor: "var(--st-bad, #be123c)" }}>
           <b><Icon name="alert" size={18} /> {asing.length} barang di luar manifest perlu ditindak</b>
@@ -59,12 +61,13 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
       <StatRow items={[{ ikon: "layers", n: tunggu.length, label: "Menunggu diserahkan", sub: tunggu.length ? "Serahkan ke PIC" : "Semua sudah diserahkan", warm: tunggu.length > 0 }, { ikon: "check", n: beres.length, label: "Sudah diserahkan", sub: "20 terakhir" }]} />
       <div className="card stack" style={{ gap: 6 }}>
         <b>Yang perlu kamu lakukan</b>
-        {me.role === "KEPALA_OPS" && berangkat.length > 0 ? (<><Link className="btn block" href={`/app/manifest/${berangkat[0]!.id}`}>Berangkatkan manifest {berangkat[0]!.code}</Link><small className="muted">{berangkat.length} manifest siap berangkat.</small></>)
+        {bisaSerah && jemputBaru > 0 ? (<><Link className="btn block" href="/app/operasi?t=driver">Tugaskan Driver untuk jemput</Link><small className="muted">{jemputBaru} barang menunggu dijemput, belum ada Driver.</small></>)
+          : me.role === "KEPALA_OPS" && berangkat.length > 0 ? (<><Link className="btn block" href={`/app/manifest/${berangkat[0]!.id}`}>Berangkatkan manifest {berangkat[0]!.code}</Link><small className="muted">{berangkat.length} manifest siap berangkat.</small></>)
           : tunggu.length > 0 ? (<><Link className="btn block" href="/app/operasi?t=serah">Serahkan manifest ke PIC</Link><small className="muted">{tunggu.length} manifest menunggu diserahkan.</small></>)
           : <p className="muted" style={{ margin: 0 }}>Tidak ada tugas mendesak.</p>}
       </div>
       <nav className="chips kapsul" aria-label="Bagian tugas">
-        {[{ k: "serah", t: "Serahkan ke PIC", n: tunggu.length + berangkat.length }, { k: "driver", t: "Tugaskan driver", n: mans.length }, { k: "stok", t: "Masalah stok", n: bermasalah.length }].map((x) => (
+        {[{ k: "serah", t: "Serahkan ke PIC", n: tunggu.length + berangkat.length }, { k: "driver", t: "Tugaskan driver", n: mans.length + jemputBaru }, { k: "stok", t: "Masalah stok", n: bermasalah.length }].map((x) => (
           <Link key={x.k} href={`/app/operasi?t=${x.k}`} className={`chip ${tab === x.k ? "on" : ""}`} aria-current={tab === x.k ? "page" : undefined}>{x.t} <span className="pill">{x.n}</span></Link>
         ))}
       </nav>
@@ -125,6 +128,19 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
           ))} />
       </section>
       )}
+
+      {tab === "driver" && (
+        <section className="card sek" aria-label="Jemput barang">
+          <Kepala ikon="truck" judul="Jemput barang" n={jemput.length} ket={bisaSerah ? "Driver hanya melihat jemputan yang Anda tugaskan kepadanya" : "Penugasan oleh Kepala Operasional"} />
+          {jp.error && <div className="err" role="alert">{jp.error}</div>}
+          {jemput.length === 0 && <p className="sekkosong">Tidak ada barang yang menunggu dijemput.</p>}
+          <Daftar p={sp.hj} param="hj" path="/app/operasi" params={{ t: "driver" }} satuan="resi" kelas="sekdaftar" ukuran={6} tanpaSaring items={jemput.map((j) => (
+            <div key={j.id} className="sekitem tgsitem">
+              <div className="tgshead"><Link href={`/app/resi/${j.id}`}><b className="mono">{j.resiNo}</b></Link><span className={`pill ${j.driverNama ? "go" : "wait"}`}>{j.driverNama ?? "Belum ada Driver"}</span></div>
+              <p className="sekmeta">{j.pengirim} · {j.alamat ?? "Alamat jemput belum diisi"}<br />{j.koli} koli{j.jadwal ? ` · jadwal ${j.jadwal.split("-").reverse().join("-")}${j.waktu ? ` ${j.waktu.toLowerCase()}` : ""}` : ""} · {j.asal} → {j.tujuan}</p>
+              {bisaSerah && <TugasDriverSheet id={j.id} kode={j.resiNo} driverId={j.driverId} drivers={jp.data?.driver ?? []} aksi={tugaskanJemput} satuan="jemputan" />}
+            </div>))} />
+        </section>)}
 
       {tab === "driver" && bisaSerah && (
         <section className="card sek" aria-label="Tugaskan manifest ke Driver">

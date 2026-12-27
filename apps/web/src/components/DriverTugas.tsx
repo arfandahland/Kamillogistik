@@ -3,13 +3,11 @@ import Daftar from "@/components/Daftar";
 import Icon from "@/components/Icon";
 import StatRow from "@/components/StatRow";
 import TugasKartu, { type Tugas } from "@/components/TugasKartu";
-import SubmitButton from "@/components/SubmitButton";
-import { ambilJemputResi } from "@/app/app/tugas/actions";
 import { waNumber } from "@/lib/publicRpc";
 import { hpTampil } from "@/lib/brand";
 
 export type DriverTugasData = {
-  jemput: { id: string; resiNo: string; pengirim: string; hpPengirim: string | null; alamat: string | null; penerima: string; tujuan: string; isi: string | null; jumlah: number; jadwal: string | null; waktu: string | null; dibuat: string; saya: boolean; cod: boolean }[];
+  jemput: { id: string; resiNo: string; pengirim: string; hpPengirim: string | null; alamat: string | null; penerima: string; tujuan: string; isi: string | null; jumlah: number; jadwal: string | null; waktu: string | null; dibuat: string; saya: boolean }[];
   keGudang: { id: string; resiNo: string; pengirim: string; asal: string; dibuat: string }[];
   antar: { id: string; resiNo: string; penerima: string; hpPenerima: string | null; alamat: string | null; lunas: boolean; dibuat: string }[];
   menunggu: number;
@@ -18,11 +16,9 @@ const peta = (a: string) => `https://www.google.com/maps/search/?api=1&query=${e
 const WAKTU: Record<string, string> = { PAGI: "pagi", SIANG: "siang", SORE: "sore" };
 const tgl = (s: string | null) => (s ? new Date(s + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long" }) : "Tanpa jadwal");
 
-/** Beranda Driver: hanya tugas. Resi baru dengan cara masuk "dijemput" muncul sendiri di sini. */
+/** Beranda Driver: hanya tugas. Jemputan muncul setelah ditugaskan Kepala Operasional. */
 export type ManifestSaya = { id: string; kode: string; moda: string; status: string; tujuan: string | null; at: string | null; resi: { id: string; resiNo: string }[] };
 export default function DriverTugas({ d, pesanan, manifest = [], galat, ok, tab = "jemput", hal }: { d: DriverTugasData; pesanan: Tugas[]; manifest?: ManifestSaya[]; galat?: string | null; ok?: string; tab?: string; hal?: string }) {
-  const jemputSaya = d.jemput.filter((j) => j.saya);
-  const jemputBebas = d.jemput.filter((j) => !j.saya);
   return (
     <section className="hub stack wrap" aria-label="Tugas driver">
       <h1 className="sr-only">Tugas driver</h1>
@@ -49,30 +45,25 @@ export default function DriverTugas({ d, pesanan, manifest = [], galat, ok, tab 
         </section>)}
       {tab === "jemput" && <div className="card hubcard stack" style={{ gap: 8 }}>
         <h2 style={{ margin: 0 }}>Jemput barang</h2>
-        <p className="muted small" style={{ margin: 0 }}>Tugas muncul otomatis dari resi Kasir. Ketuk Ambil tugas agar tidak dobel.</p>
+        <p className="muted small" style={{ margin: 0 }}>Tugas muncul setelah ditugaskan Kepala Operasional.</p>
         {d.jemput.length === 0 && pesanan.length === 0 && <p className="muted" style={{ margin: 0 }}>Belum ada barang yang perlu dijemput.</p>}
         <Link className="btn green block" href="/app/catat">Catat barang ke Kasir</Link>
-        {[...jemputSaya, ...jemputBebas].map((j) => { const w = waNumber(j.hpPengirim ?? ""); return (
+        {d.jemput.map((j) => { const w = waNumber(j.hpPengirim ?? ""); return (
           <article key={j.id} className="card stack" style={{ gap: 6 }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}><b>{j.resiNo}</b><span className="muted">{tgl(j.jadwal)}{j.waktu ? ` · ${WAKTU[j.waktu] ?? ""}` : ""}</span></div>
             <div><b>{j.pengirim}</b>{j.hpPengirim ? <span className="muted"> · {hpTampil(j.hpPengirim)}</span> : null}</div>
             <div>{j.alamat ?? "Alamat jemput belum diisi"} <span className="muted">→ {j.tujuan}</span></div>
             <div className="muted">{j.isi ?? "Isi barang belum dicatat"} · {j.jumlah} koli</div>
-            {j.saya ? (<>
-              <Link className="btn green block" href={`/app/resi/${j.id}`}>Jemput sekarang</Link>
-              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                {j.alamat && <a className="btn ghost" href={peta(j.alamat)} target="_blank" rel="noopener noreferrer">Buka peta</a>}
-                {w && <a className="btn ghost" href={`https://wa.me/${w}?text=${encodeURIComponent(`Halo ${j.pengirim.split(" ")[0]}, saya driver Kamil Logistik untuk resi ${j.resiNo}. Boleh dipastikan Anda ada di lokasi?`)}`} target="_blank" rel="noopener noreferrer">Chat pengirim</a>}
+            <Link className="btn green block" href={`/app/resi/${j.id}`}>Jemput sekarang</Link>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              {j.alamat && <a className="btn ghost" href={peta(j.alamat)} target="_blank" rel="noopener noreferrer">Buka peta</a>}
+              {w && <a className="btn ghost" href={`https://wa.me/${w}?text=${encodeURIComponent(`Halo ${j.pengirim.split(" ")[0]}, saya driver Kamil Logistik untuk resi ${j.resiNo}. Boleh dipastikan Anda ada di lokasi?`)}`} target="_blank" rel="noopener noreferrer">Chat pengirim</a>}
+            </div>
+            <details className="lainnya"><summary>Lainnya</summary>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
+                <Link className="btn ghost" href={`/app/resi/${j.id}#kendala`}>Lapor kendala</Link>
               </div>
-              <details className="lainnya"><summary>Lainnya</summary>
-                <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
-                  <Link className="btn ghost" href={`/app/resi/${j.id}#kendala`}>Lapor kendala</Link>
-                  <form action={ambilJemputResi}><input type="hidden" name="id" value={j.id} /><input type="hidden" name="ambil" value="0" /><SubmitButton className="btn ghost danger-text">Lepas tugas</SubmitButton></form>
-                </div>
-              </details>
-            </>) : (
-              <form action={ambilJemputResi}><input type="hidden" name="id" value={j.id} /><input type="hidden" name="ambil" value="1" /><SubmitButton className="btn green block">Ambil tugas</SubmitButton></form>
-            )}
+            </details>
           </article>); })}
         {pesanan.length > 0 && <h3 style={{ margin: "6px 0 0" }}>Pesanan jemput dari pelanggan</h3>}
         {pesanan.map((t) => <TugasKartu key={t.id} t={t} />)}
