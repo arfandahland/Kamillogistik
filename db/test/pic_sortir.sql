@@ -48,7 +48,14 @@ SELECT t.fails($$select public.manifest_depart(current_setting('t.sm')::uuid, 'K
 SELECT t.fails($$select public.pic_sortir_semua(current_setting('t.sm')::uuid, 'pendek')$$, 'minimal 10 huruf');
 DO $$ DECLARE r jsonb; BEGIN
   r := public.pic_sortir_scan(current_setting('t.sm')::uuid, current_setting('t.sra'));
-  ASSERT (r->>'disortir')::int = (r->>'total')::int AND (r->>'total')::int = 2, 'pindai resi menyortir semua barang resi: ' || r::text;
+  ASSERT (r->>'perluHitung')::boolean AND (r->>'koli')::int = 2, 'pindai resi banyak koli minta dihitung: ' || r::text;
+  r := public.pic_sortir_hitung(current_setting('t.sm')::uuid, current_setting('t.sra'), 2);
+  ASSERT (r->>'disortir')::int = 2 AND (r->>'total')::int = 2, 'dua koli dihitung: ' || r::text;
+  r := public.pic_sortir_hitung(current_setting('t.sm')::uuid, current_setting('t.sra'), 1);
+  ASSERT (r->>'disortir')::int = 1, 'jumlah bisa dikoreksi turun';
+  r := public.pic_sortir_hitung(current_setting('t.sm')::uuid, current_setting('t.sra'), 2);
+  BEGIN PERFORM public.pic_sortir_hitung(current_setting('t.sm')::uuid, current_setting('t.sra'), 3); RAISE EXCEPTION 'harusnya ditolak';
+  EXCEPTION WHEN raise_exception THEN ASSERT SQLERRM LIKE '%antara 0 dan 2%', SQLERRM; END;
   r := public.pic_sortir_status(current_setting('t.sm')::uuid);
   ASSERT (r->>'disortir')::int = 2, 'status sortir';
   r := public.pic_sortir_semua(current_setting('t.sm')::uuid, 'Barang dipindai massal lewat forklift');

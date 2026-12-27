@@ -12,6 +12,8 @@ export type ItemAntrean = {
   files?: Record<string, Blob>;
   dibuat: number;
   percobaan: number;
+  /** Pesan penolakan server. Data tetap disimpan sampai petugas mengirim ulang atau menghapusnya sendiri. */
+  gagal?: string;
 };
 interface Skema extends DBSchema { antrean: { key: number; value: ItemAntrean } }
 
@@ -24,8 +26,19 @@ export async function tambahAntrean(i: Omit<ItemAntrean, "id" | "dibuat" | "perc
 export async function jumlahAntrean(): Promise<number> { return (await db()).count("antrean"); }
 export async function jumlahAntreanJenis(j: JenisAntrean): Promise<number> { return (await (await db()).getAll("antrean")).filter((x) => x.jenis === j).length; }
 
-/** Kirim semua item; yang gagal (jaringan) tetap di antrean. Server error 4xx dibuang setelah 5 percobaan. */
-export async function sinkronkan(): Promise<{ terkirim: number; sisa: number }> {
+export async function daftarAntrean(): Promise<ItemAntrean[]> { return (await db()).getAll("antrean"); }
+export async function hapusAntrean(id: number): Promise<void> { await (await db()).delete("antrean", id); }
+
+let berjalan: Promise<{ terkirim: number; sisa: number }> | null = null;
+/**
+ * Kirim semua item. Data hanya dihapus dari HP bila server menyatakan berhasil; yang ditolak disimpan
+ * beserta alasannya, tidak pernah dibuang otomatis. Panggilan yang bersamaan memakai satu pengiriman.
+ */
+export function sinkronkan(): Promise<{ terkirim: number; sisa: number }> {
+  return (berjalan ??= kirimSemua().finally(() => { berjalan = null; }));
+}
+
+async function kirimSemua(): Promise<{ terkirim: number; sisa: number }> {
   const d = await db();
   let terkirim = 0;
   for (const it of await d.getAll("antrean")) {
@@ -34,9 +47,11 @@ export async function sinkronkan(): Promise<{ terkirim: number; sisa: number }> 
       for (const [k, v] of Object.entries(it.fields)) fd.append(k, v);
       for (const [k, v] of Object.entries(it.files ?? {})) fd.append(k, v, `${k}.jpg`);
       const r = await fetch(it.url, { method: "POST", body: fd, credentials: "same-origin" });
-      if (r.ok) { await d.delete("antrean", it.id!); terkirim++; }
-      else if (r.status >= 400 && r.status < 500 && it.percobaan >= 4) await d.delete("antrean", it.id!);
-      else await d.put("antrean", { ...it, percobaan: it.percobaan + 1 });
+      const isi = (await r.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (r.ok && isi?.ok) { await d.delete("antrean", it.id!); terkirim++; continue; }
+      // Gangguan server: coba lagi nanti tanpa menandai ditolak.
+      const gagal = r.status >= 500 ? it.gagal : r.status === 401 ? "Sesi berakhir. Masuk lagi lalu kirim ulang." : isi?.error ?? "Server menolak data ini.";
+      await d.put("antrean", { ...it, percobaan: it.percobaan + 1, gagal });
     } catch { break; /* offline: berhenti, coba lagi nanti */ }
   }
   return { terkirim, sisa: await d.count("antrean") };

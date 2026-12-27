@@ -1,3 +1,4 @@
+import SortirHitung from "@/components/SortirHitung";
 import { requireRole } from "@/lib/auth";
 import { PERAN_MANIFEST } from "@/lib/peranManifest";
 import type { Metadata } from "next";
@@ -35,7 +36,7 @@ const STEPS = ["OPEN", "SEALED", "IN_TRANSIT", "ARRIVED", "UNLOADED"] as const;
 const SHORT: Record<string, string> = { OPEN: "Diisi", SEALED: "Disegel", IN_TRANSIT: "Jalan", ARRIVED: "Tiba", UNLOADED: "Dibongkar" };
 const dtl = (iso: string | null) => (iso ? new Date(new Date(iso).getTime() + 8 * 3600_000).toISOString().slice(0, 16) : "");
 
-export default async function ManifestDetail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ e?: string; ok?: string }> }) {
+export default async function ManifestDetail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ e?: string; ok?: string; hitung?: string; koli?: string; sudah?: string }> }) {
   await requireRole(PERAN_MANIFEST);
   const { id } = await params;
   const sp = await searchParams;
@@ -220,6 +221,8 @@ export default async function ManifestDetail({ params, searchParams }: { params:
           </form>
         )}
 
+        {picSiap && sortir && sp.hitung && Number(sp.koli) > 1 && (
+          <SortirHitung key={sp.hitung} manifestId={m.id} resi={sp.hitung} koli={Number(sp.koli)} sudah={Number(sp.sudah) || 0} />)}
         {picSiap && sortir && (
           <section className="card rbsek">
             <h2 className="cardh">Sortir sesuai surat jalan</h2>
@@ -393,7 +396,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             <b>Barang sudah dibongkar PIC di pelabuhan. Sudah sampai di gudang?</b>
             <p className="muted" style={{ margin: "6px 0 10px" }}>Tekan setelah barang fisik tiba di gudang Anda. Selama belum ditekan, tanggung jawab masih di PIC.</p>
             {gudangSt && <><p style={{ margin: "0 0 6px" }}><b>{gudangSt.scanned} dari {gudangSt.expected} barang</b> sudah dipindai di gudang. Pindai tiap barang yang turun dari mobil Driver.</p>
-              <ManifestPindai id={m.id} mode="gudang" /></>}
+              <ManifestPindai id={m.id} mode="gudang" resi={m.shipments.map((s) => ({ no: s.resiNo, koli: s.items.length }))} /></>}
             <div className="rbf"><label className="f" htmlFor="gt-catatan">{gudangSt && gudangSt.scanned < gudangSt.expected ? "Catatan (wajib bila ada barang belum dipindai, minimal 10 huruf)" : "Catatan (boleh kosong)"}</label><input id="gt-catatan" name="catatan" autoComplete="off" minLength={gudangSt && gudangSt.scanned < gudangSt.expected ? 10 : undefined} required={!!gudangSt && gudangSt.scanned < gudangSt.expected} placeholder="Contoh: tiba pukul 16.00, kondisi baik" /></div>
             <SubmitButton steps={["Mencatat penerimaan gudang…"]}>Barang sudah diterima gudang</SubmitButton>
           </form>
@@ -438,7 +441,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
             <p className="muted" style={{ marginTop: 0 }}>Pindai label tiap barang yang diturunkan. {kurang > 0 ? `Masih ${kurang} barang belum dipindai.` : "Semua barang sudah cocok."}</p>
             <div className="progbar" aria-label={`${m.totals.scanned} dari ${m.totals.items} barang`}><i style={{ width: `${m.totals.items ? Math.round((m.totals.scanned / m.totals.items) * 100) : 0}%` }} /></div>
             <b>{m.totals.scanned} dari {m.totals.items} barang</b>
-            <ManifestPindai id={m.id} mode="bongkar" />
+            <ManifestPindai id={m.id} mode="bongkar" resi={m.shipments.map((s) => ({ no: s.resiNo, koli: s.items.length }))} />
             <form action={selesaiBongkar} style={{ marginTop: 16 }}><input type="hidden" name="id" value={m.id} />
               <JagaAntreanBongkar />
               {kurang > 0 && (<><div className="rbf"><label className="f" htmlFor="catatan">Catatan selisih (wajib bila jumlah kurang)</label><input id="catatan" name="catatan" required autoComplete="off" placeholder="Contoh: barang 2 dari resi … tidak ada di kontainer" /></div></>)}

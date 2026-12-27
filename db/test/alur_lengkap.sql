@@ -66,7 +66,11 @@ DO $$ BEGIN ASSERT (public.pic_terima_manifest(current_setting('t.lk_m')::uuid, 
 
 -- 6. PIC menyortir semua barang, mengunci kontainer dengan segel asli, lalu berlayar
 DO $$ BEGIN
-  PERFORM public.pic_sortir_scan(current_setting('t.lk_m')::uuid, current_setting('t.lk_r'));
+  ASSERT (public.pic_sortir_scan(current_setting('t.lk_m')::uuid, current_setting('t.lk_r'))->>'perluHitung')::boolean, '6. resi banyak koli minta dihitung';
+  ASSERT (public.pic_sortir_status(current_setting('t.lk_m')::uuid)->>'disortir')::int = 0, '6. pindai resi tidak menandai apa pun';
+  PERFORM public.pic_sortir_hitung(current_setting('t.lk_m')::uuid, current_setting('t.lk_r'), 1);
+  ASSERT (public.pic_sortir_status(current_setting('t.lk_m')::uuid)->>'disortir')::int = 1, '6. baru satu dihitung';
+  PERFORM public.pic_sortir_hitung(current_setting('t.lk_m')::uuid, current_setting('t.lk_r'), 2);
   ASSERT (public.pic_sortir_status(current_setting('t.lk_m')::uuid)->>'disortir')::int = 2, '6. dua barang tersortir';
   PERFORM public.pic_kunci_kontainer(current_setting('t.lk_m')::uuid, 'MSKU7654321', 'SEG-LK-01', NULL);
   ASSERT public.manifest_depart(current_setting('t.lk_m')::uuid, 'KM Alur Lengkap', now(), now() + interval '5 days', true)->>'status' = 'IN_TRANSIT', '6. berlayar';
@@ -79,7 +83,9 @@ RESET ROLE;
 SELECT t.as_user(current_setting('t.lk_picm')::uuid);
 DO $$ DECLARE r jsonb; BEGIN
   ASSERT public.manifest_arrive(current_setting('t.lk_m')::uuid)->>'status' = 'ARRIVED', '7. tiba';
-  r := public.manifest_scan_unload(current_setting('t.lk_m')::uuid, current_setting('t.lk_r'));
+  BEGIN PERFORM public.manifest_scan_unload(current_setting('t.lk_m')::uuid, current_setting('t.lk_r')); RAISE EXCEPTION 'harusnya ditolak';
+  EXCEPTION WHEN raise_exception THEN ASSERT SQLERRM LIKE '%Isi jumlah koli%', SQLERRM; END;
+  r := public.manifest_unload_resi(current_setting('t.lk_m')::uuid, current_setting('t.lk_r'), 2);
   r := public.manifest_finish_unload(current_setting('t.lk_m')::uuid);
   ASSERT (r->>'resiSelesai')::int = 1 AND NOT coalesce((r->>'selisih')::boolean, false), '7. bongkar lengkap: ' || r::text;
 END $$;
@@ -94,7 +100,9 @@ END $$;
 SELECT t.fails($$select public.manifest_gudang_terima(current_setting('t.lk_m')::uuid)$$, 'Catat dulu Driver');
 DO $$ DECLARE r jsonb; BEGIN
   PERFORM public.manifest_set_driver_tujuan(current_setting('t.lk_m')::uuid, current_setting('t.lk_drvm')::uuid);
-  r := public.manifest_gudang_scan(current_setting('t.lk_m')::uuid, current_setting('t.lk_r'));
+  BEGIN PERFORM public.manifest_gudang_scan(current_setting('t.lk_m')::uuid, current_setting('t.lk_r')); RAISE EXCEPTION 'harusnya ditolak';
+  EXCEPTION WHEN raise_exception THEN ASSERT SQLERRM LIKE '%Isi jumlah koli%', SQLERRM; END;
+  r := public.manifest_gudang_hitung(current_setting('t.lk_m')::uuid, current_setting('t.lk_r'), 2);
   ASSERT (r->>'scanned')::int = (r->>'expected')::int, '8. semua barang terpindai di gudang: ' || r::text;
   PERFORM public.manifest_gudang_terima(current_setting('t.lk_m')::uuid);
 END $$;

@@ -7,8 +7,8 @@ Belum ada satu pun isi dokumen ini yang dikerjakan. Status diambil dari pembacaa
 
 | No | Temuan | Dampak |
 |---|---|---|
-| 1 | Pindai **Resi Induk** di Depo (sortir) menandai **semua koli** sekaligus. Di gudang tujuan, pindai tanpa sinyal juga menandai semua koli. | Hitungan 500 koli bisa lolos tanpa dihitung. |
-| 2 | Antrean offline **membuang** data yang ditolak server setelah 5 kali coba, tanpa memberi tahu. | Bukti terima atau pindaian bisa hilang. |
+| 1 | Pindai **Resi Induk** di Depo (sortir) menandai **semua koli** sekaligus. Di gudang tujuan, pindai tanpa sinyal juga menandai semua koli. | **Sudah diperbaiki** (migrasi 227): koli dihitung per tumpukan. |
+| 2 | Antrean offline **membuang** data yang ditolak server setelah 5 kali coba, tanpa memberi tahu. | **Sudah diperbaiki**: data ditolak tetap tersimpan beserta alasannya. |
 | 3 | Halaman petugas tidak disimpan di HP. Offline hanya berlaku untuk halaman yang sudah terbuka. | Driver tanpa sinyal tidak bisa membuka daftar tugas. |
 | 4 | Driver bisa **mengambil sendiri** tugas jemput. | Bertentangan dengan aturan penugasan oleh Manajer Operasional. |
 | 5 | Aplikasi masih **punya COD** (pilihan bayar di resi, halaman Setoran COD, dikecualikan dari gerbang bayar). | Bertentangan dengan "tidak pernah ada COD". |

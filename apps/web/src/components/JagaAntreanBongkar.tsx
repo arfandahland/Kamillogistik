@@ -30,7 +30,7 @@ export default function JagaAntreanBongkar() {
     try { await sinkronkan(); } catch { /* tetap di antrean */ }
     const n = await jumlahAntreanJenis("scan_bongkar").catch(() => 0);
     setSisa(n); setKirim(false);
-    setInfo(n === 0 ? "Semua pindaian sudah terkirim. Tekan tombol selesai sekali lagi." : "Belum bisa terkirim. Pastikan ada sinyal lalu coba lagi.");
+    setInfo(n === 0 ? "Semua pindaian sudah terkirim. Tekan tombol selesai sekali lagi." : "Belum bisa terkirim. Ketuk tanda data di bagian bawah layar untuk melihat alasannya.");
     window.dispatchEvent(new Event("kamil-antrean"));
   };
   return (

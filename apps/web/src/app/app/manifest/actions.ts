@@ -70,11 +70,20 @@ export async function sortirPic(fd: FormData) {
   const id = str(fd, "id");
   const kode = str(fd, "kode");
   if (!kode) return back(id, "e", "Pindai atau ketik kode resi atau barcode barang.");
-  const r = await staffRpc<{ disortir?: number; total?: number; asing?: boolean; resi?: string | null; manifestLain?: string | null }>("pic_sortir_scan", { p_id: id, p_code: kode });
+  const r = await staffRpc<{ disortir?: number; total?: number; asing?: boolean; resi?: string | null; manifestLain?: string | null; perluHitung?: boolean; koli?: number; sudah?: number }>("pic_sortir_scan", { p_id: id, p_code: kode });
   revalidatePath(`/app/manifest/${id}`);
   if (r.error) back(id, "e", r.error);
+  if (r.data?.perluHitung) redirect(`/app/manifest/${id}?hitung=${encodeURIComponent(r.data.resi ?? "")}&koli=${r.data.koli}&sudah=${r.data.sudah}`);
   if (r.data?.asing) back(id, "e", `PERINGATAN: ${r.data.resi ? `barang resi ${r.data.resi}` : "kode ini"} TIDAK ada di manifest ini${r.data.manifestLain ? ` (tercatat di manifest ${r.data.manifestLain})` : ""}. Barang tetap boleh diangkut; sudah dilaporkan ke Kepala Operasional dan Pemilik untuk ditindaklanjuti.`);
   back(id, "ok", `Tersortir ${r.data?.disortir ?? 0} dari ${r.data?.total ?? 0} barang.`);
+}
+export async function sortirPicHitung(fd: FormData) {
+  const id = str(fd, "id");
+  const r = await staffRpc<{ resi: string; jumlah: number; koli: number; disortir: number; total: number }>("pic_sortir_hitung", { p_id: id, p_resi: str(fd, "resi"), p_qty: Number(str(fd, "jumlah")) });
+  revalidatePath(`/app/manifest/${id}`);
+  if (r.error || !r.data) back(id, "e", r.error ?? "Gagal menyimpan hitungan.");
+  const d = r.data!;
+  back(id, "ok", `${d.resi}: ${d.jumlah} dari ${d.koli} koli tercatat${d.jumlah < d.koli ? `, masih kurang ${d.koli - d.jumlah}` : ""}. Tersortir ${d.disortir} dari ${d.total} barang.`);
 }
 export async function sortirPicSemua(fd: FormData) {
   const id = str(fd, "id");
@@ -135,6 +144,14 @@ export async function pindaiManifest(id: string, mode: "tambah" | "bongkar", kod
   if (mode === "tambah") { const d = r.data as { resiNo: string; items: number; kg: number }; return { ok: true, pesan: `${d.resiNo} masuk (${d.items} barang, ${Number(d.kg).toLocaleString("id-ID")} kg)` }; }
   const d = r.data as { scanned: number; expected: number; arah?: "LOKAL" | "TRANSIT"; kota?: string | null; tujuan?: string; resi?: string };
   return { ok: true, pesan: `Cocok. ${d.scanned} dari ${d.expected} barang sudah dipindai.`, arah: d.arah, kota: d.kota, tujuan: d.tujuan, resi: d.resi };
+}
+/** Terima gudang: tetapkan berapa koli satu resi yang masuk gudang. */
+export async function hitungGudang(id: string, resi: string, qty: number): Promise<{ ok: boolean; pesan: string }> {
+  const r = await staffRpc<{ resi: string; jumlah: number; koli: number; scanned: number; expected: number }>("manifest_gudang_hitung", { p_id: id, p_resi: resi, p_qty: qty });
+  if (r.error || !r.data) return { ok: false, pesan: r.error ?? "Gagal." };
+  revalidatePath(`/app/manifest/${id}`);
+  const d = r.data;
+  return { ok: true, pesan: `${d.resi}: ${d.jumlah} dari ${d.koli} koli masuk gudang. ${d.scanned} dari ${d.expected} barang.` };
 }
 export type InfoBongkar = { resi: string; penerima: string | null; koli: number; turun: number; scanned: number; expected: number; kota: string | null; tujuan: string; arah: "LOKAL" | "TRANSIT" };
 /** Balon bongkar: lihat resi dari label yang dipindai (qty kosong) atau tetapkan berapa koli yang benar-benar turun. */
