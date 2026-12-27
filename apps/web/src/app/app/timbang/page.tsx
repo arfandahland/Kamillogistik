@@ -34,7 +34,6 @@ export default async function Timbang({ searchParams }: { searchParams: Promise<
         <div><h1>Timbang barang</h1><p className="muted">Pindai satu barang, isi berat dan ukurannya (akun kubikasi: ukuran saja), simpan. Balon timbang terbuka otomatis setelah barcode dipindai. Setelah simpan, pindai barang berikutnya. Beberapa petugas boleh menimbang bersamaan, bahkan dengan satu akun.</p></div>
       </header>
       <p style={{ margin: 0 }}><Link className="btn" href="/app/timbang/banyak">Timbang banyak resi sekaligus (berat sama, satu foto)</Link></p>
-      <p style={{ margin: 0 }}><Link href="/app/timbang/uji-kamera" className="muted">Uji ukur dengan kamera (percobaan)</Link></p>
       {!d && sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {!d && (sp.e || r?.error) && <div className="err" role="alert">{sp.e ?? r?.error}</div>}
 
@@ -67,15 +66,20 @@ export default async function Timbang({ searchParams }: { searchParams: Promise<
 
           {d.bisa && <TimbangKelompokCepat kode={d.barcode} kelompok={kel} sisa={Math.max(0, d.total - d.weighed)} kubik={d.basis === "M3"} />}
 
+          {d.bisa && d.total - d.weighed > 1 && (
+            <section className="card stack">
+              <h2 className="cardh" style={{ margin: 0 }}>Isi per kelompok <span className="muted">· sisa {d.total - d.weighed} koli</span></h2>
+              <TimbangKelompok kode={d.barcode} mode={d.mode} sisa={d.total - d.weighed} basis={d.basis ?? null} />
+            </section>)}
+
           <section className="card">
-            <h2 className="cardh">Data timbang</h2>
+            <h2 className="cardh">Data timbang satu barang</h2>
             {!d.bisa ? (
               <div className="banner">Barang ini tidak bisa ditimbang sekarang (sudah masuk manifest atau sudah punya invoice, atau belum tiba di gudang ini).</div>
             ) : (
               <>
                 {d.weightKg != null && <p className="hint" style={{ marginTop: 0 }}>Sudah tercatat {d.basis === "M3" ? `${(((d.lCm ?? 0) * (d.wCm ?? 0) * (d.hCm ?? 0)) / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 4 })} m³` : `${Number(d.weightKg).toLocaleString("id-ID")} kg`}. Simpan lagi untuk memperbaiki.</p>}
                 <TimbangForm key={d.barcode} kode={d.barcode} mode={d.mode} basis={d.basis ?? null} sisa={Math.max(0, d.total - d.weighed)} awal={{ berat: d.weightKg, l: d.lCm, w: d.wCm, h: d.hCm }} />
-                {d.total - d.weighed > 1 && <details className="card" open={d.total - d.weighed > 20} style={{ marginTop: 10 }}><summary><b>Banyak kelompok sekaligus</b> <span className="muted">(barang A sekian koli, barang B sekian koli)</span></summary><div style={{ marginTop: 8 }}><TimbangKelompok key={`k-${d.barcode}`} kode={d.barcode} mode={d.mode} basis={d.basis ?? null} sisa={Math.max(0, d.total - d.weighed)} /></div></details>}
               </>
             )}
           </section>

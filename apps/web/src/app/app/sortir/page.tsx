@@ -20,7 +20,7 @@ type Papan = { hub: boolean; kota: string | null; driver: { id: string; nama: st
 export default async function Sortir({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string }> }) {
   const sp = await searchParams;
   const me = (await getMe()).data;
-  if (!me || !["HUB_MANAGER", "MITRA_POS", "SUPER_ADMIN"].includes(me.role)) redirect("/app");
+  if (!me || !["HUB_MANAGER", "SUPER_ADMIN"].includes(me.role)) redirect("/app");
   const r = await staffRpc<Papan>("sortir_list");
   const p = r.data;
   const grup = new Map<string, R[]>();

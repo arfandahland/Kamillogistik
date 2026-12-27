@@ -25,6 +25,9 @@ export default async function BayarTujuan({ searchParams }: { searchParams: Prom
       <BackLink />
       <div className="pghead"><div><h1>Bayar tujuan</h1>
         <p className="muted">Barang retail yang tiba di cabang tujuan terkunci sampai Anda menandainya Sudah Bayar. Anda hanya memvalidasi pembayaran, tidak menerbitkan invoice. Resi PKS dan COD tidak memakai gerbang ini.</p></div></div>
+      <div className="banner">
+        <b>Untuk apa halaman ini?</b> Untuk barang yang dibayar di kota tujuan. Terima uang dari penerima dulu, lalu tekan Sudah Bayar. Setelah itu barang boleh diserahkan.
+      </div>
       <StatRow items={[{ ikon: "alert", n: r.data?.belum ?? 0, label: "Terkunci, belum bayar", sub: (r.data?.belum ?? 0) > 0 ? "Barang belum boleh diantar" : "Semua sudah dikonfirmasi", warm: (r.data?.belum ?? 0) > 0 }]} />
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {(sp.e || r.error) && <div className="err" role="alert">{sp.e ?? r.error}</div>}

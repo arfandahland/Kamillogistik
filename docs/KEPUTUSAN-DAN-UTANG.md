@@ -574,3 +574,14 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - **Barang tertahan:** kuning 3 sampai 4 hari, merah mulai 5 hari, tampil di Sortir, Beranda gudang, dan beranda MV. Dihitung sejak tiba di hub, berhenti setelah vendor berangkat atau driver membawa.
 - **FCL:** Kasir mencentang di Buat resi; resi tidak dibelokkan ke hub.
 - Belum ada: biaya per ruas tidak ditagihkan terpisah ke pelanggan (ongkos resi sudah final); HPP ruas dicatat MV sebagai biaya perusahaan.
+
+## Jawaban pemilik: Kasir dan Kepala Gudang (Des 2026)
+- **Perangkat:** lapangan (Kasir, gudang) memakai HP; Finance, HRD, Owner, Super Admin memakai komputer.
+- **Menu bawah Kasir:** Resi, Manifest, Kapal, Tutup kas, Bayar tujuan, Lainnya (Driver, Cari, Riwayat ada di Lainnya). Tutup kas dan Bayar tujuan diberi penjelasan di halamannya.
+- **Centang wajib packing kayu dan asuransi:** tetap dipertahankan.
+- **Menu bawah Kepala Gudang:** Beranda, Stok, Timbang, Pindai, Sortir, Gudang. Kapal dan Arus dihapus; bongkar manifest ada di menu Gudang.
+- **Timbang:** berat dari timbangan fisik, diisi manual. Banyak koli diisi per kelompok. Uji ukur kamera dihapus.
+- **Stok:** Kepala Gudang langsung melihat barang yang sudah ditimbang dan siap diproses lanjut.
+- **Sortir:** Kepala Gudang yang memilih armada Kamil atau MV (migrasi 225). Darat langsung dari Jakarta ke Kalimantan: vendor diatur MV.
+- **Kendala tersering:** barang rusak atau cacat saat diterima gudang, dijemput driver, atau diserahkan ke Manajer Operasional. Foto kondisi tersedia di layar Terima barang (belum diwajibkan, menunggu keputusan).
+- **Belum selesai:** merapikan ulang formulir Buat resi (Kasir).

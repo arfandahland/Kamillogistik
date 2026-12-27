@@ -5,6 +5,7 @@ import { staffRpc } from "@/lib/supabase/server";
 import BackLink from "@/components/BackLink";
 import ProsesGudangForm from "@/components/ProsesGudangForm";
 import StatusPill from "@/components/ui/StatusPill";
+import FotoBarangKartu from "@/components/FotoBarangKartu";
 import { statusLabel, type AnyStatus } from "@kamil/core";
 
 export const metadata: Metadata = { title: "Terima, ukur, QC, tempatkan" };
@@ -15,7 +16,7 @@ type D = { id: string; resiNo: string; status: string; pickup: string; mode: str
 
 /** Satu layar proses di gudang asal: terima fisik, ukur tiap barang, QC, penempatan. Setelah disimpan resi menjadi stok siap muat. */
 export default async function Terima({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ e?: string }> }) {
-  await requireRole(["HUB_MANAGER"]);
+  const me = await requireRole(["HUB_MANAGER"]);
   const { id } = await params;
   const sp = await searchParams;
   const r = await staffRpc<D>("gudang_asal_ambil", { p_id: id });
@@ -44,6 +45,7 @@ export default async function Terima({ params, searchParams }: { params: Promise
           ) : (
             <ProsesGudangForm id={d.id} items={d.items} kubik={d.basis === "M3"} mode={d.mode} gudang={d.gudang} bisaUbah={d.bisaUbah} gudangAwal={d.gudangId} />
           )}
+          <FotoBarangKartu resi={d.id} role={me.role} kembali={`/app/terima/${d.id}`} catatanAwal="" judul="Foto barang rusak atau cacat (bila ada)" />
         </>
       )}
     </main>

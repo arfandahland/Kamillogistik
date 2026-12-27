@@ -19,7 +19,7 @@ const FILTER_KELUAR: { k: string; t: string; ket: string }[] = [
   { k: "hari", t: "Dikerjakan hari ini", ket: "Selesai Anda proses hari ini" },
   { k: "proses_saya", t: "Perlu saya proses", ket: "Menunggu ditimbang, QC, dan ditempatkan" },
   { k: "bermasalah", t: "Bermasalah", ket: "Barang rusak atau kurang hasil QC, atau ada kendala" },
-  { k: "menunggu_ops", t: "Siap kirim", ket: "Sudah selesai di gudang, menunggu Kasir membuat manifest" },
+  { k: "menunggu_ops", t: "Siap kirim", ket: "Sudah ditimbang dan diperiksa, siap diproses lanjut oleh Manajer Operasional" },
   { k: "dalam_proses", t: "Dalam proses kirim", ket: "Sudah masuk manifest atau dalam perjalanan" },
   { k: "selesai", t: "Sudah terkirim", ket: "Sudah berangkat dari gudang ini (14 hari terakhir)" },
 ];
@@ -45,7 +45,7 @@ const jam = (iso: string) => new Date(iso).toLocaleTimeString("id-ID", { timeZon
 const num = (n: number) => new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 }).format(n);
 
 export default async function Stok({ searchParams }: { searchParams: Promise<{ t?: string; f?: string; hal?: string }> }) {
-  await requireRole(["HUB_MANAGER", "MITRA_POS"]);
+  const me = await requireRole(["HUB_MANAGER", "MITRA_POS"]);
   const sp = await searchParams;
   const tab = sp.t === "masuk" ? "masuk" : "keluar";
   const [r, rm] = await Promise.all([staffRpc<Data>("gudang_stok"), staffRpc<{ rows: Masuk[] }>("gudang_masuk")]);
@@ -53,7 +53,9 @@ export default async function Stok({ searchParams }: { searchParams: Promise<{ t
   const keluarAll = d.rows.filter((x) => x.grup !== "tiba");
   const masukAll = rm.data?.rows ?? [];
   const daftarF = tab === "masuk" ? FILTER_MASUK : FILTER_KELUAR;
-  const f = daftarF.some((x) => x.k === sp.f) ? (sp.f as string) : "semua";
+  // Kepala Gudang: tanpa pilihan, daftar barang keluar menampilkan yang sudah ditimbang dan siap diproses lanjut.
+  const bawaan = me.role === "HUB_MANAGER" && tab === "keluar" ? "menunggu_ops" : "semua";
+  const f = daftarF.some((x) => x.k === sp.f) ? (sp.f as string) : bawaan;
   const aktif = daftarF.find((x) => x.k === f)!;
   const keluar = keluarAll.filter((x) => f === "semua" ? true : f === "hari" ? x.hariIni : x.grup === f);
   const tiba = (x: Masuk) => x.fase === "sudah_tiba";
@@ -91,7 +93,7 @@ export default async function Stok({ searchParams }: { searchParams: Promise<{ t
           </Link>
         ))} />
       ) : (
-        <Daftar key="keluar" p={sp.hal} path="/app/stok" params={{ t: "keluar", f: f === "semua" ? undefined : f }} satuan="resi" kelas="crows" ukuran={10} tanpaSaring items={keluar.map((x) => (
+        <Daftar key="keluar" p={sp.hal} path="/app/stok" params={{ t: "keluar", f: f === bawaan ? undefined : f }} satuan="resi" kelas="crows" ukuran={10} tanpaSaring items={keluar.map((x) => (
           <Link key={x.id} href={x.grup === "proses_saya" ? `/app/terima/${x.id}` : `/app/resi/${x.id}`} className="card crow lift">
             <span className="ck"><b>{x.resiNo}</b><small>{x.receiver} · ke {x.tujuan}</small>
               <small>{x.koli} koli · {num(Number(x.kg))} kg · {num(Number(x.cbm))} m³{x.gudang ? ` · ${x.gudang}` : ""}{x.manifest ? ` · ${x.manifest}` : ""}</small>

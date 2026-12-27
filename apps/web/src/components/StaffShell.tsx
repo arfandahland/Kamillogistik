@@ -41,7 +41,7 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
     : me.role === "KEPALA_OPS"
     ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/kapal", label: "Kapal", icon: "ship" }]
     : me.role === "MITRA_POS"
-    ? [{ href: "/app/baru", label: "Resi", icon: "plus" }, { href: "/app/dari-driver", label: "Driver", icon: "truck", also: ["/app/dari-depo"] }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/kapal", label: "Kapal", icon: "ship" }, { href: "/app/cari", label: "Cari", icon: "search" }, { href: "/app/log", label: "Riwayat", icon: "clock", also: ["/app/ops"] }]
+    ? [{ href: "/app/baru", label: "Resi", icon: "plus" }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/kapal", label: "Kapal", icon: "ship" }, { href: "/app/kas", label: "Tutup kas", icon: "lock" }, { href: "/app/bayar-tujuan", label: "Bayar", icon: "cash" }, { href: "/app/pusat", label: "Lainnya", icon: "grid", also: ["/app/cari", "/app/dari-driver", "/app/dari-depo", "/app/log", "/app/ops", "/app/wa", "/app/tindak-lanjut", "/app/stok"] }]
     : me.role === "DRIVER"
     ? [{ href: "/app", label: "Tugas", icon: "box", also: ["/app/tugas"] }, { href: "/app/serah", label: "Serah", icon: "swap", badge: pending }, { href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }, { href: "/app/catat", label: "Catat", icon: "plus" }, { href: "/app/riwayat", label: "Riwayat", icon: "chart" }]
     : me.role === "DEPO"
@@ -56,11 +56,11 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
     ? [{ href: "/app/konten", label: "Konten", icon: "grid" }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : [
         { href: "/app", label: "Beranda", icon: "home" },
-        ...(me.role === "HUB_MANAGER" ? [{ href: "/app/stok", label: "Stok", icon: "box" }] : []),
+        ...(me.role === "HUB_MANAGER" ? [{ href: "/app/stok", label: "Stok", icon: "box" }, { href: "/app/timbang", label: "Timbang", icon: "scale", also: ["/app/terima"] }] : []),
         ...(me.role === "MITRA_POS" ? [{ href: "/app/baru", label: "Resi baru", icon: "plus" }] : []),
-        ...(["MITRA_POS", "HUB_MANAGER", "CONTAINER_DRIVER"].includes(me.role) ? [{ href: "/app/manifest", label: "Manifest", icon: "layers" }] : []),
-        ...(me.role === "HUB_MANAGER" ? [{ href: "/app/kapal", label: "Kapal", icon: "ship" }] : []),
+        ...(["MITRA_POS", "CONTAINER_DRIVER"].includes(me.role) ? [{ href: "/app/manifest", label: "Manifest", icon: "layers" }] : []),
         ...(me.role !== "MITRA_POS" ? [{ href: "/app/pindai", label: "Pindai", icon: "scan", featured: true }] : []),
+        ...(me.role === "HUB_MANAGER" ? [{ href: "/app/sortir", label: "Sortir", icon: "flip" }] : []),
         ...(!["MITRA_POS", "HUB_MANAGER", "DRIVER"].includes(me.role) ? [{ href: "/app/serah", label: "Serah", icon: "swap", badge: pending }] : []),
       ];
   const klaim = lurus.flatMap((t) => [t.href, ...(t.also ?? [])]);

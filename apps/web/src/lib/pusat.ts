@@ -113,7 +113,7 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
       return { judul: "Kelola bisnis", sapa: "Semua pengaturan dikelompokkan menurut pekerjaannya. Setiap perubahan tercatat permanen.", grup };
     }
     case "MITRA_POS": return { judul: "Pusat Kasir", sapa: "Semua alat Kasir, dikelompokkan menurut pekerjaannya.", grup: [
-      G("lain", "Lainnya", "Pelanggan, kas, dan masalah", "Hubungi pelanggan, tutup kas harian, kendala resi cabang Anda, setoran COD (hanya baca), barang dari depo, dan arus barang cabang.", "grid", [SORTIR, WA_ITEM, { ...TIMBANG, d: "Khusus gerai tanpa Kepala Gudang: Kasir menimbang dan mengisi ukuran barang di asal." }, DIHUBUNGI, CARI, KAS, KENDALA, CODM, DARIDEPO, ARUS]),
+      G("lain", "Lainnya", "Pelanggan, kas, dan masalah", "Hubungi pelanggan, tutup kas harian, kendala resi cabang Anda, setoran COD (hanya baca), barang dari depo, dan arus barang cabang.", "grid", [{ href: "/app/dari-driver", icon: "truck", t: "Barang dari driver", d: "Catatan barang yang dijemput driver (DTP). Buat resi dari sini." }, { href: "/app/log", icon: "clock", t: "Riwayat", d: "Jejak pekerjaan dan resi yang Anda catat." }, WA_ITEM, { ...TIMBANG, d: "Khusus gerai tanpa Kepala Gudang: Kasir menimbang dan mengisi ukuran barang di asal." }, DIHUBUNGI, CARI, KAS, KENDALA, CODM, DARIDEPO, ARUS]),
       G("tiba", "Barang tiba", "Gerai tujuan", "Bongkar manifest yang tiba di gerai Anda (lewat Manifest), tempatkan dan periksa barangnya, dan lihat stok gerai.", "layers", [MANIFEST, GUDANG, { href: "/app/stok", icon: "layers", t: "Stok gerai", d: "Barang yang masuk dan keluar dari gerai Anda hari ini." }]),
       G("uang", "Uang gerai", "Bayar tujuan, pengeluaran, inventaris", "Validasi pembayaran barang yang tiba di gerai Anda, catat pengeluaran gerai, dan inventaris kantor.", "cash", [BAYARTUJ, PENGELUARAN_CABANG, INVENTARIS]), AKUN] };
     case "FINANCE_CABANG": return { judul: "Pusat Keuangan Cabang", sapa: "Pembayaran barang di cabang tujuan dan tutup kas.", grup: [
@@ -121,7 +121,7 @@ function grupPusatAsli(role: string): { judul: string; sapa: string; grup: Pusat
     case "DEPO": return { judul: "Pusat Depo", sapa: "Validasi fisik barang di kontainer, manifest, dan depo. Resi dibuat Kasir.", grup: [
       G("lain", "", "Alat bantu depo", "Cari resi. Kendala dilaporkan dari kartu resi.", "grid", [CARI]), AKUN] };
     case "HUB_MANAGER": return { judul: "Pusat Gudang", sapa: "Timbang, penempatan, sortir, dan kendala di gudang cabang Anda.", grup: [
-      G("gudang", "Gudang", "Barang di gudang", "Isi berat barang, tempatkan, sortir, dan tangani kendala.", "layers", [TIMBANG, GUDANG, SORTIR, KENDALA, ARUS, CARI]), AKUN] };
+      G("gudang", "Gudang", "Barang di gudang", "Isi berat barang, tempatkan, sortir, bongkar kiriman tiba, dan tangani kendala.", "layers", [TIMBANG, GUDANG, SORTIR, { ...MANIFEST, t: "Bongkar kiriman tiba", d: "Manifest yang tiba di gudang Anda: bongkar dan terima barangnya." }, KENDALA, CARI]), AKUN] };
     case "DRIVER": return { judul: "Pusat Driver", sapa: "Tugas jemput dan antar Anda.", grup: [
       G("lain", "Lainnya", "Setoran", "Setoran COD dari penerima. Kendala dilaporkan dari kartu resi.", "grid", [CODM]), AKUN] };
     case "CONTAINER_DRIVER": return { judul: "Pusat Sopir", sapa: "Muatan yang Anda bawa.", grup: [

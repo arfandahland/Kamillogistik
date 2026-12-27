@@ -65,7 +65,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
     peran === "MITRA_POS" ? staffRpc<{ counts: Record<string, number> }>("depo_intake_list", { p_status: "BARU" }) : Promise.resolve(null),
     peran === "HUB_MANAGER" ? staffRpc<unknown[]>("hub_sort_board") : Promise.resolve(null),
     peran === "DEPO" ? staffRpc<DepoDariOps[]>("pic_manifest_saya") : Promise.resolve(null),
-    peran === "HUB_MANAGER" || peran === "MITRA_POS" ? staffRpc<{ kuning: number; merah: number }>("sortir_tertahan") : Promise.resolve(null),
+    peran === "HUB_MANAGER" ? staffRpc<{ kuning: number; merah: number }>("sortir_tertahan") : Promise.resolve(null),
   ]);
   const dariDepo = Number(dpi?.data?.counts?.BARU ?? 0);
   const punyaDash = !!(hub?.data || kas?.data || sop?.data || dep?.data);

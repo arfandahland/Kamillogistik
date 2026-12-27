@@ -29,6 +29,11 @@ export default async function Kas({ searchParams }: { searchParams: Promise<{ s?
       <BackLink />
       <div className="pghead"><div><h1>{kasir ? "Tutup kas" : "Kas cabang"}</h1>
         <p className="muted">{kasir ? "Pembayaran yang Anda catat hari ini. Hitung uang tunai di laci, lalu tutup kas. Setelah ditutup, catatannya terkunci dan dicocokkan Finance Pusat." : "Penutupan kas dari semua cabang. Cocokkan dengan mutasi rekening dan setoran, atau tandai bila ada selisih."}</p></div></div>
+      {kasir && (
+        <div className="banner">
+          <b>Untuk apa halaman ini?</b> Dipakai sekali di akhir hari, supaya uang di laci sama dengan catatan aplikasi.
+          <br />1. Hitung uang tunai di laci. 2. Tulis jumlahnya. 3. Tekan Tutup kas. Kalau jumlahnya beda, tulis alasannya.
+        </div>)}
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {(sp.e || l.error || t.error) && <div className="err" role="alert">{sp.e ?? l.error ?? t.error}</div>}
       {kasir && t.data && (

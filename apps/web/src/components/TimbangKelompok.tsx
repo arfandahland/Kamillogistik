@@ -11,7 +11,7 @@ const fmt = (x: number, d = 2) => x.toLocaleString("id-ID", { maximumFractionDig
 
 /** Timbang banyak kelompok sekaligus: tiap baris = jumlah barang dengan berat dan ukuran sama. Total otomatis dan terkelompok. */
 export default function TimbangKelompok({ kode, mode, sisa, basis = null }: { kode: string; mode: string; sisa: number; basis?: string | null }) {
-  const [rows, setRows] = useState<B[]>([kosong(), kosong()]);
+  const [rows, setRows] = useState<B[]>([kosong()]);
   const kubik = basis === "M3";
   const pembagi = mode === "UDARA" ? 6000 : 4000;
   const set = (i: number, k: keyof B, v: string) => setRows((r) => r.map((x, j) => (j === i ? { ...x, [k]: v } : x)));
@@ -31,15 +31,19 @@ export default function TimbangKelompok({ kode, mode, sisa, basis = null }: { ko
       <input type="hidden" name="kode" value={kode} /><input type="hidden" name="baris" value={kirim} />
       <p className="hint" style={{ margin: 0 }}>Isi satu baris untuk tiap kelompok barang (jumlah koli, berat satu koli, ukuran P × L × T cm). Sisa belum ditimbang: <b>{sisa}</b> koli. Barang diambil berurutan dari yang belum ditimbang.</p>
       {rows.map((b, i) => (
-        <div key={i} className="rbrow" style={{ alignItems: "end", flexWrap: "wrap" }}>
+        <fieldset key={i} className="stack kelkotak">
           <div className="rbf"><label className="f" htmlFor={`k-n${i}`}>Kelompok {HURUF(i)}</label><input id={`k-n${i}`} value={b.nama} onChange={(e) => set(i, "nama", e.target.value)} placeholder="Nama (opsional)" maxLength={40} /></div>
+          <div className="rbrow dua">
           <div className="rbf"><label className="f" htmlFor={`k-j${i}`}>Koli</label><input id={`k-j${i}`} inputMode="numeric" value={b.jumlah} onChange={(e) => set(i, "jumlah", e.target.value.replace(/\D/g, ""))} />{sisaBelum > 0 && <button type="button" className="btn ghost" onClick={() => set(i, "jumlah", String((Math.floor(n(b.jumlah) ?? 0)) + sisaBelum))}>Isi sisa ({sisaBelum})</button>}</div>
           {!kubik && <div className="rbf"><label className="f" htmlFor={`k-b${i}`}>Kg / koli</label><input id={`k-b${i}`} inputMode="decimal" value={b.berat} onChange={(e) => set(i, "berat", e.target.value)} /></div>}
+          </div>
+          <div className="tb3">
           <div className="rbf"><label className="f" htmlFor={`k-p${i}`}>P cm</label><input id={`k-p${i}`} inputMode="decimal" value={b.l} onChange={(e) => set(i, "l", e.target.value)} /></div>
           <div className="rbf"><label className="f" htmlFor={`k-l${i}`}>L cm</label><input id={`k-l${i}`} inputMode="decimal" value={b.w} onChange={(e) => set(i, "w", e.target.value)} /></div>
           <div className="rbf"><label className="f" htmlFor={`k-t${i}`}>T cm</label><input id={`k-t${i}`} inputMode="decimal" value={b.h} onChange={(e) => set(i, "h", e.target.value)} /></div>
+          </div>
           <div className="rbf"><span className="mono">{(() => { const q = n(b.jumlah) ?? 0, kg = n(b.berat) ?? 0; const l = n(b.l), w = n(b.w), h = n(b.h); return `${kubik ? "" : `${fmt(kg * q)} kg · `}${l && w && h ? fmt((l * w * h * q) / 1e6, 3) : "0"} m³`; })()}</span>{rows.length > 1 && <button type="button" className="btn" onClick={() => setRows((r) => r.filter((_, j) => j !== i))} aria-label={`Hapus kelompok ${HURUF(i)}`}>Hapus</button>}</div>
-        </div>
+        </fieldset>
       ))}
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
         <button type="button" className="btn" onClick={() => setRows((r) => (r.length < 50 ? [...r, kosong()] : r))}>+ Tambah kelompok</button>
