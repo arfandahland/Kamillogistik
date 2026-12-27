@@ -116,6 +116,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/stok` |  |  |  |  |  |  |  |  | ✔ | ✔ |  |  |  |  |  |  |  |  |  |
 | `/app/tagihan/[id]` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/tagihan` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `/app/tarif-kendaraan` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/tarif` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/tarif/riwayat` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/terima/[id]` |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |  |

@@ -38,6 +38,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
     staffRpc<{ id: string; nama: string }[]>("marketing_list"),
   ]);
   const tujuan = tujuanR.data ?? [], perusahaan = perR.data ?? [];
+  const tarifKend = me.role === "MITRA_POS" || me.role === "SUPER_ADMIN" ? (await staffRpc<{ kategori: "KENDARAAN" | "ALAT_BERAT"; tipe: string; tujuanId: string; harga: number }[]>("tarif_kendaraan_kasir")).data ?? [] : [];
   const kasir = me.role === "MITRA_POS";
   const [kd, mf, drq, antri] = kasir ? await Promise.all([
     staffRpc<KasirData>("kasir_dashboard"),
@@ -135,7 +136,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
             </section>
             <section className="rbsek rbblok" id="b4">
               <h2 className="tbjudul">Barang</h2>
-              <JenisKiriman umum={<>
+              <JenisKiriman tarif={tarifKend} umum={<>
               <div className="rbf">
                 <label className="f" htmlFor="isi">Isi barang</label>
                 <input id="isi" name="isi" required minLength={2} maxLength={200} placeholder="Contoh: pakaian, spare part motor, sepeda motor" autoComplete="off" />
