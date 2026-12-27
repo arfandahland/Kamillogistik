@@ -567,3 +567,10 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - **Harga:** satu harga final untuk pelanggan, ditetapkan Kasir sejak awal (contoh Jakarta ke Bulukumba). Biaya ruas lanjutan dicatat sebagai biaya perusahaan. Tambahan ke pelanggan hanya bila ada kondisi khusus di belakang.
 - **FCL langsung ke tujuan:** ditentukan Kasir saat membuat resi.
 - **Alarm gudang transit:** barang yang menunggu di Makassar (atau gudang transit lain) harus diberi peringatan setelah 3 sampai 5 hari. Usulan rincian: kuning mulai hari ke-3, merah mulai hari ke-5.
+
+## Sortir di hub transit (dibangun 27 Des 2026, migrasi 224)
+- Di gudang hub, halaman **Sortir tujuan akhir** (`/app/sortir`; Kepala Gudang dan Kasir): centang resi, lalu pilih **Antar: armada Kamil** (pilih driver; driver menutup dengan foto dan tanda tangan) atau **Serahkan ke divisi MV**. Nomor resi tidak berubah. Salah pilih bisa dibatalkan selama barang belum diterima dan MV belum memilih vendor.
+- MV cabang hub mengerjakan antrean **Kiriman dari sortir** (`/app/mv/sortir`): pilih vendor, HPP bila darat, serahkan surat jalan, selesai dengan foto penerima. Surat jalan kembali mengikuti alur SJ yang sudah ada.
+- **Barang tertahan:** kuning 3 sampai 4 hari, merah mulai 5 hari, tampil di Sortir, Beranda gudang, dan beranda MV. Dihitung sejak tiba di hub, berhenti setelah vendor berangkat atau driver membawa.
+- **FCL:** Kasir mencentang di Buat resi; resi tidak dibelokkan ke hub.
+- Belum ada: biaya per ruas tidak ditagihkan terpisah ke pelanggan (ongkos resi sudah final); HPP ruas dicatat MV sebagai biaya perusahaan.

@@ -19,6 +19,8 @@ export default async function BerandaMV({ searchParams }: { searchParams: Promis
     finance ? Promise.resolve({ data: null, error: null }) : staffRpc<{ items: SJ[]; terlambat: number }>("mv_sj_list"),
     finance || me.role === "OWNER" ? Promise.resolve({ data: null, error: null }) : staffRpc<{ belumDibaca: number }>("mv_vendor_inbox", { p_only_unread: true, p_limit: 1 }),
   ]);
+  const antre = finance ? { data: null } : await staffRpc<{ allocId: string | null; hari: number }[]>("sortir_mv_antrean");
+  const nSortir = (antre.data ?? []).length, nTahan = (antre.data ?? []).filter((x) => x.hari >= 3).length;
   const nBelum = (belum.data ?? []).length;
   const galat = aktif.error ?? belum.error ?? (finance ? null : sj.error);
   const belumBaca = kir_.data?.belumDibaca ?? 0;
@@ -27,6 +29,7 @@ export default async function BerandaMV({ searchParams }: { searchParams: Promis
   const WIL = "Sumatera, Jawa, Bali, NTB dan NTT, Kalimantan, dan Sulawesi Utara.";
   // MV kota: kerja harian untuk kiriman keluar dari cabangnya sendiri
   const menuMV = [
+    { href: "/app/mv/sortir", icon: "flip", t: "Kiriman dari sortir", d: "Resi dari gudang hub: pilih vendor, serahkan surat jalan, dan selesaikan dengan foto penerima." },
     { href: "/app/mv/mitra", icon: "users", t: "Pantau mitra", d: "Barang yang diserahkan ke vendor mitra: serah surat jalan, perjalanan, tiba, sampai surat jalan kembali." },
     kir("DARAT", "Kiriman darat", `Per wilayah: ${WIL} Lengkap dengan penjualan, modal (HPP), dan margin.`),
     kir("LAUT", "Kiriman laut", `Per wilayah: ${WIL}`),
@@ -62,6 +65,7 @@ export default async function BerandaMV({ searchParams }: { searchParams: Promis
         { ikon: "alert", n: belum.data ? (nBelum >= 200 ? "200+" : nBelum) : "-", label: "Resi belum diberi vendor", warm: true, href: "/app/mv/alokasi?st=BELUM" },
         { ikon: "file", n: finance ? "-" : sj.data ? sj.data.terlambat : "-", label: "SJ terlambat", warm: true, href: finance ? "/app/keuangan/sj" : "/app/mv/sj?st=TERLAMBAT" },
       ]} />
+      {nSortir > 0 && <Link href="/app/mv/sortir" className={nTahan > 0 ? "err" : "banner"} role="status"><b>{nSortir} resi dari sortir gudang menunggu.</b>{nTahan > 0 ? ` ${nTahan} sudah tertahan 3 hari atau lebih.` : ""} Buka Kiriman dari sortir.</Link>}
       {!master && belumBaca > 0 && <Link href="/app/mv/kiriman" className="hint" role="status">{belumBaca} foto atau laporan vendor belum dibaca. Buka Foto vendor.</Link>}
       <div className="admgrid stagger">
         {menu.map((i) => (

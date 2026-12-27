@@ -83,6 +83,9 @@ export async function buatResi(fd: FormData) {
   });
   if (error || !data) redirect(`/app/baru?e=${encodeURIComponent(error ?? "Gagal membuat resi")}`);
   revalidatePath("/app");
+  // FCL: berangkat langsung ke tujuan, tidak dibelokkan ke gudang hub.
+  let galatFcl = "";
+  if (String(fd.get("fcl") ?? "") === "1") { const f = await staffRpc("resi_set_fcl", { p_id: data.id }); if (f.error) galatFcl = `Resi sudah dibuat, tetapi pilihan FCL langsung belum tersimpan: ${f.error}`; }
   // Kendaraan dan alat berat: tagihan langsung per unit dari harga yang diisi Kasir (tanpa timbang dan ukuran).
   let galatUnit = "";
   if (kategori !== "UMUM") {
@@ -106,6 +109,7 @@ export async function buatResi(fd: FormData) {
   // Barang dari depo: hubungkan catatan Admin depo dengan resi yang baru dibuat (jejaknya tercatat di catatan itu).
   const depo = String(fd.get("depo") ?? "");
   if (/^[0-9a-f-]{36}$/i.test(depo)) { const g = await staffRpc("depo_intake_set", { p_id: depo, p_action: "RESI", p_shipment: data.id, p_note: null }); if (g.error) galatTgl = galatTgl || `Resi dibuat, tetapi belum tertaut ke pesanan: ${g.error}. Tautkan manual lewat menu Barang dari depo.`; revalidatePath("/app/dari-depo"); }
+  if (galatFcl) back(data.id, "e", galatFcl);
   if (galatUnit) back(data.id, "e", galatUnit);
   if (galatTgl) back(data.id, "e", /tertaut/.test(galatTgl) ? galatTgl : `Resi sudah dibuat, tetapi tanggalnya belum bisa diubah: ${galatTgl}`);
   back(data.id, "ok", "Resi sudah dibuat. Berikan nomor resinya ke pengirim.");

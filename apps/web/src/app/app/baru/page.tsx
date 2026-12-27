@@ -104,6 +104,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
                 </div>
                 <JenisKapalField />
               </div>
+              <label className="rbcek"><input type="checkbox" name="fcl" value="1" /> FCL (satu kontainer penuh): kirim langsung ke tujuan, tidak lewat hub</label>
               <SkemaMuatanField kodePt={dep?.kodePt ?? ""} berbahaya={dep?.berbahaya ?? false} />
             </section>
             <section className="rbsek rbblok" id="b2">

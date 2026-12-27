@@ -1,6 +1,6 @@
 # Matriks peran × halaman
 
-Dibuat otomatis dari kode pada 2026-12-24 oleh `tools/matriks-peran.py`. Jangan diedit tangan; jalankan ulang skripnya setelah mengubah `requireRole`.
+Dibuat otomatis dari kode pada 2026-12-27 oleh `tools/matriks-peran.py`. Jangan diedit tangan; jalankan ulang skripnya setelah mengubah `requireRole`.
 
 Ini pagar di tingkat halaman. Izin sebenarnya dijaga lagi di database: tiap fungsi RPC memanggil `require_role(...)` dan tabel dilindungi RLS. Pemilik (OWNER) hanya memantau; pengelolaan ada di Super Admin.
 
@@ -81,6 +81,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/mv` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
 | `/app/mv/penjualan` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
 | `/app/mv/sj` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ |  |
+| `/app/mv/sortir` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/mv/tanda-terima/[id]` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
 | `/app/mv/tracking` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |
 | `/app/mv/udara` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  | ✔ | ✔ | memakai MV_BACA |

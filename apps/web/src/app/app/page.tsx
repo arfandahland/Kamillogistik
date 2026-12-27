@@ -51,7 +51,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   const q = (sp.q ?? "").trim();
   const hasQueue = peran !== undefined && ["MITRA_POS", "CS_SALES"].includes(peran);
   // Semua panggilan database dijalankan bersamaan (satu putaran), bukan berurutan.
-  const [me, list, pend, fq, hub, kas, kur, sop, kn, dep, dpi, srt, dop] = await Promise.all([
+  const [me, list, pend, fq, hub, kas, kur, sop, kn, dep, dpi, srt, dop, thn] = await Promise.all([
     getMe(),
     staffRpc<Row[]>("staff_list_shipments", { p_q: q || null, p_limit: 300 }),
     getPending() as Promise<{ data: Pending[] | null; error: string | null }>,
@@ -65,6 +65,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
     peran === "MITRA_POS" ? staffRpc<{ counts: Record<string, number> }>("depo_intake_list", { p_status: "BARU" }) : Promise.resolve(null),
     peran === "HUB_MANAGER" ? staffRpc<unknown[]>("hub_sort_board") : Promise.resolve(null),
     peran === "DEPO" ? staffRpc<DepoDariOps[]>("pic_manifest_saya") : Promise.resolve(null),
+    peran === "HUB_MANAGER" || peran === "MITRA_POS" ? staffRpc<{ kuning: number; merah: number }>("sortir_tertahan") : Promise.resolve(null),
   ]);
   const dariDepo = Number(dpi?.data?.counts?.BARU ?? 0);
   const punyaDash = !!(hub?.data || kas?.data || sop?.data || dep?.data);
@@ -75,7 +76,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   const arahHref = (k: string) => `/app?${new URLSearchParams({ ...(k ? { a: k } : {}), ...(sp.s ? { s: sp.s } : {}), ...(q ? { q } : {}) })}`;
   return (
     <>
-    <PerluTindak items={[{ n: peran === "HUB_MANAGER" ? 0 : Number(kn?.data ?? 0), t: "kendala pengiriman terbuka", href: "/app/kendala" }, { n: dariDepo, t: "barang dari depo menunggu resi (termasuk pesanan Sales)", href: "/app/dari-depo" }]} />
+    <PerluTindak items={[{ n: peran === "HUB_MANAGER" ? 0 : Number(kn?.data ?? 0), t: "kendala pengiriman terbuka", href: "/app/kendala" }, { n: dariDepo, t: "barang dari depo menunggu resi (termasuk pesanan Sales)", href: "/app/dari-depo" }, { n: Number(thn?.data?.merah ?? 0), t: "resi tertahan di gudang 5 hari atau lebih", href: "/app/sortir" }, { n: Number(thn?.data?.kuning ?? 0), t: "resi tertahan 3 sampai 4 hari", href: "/app/sortir" }]} />
     {hub?.data && <div className="wrap hubwrap"><HubDashboard d={hub.data} kendala={Number(kn?.data ?? 0)} transit={(srt?.data ?? []).length} /></div>}
     {kas?.data && <KasirDash d={kas.data} />}{sop?.data && <SopirDash d={sop.data} />}{dep?.data && <DepoDash d={dep.data} dariOps={dop?.data ?? []} jenis={me.data?.depoJenis ?? null} />}
     {hub?.error && <div className="wrap"><div className="err">{hub.error}</div></div>}
