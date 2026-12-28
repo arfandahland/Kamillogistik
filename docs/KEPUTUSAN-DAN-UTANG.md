@@ -608,7 +608,7 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 
 - Pemilik: ringkasan harian WhatsApp yang terkirim otomatis (sekarang manual).
 - Kepala Cabang: pemberitahuan kendala otomatis (opsional; sekarang hanya terlihat di beranda).
-- Marketing: prospek terhubung ke resi pertama, penawaran teks dengan ikon, sumber data prospek.
+- Marketing: sumber prospek dipakai sebagai tautan pencarian manual (tidak menyalin data otomatis dari media); penawaran disusun dari contoh teks, bukan AI.
 - Konten: akses sebagian Branding, absen tidak wajib.
 - Ditunda atas permintaan pemilik: CS/Sales, target dan komisi marketing, rekrutmen dan gaji (HRD), menu Konten lanjutan.
 - Belum jelas (pemilik ragu): halaman Penjualan dan Udara pada akun MV.

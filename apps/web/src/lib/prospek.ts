@@ -1,0 +1,3 @@
+export type Prospek = { id: string; nama: string; hp: string | null; catatan: string | null; status: string; sumber: string | null; kota: string | null; dibuat: string; resiId: string | null; resiNo: string | null; tindakLanjut: string | null; terlambat: boolean };
+export const LABEL_STATUS: Record<string, string> = { BARU: "Baru", DIHUBUNGI: "Sudah dihubungi", PENAWARAN: "Penawaran terkirim", DEAL: "Deal", BATAL: "Batal" };
+export const LABEL_SUMBER: Record<string, string> = { GOOGLE_MAPS: "Google Maps", INSTAGRAM: "Instagram", FACEBOOK: "Facebook", TIKTOK: "TikTok", MARKETPLACE: "Marketplace", WEBSITE: "Website", REFERENSI: "Referensi teman", LAPANGAN: "Kunjungan lapangan", LAINNYA: "Lainnya" };
