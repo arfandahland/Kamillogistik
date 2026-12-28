@@ -7,8 +7,8 @@ import SubmitButton from "@/components/SubmitButton";
 import { staffRpc } from "@/lib/supabase/server";
 import { waNumber } from "@/lib/publicRpc";
 import StatRow from "@/components/StatRow";
-import { rupiah, tanggal } from "@/lib/brand";
-import { aturTempo, batalkanBayar, catatBayar, hardcopyDiterima, gagalBayar } from "../../admin-actions";
+import { rupiah, tanggal, tanggalWita } from "@/lib/brand";
+import { aturTempo, batalkanBayar, catatBayar, hardcopyDiterima, gagalBayar, catatDiterima } from "../../admin-actions";
 import { requireRole } from "@/lib/auth";
 import { SKEMA_NAMA, teksJatuhTempo, teksPengingat } from "@/lib/tagih";
 import BackLink from "@/components/BackLink";
@@ -24,6 +24,7 @@ export default async function TagihanDetail({ params, searchParams }: { params: 
   const r = await staffRpc<Detail>("invoice_detail", { p_id: id });
   if (r.error || !r.data) return <main className="wrap section stack"><BackLink href="/app/tagihan" /><div className="err">{r.error ?? "Tagihan tidak ditemukan."}</div></main>;
   const inv = r.data;
+  const tm = (await staffRpc<{ mulai: string | null; diterima: string | null; terbit: string }>("invoice_tempo_info", { p_id: id })).data;
   const link = `/invoice/${inv.token}`;
   const phone = waNumber(inv.senderPhone);
   const text = `Halo ${inv.sender}, berikut invoice ${inv.invoiceNo} untuk resi ${inv.resiNo} sebesar ${rupiah(inv.total)}. Lihat dan cetak invoice di: ${process.env.SITE_URL ?? ""}${link}`;
@@ -42,6 +43,16 @@ export default async function TagihanDetail({ params, searchParams }: { params: 
       </div>
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {sp.e && <div className="err" role="alert">{sp.e}</div>}
+      {tm?.mulai === "INVOICE" && inv.status !== "PAID" && (
+        <section className="card stack no-print" style={{ gap: 6 }} aria-label="Invoice diterima pelanggan">
+          <div>{tm.diterima ? `Diterima pelanggan ${tanggal(tm.diterima)}. Tempo dihitung dari tanggal itu.` : "Tempo pelanggan ini dihitung sejak invoice diterima. Sementara ini memakai tanggal terbit."}</div>
+          {["FINANCE", "SUPER_ADMIN"].includes(me.role) && (
+            <form action={catatDiterima} className="row" style={{ gap: 8, flexWrap: "wrap", alignItems: "flex-end" }}>
+              <input type="hidden" name="id" value={id} />
+              <div className="rbf"><label className="f" htmlFor="tgl-terima">Tanggal diterima</label><input id="tgl-terima" name="tanggal" type="date" required min={tm.terbit} max={tanggalWita()} defaultValue={tm.diterima ?? tanggalWita()} /></div>
+              <SubmitButton className="btn ghost" steps={["Menyimpan…"]}>Simpan</SubmitButton>
+            </form>)}
+        </section>)}
       <StatRow items={[
         { ikon: "file", n: rupiah(inv.total), label: "Total tagihan" },
         { ikon: "check", n: rupiah(inv.paid), label: "Sudah dibayar" },

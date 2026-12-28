@@ -1,0 +1,1 @@
+export type BarisJual = { shipmentId: string; tgl: string; resiNo: string; invoiceNo: string | null; faktur: string | null; pelanggan: string; npwp: string | null; dpp: number; ppn: number; total: number; pph23: number; lunas: boolean };

@@ -151,3 +151,12 @@ export async function gagalBayar(fd: FormData) {
   if (error) go(back, "e", error);
   go(back, "ok", batal ? "Tanda gagal bayar dihapus." : "Tagihan ditandai gagal bayar.");
 }
+
+/** Tempo dihitung sejak invoice diterima pelanggan. */
+export async function catatDiterima(fd: FormData) {
+  const back = `/app/tagihan/${encodeURIComponent(str(fd, "id"))}`;
+  const { error } = await staffRpc("invoice_diterima", { p_id: str(fd, "id"), p_tanggal: str(fd, "tanggal") || null });
+  revalidatePath(back);
+  if (error) go(back, "e", error);
+  go(back, "ok", "Tanggal diterima dicatat.");
+}

@@ -10,6 +10,7 @@ import StatRow from "@/components/StatRow";
 import { requireRole } from "@/lib/auth";
 import Daftar from "@/components/Daftar";
 import BackLink from "@/components/BackLink";
+import UmurPiutang from "./UmurPiutang";
 
 export const metadata: Metadata = { title: "Daftar Tagihan" };
 
@@ -21,9 +22,18 @@ const LABEL: Record<string, { t: string; cls: string }> = {
   UNPAID: { t: "Belum dibayar", cls: "new" }, PARTIAL: { t: "Dibayar sebagian", cls: "part" }, OVERDUE: { t: "Lewat tempo", cls: "late" }, GAGAL_BAYAR: { t: "Gagal bayar", cls: "late" }, PAID: { t: "Lunas", cls: "done" },
 };
 
-export default async function Tagihan({ searchParams }: { searchParams: Promise<{ s?: string; q?: string; hal?: string }> }) {
+export default async function Tagihan({ searchParams }: { searchParams: Promise<{ s?: string; q?: string; hal?: string; v?: string; hal2?: string }> }) {
   await requireRole(["SUPER_ADMIN","OWNER","FINANCE"]);
   const sp = await searchParams;
+  const pilihan = <nav className="chips" aria-label="Tampilan"><Link className={`chip${sp.v === "umur" ? "" : " on"}`} href="/app/tagihan">Tagihan dan pembayaran</Link><Link className={`chip${sp.v === "umur" ? " on" : ""}`} href="/app/tagihan?v=umur">Umur piutang</Link></nav>;
+  if (sp.v === "umur") return (
+    <main className="wrap stack" style={{ paddingTop: 8 }}>
+      <BackLink />
+      <div className="pghead"><div><h1>Tagihan</h1><p className="muted">Sisa tagihan menurut lama lewat jatuh tempo. Pengingat WhatsApp disiapkan di halaman Pesan WhatsApp.</p></div></div>
+      {pilihan}
+      <UmurPiutang sp={sp} />
+    </main>
+  );
   const tab = TABS.find((t) => t.k === sp.s)?.k ?? "belum", q = (sp.q ?? "").trim();
   const [r, rek] = await Promise.all([staffRpc<Row[]>("staff_list_invoices", { p_q: q || null, p_limit: 200 }), staffRpc<Rekening[]>("finance_rekening")]);
   const all = r.data ?? [];
@@ -48,6 +58,7 @@ export default async function Tagihan({ searchParams }: { searchParams: Promise<
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <BackLink />
       <div className="pghead"><div><h1>Tagihan</h1><p className="muted">Pantau siapa yang belum membayar. Ketuk satu tagihan untuk mencatat pembayaran.</p></div></div>
+      {pilihan}
       <StatRow items={[
         { ikon: "cash", n: rupiah(totalBelum), label: "Total belum dibayar", warm: totalBelum > 0 },
         { ikon: "file", n: belumN, label: "Tagihan terbuka", href: "/app/tagihan?s=belum" },

@@ -23,7 +23,7 @@ type Row = { shipmentId: string; resiNo: string; origin: string; dest: string; s
 export default async function BelumDitagih({ searchParams }: { searchParams: Promise<{ hal?: string; q?: string; s?: string }> }) {
   const me = await requireRole(["SUPER_ADMIN", "OWNER", "FINANCE"]);
   const sp = await searchParams;
-  const q = (sp.q ?? "").trim().slice(0, 40), s = sp.s === "siap" || sp.s === "belum" ? sp.s : "";
+  const q = (sp.q ?? "").trim().slice(0, 40), s = sp.s === "siap" || sp.s === "belum" || sp.s === "pks" ? sp.s : "";
   const r = await staffRpc<Row[]>("invoice_unbilled", { p_q: q || null, p_limit: 200 });
   const pks = me.role === "OWNER" || me.role === "FINANCE" || me.role === "SUPER_ADMIN" ? await staffRpc<{ siap: PksSiap[]; menunggu: { id: string; resiNo: string; mitra: string; tujuan: string; tiba: string | null }[] }>("pks_antrean") : null;
   const semua = r.data ?? [];
@@ -34,7 +34,7 @@ export default async function BelumDitagih({ searchParams }: { searchParams: Pro
       <BackLink href="/app/keuangan" ke="keuangan" />
       <div className="pghead"><div><h1>Resi belum ditagih</h1><p className="muted">Resi yang sudah diterbitkan Kasir dan belum punya invoice. Customer retail membayar sebelum barang diantar; rekanan memakai tempo setelah hard copy diterima.</p></div></div>
       <MvPesan galat={[r.error, pks?.error ?? null]} />
-      {pks?.data && (
+      {s === "pks" && pks?.data && (
         <section className="card stack" aria-label="Siap terbit invoice PKS">
           <div className="row" style={{ justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}><h2 style={{ margin: 0 }}>Siap terbit invoice (Mitra PKS)</h2><span className="pill">{pks.data.siap.length}</span></div>
           <p className="muted small" style={{ margin: 0 }}>Hitung mundur dimulai saat Surat Jalan Kembali terkonfirmasi (atau saat barang diterima bila tanpa surat jalan). Lamanya mengikuti tempo mitra (kosong = 30 hari) dan bisa diubah per resi. Invoice hanya diterbitkan Finance Pusat.</p>
@@ -55,9 +55,10 @@ export default async function BelumDitagih({ searchParams }: { searchParams: Pro
         </section>
       )}
       <div className="fchips" role="tablist" aria-label="Kesiapan">
-        {([["", `Semua (${semua.length})`], ["siap", `Siap ditagih (${semua.filter((x) => x.siap).length})`], ["belum", `Belum ditimbang (${semua.filter((x) => !x.siap).length})`]] as const).map(([k, t]) => (
+        {([["", `Semua (${semua.length})`], ["siap", `Siap ditagih (${semua.filter((x) => x.siap).length})`], ["belum", `Belum ditimbang (${semua.filter((x) => !x.siap).length})`], ["pks", `PKS siap terbit (${pks?.data?.siap.length ?? 0})`]] as const).map(([k, t]) => (
           <Link key={k} href={href("/app/keuangan/belum-ditagih", { q, s: k })} className={`fchip ${s === k ? "on" : ""}`}>{t}</Link>))}
       </div>
+      {s !== "pks" && (<>
       <form method="get" action="/app/keuangan/belum-ditagih" className="card mvfilter">
         <input type="hidden" name="s" value={s} />
         <div className="rbf"><label className="f" htmlFor="bq">Nomor resi atau pengirim</label><input id="bq" name="q" defaultValue={q} maxLength={40} placeholder="Ketik sebagian nomor resi atau nama" /></div>
@@ -76,6 +77,7 @@ export default async function BelumDitagih({ searchParams }: { searchParams: Pro
             {!x.siap && <small className="muted">Invoice dibuat setelah gudang menimbang barang.</small>}
           </div>
         ))} />
+      </>)}
       </>)}
     </main>
   );

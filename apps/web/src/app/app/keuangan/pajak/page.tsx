@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BackLink from "@/components/BackLink";
 import KopDok from "@/components/KopDok";
-import UnduhPdfTombol from "@/components/UnduhPdfTombol";
+import Daftar from "@/components/Daftar";
+import SubmitButton from "@/components/SubmitButton";
+import type { BarisJual } from "./jenis";
+import { simpanFaktur } from "./actions";
 import PrintButton from "@/components/PrintButton";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
@@ -20,8 +23,8 @@ type Rekap = {
 const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 
 /** Laporan pajak bulanan atau tahunan: PPN keluaran, PPN masukan, laba rugi ringkas. Estimasi bahan pelaporan, bukan pengganti faktur pajak resmi. */
-export default async function LaporanPajak({ searchParams }: { searchParams: Promise<{ j?: string; p?: string }> }) {
-  await requireRole(["SUPER_ADMIN", "OWNER", "FINANCE"]);
+export default async function LaporanPajak({ searchParams }: { searchParams: Promise<{ j?: string; p?: string; ok?: string; e?: string; hal?: string }> }) {
+  const me = await requireRole(["SUPER_ADMIN", "OWNER", "FINANCE"]);
   const sp = await searchParams;
   const [thn, bln] = tanggalWita().split("-").map(Number) as [number, number];
   const tahunan = sp.j === "tahun";
@@ -33,7 +36,11 @@ export default async function LaporanPajak({ searchParams }: { searchParams: Pro
   const penuh = tahunan ? `${y}-12-31` : new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
   const hariIni = tanggalWita(), sampai = penuh > hariIni ? hariIni : penuh;
   const judul = tahunan ? `Tahun ${y}` : `${BULAN[m - 1]} ${y}`;
-  const r = await staffRpc<Rekap>("finance_pajak_rekap", { p_dari: dari, p_sampai: sampai });
+  const [r, pj] = await Promise.all([staffRpc<Rekap>("finance_pajak_rekap", { p_dari: dari, p_sampai: sampai }), staffRpc<BarisJual[]>("pajak_penjualan", { p_dari: dari, p_sampai: sampai })]);
+  const jual = pj.data ?? [];
+  const jum = (f: "dpp" | "ppn" | "pph23" | "total") => jual.reduce((a, x) => a + Number(x[f]), 0);
+  const periode = { j: tahunan ? "tahun" : "bulan", p: tahunan ? String(y) : `${y}-${pad(m)}` };
+  const tautUnduh = (f: string) => `/app/keuangan/pajak/unduh?f=${f}&dari=${dari}&sampai=${sampai}`;
   const d = r.data;
   const pilih = tahunan
     ? [thn, thn - 1, thn - 2].map((v) => ({ t: String(v), href: `/app/keuangan/pajak?j=tahun&p=${v}`, on: v === y }))
@@ -51,10 +58,29 @@ export default async function LaporanPajak({ searchParams }: { searchParams: Pro
         <Link className={`chip ${tahunan ? "on" : ""}`} href="/app/keuangan/pajak?j=tahun">Tahunan</Link>
       </nav>
       <nav className="chips kapsul" aria-label="Pilih periode">{pilih.map((c) => <Link key={c.href} className={`chip ${c.on ? "on" : ""}`} href={c.href}>{c.t}</Link>)}</nav>
-      {r.error && <div className="err">{r.error}</div>}
+      {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
+      {(sp.e || r.error || pj.error) && <div className="err" role="alert">{sp.e ?? r.error ?? pj.error}</div>}
       {d && lr && (
         <>
-          <p className="stack" style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}><UnduhPdfTombol /><PrintButton unduh={false} /></p>
+          <section className="card stack" style={{ gap: 8 }} aria-label="Unduh untuk akuntan">
+            <b>Rekap penjualan untuk akuntan ({jual.length} resi)</b>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><a className="btn green" href={tautUnduh("xlsx")}>Unduh Excel</a><a className="btn ghost" href={tautUnduh("csv")}>Unduh CSV</a></div>
+            {jual.length > 0 && me.role !== "OWNER" && (
+              <details open={!!(sp.ok || sp.e || sp.hal)}><summary style={{ cursor: "pointer" }}>▾ Isi nomor faktur dan PPh 23</summary>
+                <Daftar p={sp.hal} path="/app/keuangan/pajak" params={periode} satuan="resi" kelas="stack" items={jual.map((x) => (
+                  <form key={x.shipmentId} action={simpanFaktur} className="card stack" style={{ gap: 4 }}>
+                    <input type="hidden" name="id" value={x.shipmentId} /><input type="hidden" name="j" value={periode.j} /><input type="hidden" name="p" value={periode.p} />
+                    <div><b className="mono">{x.invoiceNo ?? x.resiNo}</b></div>
+                    <small className="muted">{x.pelanggan} · DPP {rupiah(x.dpp)} · {x.lunas ? "Lunas" : "Belum lunas"}</small>
+                    <div className="rbrow">
+                      <div className="rbf"><label className="f" htmlFor={`f-${x.shipmentId}`}>No faktur pajak</label><input id={`f-${x.shipmentId}`} name="faktur" maxLength={40} autoComplete="off" defaultValue={x.faktur ?? ""} /></div>
+                      <div className="rbf"><label className="f" htmlFor={`h-${x.shipmentId}`}>PPh 23 (Rp)</label><input id={`h-${x.shipmentId}`} name="pph23" inputMode="numeric" autoComplete="off" defaultValue={x.pph23} /></div>
+                    </div>
+                    <SubmitButton className="btn ghost sm" steps={["Menyimpan…"]}>Simpan</SubmitButton>
+                  </form>))} />
+              </details>)}
+          </section>
+          <div className="noprint"><PrintButton label="Cetak laporan" /></div>
           <article className="docprint rinci-root" data-noresp>
             <KopDok />
             <h1>LAPORAN PAJAK</h1>
@@ -85,11 +111,11 @@ export default async function LaporanPajak({ searchParams }: { searchParams: Pro
               </>
             )}
 
-            <h2 style={{ marginTop: 14 }}>3. Daftar PPN keluaran</h2>
-            {d.keluaran.items.length === 0 ? <p className="muted">Tidak ada tagihan ber-PPN pada periode ini.</p> : (
-              <div style={{ overflowX: "auto" }}><table data-noresp><thead><tr><th>Tanggal</th><th>Resi / tagihan</th><th>Pelanggan</th><th className="num">DPP</th><th className="num">PPN</th><th className="num">Total</th></tr></thead>
-                <tbody>{d.keluaran.items.map((x) => <tr key={x.resiNo}><td>{tanggal(x.tgl)}</td><td className="mono">{x.resiNo}{x.invoiceNo ? ` / ${x.invoiceNo}` : ""}</td><td>{x.pelanggan}</td><td className="num">{rupiah(x.dpp)}</td><td className="num">{rupiah(x.ppn)}</td><td className="num">{rupiah(x.total)}</td></tr>)}
-                  <tr><td colSpan={3}><b>Jumlah</b></td><td className="num"><b>{rupiah(d.keluaran.dppBerPpn)}</b></td><td className="num"><b>{rupiah(d.keluaran.ppn)}</b></td><td className="num"><b>{rupiah(d.keluaran.dppBerPpn + d.keluaran.ppn)}</b></td></tr></tbody></table></div>
+            <h2 style={{ marginTop: 14 }}>3. Rekap penjualan</h2>
+            {jual.length === 0 ? <p className="muted">Tidak ada penjualan pada periode ini.</p> : (
+              <div style={{ overflowX: "auto" }}><table data-noresp style={{ fontSize: 11 }}><thead><tr><th>Tanggal</th><th>Invoice / resi / faktur</th><th>Pelanggan / NPWP</th><th className="num">DPP</th><th className="num">PPN</th><th className="num">PPh 23</th><th className="num">Total</th><th>Status</th></tr></thead>
+                <tbody>{jual.map((x) => <tr key={x.shipmentId}><td>{tanggal(x.tgl)}</td><td className="mono">{x.invoiceNo ?? "-"}<br />{x.resiNo}<br />{x.faktur ?? "faktur belum diisi"}</td><td>{x.pelanggan}<br />{x.npwp ?? "-"}</td><td className="num">{rupiah(x.dpp)}</td><td className="num">{rupiah(x.ppn)}</td><td className="num">{rupiah(x.pph23)}</td><td className="num">{rupiah(x.total)}</td><td>{x.lunas ? "Lunas" : "Belum"}</td></tr>)}
+                  <tr><td colSpan={3}><b>Jumlah</b></td><td className="num"><b>{rupiah(jum("dpp"))}</b></td><td className="num"><b>{rupiah(jum("ppn"))}</b></td><td className="num"><b>{rupiah(jum("pph23"))}</b></td><td className="num"><b>{rupiah(jum("total"))}</b></td><td /></tr></tbody></table></div>
             )}
 
             <h2 style={{ marginTop: 14 }}>4. Daftar PPN masukan</h2>
