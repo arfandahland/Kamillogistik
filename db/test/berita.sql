@@ -18,5 +18,11 @@ SELECT t.as_user(current_setting('t.kn246')::uuid);
 SELECT public.berita_simpan(current_setting('t.br')::uuid, 'Judul baru yang lain', 'Ringkasan artikel uji untuk pembaca.', repeat('Isi artikel uji. ', 10), NULL, true);
 SELECT public.berita_hapus(current_setting('t.br')::uuid);
 DO $$ BEGIN ASSERT jsonb_array_length(public.berita_kelola()) = 1, 'sisa satu'; END $$;
+SELECT t.as_user(current_setting('t.kn246')::uuid);
+SELECT set_config('t.br3', public.berita_simpan(NULL, 'Artikel dengan isian SEO', 'Ringkasan artikel uji untuk pembaca.', repeat('Isi artikel uji. ', 10), NULL, true, 'cargo uji', 'Judul pencarian', '[["Tanya?","Jawab."]]')->>'slug', false);
+RESET ROLE;
+DO $$ DECLARE a jsonb := public.public_berita(current_setting('t.br3')); BEGIN
+  ASSERT a->>'kataKunci' = 'cargo uji' AND a->>'judulSeo' = 'Judul pencarian' AND jsonb_array_length(a->'faq') = 1, 'isian SEO: ' || a::text;
+END $$;
 RESET ROLE;
 SELECT 'BERITA LOLOS' AS hasil;

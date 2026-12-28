@@ -3,7 +3,7 @@ import Link from "next/link";
 import { daftarBerita, fotoBerita, tglBerita } from "@/lib/berita";
 
 export const revalidate = 120;
-export const metadata: Metadata = { title: "Berita Kamil Logistik", description: "Kabar terbaru Kamil Logistik Express: jadwal pengiriman, layanan, dan informasi untuk pelanggan.", alternates: { canonical: "/berita" } };
+export const metadata: Metadata = { title: "Berita Kamil Logistik", description: "Kabar terbaru Kamil Logistik Express: jadwal pengiriman, layanan, dan informasi untuk pelanggan.", alternates: { canonical: "/berita", types: { "application/rss+xml": "/berita/rss.xml" } } };
 
 export default async function Berita() {
   const list = await daftarBerita();
