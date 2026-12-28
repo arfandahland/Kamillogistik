@@ -11,7 +11,7 @@ export default function PerluSelesai({ items }: { items: Tertunda[] }) {
   return (
     <div className="wrap perlusel" style={{ paddingBottom: 0 }}>
       <details className="card perlu-kartu" open={ada.length <= 2}>
-        <summary><span className="perlu-ik"><Icon name="alert" size={18} /></span><span className="perlu-jd"><b>Perlu diselesaikan</b><small>{ada.length} menu menunggu · {total} tugas</small></span></summary>
+        <summary><span className="perlu-ik"><Icon name="alert" size={18} /></span><span className="perlu-jd"><b>Tugas hari ini</b><small>{ada.length} menu menunggu · {total} tugas</small></span></summary>
         <ul className="perlu-daftar">
           {ada.map((i) => (
             <li key={i.href + i.t}><Link href={i.href}><span className="perlu-n">{i.n}</span><span className="perlu-t"><b>{i.t}</b>{i.ket && <small>{i.ket}</small>}</span><Icon name="arrow" size={16} /></Link></li>

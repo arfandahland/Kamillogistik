@@ -93,6 +93,15 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
   };
   const tabBawahTanda = tabsBawah.map(tanda);
   const samingTanda = navSamping.map(tanda);
+  // HP: lebih dari 5 tombol diringkas jadi 4 tombol kerja + "Lainnya" (panel dari bawah berisi semua menu lain).
+  const PILIH: Record<string, string[]> = { HUB_MANAGER: ["/app", "/app/stok", "/app/pindai", "/app/sortir"] };
+  const ringkas = tabBawahTanda.length > 5;
+  const tampil = !ringkas ? tabBawahTanda : PILIH[me.role] ? tabBawahTanda.filter((t) => PILIH[me.role]!.includes(t.href)) : tabBawahTanda.slice(0, 4);
+  const sisa: Tab[] = [...samingTanda, { href: "/app/tugas-saya", label: "Tugas saya", icon: "bell" }, { href: "/app/akun", label: "Akun", icon: "user" }]
+    .filter((t, i, a) => !tampil.some((x) => x.href === t.href) && a.findIndex((x) => x.href === t.href) === i)
+    .map((t) => (["/app/tugas-saya", "/app/akun", "/app/cari"].includes(t.href) ? { ...t, sec: "Saya" } : t))
+    .map((t) => ({ ...t, grup: grupTab.find((g) => g.href === t.href)?.grup, label: t.href === "/app/pusat" ? "Semua menu" : t.label }));
+  const laci = ringkas ? { items: sisa, kaki: <form action={keluar}><TombolKonfirmasi bahaya className="btn ghost block danger" judul="Keluar dari aplikasi?" pesan="Anda perlu masuk lagi dengan email dan kata sandi." labelYa="Ya, keluar" steps={["Keluar…"]}><Icon name="out" size={18} /> Keluar</TombolKonfirmasi></form> } : undefined;
   const tabHrefs = tabsBawah.map((t) => t.href);
   const induk = tabsBawah.find((t) => t.grup)?.href ?? tabHrefs[0] ?? "/app";
   return (
@@ -120,7 +129,7 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
         <AutoLabel />
         {me.userId && <PanduanAwal userId={me.userId} role={me.role} />}
       </div>
-      <TabBar tabs={tabBawahTanda} />
+      <TabBar tabs={tampil} laci={laci} />
     </div>
     </NavIndukProvider>
   );
