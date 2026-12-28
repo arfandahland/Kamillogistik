@@ -627,5 +627,5 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - Marketing: sumber prospek dipakai sebagai tautan pencarian manual (tidak menyalin data otomatis dari media); penawaran disusun dari contoh teks, bukan AI.
 - Ditunda atas permintaan pemilik: CS/Sales, target dan komisi marketing, rekrutmen dan gaji (HRD), menu Konten lanjutan.
 - Belum jelas (pemilik ragu): halaman Penjualan dan Udara pada akun MV.
-- Driver saat ini bisa membuka semua resi baru di cabangnya, termasuk resi antar-sendiri beserta nama dan nomor HP pelanggan (aturan lama yang dijaga uji). Menunggu keputusan pemilik apakah dipersempit ke resi jemput saja.
+- Keputusan 28 Des 2026 (migrasi 250): Driver hanya melihat resi baru yang perlu dijemput (belum ditugaskan atau ditugaskan kepadanya), bukan resi antar-sendiri.
 - Skrip `e2e/flow.cjs` dan `e2e/skenario.cjs` tertinggal dari tampilan baru dan penutupan COD; perlu diperbarui. `e2e/pentest.cjs` sudah diperbarui.

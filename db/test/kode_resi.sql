@@ -26,8 +26,9 @@ END $$;
 
 -- Antar sendiri: kurir tidak bisa "menjemput", gudang menerima langsung
 SELECT t.as_user('00000000-0000-0000-0000-000000000003');   -- kurir Jakarta
-SELECT t.fails($$select public.advance_shipment(current_setting('t.drop')::uuid, 'PICKED_UP')$$, 'belum waktunya');
-SELECT t.fails($$select public.advance_shipment(current_setting('t.drop')::uuid, 'AT_ORIGIN_HUB')$$, 'tidak boleh');
+-- Sejak 250 resi antar-sendiri bahkan tidak terlihat oleh Driver.
+SELECT t.fails($$select public.advance_shipment(current_setting('t.drop')::uuid, 'PICKED_UP')$$, 'bukan tugas Anda');
+SELECT t.fails($$select public.advance_shipment(current_setting('t.drop')::uuid, 'AT_ORIGIN_HUB')$$, 'bukan tugas Anda');
 SELECT t.as_user('00000000-0000-0000-0000-000000000004');   -- gudang Jakarta
 DO $$ DECLARE r jsonb; g jsonb; BEGIN
   PERFORM t.inspect(current_setting('t.drop')::uuid, 'ORIGIN_HUB');

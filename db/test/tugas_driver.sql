@@ -46,7 +46,7 @@ SELECT t.as_user(current_setting('t.dr2')::uuid);
 DO $$ BEGIN
   ASSERT NOT EXISTS (SELECT 1 FROM jsonb_array_elements(public.driver_tugas()->'jemput') x WHERE x->>'id' = current_setting('t.rt')), 'driver lain tidak melihat';
 END $$;
-SELECT t.fails($$select public.advance_shipment(current_setting('t.rt')::uuid, 'PICKED_UP')$$, 'belum ditugaskan');
+SELECT t.fails($$select public.advance_shipment(current_setting('t.rt')::uuid, 'PICKED_UP')$$, 'bukan tugas Anda');
 -- Dialihkan ke Driver 2
 SELECT t.as_user('00000000-0000-0000-0000-000000000001');
 DO $$ BEGIN PERFORM public.ops_tugaskan_jemput(current_setting('t.rt')::uuid, current_setting('t.dr2')::uuid); END $$;
