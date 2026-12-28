@@ -78,6 +78,7 @@ export default function SiteNav({ wilayah }: { wilayah: WilNav[] }) {
               )}
             </div>
             <Link href="/panduan" aria-current={on("/panduan") ? "page" : undefined}>Panduan</Link>
+            <Link href="/berita" aria-current={on("/berita") ? "page" : undefined}>Berita</Link>
             <Link href="/tentang" aria-current={on("/tentang") ? "page" : undefined}>Tentang</Link>
             <div className="ddwrap" onMouseEnter={() => setMenu("perusahaan")} onMouseLeave={() => setMenu(null)}>
               <button type="button" className={`ddbtn ${perusahaanAktif ? "cur" : ""}`} aria-expanded={menu === "perusahaan"} aria-haspopup="true" onClick={() => setMenu(menu === "perusahaan" ? null : "perusahaan")}>Lainnya <Icon name="arrow" size={14} /></button>
@@ -110,7 +111,7 @@ export default function SiteNav({ wilayah }: { wilayah: WilNav[] }) {
             <p className="mh">Layanan</p>
             <div className="mchips">{LAYANAN.map((l) => <Link key={l.slug} href={`/layanan/${l.slug}`}>{l.judul.replace("Pengiriman ", "").replace("Cargo Logistik untuk Bisnis", "Cargo bisnis")}</Link>)}</div>
             <p className="mh">Pelajari</p>
-            <div className="mchips"><Link href="/panduan">Panduan</Link><Link href="/jadwal">Jadwal</Link><Link href="/alat/berat-volumetrik">Hitung berat volume</Link></div>
+            <div className="mchips"><Link href="/panduan">Panduan</Link><Link href="/berita">Berita</Link><Link href="/jadwal">Jadwal</Link><Link href="/alat/berat-volumetrik">Hitung berat volume</Link></div>
             <p className="mh">Ekspedisi ke wilayah</p>
             <div className="mchips">{wilayah.map((w) => <Link key={w.slug} href={`/ekspedisi-ke-${w.slug}`}>{w.nama}</Link>)}</div>
             <p className="mh">Lainnya</p>

@@ -1,8 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useId, useState } from "react";
 
 /** Pilih foto, dikecilkan di peramban, lalu dikirim bersama formulir. */
-export default function FotoProfil() {
+export default function FotoProfil({ label = "Ganti foto (boleh kosong)" }: { label?: string }) {
+  const id = useId();
   const [data, setData] = useState(""), [err, setErr] = useState("");
   async function pilih(f?: File) {
     setErr(""); setData("");
@@ -19,8 +20,8 @@ export default function FotoProfil() {
   }
   return (
     <div className="stack" style={{ gap: 6 }}>
-      <label className="f" htmlFor="foto-baru">Ganti foto (boleh kosong)</label>
-      <input id="foto-baru" type="file" accept="image/*" onChange={(e) => pilih(e.target.files?.[0])} />
+      <label className="f" htmlFor={id}>{label}</label>
+      <input id={id} data-foto type="file" accept="image/*" onChange={(e) => pilih(e.target.files?.[0])} />
       <input type="hidden" name="foto" value={data} />
       {data && <img src={data} alt="Pratinjau foto baru" style={{ maxWidth: 160, borderRadius: 12 }} />}
       {err && <span className="err" role="alert">{err}</span>}

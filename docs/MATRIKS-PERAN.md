@@ -51,6 +51,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/keuangan/pelanggan` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/keuangan/sj` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/klaim` | ✔ | ✔ |  | ✔ |  |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |
+| `/app/konten/artikel` | ✔ |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/konten` | ✔ |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/konten/profil` | ✔ |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/koreksi` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |

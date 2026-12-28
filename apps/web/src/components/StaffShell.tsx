@@ -54,7 +54,7 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
     : owner
     ? [{ href: "/app", label: "Pantauan", icon: "chart" }, ...(pantau ? [{ href: "/app/keputusan", label: "Keputusan", icon: "alert" }] : [])]
     : me.role === "KONTEN"
-    ? [{ href: "/app/konten", label: "Konten", icon: "grid" }, { href: "/app/konten/profil", label: "Profil web", icon: "file" }, { href: "/app/akun", label: "Akun", icon: "user" }]
+    ? [{ href: "/app/konten", label: "Konten", icon: "grid" }, { href: "/app/konten/artikel", label: "Artikel", icon: "list" }, { href: "/app/konten/profil", label: "Profil web", icon: "file" }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : [
         { href: "/app", label: "Beranda", icon: "home" },
         ...(me.role === "HUB_MANAGER" ? [{ href: "/app/stok", label: "Stok", icon: "box" }, { href: "/app/timbang", label: "Timbang", icon: "scale", also: ["/app/terima"] }] : []),

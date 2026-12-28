@@ -43,6 +43,7 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Pajak | Rekap penjualan diunduh Excel/CSV/PDF. PPh 23 = 2% DPP untuk pelanggan yang ditandai memotong, bisa diubah per resi (tarif perlu dikonfirmasi akuntan). Nomor faktur diisi manual. | Des 2026 |
 | Rapor cabang (Pemilik) | Omset di luar PPN menurut cabang asal. Nilai = 100 dikurangi kendala ×5 (maks 30), klaim ×10 (20), selisih kas ×10 (30), invoice lewat tempo ×2 (20), barang diam >3 hari ×2 (20). Rumus sudah disetujui pemilik. Ringkasan WhatsApp dikirim manual lewat tombol (otomatis butuh WhatsApp Business API). | Des 2026 |
 | Konten | Mengubah teks, foto, media sosial, tautan profil web, dan membuat QR; langsung tayang tanpa persetujuan. Nama, alamat halaman, logo, tema, kontak, cabang, dan publish tetap Super Admin. Tidak wajib absen. Migrasi 245. | Des 2026 |
+| Artikel berita | Ditulis Konten atau Super Admin, tayang di `/berita` tanpa persetujuan; isi teks biasa (tanpa HTML); alamat halaman tetap walau judul diubah. Migrasi 246. | Des 2026 |
 | Kepala Cabang | Hanya memantau (tanpa persetujuan): kesiapan tim, barang masuk-keluar, laporan. | Des 2026 |
 | Kepala Operasional | Menugaskan Driver secara manual, mengelola armada; manifest dan kapal urusan Kasir. | Des 2026 |
 | Tugas Driver | Jemput **ditugaskan Kepala Operasional** (Manajer Operasional) di Tugas Operasional; Driver tidak mengambil sendiri dan hanya melihat tugasnya (dijaga database, migrasi 229). Antar tetap lewat serah terima oleh petugas gudang. Menggantikan tugas otomatis migrasi 112. | Des 2026 |
@@ -610,6 +611,5 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - Pemilik: ringkasan harian WhatsApp yang terkirim otomatis (sekarang manual).
 - Kepala Cabang: pemberitahuan kendala otomatis (opsional; sekarang hanya terlihat di beranda).
 - Marketing: sumber prospek dipakai sebagai tautan pencarian manual (tidak menyalin data otomatis dari media); penawaran disusun dari contoh teks, bukan AI.
-- Konten: fitur artikel berita mingguan belum ada (masuk "menu Konten lanjutan").
 - Ditunda atas permintaan pemilik: CS/Sales, target dan komisi marketing, rekrutmen dan gaji (HRD), menu Konten lanjutan.
 - Belum jelas (pemilik ragu): halaman Penjualan dan Udara pada akun MV.
