@@ -24,6 +24,8 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -54,8 +56,8 @@ public class LokasiService extends Service implements LocationListener {
         NotificationManager nm = getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel(SALURAN, "Lokasi", NotificationManager.IMPORTANCE_LOW));
         try {
-            if (Build.VERSION.SDK_INT >= 29) startForeground(1, pemberitahuan("Menunggu tugas"), ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
-            else startForeground(1, pemberitahuan("Menunggu tugas"));
+            if (Build.VERSION.SDK_INT >= 29) startForeground(1, pemberitahuan("Mencari posisi"), ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
+            else startForeground(1, pemberitahuan("Mencari posisi"));
         } catch (Exception e) {
             stopSelf();
             return START_NOT_STICKY;
@@ -64,6 +66,8 @@ public class LokasiService extends Service implements LocationListener {
             lm = getSystemService(LocationManager.class);
             pantau(SERING);
         }
+        // Setiap aplikasi dibuka: kirim posisi terakhir yang sudah diketahui HP, tanpa menunggu sinyal baru.
+        kirimTerakhir();
         return START_STICKY;
     }
 
@@ -84,11 +88,38 @@ public class LokasiService extends Service implements LocationListener {
         jeda = baru;
         try {
             lm.removeUpdates(this);
-            for (String p : new String[]{LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER})
-                if (lm.getAllProviders().contains(p)) lm.requestLocationUpdates(p, baru, 0f, this);
+            for (String p : penyedia())
+                if (lm.getAllProviders().contains(p)) {
+                    // Izin "Perkiraan" di Android lama menolak GPS; penyedia lain tetap dipakai.
+                    try { lm.requestLocationUpdates(p, baru, 0f, this); } catch (SecurityException e) { /* dilewati */ }
+                }
         } catch (SecurityException e) {
             stopSelf();
         }
+    }
+
+    private static String[] penyedia() {
+        return new String[]{LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER, LocationManager.PASSIVE_PROVIDER};
+    }
+
+    private void kirimTerakhir() {
+        Location baru = null;
+        for (String p : penyedia()) {
+            try {
+                Location x = lm.getLastKnownLocation(p);
+                if (x != null && (baru == null || x.getTime() > baru.getTime())) baru = x;
+            } catch (Exception e) { /* penyedia tidak tersedia atau tidak diizinkan */ }
+        }
+        if (Build.VERSION.SDK_INT >= 28 && !lm.isLocationEnabled()) tampil("Lokasi HP mati. Nyalakan Lokasi.");
+        else if (baru != null && System.currentTimeMillis() - baru.getTime() < 600_000L) {
+            final Location l = baru;
+            terakhir = SystemClock.elapsedRealtime();
+            antre.execute(() -> kirim(l.getLatitude(), l.getLongitude(), l.getAccuracy()));
+        }
+    }
+
+    private void tampil(String teks) {
+        getSystemService(NotificationManager.class).notify(1, pemberitahuan(teks));
     }
 
     @Override
@@ -99,8 +130,10 @@ public class LokasiService extends Service implements LocationListener {
         antre.execute(() -> kirim(l.getLatitude(), l.getLongitude(), l.getAccuracy()));
     }
 
-    @Override public void onProviderEnabled(String p) { }
-    @Override public void onProviderDisabled(String p) { }
+    @Override public void onProviderEnabled(String p) { tampil("Mencari posisi"); }
+    @Override public void onProviderDisabled(String p) {
+        if (Build.VERSION.SDK_INT >= 28 && !lm.isLocationEnabled()) tampil("Lokasi HP mati. Nyalakan Lokasi.");
+    }
     @Override public void onStatusChanged(String p, int s, Bundle b) { }
 
     private void kirim(double lat, double lng, float akurasi) {
@@ -110,7 +143,7 @@ public class LokasiService extends Service implements LocationListener {
         try {
             CookieManager cm = CookieManager.getInstance();
             String kuki = cm.getCookie(MainActivity.SITUS);
-            if (kuki == null) return;
+            if (kuki == null) { getMainExecutor().execute(() -> tampil("Belum masuk. Buka aplikasi untuk masuk.")); return; }
             h = (HttpURLConnection) new URL(MainActivity.SITUS + "/api/lokasi").openConnection();
             h.setRequestMethod("POST");
             h.setConnectTimeout(15_000);
@@ -136,14 +169,19 @@ public class LokasiService extends Service implements LocationListener {
                     aktif = baris != null && baris.contains("\"aktif\":true");
                 }
             }
-            final String teks = kode == 401 ? "Belum masuk. Buka aplikasi untuk masuk." : aktif ? "Lokasi sedang dibagikan" : "Menunggu tugas";
+            String jam = new SimpleDateFormat("HH:mm", Locale.US).format(new Date());
+            final String teks = kode == 401 ? "Belum masuk. Buka aplikasi untuk masuk."
+                    : kode != 200 ? "Gagal mengirim posisi, kode " + kode + " (" + jam + ")"
+                    : aktif ? "Posisi terkirim " + jam : "Belum ada tugas untuk akun ini (" + jam + ")";
             final long baru = aktif ? SERING : JARANG;
             getMainExecutor().execute(() -> {
                 getSystemService(NotificationManager.class).notify(1, pemberitahuan(teks));
                 pantau(baru);
             });
         } catch (Exception e) {
-            /* tanpa sinyal: titik berikutnya dikirim lagi */
+            // Titik berikutnya dikirim lagi.
+            final String sebab = "Gagal mengirim: " + e.getClass().getSimpleName();
+            getMainExecutor().execute(() -> tampil(sebab));
         } finally {
             if (h != null) h.disconnect();
             if (kunci.isHeld()) kunci.release();

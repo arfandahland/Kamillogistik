@@ -188,7 +188,9 @@ public class MainActivity extends Activity {
     }
 
     private boolean punyaLokasi() {
-        return checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+        // "Perkiraan" tetap diterima; lebih baik posisi kasar daripada tidak ada.
+        return checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
     }
 
     private void siapkanLokasi() {
@@ -220,7 +222,9 @@ public class MainActivity extends Activity {
 
     @Override
     public void onRequestPermissionsResult(int kode, String[] izin, int[] hasil) {
-        if (kode == IZIN && punyaLokasi()) { LokasiService.mulai(this); mintaBebasBaterai(); }
+        if (kode != IZIN) return;
+        if (punyaLokasi()) { LokasiService.mulai(this); mintaBebasBaterai(); }
+        else kabari("Lokasi belum diizinkan. Buka Pengaturan HP, Aplikasi, Kamil Driver, Izin, lalu izinkan Lokasi.");
     }
 
     @Override
