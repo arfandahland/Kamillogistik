@@ -112,6 +112,8 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/sandi` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/semua` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | pagar redirect: OWNER_VIEW |
 | `/app/serah` |  |  |  |  |  |  |  |  | ✔ | ✔ |  | ✔ |  |  |  | ✔ |  |  |  |
+| `/app/sj-driver/[id]` | ✔ | ✔ |  |  |  |  |  |  | ✔ |  | ✔ | ✔ |  |  | ✔ |  |  |  |  |
+| `/app/sj-driver` | ✔ | ✔ |  |  |  |  |  |  |  |  |  | ✔ |  |  | ✔ |  |  |  |  |
 | `/app/sortir` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/stok` |  |  |  |  |  |  |  |  | ✔ | ✔ |  |  |  |  |  |  |  |  |  |
 | `/app/tagihan/[id]` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |

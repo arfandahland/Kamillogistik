@@ -36,6 +36,7 @@ export default function DriverTugas({ d, pesanan, manifest = [], galat, ok, tab 
       {ok && <div className="ok" role="status">{ok}</div>}
       {galat && <div className="err" role="alert">{galat}</div>}
 
+      <Link href="/app/sj-driver" className="btn ghost block"><Icon name="file" size={18} /> Surat jalan saya (QR untuk PIC)</Link>
       {manifest.length > 0 && (
         <section className="card hubcard stack" style={{ gap: 6 }} aria-label="Manifest ditugaskan">
           <h2 style={{ margin: 0 }}>Manifest ditugaskan kepada Anda</h2>

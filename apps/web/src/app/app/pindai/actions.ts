@@ -2,10 +2,16 @@
 import { isManifestCode, MANIFEST_STATUS_LABEL, normalizeResi, statusLabel, type AnyStatus } from "@kamil/core";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import type { HasilCari } from "@/components/Pemindai";
+import { isSjDriver } from "@/lib/sjDriver";
 
 /** Mencari resi dari kode hasil pindai (kode resi atau kode barang). Hanya resi yang boleh dilihat petugas ini. */
 export async function cariKode(kode: string): Promise<HasilCari> {
   const k = normalizeResi(String(kode ?? "").slice(0, 80));
+  if (isSjDriver(k)) {
+    const s = await staffRpc<{ id: string; nomor: string; status: string }>("sj_cari", { p_nomor: k });
+    if (s.error || !s.data) return { ok: false, error: s.error ?? "Nomor surat jalan tidak dikenali." };
+    return { ok: true, judul: s.data.nomor, sub: s.data.status === "BATAL" ? "Surat jalan Driver · dibatalkan" : "Surat jalan Driver · daftar muatan", href: `/app/sj-driver/${s.data.id}` };
+  }
   if (isManifestCode(k)) {
     const m = await staffRpc<{ id: string; code: string; status: string }>("manifest_find", { p_code: k });
     if (m.error || !m.data) return { ok: false, error: m.error ?? "Kode manifest tidak dikenali." };

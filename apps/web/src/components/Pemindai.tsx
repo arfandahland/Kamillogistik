@@ -138,7 +138,7 @@ export default function Pemindai({ onKode, langsung, terus, petunjuk }: Props) {
             <>
               <span className="hi"><Icon name="check" size={24} /></span>
               <div><b>{hasil.judul}</b>{hasil.sub && <small>{hasil.sub}</small>}</div>
-              {!terus && <div className="hbtn"><a className="btn shine" href={hasil.href}><Icon name="arrow" size={20} /> Buka resi</a><button type="button" className="btn ghost" onClick={lagi}>Pindai lagi</button></div>}
+              {!terus && <div className="hbtn"><a className="btn shine" href={hasil.href}><Icon name="arrow" size={20} /> {hasil.href?.startsWith("/app/resi") ? "Buka resi" : "Buka"}</a><button type="button" className="btn ghost" onClick={lagi}>Pindai lagi</button></div>}
             </>
           ) : (
             <>

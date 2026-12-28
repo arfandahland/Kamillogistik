@@ -40,7 +40,7 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
     : me.role === "KEPALA_CABANG"
     ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/arus", label: "Masuk keluar", icon: "swap" }, { href: "/app/marketing/laporan", label: "Laporan", icon: "chart", also: ["/app/marketing"] }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : me.role === "KEPALA_OPS"
-    ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/armada", label: "Armada", icon: "truck" }, { href: "/app/lokasi-driver", label: "Driver", icon: "pin" }, { href: "/app/akun", label: "Akun", icon: "user" }]
+    ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/sj-driver", label: "Surat jalan", icon: "file" }, { href: "/app/armada", label: "Armada", icon: "truck" }, { href: "/app/lokasi-driver", label: "Driver", icon: "pin" }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : me.role === "MITRA_POS"
     ? [{ href: "/app/baru", label: "Resi", icon: "plus" }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/kapal", label: "Kapal", icon: "ship" }, { href: "/app/kas", label: "Tutup kas", icon: "lock" }, { href: "/app/bayar-tujuan", label: "Bayar", icon: "cash" }, { href: "/app/pusat", label: "Lainnya", icon: "grid", also: ["/app/cari", "/app/dari-driver", "/app/dari-depo", "/app/log", "/app/ops", "/app/wa", "/app/tindak-lanjut", "/app/stok"] }]
     : me.role === "DRIVER"
