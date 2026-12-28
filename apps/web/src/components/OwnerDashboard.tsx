@@ -22,7 +22,7 @@ function Delta({ now, prev }: { now: number; prev: number }) {
   return <span className={`delta ${p > 0 ? "up" : p < 0 ? "down" : "flat"}`}><Icon name={p >= 0 ? "up" : "down"} size={14} /> {Math.abs(p)}% vs periode lalu</span>;
 }
 
-export default function OwnerDashboard({ initial, initialError, preview, sisip }: { initial: Data | null; initialError?: string | null; preview?: boolean; sisip?: React.ReactNode }) {
+export default function OwnerDashboard({ initial, initialError, preview, sisip, atas }: { initial: Data | null; initialError?: string | null; preview?: boolean; sisip?: React.ReactNode; atas?: React.ReactNode }) {
   const [data, setData] = useState<Data | null>(initial);
   const [days, setDays] = useState(initial?.days ?? 30);
   const [err, setErr] = useState<string | null>(initialError ?? null);
@@ -65,6 +65,7 @@ export default function OwnerDashboard({ initial, initialError, preview, sisip }
           ))}
         </div>
       </div>
+      {atas}
       <div className="fchips" aria-label="Laporan performa">
         <span className="muted" style={{ flexBasis: "100%" }}>Laporan performa</span>
         <a className="fchip" href="/app/laporan?dari=hari&sampai=hari">Harian</a>

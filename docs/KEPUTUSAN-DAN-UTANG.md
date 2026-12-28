@@ -41,6 +41,7 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Data armada | Kepala Ops (cabangnya) dan Super Admin mengisi; Pemilik melihat. Kendaraan servis, rusak, atau nonaktif tidak bisa dipakai surat jalan. Surat dan servis diingatkan 30 hari sebelum jatuh tempo, tidak memblokir. Kapasitas baru dicatat, belum dibandingkan dengan muatan. | Des 2026 |
 | Tempo pelanggan | Finance mengatur lama tempo dan titik mulai per pelanggan (tanggal resi, surat jalan kembali, atau invoice diterima). Kosong berarti perilaku lama. Berlaku untuk invoice yang terbit setelahnya. | Des 2026 |
 | Pajak | Rekap penjualan diunduh Excel/CSV/PDF. PPh 23 = 2% DPP untuk pelanggan yang ditandai memotong, bisa diubah per resi (tarif perlu dikonfirmasi akuntan). Nomor faktur diisi manual. | Des 2026 |
+| Rapor cabang (Pemilik) | Omset di luar PPN menurut cabang asal. Nilai = 100 dikurangi kendala ×5 (maks 30), klaim ×10 (20), selisih kas ×10 (30), invoice lewat tempo ×2 (20), barang diam >3 hari ×2 (20). Rumus usulan, menunggu konfirmasi pemilik. Ringkasan WhatsApp dikirim manual lewat tombol (otomatis butuh WhatsApp Business API). | Des 2026 |
 | Kepala Cabang | Hanya memantau (tanpa persetujuan): kesiapan tim, barang masuk-keluar, laporan. | Des 2026 |
 | Kepala Operasional | Menugaskan Driver secara manual, mengelola armada; manifest dan kapal urusan Kasir. | Des 2026 |
 | Tugas Driver | Jemput **ditugaskan Kepala Operasional** (Manajer Operasional) di Tugas Operasional; Driver tidak mengambil sendiri dan hanya melihat tugasnya (dijaga database, migrasi 229). Antar tetap lewat serah terima oleh petugas gudang. Menggantikan tugas otomatis migrasi 112. | Des 2026 |
@@ -605,7 +606,7 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 
 ## Permintaan pemilik yang belum dibangun (dikumpulkan 28 Des 2026)
 
-- Pemilik: penilaian tiap cabang, omset harian/mingguan/bulanan dan masalah belum selesai per cabang di bagian atas, ringkasan harian lewat WhatsApp.
+- Pemilik: ringkasan harian WhatsApp yang terkirim otomatis (sekarang manual).
 - Kepala Cabang: laporan performa harian dan bulanan, pemberitahuan kendala (opsional).
 - Marketing: prospek terhubung ke resi pertama, penawaran teks dengan ikon, sumber data prospek.
 - Konten: akses sebagian Branding, absen tidak wajib.

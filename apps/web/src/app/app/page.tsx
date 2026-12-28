@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import BatasData from "@/components/BatasData";
 import { CAN_CREATE_ORDER, OWNER_VIEW, STATUS_GROUPS, type OwnerDashboard as OwnerData } from "@kamil/core";
 import OwnerDashboard from "@/components/OwnerDashboard";
+import RaporCabang, { type Rapor } from "@/components/RaporCabang";
 import { KacabDash, type KacabData, type KacabHadir, type KacabTim, OwnerInsights, PenjualanOwnerKartu, type PenjualanOwner, KasirDash, SopirDash, DepoDash, type DepoData, type DepoDariOps, type OwnerInsight, type KasirData, type SopirData } from "@/components/PeranDashboard";
 import HubDashboard, { type HubData } from "@/components/HubDashboard";
 import Link from "next/link";
@@ -38,8 +39,8 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
     return <><KendalaBadge n={Number(kn.data ?? 0)} /><KacabDash d={k.data} h={h.data ?? null} tim={tm.data ?? []} /></>;
   }
   if (OWNER_VIEW.includes(who?.role ?? "")) {
-    const [o, ins, kn, po] = await Promise.all([staffRpc<OwnerData>("owner_dashboard", { p_days: 30 }), staffRpc<OwnerInsight>("owner_insights"), staffRpc<number>("issue_count"), staffRpc<PenjualanOwner>("owner_penjualan_owner")]);
-    return <><KendalaBadge n={Number(kn.data ?? 0)} /><OwnerDashboard initial={o.data} initialError={o.error} sisip={<>{po.data ? <section className="hub stack" aria-label="Penjualan dari Owner"><PenjualanOwnerKartu d={po.data} /></section> : null}{ins.data ? <OwnerInsights d={ins.data} /> : null}</>} /></>;
+    const [o, ins, kn, po, rc] = await Promise.all([staffRpc<OwnerData>("owner_dashboard", { p_days: 30 }), staffRpc<OwnerInsight>("owner_insights"), staffRpc<number>("issue_count"), staffRpc<PenjualanOwner>("owner_penjualan_owner"), staffRpc<Rapor>("owner_rapor_cabang")]);
+    return <><KendalaBadge n={Number(kn.data ?? 0)} /><OwnerDashboard initial={o.data} initialError={o.error} atas={rc.data ? <RaporCabang d={rc.data} /> : rc.error ? <div className="err" role="alert">{rc.error}</div> : null} sisip={<>{po.data ? <section className="hub stack" aria-label="Penjualan dari Owner"><PenjualanOwnerKartu d={po.data} /></section> : null}{ins.data ? <OwnerInsights d={ins.data} /> : null}</>} /></>;
   }
   if (who?.role === "DRIVER") {
     const [t, p, mf] = await Promise.all([staffRpc<DriverTugasData>("driver_tugas"), staffRpc<Tugas[]>("staff_my_pickups"), staffRpc<ManifestSaya[]>("driver_manifest_saya")]);
