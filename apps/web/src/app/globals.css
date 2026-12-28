@@ -4074,3 +4074,30 @@ body:has(.appshell) .perlu-daftar li > a { min-height: 56px; border-radius: 14px
 .ui-sheet > .box:has(.laci) { background: #fff !important; color: #06312a; max-height: 85dvh; display: flex; flex-direction: column; }
 .ui-sheet > .box:has(.laci) :is(h2, .iconbtn) { color: #06312a; }
 .ui-sheet > .box:has(.laci) .sheet-isi { overflow-y: auto; min-height: 0; }
+
+/* KACA 3D tahap 5 (28 Des 2026): form, daftar, dan filter seragam di semua peran. */
+body:has(.appshell) main .rows li { flex-wrap: wrap; row-gap: 6px; }
+body:has(.appshell) main .rows li > span:first-child:not([class]) { flex: 1 1 190px; min-width: 0; }
+body:has(.appshell) main .rows li > em { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: #fff3df; color: #8a4a06; }
+body:has(.appshell) main :is(.arus-filter, .arus-grup) { background: none !important; border: 0; box-shadow: none !important; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body:has(.appshell) main :is(.arus-cari, .arus-lanjut) { background: #fff; border: 1px solid #cbe3da; color: #06312a; }
+body:has(.appshell) main .arus-cap { background: #fff; border: 1px solid #cbe3da; color: #06312a; box-shadow: none; }
+body:has(.appshell) main .arus-cap :is(span, b, .ico) { color: inherit; }
+body:has(.appshell) main .arus-cap b { background: rgba(15, 107, 90, .12); }
+body:has(.appshell) main .arus-cap.on { background: #0f6b5a; border-color: transparent; color: #fff; }
+body:has(.appshell) main .arus-cap.on b { background: rgba(255, 255, 255, .22); }
+body:has(.appshell) main .arus-cap.off { opacity: .65; }
+body:has(.appshell) main .arus-reset { color: #0f6b5a; }
+@media (max-width: 900px) {
+  /* Layar HP diperkecil lewat zoom (--z): ukuran dibagi --z agar nyata 16px (iPhone tidak memperbesar saat kolom diketuk) dan 44px. */
+  body:has(.appshell) :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea):not(.tbbesar input) { font-size: calc(16px / var(--z, 1)) !important; }
+  body:has(.appshell) :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select) { min-height: calc(44px / var(--z, 1)) !important; }
+  body:has(.appshell) main .iconbtn { min-width: calc(44px / var(--z, 1)) !important; min-height: calc(44px / var(--z, 1)) !important; }
+}
+/* Kartu dan tombol bertumpuk diberi jarak (bayangan timbul membuatnya tampak menempel). */
+body:has(.appshell) main :is(details.admitem + details.admitem, label.card + label.card, section.rbsek + section.rbsek, .card.resi + .card.resi, form.card + .card, .card.stack + details.card) { margin-top: 12px; }
+body:has(.appshell) main p > .btn.block + .btn.block, body:has(.appshell) main :is(p, .noprint) > button.btn + button.btn.ghost { margin-top: 8px; }
+body:has(.appshell) main form.card { margin-bottom: 12px; }
+@media (max-width: 900px) { body:has(.appshell) main .admgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+body:has(.appshell) .arus-cap.arus-cap.on, body:has(.appshell) .arus-cap.arus-cap.on * { color: #fff !important; }
+body:has(.appshell) .arus-cap.arus-cap.on { background: #0f6b5a !important; }
