@@ -20,7 +20,8 @@ END $$;
 SELECT t.fails($$select public.public_rate(current_setting('t.rno2'),'0001',5,NULL)$$, 'setelah barang diterima');
 SELECT t.fails($$select public.public_rate(current_setting('t.rno'),'0001',6,NULL)$$, '1 sampai 5');
 SELECT t.fails($$select public.public_rate(current_setting('t.rno'),'12',5,NULL)$$, '4 angka');
-SELECT t.fails($$select public.public_rate(current_setting('t.rno'),'9999',5,NULL)$$, 'tidak cocok');
+-- Sejak 248 angka yang tidak cocok dikembalikan sebagai pesan (bukan galat) supaya hitungan salahnya tersimpan.
+DO $$ BEGIN ASSERT public.public_rate(current_setting('t.rno'),'9999',5,NULL)->>'pesan' LIKE '%tidak cocok%', 'angka salah ditolak'; END $$;
 SELECT t.fails($$select public.public_rate('KLX-NGAWUR','0001',5,NULL)$$, 'tidak ditemukan');
 SELECT t.fails($$select public.public_rate(current_setting('t.rno'),'0001',5,repeat('x',301))$$, 'terlalu panjang');
 DO $$ BEGIN

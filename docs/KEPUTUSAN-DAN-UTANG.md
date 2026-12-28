@@ -611,6 +611,12 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - **Kendala tersering:** barang rusak atau cacat saat diterima gudang, dijemput driver, atau diserahkan ke Manajer Operasional. Hasil QC **Rusak** wajib disertai foto di gudang asal dan tujuan (migrasi 226). Jemput driver dan serah ke Manajer Operasional belum diwajibkan.
 - **Formulir Buat resi:** isian tidak hilang bila server menolak; nomor WhatsApp dan jumlah rincian diperiksa sebelum lanjut; skema layanan dua kolom; isian jarang dipakai (biaya lain-lain, kode PT, barang berbahaya) dilipat.
 
+## Keamanan pelacakan publik (migrasi 248, 28 Des 2026)
+
+- Nomor resi berurutan, jadi halaman lacak tanpa login hanya menampilkan data minimal: nama penerima disamarkan (juga di database) dan foto serah terima baru terbuka setelah 4 angka terakhir nomor HP pengirim atau penerima cocok (salah 5 kali per resi dikunci 15 menit; berlaku juga untuk penilaian).
+- Situs membatasi 100 pencarian resi per 15 menit per alamat IP. Panggilan langsung ke database tidak ikut batas ini.
+- Celah pustaka `npm audit` (zod, exceljs, postcss) belum dinaikkan: jalur yang bercelah tidak dipakai aplikasi. Tinjau saat pindah ke Next 16.
+
 ## Permintaan pemilik yang belum dibangun (dikumpulkan 28 Des 2026)
 
 - Pemilik: ringkasan harian WhatsApp yang terkirim otomatis (sekarang manual).

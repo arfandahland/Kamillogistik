@@ -5,6 +5,7 @@ import { lacakDenganJaga } from "@/lib/lacakGuard";
 import { tanggal, tanggalWaktu, waLink } from "@/lib/brand";
 import ResiForm from "@/components/ResiForm";
 import NilaiForm from "@/components/NilaiForm";
+import BuktiTerima from "@/components/BuktiTerima";
 import { publicRpc } from "@/lib/publicRpc";
 import KodeResi from "@/components/KodeResi";
 import Icon from "@/components/Icon";
@@ -38,7 +39,7 @@ export default async function Track({ params }: P) {
 
   const t = r.body as PublicTrack;
   const nilai = t.status === "DELIVERED" ? await publicRpc<{ canRate: boolean; rated: boolean; stars: number | null }>("public_rating_state", { p_resi: t.resi }) : null;
-  const extra = await publicRpc<{ podPhoto: string | null; via: { hub: string; tujuanAkhir: string } | null; vendorEvents: { label: string; at: string }[]; foto?: string[]; jadwal?: { kapal: string | null; voyage: string | null; berangkat: string | null; tiba: string | null; pelabuhanMuat: string | null; pelabuhanBongkar: string | null; terjadwal: boolean } | null }>("public_track_extra", { p_resi: t.resi });
+  const extra = await publicRpc<{ via: { hub: string; tujuanAkhir: string } | null; vendorEvents: { label: string; at: string }[]; foto?: string[]; jadwal?: { kapal: string | null; voyage: string | null; berangkat: string | null; tiba: string | null; pelabuhanMuat: string | null; pelabuhanBongkar: string | null; terjadwal: boolean } | null }>("public_track_extra", { p_resi: t.resi });
   const items = [
     ...t.history.map((h, i) => ({ ...h, kind: i === t.history.length - 1 ? "now" : "done" })),
     ...t.upcoming.map((u) => ({ ...u, detail: "", at: "", location: null as string | null, kind: "todo" })),
@@ -69,9 +70,7 @@ export default async function Track({ params }: P) {
           <p style={{ marginTop: 12 }}><Icon name="check" size={18} /> Diterima oleh <b>{t.pod.receiverName}</b> pada {tanggalWaktu(t.pod.signedAt)}.
             {" "}Foto dan tanda tangan penerima tersimpan sebagai bukti.</p>
         )}
-        {t.pod && extra?.podPhoto && extra.podPhoto.startsWith("data:image/") && (
-          <figure style={{ marginTop: 12 }}><img src={extra.podPhoto} alt={`Foto barang diterima oleh ${t.pod.receiverName}`} style={{ maxWidth: "100%", borderRadius: 12 }} /><figcaption className="muted">Foto bukti terima</figcaption></figure>
-        )}
+        {t.pod && <BuktiTerima resi={t.resi} nama={t.pod.receiverName} />}
         {extra?.jadwal && (extra.jadwal.kapal || extra.jadwal.tiba) && (
           <div className="card" style={{ marginTop: 12 }}>
             <p style={{ margin: 0 }}><Icon name="ship" size={18} /> <b>Pengangkutan laut</b></p>
