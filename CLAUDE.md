@@ -28,6 +28,9 @@ Tema Malam Kamil dibuat lebih terang (gradien teal `#0d5246` ke `#062c26`) dan l
 ## Tema Malam Kamil (arahan pemilik, 23 Nov 2026)
 Aplikasi petugas (`/app`) memakai tema gelap bergradien teal dari warna logo, kartu kaca, menu bawah melayang dengan tombol tengah (Pindai) menonjol, tombol utama aqua; oranye hanya untuk peringatan. Ini menggantikan aturan lama "tema warna tidak boleh diubah". Gaya ada di akhir `apps/web/src/app/globals.css` (bagian TEMA MALAM KAMIL, berlaku lewat `body:has(.appshell)`). Website publik belum memakai tema ini. Jangan menambah warna baru di luar token tema.
 
+## Kaca 3D Kamil (arahan pemilik, 28 Des 2026)
+Tampilan `/app` terbaru ada di bagian KACA 3D KAMIL di akhir `apps/web/src/app/globals.css` (terang, gradien warna logo, kartu kaca timbul, menu samping hijau tua). Ini yang berlaku bila berbeda dengan catatan tema lama di atas. Perubahan tampilan dilakukan bertahap; periksa keterbacaan semua peran dengan `e2e/audit-tampilan.cjs`.
+
 ## Dokumen proyek (baca sebelum mengubah)
 - `docs/PETA-ARSITEKTUR.md`: struktur folder, alur data, tabel penting, variabel lingkungan.
 - `docs/MATRIKS-PERAN.md`: peran × halaman, dibuat dari kode (`python3 tools/matriks-peran.py`; jalankan ulang setelah mengubah `requireRole`).

@@ -45,6 +45,7 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Konten | Mengubah teks, foto, media sosial, tautan profil web, dan membuat QR; langsung tayang tanpa persetujuan. Nama, alamat halaman, logo, tema, kontak, cabang, dan publish tetap Super Admin. Tidak wajib absen. Migrasi 245. | Des 2026 |
 | Artikel berita | Ditulis Konten atau Super Admin, tayang di `/berita` tanpa persetujuan; isi teks biasa (tanpa HTML); alamat halaman tetap walau judul diubah. Migrasi 246. | Des 2026 |
 | SEO berita | Draf otomatis dari data tarif (bukan AI), nilai SEO, judul Google, tanya jawab, RSS, IndexNow. Peringkat 1 Google tidak bisa dijamin; artikel wajib dibaca ulang sebelum tayang. Migrasi 247. | Des 2026 |
+| Gaya Kaca 3D | Aplikasi petugas memakai latar gradien warna logo, kartu kaca timbul, tombol 3D, menu samping hijau tua, hover di perangkat bertetikus. Blur hanya di komputer. Dipasang di akhir `globals.css`. | Des 2026 |
 | Kepala Cabang | Hanya memantau (tanpa persetujuan): kesiapan tim, barang masuk-keluar, laporan. | Des 2026 |
 | Kepala Operasional | Menugaskan Driver secara manual, mengelola armada; manifest dan kapal urusan Kasir. | Des 2026 |
 | Tugas Driver | Jemput **ditugaskan Kepala Operasional** (Manajer Operasional) di Tugas Operasional; Driver tidak mengambil sendiri dan hanya melihat tugasnya (dijaga database, migrasi 229). Antar tetap lewat serah terima oleh petugas gudang. Menggantikan tugas otomatis migrasi 112. | Des 2026 |
