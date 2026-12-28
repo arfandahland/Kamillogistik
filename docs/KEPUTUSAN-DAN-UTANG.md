@@ -94,6 +94,8 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 - Peringatan Supabase: `resi_siap_muat` dikunci search_path (migrasi 185). Tabel tanpa kebijakan RLS itu disengaja: semua akses lewat fungsi RPC SECURITY DEFINER. Perlindungan kata sandi bocor tetap aksi pemilik di dasbor Supabase.
 - Galat hidrasi #418 di Ringkasan harian tidak muncul pada uji 20 Des 2026 (Asia/Makassar dan UTC, HP dan komputer). Dugaan: ekstensi peramban atau terjemahan otomatis; pantau lewat log Vercel bila muncul lagi.
 
+- **Tambalan React di Next 15.5 (galat #418 saat buka penuh):** `apps/web/tambal-react.mjs` menyalin perbaikan resmi React 19.3 ke React bawaan Next saat build. Hapus berkas itu dan pemanggilannya di `next.config.mjs` setelah naik ke Next 16.
+
 ## Gagasan yang disetujui untuk dipertimbangkan (belum dikerjakan)
 - Penghitung pemakaian halaman per peran selama 2 sampai 4 minggu.
 - Unggah bukti bayar oleh pelanggan dari halaman invoice (keputusan 'bukti bayar pelanggan' masih terbuka, begitu juga distribusi APK).
