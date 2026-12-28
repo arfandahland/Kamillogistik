@@ -35,6 +35,7 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Kata sandi | Sandi buatan admin (akun baru atau reset) wajib diganti pemiliknya saat masuk. Selama belum diganti, akun itu masih bisa dipakai siapa pun yang tahu sandinya. Migrasi 235. Kewajiban ini dijaga di tampilan aplikasi, belum di fungsi database. | Des 2026 |
 | Foto profil | Petugas mengunggah fotonya sendiri di Akun saya (JPEG kecil, disimpan di database, migrasi 236). Terlihat oleh sesama petugas. | Des 2026 |
 | Keuangan Cabang | Hanya mencatat pengeluaran dan aset cabang; tidak memegang kas, tidak tutup kas, tidak memvalidasi pembayaran. Disetor tidak ada. | Des 2026 |
+| Persetujuan pengeluaran | Hanya pengeluaran Keuangan Cabang yang menunggu persetujuan Finance Pusat (atau Super Admin); gerai Kasir langsung berlaku. Cabang hanya bisa membatalkan selagi menunggu. | Des 2026 |
 | Kepala Cabang | Hanya memantau (tanpa persetujuan): kesiapan tim, barang masuk-keluar, laporan. | Des 2026 |
 | Kepala Operasional | Menugaskan Driver secara manual, mengelola armada; manifest dan kapal urusan Kasir. | Des 2026 |
 | Tugas Driver | Jemput **ditugaskan Kepala Operasional** (Manajer Operasional) di Tugas Operasional; Driver tidak mengambil sendiri dan hanya melihat tugasnya (dijaga database, migrasi 229). Antar tetap lewat serah terima oleh petugas gudang. Menggantikan tugas otomatis migrasi 112. | Des 2026 |
@@ -599,7 +600,6 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 
 ## Permintaan pemilik yang belum dibangun (dikumpulkan 28 Des 2026)
 
-- Persetujuan Finance Pusat untuk pengeluaran cabang (perlu ditegaskan apakah pengeluaran gerai Kasir ikut).
 - Surat Jalan digital gabungan beberapa manifest untuk satu Driver, dipindai PIC di titik serah.
 - Data armada: plat, jenis, kapasitas kg dan CBM, status, masa berlaku STNK, KIR, asuransi, jadwal servis (cek halaman Armada dulu).
 - Finance: gabung Resi belum ditagih dengan buat invoice; gabung piutang dengan validasi pembayaran; tempo per pelanggan dan titik mulainya; alur selisih kas dengan berita acara; ekspor Excel/CSV dengan DPP, PPN, PPh 23, nomor faktur, NPWP, status lunas.
