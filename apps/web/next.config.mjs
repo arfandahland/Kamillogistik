@@ -1,9 +1,16 @@
+import { PHASE_PRODUCTION_BUILD } from "next/constants.js";
+import { tambalReact, VERSI_TAMBALAN } from "./tambal-react.mjs";
+
 /** @type {import('next').NextConfig} */
-export default {
+const config = {
   distDir: process.env.NEXT_DIST_DIR || ".next", // folder build terpisah untuk pratinjau (tanpa mengganggu build yang sedang dipakai uji)
   transpilePackages: ["@kamil/core"],
   poweredByHeader: false,
   // staleTimes: halaman yang baru dibuka/diprefetch dipakai ulang beberapa detik, jadi pindah menu terasa instan (aksi simpan tetap menyegarkan datanya).
+  webpack(c) {
+    if (c.cache && typeof c.cache === "object") c.cache.version = `${c.cache.version}|${VERSI_TAMBALAN}`;
+    return c;
+  },
   experimental: { serverActions: { bodySizeLimit: "2mb" }, staleTimes: { dynamic: 30, static: 60 } },
   async headers() {
     // Aplikasi tidak memanggil layanan luar dari peramban (semua lewat server). Pengecualian: gambar ubin peta
@@ -32,3 +39,8 @@ export default {
     }];
   },
 };
+
+export default function nextConfig(phase) {
+  if (phase === PHASE_PRODUCTION_BUILD) tambalReact();
+  return config;
+}
