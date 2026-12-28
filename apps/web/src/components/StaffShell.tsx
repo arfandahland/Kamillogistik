@@ -38,7 +38,7 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
     : me.role === "MARKETING"
     ? [{ href: "/app/marketing", label: "Penjualan", icon: "chart" }, { href: "/app/marketing/prospek", label: "Prospek", icon: "users" }, { href: "/app/marketing/penawaran", label: "Penawaran", icon: "calc" }]
     : me.role === "KEPALA_CABANG"
-    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/arus", label: "Masuk keluar", icon: "swap" }, { href: "/app/marketing/laporan", label: "Laporan", icon: "chart", also: ["/app/marketing"] }, { href: "/app/akun", label: "Akun", icon: "user" }]
+    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/arus", label: "Masuk keluar", icon: "swap" }, { href: "/app/laporan-cabang", label: "Laporan", icon: "chart", also: ["/app/marketing"] }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : me.role === "KEPALA_OPS"
     ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/sj-driver", label: "Surat jalan", icon: "file" }, { href: "/app/armada", label: "Armada", icon: "truck" }, { href: "/app/lokasi-driver", label: "Driver", icon: "pin" }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : me.role === "MITRA_POS"

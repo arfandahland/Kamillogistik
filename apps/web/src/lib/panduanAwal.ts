@@ -39,8 +39,8 @@ export const TUR: Record<string, LangkahTur[]> = {
   ],
   KEPALA_CABANG: [
     { judul: "Selamat datang, Kepala Cabang", teks: "Anda memantau kinerja dan proses cabang Anda sendiri. Semua halaman hanya untuk dilihat; pekerjaan harian dikerjakan petugas masing-masing." },
-    { judul: "Beranda cabang", teks: "Beranda memuat resi, barang yang akan tiba, kendala terbuka, kehadiran hari ini, kas, dan tagihan cabang Anda." },
-    { judul: "Arus dan kendala", teks: "Arus menunjukkan barang masuk, di sini, keluar, dan selesai. Kendala menunjukkan masalah yang masih terbuka di cabang Anda.", sasaran: ["a[href='/app/arus']"] },
+    { judul: "Beranda cabang", teks: "Beranda memuat kesiapan tim hari ini, resi, barang yang akan tiba, kendala terbuka, kas, dan tagihan cabang Anda." },
+    { judul: "Barang dan laporan", teks: "Masuk keluar menunjukkan arus barang. Laporan memuat kinerja harian dan bulanan yang bisa Anda kirim ke pusat.", sasaran: ["a[href='/app/arus']"] },
     AKUN,
   ],
   KEPALA_OPS: [

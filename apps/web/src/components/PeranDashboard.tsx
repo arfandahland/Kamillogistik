@@ -204,12 +204,20 @@ export type KacabData = {
   tren: { tgl: string; resi: number }[]; petugas: { nama: string; peran: string; resi: number }[];
 };
 export type KacabHadir = { wajib: number; hadir: number; belum: number; belumLewatJam: number; menungguTinjau: number; daftarBelum: { nama: string; posisi?: string; position?: string }[] };
+export type KacabOrang = { nama: string; jabatan: string | null; status: "BELUM" | "HADIR" | "CUTI" | "IZIN" | "SAKIT"; jam: string | null };
 export type KacabTim = { nama: string; role: string; hariIni: number; minggu: number };
-export function KacabDash({ d, h, tim = [] }: { d: KacabData; h: KacabHadir | null; tim?: KacabTim[] }) {
+export function KacabDash({ d, hadir, tim = [] }: { d: KacabData; hadir: KacabOrang[] | null; tim?: KacabTim[] }) {
+  const n = (f: (x: KacabOrang) => boolean) => (hadir ?? []).filter(f).length;
   return (
     <section className="hub stack wrap" aria-label="Dashboard kepala cabang">
       <h1 className="sr-only">Dashboard kepala cabang {d.cabang}</h1>
       <p className="muted" style={{ margin: 0 }}>{d.cabang} · {d.hari} hari terakhir · hanya untuk dilihat</p>
+      <Kartu ikon="user" judul="Kesiapan tim hari ini" flag={n((x) => x.status === "BELUM") > 0}>
+        {!hadir ? <Kosong t="Data kehadiran belum tersedia." /> : hadir.length === 0 ? <Kosong t="Belum ada karyawan terdaftar di cabang ini." /> : (<>
+          <dl className="infogrid tiga"><div><dt>Hadir</dt><dd>{n((x) => x.status === "HADIR")}</dd></div><div><dt>Izin, cuti, sakit</dt><dd>{n((x) => x.status !== "HADIR" && x.status !== "BELUM")}</dd></div><div><dt>Belum absen</dt><dd>{n((x) => x.status === "BELUM")}</dd></div></dl>
+          <Potong tag="ul" kelas="rows" batas={8} satuan="orang" items={hadir.map((x, i) => <li key={i}><b>{x.nama}</b> <span className={`pill ${x.status === "HADIR" ? "ok" : x.status === "BELUM" ? "bad" : "wait"}`}>{x.status === "HADIR" ? `Hadir ${x.jam ?? ""}` : x.status === "BELUM" ? "Belum absen" : x.status.toLowerCase()}</span>{x.jabatan && <small className="muted"> {x.jabatan}</small>}</li>)} />
+        </>)}
+      </Kartu>
       <StatRow items={[
         { ikon: "box", n: d.dibuat, label: "Resi dibuat" },
         { ikon: "down", n: d.akanTiba, label: "Akan tiba" },
@@ -219,13 +227,6 @@ export function KacabDash({ d, h, tim = [] }: { d: KacabData; h: KacabHadir | nu
       <div className="hubgrid">
         <Kartu ikon="chart" judul="Resi dibuat, 14 hari terakhir"><div className="sparkbox"><Spark values={d.tren.map((t) => t.resi)} color="var(--teal)" /></div>
           <p className="hint" style={{ margin: 0 }}>Masih berjalan di cabang asal: {d.aktifAsal} resi · dibatalkan: {d.batal}</p></Kartu>
-        <Kartu ikon="user" judul="Kehadiran hari ini" flag={!!h && h.belumLewatJam > 0}>
-          {!h ? <Kosong t="Data kehadiran belum tersedia." /> : (<>
-            <dl className="infogrid tiga"><div><dt>Wajib</dt><dd>{h.wajib}</dd></div><div><dt>Hadir</dt><dd>{h.hadir}</dd></div><div><dt>Belum</dt><dd>{h.belum}</dd></div></dl>
-            {h.menungguTinjau > 0 && <p className="hint" style={{ margin: 0 }}>{h.menungguTinjau} absen menunggu tinjauan HRD.</p>}
-            {h.daftarBelum.length > 0 && <Potong tag="ul" kelas="rows" batas={5} items={h.daftarBelum.map((x, i) => <li key={i}><b>{x.nama}</b></li>)} />}
-          </>)}
-        </Kartu>
         <Kartu ikon="cash" judul="Tagihan cabang" lipat><dl className="infogrid tiga"><div><dt>Diterbitkan</dt><dd>{rupiah(d.tagihan.diterbitkan)}</dd></div><div><dt>Belum lunas</dt><dd>{rupiah(d.tagihan.belumLunas)}</dd></div></dl></Kartu>
         <Kartu ikon="lock" judul="Kas cabang" lipat flag={d.kas.selisihJumlah > 0}><dl className="infogrid tiga"><div><dt>Tutup kas hari ini</dt><dd>{d.kas.tutupHariIni}x</dd></div><div><dt>Selisih kas</dt><dd>{rupiah(d.kas.selisih)}</dd></div></dl>
           {d.kas.selisihJumlah > 0 && <p className="hint" style={{ margin: 0 }}>{d.kas.selisihJumlah} penutupan kas ada selisih.</p>}</Kartu>

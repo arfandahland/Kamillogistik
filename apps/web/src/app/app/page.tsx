@@ -3,7 +3,7 @@ import BatasData from "@/components/BatasData";
 import { CAN_CREATE_ORDER, OWNER_VIEW, STATUS_GROUPS, type OwnerDashboard as OwnerData } from "@kamil/core";
 import OwnerDashboard from "@/components/OwnerDashboard";
 import RaporCabang, { type Rapor } from "@/components/RaporCabang";
-import { KacabDash, type KacabData, type KacabHadir, type KacabTim, OwnerInsights, PenjualanOwnerKartu, type PenjualanOwner, KasirDash, SopirDash, DepoDash, type DepoData, type DepoDariOps, type OwnerInsight, type KasirData, type SopirData } from "@/components/PeranDashboard";
+import { KacabDash, type KacabData, type KacabOrang, type KacabTim, OwnerInsights, PenjualanOwnerKartu, type PenjualanOwner, KasirDash, SopirDash, DepoDash, type DepoData, type DepoDariOps, type OwnerInsight, type KasirData, type SopirData } from "@/components/PeranDashboard";
 import HubDashboard, { type HubData } from "@/components/HubDashboard";
 import Link from "next/link";
 import Icon from "@/components/Icon";
@@ -34,9 +34,9 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   if (who?.role === "FINANCE") redirect("/app/keuangan");
   if (who?.role === "MV" || who?.role === "MV_MASTER") redirect("/app/mv");
   if (who?.role === "KEPALA_CABANG") {
-    const [k, h, kn, tm] = await Promise.all([staffRpc<KacabData>("kacab_dashboard", { p_days: 30 }), staffRpc<KacabHadir>("hr_hari_ini", { p_branch: null }), staffRpc<number>("issue_count"), staffRpc<KacabTim[]>("kacab_kinerja_tim")]);
+    const [k, h, kn, tm] = await Promise.all([staffRpc<KacabData>("kacab_dashboard", { p_days: 30 }), staffRpc<KacabOrang[]>("kacab_tim_hari_ini"), staffRpc<number>("issue_count"), staffRpc<KacabTim[]>("kacab_kinerja_tim")]);
     if (!k.data) return <main className="wrap"><div className="err" role="alert">{k.error ?? "Dashboard cabang belum tersedia."}</div></main>;
-    return <><KendalaBadge n={Number(kn.data ?? 0)} /><KacabDash d={k.data} h={h.data ?? null} tim={tm.data ?? []} /></>;
+    return <><KendalaBadge n={Number(kn.data ?? 0)} /><KacabDash d={k.data} hadir={h.data ?? null} tim={tm.data ?? []} /></>;
   }
   if (OWNER_VIEW.includes(who?.role ?? "")) {
     const [o, ins, kn, po, rc] = await Promise.all([staffRpc<OwnerData>("owner_dashboard", { p_days: 30 }), staffRpc<OwnerInsight>("owner_insights"), staffRpc<number>("issue_count"), staffRpc<PenjualanOwner>("owner_penjualan_owner"), staffRpc<Rapor>("owner_rapor_cabang")]);
