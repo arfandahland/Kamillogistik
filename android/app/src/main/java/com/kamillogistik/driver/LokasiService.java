@@ -24,8 +24,6 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -42,6 +40,7 @@ public class LokasiService extends Service implements LocationListener {
     private final ExecutorService antre = Executors.newSingleThreadExecutor();
     private LocationManager lm;
     private long jeda = 0, terakhir = 0;
+    private String teksKini = "Mencari posisi";
 
     static void mulai(Context c) {
         try { c.startForegroundService(new Intent(c, LokasiService.class)); }
@@ -56,8 +55,8 @@ public class LokasiService extends Service implements LocationListener {
         NotificationManager nm = getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel(SALURAN, "Lokasi", NotificationManager.IMPORTANCE_LOW));
         try {
-            if (Build.VERSION.SDK_INT >= 29) startForeground(1, pemberitahuan("Mencari posisi"), ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
-            else startForeground(1, pemberitahuan("Mencari posisi"));
+            if (Build.VERSION.SDK_INT >= 29) startForeground(1, pemberitahuan(teksKini), ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
+            else startForeground(1, pemberitahuan(teksKini));
         } catch (Exception e) {
             stopSelf();
             return START_NOT_STICKY;
@@ -80,6 +79,7 @@ public class LokasiService extends Service implements LocationListener {
                 .setContentIntent(buka)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
+                .setShowWhen(false)
                 .build();
     }
 
@@ -111,7 +111,8 @@ public class LokasiService extends Service implements LocationListener {
             } catch (Exception e) { /* penyedia tidak tersedia atau tidak diizinkan */ }
         }
         if (Build.VERSION.SDK_INT >= 28 && !lm.isLocationEnabled()) tampil("Lokasi HP mati. Nyalakan Lokasi.");
-        else if (baru != null && System.currentTimeMillis() - baru.getTime() < 600_000L) {
+        else if (baru != null && System.currentTimeMillis() - baru.getTime() < 600_000L
+                && (terakhir == 0 || SystemClock.elapsedRealtime() - terakhir >= SERING)) { // pindah halaman tidak mengirim ulang
             final Location l = baru;
             terakhir = SystemClock.elapsedRealtime();
             antre.execute(() -> kirim(l.getLatitude(), l.getLongitude(), l.getAccuracy()));
@@ -119,6 +120,8 @@ public class LokasiService extends Service implements LocationListener {
     }
 
     private void tampil(String teks) {
+        if (teks.equals(teksKini)) return;
+        teksKini = teks;
         getSystemService(NotificationManager.class).notify(1, pemberitahuan(teks));
     }
 
@@ -143,7 +146,7 @@ public class LokasiService extends Service implements LocationListener {
         try {
             CookieManager cm = CookieManager.getInstance();
             String kuki = cm.getCookie(MainActivity.SITUS);
-            if (kuki == null) { getMainExecutor().execute(() -> tampil("Belum masuk. Buka aplikasi untuk masuk.")); return; }
+            if (kuki == null) { stopSelf(); return; } // sudah keluar: berhenti, menyala lagi saat masuk
             h = (HttpURLConnection) new URL(MainActivity.SITUS + "/api/lokasi").openConnection();
             h.setRequestMethod("POST");
             h.setConnectTimeout(15_000);
@@ -161,7 +164,7 @@ public class LokasiService extends Service implements LocationListener {
                 if (e.getKey() != null && e.getKey().equalsIgnoreCase("set-cookie"))
                     for (String v : e.getValue()) cm.setCookie(MainActivity.SITUS, v);
             cm.flush();
-            if (kode == 403) { stopSelf(); return; }
+            if (kode == 401 || kode == 403) { stopSelf(); return; }
             boolean aktif = false;
             if (kode == 200) {
                 try (BufferedReader r = new BufferedReader(new InputStreamReader(h.getInputStream(), StandardCharsets.UTF_8))) {
@@ -169,13 +172,11 @@ public class LokasiService extends Service implements LocationListener {
                     aktif = baris != null && baris.contains("\"aktif\":true");
                 }
             }
-            String jam = new SimpleDateFormat("HH:mm", Locale.US).format(new Date());
-            final String teks = kode == 401 ? "Belum masuk. Buka aplikasi untuk masuk."
-                    : kode != 200 ? "Gagal mengirim posisi, kode " + kode + " (" + jam + ")"
-                    : aktif ? "Posisi terkirim " + jam : "Belum ada tugas untuk akun ini (" + jam + ")";
+            final String teks = kode != 200 ? "Gagal mengirim posisi, kode " + kode
+                    : aktif ? "Lokasi dibagikan ke kantor" : "Tidak ada tugas";
             final long baru = aktif ? SERING : JARANG;
             getMainExecutor().execute(() -> {
-                getSystemService(NotificationManager.class).notify(1, pemberitahuan(teks));
+                tampil(teks);
                 pantau(baru);
             });
         } catch (Exception e) {
