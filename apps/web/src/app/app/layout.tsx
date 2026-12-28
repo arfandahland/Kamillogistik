@@ -7,11 +7,17 @@ import { ToastProvider } from "@/components/Toast";
 import FlashToast from "@/components/FlashToast";
 import { Suspense } from "react";
 import PerluSelesai, { type Tertunda } from "@/components/PerluSelesai";
+import SandiWajib from "@/components/SandiWajib";
 
 export const metadata: Metadata = { title: "Aplikasi Petugas", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  const wajib = await staffRpc<boolean>("perlu_ganti_sandi");
+  if (wajib.data === true) {
+    const saya = await getMe();
+    return <SandiWajib nama={saya.data?.name ?? ""} />;
+  }
   const [me, pend, tt] = await Promise.all([getMe(), getPending(), staffRpc<Tertunda[]>("menu_tertunda")]);
   const tertunda = Array.isArray(tt.data) ? [...tt.data] : [];
   if (me.data?.role === "MITRA_POS") {
