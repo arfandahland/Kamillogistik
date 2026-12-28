@@ -8,19 +8,17 @@ import SubmitButton from "@/components/SubmitButton";
 import StatRow from "@/components/StatRow";
 import Daftar from "@/components/Daftar";
 import { tutupKas, cocokkanKas, selisihKas } from "./actions";
+import { ST_KAS as ST, PILL_KAS as PILL } from "@/lib/kas";
 
 export const metadata: Metadata = { title: "Tutup Kas" };
 type Terbuka = { tunai: number; transfer: number; jumlah: number; rincian: { at: string; metode: string; jumlah: number; referensi: string | null; resiNo: string | null }[] };
 type Tutup = { id: string; cabang: string; tanggal: string; tutupAt: string; kasir: string; peran: string; tunaiSistem: number; transfer: number; tunaiHitung: number; selisih: number; transaksi: number; catatan: string | null; status: string; dicocokkanAt: string | null; dicocokkanOleh: string | null; catatanFinance: string | null };
-const ST: Record<string, string> = { TERKUNCI: "Menunggu dicocokkan", DICOCOKKAN: "Sudah cocok", SELISIH: "Ada selisih" };
-const PILL: Record<string, string> = { TERKUNCI: "wait", DICOCOKKAN: "ok", SELISIH: "bad" };
-
 export default async function Kas({ searchParams }: { searchParams: Promise<{ s?: string; ok?: string; e?: string; hal?: string }> }) {
   const me = await requireRole(["MITRA_POS", "FINANCE", "SUPER_ADMIN", "OWNER"]);
   const sp = await searchParams;
   const kasir = me.role === "MITRA_POS" || me.role === "FINANCE_CABANG";
   const cocok = me.role === "FINANCE" || me.role === "SUPER_ADMIN";
-  const status = ["TERKUNCI", "DICOCOKKAN", "SELISIH"].includes(sp.s ?? "") ? sp.s! : kasir ? undefined : "TERKUNCI";
+  const status = ["TERKUNCI", "DICOCOKKAN", "SELISIH", "BERITA_ACARA"].includes(sp.s ?? "") ? sp.s! : kasir ? undefined : "TERKUNCI";
   const [t, l] = await Promise.all([kasir ? staffRpc<Terbuka>("kas_terbuka") : Promise.resolve({ data: null, error: null }), staffRpc<{ counts: Record<string, number>; items: Tutup[] }>("kas_list", { p_status: status ?? null })]);
   const rows = l.data?.items ?? [];
   const c = l.data?.counts ?? {};
@@ -59,7 +57,7 @@ export default async function Kas({ searchParams }: { searchParams: Promise<{ s?
           </div>
         </>
       )}
-      {cocok && <StatRow items={[{ ikon: "clock", n: c.TERKUNCI ?? 0, label: "Menunggu dicocokkan", warm: (c.TERKUNCI ?? 0) > 0 }, { ikon: "alert", n: c.SELISIH ?? 0, label: "Ada selisih", warm: (c.SELISIH ?? 0) > 0 }]} />}
+      {cocok && <StatRow items={[{ ikon: "clock", n: c.TERKUNCI ?? 0, label: "Menunggu dicocokkan", warm: (c.TERKUNCI ?? 0) > 0 }, { ikon: "alert", n: c.SELISIH ?? 0, label: "Selisih diperiksa", warm: (c.SELISIH ?? 0) > 0 }]} />}
       {!kasir && <div className="chips">{[["", "Semua"], ...Object.entries(ST)].map(([k, v]) => <Link key={k || "semua"} className={`chip${(status ?? "") === k ? " on" : ""}`} href={k ? `/app/kas?s=${k}` : "/app/kas"}>{v}</Link>)}</div>}
       {rows.length === 0 && <div className="card muted">Belum ada penutupan kas.</div>}
       <Daftar p={sp.hal} path="/app/kas" params={{ s: sp.s }} satuan="penutupan kas" ukuran={10} kelas="stack" items={rows.map((k) => (
@@ -75,7 +73,8 @@ export default async function Kas({ searchParams }: { searchParams: Promise<{ s?
           </div>
           {k.catatan && <p className="muted small">Catatan kasir: {k.catatan}</p>}
           {k.dicocokkanAt && <p className="muted small">{ST[k.status]} oleh {k.dicocokkanOleh} · {tanggalWaktu(k.dicocokkanAt)}{k.catatanFinance ? ` · ${k.catatanFinance}` : ""}</p>}
-          {cocok && k.status !== "DICOCOKKAN" && (
+          <div><Link className="btn ghost sm" href={`/app/kas/${k.id}`}>{k.status === "SELISIH" ? (kasir ? "Lihat dan jawab Finance" : "Periksa selisih") : "Lihat rincian"}</Link></div>
+          {cocok && k.status === "TERKUNCI" && (
             <form className="row" style={{ gap: 8, flexWrap: "wrap" }}>
               <input type="hidden" name="id" value={k.id} />
               <input name="catatan" placeholder="Catatan (wajib bila selisih)" aria-label="Catatan" maxLength={500} style={{ flex: 1, minWidth: 180 }} />

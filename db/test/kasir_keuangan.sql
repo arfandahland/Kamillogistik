@@ -208,7 +208,7 @@ SELECT t.as_user(current_setting('t.fm')::uuid);
 SELECT t.fails($$select public.kas_cocokkan(current_setting('t.kas1')::uuid, 'DICOCOKKAN')$$, 'izin');
 DO $$ BEGIN ASSERT jsonb_array_length(public.kas_list('SELISIH')->'items') = 0, 'Admin Keuangan cabang melihat daftar kas cabangnya'; END $$;
 SELECT t.as_user(current_setting('t.fp')::uuid);
-DO $$ BEGIN ASSERT public.kas_list()->'items'->0->>'status' = 'TERKUNCI' AND (public.kas_list()->'items'->0->>'selisih')::bigint = -5000, 'Finance Pusat melihat penutupan kas semua cabang'; END $$;
+DO $$ BEGIN ASSERT public.kas_list()->'items'->0->>'status' = 'SELISIH' AND (public.kas_list()->'items'->0->>'selisih')::bigint = -5000, 'Finance Pusat melihat penutupan kas semua cabang'; END $$;
 SELECT t.fails($$select public.kas_cocokkan(current_setting('t.kas1')::uuid, 'SELISIH')$$, 'alasan');
 SELECT t.fails($$select public.kas_cocokkan(current_setting('t.kas1')::uuid, 'LAIN')$$, 'Status');
 DO $$ BEGIN PERFORM public.kas_cocokkan(current_setting('t.kas1')::uuid, 'DICOCOKKAN', 'Sesuai mutasi'); END $$;

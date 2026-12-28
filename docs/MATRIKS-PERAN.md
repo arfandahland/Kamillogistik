@@ -35,6 +35,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/kapal` | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ |  | ✔ |  | ✔ |  | ✔ | ✔ | pagar redirect: PERAN |
 | `/app/karyawan/cabang` | ✔ | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/karyawan` | ✔ | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| `/app/kas/[id]` | ✔ | ✔ |  | ✔ |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |
 | `/app/kas` | ✔ | ✔ |  | ✔ |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |
 | `/app/kelola` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/kendala` | ✔ | ✔ |  |  |  | ✔ |  |  | ✔ | ✔ |  |  |  |  |  |  |  |  |  |
