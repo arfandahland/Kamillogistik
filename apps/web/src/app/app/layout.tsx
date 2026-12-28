@@ -35,5 +35,5 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </div></main>
     );
   }
-  return <ToastProvider><Suspense fallback={null}><FlashToast /><Sambutan nama={me.data.name} peran={ROLE_LABEL[me.data.role] ?? me.data.role} /></Suspense><StaffShell me={me.data} pending={(pend.data ?? []).length} tertunda={tertunda}><PerluSelesai items={tertunda} /><PrioritasBanner aktif={["MITRA_POS", "HUB_MANAGER", "FINANCE", "OWNER", "SUPER_ADMIN"].includes(me.data.role)} />{children}<AntreanOffline /></StaffShell></ToastProvider>;
+  return <ToastProvider><Suspense fallback={null}><FlashToast /><Sambutan nama={me.data.name} peran={ROLE_LABEL[me.data.role] ?? me.data.role} /></Suspense><StaffShell me={me.data} pending={(pend.data ?? []).length} tertunda={tertunda}><PerluSelesai items={tertunda} /><PrioritasBanner aktif={["MITRA_POS", "HUB_MANAGER", "FINANCE", "OWNER", "SUPER_ADMIN", "KEPALA_CABANG"].includes(me.data.role)} />{children}<AntreanOffline /></StaffShell></ToastProvider>;
 }

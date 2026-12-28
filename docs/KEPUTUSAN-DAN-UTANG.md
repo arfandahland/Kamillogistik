@@ -617,10 +617,15 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - Situs membatasi 100 pencarian resi per 15 menit per alamat IP. Panggilan langsung ke database tidak ikut batas ini.
 - Celah pustaka `npm audit` (zod, exceljs, postcss) belum dinaikkan: jalur yang bercelah tidak dipakai aplikasi. Tinjau saat pindah ke Next 16.
 
+## Kabar kendala ke Kepala Cabang (migrasi 249)
+
+- Setiap kendala yang dibuka memunculkan banner di akun Kepala Cabang asal dan tujuan (diperiksa tiap 30 detik, getar di HP) dan menambah angka lonceng; hilang saat kendala selesai. Hanya bekerja saat aplikasi terbuka; kirim WhatsApp otomatis butuh layanan berbayar.
+
 ## Permintaan pemilik yang belum dibangun (dikumpulkan 28 Des 2026)
 
 - Pemilik: ringkasan harian WhatsApp yang terkirim otomatis (sekarang manual).
-- Kepala Cabang: pemberitahuan kendala otomatis (opsional; sekarang hanya terlihat di beranda).
 - Marketing: sumber prospek dipakai sebagai tautan pencarian manual (tidak menyalin data otomatis dari media); penawaran disusun dari contoh teks, bukan AI.
 - Ditunda atas permintaan pemilik: CS/Sales, target dan komisi marketing, rekrutmen dan gaji (HRD), menu Konten lanjutan.
 - Belum jelas (pemilik ragu): halaman Penjualan dan Udara pada akun MV.
+- Driver saat ini bisa membuka semua resi baru di cabangnya, termasuk resi antar-sendiri beserta nama dan nomor HP pelanggan (aturan lama yang dijaga uji). Menunggu keputusan pemilik apakah dipersempit ke resi jemput saja.
+- Skrip `e2e/flow.cjs` dan `e2e/skenario.cjs` tertinggal dari tampilan baru dan penutupan COD; perlu diperbarui. `e2e/pentest.cjs` sudah diperbarui.

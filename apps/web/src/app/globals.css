@@ -4144,3 +4144,6 @@ body:has(.appshell) main :is(.ownkpi, .statrow) > :nth-child(2) { animation-dela
   .sambut-cek circle, .sambut-cek path { stroke-dashoffset: 0; animation: none; } .sambut-cek i, .sambut-jalan { display: none; }
 }
 @media (min-width: 1024px) { .loginsplit .brandcopy { position: relative; z-index: 2; margin-top: 56px; } }
+
+/* Owner: tanpa animasi berulang di HP. */
+@media (max-width: 900px) { .prioritas-baris { animation: none; } }

@@ -18,7 +18,7 @@ export async function ambilTugas(role: string): Promise<Tugas[]> {
   const [serah, tindak, kendala, kd, hd, intake, unbilled, pks, inv, ajuan, kasR, armada] = await Promise.all([
     aman(staffRpc<unknown[]>("my_pending_handovers")),
     ["MITRA_POS", "HUB_MANAGER", "CS_SALES"].includes(role) ? aman(staffRpc<{ count: number }>("followup_queue", { p_only_count: true })) : null,
-    ["MITRA_POS", "HUB_MANAGER", "SUPER_ADMIN", "CS_SALES"].includes(role) ? aman(staffRpc<number>("issue_count")) : null,
+    ["MITRA_POS", "HUB_MANAGER", "SUPER_ADMIN", "CS_SALES", "KEPALA_CABANG"].includes(role) ? aman(staffRpc<number>("issue_count")) : null,
     kasir ? aman(staffRpc<KasirData>("kasir_dashboard")) : null,
     hub ? aman(staffRpc<HubData>("hub_dashboard", {})) : null,
     kasir ? aman(staffRpc<{ counts: Record<string, number> }>("depo_intake_list", { p_status: "BARU" })) : null,
