@@ -38,6 +38,7 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Persetujuan pengeluaran | Hanya pengeluaran Keuangan Cabang yang menunggu persetujuan Finance Pusat (atau Super Admin); gerai Kasir langsung berlaku. Cabang hanya bisa membatalkan selagi menunggu. | Des 2026 |
 | Surat Jalan Driver | Kepala Ops menggabungkan beberapa manifest (cabang asal sama) ke satu kendaraan, nomor `SJD-`. PIC memindai QR lalu menerima tiap manifest. Selama belum diterima, Driver tidak bisa diganti per manifest; batalkan surat jalannya. Plat dan jenis kendaraan masih diketik (data armada belum ada). | Des 2026 |
 | Selisih kas | Penutupan dengan selisih otomatis tertahan. Selesai lewat penjelasan penyesuaian, atau Berita Acara (`BAK-`) yang disetujui Super Admin atau Pemilik dan bukan oleh pembuatnya. Hari berikutnya tetap bisa tutup kas. | Des 2026 |
+| Data armada | Kepala Ops (cabangnya) dan Super Admin mengisi; Pemilik melihat. Kendaraan servis, rusak, atau nonaktif tidak bisa dipakai surat jalan. Surat dan servis diingatkan 30 hari sebelum jatuh tempo, tidak memblokir. Kapasitas baru dicatat, belum dibandingkan dengan muatan. | Des 2026 |
 | Kepala Cabang | Hanya memantau (tanpa persetujuan): kesiapan tim, barang masuk-keluar, laporan. | Des 2026 |
 | Kepala Operasional | Menugaskan Driver secara manual, mengelola armada; manifest dan kapal urusan Kasir. | Des 2026 |
 | Tugas Driver | Jemput **ditugaskan Kepala Operasional** (Manajer Operasional) di Tugas Operasional; Driver tidak mengambil sendiri dan hanya melihat tugasnya (dijaga database, migrasi 229). Antar tetap lewat serah terima oleh petugas gudang. Menggantikan tugas otomatis migrasi 112. | Des 2026 |
@@ -602,7 +603,6 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 
 ## Permintaan pemilik yang belum dibangun (dikumpulkan 28 Des 2026)
 
-- Data armada: plat, jenis, kapasitas kg dan CBM, status, masa berlaku STNK, KIR, asuransi, jadwal servis (cek halaman Armada dulu).
 - Finance: gabung Resi belum ditagih dengan buat invoice; gabung piutang dengan validasi pembayaran; tempo per pelanggan dan titik mulainya; ekspor Excel/CSV dengan DPP, PPN, PPh 23, nomor faktur, NPWP, status lunas.
 - Pemilik: penilaian tiap cabang, omset harian/mingguan/bulanan dan masalah belum selesai per cabang di bagian atas, ringkasan harian lewat WhatsApp.
 - Kepala Cabang: laporan performa harian dan bulanan, pemberitahuan kendala (opsional).

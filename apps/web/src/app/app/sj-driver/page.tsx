@@ -8,6 +8,7 @@ import { staffRpc } from "@/lib/supabase/server";
 import { tanggalWaktu } from "@/lib/brand";
 import { JENIS_KENDARAAN, type SjRingkas } from "@/lib/sjDriver";
 import { buatSuratJalan } from "./actions";
+import type { DaftarArmada } from "@/lib/armada";
 
 export const metadata: Metadata = { title: "Surat Jalan Driver" };
 export const dynamic = "force-dynamic";
@@ -18,7 +19,8 @@ export default async function SuratJalanDriver({ searchParams }: { searchParams:
   const me = await requireRole(["KEPALA_OPS", "SUPER_ADMIN", "OWNER", "DRIVER"]);
   const sp = await searchParams;
   const bisaBuat = me.role === "KEPALA_OPS" || me.role === "SUPER_ADMIN";
-  const [daftar, siap] = await Promise.all([staffRpc<SjRingkas[]>("sj_list"), bisaBuat ? staffRpc<Siap>("sj_siap") : Promise.resolve({ data: null as Siap | null, error: null })]);
+  const [daftar, siap, armada] = await Promise.all([staffRpc<SjRingkas[]>("sj_list"), bisaBuat ? staffRpc<Siap>("sj_siap") : Promise.resolve({ data: null as Siap | null, error: null }), bisaBuat ? staffRpc<DaftarArmada>("armada_daftar") : Promise.resolve({ data: null as DaftarArmada | null, error: null })]);
+  const siapPakai = (armada.data?.items ?? []).filter((k) => k.status === "SIAP");
   const d = daftar.data ?? [], mans = siap.data?.manifest ?? [], drivers = siap.data?.driver ?? [];
   return (
     <main className="wrap narrow stack" style={{ paddingTop: 8 }}>
@@ -38,9 +40,11 @@ export default async function SuratJalanDriver({ searchParams }: { searchParams:
                   </label>))}
               </fieldset>
               <div className="rbf"><label className="f" htmlFor="sj-drv">Driver</label><select id="sj-drv" name="driver" required defaultValue=""><option value="" disabled>Pilih Driver</option>{drivers.map((x) => <option key={x.id} value={x.id}>{x.nama}{x.cabang ? ` · ${x.cabang}` : ""}</option>)}</select></div>
+              {siapPakai.length > 0 && (
+                <div className="rbf"><label className="f" htmlFor="sj-knd">Kendaraan terdaftar</label><select id="sj-knd" name="kendaraan" defaultValue=""><option value="">Kendaraan lain (ketik di bawah)</option>{siapPakai.map((k) => <option key={k.id} value={`${k.plat}|${k.jenis}`}>{k.plat} · {k.jenis} · {k.cabang}</option>)}</select></div>)}
               <div className="rbrow">
-                <div className="rbf"><label className="f" htmlFor="sj-plat">Plat nomor</label><input id="sj-plat" name="plat" required maxLength={15} autoComplete="off" autoCapitalize="characters" placeholder="Contoh: DD 1234 XY" /></div>
-                <div className="rbf"><label className="f" htmlFor="sj-jns">Jenis kendaraan</label><select id="sj-jns" name="jenis" required defaultValue=""><option value="" disabled>Pilih jenis</option>{JENIS_KENDARAAN.map((j) => <option key={j} value={j}>{j}</option>)}</select></div>
+                <div className="rbf"><label className="f" htmlFor="sj-plat">Plat nomor</label><input id="sj-plat" name="plat" required={siapPakai.length === 0} maxLength={15} autoComplete="off" autoCapitalize="characters" placeholder="Contoh: DD 1234 XY" /></div>
+                <div className="rbf"><label className="f" htmlFor="sj-jns">Jenis kendaraan</label><select id="sj-jns" name="jenis" required={siapPakai.length === 0} defaultValue=""><option value="" disabled>Pilih jenis</option>{JENIS_KENDARAAN.map((j) => <option key={j} value={j}>{j}</option>)}</select></div>
               </div>
               <div className="rbf"><label className="f" htmlFor="sj-cat">Catatan (boleh kosong)</label><input id="sj-cat" name="catatan" maxLength={300} autoComplete="off" /></div>
               <SubmitButton className="btn green" steps={["Membuat…"]}>Buat surat jalan</SubmitButton>

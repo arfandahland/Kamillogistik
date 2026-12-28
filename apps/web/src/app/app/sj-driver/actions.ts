@@ -7,7 +7,8 @@ const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 
 /** Kepala Operasional menggabungkan beberapa manifest ke satu kendaraan. */
 export async function buatSuratJalan(fd: FormData) {
-  const r = await staffRpc<{ id: string; nomor: string }>("sj_buat", { p_manifest: fd.getAll("manifest").map(String), p_driver: str(fd, "driver") || null, p_plat: str(fd, "plat"), p_jenis: str(fd, "jenis"), p_catatan: str(fd, "catatan") || null });
+  const [plat, jenis] = str(fd, "kendaraan") ? str(fd, "kendaraan").split("|") : [str(fd, "plat"), str(fd, "jenis")];
+  const r = await staffRpc<{ id: string; nomor: string }>("sj_buat", { p_manifest: fd.getAll("manifest").map(String), p_driver: str(fd, "driver") || null, p_plat: plat, p_jenis: jenis, p_catatan: str(fd, "catatan") || null });
   if (r.error || !r.data) redirect(`/app/sj-driver?e=${encodeURIComponent(r.error ?? "Surat jalan tidak bisa dibuat.")}`);
   revalidatePath("/app/sj-driver"); revalidatePath("/app/operasi");
   redirect(`/app/sj-driver/${r.data!.id}?ok=${encodeURIComponent(`${r.data!.nomor} dibuat dan terkirim ke HP Driver.`)}`);
