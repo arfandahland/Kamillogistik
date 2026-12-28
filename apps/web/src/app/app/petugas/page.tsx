@@ -33,7 +33,7 @@ export default async function Petugas({ searchParams }: { searchParams: Promise<
           <label className="f">Peran</label>
           <select name="peran" defaultValue="DRIVER">{PERAN_BARU.flatMap((k) => k === "DEPO" ? [<option key="DEPO_CURAH" value="DEPO_CURAH">Admin depo kapal curah</option>, <option key="DEPO_KONTAINER" value="DEPO_KONTAINER">Admin depo kapal kargo kontainer</option>] : [<option key={k} value={k}>{k === "SUPER_ADMIN" ? "Admin pusat (akses penuh)" : ROLE_LABEL[k]}</option>])}</select>
           <p className="hint">{PERAN_TANPA_CABANG.map((k) => `${k === "SUPER_ADMIN" ? "Admin pusat" : ROLE_LABEL[k]}: ${PERAN_KETERANGAN[k]}`).join(" ")}</p>
-          <label className="f">Bekerja di (wajib untuk MV, Kasir, Admin depo, gudang, dan driver; kosongkan hanya untuk Admin pusat, Pemilik, Finance, HRD, Konten, dan MV Master)</label>
+          <label className="f">Bekerja di (wajib untuk MV, Kasir, Admin depo, gudang, dan driver; kosongkan hanya untuk Admin pusat, Pemilik, Finance, HRD, dan Konten)</label>
           <select name="cabang" defaultValue=""><option value="">Tidak terikat cabang</option>{branches.map((b) => <option key={b.id} value={b.id}>{b.name} ({b.city})</option>)}</select>
           <label className="f">Sandi sementara</label><input name="sandi" autoComplete="off" placeholder="Minimal 8, ada huruf dan angka" required />
           <p className="hint">Beri tahu sandi ini kepada petugas, lalu minta mereka menggantinya lewat menu Akun.</p>

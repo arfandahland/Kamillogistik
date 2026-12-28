@@ -34,6 +34,9 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Peta pantauan | Peta jalan OpenStreetMap (Leaflet) berisi kota, muatan, dan posisi driver. Peramban memuat ubin langsung dari OpenStreetMap (kebijakan pemakaian wajar); bila pemakaian besar, pindah ke penyedia ubin berbayar. | Des 2026 |
 | Kata sandi | Sandi buatan admin (akun baru atau reset) wajib diganti pemiliknya saat masuk. Selama belum diganti, akun itu masih bisa dipakai siapa pun yang tahu sandinya. Migrasi 235. Kewajiban ini dijaga di tampilan aplikasi, belum di fungsi database. | Des 2026 |
 | Foto profil | Petugas mengunggah fotonya sendiri di Akun saya (JPEG kecil, disimpan di database, migrasi 236). Terlihat oleh sesama petugas. | Des 2026 |
+| Keuangan Cabang | Hanya mencatat pengeluaran dan aset cabang; tidak memegang kas, tidak tutup kas, tidak memvalidasi pembayaran. Disetor tidak ada. | Des 2026 |
+| Kepala Cabang | Hanya memantau (tanpa persetujuan): kesiapan tim, barang masuk-keluar, laporan. | Des 2026 |
+| Kepala Operasional | Menugaskan Driver secara manual, mengelola armada; manifest dan kapal urusan Kasir. | Des 2026 |
 | Tugas Driver | Jemput **ditugaskan Kepala Operasional** (Manajer Operasional) di Tugas Operasional; Driver tidak mengambil sendiri dan hanya melihat tugasnya (dijaga database, migrasi 229). Antar tetap lewat serah terima oleh petugas gudang. Menggantikan tugas otomatis migrasi 112. | Des 2026 |
 | Surat jalan terima | Kasir tidak lagi menerima dokumen/surat jalan (form di Serah dan kartu beranda dihapus); penerimaan surat jalan kembali hanya di MV cabang terkait. RPC `kasir_terima_dokumen` tetap ada di DB (tidak dipakai UI). Kartu "Hasil kerja saya hari ini" (Gudang, Depo) dan "Riwayat perjalanan" (Sopir) dihapus agar beranda ringkas. | Des 2026 |
 | Penjaga keamanan fungsi | Semua fungsi SECURITY DEFINER wajib mengunci search_path dan tidak boleh dipanggil anonim kecuali awalan absen_, public_, login_guard_, vendor_link_ dan jadwal_kapal_publik (tes `db/test/keamanan_fungsi.sql`; migrasi 113 mencabut hak publik `manifest_depart`). Daftar punya peringatan batas data (BatasData) dan filter tanggal memakai jam perangkat. Pertanyaan yang belum diputuskan: `docs/PERTANYAAN-TERBUKA.md`. | Des 2026 |
@@ -593,3 +596,16 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - **Sortir:** Kepala Gudang yang memilih armada Kamil atau MV (migrasi 225). Darat langsung dari Jakarta ke Kalimantan: vendor diatur MV.
 - **Kendala tersering:** barang rusak atau cacat saat diterima gudang, dijemput driver, atau diserahkan ke Manajer Operasional. Hasil QC **Rusak** wajib disertai foto di gudang asal dan tujuan (migrasi 226). Jemput driver dan serah ke Manajer Operasional belum diwajibkan.
 - **Formulir Buat resi:** isian tidak hilang bila server menolak; nomor WhatsApp dan jumlah rincian diperiksa sebelum lanjut; skema layanan dua kolom; isian jarang dipakai (biaya lain-lain, kode PT, barang berbahaya) dilipat.
+
+## Permintaan pemilik yang belum dibangun (dikumpulkan 28 Des 2026)
+
+- Persetujuan Finance Pusat untuk pengeluaran cabang (perlu ditegaskan apakah pengeluaran gerai Kasir ikut).
+- Surat Jalan digital gabungan beberapa manifest untuk satu Driver, dipindai PIC di titik serah.
+- Data armada: plat, jenis, kapasitas kg dan CBM, status, masa berlaku STNK, KIR, asuransi, jadwal servis (cek halaman Armada dulu).
+- Finance: gabung Resi belum ditagih dengan buat invoice; gabung piutang dengan validasi pembayaran; tempo per pelanggan dan titik mulainya; alur selisih kas dengan berita acara; ekspor Excel/CSV dengan DPP, PPN, PPh 23, nomor faktur, NPWP, status lunas.
+- Pemilik: penilaian tiap cabang, omset harian/mingguan/bulanan dan masalah belum selesai per cabang di bagian atas, ringkasan harian lewat WhatsApp.
+- Kepala Cabang: laporan performa harian dan bulanan, pemberitahuan kendala (opsional).
+- Marketing: prospek terhubung ke resi pertama, penawaran teks dengan ikon, sumber data prospek.
+- Konten: akses sebagian Branding, absen tidak wajib.
+- Ditunda atas permintaan pemilik: CS/Sales, target dan komisi marketing, rekrutmen dan gaji (HRD), menu Konten lanjutan.
+- Belum jelas (pemilik ragu): halaman Penjualan dan Udara pada akun MV.

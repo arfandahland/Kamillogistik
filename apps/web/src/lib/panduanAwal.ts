@@ -50,9 +50,9 @@ export const TUR: Record<string, LangkahTur[]> = {
     AKUN,
   ],
   FINANCE_CABANG: [
-    { judul: "Selamat datang, Admin Keuangan Cabang", teks: "Anda memastikan barang yang tiba di cabang Anda sudah dibayar sebelum diserahkan ke penerima. Anda tidak menerbitkan invoice." },
-    { judul: "Bayar tujuan", teks: "Di Bayar tujuan, resi yang terkunci menunggu Anda. Catat tunai atau transfer, atau tandai sudah dibayar di asal, lalu barang boleh diantar.", sasaran: ["a[href='/app/bayar-tujuan']"] },
-    { judul: "Tutup kas", teks: "Setiap hari hitung uang tunai di laci, isi jumlahnya, dan tutup kas. Hasilnya dikunci dan dicocokkan Finance Pusat.", sasaran: ["a[href='/app/kas']"] },
+    { judul: "Selamat datang, Admin Keuangan Cabang", teks: "Anda mencatat pengeluaran dan aset cabang. Anda tidak menerima uang dan tidak menerbitkan invoice." },
+    { judul: "Biaya cabang", teks: "Catat setiap pengeluaran beserta foto notanya. Finance Pusat langsung melihatnya.", sasaran: ["a[href='/app/pengeluaran']"] },
+    { judul: "Aset cabang", teks: "Data barang kantor cabang, kondisi, dan penanggung jawabnya.", sasaran: ["a[href='/app/inventaris']"] },
     AKUN,
   ],
   FINANCE: [

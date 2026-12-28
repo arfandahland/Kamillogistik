@@ -34,13 +34,13 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
     : me.role === "FINANCE"
     ? PILAR_FINANCE.map((p) => ({ href: p.tabs[0]!.href, label: p.label, icon: p.icon, also: p.tabs.map((x) => x.href) }))
     : me.role === "FINANCE_CABANG"
-    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/bayar-tujuan", label: "Bayar tujuan", icon: "check" }, { href: "/app/kas", label: "Kas", icon: "lock" }, { href: "/app/pengeluaran", label: "Biaya", icon: "cash" }]
+    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/pengeluaran", label: "Biaya", icon: "cash" }, { href: "/app/inventaris", label: "Aset", icon: "layers" }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : me.role === "MARKETING"
     ? [{ href: "/app/marketing", label: "Penjualan", icon: "chart" }, { href: "/app/marketing/prospek", label: "Prospek", icon: "users" }, { href: "/app/marketing/penawaran", label: "Penawaran", icon: "calc" }]
     : me.role === "KEPALA_CABANG"
-    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/arus", label: "Arus", icon: "ship" }, { href: "/app/kendala", label: "Kendala", icon: "alert" }, { href: "/app/marketing/laporan", label: "Marketing", icon: "users", also: ["/app/marketing"] }, { href: "/app/kapal", label: "Kapal", icon: "ship" }]
+    ? [{ href: "/app", label: "Beranda", icon: "home" }, { href: "/app/arus", label: "Masuk keluar", icon: "swap" }, { href: "/app/marketing/laporan", label: "Laporan", icon: "chart", also: ["/app/marketing"] }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : me.role === "KEPALA_OPS"
-    ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/kapal", label: "Kapal", icon: "ship" }]
+    ? [{ href: "/app/operasi", label: "Tugas", icon: "layers" }, { href: "/app/armada", label: "Armada", icon: "truck" }, { href: "/app/lokasi-driver", label: "Driver", icon: "pin" }, { href: "/app/akun", label: "Akun", icon: "user" }]
     : me.role === "MITRA_POS"
     ? [{ href: "/app/baru", label: "Resi", icon: "plus" }, { href: "/app/manifest", label: "Manifest", icon: "layers" }, { href: "/app/kapal", label: "Kapal", icon: "ship" }, { href: "/app/kas", label: "Tutup kas", icon: "lock" }, { href: "/app/bayar-tujuan", label: "Bayar", icon: "cash" }, { href: "/app/pusat", label: "Lainnya", icon: "grid", also: ["/app/cari", "/app/dari-driver", "/app/dari-depo", "/app/log", "/app/ops", "/app/wa", "/app/tindak-lanjut", "/app/stok"] }]
     : me.role === "DRIVER"

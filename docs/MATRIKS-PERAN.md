@@ -14,7 +14,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/armada` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |
 | `/app/arus` |  |  |  |  |  | ✔ |  |  | ✔ | ✔ |  |  |  |  |  |  |  |  | memakai PERAN_ARUS |
 | `/app/baru` |  |  |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  | pagar redirect: CAN_CREATE_ORDER |
-| `/app/bayar-tujuan` | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |
+| `/app/bayar-tujuan` | ✔ | ✔ |  | ✔ |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |
 | `/app/branding` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/calon-mitra` | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/cari` | ✔ | ✔ |  | ✔ |  |  | ✔ |  | ✔ | ✔ | ✔ |  |  |  |  | ✔ | ✔ | ✔ | memakai PERAN_CARI |
@@ -35,7 +35,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/kapal` | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ |  | ✔ |  | ✔ |  | ✔ | ✔ | pagar redirect: PERAN |
 | `/app/karyawan/cabang` | ✔ | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/karyawan` | ✔ | ✔ | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| `/app/kas` | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |
+| `/app/kas` | ✔ | ✔ |  | ✔ |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |
 | `/app/kelola` | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | tanpa pagar di halaman (dijaga database / menu) |
 | `/app/kendala` | ✔ | ✔ |  |  |  | ✔ |  |  | ✔ | ✔ |  |  |  |  |  |  |  |  |  |
 | `/app/keputusan` | ✔ | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |

@@ -16,7 +16,7 @@ const ST: Record<string, string> = { TERKUNCI: "Menunggu dicocokkan", DICOCOKKAN
 const PILL: Record<string, string> = { TERKUNCI: "wait", DICOCOKKAN: "ok", SELISIH: "bad" };
 
 export default async function Kas({ searchParams }: { searchParams: Promise<{ s?: string; ok?: string; e?: string; hal?: string }> }) {
-  const me = await requireRole(["MITRA_POS", "FINANCE_CABANG", "FINANCE", "SUPER_ADMIN", "OWNER"]);
+  const me = await requireRole(["MITRA_POS", "FINANCE", "SUPER_ADMIN", "OWNER"]);
   const sp = await searchParams;
   const kasir = me.role === "MITRA_POS" || me.role === "FINANCE_CABANG";
   const cocok = me.role === "FINANCE" || me.role === "SUPER_ADMIN";
