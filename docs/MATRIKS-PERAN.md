@@ -1,6 +1,6 @@
 # Matriks peran × halaman
 
-Dibuat otomatis dari kode pada 2026-12-27 oleh `tools/matriks-peran.py`. Jangan diedit tangan; jalankan ulang skripnya setelah mengubah `requireRole`.
+Dibuat otomatis dari kode pada 2026-12-28 oleh `tools/matriks-peran.py`. Jangan diedit tangan; jalankan ulang skripnya setelah mengubah `requireRole`.
 
 Ini pagar di tingkat halaman. Izin sebenarnya dijaga lagi di database: tiap fungsi RPC memanggil `require_role(...)` dan tabel dilindungi RLS. Pemilik (OWNER) hanya memantau; pengelolaan ada di Super Admin.
 
@@ -59,7 +59,7 @@ Tanda: ✔ boleh membuka · kosong = tidak. Halaman tanpa pagar (kolom terakhir)
 | `/app/laporan/kpi` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/laporan` | ✔ | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | `/app/log` | ✔ | ✔ |  |  |  |  |  |  |  | ✔ |  |  |  |  |  |  |  |  |  |
-| `/app/lokasi-driver` | ✔ | ✔ |  |  |  |  | ✔ |  | ✔ |  |  |  |  |  |  |  |  |  |  |
+| `/app/lokasi-driver` | ✔ | ✔ |  |  |  |  | ✔ |  | ✔ |  |  |  |  |  | ✔ |  |  |  |  |
 | `/app/manifest/[id]/berita-acara` | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ | memakai PERAN_MANIFEST |
 | `/app/manifest/[id]/cetak` | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ | memakai PERAN_MANIFEST |
 | `/app/manifest/[id]` | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ | memakai PERAN_MANIFEST |

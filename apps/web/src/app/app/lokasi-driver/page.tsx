@@ -9,7 +9,7 @@ type P = { nama: string; role: string; lat: number; lng: number; akurasi: number
 
 /** Lokasi terakhir driver dari aplikasi Android atau tombol Bagikan di web; posisi lama (lebih dari 12 jam) tidak ditampilkan. */
 export default async function LokasiDriver() {
-  await requireRole(["SUPER_ADMIN", "OWNER", "HUB_MANAGER", "CS_SALES"]);
+  await requireRole(["SUPER_ADMIN", "OWNER", "HUB_MANAGER", "CS_SALES", "KEPALA_OPS"]);
   const r = await staffRpc<P[]>("driver_posisi_list");
   const list = r.data ?? [];
   return (

@@ -45,7 +45,7 @@ export default async function Operasi({ searchParams }: { searchParams: Promise<
   );
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
-      <div className="pghead"><div><h1>Tugas operasional</h1><p className="muted">Serahkan manifest siap kirim ke PIC, dan tugaskan jemputan serta manifest ke Driver.</p></div></div>
+      <div className="pghead"><div><h1>Tugas operasional</h1><p className="muted">Serahkan manifest siap kirim ke PIC, dan tugaskan jemputan serta manifest ke Driver.</p></div><Link className="btn ghost sm" href="/app/lokasi-driver"><Icon name="pin" size={18} /> Posisi driver</Link></div>
       {asing.length > 0 && (
         <section className="card stack" aria-label="Barang di luar manifest" style={{ gap: 8, borderColor: "var(--st-bad, #be123c)" }}>
           <b><Icon name="alert" size={18} /> {asing.length} barang di luar manifest perlu ditindak</b>
