@@ -2,20 +2,22 @@ import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
 import BackLink from "@/components/BackLink";
+import SegarkanBerkala from "@/components/SegarkanBerkala";
 
 export const metadata: Metadata = { title: "Posisi driver" };
 type P = { nama: string; role: string; lat: number; lng: number; akurasi: number | null; menit: number };
 
-/** Lokasi terakhir driver. Hanya ada bila driver membuka aplikasi dan mengizinkan lokasi; posisi lama (lebih dari 12 jam) tidak ditampilkan. */
+/** Lokasi terakhir driver dari aplikasi Android atau tombol Bagikan di web; posisi lama (lebih dari 12 jam) tidak ditampilkan. */
 export default async function LokasiDriver() {
   await requireRole(["SUPER_ADMIN", "OWNER", "HUB_MANAGER", "CS_SALES"]);
   const r = await staffRpc<P[]>("driver_posisi_list");
   const list = r.data ?? [];
   return (
     <main className="wrap narrow stack" style={{ paddingTop: 8 }}>
+      <SegarkanBerkala />
       <BackLink />
       <div className="pghead"><div><h1>Posisi driver</h1>
-        <p className="muted">Lokasi terakhir tiap driver yang sedang membuka aplikasi dan mengizinkan lokasi. Posisi tidak terkirim bila aplikasi ditutup.</p></div></div>
+        <p className="muted">Lokasi terakhir tiap driver, diperbarui sendiri tiap 30 detik. Aplikasi Android mengirim posisi selama driver punya tugas, juga saat layar mati.</p></div></div>
       {r.error && <div className="err" role="alert">{r.error}</div>}
       <div className="stack">
         {list.map((p) => (
