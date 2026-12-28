@@ -3205,7 +3205,7 @@ a.sekitem { text-decoration: none; color: inherit; }
 body:has(.appshell) .card.rbsatu { padding: 0; }
 body:has(.appshell) .rbsatu > .rbsek { box-shadow: none; border: 0; }
 /* Margin negatif lama menimpa kartu angka di atasnya: batalkan bila bukan tepat di bawah judul */
-body:has(.appshell) :not(h1):not(h2):not(.pghead):not(header) + :is([style*="margin-top: -"], [style*="margin-top:-"]) { margin-top: 12px !important; }
+body:has(.appshell) :not(h1):not(h2):not(.pghead):not(header) + :is([style*="margin-top: -"], [style*="margin-top:-"]):not(.leaflet-marker-icon) { margin-top: 12px !important; }
 /* Barisan tombol yang boleh turun baris: tiap tombol selebar isinya, tidak patah per huruf */
 body:has(.appshell) .row[style*="wrap"] > .btn, body:has(.appshell) .row[style*="wrap"] > a { flex: 1 1 auto; min-width: max-content; white-space: nowrap; justify-content: center; }
 /* Keadaan kosong selalu selebar daftar */
@@ -3934,3 +3934,17 @@ body:has(.lp-wrap) { background: #062c26; }
 .kchips.skema4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .kchips.skema4 > legend, .kchips.skema4 > .hint { grid-column: 1 / -1; }
 .rbopsi > * + * { margin-top: 10px; }
+
+/* Peta pantauan nyata (OpenStreetMap). isolation: lapisan peta tidak menimpa menu bawah. */
+.petanyata { height: min(68vh, 620px); min-height: 340px; border-radius: 14px; overflow: hidden; isolation: isolate; background: #e5e7eb; }
+.petanyata .pjalur { fill: none; stroke: #475569; stroke-width: 3; stroke-dasharray: 6 7; }
+.petanyata .pjalur.go { stroke: #0e7490; animation: ildash 1.6s linear infinite; } .petanyata .pjalur.late { stroke: #be123c; }
+.pkota { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #475569; color: #fff; border: 2px solid #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, .45); font: 800 12px/1 var(--mono, monospace); }
+.pkota.on { background: #0d5246; } .pkota.tahan { border-color: #be123c; border-width: 3px; }
+.pdriver { display: block; width: 22px; height: 22px; border-radius: 50%; background: #0e7490; border: 4px solid #fff; box-shadow: 0 0 0 4px rgba(14, 116, 144, .3), 0 1px 6px rgba(0, 0, 0, .5); }
+.pdriver.lama { background: #64748b; box-shadow: 0 1px 6px rgba(0, 0, 0, .5); }
+.petanyata .pnama { font-weight: 700; font-size: 12px; padding: 1px 6px; }
+.petaket { display: flex; flex-wrap: wrap; gap: 14px; padding: 8px 2px 0; font-size: 12.5px; }
+.petaket span { display: inline-flex; align-items: center; gap: 6px; }
+.petaket .pkota, .petaket .pdriver { width: 14px; height: 14px; border-width: 2px; box-shadow: none; }
+.petaket .pgaris { display: inline-block; width: 18px; height: 0; border-top: 3px dashed #0e7490; }

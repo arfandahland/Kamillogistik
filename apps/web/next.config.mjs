@@ -6,14 +6,15 @@ export default {
   // staleTimes: halaman yang baru dibuka/diprefetch dipakai ulang beberapa detik, jadi pindah menu terasa instan (aksi simpan tetap menyegarkan datanya).
   experimental: { serverActions: { bodySizeLimit: "2mb" }, staleTimes: { dynamic: 30, static: 60 } },
   async headers() {
-    // Aplikasi tidak memanggil layanan luar dari peramban (semua lewat server). Satu-satunya pengecualian adalah
+    // Aplikasi tidak memanggil layanan luar dari peramban (semua lewat server). Pengecualian: gambar ubin peta
+    // dari OpenStreetMap (Peta pantauan), dan
     // Google Tag Manager dan Google Analytics, yang hanya dimuat di halaman publik (lihat components/GoogleTag.tsx).
     // 'unsafe-inline' pada skrip diperlukan Next.js untuk data awal halaman; sumber skrip luar lainnya tetap tertutup.
     const GOOGLE_SCRIPT = "https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com";
     const GOOGLE_IMG = "https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.g.doubleclick.net https://www.google.com";
     const GOOGLE_CONNECT = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com";
     const csp = [
-      "default-src 'self'", `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'"} ${GOOGLE_SCRIPT}`, "style-src 'self' 'unsafe-inline'", `img-src 'self' data: blob: ${GOOGLE_IMG}`,
+      "default-src 'self'", `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'"} ${GOOGLE_SCRIPT}`, "style-src 'self' 'unsafe-inline'", `img-src 'self' data: blob: https://tile.openstreetmap.org ${GOOGLE_IMG}`,
       "font-src 'self'", `connect-src 'self' ${GOOGLE_CONNECT}`, "frame-src https://www.googletagmanager.com", "frame-ancestors 'none'", "base-uri 'self'", "form-action 'self'", "object-src 'none'", "manifest-src 'self'", "worker-src 'self'",
     ].join("; ");
     return [
