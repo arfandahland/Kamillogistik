@@ -1,3 +1,5 @@
+import Pager from "@/components/Pager";
+import { halamanDari } from "@/lib/halaman";
 import type { Metadata } from "next";
 import BackLink from "@/components/BackLink";
 import { requireRole } from "@/lib/auth";
@@ -8,12 +10,13 @@ export const metadata: Metadata = { title: "Pemakaian Halaman" };
 export const dynamic = "force-dynamic";
 type Baris = { path: string; total: number; hariAktif: number; perPeran: Record<string, number> };
 
-export default async function Pemakaian({ searchParams }: { searchParams: Promise<{ hari?: string }> }) {
+export default async function Pemakaian({ searchParams }: { searchParams: Promise<{ hari?: string; hal?: string }> }) {
   await requireRole(["SUPER_ADMIN", "OWNER"]);
   const sp = await searchParams;
   const hari = [7, 28, 90].includes(Number(sp.hari)) ? Number(sp.hari) : 28;
   const r = await staffRpc<Baris[]>("page_usage_report", { p_days: hari });
   const rows = r.data ?? [];
+  const pg = halamanDari(rows, sp.hal);
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <BackLink />
@@ -25,13 +28,14 @@ export default async function Pemakaian({ searchParams }: { searchParams: Promis
         <div className="card" style={{ overflowX: "auto" }}>
           <table data-noresp style={{ width: "100%", fontSize: 14 }}>
             <thead><tr><th style={{ textAlign: "left" }}>Halaman</th><th>Dibuka</th><th>Hari aktif</th><th style={{ textAlign: "left" }}>Per peran</th></tr></thead>
-            <tbody>{rows.map((x) => (
+            <tbody>{pg.tampil.map((x) => (
               <tr key={x.path}><td><code>{x.path}</code></td><td className="r">{x.total}</td><td className="r">{x.hariAktif}</td>
                 <td><small>{Object.entries(x.perPeran).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${(ROLE_LABEL as Record<string, string>)[k] ?? k} ${v}`).join(" · ")}</small></td></tr>
             ))}</tbody>
           </table>
         </div>
       )}
+      <Pager h={pg} path="/app/pemakaian" params={{ hari: sp.hari }} satuan="halaman" />
     </main>
   );
 }

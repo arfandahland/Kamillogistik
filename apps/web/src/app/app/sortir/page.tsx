@@ -1,3 +1,4 @@
+import Daftar from "@/components/Daftar";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -17,7 +18,7 @@ type K = { id: string; resiNo: string; jalur: "ARMADA" | "MV"; pada: string; dri
 type Papan = { hub: boolean; kota: string | null; driver: { id: string; nama: string }[]; resi: R[]; terkirim: K[] };
 
 /** Sortir di hub: pilih resi, lalu antar dengan armada Kamil (driver) atau serahkan ke divisi MV. */
-export default async function Sortir({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string }> }) {
+export default async function Sortir({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string; hal?: string }> }) {
   const sp = await searchParams;
   const me = (await getMe()).data;
   if (!me || !["HUB_MANAGER", "SUPER_ADMIN"].includes(me.role)) redirect("/app");
@@ -71,14 +72,14 @@ export default async function Sortir({ searchParams }: { searchParams: Promise<{
           {p.terkirim.length > 0 && (
             <section className="card stack">
               <h2 style={{ margin: 0 }}>Sudah disortir, belum diterima <span className="muted">· {p.terkirim.length}</span></h2>
-              {p.terkirim.map((x) => (
+              <Daftar p={sp.hal} path="/app/sortir" kelas="stack" satuan="resi" items={p.terkirim.map((x) => (
                 <form key={x.id} action={batalSortir} className="pilihbaris">
                   <input type="hidden" name="id" value={x.id} />
                   <Link href={`/app/resi/${x.id}`} className="mono">{x.resiNo}</Link>
                   <span className="muted">{x.jalur === "ARMADA" ? `Armada Kamil · ${x.driver ?? "-"}` : "Divisi MV"} · {tanggalWaktu(x.pada)}</span>
                   {x.bisaBatal && <SubmitButton className="btn ghost" steps={["Membatalkan…"]}>Batalkan</SubmitButton>}
                 </form>
-              ))}
+              ))} />
             </section>
           )}
         </>

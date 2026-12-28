@@ -1,3 +1,4 @@
+import Daftar from "@/components/Daftar";
 import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
@@ -9,7 +10,7 @@ export const metadata: Metadata = { title: "Pesan WhatsApp pelanggan" };
 type W = { id: string; jenis: "STATUS" | "TAGIH"; nama: string | null; phone: string; pesan: string; status: string; at: string };
 
 /** Antrean pesan WhatsApp: sistem menyiapkan kalimatnya, petugas menekan Kirim (membuka WhatsApp dengan pesan terisi), lalu menandai terkirim. */
-export default async function Wa({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string; s?: string }> }) {
+export default async function Wa({ searchParams }: { searchParams: Promise<{ ok?: string; e?: string; s?: string; hal?: string }> }) {
   await requireRole(["SUPER_ADMIN", "OWNER", "FINANCE", "CS_SALES", "MITRA_POS"]);
   const sp = await searchParams;
   const tab = sp.s === "TERKIRIM" ? "TERKIRIM" : "ANTRE";
@@ -27,8 +28,7 @@ export default async function Wa({ searchParams }: { searchParams: Promise<{ ok?
         <a className={tab === "ANTRE" ? "on" : ""} href="/app/wa">Menunggu dikirim</a>
         <a className={tab === "TERKIRIM" ? "on" : ""} href="/app/wa?s=TERKIRIM">Sudah terkirim</a>
       </nav>
-      <div className="stack">
-        {list.map((w) => (
+      <Daftar p={sp.hal} path="/app/wa" params={{ s: sp.s }} kelas="stack" satuan="pesan" items={list.map((w) => (
           <div key={w.id} className="card stack">
             <div><span className={`pill ${w.jenis === "TAGIH" ? "new" : ""}`}>{w.jenis === "TAGIH" ? "Pengingat bayar" : "Kabar status"}</span> <b>{w.nama ?? "Pelanggan"}</b> <small className="muted">+{w.phone}</small></div>
             <p style={{ margin: 0 }}>{w.pesan}</p>
@@ -40,9 +40,8 @@ export default async function Wa({ searchParams }: { searchParams: Promise<{ ok?
               </div>
             )}
           </div>
-        ))}
+        ))} />
         {list.length === 0 && <div className="card"><p className="muted" style={{ margin: 0 }}>{tab === "ANTRE" ? "Tidak ada pesan menunggu. Tekan Siapkan pesan baru untuk memeriksa resi dan tagihan terbaru." : "Belum ada pesan yang ditandai terkirim."}</p></div>}
-      </div>
     </main>
   );
 }

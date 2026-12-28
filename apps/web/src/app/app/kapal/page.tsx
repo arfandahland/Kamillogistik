@@ -1,3 +1,4 @@
+import Daftar from "@/components/Daftar";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import BackLink from "@/components/BackLink";
@@ -27,7 +28,7 @@ function Baris({ m }: { m: M }) {
   );
 }
 
-export default async function Kapal({ searchParams }: { searchParams: Promise<{ s?: string }> }) {
+export default async function Kapal({ searchParams }: { searchParams: Promise<{ s?: string; hal?: string; hal2?: string }> }) {
   const sp = await searchParams;
   const me = (await getMe()).data;
   if (!me || !PERAN.includes(me.role)) redirect("/app");
@@ -40,7 +41,7 @@ export default async function Kapal({ searchParams }: { searchParams: Promise<{ 
         {me.role === "MITRA_POS" && <a className="btn ghost" href="/app/manifest/jadwal">Atur jadwal kapal</a>}</header>
       <p className="hint" style={{ margin: 0 }}><a href={semua ? "/app/kapal" : "/app/kapal?s=semua"}>{semua ? "Tampilkan yang aktif saja" : "Tampilkan semua, termasuk selesai dan batal"}</a></p>
       {d.kapal.length === 0 && <div className="card"><p className="muted" style={{ margin: 0 }}>Belum ada jadwal kapal{me.role === "MITRA_POS" ? ". Tambahkan lewat Atur jadwal kapal." : "."}</p></div>}
-      {d.kapal.map((k) => {
+      <Daftar p={sp.hal} path="/app/kapal" params={{ s: sp.s }} kelas="stack" satuan="kapal" ukuran={5} items={d.kapal.map((k) => {
         const [t, c] = STATUS_KAPAL[k.status] ?? [k.status, ""];
         const resi = k.manifest.reduce((a, m) => a + m.resi, 0);
         const berat = k.manifest.reduce((a, m) => a + (m.kg ?? 0), 0);
@@ -53,12 +54,12 @@ export default async function Kapal({ searchParams }: { searchParams: Promise<{ 
             {k.manifest.length === 0 ? <p className="muted" style={{ margin: 0 }}>Belum ada manifest yang diikat ke kapal ini.</p> : <ul className="shiplist">{k.manifest.map((m) => <Baris key={m.id} m={m} />)}</ul>}
           </section>
         );
-      })}
+      })} />
       {d.tanpaKapal.length > 0 && (
         <section className="card rbsek">
           <h2 className="cardh">Belum terikat kapal</h2>
           <p className="hint" style={{ marginTop: 0 }}>Manifest jalur laut ini belum dipilihkan jadwal kapal. Pilih jadwal dari halaman manifestnya.</p>
-          <ul className="shiplist">{d.tanpaKapal.map((m) => <Baris key={m.id} m={m} />)}</ul>
+          <Daftar p={sp.hal2} param="hal2" path="/app/kapal" params={{ s: sp.s }} tag="ul" kelas="shiplist" satuan="manifest" items={d.tanpaKapal.map((m) => <Baris key={m.id} m={m} />)} />
         </section>
       )}
     </main>

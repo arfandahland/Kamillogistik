@@ -17,7 +17,7 @@ const balon = (judul: string, ...baris: string[]) => {
 };
 /** Garis melengkung supaya rute antar pulau tidak menumpuk. */
 const lengkung = (a: LatLngTuple, b: LatLngTuple): LatLngTuple[] => {
-  const t: LatLngTuple = [(a[0] + b[0]) / 2 + Math.abs(b[1] - a[1]) * 0.14, (a[1] + b[1]) / 2];
+  const t: LatLngTuple = [(a[0] + b[0]) / 2 + (b[1] - a[1]) * 0.14, (a[1] + b[1]) / 2];
   return Array.from({ length: 33 }, (_, i) => { const s = i / 32, r = 1 - s; return [r * r * a[0] + 2 * r * s * t[0] + s * s * b[0], r * r * a[1] + 2 * r * s * t[1] + s * s * b[1]] as LatLngTuple; });
 };
 

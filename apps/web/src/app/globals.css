@@ -3953,3 +3953,14 @@ body:has(.lp-wrap) { background: #062c26; }
 .avatar { position: relative; overflow: hidden; }
 .avatar .fotowajah { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .akunid { flex-wrap: wrap; }
+
+/* Menu topik ringkas (satu tombol, panel daftar). */
+.tab-topik { flex-direction: column; align-items: flex-start; gap: 6px; }
+.tt-tombol { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 14px; border-radius: 12px; border: 1px solid rgba(100, 116, 139, .35); background: #fff; color: #0f172a; font: inherit; font-size: 14px; cursor: pointer; }
+.tt-tombol .tt-judul { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #64748b; }
+.tt-panel { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; width: 100%; padding: 8px; border-radius: 14px; border: 1px solid rgba(100, 116, 139, .35); background: #fff; }
+.tt-panel a { display: flex; align-items: center; min-height: 40px; padding: 4px 10px; border-radius: 9px; font-size: 13.5px; line-height: 1.25; color: #0f172a; text-decoration: none; }
+.tt-panel a:hover, .tt-panel a.on { background: rgba(20, 128, 106, .12); font-weight: 700; }
+.tt-panel a.tt-semua { grid-column: 1 / -1; color: #64748b; font-size: 12.5px; }
+/* Tombol peta ringkas. */
+.petanyata + .row .btn { flex: 0 0 auto; width: auto; }

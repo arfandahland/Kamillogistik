@@ -1,3 +1,5 @@
+import Pager from "@/components/Pager";
+import { halamanDari } from "@/lib/halaman";
 import type { Metadata } from "next";
 import StatRow from "@/components/StatRow";
 import { requireRole } from "@/lib/auth";
@@ -15,10 +17,12 @@ type Lap = {
 };
 
 /** Umur piutang: sisa tagihan yang belum lunas, dikelompokkan menurut lama lewat jatuh tempo. Angka dihitung dari pembayaran yang tidak dibatalkan. */
-export default async function Piutang() {
+export default async function Piutang({ searchParams }: { searchParams: Promise<{ hal?: string; hal2?: string }> }) {
   await requireRole(["SUPER_ADMIN", "OWNER", "FINANCE"]);
   const r = await staffRpc<Lap>("piutang_umur");
   const d = r.data;
+  const sp = await searchParams;
+  const pl = halamanDari(d?.pelanggan ?? [], sp.hal), tg = halamanDari(d?.tagihan ?? [], sp.hal2);
   return (
     <main className="wrap stack" style={{ paddingTop: 8 }}>
       <BackLink />
@@ -37,16 +41,18 @@ export default async function Piutang() {
           <h2 style={{ margin: "6px 2px -4px" }}>Per pelanggan</h2>
           <div className="card" style={{ overflowX: "auto" }}>
             <table><thead><tr><th>Pelanggan</th><th>Tagihan</th><th>Belum jatuh tempo</th><th>1-7 hari</th><th>8-30 hari</th><th>31-60 hari</th><th>&gt; 60 hari</th><th>Total</th></tr></thead>
-              <tbody>{d.pelanggan.map((x) => <tr key={x.nama}><td><b>{x.nama}</b>{x.terlama > 0 && <small className="muted"> · terlama {x.terlama} hari</small>}</td><td>{x.tagihan}</td>
+              <tbody>{pl.tampil.map((x) => <tr key={x.nama}><td><b>{x.nama}</b>{x.terlama > 0 && <small className="muted"> · terlama {x.terlama} hari</small>}</td><td>{x.tagihan}</td>
                 <td>{rupiah(x.belum)}</td><td>{rupiah(x.d1_7)}</td><td>{rupiah(x.d8_30)}</td><td>{rupiah(x.d31_60)}</td><td>{rupiah(x.d60p)}</td><td><b>{rupiah(x.total)}</b></td></tr>)}
                 {d.pelanggan.length === 0 && <tr><td colSpan={8} className="muted">Tidak ada piutang. Semua tagihan sudah lunas.</td></tr>}</tbody></table>
           </div>
+          <Pager h={pl} path="/app/piutang" params={{ hal2: sp.hal2 }} satuan="pelanggan" />
           <h2 style={{ margin: "6px 2px -4px" }}>Tagihan lewat jatuh tempo (paling lama di atas)</h2>
           <div className="card" style={{ overflowX: "auto" }}>
             <table><thead><tr><th>Invoice</th><th>Resi</th><th>Pelanggan</th><th>Jatuh tempo</th><th>Telat</th><th>Sisa</th></tr></thead>
-              <tbody>{d.tagihan.map((x) => <tr key={x.invoiceNo}><td><a href={`/invoice/${x.token}`}><b>{x.invoiceNo}</b></a></td><td>{x.resiNo}</td><td>{x.pelanggan}</td><td>{tanggal(x.jatuhTempo)}</td><td>{x.telat} hari</td><td><b>{rupiah(x.sisa)}</b></td></tr>)}
+              <tbody>{tg.tampil.map((x) => <tr key={x.invoiceNo}><td><a href={`/invoice/${x.token}`}><b>{x.invoiceNo}</b></a></td><td>{x.resiNo}</td><td>{x.pelanggan}</td><td>{tanggal(x.jatuhTempo)}</td><td>{x.telat} hari</td><td><b>{rupiah(x.sisa)}</b></td></tr>)}
                 {d.tagihan.length === 0 && <tr><td colSpan={6} className="muted">Tidak ada tagihan yang lewat jatuh tempo.</td></tr>}</tbody></table>
           </div>
+          <Pager h={tg} path="/app/piutang" params={{ hal: sp.hal }} param="hal2" satuan="tagihan" />
         </>
       )}
     </main>

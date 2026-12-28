@@ -1,3 +1,5 @@
+import Pager from "@/components/Pager";
+import { halamanDari } from "@/lib/halaman";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "@/components/Icon";
@@ -14,7 +16,7 @@ const STATUS_SJ: Record<string, string> = { BELUM_KEMBALI: "Belum kembali", DALA
 const tgl = (d: string) => new Date(d + "T00:00:00+08:00").toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Makassar" });
 const sel = (a: number, b: number) => (a === b ? "pill done" : "pill late");
 
-export default async function CekSJ({ searchParams }: { searchParams: Promise<{ dari?: string; sampai?: string }> }) {
+export default async function CekSJ({ searchParams }: { searchParams: Promise<{ dari?: string; sampai?: string; hal?: string; hal2?: string }> }) {
   await requireRole(["SUPER_ADMIN", "OWNER", "FINANCE"]);
   const sp = await searchParams;
   const ok = (s?: string) => (s && /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : null);
@@ -23,6 +25,7 @@ export default async function CekSJ({ searchParams }: { searchParams: Promise<{ 
   const sampai = ok(sp.sampai) ?? hariIni;
   const r = await staffRpc<Rekap>("finance_sj_bast_rekap", { p_dari: dari, p_sampai: sampai, p_cabang: null });
   const h = r.data?.harian ?? [], rin = r.data?.rincian ?? [];
+  const ph = halamanDari(h, sp.hal), pr = halamanDari(rin, sp.hal2);
   const jml = (k: keyof Hari) => h.reduce((a, x) => a + Number(x[k]), 0);
   const kartu = [
     { n: `${jml("sj_serah_finance")} / ${jml("sj_wajib")}`, t: "SJ balik sudah di Finance dari yang wajib kembali (menurut Kasir)", bad: jml("sj_serah_finance") < jml("sj_wajib") },
@@ -46,24 +49,26 @@ export default async function CekSJ({ searchParams }: { searchParams: Promise<{ 
         {h.length === 0 ? <p className="muted">Tidak ada resi pada rentang ini.</p> : (
           <div style={{ overflowX: "auto" }}><table data-noresp>
             <thead><tr><th>Tanggal</th><th className="r">Resi</th><th className="r">SJ wajib kembali</th><th className="r">Di MV</th><th className="r">Di Finance</th><th className="r">Terkirim</th><th className="r">BAST difoto</th></tr></thead>
-            <tbody>{h.map((x) => (
+            <tbody>{ph.tampil.map((x) => (
               <tr key={x.tgl}><td>{tgl(x.tgl)}</td><td className="r">{x.resi}</td><td className="r">{x.sj_wajib}</td><td className="r">{x.sj_terima_mv}</td>
                 <td className="r"><span className={sel(x.sj_serah_finance, x.sj_wajib)}>{x.sj_serah_finance}</span></td><td className="r">{x.terkirim}</td>
                 <td className="r"><span className={sel(x.bast_ada, x.terkirim)}>{x.bast_ada}</span></td></tr>
             ))}</tbody></table></div>
         )}
+        <Pager h={ph} path="/app/keuangan/cek-sj" params={{ dari: sp.dari, sampai: sp.sampai, hal2: sp.hal2 }} satuan="tanggal" />
       </section>
       <section className="card stack" aria-label="Resi yang belum cocok">
         <h2>Resi yang perlu dicek ({rin.length})</h2>
         {rin.length === 0 ? <p className="muted">Semua cocok pada rentang ini.</p> : (
           <div style={{ overflowX: "auto" }}><table data-noresp>
             <thead><tr><th>Resi</th><th>Tanggal</th><th>Rute</th><th>Surat jalan balik</th><th>BAST</th></tr></thead>
-            <tbody>{rin.map((x) => (
+            <tbody>{pr.tampil.map((x) => (
               <tr key={x.id}><td><Link href={`/app/resi/${x.id}`}><b className="mono">{x.resiNo}</b></Link></td><td>{tgl(x.tgl)}</td><td>{x.asal} → {x.tujuan}</td>
                 <td>{x.kurangSj ? <span className="pill late">{STATUS_SJ[x.sjStatus ?? ""] ?? "Belum dipantau"}</span> : "-"}</td>
                 <td>{x.kurangBast ? <span className="pill late">Lembar belum difoto</span> : "-"}</td></tr>
             ))}</tbody></table></div>
         )}
+        <Pager h={pr} path="/app/keuangan/cek-sj" params={{ dari: sp.dari, sampai: sp.sampai, hal: sp.hal }} param="hal2" satuan="resi" />
       </section>
     </main>
   );
