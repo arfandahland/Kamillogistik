@@ -4101,3 +4101,7 @@ body:has(.appshell) main form.card { margin-bottom: 12px; }
 @media (max-width: 900px) { body:has(.appshell) main .admgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; } }
 body:has(.appshell) .arus-cap.arus-cap.on, body:has(.appshell) .arus-cap.arus-cap.on * { color: #fff !important; }
 body:has(.appshell) .arus-cap.arus-cap.on { background: #0f6b5a !important; }
+
+/* KACA 3D tahap 6: warna sisa tema gelap diperjelas, grafik kosong. */
+body:has(.appshell) main .arus-rute em { background: #dff8ef; color: #065f46; }
+body:has(.appshell) .grafik-kosong { margin: 0; padding: 28px 12px; text-align: center; border-radius: 14px; background: #f2faf7; }

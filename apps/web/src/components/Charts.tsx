@@ -49,6 +49,7 @@ export function AreaChart({ data, series, fmt = (n: number) => String(n) }: { da
     setHi(Math.max(0, Math.min(n - 1, Math.round(((px - PL) / (W - PL - PR)) * (n - 1)))));
   };
   const first = series[0]!;
+  if (data.every((r) => series.every((s) => !(Number(r[s.key]) > 0)))) return <p className="muted grafik-kosong">Belum ada data pada periode ini.</p>;
   return (
     <div className="chart">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={series.map((s) => s.label).join(" dan ")} onPointerMove={move} onPointerLeave={() => setHi(null)} onPointerDown={move}>
