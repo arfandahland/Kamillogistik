@@ -76,7 +76,7 @@ export const TUR: Record<string, LangkahTur[]> = {
     AKUN,
   ],
   KONTEN: [
-    { judul: "Selamat datang, Admin konten", teks: "Anda mengelola foto dan testimoni di website." },
+    { judul: "Selamat datang, Admin konten", teks: "Anda mengelola foto, testimoni, dan isi profil web." },
     { judul: "Foto dan testimoni", teks: "Unggah foto bukti pengiriman, urutkan, dan tampilkan testimoni pelanggan. Foto di website tidak memuat data pribadi.", sasaran: ["a[href='/app/konten']"], tuju: { href: "/app/konten", label: "Buka Konten" } },
     AKUN,
   ],

@@ -247,11 +247,11 @@ DO $$ BEGIN ASSERT (public.absen_catat(current_setting('t.token_sub'), current_s
 RESET ROLE;
 
 -- ===== 108: absen lapangan, foto acuan wajah, tinjauan HRD, belum absen =====
--- Konten ikut jadi karyawan (semua karyawan wajib absen); Super Admin dan Pemilik tidak.
+-- Sejak migrasi 245 (arahan pemilik) akun Konten tidak wajib absen, sama seperti Super Admin dan Pemilik.
 SELECT t.as_user('00000000-0000-0000-0000-000000000001');
 DO $$ BEGIN PERFORM set_config('t.kont', (public.owner_create_staff('konten-absen@uji.id','Konten Absen','KONTEN',NULL,'Sandi1234'))->>'userId', false); END $$;
 RESET ROLE;
-DO $$ BEGIN ASSERT EXISTS (SELECT 1 FROM public.hr_employees WHERE user_id = current_setting('t.kont')::uuid), 'akun Konten otomatis jadi karyawan'; END $$;
+DO $$ BEGIN ASSERT NOT EXISTS (SELECT 1 FROM public.hr_employees WHERE user_id = current_setting('t.kont')::uuid AND status = 'ACTIVE'), 'akun Konten tidak wajib absen'; END $$;
 SELECT t.as_user('00000000-0000-0000-0000-000000000003');
 SELECT t.fails($$select public.hr_attend('MASUK')$$, 'scan QR cabang');
 RESET ROLE;

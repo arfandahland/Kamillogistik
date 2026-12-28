@@ -1,10 +1,10 @@
 import bwipjs from "bwip-js/node";
 import { getMe } from "@/lib/supabase/server";
 
-/** SVG mentah QR (koreksi galat tinggi, supaya logo di tengah tetap terbaca) atau Code128. Hanya Super Admin. */
+/** SVG mentah QR (koreksi galat tinggi, supaya logo di tengah tetap terbaca) atau Code128. Hanya Super Admin dan Konten. */
 export async function GET(req: Request) {
   const me = (await getMe()).data;
-  if (!me || me.role !== "SUPER_ADMIN") return new Response("Dilarang", { status: 403 });
+  if (!me || !["SUPER_ADMIN", "KONTEN"].includes(me.role)) return new Response("Dilarang", { status: 403 });
   const u = new URL(req.url), t = (u.searchParams.get("t") ?? "").slice(0, 1500), k = u.searchParams.get("k") === "barcode" ? "barcode" : "qr";
   if (!t.trim()) return new Response("Isi kosong", { status: 400 });
   try {
