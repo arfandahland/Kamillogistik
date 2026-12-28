@@ -15,5 +15,5 @@ export async function GET(req: Request) {
   if (error) return ke("/masuk?e=google");
   const me = await sb.rpc("staff_me");
   if (!me.data) { await sb.auth.signOut(); return ke("/masuk?e=google-belum"); }
-  return ke("/app");
+  return ke("/app?masuk=1");
 }

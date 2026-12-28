@@ -11,12 +11,23 @@ function Submit() {
   );
 }
 
-export default function LoginForm({ action, error }: { action: (fd: FormData) => void | Promise<void>; error?: string }) {
+const JUDUL: Record<string, [string, string]> = {
+  salah: ["Belum bisa masuk", "lock"], terkunci: ["Akun dikunci sementara", "clock"], kosong: ["Ada kolom yang kosong", "mail"],
+  google: ["Google belum berhasil", "alert"], "google-belum": ["Akun belum terdaftar", "user"],
+};
+
+export default function LoginForm({ action, error, jenis, kali }: { action: (fd: FormData) => void | Promise<void>; error?: string; jenis?: string; kali?: number }) {
+  const [judul, ikon] = JUDUL[jenis ?? ""] ?? ["Belum bisa masuk", "alert"];
   const [show, setShow] = useState(false);
   const [caps, setCaps] = useState(false);
   return (
-    <form action={action} autoComplete="on" noValidate={false}>
-      {error && <div className="err" role="alert"><Icon name="alert" /> {error}</div>}
+    <form action={action} autoComplete="on" noValidate={false} className={jenis === "salah" ? "lgsalah" : undefined}>
+      {error && (
+        <div key={kali} className={`lgpesan ${jenis === "terkunci" ? "kunci" : ""}`} role="alert">
+          <span className="lgpesan-ik" aria-hidden="true"><Icon name={ikon} size={24} /></span>
+          <span><b>{judul}</b><small>{error}</small></span>
+        </div>
+      )}
       <div className="gfield">
         <Icon name="mail" className="lead" />
         <input id="email" name="email" type="email" placeholder=" " autoComplete="username" inputMode="email" autoCapitalize="none" spellCheck={false} required />

@@ -4105,3 +4105,42 @@ body:has(.appshell) .arus-cap.arus-cap.on { background: #0f6b5a !important; }
 /* KACA 3D tahap 6: warna sisa tema gelap diperjelas, grafik kosong. */
 body:has(.appshell) main .arus-rute em { background: #dff8ef; color: #065f46; }
 body:has(.appshell) .grafik-kosong { margin: 0; padding: 28px 12px; text-align: center; border-radius: 14px; background: #f2faf7; }
+
+/* Login: pemberitahuan gagal, sambutan berhasil, dan animasi masuk. Semua sekali jalan, hanya transform dan opacity. */
+.lgpesan { display: flex; gap: 12px; align-items: flex-start; text-align: left; margin: 0 0 14px; padding: 14px; border-radius: 18px; background: #fff1ef; color: #7a1c14; box-shadow: 0 4px 0 rgba(150, 40, 30, .28), 0 14px 30px rgba(0, 0, 0, .18); animation: lg-goyang .5s ease both; }
+.lgpesan.kunci { background: #fff6e3; color: #7a4305; box-shadow: 0 4px 0 rgba(180, 100, 0, .28), 0 14px 30px rgba(0, 0, 0, .18); }
+.lgpesan-ik { flex: none; width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; background: #c2362b; color: #fff; animation: lg-timbul .45s .12s cubic-bezier(.3, 1.6, .5, 1) both; }
+.lgpesan.kunci .lgpesan-ik { background: #b45309; }
+.lgpesan b { display: block; font-size: 16px; } .lgpesan small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.45; color: inherit; }
+.lgsalah .gfield input { border-color: #ff8a7a !important; }
+.loginsplit .brandcopy li { animation: lg-naik .5s ease both; }
+.loginsplit .brandcopy li:nth-child(1) { animation-delay: .15s; } .loginsplit .brandcopy li:nth-child(2) { animation-delay: .27s; } .loginsplit .brandcopy li:nth-child(3) { animation-delay: .39s; }
+.loginsplit .glass { animation: lg-naik .55s ease both; }
+.sambut { position: fixed; inset: 0; z-index: 250; display: grid; place-items: center; padding: 20px; pointer-events: none; background: rgba(4, 34, 29, .55); animation: sambut-latar 2.6s ease both; }
+.sambut-kartu { width: min(360px, 100%); display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 26px 22px 18px; border-radius: 28px; background: linear-gradient(160deg, #ffffff, #e6f8f1); color: #06312a; box-shadow: 0 8px 0 rgba(10, 80, 66, .3), 0 30px 60px rgba(0, 0, 0, .35); animation: lg-timbul .5s cubic-bezier(.3, 1.5, .5, 1) both; }
+.sambut-kartu small { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: 11.5px; color: #0f6b5a; }
+.sambut-kartu b { font-size: 21px; line-height: 1.25; overflow-wrap: anywhere; }
+.sambut-peran { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 99px; background: #dff8ef; }
+.sambut-cek { position: relative; width: 66px; height: 66px; display: grid; place-items: center; margin-bottom: 4px; }
+.sambut-cek svg { fill: none; stroke: #059669; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.sambut-cek circle { stroke-dasharray: 145; stroke-dashoffset: 145; animation: sambut-garis .55s .1s ease forwards; }
+.sambut-cek path { stroke-dasharray: 36; stroke-dashoffset: 36; animation: sambut-garis .35s .55s ease forwards; }
+.sambut-cek i { position: absolute; left: 30px; top: 30px; width: 6px; height: 6px; border-radius: 99px; background: #34d399; opacity: 0; animation: sambut-percik .7s .65s ease-out both; }
+.sambut-cek i:nth-of-type(even) { background: #ffd23f; }
+.sambut-jalan { display: block; width: 100%; height: 30px; margin-top: 8px; border-bottom: 3px dashed #a9d9c9; overflow: hidden; }
+.sambut-jalan span { display: block; width: 100%; text-align: left; color: #0f6b5a; animation: sambut-truk 2s .15s cubic-bezier(.4, 0, .5, 1) both; }
+@keyframes lg-goyang { 0% { opacity: 0; transform: translateX(0); } 20% { opacity: 1; transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } 100% { opacity: 1; transform: none; } }
+@keyframes lg-timbul { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes lg-naik { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes sambut-latar { 0% { opacity: 0; } 8%, 82% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes sambut-garis { to { stroke-dashoffset: 0; } }
+@keyframes sambut-percik { 0% { opacity: 1; transform: rotate(var(--a)) translateY(-14px); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-46px) scale(.5); } }
+@keyframes sambut-truk { from { transform: translateX(0); } to { transform: translateX(calc(100% - 24px)); } }
+/* Beranda muncul bertahap satu kali saat dibuka. */
+body:has(.appshell) main .ownkpi > *, body:has(.appshell) main .statrow > * { animation: lg-naik .4s ease backwards; }
+body:has(.appshell) main :is(.ownkpi, .statrow) > :nth-child(2) { animation-delay: .06s; } body:has(.appshell) main :is(.ownkpi, .statrow) > :nth-child(3) { animation-delay: .12s; } body:has(.appshell) main :is(.ownkpi, .statrow) > :nth-child(n+4) { animation-delay: .18s; }
+@media (prefers-reduced-motion: reduce) {
+  .lgpesan, .lgpesan-ik, .loginsplit .brandcopy li, .loginsplit .glass, .sambut-kartu, body:has(.appshell) main :is(.ownkpi, .statrow) > * { animation: none; }
+  .sambut-cek circle, .sambut-cek path { stroke-dashoffset: 0; animation: none; } .sambut-cek i, .sambut-jalan { display: none; }
+}
+@media (min-width: 1024px) { .loginsplit .brandcopy { position: relative; z-index: 2; margin-top: 56px; } }

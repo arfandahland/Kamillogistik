@@ -71,7 +71,7 @@ export default async function Masuk({ searchParams }: { searchParams: Promise<{ 
         <div className="glass">
           <h1>Selamat datang kembali</h1>
           <p className="sub">Masuk untuk mengelola pengiriman hari ini.</p>
-          <LoginForm action={masuk} error={error} />
+          <LoginForm action={masuk} error={error} jenis={e} kali={Date.now()} />
           {process.env.GOOGLE_LOGIN === "1" && (
             <form action={masukGoogle} className="gform">
               <div className="gor"><span>atau</span></div>
