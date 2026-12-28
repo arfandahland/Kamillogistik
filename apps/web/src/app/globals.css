@@ -4024,3 +4024,23 @@ body:has(.lp-wrap) { background: #062c26; }
   body:has(.appshell) .btn:not(:disabled):hover { transform: translateY(-2px); filter: brightness(1.07); }
   body:has(.appshell) aside.sidebar .sn:hover { transform: translateX(4px); background: rgba(255,255,255,.12) !important; }
 }
+
+/* KACA 3D tahap 2 (28 Des 2026): kepala halaman ringkas dan menu bawah rapi di HP. Fungsi tombol tidak berubah. */
+@media screen and (max-width: 1023px) {
+  html body:has(.appshell) header.shead { padding: calc(env(safe-area-inset-top) + 10px) 0 12px !important; border-radius: 0 0 22px 22px !important; margin-bottom: 10px; }
+  html body:has(.appshell) header.shead::after, html body:has(.appshell) header.shead small, html body:has(.appshell) header.shead .hdrfit { display: none !important; }
+  html body:has(.appshell) header.shead .wrap { align-items: center; gap: 10px; }
+  html body:has(.appshell) header.shead b.nm { display: block; font-size: 17px !important; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body:has(.appshell) header.shead .rolechip { display: flex !important; align-items: center; margin: 1px 0 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; font-size: 12.5px !important; }
+  html body:has(.appshell) header.shead .rolechip svg { margin: 0; }
+  html body:has(.appshell) header.shead .rc-teks { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+  html body:has(.appshell) header.shead .hdract { gap: 8px; }
+  html body:has(.appshell) header.shead .hdract :is(.hdrsearch, a.avatar) { width: calc(44px / var(--z, 1)); height: calc(44px / var(--z, 1)); min-width: calc(44px / var(--z, 1)); border-radius: 15px; }
+  /* isi tidak lagi ditarik masuk ke bawah kepala halaman */
+  html body:has(.appshell) :is(.home > .homebadge:first-child, .stats.dash) { margin-top: 0 !important; }
+
+  html body:has(.appshell) .tabbar.app .tab:not(.featured) .ti { width: 40px; height: 29px; border-radius: 99px; transform: none; }
+  html body:has(.appshell) .tabbar.app .tab.on:not(.featured) { color: #06312a; font-weight: 800; }
+  html body:has(.appshell) .tabbar.app .tab.on:not(.featured) .ti { background: linear-gradient(180deg, #1f9078, #0f6b5a); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 2px 0 #06312a, 0 6px 10px -5px rgba(6,49,42,.6); }
+  html body:has(.appshell) .tabbar.app .tab.on::after { display: none; }
+}

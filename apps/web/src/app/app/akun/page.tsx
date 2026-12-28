@@ -9,6 +9,7 @@ import LipatHP from "@/components/LipatHP";
 import AbsenKartu from "@/components/AbsenKartu";
 import SubmitButton from "@/components/SubmitButton";
 import TombolPanduan from "@/components/TombolPanduan";
+import SesuaikanLayar from "@/components/SesuaikanLayar";
 import { keluar } from "../actions";
 import { ubahProfil } from "./actions";
 import { grupPusat } from "@/lib/pusat";
@@ -35,6 +36,7 @@ export default async function Akun({ searchParams }: { searchParams: Promise<{ e
       {(sp.e || error) && <div className="err" role="alert">{sp.e || error}</div>}
       {me && (
         <>
+          <SesuaikanLayar label="Sesuaikan layar HP" />
           <section className="card akunid" aria-label="Identitas">
             <span className="avatar akunav" aria-hidden="true">{inisial(me.name) || "?"}<FotoWajah id={me.userId} /></span>
             <div className="akunnama">

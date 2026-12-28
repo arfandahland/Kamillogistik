@@ -37,7 +37,7 @@ function melebar(): boolean {
   return false;
 }
 
-export default function SesuaikanLayar() {
+export default function SesuaikanLayar({ label }: { label?: string }) {
   const [info, setInfo] = useState("");
   const sesuaikan = useCallback((otomatis: boolean) => {
     let z = skalaAwal();
@@ -66,7 +66,9 @@ export default function SesuaikanLayar() {
 
   return (
     <>
-      <button type="button" className="hdrsearch hdrfit" onClick={() => sesuaikan(false)} aria-label="Sesuaikan layar otomatis" title="Sesuaikan layar"><Icon name="fit" size={22} /></button>
+      {label
+        ? <button type="button" className="btn ghost" onClick={() => sesuaikan(false)}><Icon name="fit" size={20} /> {label}</button>
+        : <button type="button" className="hdrsearch hdrfit" onClick={() => sesuaikan(false)} aria-label="Sesuaikan layar otomatis" title="Sesuaikan layar"><Icon name="fit" size={22} /></button>}
       {info && <div className="fit-toast" role="status">{info}</div>}
     </>
   );
