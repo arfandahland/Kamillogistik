@@ -28,7 +28,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id">
-      <body><NavProgress /><CariPilih /><ValidasiTampak /><PwaRegister />{children}</body>
+      <body suppressHydrationWarning><NavProgress /><CariPilih /><ValidasiTampak /><PwaRegister />{children}</body>
     </html>
   );
 }

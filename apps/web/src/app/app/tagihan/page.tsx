@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import { staffRpc } from "@/lib/supabase/server";
-import { rupiah, tanggal } from "@/lib/brand";
+import { rupiah } from "@/lib/brand";
 import StatRow from "@/components/StatRow";
 import { requireRole } from "@/lib/auth";
 import Daftar from "@/components/Daftar";

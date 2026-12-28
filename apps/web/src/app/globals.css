@@ -1752,53 +1752,53 @@ input.terkunci { background: color-mix(in srgb, var(--teal) 7%, var(--card)); fo
    kartu kaca, menu bawah melayang dengan tombol tengah menonjol. Berlaku otomatis bila halaman memuat .appshell.
    Bagian pertama menyalin aturan mode gelap bawaan agar selalu aktif di aplikasi, tidak bergantung pengaturan HP.
    ========================================================================================= */
-body:has(.appshell) { --bg: #05201b; --card: #0b2e28; --ink: #e8f8f4; --muted: #95bbb3; --line: #1b4a41;
+body.di-app { --bg: #05201b; --card: #0b2e28; --ink: #e8f8f4; --muted: #95bbb3; --line: #1b4a41;
     --teal: #3fb8a0; --teal-dark: #bdf3e6; --teal-soft: #0f3b33; --danger: #ffb4a8; --danger-bg: #3a1814;
     --ok-bg: #0f3b33; --ok-ink: #bdf3e6;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 12px rgba(0, 0, 0, .25);
     --shadow-md: 0 2px 4px rgba(0, 0, 0, .3), 0 12px 28px rgba(0, 0, 0, .35);
     --shadow-lg: 0 6px 12px rgba(0, 0, 0, .35), 0 28px 60px rgba(0, 0, 0, .5); }
-body:has(.appshell) .pill.sea { background: #12304f; color: #9cc8ff; }
-body:has(.appshell) .pill.new { background: #3a2b10; color: #ffd9a0; }
-body:has(.appshell) .banner { background: linear-gradient(135deg, #3a2b10, #2e2210); color: #ffd9a0; border-color: #8a5a14; }
-body:has(.appshell) .pend { background: rgba(255, 255, 255, .07); }
-body:has(.appshell) .alerts li.warn { background: #3a2b10; border-color: #8a5a14; color: #ffd9a0; }
-body:has(.appshell) .topbar { background: linear-gradient(135deg, rgba(10, 48, 41, .78), rgba(10, 48, 41, .55)); border-color: rgba(200, 248, 240, .2); box-shadow: 0 14px 38px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(200, 248, 240, .18); }
-body:has(.appshell) .topbar .navlinks a { color: #d6f4ec; }
-body:has(.appshell) .topbar .navlinks a:hover { background: rgba(200, 248, 240, .12); }
-body:has(.appshell) .ticker { background: rgba(11, 46, 40, .6); }
-body:has(.appshell) .bs { background: radial-gradient(600px 300px at 90% 0%, rgba(255, 179, 71, .14), transparent 60%), linear-gradient(160deg, #0b2e28, #082520); border-color: rgba(200, 248, 240, .14); }
-body:has(.appshell) .bs-jenis, body:has(.appshell) .bs-poin b { color: #e8f8f4; }
-body:has(.appshell) .bs-rute b { color: #7ff0cf; }
-body:has(.appshell) .bs-poin li { background: rgba(255, 255, 255, .06); border-color: rgba(200, 248, 240, .14); }
-body:has(.appshell) .bs-chip, body:has(.appshell) .bs-float { background: rgba(10, 48, 41, .7); color: #e8f8f4; }
-body:has(.appshell) .bs-arrow .ico { background: #0b2e28; }
-body:has(.appshell) .ddbtn, body:has(.appshell) .burger { color: #d6f4ec; }
-body:has(.appshell) .burger { background: rgba(255, 255, 255, .08); border-color: rgba(200, 248, 240, .2); }
-body:has(.appshell) .topbar .nav.mitrabtn { color: #d6f4ec; background: rgba(200, 248, 240, .1); border-color: rgba(200, 248, 240, .3); }
-body:has(.appshell) .ddpanel, body:has(.appshell) .mpanel { background: rgba(8, 40, 34, .94); border-color: rgba(200, 248, 240, .16); }
-body:has(.appshell) .ddgrid a, body:has(.appshell) .ddrow, body:has(.appshell) .mlist a, body:has(.appshell) .mgrid a { color: #e8f8f4; }
-body:has(.appshell) .mgrid a, body:has(.appshell) .ddall { background: rgba(255, 255, 255, .08); }
-body:has(.appshell) .mchips a { background: rgba(255, 255, 255, .06); color: #d6f4ec; border-color: rgba(200, 248, 240, .2); }
-body:has(.appshell) .kpi.warn, body:has(.appshell) .warnbox { background: rgba(245, 180, 107, .08); border-color: rgba(245, 180, 107, .45); }
-body:has(.appshell) .switch { background: rgba(255, 255, 255, .06); }
-body:has(.appshell) .mdlbox { background: #0b2e28; }
-body:has(.appshell) .mdlgrip { background: rgba(200, 248, 240, .3); }
-body:has(.appshell) .mdlx { background: rgba(255, 255, 255, .1); color: #e8f8f4; }
-body:has(.appshell) .toast { background: rgba(10, 48, 41, .94); color: #e8f8f4; }
-body:has(.appshell) .toast.err { background: rgba(60, 20, 16, .95); color: #ffd6cf; }
-body:has(.appshell) .abouthero { background: linear-gradient(150deg, #0b2e28, #082520); border-color: rgba(200, 248, 240, .14); }
-body:has(.appshell) .chip-badge { background: rgba(255, 255, 255, .08); }
-body:has(.appshell) .trustbar { background: linear-gradient(150deg, #0b2e28, #0a2822); }
-body:has(.appshell) .tbpills li { background: rgba(255, 255, 255, .06); }
-body:has(.appshell) .abinfo { background: rgba(255, 255, 255, .06); }
-body:has(.appshell) .tl > div { background: var(--card); }
-body:has(.appshell) .ddpanel { background: rgba(8, 40, 34, .97); }
-body:has(.appshell) .topbar .nav.jemputbtn { color: #ffd9a8; }
-body:has(.appshell) .stats.dash .stat.warm .ssub { color: #ffd9a0; }
-body:has(.appshell) .brs .bst.tunda { color: #ffd9a0; }
+body.di-app .pill.sea { background: #12304f; color: #9cc8ff; }
+body.di-app .pill.new { background: #3a2b10; color: #ffd9a0; }
+body.di-app .banner { background: linear-gradient(135deg, #3a2b10, #2e2210); color: #ffd9a0; border-color: #8a5a14; }
+body.di-app .pend { background: rgba(255, 255, 255, .07); }
+body.di-app .alerts li.warn { background: #3a2b10; border-color: #8a5a14; color: #ffd9a0; }
+body.di-app .topbar { background: linear-gradient(135deg, rgba(10, 48, 41, .78), rgba(10, 48, 41, .55)); border-color: rgba(200, 248, 240, .2); box-shadow: 0 14px 38px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(200, 248, 240, .18); }
+body.di-app .topbar .navlinks a { color: #d6f4ec; }
+body.di-app .topbar .navlinks a:hover { background: rgba(200, 248, 240, .12); }
+body.di-app .ticker { background: rgba(11, 46, 40, .6); }
+body.di-app .bs { background: radial-gradient(600px 300px at 90% 0%, rgba(255, 179, 71, .14), transparent 60%), linear-gradient(160deg, #0b2e28, #082520); border-color: rgba(200, 248, 240, .14); }
+body.di-app .bs-jenis, body.di-app .bs-poin b { color: #e8f8f4; }
+body.di-app .bs-rute b { color: #7ff0cf; }
+body.di-app .bs-poin li { background: rgba(255, 255, 255, .06); border-color: rgba(200, 248, 240, .14); }
+body.di-app .bs-chip, body.di-app .bs-float { background: rgba(10, 48, 41, .7); color: #e8f8f4; }
+body.di-app .bs-arrow .ico { background: #0b2e28; }
+body.di-app .ddbtn, body.di-app .burger { color: #d6f4ec; }
+body.di-app .burger { background: rgba(255, 255, 255, .08); border-color: rgba(200, 248, 240, .2); }
+body.di-app .topbar .nav.mitrabtn { color: #d6f4ec; background: rgba(200, 248, 240, .1); border-color: rgba(200, 248, 240, .3); }
+body.di-app .ddpanel, body.di-app .mpanel { background: rgba(8, 40, 34, .94); border-color: rgba(200, 248, 240, .16); }
+body.di-app .ddgrid a, body.di-app .ddrow, body.di-app .mlist a, body.di-app .mgrid a { color: #e8f8f4; }
+body.di-app .mgrid a, body.di-app .ddall { background: rgba(255, 255, 255, .08); }
+body.di-app .mchips a { background: rgba(255, 255, 255, .06); color: #d6f4ec; border-color: rgba(200, 248, 240, .2); }
+body.di-app .kpi.warn, body.di-app .warnbox { background: rgba(245, 180, 107, .08); border-color: rgba(245, 180, 107, .45); }
+body.di-app .switch { background: rgba(255, 255, 255, .06); }
+body.di-app .mdlbox { background: #0b2e28; }
+body.di-app .mdlgrip { background: rgba(200, 248, 240, .3); }
+body.di-app .mdlx { background: rgba(255, 255, 255, .1); color: #e8f8f4; }
+body.di-app .toast { background: rgba(10, 48, 41, .94); color: #e8f8f4; }
+body.di-app .toast.err { background: rgba(60, 20, 16, .95); color: #ffd6cf; }
+body.di-app .abouthero { background: linear-gradient(150deg, #0b2e28, #082520); border-color: rgba(200, 248, 240, .14); }
+body.di-app .chip-badge { background: rgba(255, 255, 255, .08); }
+body.di-app .trustbar { background: linear-gradient(150deg, #0b2e28, #0a2822); }
+body.di-app .tbpills li { background: rgba(255, 255, 255, .06); }
+body.di-app .abinfo { background: rgba(255, 255, 255, .06); }
+body.di-app .tl > div { background: var(--card); }
+body.di-app .ddpanel { background: rgba(8, 40, 34, .97); }
+body.di-app .topbar .nav.jemputbtn { color: #ffd9a8; }
+body.di-app .stats.dash .stat.warm .ssub { color: #ffd9a0; }
+body.di-app .brs .bst.tunda { color: #ffd9a0; }
 
-body:has(.appshell) {
+body.di-app {
   color-scheme: dark;
   --bg: #031a16; --card: #0b2b25; --ink: #eafaf6; --muted: #9bc4bb; --line: rgba(190, 245, 232, .14);
   --teal: #36d1b0; --teal-dark: #bdf3e6; --teal-soft: rgba(54, 209, 176, .14);
@@ -1811,57 +1811,57 @@ body:has(.appshell) {
   background-attachment: fixed;
 }
 /* kartu kaca */
-body:has(.appshell) .card, body:has(.appshell) .hubcard, body:has(.appshell) .stat {
+body.di-app .card, body.di-app .hubcard, body.di-app .stat {
   background: var(--glass); border: 1px solid var(--line); -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
   box-shadow: 0 12px 32px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .09);
 }
-body:has(.appshell) .stat .si, body:has(.appshell) .hi, body:has(.appshell) .admcard .ic, body:has(.appshell) .pgi {
+body.di-app .stat .si, body.di-app .hi, body.di-app .admcard .ic, body.di-app .pgi {
   background: linear-gradient(145deg, #2fd1a8, #14806a); color: #031a16; box-shadow: 0 6px 16px rgba(47, 209, 168, .3);
 }
-body:has(.appshell) .stat b { background: linear-gradient(180deg, #ffffff, #b9f3e5); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-body:has(.appshell) .stat.warm .si, body:has(.appshell) .hi.warm { background: linear-gradient(145deg, #ffc66d, #f28c28); color: #2b1600; box-shadow: 0 6px 16px rgba(242, 140, 40, .3); }
+body.di-app .stat b { background: linear-gradient(180deg, #ffffff, #b9f3e5); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+body.di-app .stat.warm .si, body.di-app .hi.warm { background: linear-gradient(145deg, #ffc66d, #f28c28); color: #2b1600; box-shadow: 0 6px 16px rgba(242, 140, 40, .3); }
 /* tombol utama: aqua dari warna logo (oranye dipakai hanya untuk peringatan) */
-body:has(.appshell) .btn:not(.ghost):not(.green):not(.danger):not(.sm.ghost) { background: var(--aqua); color: #03211b; border-color: transparent; box-shadow: var(--aqua-glow); text-shadow: none; }
-body:has(.appshell) .btn.ghost { background: rgba(255, 255, 255, .06); border: 1.5px solid var(--line); color: var(--ink); box-shadow: none; }
+body.di-app .btn:not(.ghost):not(.green):not(.danger):not(.sm.ghost) { background: var(--aqua); color: #03211b; border-color: transparent; box-shadow: var(--aqua-glow); text-shadow: none; }
+body.di-app .btn.ghost { background: rgba(255, 255, 255, .06); border: 1.5px solid var(--line); color: var(--ink); box-shadow: none; }
 /* isian */
-body:has(.appshell) input:not([type=checkbox]):not([type=radio]), body:has(.appshell) select, body:has(.appshell) textarea {
+body.di-app input:not([type=checkbox]):not([type=radio]), body.di-app select, body.di-app textarea {
   background: rgba(255, 255, 255, .06); border: 1.5px solid var(--line); color: var(--ink);
 }
-body:has(.appshell) input::placeholder, body:has(.appshell) textarea::placeholder { color: rgba(190, 245, 232, .45); }
-body:has(.appshell) input:focus, body:has(.appshell) select:focus, body:has(.appshell) textarea:focus { outline: none; border-color: #36d1b0; box-shadow: 0 0 0 3px rgba(54, 209, 176, .25); }
+body.di-app input::placeholder, body.di-app textarea::placeholder { color: rgba(190, 245, 232, .45); }
+body.di-app input:focus, body.di-app select:focus, body.di-app textarea:focus { outline: none; border-color: #36d1b0; box-shadow: 0 0 0 3px rgba(54, 209, 176, .25); }
 /* chip dan penyaring */
-body:has(.appshell) .chip, body:has(.appshell) .cp-chips button { background: rgba(255, 255, 255, .06); border-color: var(--line); color: var(--ink); }
-body:has(.appshell) .chip.on, body:has(.appshell) .cp-chips button[aria-pressed=true] { background: var(--aqua); color: #03211b; border-color: transparent; box-shadow: var(--aqua-glow); }
+body.di-app .chip, body.di-app .cp-chips button { background: rgba(255, 255, 255, .06); border-color: var(--line); color: var(--ink); }
+body.di-app .chip.on, body.di-app .cp-chips button[aria-pressed=true] { background: var(--aqua); color: #03211b; border-color: transparent; box-shadow: var(--aqua-glow); }
 /* menu bawah melayang, tombol tengah menonjol */
-body:has(.appshell) .tabbar {
+body.di-app .tabbar {
   background: linear-gradient(180deg, rgba(14, 60, 51, .86), rgba(5, 32, 27, .92)); border: 1px solid rgba(190, 245, 232, .18);
   -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
   box-shadow: 0 18px 44px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .1);
 }
-body:has(.appshell) .tab { color: rgba(190, 245, 232, .62); }
-body:has(.appshell) .tab.on { color: #7ff0d6; }
-body:has(.appshell) .tab.on .ti { background: rgba(54, 209, 176, .18); box-shadow: 0 0 18px rgba(54, 209, 176, .35); }
-body:has(.appshell) .tab.on::after { content: ""; position: absolute; bottom: 2px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #36d1b0; box-shadow: 0 0 8px #36d1b0; }
-body:has(.appshell) .tabbar .tab.featured .ti, body:has(.appshell) .tabbar .tab.featured.on .ti { background: var(--aqua); color: #03211b; box-shadow: 0 12px 28px rgba(52, 224, 186, .5), 0 0 0 5px rgba(5, 32, 27, .95); }
-body:has(.appshell) .tabbar .tab.featured.on::after { display: none; }
-body:has(.appshell) .sidebar { background: linear-gradient(180deg, #0a3a32 0%, #05261f 60%, #031a16 100%); border-right: 1px solid var(--line); }
-body:has(.appshell) .sidebar .sn.on { background: linear-gradient(90deg, rgba(54, 209, 176, .26), rgba(54, 209, 176, .06)); box-shadow: inset 3px 0 0 #36d1b0; color: #fff; }
+body.di-app .tab { color: rgba(190, 245, 232, .62); }
+body.di-app .tab.on { color: #7ff0d6; }
+body.di-app .tab.on .ti { background: rgba(54, 209, 176, .18); box-shadow: 0 0 18px rgba(54, 209, 176, .35); }
+body.di-app .tab.on::after { content: ""; position: absolute; bottom: 2px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #36d1b0; box-shadow: 0 0 8px #36d1b0; }
+body.di-app .tabbar .tab.featured .ti, body.di-app .tabbar .tab.featured.on .ti { background: var(--aqua); color: #03211b; box-shadow: 0 12px 28px rgba(52, 224, 186, .5), 0 0 0 5px rgba(5, 32, 27, .95); }
+body.di-app .tabbar .tab.featured.on::after { display: none; }
+body.di-app .sidebar { background: linear-gradient(180deg, #0a3a32 0%, #05261f 60%, #031a16 100%); border-right: 1px solid var(--line); }
+body.di-app .sidebar .sn.on { background: linear-gradient(90deg, rgba(54, 209, 176, .26), rgba(54, 209, 176, .06)); box-shadow: inset 3px 0 0 #36d1b0; color: #fff; }
 .salin { user-select: all; -webkit-user-select: all; font-family: ui-monospace, monospace; font-size: 13.5px; }
 /* pilihan bergaya kartu (cara masuk, jenis layanan, dan sejenisnya) di tema malam */
-body:has(.appshell) .masukopt, body:has(.appshell) .kchip { background: rgba(255, 255, 255, .05); border-color: var(--line); color: var(--ink); }
-body:has(.appshell) .masukopt small { color: var(--muted); }
-body:has(.appshell) .masukopt.on, body:has(.appshell) .masukopt:has(input:checked), body:has(.appshell) .kchip.on, body:has(.appshell) .kchip:has(input:checked) {
+body.di-app .masukopt, body.di-app .kchip { background: rgba(255, 255, 255, .05); border-color: var(--line); color: var(--ink); }
+body.di-app .masukopt small { color: var(--muted); }
+body.di-app .masukopt.on, body.di-app .masukopt:has(input:checked), body.di-app .kchip.on, body.di-app .kchip:has(input:checked) {
   background: linear-gradient(160deg, rgba(54, 209, 176, .22), rgba(54, 209, 176, .08)); border-color: #36d1b0; color: #eafaf6; box-shadow: 0 0 0 1px rgba(54, 209, 176, .35), 0 10px 24px rgba(0, 0, 0, .3);
 }
-body:has(.appshell) .masukopt.on small, body:has(.appshell) .masukopt:has(input:checked) small { color: #c6efe4; }
-body:has(.appshell) .masukopt .ci { background: var(--aqua); color: #03211b; }
+body.di-app .masukopt.on small, body.di-app .masukopt:has(input:checked) small { color: #c6efe4; }
+body.di-app .masukopt .ci { background: var(--aqua); color: #03211b; }
 /* sisa komponen berlatar putih di tema malam */
-body:has(.appshell) .arahkartu, body:has(.appshell) .sumtile { background: var(--glass); border-color: var(--line); color: var(--ink); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 10px 26px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08); }
-body:has(.appshell) .arahkartu small, body:has(.appshell) .arahkartu span, body:has(.appshell) .sumtile small { color: var(--muted); }
-body:has(.appshell) .sumtile b { color: #eafaf6; }
-body:has(.appshell) .arahkartu.on { background: linear-gradient(160deg, rgba(54, 209, 176, .24), rgba(54, 209, 176, .08)); border-color: #36d1b0; }
-body:has(.appshell) .fchip { background: rgba(255, 255, 255, .06); border: 1.5px solid var(--line); color: var(--ink); }
-body:has(.appshell) .fchip.on, body:has(.appshell) .fchip[aria-selected=true] { background: var(--aqua); color: #03211b; border-color: transparent; box-shadow: var(--aqua-glow); }
+body.di-app .arahkartu, body.di-app .sumtile { background: var(--glass); border-color: var(--line); color: var(--ink); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 10px 26px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08); }
+body.di-app .arahkartu small, body.di-app .arahkartu span, body.di-app .sumtile small { color: var(--muted); }
+body.di-app .sumtile b { color: #eafaf6; }
+body.di-app .arahkartu.on { background: linear-gradient(160deg, rgba(54, 209, 176, .24), rgba(54, 209, 176, .08)); border-color: #36d1b0; }
+body.di-app .fchip { background: rgba(255, 255, 255, .06); border: 1.5px solid var(--line); color: var(--ink); }
+body.di-app .fchip.on, body.di-app .fchip[aria-selected=true] { background: var(--aqua); color: #03211b; border-color: transparent; box-shadow: var(--aqua-glow); }
 
 /* =========================================================================================
    KACA BERLAPIS — arahan pemilik 23 Nov 2026 (hanya lapisan tampilan): kaca gradasi + pantulan tepi atas,
@@ -1869,7 +1869,7 @@ body:has(.appshell) .fchip.on, body:has(.appshell) .fchip[aria-selected=true] { 
    sudut 16px, ikon kaca mint tanpa cahaya menyilaukan, sentuhan mengecil halus, transisi geser halaman.
    Palet: zamrud gelap #071915, mint #10B981, amber #F59E0B.
    ========================================================================================= */
-body:has(.appshell) {
+body.di-app {
   --bg: #071915; --teal: #10b981; --teal-soft: rgba(16, 185, 129, .15); --amber: #f59e0b; --radius: 16px; --rim: rgba(255, 255, 255, .12);
   --aqua: linear-gradient(135deg, #34d399 0%, #10b981 100%); --aqua-glow: 0 8px 22px rgba(16, 185, 129, .30);
   --glass: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02)), rgba(7, 25, 21, .58);
@@ -1879,20 +1879,20 @@ body:has(.appshell) {
     linear-gradient(180deg, #0a2a22 0%, #071915 55%, #04120f 100%);
   background-attachment: fixed;
 }
-body:has(.appshell) .card, body:has(.appshell) .hubcard, body:has(.appshell) .stat, body:has(.appshell) .arahkartu, body:has(.appshell) .sumtile {
+body.di-app .card, body.di-app .hubcard, body.di-app .stat, body.di-app .arahkartu, body.di-app .sumtile {
   border-radius: 16px; background: var(--glass); border: 1px solid var(--rim); border-top-color: rgba(255, 255, 255, .22);
   -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%);
   box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .10);
 }
 /* kotak ikon: kaca mint, tanpa cahaya menyilaukan */
-body:has(.appshell) .stat .si, body:has(.appshell) .hi, body:has(.appshell) .admcard .ic, body:has(.appshell) .pgi, .gl-ik {
+body.di-app .stat .si, body.di-app .hi, body.di-app .admcard .ic, body.di-app .pgi, .gl-ik {
   background: rgba(16, 185, 129, .15); border: 1px solid rgba(52, 211, 153, .25); color: #6ee7b7; box-shadow: none;
 }
-body:has(.appshell) .stat.warm .si, body:has(.appshell) .hi.warm { background: rgba(245, 158, 11, .15); border-color: rgba(251, 191, 36, .28); color: #fcd34d; box-shadow: none; }
-body:has(.appshell) .tab.on { color: #6ee7b7; }
-body:has(.appshell) .tab.on .ti { background: rgba(16, 185, 129, .18); box-shadow: none; }
-body:has(.appshell) .tab.on::after { background: #10b981; box-shadow: 0 0 6px #10b981; }
-body:has(.appshell) .has-tabbar { padding-bottom: 128px; }
+body.di-app .stat.warm .si, body.di-app .hi.warm { background: rgba(245, 158, 11, .15); border-color: rgba(251, 191, 36, .28); color: #fcd34d; box-shadow: none; }
+body.di-app .tab.on { color: #6ee7b7; }
+body.di-app .tab.on .ti { background: rgba(16, 185, 129, .18); box-shadow: none; }
+body.di-app .tab.on::after { background: #10b981; box-shadow: 0 0 6px #10b981; }
+body.di-app .has-tabbar { padding-bottom: 128px; }
 
 /* Bento: dua menu utama berdampingan */
 .gl-bentos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -1917,7 +1917,7 @@ body:has(.appshell) .has-tabbar { padding-bottom: 128px; }
 .gl-tx small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; color: var(--muted); font-size: 13px; line-height: 1.35; }
 .gl-pn { flex: none; color: rgba(190, 245, 232, .5); }
 .gl-press { transition: transform .18s var(--ease), background .2s, box-shadow .2s; -webkit-tap-highlight-color: transparent; }
-.gl-press:active, body:has(.appshell) .admcard:active, body:has(.appshell) .card.lift:active { transform: scale(.98); box-shadow: 0 0 0 1px rgba(52, 211, 153, .35), 0 0 24px rgba(16, 185, 129, .16); }
+.gl-press:active, body.di-app .admcard:active, body.di-app .card.lift:active { transform: scale(.98); box-shadow: 0 0 0 1px rgba(52, 211, 153, .35), 0 0 24px rgba(16, 185, 129, .16); }
 .gl-baris.gl-press:active { background: rgba(16, 185, 129, .12); }
 /* kolom cari */
 .gl-cari { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-radius: 16px; background: var(--glass); border: 1px solid var(--rim); border-top-color: rgba(255, 255, 255, .22); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10); }
@@ -1947,71 +1947,71 @@ body:has(.appshell) .has-tabbar { padding-bottom: 128px; }
 @keyframes glNaik { from { transform: translateY(100%); } to { transform: none; } }
 @keyframes glMuncul { from { opacity: 0; transform: scale(.92) translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes glGeser { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
-body:has(.appshell) .appmain > main { animation: glGeser .34s var(--ease) backwards; }
+body.di-app .appmain > main { animation: glGeser .34s var(--ease) backwards; }
 /* tombol kembali kaca, seragam di semua halaman */
-body:has(.appshell) .backlink { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px 8px 10px; border-radius: 14px; background: var(--glass); border: 1px solid var(--rim); border-top-color: rgba(255, 255, 255, .22); color: var(--ink); text-decoration: none; font-weight: 800; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-body:has(.appshell) .backlink:active { transform: scale(.97); }
+body.di-app .backlink { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px 8px 10px; border-radius: 14px; background: var(--glass); border: 1px solid var(--rim); border-top-color: rgba(255, 255, 255, .22); color: var(--ink); text-decoration: none; font-weight: 800; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+body.di-app .backlink:active { transform: scale(.97); }
 /* daftar menu lama (admgrid, dipakai beranda MV dan Keuangan) ikut menjadi daftar berkelompok */
-body:has(.appshell) .admgrid { display: block; overflow: hidden; border-radius: 16px; background: var(--glass); border: 1px solid var(--rim); border-top-color: rgba(255, 255, 255, .22); -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%); box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .10); }
-body:has(.appshell) .admgrid .admcard { display: flex; align-items: center; gap: 12px; border-radius: 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .08); background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 13px 14px; margin: 0; }
-body:has(.appshell) .admgrid .admcard:first-child { border-top: 0; }
-body:has(.appshell) .admgrid .admcard small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-@media (prefers-reduced-motion: reduce) { body:has(.appshell) .appmain > main, .gl-ov, .gl-lembar { animation: none !important; } }
+body.di-app .admgrid { display: block; overflow: hidden; border-radius: 16px; background: var(--glass); border: 1px solid var(--rim); border-top-color: rgba(255, 255, 255, .22); -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%); box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .10); }
+body.di-app .admgrid .admcard { display: flex; align-items: center; gap: 12px; border-radius: 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .08); background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 13px 14px; margin: 0; }
+body.di-app .admgrid .admcard:first-child { border-top: 0; }
+body.di-app .admgrid .admcard small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { body.di-app .appmain > main, .gl-ov, .gl-lembar { animation: none !important; } }
 
 /* =========================================================================================
    HASIL AUDIT SELURUH HALAMAN (23 Nov 2026): komponen berlatar pastel terang atau teks hijau tua di tema malam.
    Peta ulang warna teks hijau (dipakai ±30 tempat sebagai teks di latar terang) dan ubah lencana pastel jadi kaca bernuansa.
    Lembar invoice (.inv-sheet) sengaja tetap putih seperti kertas.
    ========================================================================================= */
-body:has(.appshell) { --teal-700: #6ee7b7; --teal-800: #a7f3d0; --teal-900: #d1fae5; }
-body:has(.appshell) .tag { background: rgba(16, 185, 129, .12); border-color: rgba(52, 211, 153, .28); color: #a7f3d0; }
-body:has(.appshell) .tag.moda { background: rgba(16, 185, 129, .18); color: #bbf7d0; }
-body:has(.appshell) .tag.corp, body:has(.appshell) .pill.warn, body:has(.appshell) .fage, body:has(.appshell) .hubalert.warn, body:has(.appshell) .itemchip.warn {
+body.di-app { --teal-700: #6ee7b7; --teal-800: #a7f3d0; --teal-900: #d1fae5; }
+body.di-app .tag { background: rgba(16, 185, 129, .12); border-color: rgba(52, 211, 153, .28); color: #a7f3d0; }
+body.di-app .tag.moda { background: rgba(16, 185, 129, .18); color: #bbf7d0; }
+body.di-app .tag.corp, body.di-app .pill.warn, body.di-app .fage, body.di-app .hubalert.warn, body.di-app .itemchip.warn {
   background: rgba(245, 158, 11, .14); border-color: rgba(251, 191, 36, .32); color: #fcd34d;
 }
-body:has(.appshell) .fcard.danger .fage, body:has(.appshell) .pill.bad { background: rgba(239, 68, 68, .16); border-color: rgba(248, 113, 113, .35); color: #fca5a5; }
-body:has(.appshell) .hubalert.ok, body:has(.appshell) .itemchip, body:has(.appshell) .itemchip.ok, body:has(.appshell) .pill.done { background: rgba(16, 185, 129, .14); border-color: rgba(52, 211, 153, .28); color: #a7f3d0; }
-body:has(.appshell) .fcard, body:has(.appshell) .fdonebox { background: var(--glass); border-color: var(--rim); box-shadow: 0 10px 24px rgba(0, 0, 0, .3); }
-body:has(.appshell) .fcard { border-left-color: #f2b25c; }
-body:has(.appshell) .fdonebox summary { color: var(--ink); }
-body:has(.appshell) .kodeparts code, body:has(.appshell) main code { background: rgba(255, 255, 255, .07); border-color: var(--rim); color: #eafaf6; }
-body:has(.appshell) .mlog li, body:has(.appshell) .cand form, body:has(.appshell) .riwayatscan li { background: rgba(255, 255, 255, .05); color: var(--ink); }
-body:has(.appshell) .mlog li.bad { background: rgba(239, 68, 68, .14); color: #fca5a5; }
-body:has(.appshell) .mlog li.ok { background: rgba(16, 185, 129, .14); color: #a7f3d0; }
-body:has(.appshell) .inv-sheet, body:has(.appshell) .inv-sheet * { --ink: #0c2924; --muted: #51706a; --line: #d5e8e3; }
+body.di-app .fcard.danger .fage, body.di-app .pill.bad { background: rgba(239, 68, 68, .16); border-color: rgba(248, 113, 113, .35); color: #fca5a5; }
+body.di-app .hubalert.ok, body.di-app .itemchip, body.di-app .itemchip.ok, body.di-app .pill.done { background: rgba(16, 185, 129, .14); border-color: rgba(52, 211, 153, .28); color: #a7f3d0; }
+body.di-app .fcard, body.di-app .fdonebox { background: var(--glass); border-color: var(--rim); box-shadow: 0 10px 24px rgba(0, 0, 0, .3); }
+body.di-app .fcard { border-left-color: #f2b25c; }
+body.di-app .fdonebox summary { color: var(--ink); }
+body.di-app .kodeparts code, body.di-app main code { background: rgba(255, 255, 255, .07); border-color: var(--rim); color: #eafaf6; }
+body.di-app .mlog li, body.di-app .cand form, body.di-app .riwayatscan li { background: rgba(255, 255, 255, .05); color: var(--ink); }
+body.di-app .mlog li.bad { background: rgba(239, 68, 68, .14); color: #fca5a5; }
+body.di-app .mlog li.ok { background: rgba(16, 185, 129, .14); color: #a7f3d0; }
+body.di-app .inv-sheet, body.di-app .inv-sheet * { --ink: #0c2924; --muted: #51706a; --line: #d5e8e3; }
 
 /* penyempurnaan hasil audit: sasaran sentuh, huruf kecil, placeholder */
-body:has(.appshell) .chip, body:has(.appshell) .fchip, body:has(.appshell) .rbnav a { min-height: 40px; }
-body:has(.appshell) a.more { display: inline-flex; align-items: center; min-height: 36px; padding: 0 8px; }
-body:has(.appshell) a.frow { display: block; padding: 10px 0; }
-body:has(.appshell) .sstep small { font-size: 12px; }
+body.di-app .chip, body.di-app .fchip, body.di-app .rbnav a { min-height: 40px; }
+body.di-app a.more { display: inline-flex; align-items: center; min-height: 36px; padding: 0 8px; }
+body.di-app a.frow { display: block; padding: 10px 0; }
+body.di-app .sstep small { font-size: 12px; }
 .tabbar.many .tab { font-size: 11px; letter-spacing: -.2px; }
-body:has(.appshell) input::placeholder, body:has(.appshell) textarea::placeholder { color: rgba(190, 245, 232, .62); }
-body:has(.appshell) .cp-btn, body:has(.appshell) .cp-btn span { color: var(--ink); }
-body:has(.appshell) .cp-btn .cp-ph, body:has(.appshell) .cp-btn.kosong span { color: rgba(190, 245, 232, .68); }
-body:has(.appshell) .chips.wrapc .chip, body:has(.appshell) .fchips .chip, body:has(.appshell) .fchips .fchip { min-height: 40px; }
-body:has(.appshell) .shiplist li { background: rgba(255, 255, 255, .05); border-color: var(--rim); color: var(--ink); }
-body:has(.appshell) .shiplist li small { color: var(--muted); }
+body.di-app input::placeholder, body.di-app textarea::placeholder { color: rgba(190, 245, 232, .62); }
+body.di-app .cp-btn, body.di-app .cp-btn span { color: var(--ink); }
+body.di-app .cp-btn .cp-ph, body.di-app .cp-btn.kosong span { color: rgba(190, 245, 232, .68); }
+body.di-app .chips.wrapc .chip, body.di-app .fchips .chip, body.di-app .fchips .fchip { min-height: 40px; }
+body.di-app .shiplist li { background: rgba(255, 255, 255, .05); border-color: var(--rim); color: var(--ink); }
+body.di-app .shiplist li small { color: var(--muted); }
 
 /* Penyempurnaan tampilan Kasir (audit 23 Nov 2026): hanya lapisan presentasi */
 /* Kartu resi: garis status di tepi kiri, nomor lebih tegas */
-body:has(.appshell) .card.resi { border-left: 4px solid rgba(110, 231, 183, .55); padding-left: 12px; }
-body:has(.appshell) .card.resi.st-new { border-left-color: #f2b25c; }
-body:has(.appshell) .card.resi.st-sea { border-left-color: #60a5fa; }
-body:has(.appshell) .card.resi.st-done { border-left-color: rgba(148, 163, 184, .55); }
-body:has(.appshell) .card.resi .no { font-size: 15px; letter-spacing: .2px; }
-body:has(.appshell) .card.resi .prog { height: 6px; border-radius: 99px; overflow: hidden; background: rgba(255, 255, 255, .08); }
-body:has(.appshell) .card.resi .prog i { background: linear-gradient(90deg, #10b981, #5eead4); box-shadow: 0 0 10px rgba(94, 234, 212, .45); }
+body.di-app .card.resi { border-left: 4px solid rgba(110, 231, 183, .55); padding-left: 12px; }
+body.di-app .card.resi.st-new { border-left-color: #f2b25c; }
+body.di-app .card.resi.st-sea { border-left-color: #60a5fa; }
+body.di-app .card.resi.st-done { border-left-color: rgba(148, 163, 184, .55); }
+body.di-app .card.resi .no { font-size: 15px; letter-spacing: .2px; }
+body.di-app .card.resi .prog { height: 6px; border-radius: 99px; overflow: hidden; background: rgba(255, 255, 255, .08); }
+body.di-app .card.resi .prog i { background: linear-gradient(90deg, #10b981, #5eead4); box-shadow: 0 0 10px rgba(94, 234, 212, .45); }
 /* Judul bagian ("Daftar resi", "Pratinjau") terbaca jelas di tema malam */
-body:has(.appshell) .sech, body:has(.appshell) h2.sech { color: #eafaf6; font-size: 20px; }
-body:has(.appshell) .sech small { color: var(--muted); font-weight: 600; }
+body.di-app .sech, body.di-app h2.sech { color: #eafaf6; font-size: 20px; }
+body.di-app .sech small { color: var(--muted); font-weight: 600; }
 /* Pilihan ukuran kertas yang aktif */
-body:has(.appshell) .paper { background: rgba(255, 255, 255, .05); border-color: var(--rim); color: var(--ink); }
-body:has(.appshell) .paper small { color: var(--muted); }
-body:has(.appshell) .paper.on { background: linear-gradient(160deg, rgba(16, 185, 129, .3), rgba(16, 185, 129, .12)); border-color: #34d399; color: #fff; box-shadow: 0 8px 22px rgba(16, 185, 129, .22); }
-body:has(.appshell) .paper.on small { color: #bff5e2; }
+body.di-app .paper { background: rgba(255, 255, 255, .05); border-color: var(--rim); color: var(--ink); }
+body.di-app .paper small { color: var(--muted); }
+body.di-app .paper.on { background: linear-gradient(160deg, rgba(16, 185, 129, .3), rgba(16, 185, 129, .12)); border-color: #34d399; color: #fff; box-shadow: 0 8px 22px rgba(16, 185, 129, .22); }
+body.di-app .paper.on small { color: #bff5e2; }
 /* Beranda HP: kartu angka naik lebih dekat ke judul */
-@media (max-width: 1023px) { body:has(.appshell) .stats.dash { margin-top: -34px; } }
+@media (max-width: 1023px) { body.di-app .stats.dash { margin-top: -34px; } }
 /* Kartu angka ringkas di halaman kelompok */
 .gl-ang { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; }
 .gl-an { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 10px; padding: 12px 14px; border-radius: 16px; background: var(--glass); border: 1px solid var(--rim); text-decoration: none; color: var(--ink); box-shadow: 0 8px 20px rgba(0, 0, 0, .25); }
@@ -2020,25 +2020,25 @@ body:has(.appshell) .paper.on small { color: #bff5e2; }
 .gl-an.warm { border-color: rgba(251, 191, 36, .4); background: linear-gradient(160deg, rgba(245, 158, 11, .16), var(--glass)); }
 .gl-an.warm .gl-ik { background: rgba(245, 158, 11, .2); color: #fcd34d; }
 /* Keadaan kosong: ikon besar bercahaya */
-body:has(.appshell) .empty, body:has(.appshell) .kosong-kartu { text-align: center; }
-body:has(.appshell) .empty .ico { filter: drop-shadow(0 0 14px rgba(94, 234, 212, .45)); }
+body.di-app .empty, body.di-app .kosong-kartu { text-align: center; }
+body.di-app .empty .ico { filter: drop-shadow(0 0 14px rgba(94, 234, 212, .45)); }
 /* Gerak halus: daftar muncul bertahap, hormati pengaturan kurangi gerak */
 @keyframes glmuncul { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-body:has(.appshell) .cards-m.stagger > *, body:has(.appshell) .gl-an, body:has(.appshell) .stat { animation: glmuncul .45s cubic-bezier(.2, .8, .2, 1) backwards; }
-body:has(.appshell) .cards-m.stagger > *:nth-child(2), body:has(.appshell) .stat:nth-child(2), .gl-an:nth-child(2) { animation-delay: .06s; }
-body:has(.appshell) .cards-m.stagger > *:nth-child(3), body:has(.appshell) .stat:nth-child(3), .gl-an:nth-child(3) { animation-delay: .12s; }
-body:has(.appshell) .cards-m.stagger > *:nth-child(n+4), body:has(.appshell) .stat:nth-child(4) { animation-delay: .18s; }
-@media (prefers-reduced-motion: reduce) { body:has(.appshell) .cards-m.stagger > *, body:has(.appshell) .gl-an, body:has(.appshell) .stat { animation: none; } }
+body.di-app .cards-m.stagger > *, body.di-app .gl-an, body.di-app .stat { animation: glmuncul .45s cubic-bezier(.2, .8, .2, 1) backwards; }
+body.di-app .cards-m.stagger > *:nth-child(2), body.di-app .stat:nth-child(2), .gl-an:nth-child(2) { animation-delay: .06s; }
+body.di-app .cards-m.stagger > *:nth-child(3), body.di-app .stat:nth-child(3), .gl-an:nth-child(3) { animation-delay: .12s; }
+body.di-app .cards-m.stagger > *:nth-child(n+4), body.di-app .stat:nth-child(4) { animation-delay: .18s; }
+@media (prefers-reduced-motion: reduce) { body.di-app .cards-m.stagger > *, body.di-app .gl-an, body.di-app .stat { animation: none; } }
 .kosong-kartu { display: grid; justify-items: center; gap: 2px; padding: 22px 16px; }
 .kosong-ik { width: 56px; height: 56px; border-radius: 18px; margin-bottom: 8px; display: grid; place-items: center; background: rgba(16, 185, 129, .16); color: #6ee7b7; box-shadow: 0 0 24px rgba(16, 185, 129, .25); }
 
 /* Kartu peringatan kosong diringkas jadi satu baris; lencana angka pada menu kelompok */
-body:has(.appshell) .hubcard.nol { display: flex; align-items: center; gap: 10px; padding: 10px 14px; min-height: 0; }
-body:has(.appshell) .hubcard.nol header { margin: 0; flex: none; gap: 10px; }
-body:has(.appshell) .hubcard.nol header .hi { width: 30px; height: 30px; }
-body:has(.appshell) .hubcard.nol h2 { font-size: 14.5px; }
-body:has(.appshell) .hubcard.nol .pill { display: none; }
-body:has(.appshell) .hubcard.nol > p { margin: 0; font-size: 13px; color: var(--muted); text-align: right; flex: 1; }
+body.di-app .hubcard.nol { display: flex; align-items: center; gap: 10px; padding: 10px 14px; min-height: 0; }
+body.di-app .hubcard.nol header { margin: 0; flex: none; gap: 10px; }
+body.di-app .hubcard.nol header .hi { width: 30px; height: 30px; }
+body.di-app .hubcard.nol h2 { font-size: 14.5px; }
+body.di-app .hubcard.nol .pill { display: none; }
+body.di-app .hubcard.nol > p { margin: 0; font-size: 13px; color: var(--muted); text-align: right; flex: 1; }
 .gl-bd { flex: none; min-width: 26px; height: 26px; padding: 0 8px; border-radius: 99px; display: inline-grid; place-items: center; font-weight: 800; font-size: 13px; background: #f2b25c; color: #2a1a00; box-shadow: 0 0 14px rgba(242, 178, 92, .45); }
 .gl-bento .gl-bd { position: absolute; top: 12px; right: 44px; }
 
@@ -2099,10 +2099,10 @@ body:has(.appshell) .hubcard.nol > p { margin: 0; font-size: 13px; color: var(--
 .arus-hasil b { color: var(--ink); } .arus-reset { color: #6ee7b7; font-weight: 700; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; }
 
 /* Animasi geser halaman tidak boleh membuat dokumen sempat melebar (kedipan bilah geser di HP) */
-body:has(.appshell) .appmain { overflow-x: clip; }
-body:has(.appshell) .arus-cari input[type="search"] { flex: 1 1 auto; width: auto; min-width: 0; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; padding: 8px 0; min-height: 0; -webkit-appearance: none; appearance: none; }
-body:has(.appshell) .arus-cari input[type="search"]::-webkit-search-cancel-button { display: none; }
-body:has(.appshell) .arus-cari { flex-wrap: nowrap; overflow: hidden; }
+body.di-app .appmain { overflow-x: clip; }
+body.di-app .arus-cari input[type="search"] { flex: 1 1 auto; width: auto; min-width: 0; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; padding: 8px 0; min-height: 0; -webkit-appearance: none; appearance: none; }
+body.di-app .arus-cari input[type="search"]::-webkit-search-cancel-button { display: none; }
+body.di-app .arus-cari { flex-wrap: nowrap; overflow: hidden; }
 
 /* PAGER: pembagi halaman seragam (15 data per halaman) */
 .pager { display: grid; gap: 8px; margin-top: 8px; justify-items: center; }
@@ -2161,7 +2161,7 @@ body:has(.appshell) .arus-cari { flex-wrap: nowrap; overflow: hidden; }
 .cp-pesan { margin: 6px 2px 0; }
 
 /* Tema Malam: kapsul pilihan (Lewat apa, Jenis kemasan, dst) harus jelas bedanya saat terpilih */
-body:has(.appshell) .cp-chips button.on, body:has(.appshell) .cp-chips button[aria-checked=true] { background: var(--aqua); color: #03211b; border-color: transparent; box-shadow: var(--aqua-glow); }
+body.di-app .cp-chips button.on, body.di-app .cp-chips button[aria-checked=true] { background: var(--aqua); color: #03211b; border-color: transparent; box-shadow: var(--aqua-glow); }
 
 /* Desktop: menu samping bisa digulir supaya Keluar tidak terdorong keluar layar, dan ada tombol Keluar di bilah atas */
 .sidebar { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
@@ -2219,9 +2219,9 @@ footer a, footer nav a, .foot a, .mfoot a { min-height: var(--tap) !important; d
 /* ===== RINGAN DI HP: kurangi efek kaca dan gerakan yang memberatkan layar ===== */
 @media (max-width: 820px) {
   /* Blur hanya dipertahankan pada menu bawah; kartu dan daftar memakai latar solid agar menggulir lancar. */
-  body:has(.appshell) *:not(.tabbar):not(.tabbar *) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-  body:has(.appshell) .card, body:has(.appshell) main section { box-shadow: 0 6px 18px rgba(0, 0, 0, .28) !important; }
-  body:has(.appshell) .rv { transition-duration: .15s !important; }
+  body.di-app *:not(.tabbar):not(.tabbar *) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  body.di-app .card, body.di-app main section { box-shadow: 0 6px 18px rgba(0, 0, 0, .28) !important; }
+  body.di-app .rv { transition-duration: .15s !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
@@ -2242,15 +2242,15 @@ footer a, footer nav a, .foot a, .mfoot a { min-height: var(--tap) !important; d
 @media (max-width: 420px) { .infogrid.ringkas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .grafik-kosong { margin: 6px 0 2px; padding: 14px 0; text-align: center; }
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
-  body:has(.appshell) :is(.card.lift, .tab, .chip, .dp-chip, .fchip, button.shine, .mini):active { transform: scale(.97); transition: transform .08s ease-out; }
-  body:has(.appshell) .tab.featured:active .ti { transform: scale(.92); }
+  body.di-app :is(.card.lift, .tab, .chip, .dp-chip, .fchip, button.shine, .mini):active { transform: scale(.97); transition: transform .08s ease-out; }
+  body.di-app .tab.featured:active .ti { transform: scale(.92); }
 }
 /* Strip tab topik Pemilik: chip tanpa garis bawah, dan tombol Kembali disembunyikan di halaman tab itu sendiri (halaman rincian tetap punya Kembali). */
 .tab-topik .dp-chip, .tab-topik .tt-judul { text-decoration: none; }
 body:has(.tab-topik.induk) main > .backnav:first-child { display: none; }
 
 /* Kepala beranda lebih ringkas: ruang kosong di bawah label peran dikurangi supaya kartu angka naik ke layar pertama. */
-body:has(.appshell) .shead { padding-bottom: 44px; }
+body.di-app .shead { padding-bottom: 44px; }
 /* Label peran di kepala: satu baris, dipotong dengan titik tiga bila terlalu panjang, tidak terbelah dua. */
 .shead .wrap > div:first-child { min-width: 0; flex: 1 1 auto; }
 .shead .rolechip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
@@ -2258,16 +2258,16 @@ body:has(.appshell) .shead { padding-bottom: 44px; }
 .shead .rc-teks { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Banner tindak lanjut naik secukupnya ke kepala beranda yang kini lebih pendek (44px) */
-@media (max-width: 1023px) { body:has(.appshell) .home > .homebadge:first-child { margin-top: -18px; } body:has(.appshell) .home.dashhome > .homebadge:first-child { margin-top: 0; } }
+@media (max-width: 1023px) { body.di-app .home > .homebadge:first-child { margin-top: -18px; } body.di-app .home.dashhome > .homebadge:first-child { margin-top: 0; } }
 
 /* ===== GULIR LEBIH LANCAR DI HP =====
    Menu bawah melayang di atas isi yang bergulir: blur-nya dihitung ulang tiap bingkai dan paling memberatkan GPU HP kelas menengah.
    Di layar kecil dipakai latar hampir solid (tampilan nyaris sama). Bagian form dan kartu panjang di luar layar tidak ikut digambar. */
 @media (max-width: 820px) {
-  body:has(.appshell) .tabbar { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: color-mix(in srgb, var(--card) 96%, transparent); }
-  body:has(.appshell) .rbsek, body:has(.appshell) .dgrid > section { content-visibility: auto; contain-intrinsic-size: auto 320px; }
+  body.di-app .tabbar { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: color-mix(in srgb, var(--card) 96%, transparent); }
+  body.di-app .rbsek, body.di-app .dgrid > section { content-visibility: auto; contain-intrinsic-size: auto 320px; }
 }
-body:has(.appshell) a, body:has(.appshell) button, body:has(.appshell) summary, body:has(.appshell) label.kchip { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+body.di-app a, body.di-app button, body.di-app summary, body.di-app label.kchip { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 /* Pilihan jenis kiriman (barang umum, kendaraan, alat berat): tiga tombol sejajar */
 .jk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -2293,14 +2293,14 @@ td.num, th.num { text-align: right; white-space: nowrap; }
 .pill.sea, .pill.part { background: #d6f4fb; color: #0b6b82; border-color: #a5e3f2; }
 .pill.new, .pill.tiba, .pill.warn { background: #fff1cf; color: #8a5a00; border-color: #f4d58a; }
 .pill.late { background: #ffe1e6; color: #b3203a; border-color: #f7b4c0; }
-body:has(.appshell) .pill { background: rgba(255, 255, 255, .08); color: var(--ink); border-color: var(--line); }
-body:has(.appshell) .pill.done { background: rgba(52, 211, 153, .16); color: var(--st-ok); border-color: rgba(52, 211, 153, .38); }
-body:has(.appshell) .pill.sea, body:has(.appshell) .pill.part { background: rgba(34, 211, 238, .15); color: var(--st-go); border-color: rgba(34, 211, 238, .38); }
-body:has(.appshell) .pill.new, body:has(.appshell) .pill.tiba, body:has(.appshell) .pill.warn { background: rgba(251, 191, 36, .16); color: var(--st-wait); border-color: rgba(251, 191, 36, .4); }
-body:has(.appshell) .pill.late { background: rgba(251, 113, 133, .16); color: var(--st-bad); border-color: rgba(251, 113, 133, .4); }
+body.di-app .pill { background: rgba(255, 255, 255, .08); color: var(--ink); border-color: var(--line); }
+body.di-app .pill.done { background: rgba(52, 211, 153, .16); color: var(--st-ok); border-color: rgba(52, 211, 153, .38); }
+body.di-app .pill.sea, body.di-app .pill.part { background: rgba(34, 211, 238, .15); color: var(--st-go); border-color: rgba(34, 211, 238, .38); }
+body.di-app .pill.new, body.di-app .pill.tiba, body.di-app .pill.warn { background: rgba(251, 191, 36, .16); color: var(--st-wait); border-color: rgba(251, 191, 36, .4); }
+body.di-app .pill.late { background: rgba(251, 113, 133, .16); color: var(--st-bad); border-color: rgba(251, 113, 133, .4); }
 
 /* ---- Tema Malam Kamil, versi lebih terang: gradien teal dari warna logo, nyaman di mata ---- */
-body:has(.appshell) {
+body.di-app {
   --bg: #0a3a32; --card: #0f4a40; --ink: #effcf8; --muted: #b0d8cf; --line: rgba(200, 250, 238, .18);
   --teal: #43e0bf; --teal-dark: #c6f6ea; --teal-soft: rgba(67, 224, 191, .16);
   --aqua: linear-gradient(135deg, #5af0cd 0%, #1fbb9c 100%); --aqua-glow: 0 10px 26px rgba(67, 224, 191, .38);
@@ -2311,41 +2311,41 @@ body:has(.appshell) {
     linear-gradient(180deg, #0d5246 0%, #093f36 52%, #062c26 100%);
   background-attachment: fixed;
 }
-body:has(.appshell) .shead { background: radial-gradient(120% 95% at 88% -12%, rgba(120, 245, 220, .5), transparent 58%), linear-gradient(135deg, #0e6a5b 0%, #0f8a76 55%, #19a88d 100%); }
-body:has(.appshell) .tabbar { background: color-mix(in srgb, #0b4137 96%, transparent); }
+body.di-app .shead { background: radial-gradient(120% 95% at 88% -12%, rgba(120, 245, 220, .5), transparent 58%), linear-gradient(135deg, #0e6a5b 0%, #0f8a76 55%, #19a88d 100%); }
+body.di-app .tabbar { background: color-mix(in srgb, #0b4137 96%, transparent); }
 
 /* ---- Kartu presisi: garis tipis 1px, cahaya tipis di sisi atas, bayangan tenang ---- */
-body:has(.appshell) .card, body:has(.appshell) .hubcard, body:has(.appshell) .stat {
+body.di-app .card, body.di-app .hubcard, body.di-app .stat {
   border: 1px solid var(--line); border-top-color: rgba(255, 255, 255, .22);
   box-shadow: 0 8px 22px rgba(0, 24, 19, .26), inset 0 1px 0 rgba(255, 255, 255, .08) !important;
 }
 
 /* ---- Hierarki huruf ---- */
-body:has(.appshell) main h1 { font-size: clamp(20px, 5.4vw, 22px); font-weight: 650; letter-spacing: -.02em; line-height: 1.2; }
-body:has(.appshell) main h2 { font-size: 16px; font-weight: 650; letter-spacing: -.01em; }
-body:has(.appshell) main h3 { font-size: 14.5px; font-weight: 650; }
-body:has(.appshell) .muted, body:has(.appshell) .hint, body:has(.appshell) small { font-size: 12.5px; }
+body.di-app main h1 { font-size: clamp(20px, 5.4vw, 22px); font-weight: 650; letter-spacing: -.02em; line-height: 1.2; }
+body.di-app main h2 { font-size: 16px; font-weight: 650; letter-spacing: -.01em; }
+body.di-app main h3 { font-size: 14.5px; font-weight: 650; }
+body.di-app .muted, body.di-app .hint, body.di-app small { font-size: 12.5px; }
 
 /* ---- Isian dan tombol: area sentuh 44px, jarak seragam ---- */
-body:has(.appshell) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]), body:has(.appshell) select { min-height: 44px; }
-body:has(.appshell) .btn, body:has(.appshell) button.tab, body:has(.appshell) summary { min-height: 44px; }
-body:has(.appshell) .rbf, body:has(.appshell) form .stack > * + * { margin-top: 0; }
-body:has(.appshell) .rbf { display: grid; gap: 6px; }
-body:has(.appshell) .rbf + .rbf, body:has(.appshell) .rbrow + .rbf, body:has(.appshell) .rbf + .rbrow { margin-top: 16px; }
-body:has(.appshell) label.f, body:has(.appshell) legend.f { font-size: 13px; font-weight: 650; color: var(--ink); }
-body:has(.appshell) .btn, body:has(.appshell) .kchip, body:has(.appshell) .tab, body:has(.appshell) .card { transition: transform .16s var(--ease), box-shadow .2s, background-color .2s, border-color .2s; }
-@media (hover: hover) { body:has(.appshell) .btn:hover { transform: translateY(-1px); } body:has(.appshell) a.card:hover, body:has(.appshell) a.resi:hover { border-color: rgba(90, 240, 205, .45); transform: translateY(-1px); } }
+body.di-app input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]), body.di-app select { min-height: 44px; }
+body.di-app .btn, body.di-app button.tab, body.di-app summary { min-height: 44px; }
+body.di-app .rbf, body.di-app form .stack > * + * { margin-top: 0; }
+body.di-app .rbf { display: grid; gap: 6px; }
+body.di-app .rbf + .rbf, body.di-app .rbrow + .rbf, body.di-app .rbf + .rbrow { margin-top: 16px; }
+body.di-app label.f, body.di-app legend.f { font-size: 13px; font-weight: 650; color: var(--ink); }
+body.di-app .btn, body.di-app .kchip, body.di-app .tab, body.di-app .card { transition: transform .16s var(--ease), box-shadow .2s, background-color .2s, border-color .2s; }
+@media (hover: hover) { body.di-app .btn:hover { transform: translateY(-1px); } body.di-app a.card:hover, body.di-app a.resi:hover { border-color: rgba(90, 240, 205, .45); transform: translateY(-1px); } }
 
 /* ---- Keadaan kosong yang jelas ---- */
-body:has(.appshell) .empty, body:has(.appshell) .kosong { text-align: center; padding: 28px 16px; border: 1px dashed var(--line); border-radius: 18px; color: var(--muted); background: rgba(255, 255, 255, .03); }
+body.di-app .empty, body.di-app .kosong { text-align: center; padding: 28px 16px; border: 1px dashed var(--line); border-radius: 18px; color: var(--muted); background: rgba(255, 255, 255, .03); }
 
 /* ---- Ruang bawah supaya isi tidak tertutup menu bawah (HP) ---- */
-@media (max-width: 820px) { body:has(.appshell) main { padding-bottom: calc(100px + env(safe-area-inset-bottom)); } }
+@media (max-width: 820px) { body.di-app main { padding-bottom: calc(100px + env(safe-area-inset-bottom)); } }
 
 /* ---- Laci: di komputer berupa panel geser dari kanan, di HP tetap bottom sheet dengan pegangan ---- */
-body:has(.appshell) .mdlbox, body:has(.appshell) .mdlbox { background: linear-gradient(180deg, #0f4d43, #0a3a32); border: 1px solid var(--line); border-bottom: 0; }
-body:has(.appshell) .mdlgrip { background: rgba(200, 250, 238, .38); }
-body:has(.appshell) .mdlx { background: rgba(255, 255, 255, .1); color: var(--ink); }
+body.di-app .mdlbox, body.di-app .mdlbox { background: linear-gradient(180deg, #0f4d43, #0a3a32); border: 1px solid var(--line); border-bottom: 0; }
+body.di-app .mdlgrip { background: rgba(200, 250, 238, .38); }
+body.di-app .mdlx { background: rgba(255, 255, 255, .1); color: var(--ink); }
 @media (min-width: 768px) {
   .mdl { align-items: stretch; justify-content: flex-end; }
   .mdlbox { max-width: 520px; width: 100%; height: 100%; max-height: none; border-radius: 28px 0 0 28px; animation: slideover .3s var(--ease) both; padding-bottom: 0; }
@@ -2356,7 +2356,7 @@ body:has(.appshell) .mdlx { background: rgba(255, 255, 255, .1); color: var(--in
 /* ---- Tabel: di komputer rapi dengan kepala menempel; di HP berubah jadi kartu ringkas ---- */
 table.tkartu { border-collapse: separate; border-spacing: 0; width: 100%; }
 table.tkartu thead th { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--card) 96%, #fff 0%); font-size: 12px; font-weight: 650; text-transform: none; color: var(--muted); }
-body:has(.appshell) table.tkartu thead th { background: #0d4a40; }
+body.di-app table.tkartu thead th { background: #0d4a40; }
 @media screen and (max-width: 767px) {
   table.tkartu, table.tkartu tbody, table.tkartu tr, table.tkartu td { display: block; width: 100%; min-width: 0 !important; }
   table.tkartu thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -2372,25 +2372,25 @@ body:has(.appshell) table.tkartu thead th { background: #0d4a40; }
 .tersalin { background: rgba(52, 211, 153, .2) !important; color: var(--st-ok) !important; border-color: rgba(52, 211, 153, .45) !important; }
 
 /* ===================== WEBSITE PUBLIK: lebih segar dan rapi ===================== */
-body:not(:has(.appshell)) { background: radial-gradient(90% 40% at 100% 0%, rgba(110, 231, 205, .28), transparent 60%), radial-gradient(70% 36% at 0% 22%, rgba(186, 240, 226, .5), transparent 62%), linear-gradient(180deg, #f3fbf8 0%, #eaf7f2 100%); background-attachment: fixed; }
-body:not(:has(.appshell)) .card { border: 1px solid rgba(15, 23, 42, .08); border-top-color: rgba(255, 255, 255, .9); box-shadow: 0 1px 2px rgba(7, 47, 41, .05), 0 10px 26px rgba(7, 47, 41, .07); background: rgba(255, 255, 255, .86); }
-body:not(:has(.appshell)) h1, body:not(:has(.appshell)) h2 { letter-spacing: -.025em; }
-body:not(:has(.appshell)) .btn:not(.ghost):not(.green) { background: linear-gradient(135deg, #3fd9b6 0%, #14a58a 100%); color: #04251f; border-color: transparent; box-shadow: 0 8px 22px rgba(20, 165, 138, .32); }
-body:not(:has(.appshell)) .btn.ghost { background: rgba(255, 255, 255, .7); border: 1.5px solid rgba(15, 106, 91, .22); color: var(--teal-700); }
-body:not(:has(.appshell)) .hero { background: radial-gradient(120% 90% at 88% -10%, rgba(120, 245, 220, .2), transparent 58%), linear-gradient(135deg, var(--teal-800) 0%, var(--teal-700) 55%, #12806c 100%); }
+body:not(.di-app) { background: radial-gradient(90% 40% at 100% 0%, rgba(110, 231, 205, .28), transparent 60%), radial-gradient(70% 36% at 0% 22%, rgba(186, 240, 226, .5), transparent 62%), linear-gradient(180deg, #f3fbf8 0%, #eaf7f2 100%); background-attachment: fixed; }
+body:not(.di-app) .card { border: 1px solid rgba(15, 23, 42, .08); border-top-color: rgba(255, 255, 255, .9); box-shadow: 0 1px 2px rgba(7, 47, 41, .05), 0 10px 26px rgba(7, 47, 41, .07); background: rgba(255, 255, 255, .86); }
+body:not(.di-app) h1, body:not(.di-app) h2 { letter-spacing: -.025em; }
+body:not(.di-app) .btn:not(.ghost):not(.green) { background: linear-gradient(135deg, #3fd9b6 0%, #14a58a 100%); color: #04251f; border-color: transparent; box-shadow: 0 8px 22px rgba(20, 165, 138, .32); }
+body:not(.di-app) .btn.ghost { background: rgba(255, 255, 255, .7); border: 1.5px solid rgba(15, 106, 91, .22); color: var(--teal-700); }
+body:not(.di-app) .hero { background: radial-gradient(120% 90% at 88% -10%, rgba(120, 245, 220, .2), transparent 58%), linear-gradient(135deg, var(--teal-800) 0%, var(--teal-700) 55%, #12806c 100%); }
 /* Keterbacaan hero (komputer): latar cukup gelap agar teks putih lolos kontras 4.5:1 */
-body:not(:has(.appshell)) .hero p { color: #eafaf6; }
-body:not(:has(.appshell)) .hero .badge { background: rgba(4, 35, 30, .55); border-color: rgba(255, 210, 63, .55); }
-body:not(:has(.appshell)) .hero .btn.ghostlight { background: rgba(4, 35, 30, .35); border-color: rgba(200, 248, 240, .6); color: #fff; }
+body:not(.di-app) .hero p { color: #eafaf6; }
+body:not(.di-app) .hero .badge { background: rgba(4, 35, 30, .55); border-color: rgba(255, 210, 63, .55); }
+body:not(.di-app) .hero .btn.ghostlight { background: rgba(4, 35, 30, .35); border-color: rgba(200, 248, 240, .6); color: #fff; }
 /* Keterangan di atas foto bukti pengiriman: bayangan gelap di belakang huruf */
 .bs-live { background: rgba(4, 32, 28, .6); border-color: rgba(255, 255, 255, .45); }
 .bs-cap { text-shadow: 0 1px 3px rgba(4, 32, 28, .85); }
-body:not(:has(.appshell)) table.tkartu thead th { background: #e8f6f1; color: #355d55; }
-body:not(:has(.appshell)) table.tkartu td, body:not(:has(.appshell)) table.tkartu th { border-bottom: 1px solid rgba(15, 23, 42, .07); }
-@media (max-width: 767px) { body:not(:has(.appshell)) table.tkartu tr { background: rgba(255, 255, 255, .9); border-color: rgba(15, 23, 42, .08); } }
-body:has(.appshell) .rbrow > .rbf, body:has(.appshell) .rbrow > .rbf + .rbf { margin-top: 0; }
+body:not(.di-app) table.tkartu thead th { background: #e8f6f1; color: #355d55; }
+body:not(.di-app) table.tkartu td, body:not(.di-app) table.tkartu th { border-bottom: 1px solid rgba(15, 23, 42, .07); }
+@media (max-width: 767px) { body:not(.di-app) table.tkartu tr { background: rgba(255, 255, 255, .9); border-color: rgba(15, 23, 42, .08); } }
+body.di-app .rbrow > .rbf, body.di-app .rbrow > .rbf + .rbf { margin-top: 0; }
 /* Kartu angka biasa (bukan beranda) tidak naik menimpa kepala atau tab di atasnya */
-body:has(.appshell) .stats:not(.dash) { margin-top: 0; }
+body.di-app .stats:not(.dash) { margin-top: 0; }
 
 /* ---------- JALUR KIRIMAN (halaman lacak): satu momen gerak, selebihnya tenang ---------- */
 .jalur { margin: 18px 0 8px; }
@@ -2414,58 +2414,58 @@ body:has(.appshell) .stats:not(.dash) { margin-top: 0; }
 
 /* ================= RAPIKAN KOMPONEN (audit tampilan per halaman) ================= */
 /* 1. Kolom pencarian: satu bentuk saja (ikon, kolom tanpa bingkai ganda, tombol Cari di dalam). */
-body:has(.appshell) :is(.searchcard, .dp-cari) input,
-body:has(.appshell) :is(.searchcard, .dp-cari) input[type=search] { border: 0 !important; box-shadow: none !important; background: transparent !important; min-height: 44px; padding-left: 46px; }
-body:has(.appshell) :is(.searchcard, .dp-cari) input:focus { box-shadow: none !important; }
-body:has(.appshell) :is(.searchcard, .dp-bar .dp-cari):focus-within { border-color: #36d1b0; box-shadow: 0 0 0 3px rgba(54, 209, 176, .22); }
+body.di-app :is(.searchcard, .dp-cari) input,
+body.di-app :is(.searchcard, .dp-cari) input[type=search] { border: 0 !important; box-shadow: none !important; background: transparent !important; min-height: 44px; padding-left: 46px; }
+body.di-app :is(.searchcard, .dp-cari) input:focus { box-shadow: none !important; }
+body.di-app :is(.searchcard, .dp-bar .dp-cari):focus-within { border-color: #36d1b0; box-shadow: 0 0 0 3px rgba(54, 209, 176, .22); }
 .dp-cari { position: relative; display: flex; align-items: center; } .dp-cari > svg { position: absolute; left: 16px; color: var(--muted); pointer-events: none; z-index: 1; }
 .dp-cari input { flex: 1; min-width: 0; margin: 0; }
 .dp-bar .dp-cari { border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
 /* 2. Tombol kirim pada formulir saringan = tombol utama (satu per formulir). */
-body:has(.appshell) form:is(.rbsek, .mvfilter) > .btn.ghost:last-child { background: var(--grad-teal, linear-gradient(135deg, #1d8a76, #4fbfa8)); color: #042a24; border-color: transparent; font-weight: 800; box-shadow: 0 8px 18px rgba(29, 138, 118, .3); }
+body.di-app form:is(.rbsek, .mvfilter) > .btn.ghost:last-child { background: var(--grad-teal, linear-gradient(135deg, #1d8a76, #4fbfa8)); color: #042a24; border-color: transparent; font-weight: 800; box-shadow: 0 8px 18px rgba(29, 138, 118, .3); }
 /* 3. Kotak centang dan pilihan bulat seragam. */
-body:has(.appshell) input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 24px; height: 24px; min-height: 0; margin: 0; border: 1.5px solid rgba(190, 245, 232, .45); border-radius: 8px; background: rgba(255, 255, 255, .06); display: inline-grid; place-content: center; cursor: pointer; transition: background .15s, border-color .15s; }
-body:has(.appshell) input[type=checkbox]::after { content: ""; width: 12px; height: 7px; border-left: 3px solid #042a24; border-bottom: 3px solid #042a24; transform: translateY(-1px) rotate(-45deg) scale(0); transition: transform .15s; }
-body:has(.appshell) input[type=checkbox]:checked { background: var(--aqua, #4fe3c1); border-color: var(--aqua, #4fe3c1); }
-body:has(.appshell) input[type=checkbox]:checked::after { transform: translateY(-1px) rotate(-45deg) scale(1); }
-body:has(.appshell) input[type=checkbox]:focus-visible { outline: 3px solid rgba(54, 209, 176, .45); outline-offset: 2px; }
-body:has(.appshell) .choice input[type=checkbox] { position: absolute; left: 14px; top: 14px; }
+body.di-app input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 24px; height: 24px; min-height: 0; margin: 0; border: 1.5px solid rgba(190, 245, 232, .45); border-radius: 8px; background: rgba(255, 255, 255, .06); display: inline-grid; place-content: center; cursor: pointer; transition: background .15s, border-color .15s; }
+body.di-app input[type=checkbox]::after { content: ""; width: 12px; height: 7px; border-left: 3px solid #042a24; border-bottom: 3px solid #042a24; transform: translateY(-1px) rotate(-45deg) scale(0); transition: transform .15s; }
+body.di-app input[type=checkbox]:checked { background: var(--aqua, #4fe3c1); border-color: var(--aqua, #4fe3c1); }
+body.di-app input[type=checkbox]:checked::after { transform: translateY(-1px) rotate(-45deg) scale(1); }
+body.di-app input[type=checkbox]:focus-visible { outline: 3px solid rgba(54, 209, 176, .45); outline-offset: 2px; }
+body.di-app .choice input[type=checkbox] { position: absolute; left: 14px; top: 14px; }
 /* 4. Pilih berkas: tombol bergaya, teks tidak mentah. */
-body:has(.appshell) input[type=file] { padding: 8px; min-height: 52px; color: var(--muted); }
-body:has(.appshell) input[type=file]::file-selector-button { margin-right: 12px; min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--grad-teal, linear-gradient(135deg, #1d8a76, #4fbfa8)); color: #042a24; font: 800 14px/1 inherit; cursor: pointer; }
+body.di-app input[type=file] { padding: 8px; min-height: 52px; color: var(--muted); }
+body.di-app input[type=file]::file-selector-button { margin-right: 12px; min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--grad-teal, linear-gradient(135deg, #1d8a76, #4fbfa8)); color: #042a24; font: 800 14px/1 inherit; cursor: pointer; }
 /* 5. Kolom pilihan (select): bingkai penuh, bukan putus-putus. */
-body:has(.appshell) select { border-style: solid !important; }
+body.di-app select { border-style: solid !important; }
 /* 6. Kartu angka ganjil: yang terakhir melebar penuh. Kolom angka di HP tetap dua. */
-body:has(.appshell) .stats > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+body.di-app .stats > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 420px) { .infogrid:not(.panjang):not(.tiga) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .infogrid.panjang { grid-template-columns: 1fr; } }
 .infogrid dt { text-transform: none; letter-spacing: 0; font-size: 12.5px; }
 /* 7. Huruf: nama orang tidak monospace; satuan kecil di samping angka juga tidak. */
 .resi b.no.nama, .rows .num small, .num small, .tim small { font-family: inherit; letter-spacing: 0; }
 /* 8. Baris isian bersebelahan: sejajar di bawah, label dua baris tidak menggeser kolom lain. */
-body:has(.appshell) .row { align-items: end; }
-body:has(.appshell) .row label.f { min-height: 2.6em; display: flex; align-items: flex-end; }
+body.di-app .row { align-items: end; }
+body.di-app .row label.f { min-height: 2.6em; display: flex; align-items: flex-end; }
 /* 9. Rentang tanggal: dua kolom sama lebar, tombol di bawahnya. */
 .rbrow.dua input[type=date] { min-width: 0; font-size: 15px; padding-inline: 12px; }
-@media (max-width: 560px) { body:has(.appshell) .stats.dash > :last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; } }
+@media (max-width: 560px) { body.di-app .stats.dash > :last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; } }
 /* Pemilih kustom (gudang, kota, provinsi) dan kartu pilihan: terbaca di tema malam. */
-body:has(.appshell) .cp-btn { border-style: solid; background: rgba(255, 255, 255, .07); border-color: rgba(190, 245, 232, .22); }
-body:has(.appshell) .cp-btn.kosong span { color: rgba(190, 245, 232, .62); }
-body:has(.appshell) .masukopt { background: rgba(255, 255, 255, .06); border-color: rgba(190, 245, 232, .22); }
-body:has(.appshell) .masukopt.on, body:has(.appshell) .masukopt:has(input:checked) { background: rgba(79, 227, 193, .16); border-color: var(--aqua, #4fe3c1); box-shadow: 0 10px 26px rgba(0, 0, 0, .25); color: #fff; }
-body:has(.appshell) .masukopt.on small, body:has(.appshell) .masukopt:has(input:checked) small { color: rgba(230, 255, 248, .85); }
+body.di-app .cp-btn { border-style: solid; background: rgba(255, 255, 255, .07); border-color: rgba(190, 245, 232, .22); }
+body.di-app .cp-btn.kosong span { color: rgba(190, 245, 232, .62); }
+body.di-app .masukopt { background: rgba(255, 255, 255, .06); border-color: rgba(190, 245, 232, .22); }
+body.di-app .masukopt.on, body.di-app .masukopt:has(input:checked) { background: rgba(79, 227, 193, .16); border-color: var(--aqua, #4fe3c1); box-shadow: 0 10px 26px rgba(0, 0, 0, .25); color: #fff; }
+body.di-app .masukopt.on small, body.di-app .masukopt:has(input:checked) small { color: rgba(230, 255, 248, .85); }
 
 /* Kartu ajakan (CTA) di publik: latar gradien tetap, teks tetap terang */
-body:not(:has(.appshell)) .card.ctaband { background: var(--grad-hero); color: #fff; border: 0; }
-body:not(:has(.appshell)) .card.ctaband h2 { color: #fff; }
-body:not(:has(.appshell)) .card.ctaband p { color: #e3f6f1; }
+body:not(.di-app) .card.ctaband { background: var(--grad-hero); color: #fff; border: 0; }
+body:not(.di-app) .card.ctaband h2 { color: #fff; }
+body:not(.di-app) .card.ctaband p { color: #e3f6f1; }
 
 /* ===== PEMILIH KOMPAK (PWA): segmen sebaris, tombol ringkas, panel melayang ===== */
 .cp-chips { display: flex; flex-wrap: nowrap; gap: 4px; padding: 4px; border-radius: 16px; background: color-mix(in srgb, var(--ink) 7%, transparent); border: 1px solid var(--line); }
 .cp-chips .cp-chip { flex: 1 1 0; min-width: 0; min-height: 42px; padding: 0 8px; border: 0; border-radius: 12px; background: transparent; font-size: 14.5px; line-height: 1.15; white-space: normal; text-align: center; box-shadow: none; }
 .cp-chips .cp-chip.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .18), inset 0 0 0 1.5px var(--teal-500, #2f9e8a); }
-body:has(.appshell) .cp-chips { background: rgba(0, 0, 0, .22); }
-body:has(.appshell) .cp-chips .cp-chip { background: transparent; border: 0; box-shadow: none; color: var(--muted); }
-body:has(.appshell) .cp-chips .cp-chip.on { background: var(--aqua); color: #03211b; box-shadow: var(--aqua-glow); }
+body.di-app .cp-chips { background: rgba(0, 0, 0, .22); }
+body.di-app .cp-chips .cp-chip { background: transparent; border: 0; box-shadow: none; color: var(--muted); }
+body.di-app .cp-chips .cp-chip.on { background: var(--aqua); color: #03211b; box-shadow: var(--aqua-glow); }
 .cp-btn { min-height: 48px; border-radius: 14px; padding: 8px 14px; }
 .cp-sheet { gap: 8px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); max-height: 70dvh; }
 .cp-head b { font-size: 15px; }
@@ -2481,8 +2481,8 @@ body:has(.appshell) .cp-chips .cp-chip.on { background: var(--aqua); color: #032
 
 /* ===== MODE APLIKASI (PWA terpasang): rasa aplikasi asli ===== */
 html { -webkit-tap-highlight-color: transparent; }
-body:has(.appshell) button, body:has(.appshell) a.btn, body:has(.appshell) .chip, body:has(.appshell) .cp-chip, body:has(.appshell) .tabbar a { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-body:has(.appshell) button:active:not(:disabled), body:has(.appshell) a.btn:active, body:has(.appshell) .tabbar a:active, body:has(.appshell) .cp-chip:active { transform: scale(.97); transition: transform .08s ease-out; }
+body.di-app button, body.di-app a.btn, body.di-app .chip, body.di-app .cp-chip, body.di-app .tabbar a { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.di-app button:active:not(:disabled), body.di-app a.btn:active, body.di-app .tabbar a:active, body.di-app .cp-chip:active { transform: scale(.97); transition: transform .08s ease-out; }
 @media (display-mode: standalone), (display-mode: minimal-ui) {
   html, body { overscroll-behavior-y: none; }
   /* status bar iOS tembus pandang: beri ruang agar judul tidak tertutup jam dan baterai */
@@ -2491,7 +2491,7 @@ body:has(.appshell) button:active:not(:disabled), body:has(.appshell) a.btn:acti
   .appshell .sidebar { padding-top: env(safe-area-inset-top); }
   body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 }
-@media (prefers-reduced-motion: reduce) { body:has(.appshell) button:active:not(:disabled) { transform: none; } }
+@media (prefers-reduced-motion: reduce) { body.di-app button:active:not(:disabled) { transform: none; } }
 
 /* =====================================================================================================
    PENATAAN (audit tampilan Des 2026): struktur rapi di komputer dan HP, tanpa warna baru (semua pakai token tema)
@@ -2499,54 +2499,54 @@ body:has(.appshell) button:active:not(:disabled), body:has(.appshell) a.btn:acti
    ===================================================================================================== */
 
 /* Menu samping: daftar menu menggulir sendiri, kartu pengguna dan tombol Keluar selalu terlihat di bawah */
-body:has(.appshell) .sidebar { overflow: hidden; }
-body:has(.appshell) .sidebar nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; margin: 0 -6px; padding: 0 6px 8px; }
-body:has(.appshell) .sidebar .who { position: static; flex: none; margin-top: 10px; padding-bottom: 0; background: transparent; }
+body.di-app .sidebar { overflow: hidden; }
+body.di-app .sidebar nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; margin: 0 -6px; padding: 0 6px 8px; }
+body.di-app .sidebar .who { position: static; flex: none; margin-top: 10px; padding-bottom: 0; background: transparent; }
 @media (min-width: 900px) and (max-height: 880px) {
-  body:has(.appshell) .sidebar { padding-top: 14px; padding-bottom: 12px; }
-  body:has(.appshell) .sidebar .logo { width: 124px; margin: 0 auto 10px; }
-  body:has(.appshell) .sidebar nav { gap: 3px; }
-  body:has(.appshell) .sidebar a.sn { padding: 10px 14px; }
+  body.di-app .sidebar { padding-top: 14px; padding-bottom: 12px; }
+  body.di-app .sidebar .logo { width: 124px; margin: 0 auto 10px; }
+  body.di-app .sidebar nav { gap: 3px; }
+  body.di-app .sidebar a.sn { padding: 10px 14px; }
 }
 
 /* Beranda per peran: kartu sebaris sama tinggi (tanpa lubang di bawah kartu yang lebih pendek); kartu ganjil terakhir selebar baris */
 @media (min-width: 900px) {
-  body:has(.appshell) .hubgrid { display: grid; column-count: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-  body:has(.appshell) .hubgrid > * { margin: 0; }
-  body:has(.appshell) .hubgrid > .span2, body:has(.appshell) .hubgrid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  body.di-app .hubgrid { display: grid; column-count: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  body.di-app .hubgrid > * { margin: 0; }
+  body.di-app .hubgrid > .span2, body.di-app .hubgrid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* Judul seksi di beranda tidak lagi menempel ke kartu di bawahnya */
-body:has(.appshell) .listcol > h2:first-child, body:has(.appshell) .listcol > h2 { margin: 14px 2px 2px !important; }
+body.di-app .listcol > h2:first-child, body.di-app .listcol > h2 { margin: 14px 2px 2px !important; }
 
 /* Baris isian formulir: label di atas, kontrol langsung di bawah label (bukan terdorong ke dasar baris) */
-body:has(.appshell) .rbrow > .rbf { grid-template-rows: auto; align-content: start; }
+body.di-app .rbrow > .rbf { grid-template-rows: auto; align-content: start; }
 /* Moda perjalanan (3 segmen) butuh lebar penuh di kartu dua kolom */
-@media (min-width: 900px) { body:has(.appshell) .rbrow.r32 { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 900px) { body.di-app .rbrow.r32 { grid-template-columns: minmax(0, 1fr); } }
 
 /* Formulir resi di komputer: dua kolom yang menumpuk sesuai tinggi isinya (tanpa kartu yang dipaksa sama tinggi dan menyisakan ruang kosong) */
 @media (min-width: 900px) {
-  body:has(.appshell) .rbform { align-items: start; }
-  body:has(.appshell) .rbkol { display: grid; gap: 16px; align-content: start; min-width: 0; }
-  body:has(.appshell) .rbkol > .kdbox { grid-column: auto; }
+  body.di-app .rbform { align-items: start; }
+  body.di-app .rbkol { display: grid; gap: 16px; align-content: start; min-width: 0; }
+  body.di-app .rbkol > .kdbox { grid-column: auto; }
 }
 /* Urutan bagian formulir resi tetap 1 sampai 5 di HP walau di komputer dikelompokkan dua kolom seimbang */
 @media (max-width: 899px) {
-  body:has(.appshell) .rbkol { display: contents; }
-  body:has(.appshell) #b1 { order: 1; } body:has(.appshell) #b2 { order: 2; } body:has(.appshell) #b3 { order: 3; } body:has(.appshell) #b4 { order: 4; } body:has(.appshell) #b5 { order: 5; }
-  body:has(.appshell) .rbform > .rbaksi { order: 9; }
+  body.di-app .rbkol { display: contents; }
+  body.di-app #b1 { order: 1; } body.di-app #b2 { order: 2; } body.di-app #b3 { order: 3; } body.di-app #b4 { order: 4; } body.di-app #b5 { order: 5; }
+  body.di-app .rbform > .rbaksi { order: 9; }
 }
 
 /* Rincian barang: kotak seragam dengan isian lain (tanpa garis bawaan browser), nama + jumlah sebaris, tombol dan petunjuk bertumpuk */
-body:has(.appshell) fieldset.rincian { border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px 14px; margin: 0; min-width: 0; display: grid; gap: 10px; background: rgba(0, 0, 0, .14); }
-body:has(.appshell) fieldset.rincian > legend { padding: 0 6px; }
-body:has(.appshell) .rincian .rincian-baris { display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 10px; }
-body:has(.appshell) .rincian .rincian-baris input { max-width: none !important; width: 100%; }
-body:has(.appshell) .rincian > .row { display: grid; gap: 8px; justify-items: start; }
+body.di-app fieldset.rincian { border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px 14px; margin: 0; min-width: 0; display: grid; gap: 10px; background: rgba(0, 0, 0, .14); }
+body.di-app fieldset.rincian > legend { padding: 0 6px; }
+body.di-app .rincian .rincian-baris { display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 10px; }
+body.di-app .rincian .rincian-baris input { max-width: none !important; width: 100%; }
+body.di-app .rincian > .row { display: grid; gap: 8px; justify-items: start; }
 
 /* Baris tombol di dalam kartu beranda: sama lebar, sejajar, satu baris teks; menumpuk bila layar sempit */
-body:has(.appshell) .hubcard > .row:has(> .btn) { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 10px; }
-body:has(.appshell) .hubcard > .row > .btn { justify-content: center; white-space: nowrap; width: 100%; }
+body.di-app .hubcard > .row:has(> .btn) { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 10px; }
+body.di-app .hubcard > .row > .btn { justify-content: center; white-space: nowrap; width: 100%; }
 /* Tinjau absen: foto berdampingan */
 .tj-foto { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
 .tj-foto figure { margin: 0; display: grid; gap: 4px; text-align: center; font-size: 12.5px; color: var(--muted); }
@@ -2555,15 +2555,15 @@ body:has(.appshell) .hubcard > .row > .btn { justify-content: center; white-spac
 
 /* Kontras beranda publik: tulisan terang tidak boleh berdiri di atas latar terang (arahan pemilik, Des 2026).
    Hanya menggelapkan latar kaca dan menebalkan warna teks, tanpa warna baru di luar token. */
-body:not(:has(.appshell)) .carousel { background: linear-gradient(180deg, rgba(6, 44, 38, .50), rgba(6, 44, 38, .82)); backdrop-filter: blur(6px); }
-body:not(:has(.appshell)) .ctext p { color: #effcf8; }
-body:not(:has(.appshell)) .ctext h3 { text-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
-body:not(:has(.appshell)) .btn[disabled], body:not(:has(.appshell)) .btn:disabled { opacity: 1; color: #0b4a40; background: linear-gradient(135deg, #bff0e4, #9fdfcf); box-shadow: none; }
-body:not(:has(.appshell)) .btn[disabled] svg, body:not(:has(.appshell)) .btn:disabled svg { color: #0b4a40; }
+body:not(.di-app) .carousel { background: linear-gradient(180deg, rgba(6, 44, 38, .50), rgba(6, 44, 38, .82)); backdrop-filter: blur(6px); }
+body:not(.di-app) .ctext p { color: #effcf8; }
+body:not(.di-app) .ctext h3 { text-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
+body:not(.di-app) .btn[disabled], body:not(.di-app) .btn:disabled { opacity: 1; color: #0b4a40; background: linear-gradient(135deg, #bff0e4, #9fdfcf); box-shadow: none; }
+body:not(.di-app) .btn[disabled] svg, body:not(.di-app) .btn:disabled svg { color: #0b4a40; }
 
 /* Indeks layanan: kartu 3 kolom perlu lebar desktop (main.wrap bukan "main > .wrap", jadi tertahan 640px). */
 @media (min-width: 1000px) {
-  body:not(:has(.appshell)) main.wrap:has(> section > .svcgrid) { max-width: 1040px; }
+  body:not(.di-app) main.wrap:has(> section > .svcgrid) { max-width: 1040px; }
 }
 
 /* ----- POD cetak (surat serah terima) ----- */
@@ -2612,7 +2612,7 @@ body:not(:has(.appshell)) .btn[disabled] svg, body:not(:has(.appshell)) .btn:dis
   --pub-teal-dark: #0b4d42;
   --pub-cta: #f28c28;
 }
-.theme-kamil-night, body:has(.appshell) {
+.theme-kamil-night, body.di-app {
   /* Tema Malam Kamil (/app) */
   --bg-gradient: linear-gradient(160deg, #0d5246 0%, #062c26 60%, #031a16 100%);
   --glass-bg: rgba(11, 43, 37, 0.72);
@@ -2647,22 +2647,22 @@ body:not(:has(.appshell)) .btn[disabled] svg, body:not(:has(.appshell)) .btn:dis
 
 /* Beranda Kasir: tombol aksi utama dan label angka yang terbaca (hasil tinjauan desain Stitch, tema tetap) */
 .kasir-buat { width: 100%; justify-content: center; font-size: 17px; }
-body:has(.appshell) .stats.dash .stat > .sl { color: var(--ink); opacity: .92; }
-body:has(.appshell) .stats.dash .stat .ssub { color: var(--teal-dark); }
+body.di-app .stats.dash .stat > .sl { color: var(--ink); opacity: .92; }
+body.di-app .stats.dash .stat .ssub { color: var(--teal-dark); }
 
 /* Beranda Kasir v2: arah barang jadi chip ringkas, tindak lanjut kosong jadi strip tenang, tombol Buat resi lebar penuh hanya di HP */
-body:has(.appshell) .arahbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
-body:has(.appshell) .arahkartu { display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; min-height: 44px; border-radius: 999px; flex: 0 1 auto; }
-body:has(.appshell) .arahkartu::before { display: none; }
-body:has(.appshell) .arahkartu .ai { width: 24px; height: 24px; border-radius: 50%; background: transparent; color: var(--ac); }
-body:has(.appshell) .arahkartu .at { margin: 0; font-size: 14px; font-weight: 700; }
-body:has(.appshell) .arahkartu b { order: 3; font: 700 14px/1 var(--mono, monospace); font-variant-numeric: tabular-nums; justify-self: auto; padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--ac) 22%, transparent); }
-body:has(.appshell) .arahkartu small { display: none; }
-body:has(.appshell) .arahkartu:hover { transform: none; }
-body:has(.appshell) .homebadge.zero { min-height: calc(44px / var(--z, 1)); padding: 8px 14px; border-radius: 14px; background: transparent; border: 1px solid var(--line); box-shadow: none; color: var(--muted); gap: 10px; }
-body:has(.appshell) .homebadge.zero .n { min-width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--st-ok) 22%, transparent); color: var(--st-ok); }
-body:has(.appshell) .homebadge.zero .t b { font-size: 14px; font-weight: 600; color: var(--ink); }
-body:has(.appshell) .homebadge.zero small { display: none; }
+body.di-app .arahbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+body.di-app .arahkartu { display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; min-height: 44px; border-radius: 999px; flex: 0 1 auto; }
+body.di-app .arahkartu::before { display: none; }
+body.di-app .arahkartu .ai { width: 24px; height: 24px; border-radius: 50%; background: transparent; color: var(--ac); }
+body.di-app .arahkartu .at { margin: 0; font-size: 14px; font-weight: 700; }
+body.di-app .arahkartu b { order: 3; font: 700 14px/1 var(--mono, monospace); font-variant-numeric: tabular-nums; justify-self: auto; padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--ac) 22%, transparent); }
+body.di-app .arahkartu small { display: none; }
+body.di-app .arahkartu:hover { transform: none; }
+body.di-app .homebadge.zero { min-height: calc(44px / var(--z, 1)); padding: 8px 14px; border-radius: 14px; background: transparent; border: 1px solid var(--line); box-shadow: none; color: var(--muted); gap: 10px; }
+body.di-app .homebadge.zero .n { min-width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--st-ok) 22%, transparent); color: var(--st-ok); }
+body.di-app .homebadge.zero .t b { font-size: 14px; font-weight: 600; color: var(--ink); }
+body.di-app .homebadge.zero small { display: none; }
 @media (min-width: 1024px) { .kasir-buat { width: auto; align-self: flex-end; } }
 
 /* Gudang: tab berupa tautan, daftar pilih, tinggi sentuh 44px */
@@ -2698,26 +2698,26 @@ body:has(.appshell) .homebadge.zero small { display: none; }
 @media (prefers-reduced-motion: reduce) { .scan-sukses, .scan-centang { animation: none; } }
 
 /* Keterbacaan desktop situs publik (Des 2026): teks redup dan tautan remah roti lebih gelap, ukuran sedikit lebih besar. Hanya memakai nada token yang sudah ada. */
-body:not(:has(.appshell)) {
+body:not(.di-app) {
   --muted: #3b5a53;
 }
-body:not(:has(.appshell)) .hint,
-body:not(:has(.appshell)) .muted,
-body:not(:has(.appshell)) .card p { color: #35544d; }
-body:not(:has(.appshell)) .crumbs { font-size: 15px; color: #35544d; }
-body:not(:has(.appshell)) .crumbs a { color: #0b6a58; }
+body:not(.di-app) .hint,
+body:not(.di-app) .muted,
+body:not(.di-app) .card p { color: #35544d; }
+body:not(.di-app) .crumbs { font-size: 15px; color: #35544d; }
+body:not(.di-app) .crumbs a { color: #0b6a58; }
 @media (min-width: 900px) {
-  body:not(:has(.appshell)) .hint,
-  body:not(:has(.appshell)) .card p { font-size: 15.5px; line-height: 1.55; }
+  body:not(.di-app) .hint,
+  body:not(.di-app) .card p { font-size: 15.5px; line-height: 1.55; }
 }
-body:not(:has(.appshell)) .sosmed.big a { color: #0b6a58; }
+body:not(.di-app) .sosmed.big a { color: #0b6a58; }
 
 /* AKAR MASALAH tulisan hilang di Mac/Windows mode gelap (Des 2026): token gelap (--ink, --card, --bg) membalik warna teks jadi terang, padahal latar situs publik tetap mint terang. Situs publik dirancang terang, jadi di mode gelap tetap pakai token terang. Aplikasi petugas (/app) punya tema gelap sendiri dan tidak terpengaruh. */
-body:not(:has(.appshell)) {
+body:not(.di-app) {
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  body:not(:has(.appshell)) {
+  body:not(.di-app) {
     --bg: #f2f9f7; --card: #ffffff; --ink: #0c2924; --muted: #3b5a53; --line: #d5e8e3;
     --teal: var(--teal-600); --teal-dark: var(--teal-800); --teal-soft: #e3f6f1;
     --danger: #b3261e; --danger-bg: #fdecea; --ok-bg: #e3f6f1; --ok-ink: #0b4d42;
@@ -2730,9 +2730,9 @@ body:not(:has(.appshell)) {
 /* Tautan kartu harus blok: bila inline, kilau kaca (::before) hanya selebar beberapa piksel dan tampil sebagai pita putih menimpa teks (daftar Panduan). :where() agar kelas yang sudah menentukan display (grid, flex) tetap menang. */
 :where(a.card) { display: block; }
 /* Harga di kartu rute: teal pekat agar kontras cukup. */
-body:not(:has(.appshell)) .rc-price b { color: var(--teal-700); }
+body:not(.di-app) .rc-price b { color: var(--teal-700); }
 @media (prefers-color-scheme: dark) {
-  body:not(:has(.appshell)) .ticker { background: rgba(255, 255, 255, .66); }
+  body:not(.di-app) .ticker { background: rgba(255, 255, 255, .66); }
 }
 
 /* =====================================================================
@@ -2740,23 +2740,23 @@ body:not(:has(.appshell)) .rc-price b { color: var(--teal-700); }
    dan rapat agar tidak memakan halaman, seperti aplikasi kerja profesional. Hanya ukuran; warna tetap token Tema Malam Kamil.
    Sasaran sentuh tetap >= 40px di HP.
    ===================================================================== */
-body:has(.appshell) .btn { min-height: 46px; padding: 8px 16px; font-size: 15px; border-radius: 12px; gap: 8px; box-shadow: none; }
-body:has(.appshell) .btn:not(.ghost):not(.green):not(.danger):not(.sm.ghost) { box-shadow: 0 4px 14px rgba(94, 234, 212, .18); }
-body:has(.appshell) .btn.sm { min-height: 40px; padding: 6px 12px; font-size: 14px; border-radius: 10px; }
-body:has(.appshell) .card, body:has(.appshell) .hubcard, body:has(.appshell) .arahkartu, body:has(.appshell) .sumtile { padding: 12px 14px; border-radius: 14px; }
-body:has(.appshell) .card.resi { padding: 10px 12px; }
-body:has(.appshell) .stat { padding: 10px 12px; border-radius: 14px; }
-body:has(.appshell) .pill { font-size: 12px; font-weight: 700; padding: 2px 9px; gap: 5px; line-height: 1.5; }
-body:has(.appshell) .pghead h1, body:has(.appshell) main h1 { font-size: clamp(19px, 2.4vw, 24px); }
-body:has(.appshell) main h2 { font-size: clamp(15px, 1.9vw, 18px); }
-body:has(.appshell) .stack { gap: 10px; }
-body:has(.appshell) .fstack { gap: 8px; }
-body:has(.appshell) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), body:has(.appshell) select { min-height: 42px; padding: 8px 12px; font-size: 15px; border-radius: 10px; }
+body.di-app .btn { min-height: 46px; padding: 8px 16px; font-size: 15px; border-radius: 12px; gap: 8px; box-shadow: none; }
+body.di-app .btn:not(.ghost):not(.green):not(.danger):not(.sm.ghost) { box-shadow: 0 4px 14px rgba(94, 234, 212, .18); }
+body.di-app .btn.sm { min-height: 40px; padding: 6px 12px; font-size: 14px; border-radius: 10px; }
+body.di-app .card, body.di-app .hubcard, body.di-app .arahkartu, body.di-app .sumtile { padding: 12px 14px; border-radius: 14px; }
+body.di-app .card.resi { padding: 10px 12px; }
+body.di-app .stat { padding: 10px 12px; border-radius: 14px; }
+body.di-app .pill { font-size: 12px; font-weight: 700; padding: 2px 9px; gap: 5px; line-height: 1.5; }
+body.di-app .pghead h1, body.di-app main h1 { font-size: clamp(19px, 2.4vw, 24px); }
+body.di-app main h2 { font-size: clamp(15px, 1.9vw, 18px); }
+body.di-app .stack { gap: 10px; }
+body.di-app .fstack { gap: 8px; }
+body.di-app input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), body.di-app select { min-height: 42px; padding: 8px 12px; font-size: 15px; border-radius: 10px; }
 @media (min-width: 768px) {
   /* Di komputer tombol tidak memenuhi lebar halaman. */
-  body:has(.appshell) .btn:not(.sm):not(.block) { width: fit-content; min-width: 150px; min-height: 40px; }
-  body:has(.appshell) .btn.sm { min-height: 34px; }
-  body:has(.appshell) .card, body:has(.appshell) .hubcard { padding: 12px 16px; }
+  body.di-app .btn:not(.sm):not(.block) { width: fit-content; min-width: 150px; min-height: 40px; }
+  body.di-app .btn.sm { min-height: 34px; }
+  body.di-app .card, body.di-app .hubcard { padding: 12px 16px; }
 }
 
 /* =========================================================================================
@@ -2765,7 +2765,7 @@ body:has(.appshell) input:not([type="checkbox"]):not([type="radio"]):not([type="
    Blok ini sengaja ada PALING AKHIR sehingga menimpa semua aturan tema malam di atas. Status: amber menunggu,
    biru diproses, indigo perjalanan, hijau selesai, merah bermasalah.
    ========================================================================================= */
-body:has(.appshell) {
+body.di-app {
   color-scheme: light;
   --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --rim: #e2e8f0;
   --teal: #059669; --teal-dark: #065f46; --teal-soft: #ecfdf5; --teal-700: #047857; --teal-800: #065f46; --teal-900: #064e3b;
@@ -2779,148 +2779,148 @@ body:has(.appshell) {
   background: #f8fafc; background-attachment: scroll; color: var(--ink);
 }
 /* kartu */
-body:has(.appshell) .card, body:has(.appshell) .hubcard, body:has(.appshell) .stat, body:has(.appshell) .arahkartu, body:has(.appshell) .sumtile,
-body:has(.appshell) .ui-glass, body:has(.appshell) .fcard, body:has(.appshell) .fdonebox, body:has(.appshell) .admgrid {
+body.di-app .card, body.di-app .hubcard, body.di-app .stat, body.di-app .arahkartu, body.di-app .sumtile,
+body.di-app .ui-glass, body.di-app .fcard, body.di-app .fdonebox, body.di-app .admgrid {
   background: #fff; border: 1px solid #e2e8f0; border-top-color: #e2e8f0; border-radius: 16px; color: var(--ink);
   -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 1px 2px rgba(15, 23, 42, .06);
 }
-body:has(.appshell) .admgrid .admcard { border-top-color: #eef2f7; }
-body:has(.appshell) .stat b { background: none; -webkit-text-fill-color: currentColor; color: #0f172a; }
-body:has(.appshell) .stat .si, body:has(.appshell) .hi, body:has(.appshell) .admcard .ic, body:has(.appshell) .pgi, body:has(.appshell) .gl-ik {
+body.di-app .admgrid .admcard { border-top-color: #eef2f7; }
+body.di-app .stat b { background: none; -webkit-text-fill-color: currentColor; color: #0f172a; }
+body.di-app .stat .si, body.di-app .hi, body.di-app .admcard .ic, body.di-app .pgi, body.di-app .gl-ik {
   background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; box-shadow: none;
 }
-body:has(.appshell) .stat.warm .si, body:has(.appshell) .hi.warm { background: #fffbeb; border-color: #fde68a; color: #b45309; box-shadow: none; }
-body:has(.appshell) .stats.dash .stat > .sl { color: #475569; opacity: 1; }
-body:has(.appshell) .stats.dash .stat .ssub, body:has(.appshell) .stats.dash .stat.warm .ssub { color: #64748b; }
-body:has(.appshell) .sech, body:has(.appshell) h2.sech { color: #0f172a; }
-body:has(.appshell) a.card:hover, body:has(.appshell) a.resi:hover { border-color: #6ee7b7; }
+body.di-app .stat.warm .si, body.di-app .hi.warm { background: #fffbeb; border-color: #fde68a; color: #b45309; box-shadow: none; }
+body.di-app .stats.dash .stat > .sl { color: #475569; opacity: 1; }
+body.di-app .stats.dash .stat .ssub, body.di-app .stats.dash .stat.warm .ssub { color: #64748b; }
+body.di-app .sech, body.di-app h2.sech { color: #0f172a; }
+body.di-app a.card:hover, body.di-app a.resi:hover { border-color: #6ee7b7; }
 /* header ringkas emerald */
-body:has(.appshell) .shead { background: linear-gradient(135deg, #047857 0%, #059669 60%, #10b981 100%); color: #fff; }
-body:has(.appshell) .shead::after { background: rgba(255, 255, 255, .08); }
+body.di-app .shead { background: linear-gradient(135deg, #047857 0%, #059669 60%, #10b981 100%); color: #fff; }
+body.di-app .shead::after { background: rgba(255, 255, 255, .08); }
 /* tombol */
-body:has(.appshell) .btn:not(.ghost):not(.green):not(.danger):not(.sm.ghost) { background: #059669; color: #fff; border-color: transparent; box-shadow: 0 1px 2px rgba(5, 150, 105, .3); }
-body:has(.appshell) .btn:not(.ghost):not(.green):not(.danger):not(.sm.ghost):hover { background: #047857; }
-body:has(.appshell) .btn.ghost { background: #fff; border: 1.5px solid #cbd5e1; color: #0f172a; box-shadow: none; }
-body:has(.appshell) .btn.danger { background: #be123c; color: #fff; }
-body:has(.appshell) form:is(.rbsek, .mvfilter) > .btn.ghost:last-child { background: #059669; color: #fff; }
+body.di-app .btn:not(.ghost):not(.green):not(.danger):not(.sm.ghost) { background: #059669; color: #fff; border-color: transparent; box-shadow: 0 1px 2px rgba(5, 150, 105, .3); }
+body.di-app .btn:not(.ghost):not(.green):not(.danger):not(.sm.ghost):hover { background: #047857; }
+body.di-app .btn.ghost { background: #fff; border: 1.5px solid #cbd5e1; color: #0f172a; box-shadow: none; }
+body.di-app .btn.danger { background: #be123c; color: #fff; }
+body.di-app form:is(.rbsek, .mvfilter) > .btn.ghost:last-child { background: #059669; color: #fff; }
 /* input */
-body:has(.appshell) input:not([type=checkbox]):not([type=radio]), body:has(.appshell) select, body:has(.appshell) textarea {
+body.di-app input:not([type=checkbox]):not([type=radio]), body.di-app select, body.di-app textarea {
   background: #fff; border: 1.5px solid #cbd5e1; color: #0f172a;
 }
-body:has(.appshell) input::placeholder, body:has(.appshell) textarea::placeholder { color: #94a3b8; }
-body:has(.appshell) input:focus, body:has(.appshell) select:focus, body:has(.appshell) textarea:focus { border-color: #059669; box-shadow: 0 0 0 3px rgba(5, 150, 105, .2); }
-body:has(.appshell) input[type=checkbox] { border-color: #94a3b8; background: #fff; }
-body:has(.appshell) input[type=checkbox]:checked { background: #059669; border-color: #059669; }
-body:has(.appshell) input[type=checkbox]::after { border-color: #fff; }
-body:has(.appshell) input[type=checkbox]:focus-visible { outline-color: rgba(5, 150, 105, .45); }
-body:has(.appshell) input[type=file]::file-selector-button { background: #059669; color: #fff; }
-body:has(.appshell) .cp-btn { background: #fff; border-color: #cbd5e1; }
-body:has(.appshell) .cp-btn.kosong span, body:has(.appshell) .cp-btn .cp-ph { color: #94a3b8; }
-body:has(.appshell) :is(.searchcard, .dp-bar .dp-cari):focus-within { border-color: #059669; box-shadow: 0 0 0 3px rgba(5, 150, 105, .18); }
-body:has(.appshell) fieldset.rincian { background: #f8fafc; }
+body.di-app input::placeholder, body.di-app textarea::placeholder { color: #94a3b8; }
+body.di-app input:focus, body.di-app select:focus, body.di-app textarea:focus { border-color: #059669; box-shadow: 0 0 0 3px rgba(5, 150, 105, .2); }
+body.di-app input[type=checkbox] { border-color: #94a3b8; background: #fff; }
+body.di-app input[type=checkbox]:checked { background: #059669; border-color: #059669; }
+body.di-app input[type=checkbox]::after { border-color: #fff; }
+body.di-app input[type=checkbox]:focus-visible { outline-color: rgba(5, 150, 105, .45); }
+body.di-app input[type=file]::file-selector-button { background: #059669; color: #fff; }
+body.di-app .cp-btn { background: #fff; border-color: #cbd5e1; }
+body.di-app .cp-btn.kosong span, body.di-app .cp-btn .cp-ph { color: #94a3b8; }
+body.di-app :is(.searchcard, .dp-bar .dp-cari):focus-within { border-color: #059669; box-shadow: 0 0 0 3px rgba(5, 150, 105, .18); }
+body.di-app fieldset.rincian { background: #f8fafc; }
 /* chip dan pilihan kartu */
-body:has(.appshell) .chip, body:has(.appshell) .fchip, body:has(.appshell) .cp-chips button, body:has(.appshell) .masukopt, body:has(.appshell) .kchip, body:has(.appshell) .paper {
+body.di-app .chip, body.di-app .fchip, body.di-app .cp-chips button, body.di-app .masukopt, body.di-app .kchip, body.di-app .paper {
   background: #fff; border-color: #cbd5e1; color: #334155;
 }
-body:has(.appshell) .chip.on, body:has(.appshell) .fchip.on, body:has(.appshell) .fchip[aria-selected=true], body:has(.appshell) .cp-chips button[aria-pressed=true],
-body:has(.appshell) .cp-chips button.on, body:has(.appshell) .cp-chips button[aria-checked=true] { background: #059669; color: #fff; border-color: transparent; box-shadow: none; }
-body:has(.appshell) .masukopt.on, body:has(.appshell) .masukopt:has(input:checked), body:has(.appshell) .kchip.on, body:has(.appshell) .kchip:has(input:checked), body:has(.appshell) .paper.on, body:has(.appshell) .arahkartu.on {
+body.di-app .chip.on, body.di-app .fchip.on, body.di-app .fchip[aria-selected=true], body.di-app .cp-chips button[aria-pressed=true],
+body.di-app .cp-chips button.on, body.di-app .cp-chips button[aria-checked=true] { background: #059669; color: #fff; border-color: transparent; box-shadow: none; }
+body.di-app .masukopt.on, body.di-app .masukopt:has(input:checked), body.di-app .kchip.on, body.di-app .kchip:has(input:checked), body.di-app .paper.on, body.di-app .arahkartu.on {
   background: #ecfdf5; border-color: #059669; color: #065f46; box-shadow: none;
 }
-body:has(.appshell) .masukopt small, body:has(.appshell) .paper small { color: #64748b; }
-body:has(.appshell) .masukopt.on small, body:has(.appshell) .masukopt:has(input:checked) small, body:has(.appshell) .paper.on small { color: #047857; }
-body:has(.appshell) .masukopt .ci { background: #059669; color: #fff; }
-body:has(.appshell) .cp-chips { background: #f1f5f9; }
-body:has(.appshell) .cp-chips .cp-chip { color: #475569; }
-body:has(.appshell) .cp-chips .cp-chip.on { background: #059669; color: #fff; box-shadow: none; }
-body:has(.appshell) .arahkartu small, body:has(.appshell) .arahkartu span, body:has(.appshell) .sumtile small { color: #64748b; }
-body:has(.appshell) .sumtile b { color: #0f172a; }
+body.di-app .masukopt small, body.di-app .paper small { color: #64748b; }
+body.di-app .masukopt.on small, body.di-app .masukopt:has(input:checked) small, body.di-app .paper.on small { color: #047857; }
+body.di-app .masukopt .ci { background: #059669; color: #fff; }
+body.di-app .cp-chips { background: #f1f5f9; }
+body.di-app .cp-chips .cp-chip { color: #475569; }
+body.di-app .cp-chips .cp-chip.on { background: #059669; color: #fff; box-shadow: none; }
+body.di-app .arahkartu small, body.di-app .arahkartu span, body.di-app .sumtile small { color: #64748b; }
+body.di-app .sumtile b { color: #0f172a; }
 /* kapsul status semantik */
-body:has(.appshell) .pill, body:has(.appshell) .tag, body:has(.appshell) .itemchip { background: #f1f5f9; color: #334155; border-color: #e2e8f0; }
-body:has(.appshell) .pill.done, body:has(.appshell) .hubalert.ok, body:has(.appshell) .itemchip.ok, body:has(.appshell) .ui-pill.ok { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
-body:has(.appshell) .pill.sea, body:has(.appshell) .pill.part, body:has(.appshell) .tag.moda { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; }
-body:has(.appshell) .pill.go, body:has(.appshell) .ui-pill.go { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
-body:has(.appshell) .pill.new, body:has(.appshell) .pill.tiba, body:has(.appshell) .pill.warn, body:has(.appshell) .pill.wait, body:has(.appshell) .ui-pill.wait,
-body:has(.appshell) .tag.corp, body:has(.appshell) .fage, body:has(.appshell) .hubalert.warn, body:has(.appshell) .itemchip.warn { background: #fffbeb; color: #b45309; border-color: #fde68a; }
-body:has(.appshell) .pill.late, body:has(.appshell) .pill.bad, body:has(.appshell) .ui-pill.bad, body:has(.appshell) .fcard.danger .fage { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
-body:has(.appshell) .pill::before { box-shadow: none; }
-body:has(.appshell) .card.resi { border-left: 4px solid #34d399; }
-body:has(.appshell) .card.resi.st-new { border-left-color: #f59e0b; }
-body:has(.appshell) .card.resi.st-sea { border-left-color: #6366f1; }
-body:has(.appshell) .card.resi.st-done { border-left-color: #94a3b8; }
-body:has(.appshell) .card.resi .prog { background: #e2e8f0; }
-body:has(.appshell) .card.resi .prog i { background: #10b981; box-shadow: none; }
-body:has(.appshell) .fcard { border-left-color: #f59e0b; }
+body.di-app .pill, body.di-app .tag, body.di-app .itemchip { background: #f1f5f9; color: #334155; border-color: #e2e8f0; }
+body.di-app .pill.done, body.di-app .hubalert.ok, body.di-app .itemchip.ok, body.di-app .ui-pill.ok { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+body.di-app .pill.sea, body.di-app .pill.part, body.di-app .tag.moda { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; }
+body.di-app .pill.go, body.di-app .ui-pill.go { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+body.di-app .pill.new, body.di-app .pill.tiba, body.di-app .pill.warn, body.di-app .pill.wait, body.di-app .ui-pill.wait,
+body.di-app .tag.corp, body.di-app .fage, body.di-app .hubalert.warn, body.di-app .itemchip.warn { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+body.di-app .pill.late, body.di-app .pill.bad, body.di-app .ui-pill.bad, body.di-app .fcard.danger .fage { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+body.di-app .pill::before { box-shadow: none; }
+body.di-app .card.resi { border-left: 4px solid #34d399; }
+body.di-app .card.resi.st-new { border-left-color: #f59e0b; }
+body.di-app .card.resi.st-sea { border-left-color: #6366f1; }
+body.di-app .card.resi.st-done { border-left-color: #94a3b8; }
+body.di-app .card.resi .prog { background: #e2e8f0; }
+body.di-app .card.resi .prog i { background: #10b981; box-shadow: none; }
+body.di-app .fcard { border-left-color: #f59e0b; }
 /* kode, log, daftar */
-body:has(.appshell) .kodeparts code, body:has(.appshell) main code { background: #f1f5f9; border-color: #e2e8f0; color: #0f172a; font-weight: 700; }
-body:has(.appshell) .mlog li, body:has(.appshell) .cand form, body:has(.appshell) .riwayatscan li, body:has(.appshell) .shiplist li, body:has(.appshell) .pend { background: #f8fafc; color: #0f172a; border-color: #e2e8f0; }
-body:has(.appshell) .mlog li.bad { background: #fff1f2; color: #be123c; }
-body:has(.appshell) .mlog li.ok { background: #ecfdf5; color: #047857; }
-body:has(.appshell) .empty, body:has(.appshell) .kosong, body:has(.appshell) .kosong-kartu { background: #fff; border-color: #cbd5e1; color: #475569; }
-body:has(.appshell) .empty .ico { filter: none; }
-body:has(.appshell) .banner, body:has(.appshell) .alerts li.warn, body:has(.appshell) .kpi.warn, body:has(.appshell) .warnbox { background: #fffbeb; border-color: #fde68a; color: #92400e; }
-body:has(.appshell) .ui-alert { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
-body:has(.appshell) .ui-alert.info { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
-body:has(.appshell) .ui-alert b { color: #0f172a; } body:has(.appshell) .ui-alert small { color: #475569; }
-body:has(.appshell) .ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
-body:has(.appshell) .err { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
-body:has(.appshell) .backlink { background: #fff; border: 1px solid #e2e8f0; color: #0f172a; }
+body.di-app .kodeparts code, body.di-app main code { background: #f1f5f9; border-color: #e2e8f0; color: #0f172a; font-weight: 700; }
+body.di-app .mlog li, body.di-app .cand form, body.di-app .riwayatscan li, body.di-app .shiplist li, body.di-app .pend { background: #f8fafc; color: #0f172a; border-color: #e2e8f0; }
+body.di-app .mlog li.bad { background: #fff1f2; color: #be123c; }
+body.di-app .mlog li.ok { background: #ecfdf5; color: #047857; }
+body.di-app .empty, body.di-app .kosong, body.di-app .kosong-kartu { background: #fff; border-color: #cbd5e1; color: #475569; }
+body.di-app .empty .ico { filter: none; }
+body.di-app .banner, body.di-app .alerts li.warn, body.di-app .kpi.warn, body.di-app .warnbox { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+body.di-app .ui-alert { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+body.di-app .ui-alert.info { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+body.di-app .ui-alert b { color: #0f172a; } body.di-app .ui-alert small { color: #475569; }
+body.di-app .ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+body.di-app .err { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+body.di-app .backlink { background: #fff; border: 1px solid #e2e8f0; color: #0f172a; }
 /* menu bawah dan sidebar */
-body:has(.appshell) .tabbar { background: rgba(255, 255, 255, .97); border: 1px solid #e2e8f0; box-shadow: 0 8px 28px rgba(15, 23, 42, .14); -webkit-backdrop-filter: none; backdrop-filter: none; }
-body:has(.appshell) .tab { color: #64748b; }
-body:has(.appshell) .tab.on { color: #047857; }
-body:has(.appshell) .tab.on .ti { background: #ecfdf5; box-shadow: none; }
-body:has(.appshell) .tab.on::after { background: #059669; box-shadow: none; }
-body:has(.appshell) .tabbar .tab.featured .ti, body:has(.appshell) .tabbar .tab.featured.on .ti { background: #059669; color: #fff; box-shadow: 0 8px 20px rgba(5, 150, 105, .4), 0 0 0 5px #fff; }
-body:has(.appshell) .sidebar { background: #fff; border-right: 1px solid #e2e8f0; color: #0f172a; }
-body:has(.appshell) .sidebar a.sn, body:has(.appshell) .sidebar .sn { color: #334155; }
-body:has(.appshell) .sidebar .sn:hover { background: #f1f5f9; }
-body:has(.appshell) .sidebar .sn.on { background: #ecfdf5; box-shadow: inset 3px 0 0 #059669; color: #047857; }
+body.di-app .tabbar { background: rgba(255, 255, 255, .97); border: 1px solid #e2e8f0; box-shadow: 0 8px 28px rgba(15, 23, 42, .14); -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.di-app .tab { color: #64748b; }
+body.di-app .tab.on { color: #047857; }
+body.di-app .tab.on .ti { background: #ecfdf5; box-shadow: none; }
+body.di-app .tab.on::after { background: #059669; box-shadow: none; }
+body.di-app .tabbar .tab.featured .ti, body.di-app .tabbar .tab.featured.on .ti { background: #059669; color: #fff; box-shadow: 0 8px 20px rgba(5, 150, 105, .4), 0 0 0 5px #fff; }
+body.di-app .sidebar { background: #fff; border-right: 1px solid #e2e8f0; color: #0f172a; }
+body.di-app .sidebar a.sn, body.di-app .sidebar .sn { color: #334155; }
+body.di-app .sidebar .sn:hover { background: #f1f5f9; }
+body.di-app .sidebar .sn.on { background: #ecfdf5; box-shadow: inset 3px 0 0 #059669; color: #047857; }
 /* jendela, tabel, toast */
-body:has(.appshell) .mdlbox, body:has(.appshell) .ui-sheet > .box { background: #fff; border: 1px solid #e2e8f0; color: #0f172a; }
-body:has(.appshell) .mdlgrip, body:has(.appshell) .ui-sheet .grip { background: #cbd5e1; }
-body:has(.appshell) .mdlx { background: #f1f5f9; color: #0f172a; }
-body:has(.appshell) .ui-sheet > .back { background: rgba(15, 23, 42, .45); }
-body:has(.appshell) table.tkartu thead th { background: #f1f5f9; color: #334155; }
-body:has(.appshell) .toast { background: #0f172a; color: #fff; }
-body:has(.appshell) .toast.err { background: #be123c; color: #fff; }
-body:has(.appshell) .muted, body:has(.appshell) .hint, body:has(.appshell) small { color: #64748b; }
-body:has(.appshell) a:not(.btn):not(.tab):not(.sn):not(.chip):not(.card):not(.rowlink) { color: #047857; }
+body.di-app .mdlbox, body.di-app .ui-sheet > .box { background: #fff; border: 1px solid #e2e8f0; color: #0f172a; }
+body.di-app .mdlgrip, body.di-app .ui-sheet .grip { background: #cbd5e1; }
+body.di-app .mdlx { background: #f1f5f9; color: #0f172a; }
+body.di-app .ui-sheet > .back { background: rgba(15, 23, 42, .45); }
+body.di-app table.tkartu thead th { background: #f1f5f9; color: #334155; }
+body.di-app .toast { background: #0f172a; color: #fff; }
+body.di-app .toast.err { background: #be123c; color: #fff; }
+body.di-app .muted, body.di-app .hint, body.di-app small { color: #64748b; }
+body.di-app a:not(.btn):not(.tab):not(.sn):not(.chip):not(.card):not(.rowlink) { color: #047857; }
 
 /* ---- Perbaikan tema terang (hasil tangkapan layar Des 2026): sisa warna tema malam di sidebar dan pencarian ---- */
-body:has(.appshell) .sidebar .sn-sec { color: #64748b; }
-body:has(.appshell) .sidebar .who { border-top: 1px solid #e2e8f0; }
-body:has(.appshell) .sidebar .whorow b { color: #0f172a; }
-body:has(.appshell) .sidebar .whorow small { color: #475569; }
-body:has(.appshell) .sidebar .sout { color: #be123c; border: 1.5px solid #fecdd3; background: #fff; }
-body:has(.appshell) .sidebar .sout:hover { background: #fff1f2; border-color: #fda4af; }
-body:has(.appshell) .dp-cari { gap: 0; padding: 0; }
-body:has(.appshell) .dp-cari > svg { left: 14px; }
-body:has(.appshell) .dp-cari input[type=search] { padding-left: 44px !important; width: 100%; }
-body:has(.appshell) .searchcard input { padding-left: 48px !important; }
+body.di-app .sidebar .sn-sec { color: #64748b; }
+body.di-app .sidebar .who { border-top: 1px solid #e2e8f0; }
+body.di-app .sidebar .whorow b { color: #0f172a; }
+body.di-app .sidebar .whorow small { color: #475569; }
+body.di-app .sidebar .sout { color: #be123c; border: 1.5px solid #fecdd3; background: #fff; }
+body.di-app .sidebar .sout:hover { background: #fff1f2; border-color: #fda4af; }
+body.di-app .dp-cari { gap: 0; padding: 0; }
+body.di-app .dp-cari > svg { left: 14px; }
+body.di-app .dp-cari input[type=search] { padding-left: 44px !important; width: 100%; }
+body.di-app .searchcard input { padding-left: 48px !important; }
 /* Aksi utama tidak lagi oranye (oranye hanya untuk peringatan): satu gaya zamrud */
-body:has(.appshell) :is(.hubquick a:first-child, .mcta) { background: #059669; color: #fff; border: 0; box-shadow: 0 1px 2px rgba(5, 150, 105, .3); }
-body:has(.appshell) .hubquick a:not(:first-child) { color: #0f172a; }
-body:has(.appshell) .hubquick a { font-size: 14px; }
-body:has(.appshell) .hubquick a:first-child, body:has(.appshell) .hubquick a:first-child * { color: #fff; }
+body.di-app :is(.hubquick a:first-child, .mcta) { background: #059669; color: #fff; border: 0; box-shadow: 0 1px 2px rgba(5, 150, 105, .3); }
+body.di-app .hubquick a:not(:first-child) { color: #0f172a; }
+body.di-app .hubquick a { font-size: 14px; }
+body.di-app .hubquick a:first-child, body.di-app .hubquick a:first-child * { color: #fff; }
 /* Lencana prioritas dan legenda grafik: terbaca di tema terang */
-body:has(.appshell) .homebadge { background: #fff; color: #0f172a; border: 1px solid #e2e8f0; border-left: 4px solid #94a3b8; box-shadow: var(--shadow-sm, 0 1px 2px rgba(15, 23, 42, .06)); }
-body:has(.appshell) .homebadge.perlu { background: #fffbeb; border-color: #fde68a; border-left-color: #d97706; }
-body:has(.appshell) .homebadge b, body:has(.appshell) .homebadge small { color: #0f172a; display: block; }
-body:has(.appshell) .homebadge small { color: #475569; margin-top: 2px; }
-body:has(.appshell) .legend, body:has(.appshell) .legend span { color: #334155; }
-body:has(.appshell) .homebadge .n { background: #fef3c7; color: #92400e; }
-body:has(.appshell) .homebadge.zero { background: #ecfdf5; border-color: #a7f3d0; border-left-color: #059669; box-shadow: none; }
-body:has(.appshell) .homebadge.zero .n { background: #d1fae5; color: #065f46; }
-body:has(.appshell) .homebadge span, body:has(.appshell) .homebadge span.t { color: #0f172a; }
+body.di-app .homebadge { background: #fff; color: #0f172a; border: 1px solid #e2e8f0; border-left: 4px solid #94a3b8; box-shadow: var(--shadow-sm, 0 1px 2px rgba(15, 23, 42, .06)); }
+body.di-app .homebadge.perlu { background: #fffbeb; border-color: #fde68a; border-left-color: #d97706; }
+body.di-app .homebadge b, body.di-app .homebadge small { color: #0f172a; display: block; }
+body.di-app .homebadge small { color: #475569; margin-top: 2px; }
+body.di-app .legend, body.di-app .legend span { color: #334155; }
+body.di-app .homebadge .n { background: #fef3c7; color: #92400e; }
+body.di-app .homebadge.zero { background: #ecfdf5; border-color: #a7f3d0; border-left-color: #059669; box-shadow: none; }
+body.di-app .homebadge.zero .n { background: #d1fae5; color: #065f46; }
+body.di-app .homebadge span, body.di-app .homebadge span.t { color: #0f172a; }
 /* Chip filter aktif: teks putih di atas zamrud */
-body:has(.appshell) :is(.fchip.on, .chip.on, .fchip.on b, .chip.on b) { color: #fff; }
-body:has(.appshell) :is(.fchip.on b, .chip.on b) { background: rgba(255, 255, 255, .25); }
+body.di-app :is(.fchip.on, .chip.on, .fchip.on b, .chip.on b) { color: #fff; }
+body.di-app :is(.fchip.on b, .chip.on b) { background: rgba(255, 255, 255, .25); }
 /* Sapaan header dan kontrol segmen terbaca di tema terang */
-body:has(.appshell) .shead small { color: rgba(255, 255, 255, .92); }
-body:has(.appshell) .seg { background: #f1f5f9; }
-body:has(.appshell) .seg :is(a, button) { color: #334155; }
-body:has(.appshell) .seg :is(a, button).on { background: #059669; color: #fff; box-shadow: 0 1px 2px rgba(5, 150, 105, .3); }
+body.di-app .shead small { color: rgba(255, 255, 255, .92); }
+body.di-app .seg { background: #f1f5f9; }
+body.di-app .seg :is(a, button) { color: #334155; }
+body.di-app .seg :is(a, button).on { background: #059669; color: #fff; box-shadow: 0 1px 2px rgba(5, 150, 105, .3); }
 
 /* ===== Poles Kasir (Des 2026): pemilih marketing, opsi packing, pilih jenis, tindak lanjut ===== */
 .mktfield { position: relative; }
@@ -2957,10 +2957,10 @@ body:has(.appshell) .seg :is(a, button).on { background: #059669; color: #fff; b
 @media (prefers-reduced-motion: reduce) { .rbform[data-balon] .rbsek.aktif { animation: none; } }
 @media (max-width: 899px) {
   .sembunyi-hp { display: none; }
-  body:has(.appshell) .rbnav a.on, .rbform .rbnav a.on { background: var(--teal); color: #fff; border-color: var(--teal); }
+  body.di-app .rbnav a.on, .rbform .rbnav a.on { background: var(--teal); color: #fff; border-color: var(--teal); }
   .rblangkah .small { white-space: nowrap; }
 }
-@media (min-width: 900px) { body:has(.appshell) .stats.dash.tiga { grid-template-columns: repeat(3, minmax(0, 1fr)); } body:has(.appshell) .stats.dash.tiga > :nth-child(3) { grid-column: auto; } }
+@media (min-width: 900px) { body.di-app .stats.dash.tiga { grid-template-columns: repeat(3, minmax(0, 1fr)); } body.di-app .stats.dash.tiga > :nth-child(3) { grid-column: auto; } }
 
 /* ===== Form resi: SATU form, satu kartu, bagian bertingkat (menimpa tata letak dua kolom lama) ===== */
 body .rbform { display: block; max-width: 980px; margin-inline: auto; }
@@ -2978,23 +2978,23 @@ body .rbform .rbaksi .btn, body .rbform .rbaksi button { width: 100%; min-height
 .pgaksi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
 .pgaksi .btn { justify-content: center; min-height: 48px; }
 @media (min-width: 720px) { .pgaksi { width: auto; grid-template-columns: auto auto; } }
-body:has(.appshell) .mlist .mrow { align-items: center; gap: 12px; }
+body.di-app .mlist .mrow { align-items: center; gap: 12px; }
 
 /* ===== Ringan di HP (arahan pemilik, Des 2026): tanpa blur kaca dan tanpa animasi tak berujung di aplikasi petugas ===== */
 @media (max-width: 900px) {
-  body:has(.appshell) *, body:has(.appshell) *::before, body:has(.appshell) *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-  body:has(.appshell) .bs-blob, body:has(.appshell) .ticker .track { animation: none !important; filter: none !important; }
-  body:has(.appshell) :is(.ilfloat, .ilwave, .ildash, .ilslide, .illaser, .rline u, .live i, .feed li .fd, .dialmain::after, .mapsvg .ring, .sdots i.now, .tl li.now .dot, .sstep.now .snode) { animation: none !important; }
-  body:has(.appshell) .rv { transition-duration: .2s; }
+  body.di-app *, body.di-app *::before, body.di-app *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  body.di-app .bs-blob, body.di-app .ticker .track { animation: none !important; filter: none !important; }
+  body.di-app :is(.ilfloat, .ilwave, .ildash, .ilslide, .illaser, .rline u, .live i, .feed li .fd, .dialmain::after, .mapsvg .ring, .sdots i.now, .tl li.now .dot, .sstep.now .snode) { animation: none !important; }
+  body.di-app .rv { transition-duration: .2s; }
 }
 
 /* Pita tindak lanjut di beranda: beri jarak dari kartu di atasnya */
-body:has(.appshell) .homebadge { margin-top: 14px; }
+body.di-app .homebadge { margin-top: 14px; }
 
 /* Kontras manifest: kartu manifest memakai warna teks kartu, bukan warna menu */
-body:has(.appshell) .mlist a.card, body:has(.appshell) .mlist a.mrow { color: var(--ink); }
-body:has(.appshell) .mlist a.card small, body:has(.appshell) .mrow small { color: var(--muted); }
-body:has(.appshell) .mrow .mr > span, body:has(.appshell) .mrow .mk b { color: var(--ink); }
+body.di-app .mlist a.card, body.di-app .mlist a.mrow { color: var(--ink); }
+body.di-app .mlist a.card small, body.di-app .mrow small { color: var(--muted); }
+body.di-app .mrow .mr > span, body.di-app .mrow .mk b { color: var(--ink); }
 
 /* Tombol "Buat resi": proporsional, tidak membentang selebar layar */
 body .rbform .rbaksi { display: flex; justify-content: flex-end; background: transparent; border: 0; box-shadow: none; padding: 8px 0; }
@@ -3072,22 +3072,22 @@ body .rbform .rbaksi .btn, body .rbform .rbaksi button { width: auto; min-width:
 :where(.dp-w) > * { min-width: 0; max-width: 100%; }
 .mlist { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px) { .mlist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-body:has(.appshell) main :where(.card, .mrow, .mk, .mr, .ms, .row, .item, .kcard, .pill) { min-width: 0; }
-body:has(.appshell) main :where(.card, .mrow, .row, .kcard, .item) :where(b, strong, small, span, p, a, li, h1, h2, h3, h4, dd, dt, label, em) { overflow-wrap: anywhere; }
-body:has(.appshell) main :where(img, video, canvas, iframe, svg) { max-width: 100%; }
-body:has(.appshell) main :where(pre, code) { max-width: 100%; overflow-x: auto; }
+body.di-app main :where(.card, .mrow, .mk, .mr, .ms, .row, .item, .kcard, .pill) { min-width: 0; }
+body.di-app main :where(.card, .mrow, .row, .kcard, .item) :where(b, strong, small, span, p, a, li, h1, h2, h3, h4, dd, dt, label, em) { overflow-wrap: anywhere; }
+body.di-app main :where(img, video, canvas, iframe, svg) { max-width: 100%; }
+body.di-app main :where(pre, code) { max-width: 100%; overflow-x: auto; }
 
 /* ANTI-TERPOTONG tahap 2: teks panjang tanpa spasi (nama, kode, email, alamat) memecah baris, bukan melebarkan kartu. Tabel dikecualikan agar kolomnya tidak remuk. */
-body:has(.appshell) :where(main, .appmain) :where(div, span, b, strong, small, p, a, li, dd, dt, em, label, h1, h2, h3, h4, summary, button) { overflow-wrap: anywhere; }
-body:has(.appshell) :where(main, .appmain) :where(.pill, .chip, .btn, .tab, button, .stat, .kcard) { min-width: 0; max-width: 100%; }
-body:has(.appshell) :where(main, .appmain) :where(.stats, .kh-grid, .arus-list, .hp-grid, .mvlist, .brs, .posrow, .toprow, .meta, .pghead) { min-width: 0; }
-body:has(.appshell) :where(main, .appmain) :where(.stats, .kh-grid, .arus-list, .mvlist) > * { min-width: 0; }
+body.di-app :where(main, .appmain) :where(div, span, b, strong, small, p, a, li, dd, dt, em, label, h1, h2, h3, h4, summary, button) { overflow-wrap: anywhere; }
+body.di-app :where(main, .appmain) :where(.pill, .chip, .btn, .tab, button, .stat, .kcard) { min-width: 0; max-width: 100%; }
+body.di-app :where(main, .appmain) :where(.stats, .kh-grid, .arus-list, .hp-grid, .mvlist, .brs, .posrow, .toprow, .meta, .pghead) { min-width: 0; }
+body.di-app :where(main, .appmain) :where(.stats, .kh-grid, .arus-list, .mvlist) > * { min-width: 0; }
 
 /* ANTI-TERPOTONG tahap 3: kolom grid/flex boleh menyusut (min-width: 0) sehingga isi panjang tidak melebarkan kartu melewati layar. Ikon, tombol, dan label status tetap utuh. */
-body:has(.appshell) :where(main, .appmain) :where(div, section, article, form, details, summary, ul, ol, li, header, footer, span, small, b, strong, p, a, label, dl, dd, dt) { min-width: 0; }
-body:has(.appshell) :where(main, .appmain) :where(svg, img, canvas, .ico, .btn, .pill, .chip, .badge, input, select, textarea, button) { flex-shrink: 0; }
+body.di-app :where(main, .appmain) :where(div, section, article, form, details, summary, ul, ol, li, header, footer, span, small, b, strong, p, a, label, dl, dd, dt) { min-width: 0; }
+body.di-app :where(main, .appmain) :where(svg, img, canvas, .ico, .btn, .pill, .chip, .badge, input, select, textarea, button) { flex-shrink: 0; }
 @media (max-width: 600px) {
-  body:has(.appshell) :where(main, .appmain) :where(.no, .mono, .toprow b, .lcode) { white-space: normal; overflow-wrap: anywhere; }
+  body.di-app :where(main, .appmain) :where(.no, .mono, .toprow b, .lcode) { white-space: normal; overflow-wrap: anywhere; }
 }
 
 /* ANTI-TERPOTONG tahap 4: header aplikasi (nama panjang tidak boleh mendorong avatar keluar layar) dan tabel rincian invoice */
@@ -3116,7 +3116,7 @@ body:has(.appshell) :where(main, .appmain) :where(svg, img, canvas, .ico, .btn, 
 .rk-isi .rows li { flex-wrap: wrap; } .rk-isi .rows li .num { flex: none; max-width: 100%; overflow-wrap: anywhere; }
 
 /* HP: bagian polos (section.stack tanpa kartu) tidak diberi bayangan; baris manifest ditumpuk rapi (ikon + kode, lalu rute, lalu status) */
-body:has(.appshell) main section.stack:not(.card) { box-shadow: none !important; background: transparent; }
+body.di-app main section.stack:not(.card) { box-shadow: none !important; background: transparent; }
 @media (max-width: 767px) {
   .mrow { grid-template-columns: 28px minmax(0, 1fr); gap: 6px 12px; align-items: start; padding: 12px; }
   .mrow > .ico, .mrow > svg { grid-row: 1; grid-column: 1; margin-top: 2px; }
@@ -3130,11 +3130,11 @@ body:has(.appshell) main section.stack:not(.card) { box-shadow: none !important;
 
 /* Baris manifest di HP: bertingkat (ikon+kode / rute / status); menimpa .mlist a { display:flex } */
 @media (max-width: 767px) {
-  body:has(.appshell) .mlist a.mrow { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 6px 12px; align-items: start; padding: 12px; }
-  body:has(.appshell) .mlist a.mrow > :first-child:not(.mk) { grid-column: 1; grid-row: 1; margin-top: 2px; }
-  body:has(.appshell) .mlist a.mrow .mk { grid-column: 2; grid-row: 1; }
-  body:has(.appshell) .mlist a.mrow .mr { grid-column: 1 / -1; padding-top: 8px; border-top: 1px dashed rgba(15, 100, 85, .2); }
-  body:has(.appshell) .mlist a.mrow .ms { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; text-align: left; }
+  body.di-app .mlist a.mrow { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 6px 12px; align-items: start; padding: 12px; }
+  body.di-app .mlist a.mrow > :first-child:not(.mk) { grid-column: 1; grid-row: 1; margin-top: 2px; }
+  body.di-app .mlist a.mrow .mk { grid-column: 2; grid-row: 1; }
+  body.di-app .mlist a.mrow .mr { grid-column: 1 / -1; padding-top: 8px; border-top: 1px dashed rgba(15, 100, 85, .2); }
+  body.di-app .mlist a.mrow .ms { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; text-align: left; }
 }
 
 /* ===== Perlu diselesaikan (tugas menunggu di semua peran) ===== */
@@ -3192,60 +3192,60 @@ body:has(.appshell) main section.stack:not(.card) { box-shadow: none !important;
 .gl-halaman { padding-top: 14px !important; }
 
 /* Saringan terpilih: teks putih jelas di atas gradien */
-body:has(.appshell) .chip.on, body:has(.appshell) .chip.on *, body:has(.appshell) .dp-chip.on, body:has(.appshell) button.chip.on, body:has(.appshell) a.chip.on { color: #fff !important; }
-body:has(.appshell) .chip.on .chipn { color: #fff; }
+body.di-app .chip.on, body.di-app .chip.on *, body.di-app .dp-chip.on, body.di-app button.chip.on, body.di-app a.chip.on { color: #fff !important; }
+body.di-app .chip.on .chipn { color: #fff; }
 /* Angka besar tidak patah ke dua baris */
-body:has(.appshell) .stat b, body:has(.appshell) .stats b { white-space: nowrap; font-size: clamp(18px, 6.2vw, 28px); }
+body.di-app .stat b, body.di-app .stats b { white-space: nowrap; font-size: clamp(18px, 6.2vw, 28px); }
 .gl-seragam .gl-bento .gl-tx b { color: var(--ink) !important; }
 .gl-halaman .overline { margin-bottom: 4px; }
 a.sekitem { text-decoration: none; color: inherit; }
 
 /* ===== UI1: poles tata letak hasil audit semua peran (Des 2026) ===== */
 /* Form resi: satu kartu saja, tanpa kartu di dalam kartu */
-body:has(.appshell) .card.rbsatu { padding: 0; }
-body:has(.appshell) .rbsatu > .rbsek { box-shadow: none; border: 0; }
+body.di-app .card.rbsatu { padding: 0; }
+body.di-app .rbsatu > .rbsek { box-shadow: none; border: 0; }
 /* Margin negatif lama menimpa kartu angka di atasnya: batalkan bila bukan tepat di bawah judul */
-body:has(.appshell) :not(h1):not(h2):not(.pghead):not(header) + :is([style*="margin-top: -"], [style*="margin-top:-"]):not(.leaflet-marker-icon) { margin-top: 12px !important; }
+body.di-app :not(h1):not(h2):not(.pghead):not(header) + :is([style*="margin-top: -"], [style*="margin-top:-"]):not(.leaflet-marker-icon) { margin-top: 12px !important; }
 /* Barisan tombol yang boleh turun baris: tiap tombol selebar isinya, tidak patah per huruf */
-body:has(.appshell) .row[style*="wrap"] > .btn, body:has(.appshell) .row[style*="wrap"] > a { flex: 1 1 auto; min-width: max-content; white-space: nowrap; justify-content: center; }
+body.di-app .row[style*="wrap"] > .btn, body.di-app .row[style*="wrap"] > a { flex: 1 1 auto; min-width: max-content; white-space: nowrap; justify-content: center; }
 /* Keadaan kosong selalu selebar daftar */
 .appmain .wrap.narrow > .stagger > .card:is([style*="text-align: center"], [style*="text-align:center"]), .appmain .wrap.narrow > .stagger > .kosong-kartu { grid-column: 1 / -1; }
 /* Label kelompok di atas halaman: area ketuk cukup besar */
-body:has(.appshell) a.tt-judul { display: inline-flex; align-items: center; min-height: 40px; }
+body.di-app a.tt-judul { display: inline-flex; align-items: center; min-height: 40px; }
 /* Pemilih (dropdown) seragam: tinggi 48px, teks rata kiri, sama dengan kolom isian */
-body:has(.appshell) .cp-btn { padding: 8px 14px !important; min-height: 48px; text-align: left; justify-content: space-between; }
-body:has(.appshell) .cp-btn > span { text-align: left; }
+body.di-app .cp-btn { padding: 8px 14px !important; min-height: 48px; text-align: left; justify-content: space-between; }
+body.di-app .cp-btn > span { text-align: left; }
 /* Chip saringan terpilih: teks putih di atas hijau */
-body:has(.appshell) .fchip.on, body:has(.appshell) .fchip.on * { color: #fff !important; }
+body.di-app .fchip.on, body.di-app .fchip.on * { color: #fff !important; }
 /* Komputer: isi halaman tidak menempel ke tepi atas layar */
-@media (min-width: 900px) { body:has(.appshell) .appmain > main { margin-top: 18px; } }
+@media (min-width: 900px) { body.di-app .appmain > main { margin-top: 18px; } }
 /* Menu samping yang lebih panjang dari layar: ujung bawah memudar, tanda masih bisa digulir */
-body:has(.appshell) .sidebar nav { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 26px), transparent); padding-bottom: 22px; }
-body:has(.appshell) .seg :is(a, button).on, body:has(.appshell) .seg :is(a, button).on * { color: #fff !important; }
+body.di-app .sidebar nav { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 26px), transparent); padding-bottom: 22px; }
+body.di-app .seg :is(a, button).on, body.di-app .seg :is(a, button).on * { color: #fff !important; }
 /* Kartu angka berjumlah lima: satu baris di komputer, tidak ada kartu yatim melebar */
 @media (min-width: 900px) {
-  body:has(.appshell) .stats.dash:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  body:has(.appshell) .stats.dash:has(> :nth-child(5):last-child) > :nth-child(5) { grid-column: auto; }
+  body.di-app .stats.dash:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  body.di-app .stats.dash:has(> :nth-child(5):last-child) > :nth-child(5) { grid-column: auto; }
 }
 /* Angka kecil di dalam chip terpilih: latar putih tembus, angka putih */
-body:has(.appshell) :is(.chip, .fchip, .arus-cap).on .pill { background: rgba(255, 255, 255, .24); color: #fff !important; border-color: transparent; }
-body:has(.appshell) :is(.chip, .fchip, .arus-cap).on .pill::before { background: #fff; }
-body:has(.appshell) .cp-btn.kosong > span, body:has(.appshell) .cp-btn .cp-ph { color: #64748b; }
-body:has(.appshell) main :is(h2, h3) + :is(nav, .arus-baris, .fchips, .chips) { margin-top: 10px; }
+body.di-app :is(.chip, .fchip, .arus-cap).on .pill { background: rgba(255, 255, 255, .24); color: #fff !important; border-color: transparent; }
+body.di-app :is(.chip, .fchip, .arus-cap).on .pill::before { background: #fff; }
+body.di-app .cp-btn.kosong > span, body.di-app .cp-btn .cp-ph { color: #64748b; }
+body.di-app main :is(h2, h3) + :is(nav, .arus-baris, .fchips, .chips) { margin-top: 10px; }
 /* Halaman Tugas (Kepala Operasional): bagian-bagian berdampingan dua kolom di komputer */
 @media (min-width: 1100px) {
-  body:has(.appshell) main.stack:has(> .card.sek) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
-  body:has(.appshell) main.stack:has(> .card.sek) > * { margin: 0; min-width: 0; }
-  body:has(.appshell) main.stack:has(> .card.sek) > :not(.card.sek) { grid-column: 1 / -1; }
+  body.di-app main.stack:has(> .card.sek) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  body.di-app main.stack:has(> .card.sek) > * { margin: 0; min-width: 0; }
+  body.di-app main.stack:has(> .card.sek) > :not(.card.sek) { grid-column: 1 / -1; }
 }
 /* Rentang tanggal (Dari / Sampai / Terapkan): dua kolom rata, tombol selebar kartu, label tidak patah per huruf */
-body:has(.appshell) form.dp-tgl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
-body:has(.appshell) form.dp-tgl > label { display: grid; gap: 4px; min-width: 0; white-space: nowrap; }
-body:has(.appshell) form.dp-tgl > label input[type="date"] { width: 100%; min-width: 0; }
-body:has(.appshell) form.dp-tgl > :is(button, .btn) { grid-column: 1 / -1; width: 100%; justify-content: center; }
-@media (min-width: 700px) { body:has(.appshell) form.dp-tgl { grid-template-columns: 1fr 1fr auto; } body:has(.appshell) form.dp-tgl > :is(button, .btn) { grid-column: auto; width: auto; } }
+body.di-app form.dp-tgl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
+body.di-app form.dp-tgl > label { display: grid; gap: 4px; min-width: 0; white-space: nowrap; }
+body.di-app form.dp-tgl > label input[type="date"] { width: 100%; min-width: 0; }
+body.di-app form.dp-tgl > :is(button, .btn) { grid-column: 1 / -1; width: 100%; justify-content: center; }
+@media (min-width: 700px) { body.di-app form.dp-tgl { grid-template-columns: 1fr 1fr auto; } body.di-app form.dp-tgl > :is(button, .btn) { grid-column: auto; width: auto; } }
 /* Pemilih di dalam baris sebaris (form dengan tombol di sampingnya): mengisi sisa lebar, tombol tidak terdorong keluar */
-body:has(.appshell) :is([style*="display:flex"], [style*="display: flex"], .row, .sbaris, .pilihjenis) > .cp-btn { flex: 1 1 0; width: auto; min-width: 0; }
+body.di-app :is([style*="display:flex"], [style*="display: flex"], .row, .sbaris, .pilihjenis) > .cp-btn { flex: 1 1 0; width: auto; min-width: 0; }
 
 /* ===== Rapikan HP dan komputer (UI2, Des 2026): baris pilihan membungkus, target sentuh minimal 40px ===== */
 .chips, .fchips, .dp-chips, .chips.kapsul, .arus-baris { flex-wrap: wrap !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; padding-right: 0 !important; max-width: 100%; }
@@ -3253,7 +3253,7 @@ body:has(.appshell) :is([style*="display:flex"], [style*="display: flex"], .row,
 a.homebadge, a.tt-judul, button.switch, .pager-nav a, summary { min-height: 40px; display: inline-flex; align-items: center; }
 .pager-nav a { padding-inline: 12px; justify-content: center; }
 /* Deskripsi kartu menu tidak dipotong: teks lengkap supaya jelas fungsinya */
-.gl-seragam .gl-bento .gl-tx small, .gl-tx small, body:has(.appshell) .admgrid .admcard small { -webkit-line-clamp: 5; line-clamp: 5; }
+.gl-seragam .gl-bento .gl-tx small, .gl-tx small, body.di-app .admgrid .admcard small { -webkit-line-clamp: 5; line-clamp: 5; }
 
 /* ===== Komputer: menu samping bisa diciutkan + palet perintah (Ctrl+K). Hanya memakai token tema yang ada. ===== */
 .sn-ciut, .palet-tbl { display: none; }
@@ -3288,18 +3288,18 @@ a.homebadge, a.tt-judul, button.switch, .pager-nav a, summary { min-height: 40px
    Satu ide per layar: header ramping, kartu angka satu baris (ikon, angka, label), teks pendamping disembunyikan,
    tombol utama lebar penuh, target sentuh minimal 48px. */
 @media (max-width: 767px) {
-  body:has(.appshell) .shead { padding-bottom: 56px; border-radius: 0 0 28px 28px; }
-  body:has(.appshell) .shead b.nm { font-size: 20px; }
-  body:has(.appshell) .shead .rolechip { margin-top: 6px; font-size: 12px; padding: 3px 11px; }
-  body:has(.appshell) .stats.dash { gap: 10px; }
-  body:has(.appshell) .stats.dash .stat { grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; row-gap: 0; align-items: center; padding: 12px; border-radius: 18px; }
-  body:has(.appshell) .stats.dash .stat .si { grid-row: 1 / span 2; width: 36px; height: 36px; margin: 0; border-radius: 12px; }
-  body:has(.appshell) .stats.dash .stat b { font-size: clamp(20px, 6vw, 26px); }
-  body:has(.appshell) .stats.dash .stat .sl { margin-top: 2px; font-size: 12.5px; line-height: 1.25; }
-  body:has(.appshell) .stats.dash .stat .ssub { display: none; }
-  body:has(.appshell) main .btn, body:has(.appshell) main button.shine, body:has(.appshell) main a.shine { min-height: 48px; }
-  body:has(.appshell) .stats.dash .stat { min-height: 0; align-content: center; }
-  body:has(.appshell) .tabbar .tab { min-height: 52px; }
+  body.di-app .shead { padding-bottom: 56px; border-radius: 0 0 28px 28px; }
+  body.di-app .shead b.nm { font-size: 20px; }
+  body.di-app .shead .rolechip { margin-top: 6px; font-size: 12px; padding: 3px 11px; }
+  body.di-app .stats.dash { gap: 10px; }
+  body.di-app .stats.dash .stat { grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; row-gap: 0; align-items: center; padding: 12px; border-radius: 18px; }
+  body.di-app .stats.dash .stat .si { grid-row: 1 / span 2; width: 36px; height: 36px; margin: 0; border-radius: 12px; }
+  body.di-app .stats.dash .stat b { font-size: clamp(20px, 6vw, 26px); }
+  body.di-app .stats.dash .stat .sl { margin-top: 2px; font-size: 12.5px; line-height: 1.25; }
+  body.di-app .stats.dash .stat .ssub { display: none; }
+  body.di-app main .btn, body.di-app main button.shine, body.di-app main a.shine { min-height: 48px; }
+  body.di-app .stats.dash .stat { min-height: 0; align-content: center; }
+  body.di-app .tabbar .tab { min-height: 52px; }
 }
 
 /* Dokumen manifest dilipat: aksi utama tidak tertimbun deretan tombol cetak dan unduh. Hanya token tema. */
@@ -3336,10 +3336,10 @@ details.lainnya > summary::-webkit-details-marker { display: none; }
    Sebelumnya menu bawah memakai position: fixed di dalam halaman yang diperkecil lewat zoom; saat bilah alamat peramban
    muncul atau hilang ketika digulir, menu ikut naik turun dan terpotong. Sekarang menu menempel (sticky) di ujung layar. */
 @media (max-width: 1023px) {
-  body:has(.appshell) .appshell { display: flex; flex-direction: column; min-height: calc(100dvh / var(--z, 1)); }
-  body:has(.appshell) .appshell > .appmain { flex: 1 0 auto; min-width: 0; }
-  body:has(.appshell) .tabbar.app { position: sticky; left: auto; right: auto; bottom: calc(10px + env(safe-area-inset-bottom)); width: calc(100% - 24px); margin: 0 auto; flex: none; }
-  body:has(.appshell) .has-tabbar { padding-bottom: 20px; }
+  body.di-app .appshell { display: flex; flex-direction: column; min-height: calc(100dvh / var(--z, 1)); }
+  body.di-app .appshell > .appmain { flex: 1 0 auto; min-width: 0; }
+  body.di-app .tabbar.app { position: sticky; left: auto; right: auto; bottom: calc(10px + env(safe-area-inset-bottom)); width: calc(100% - 24px); margin: 0 auto; flex: none; }
+  body.di-app .has-tabbar { padding-bottom: 20px; }
 }
 
 /* Baris manifest di tugas driver: kode di atas, status dan tombol di bawah (tanpa melebar ke samping) */
@@ -3367,16 +3367,16 @@ details.lainnya > summary::-webkit-details-marker { display: none; }
 
 /* Header HP: teks peran boleh dua baris (tidak terpotong); toast di atas menu bawah */
 @media (max-width: 1023px) {
-  body:has(.appshell) .shead .rolechip { display: inline-flex; align-items: flex-start; border-radius: 16px; padding: 4px 11px; line-height: 1.25; }
-  body:has(.appshell) .shead .rolechip svg { margin-top: 2px; }
-  body:has(.appshell) .shead .rc-teks { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
-  body:has(.appshell) .shead .hdract { gap: 6px; }
+  body.di-app .shead .rolechip { display: inline-flex; align-items: flex-start; border-radius: 16px; padding: 4px 11px; line-height: 1.25; }
+  body.di-app .shead .rolechip svg { margin-top: 2px; }
+  body.di-app .shead .rc-teks { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  body.di-app .shead .hdract { gap: 6px; }
 }
 .fit-toast { top: auto !important; bottom: calc(124px + env(safe-area-inset-bottom)); font-size: 14px !important; padding: 10px 16px !important; text-align: center; pointer-events: none; }
 
 /* Menu bawah: zoom akar membuat Chromium menghitung tinggi tampilan ±4% terlalu besar, jadi menu tersangkut di bawah layar. Dikompensasi. */
 @media (max-width: 1023px) {
-  body:has(.appshell) .tabbar.app { bottom: calc(10px + env(safe-area-inset-bottom) + 4.2dvh); }
+  body.di-app .tabbar.app { bottom: calc(10px + env(safe-area-inset-bottom) + 4.2dvh); }
 }
 
 /* Cetak langsung ke printer Bluetooth (tanpa aplikasi perantara) */
@@ -3548,7 +3548,7 @@ body .rbform .rbaksi.wznav .btn,body .rbform .rbaksi.wznav button{flex:1 1 0;max
 .resiact:has(.iconbtn) .iconbtn { width: 48px; height: 100%; min-height: 48px; }
 .ubahcepat .ucbaris{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
 /* Pesan sukses langsung di bawah <main> tampil sebagai toast; kotaknya disembunyikan secara visual tetapi tetap terbaca pembaca layar dan tes. Pesan gagal tetap terlihat di halaman. */
-body:has(.appshell) main > .ok[role="status"], body:has(.appshell) main > .stack > .ok[role="status"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+body.di-app main > .ok[role="status"], body.di-app main > .stack > .ok[role="status"] { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .resi-wrap { position: relative; }
 .resi-wrap > .iconbtn { position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; background: color-mix(in srgb, var(--card) 80%, transparent); }
 .resi-wrap > a.card.resi { padding-bottom: 50px; }
@@ -3606,7 +3606,7 @@ body:has(.appshell) main > .ok[role="status"], body:has(.appshell) main > .stack
 
 /* Tombol aksi melayang (Lanjut/Buat resi) tidak boleh menempel menu bawah di HP */
 @media (max-width: 899px) {
-  body:has(.appshell) .rbaksi, body:has(.appshell) .tbaksi, body:has(.appshell) .rbform .rbaksi { bottom: calc(118px + env(safe-area-inset-bottom, 0px)) !important; }
+  body.di-app .rbaksi, body.di-app .tbaksi, body.di-app .rbform .rbaksi { bottom: calc(118px + env(safe-area-inset-bottom, 0px)) !important; }
 }
 
 /* Konfirmasi hapus: lembar bergerak 3D (miring lalu tegak), ikon berdenyut, latar merah halus. Hanya memakai token yang ada. */
@@ -3625,10 +3625,10 @@ body:has(.appshell) main > .ok[role="status"], body:has(.appshell) main > .stack
 .barisbalon > .isi { flex: 1 1 auto; min-width: 0; }
 
 /* Kapsul tab di atas halaman: selalu satu baris, lebar sama rata, tidak turun ke bawah. */
-body:has(.appshell) .chips.kapsul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; overflow: visible; padding: 2px 0 6px; }
-body:has(.appshell) .chips.kapsul .chip { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; min-height: 44px; padding: 0 8px; font-size: 13px; line-height: 1.15; text-align: center; white-space: normal; }
-body:has(.appshell) .chips.kapsul .chip .pill { flex: none; padding: 0 7px; min-width: 20px; justify-content: center; }
-@media (max-width: 380px) { body:has(.appshell) .chips.kapsul .chip { font-size: 12px; padding: 0 5px; } }
+body.di-app .chips.kapsul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; overflow: visible; padding: 2px 0 6px; }
+body.di-app .chips.kapsul .chip { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; min-height: 44px; padding: 0 8px; font-size: 13px; line-height: 1.15; text-align: center; white-space: normal; }
+body.di-app .chips.kapsul .chip .pill { flex: none; padding: 0 7px; min-width: 20px; justify-content: center; }
+@media (max-width: 380px) { body.di-app .chips.kapsul .chip { font-size: 12px; padding: 0 5px; } }
 .langkahmini { margin: 0; padding-left: 20px; display: grid; gap: 6px; line-height: 1.45; }
 
 /* Nomor barang (koli) dibuat besar: layar timbang dan label lengkap */
@@ -3795,11 +3795,11 @@ body:has(.appshell) .chips.kapsul .chip .pill { flex: none; padding: 0 7px; min-
 
 /* Target sentuh minimal 44px (audit tampilan HP) */
 /* Layar HP memakai zoom (--z), jadi ukuran dibagi --z agar tampil 44px nyata */
-body:has(.appshell) .homebadge { min-height: calc(44px / var(--z, 1)); }
+body.di-app .homebadge { min-height: calc(44px / var(--z, 1)); }
 .wzsemua { min-height: calc(44px / var(--z, 1)); min-width: calc(44px / var(--z, 1)); display: inline-flex; align-items: center; justify-content: center; }
 
 /* Kartu angka di dalam .hub tidak boleh menimpa kartu di atasnya (margin negatif hanya untuk beranda tanpa kartu pembuka) */
-body:has(.appshell) .hub > .stats.dash { margin-top: 4px; }
+body.di-app .hub > .stats.dash { margin-top: 4px; }
 
 /* Nilai kartu angka berupa teks panjang (mis. "Setelah hard copy") boleh turun baris, tidak terpotong */
 .stats.dash .stat b{overflow-wrap:anywhere;word-break:break-word;line-height:1.1}
@@ -3827,8 +3827,8 @@ body:has(.appshell) .hub > .stats.dash { margin-top: 4px; }
 .fotobarang figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
 
 /* Penanda tahap resi: label tidak boleh terpotong di tengah kata ("Ditimban g"); tahap melebar sesuai label, strip tetap bisa digeser. */
-body:has(.appshell) :where(main, .appmain) .sstep { flex: 1 0 auto; min-width: 74px; padding-inline: 2px; }
-body:has(.appshell) :where(main, .appmain) .sstep small { overflow-wrap: normal; word-break: keep-all; hyphens: none; }
+body.di-app :where(main, .appmain) .sstep { flex: 1 0 auto; min-width: 74px; padding-inline: 2px; }
+body.di-app :where(main, .appmain) .sstep small { overflow-wrap: normal; word-break: keep-all; hyphens: none; }
 
 /* Kasir: ikuti surat jalan mitra/korporat (ubah berat tagih) */
 .sjfix { display: grid; gap: 10px; padding: 12px 14px; border: 1px dashed var(--line, rgba(255,255,255,.2)); border-radius: 16px; }
@@ -3970,79 +3970,79 @@ body:has(.lp-wrap) { background: #062c26; }
    Hanya tampilan layar aplikasi petugas. Blur hanya di komputer (HP tetap ringan); dokumen cetak tidak ikut.
    ===================================================================================================== */
 @media screen {
-  body:has(.appshell) {
+  body.di-app {
     --kd: #06312a; --km: #0f6b5a; --kt: #2aa88a;
     background: radial-gradient(55% 40% at 100% 8%, rgba(42,168,138,.5), transparent 70%), radial-gradient(60% 45% at 0% 45%, rgba(15,107,90,.32), transparent 70%), radial-gradient(70% 50% at 75% 100%, rgba(127,240,210,.55), transparent 70%), linear-gradient(180deg, #e6f5f0, #cfeae1) !important;
   }
-  body:has(.appshell) :is(.appshell, .appmain, main, .wrap, .grid2x2, .hubgrid, .shiftnums) { background: transparent !important; }
-  body:has(.appshell) :is(.grid2x2, .hubgrid, .shiftnums) { box-shadow: none !important; border: 0 !important; }
+  body.di-app :is(.appshell, .appmain, main, .wrap, .grid2x2, .hubgrid, .shiftnums) { background: transparent !important; }
+  body.di-app :is(.grid2x2, .hubgrid, .shiftnums) { box-shadow: none !important; border: 0 !important; }
 
-  body:has(.appshell) :is(.card, .kcard):not(.docprint):not(.docprint *) {
+  body.di-app :is(.card, .kcard):not(.docprint):not(.docprint *) {
     background: linear-gradient(145deg, rgba(255,255,255,.93), rgba(255,255,255,.72)) !important;
     border: 1px solid rgba(255,255,255,.95) !important; border-radius: 20px !important;
     box-shadow: inset 0 1px 0 #fff, 0 3px 0 rgba(15,107,90,.15), 0 12px 18px -9px rgba(6,49,42,.24), 0 28px 40px -22px rgba(6,49,42,.42) !important;
   }
   /* angka terpenting disorot */
-  html body:has(.appshell) :is(.kcards, .grid2x2) > :first-child:first-child:not(.docprint) {
+  html body.di-app :is(.kcards, .grid2x2) > :first-child:first-child:not(.docprint) {
     background: radial-gradient(90% 90% at 100% 0%, rgba(127,240,210,.45), transparent 60%), linear-gradient(140deg, var(--kd), var(--km) 70%, var(--kt)) !important;
     border-color: rgba(255,255,255,.35) !important;
   }
-  html body:has(.appshell) :is(.kcards, .grid2x2) > :first-child:first-child, html body:has(.appshell) :is(.kcards, .grid2x2) > :first-child:first-child * { color: #fff !important; }
+  html body.di-app :is(.kcards, .grid2x2) > :first-child:first-child, html body.di-app :is(.kcards, .grid2x2) > :first-child:first-child * { color: #fff !important; }
 
-  body:has(.appshell) header.shead { background: radial-gradient(120% 90% at 100% 0%, rgba(127,240,210,.35), transparent 55%), linear-gradient(135deg, var(--kd) 0%, var(--km) 55%, var(--kt) 100%) !important; box-shadow: inset 0 -1px 0 rgba(255,255,255,.25), 0 14px 28px -14px rgba(6,49,42,.65) !important; }
-  html body:has(.appshell) header.shead .hdract .hdrsearch { background: linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.12)) !important; border: 1px solid rgba(255,255,255,.35) !important; color: #fff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 6px 12px -6px rgba(0,0,0,.6) !important; }
-  html body:has(.appshell) header.shead .hdract .hdrsearch :is(svg, svg *) { color: #fff !important; stroke: #fff !important; }
-  html body:has(.appshell) :is(header.shead, aside.sidebar) a.avatar { background: linear-gradient(150deg, #9ff7de, var(--kt)) !important; color: var(--kd) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 6px 12px -5px rgba(0,0,0,.55) !important; }
+  body.di-app header.shead { background: radial-gradient(120% 90% at 100% 0%, rgba(127,240,210,.35), transparent 55%), linear-gradient(135deg, var(--kd) 0%, var(--km) 55%, var(--kt) 100%) !important; box-shadow: inset 0 -1px 0 rgba(255,255,255,.25), 0 14px 28px -14px rgba(6,49,42,.65) !important; }
+  html body.di-app header.shead .hdract .hdrsearch { background: linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.12)) !important; border: 1px solid rgba(255,255,255,.35) !important; color: #fff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 6px 12px -6px rgba(0,0,0,.6) !important; }
+  html body.di-app header.shead .hdract .hdrsearch :is(svg, svg *) { color: #fff !important; stroke: #fff !important; }
+  html body.di-app :is(header.shead, aside.sidebar) a.avatar { background: linear-gradient(150deg, #9ff7de, var(--kt)) !important; color: var(--kd) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 6px 12px -5px rgba(0,0,0,.55) !important; }
 
   /* tombol timbul */
-  html body:has(.appshell) :is(.btn:not(.ghost):not([class*="danger"]):not(.wabtn), .chip.on, .cp-chip.on):not(.docprint):not(.docprint *) { background: linear-gradient(180deg, #1f9078 0%, var(--km) 100%) !important; color: #fff !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 3px 0 var(--kd), 0 10px 18px -8px rgba(6,49,42,.6) !important; }
-  body:has(.appshell) .btn.ghost:not([class*="danger"]):not(form:is(.rbsek, .mvfilter) > .btn:last-child) { background: linear-gradient(180deg, #fff, #eef8f5) !important; border: 1px solid rgba(15,107,90,.22) !important; box-shadow: inset 0 1px 0 #fff, 0 3px 0 rgba(15,107,90,.18) !important; }
-  body:has(.appshell) :is(.btn, .chip, .cp-chip):not(:disabled):active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 1px 0 var(--kd) !important; }
+  html body.di-app :is(.btn:not(.ghost):not([class*="danger"]):not(.wabtn), .chip.on, .cp-chip.on):not(.docprint):not(.docprint *) { background: linear-gradient(180deg, #1f9078 0%, var(--km) 100%) !important; color: #fff !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 3px 0 var(--kd), 0 10px 18px -8px rgba(6,49,42,.6) !important; }
+  body.di-app .btn.ghost:not([class*="danger"]):not(form:is(.rbsek, .mvfilter) > .btn:last-child) { background: linear-gradient(180deg, #fff, #eef8f5) !important; border: 1px solid rgba(15,107,90,.22) !important; box-shadow: inset 0 1px 0 #fff, 0 3px 0 rgba(15,107,90,.18) !important; }
+  body.di-app :is(.btn, .chip, .cp-chip):not(:disabled):active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 1px 0 var(--kd) !important; }
 
-  body:has(.appshell) .tabbar.app { background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(236,249,245,.93)) !important; border: 1px solid #fff !important; box-shadow: inset 0 1px 0 #fff, 0 16px 30px -10px rgba(6,49,42,.45), 0 0 0 1px rgba(15,107,90,.08) !important; }
+  body.di-app .tabbar.app { background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(236,249,245,.93)) !important; border: 1px solid #fff !important; box-shadow: inset 0 1px 0 #fff, 0 16px 30px -10px rgba(6,49,42,.45), 0 0 0 1px rgba(15,107,90,.08) !important; }
 
-  body:has(.appshell) aside.sidebar { background: radial-gradient(90% 40% at 100% 0%, rgba(127,240,210,.28), transparent 70%), linear-gradient(180deg, var(--kd), #0b4a3e 55%, var(--km)) !important; border: 0 !important; box-shadow: 10px 0 30px -18px rgba(6,49,42,.7) !important; }
-  body:has(.appshell) aside.sidebar :is(.sn, .sn *, .sisi-tugas, .sisi-tugas *, b, small, p, .sgroup, .shdr, button:not(.sout), button:not(.sout) *) { color: #e9fff8 !important; }
-  body:has(.appshell) aside.sidebar :is(.sn.on, .sisi-tugas) { background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.1)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 6px 14px -8px rgba(0,0,0,.6) !important; border: 0 !important; }
-  body:has(.appshell) aside.sidebar .sout { background: #fff !important; }
-  body:has(.appshell) aside.sidebar .sout, body:has(.appshell) aside.sidebar .sout * { color: #be123c !important; }
+  body.di-app aside.sidebar { background: radial-gradient(90% 40% at 100% 0%, rgba(127,240,210,.28), transparent 70%), linear-gradient(180deg, var(--kd), #0b4a3e 55%, var(--km)) !important; border: 0 !important; box-shadow: 10px 0 30px -18px rgba(6,49,42,.7) !important; }
+  body.di-app aside.sidebar :is(.sn, .sn *, .sisi-tugas, .sisi-tugas *, b, small, p, .sgroup, .shdr, button:not(.sout), button:not(.sout) *) { color: #e9fff8 !important; }
+  body.di-app aside.sidebar :is(.sn.on, .sisi-tugas) { background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.1)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 6px 14px -8px rgba(0,0,0,.6) !important; border: 0 !important; }
+  body.di-app aside.sidebar .sout { background: #fff !important; }
+  body.di-app aside.sidebar .sout, body.di-app aside.sidebar .sout * { color: #be123c !important; }
 }
 @media screen {
   /* ikon di kartu sorotan: keping tembus pandang agar ikon putih terlihat */
-  html body:has(.appshell) :is(.kcards, .grid2x2) > :first-child:first-child :is([class*="ico"], [class*="kic"], span:has(> svg), i:has(> svg)) { background: rgba(255,255,255,.18) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.35) !important; }
-  html body:has(.appshell) .pil2 :is(a.on, button.on) { color: #fff !important; }
-  html body:has(.appshell) .pil2 :is(a.on, button.on) * { color: #fff !important; }
+  html body.di-app :is(.kcards, .grid2x2) > :first-child:first-child :is([class*="ico"], [class*="kic"], span:has(> svg), i:has(> svg)) { background: rgba(255,255,255,.18) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.35) !important; }
+  html body.di-app .pil2 :is(a.on, button.on) { color: #fff !important; }
+  html body.di-app .pil2 :is(a.on, button.on) * { color: #fff !important; }
 }
 @media screen and (min-width: 901px) {
-  body:has(.appshell) { background-attachment: fixed !important; }
-  body:has(.appshell) :is(.card, .kcard):not(.docprint *) { -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+  body.di-app { background-attachment: fixed !important; }
+  body.di-app :is(.card, .kcard):not(.docprint *) { -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
 }
 /* hover: hanya perangkat bertetikus */
 @media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
-  body:has(.appshell) :is(a.card, a.kcard, .card.lift, .kcard, .btn, .chip, aside.sidebar .sn) { transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
-  html body:has(.appshell) :is(a.card, a.kcard, .card.lift, .kcard):not(.docprint):hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 #fff, 0 3px 0 rgba(15,107,90,.2), 0 18px 26px -10px rgba(6,49,42,.3), 0 38px 52px -24px rgba(6,49,42,.5) !important; }
-  body:has(.appshell) .btn:not(:disabled):hover { transform: translateY(-2px); filter: brightness(1.07); }
-  body:has(.appshell) aside.sidebar .sn:hover { transform: translateX(4px); background: rgba(255,255,255,.12) !important; }
+  body.di-app :is(a.card, a.kcard, .card.lift, .kcard, .btn, .chip, aside.sidebar .sn) { transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
+  html body.di-app :is(a.card, a.kcard, .card.lift, .kcard):not(.docprint):hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 #fff, 0 3px 0 rgba(15,107,90,.2), 0 18px 26px -10px rgba(6,49,42,.3), 0 38px 52px -24px rgba(6,49,42,.5) !important; }
+  body.di-app .btn:not(:disabled):hover { transform: translateY(-2px); filter: brightness(1.07); }
+  body.di-app aside.sidebar .sn:hover { transform: translateX(4px); background: rgba(255,255,255,.12) !important; }
 }
 
 /* KACA 3D tahap 2 (28 Des 2026): kepala halaman ringkas dan menu bawah rapi di HP. Fungsi tombol tidak berubah. */
 @media screen and (max-width: 1023px) {
-  html body:has(.appshell) header.shead { padding: calc(env(safe-area-inset-top) + 10px) 0 12px !important; border-radius: 0 0 22px 22px !important; margin-bottom: 10px; }
-  html body:has(.appshell) header.shead::after, html body:has(.appshell) header.shead small, html body:has(.appshell) header.shead .hdrfit { display: none !important; }
-  html body:has(.appshell) header.shead .wrap { align-items: center; gap: 10px; }
-  html body:has(.appshell) header.shead b.nm { display: block; font-size: 17px !important; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  html body:has(.appshell) header.shead .rolechip { display: flex !important; align-items: center; margin: 1px 0 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; font-size: 12.5px !important; }
-  html body:has(.appshell) header.shead .rolechip svg { margin: 0; }
-  html body:has(.appshell) header.shead .rc-teks { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
-  html body:has(.appshell) header.shead .hdract { gap: 8px; }
-  html body:has(.appshell) header.shead .hdract :is(.hdrsearch, a.avatar) { width: calc(44px / var(--z, 1)); height: calc(44px / var(--z, 1)); min-width: calc(44px / var(--z, 1)); border-radius: 15px; }
+  html body.di-app header.shead { padding: calc(env(safe-area-inset-top) + 10px) 0 12px !important; border-radius: 0 0 22px 22px !important; margin-bottom: 10px; }
+  html body.di-app header.shead::after, html body.di-app header.shead small, html body.di-app header.shead .hdrfit { display: none !important; }
+  html body.di-app header.shead .wrap { align-items: center; gap: 10px; }
+  html body.di-app header.shead b.nm { display: block; font-size: 17px !important; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body.di-app header.shead .rolechip { display: flex !important; align-items: center; margin: 1px 0 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; font-size: 12.5px !important; }
+  html body.di-app header.shead .rolechip svg { margin: 0; }
+  html body.di-app header.shead .rc-teks { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+  html body.di-app header.shead .hdract { gap: 8px; }
+  html body.di-app header.shead .hdract :is(.hdrsearch, a.avatar) { width: calc(44px / var(--z, 1)); height: calc(44px / var(--z, 1)); min-width: calc(44px / var(--z, 1)); border-radius: 15px; }
   /* isi tidak lagi ditarik masuk ke bawah kepala halaman */
-  html body:has(.appshell) :is(.home > .homebadge:first-child, .stats.dash) { margin-top: 0 !important; }
+  html body.di-app :is(.home > .homebadge:first-child, .stats.dash) { margin-top: 0 !important; }
 
-  html body:has(.appshell) .tabbar.app .tab:not(.featured) .ti { width: 40px; height: 29px; border-radius: 99px; transform: none; }
-  html body:has(.appshell) .tabbar.app .tab.on:not(.featured) { color: #06312a; font-weight: 800; }
-  html body:has(.appshell) .tabbar.app .tab.on:not(.featured) .ti { background: linear-gradient(180deg, #1f9078, #0f6b5a); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 2px 0 #06312a, 0 6px 10px -5px rgba(6,49,42,.6); }
-  html body:has(.appshell) .tabbar.app .tab.on::after { display: none; }
+  html body.di-app .tabbar.app .tab:not(.featured) .ti { width: 40px; height: 29px; border-radius: 99px; transform: none; }
+  html body.di-app .tabbar.app .tab.on:not(.featured) { color: #06312a; font-weight: 800; }
+  html body.di-app .tabbar.app .tab.on:not(.featured) .ti { background: linear-gradient(180deg, #1f9078, #0f6b5a); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 2px 0 #06312a, 0 6px 10px -5px rgba(6,49,42,.6); }
+  html body.di-app .tabbar.app .tab.on::after { display: none; }
 }
 
 /* KACA 3D tahap 3 (28 Des 2026): angka 0 di beranda diringkas jadi satu baris. */
@@ -4059,10 +4059,10 @@ body:has(.lp-wrap) { background: #062c26; }
 .galatk h1 { margin: 4px 0 0; font-size: 21px; }
 .galatk p { margin: 0 0 6px; }
 .galatk-ik { width: 84px; height: 84px; border-radius: 28px; display: grid; place-items: center; background: #fff3df; color: #b45309; box-shadow: 0 4px 0 rgba(180, 83, 9, .2); }
-body:has(.appshell) :is(.card.kosong, .card.kosong-kartu, .kosong2, .card.emptydash) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 26px 20px; }
-body:has(.appshell) :is(.kosong-ik, .kosong-ico) { width: 72px; height: 72px; flex: none; margin: 0 auto; border-radius: 24px; display: grid; place-items: center; background: linear-gradient(150deg, #dff8ef, #a9e8d4); color: #06312a; box-shadow: 0 4px 0 rgba(15, 107, 90, .2); }
-body:has(.appshell) .perlu-ik { border-radius: 13px; }
-body:has(.appshell) .perlu-daftar li > a { min-height: 56px; border-radius: 14px; }
+body.di-app :is(.card.kosong, .card.kosong-kartu, .kosong2, .card.emptydash) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 26px 20px; }
+body.di-app :is(.kosong-ik, .kosong-ico) { width: 72px; height: 72px; flex: none; margin: 0 auto; border-radius: 24px; display: grid; place-items: center; background: linear-gradient(150deg, #dff8ef, #a9e8d4); color: #06312a; box-shadow: 0 4px 0 rgba(15, 107, 90, .2); }
+body.di-app .perlu-ik { border-radius: 13px; }
+body.di-app .perlu-daftar li > a { min-height: 56px; border-radius: 14px; }
 .tabbar button.tab { border: 0; background: transparent; font-family: inherit; cursor: pointer; }
 .laci { display: grid; gap: 16px; }
 .laci h3 { margin: 0 0 8px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -4076,35 +4076,35 @@ body:has(.appshell) .perlu-daftar li > a { min-height: 56px; border-radius: 14px
 .ui-sheet > .box:has(.laci) .sheet-isi { overflow-y: auto; min-height: 0; }
 
 /* KACA 3D tahap 5 (28 Des 2026): form, daftar, dan filter seragam di semua peran. */
-body:has(.appshell) main .rows li { flex-wrap: wrap; row-gap: 6px; }
-body:has(.appshell) main .rows li > span:first-child:not([class]) { flex: 1 1 190px; min-width: 0; }
-body:has(.appshell) main .rows li > em { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: #fff3df; color: #8a4a06; }
-body:has(.appshell) main :is(.arus-filter, .arus-grup) { background: none !important; border: 0; box-shadow: none !important; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
-body:has(.appshell) main :is(.arus-cari, .arus-lanjut) { background: #fff; border: 1px solid #cbe3da; color: #06312a; }
-body:has(.appshell) main .arus-cap { background: #fff; border: 1px solid #cbe3da; color: #06312a; box-shadow: none; }
-body:has(.appshell) main .arus-cap :is(span, b, .ico) { color: inherit; }
-body:has(.appshell) main .arus-cap b { background: rgba(15, 107, 90, .12); }
-body:has(.appshell) main .arus-cap.on { background: #0f6b5a; border-color: transparent; color: #fff; }
-body:has(.appshell) main .arus-cap.on b { background: rgba(255, 255, 255, .22); }
-body:has(.appshell) main .arus-cap.off { opacity: .65; }
-body:has(.appshell) main .arus-reset { color: #0f6b5a; }
+body.di-app main .rows li { flex-wrap: wrap; row-gap: 6px; }
+body.di-app main .rows li > span:first-child:not([class]) { flex: 1 1 190px; min-width: 0; }
+body.di-app main .rows li > em { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: #fff3df; color: #8a4a06; }
+body.di-app main :is(.arus-filter, .arus-grup) { background: none !important; border: 0; box-shadow: none !important; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.di-app main :is(.arus-cari, .arus-lanjut) { background: #fff; border: 1px solid #cbe3da; color: #06312a; }
+body.di-app main .arus-cap { background: #fff; border: 1px solid #cbe3da; color: #06312a; box-shadow: none; }
+body.di-app main .arus-cap :is(span, b, .ico) { color: inherit; }
+body.di-app main .arus-cap b { background: rgba(15, 107, 90, .12); }
+body.di-app main .arus-cap.on { background: #0f6b5a; border-color: transparent; color: #fff; }
+body.di-app main .arus-cap.on b { background: rgba(255, 255, 255, .22); }
+body.di-app main .arus-cap.off { opacity: .65; }
+body.di-app main .arus-reset { color: #0f6b5a; }
 @media (max-width: 900px) {
   /* Layar HP diperkecil lewat zoom (--z): ukuran dibagi --z agar nyata 16px (iPhone tidak memperbesar saat kolom diketuk) dan 44px. */
-  body:has(.appshell) :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea):not(.tbbesar input) { font-size: calc(16px / var(--z, 1)) !important; }
-  body:has(.appshell) :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select) { min-height: calc(44px / var(--z, 1)) !important; }
-  body:has(.appshell) main .iconbtn { min-width: calc(44px / var(--z, 1)) !important; min-height: calc(44px / var(--z, 1)) !important; }
+  body.di-app :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea):not(.tbbesar input) { font-size: calc(16px / var(--z, 1)) !important; }
+  body.di-app :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select) { min-height: calc(44px / var(--z, 1)) !important; }
+  body.di-app main .iconbtn { min-width: calc(44px / var(--z, 1)) !important; min-height: calc(44px / var(--z, 1)) !important; }
 }
 /* Kartu dan tombol bertumpuk diberi jarak (bayangan timbul membuatnya tampak menempel). */
-body:has(.appshell) main :is(details.admitem + details.admitem, label.card + label.card, section.rbsek + section.rbsek, .card.resi + .card.resi, form.card + .card, .card.stack + details.card) { margin-top: 12px; }
-body:has(.appshell) main p > .btn.block + .btn.block, body:has(.appshell) main :is(p, .noprint) > button.btn + button.btn.ghost { margin-top: 8px; }
-body:has(.appshell) main form.card { margin-bottom: 12px; }
-@media (max-width: 900px) { body:has(.appshell) main .admgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; } }
-body:has(.appshell) .arus-cap.arus-cap.on, body:has(.appshell) .arus-cap.arus-cap.on * { color: #fff !important; }
-body:has(.appshell) .arus-cap.arus-cap.on { background: #0f6b5a !important; }
+body.di-app main :is(details.admitem + details.admitem, label.card + label.card, section.rbsek + section.rbsek, .card.resi + .card.resi, form.card + .card, .card.stack + details.card) { margin-top: 12px; }
+body.di-app main p > .btn.block + .btn.block, body.di-app main :is(p, .noprint) > button.btn + button.btn.ghost { margin-top: 8px; }
+body.di-app main form.card { margin-bottom: 12px; }
+@media (max-width: 900px) { body.di-app main .admgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+body.di-app .arus-cap.arus-cap.on, body.di-app .arus-cap.arus-cap.on * { color: #fff !important; }
+body.di-app .arus-cap.arus-cap.on { background: #0f6b5a !important; }
 
 /* KACA 3D tahap 6: warna sisa tema gelap diperjelas, grafik kosong. */
-body:has(.appshell) main .arus-rute em { background: #dff8ef; color: #065f46; }
-body:has(.appshell) .grafik-kosong { margin: 0; padding: 28px 12px; text-align: center; border-radius: 14px; background: #f2faf7; }
+body.di-app main .arus-rute em { background: #dff8ef; color: #065f46; }
+body.di-app .grafik-kosong { margin: 0; padding: 28px 12px; text-align: center; border-radius: 14px; background: #f2faf7; }
 
 /* Login: pemberitahuan gagal, sambutan berhasil, dan animasi masuk. Semua sekali jalan, hanya transform dan opacity. */
 .lgpesan { display: flex; gap: 12px; align-items: flex-start; text-align: left; margin: 0 0 14px; padding: 14px; border-radius: 18px; background: #fff1ef; color: #7a1c14; box-shadow: 0 4px 0 rgba(150, 40, 30, .28), 0 14px 30px rgba(0, 0, 0, .18); animation: lg-goyang .5s ease both; }
@@ -4137,10 +4137,10 @@ body:has(.appshell) .grafik-kosong { margin: 0; padding: 28px 12px; text-align: 
 @keyframes sambut-percik { 0% { opacity: 1; transform: rotate(var(--a)) translateY(-14px); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-46px) scale(.5); } }
 @keyframes sambut-truk { from { transform: translateX(0); } to { transform: translateX(calc(100% - 24px)); } }
 /* Beranda muncul bertahap satu kali saat dibuka. */
-body:has(.appshell) main .ownkpi > *, body:has(.appshell) main .statrow > * { animation: lg-naik .4s ease backwards; }
-body:has(.appshell) main :is(.ownkpi, .statrow) > :nth-child(2) { animation-delay: .06s; } body:has(.appshell) main :is(.ownkpi, .statrow) > :nth-child(3) { animation-delay: .12s; } body:has(.appshell) main :is(.ownkpi, .statrow) > :nth-child(n+4) { animation-delay: .18s; }
+body.di-app main .ownkpi > *, body.di-app main .statrow > * { animation: lg-naik .4s ease backwards; }
+body.di-app main :is(.ownkpi, .statrow) > :nth-child(2) { animation-delay: .06s; } body.di-app main :is(.ownkpi, .statrow) > :nth-child(3) { animation-delay: .12s; } body.di-app main :is(.ownkpi, .statrow) > :nth-child(n+4) { animation-delay: .18s; }
 @media (prefers-reduced-motion: reduce) {
-  .lgpesan, .lgpesan-ik, .loginsplit .brandcopy li, .loginsplit .glass, .sambut-kartu, body:has(.appshell) main :is(.ownkpi, .statrow) > * { animation: none; }
+  .lgpesan, .lgpesan-ik, .loginsplit .brandcopy li, .loginsplit .glass, .sambut-kartu, body.di-app main :is(.ownkpi, .statrow) > * { animation: none; }
   .sambut-cek circle, .sambut-cek path { stroke-dashoffset: 0; animation: none; } .sambut-cek i, .sambut-jalan { display: none; }
 }
 @media (min-width: 1024px) { .loginsplit .brandcopy { position: relative; z-index: 2; margin-top: 56px; } }

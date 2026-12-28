@@ -4,7 +4,6 @@ import { staffRpc } from "@/lib/supabase/server";
 import { tanggalWaktu } from "@/lib/brand";
 import Daftar from "@/components/Daftar";
 import BackLink from "@/components/BackLink";
-import SubmitButton from "@/components/SubmitButton";
 import { hapusResi } from "./actions";
 import PilihSemua from "./PilihSemua";
 import TombolKonfirmasi from "@/components/ui/Konfirmasi";
@@ -14,7 +13,7 @@ type Baris = { id: string; resi_no: string; status: string; pengirim: string; pe
 const STATUS: Record<string, string> = { CREATED: "Baru dibuat", PICKED_UP: "Sudah dijemput", AT_ORIGIN_HUB: "Di gudang asal", SORTED_INVOICED: "Siap muat", LOADED: "Dimuat", IN_TRANSIT_SEA: "Di perjalanan", ARRIVED_DEST_PORT: "Tiba di pelabuhan", AT_DEST_HUB: "Di gudang tujuan", OUT_FOR_DELIVERY: "Diantar", DELIVERED: "Terkirim", CANCELLED: "Dibatalkan", EXCEPTION: "Ada kendala" };
 
 export default async function HapusResiPage({ searchParams }: { searchParams: Promise<{ hal?: string; e?: string; ok?: string }> }) {
-  const me = await requireRole(["SUPER_ADMIN"]); const role = me.role;
+  await requireRole(["SUPER_ADMIN"]);
   const sp = await searchParams;
   const r = await staffRpc<Baris[]>("shipment_delete_list");
   const rows = r.data ?? [];

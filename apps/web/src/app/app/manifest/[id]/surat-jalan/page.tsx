@@ -1,12 +1,10 @@
 import { requireRole } from "@/lib/auth";
 import { PERAN_MANIFEST } from "@/lib/peranManifest";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { MODA_LABEL } from "@kamil/core";
 import PrintButton from "@/components/PrintButton";
 import KopDok from "@/components/KopDok";
 import FootDok from "@/components/FootDok";
-import Icon from "@/components/Icon";
 import { qrSvg } from "@/lib/barcode";
 import { BarDok, QrDok } from "@/components/KodeDok";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";

@@ -5,7 +5,6 @@ import { CAN_PRINT_LABEL } from "@kamil/core";
 import LabelStudio from "@/components/LabelStudio";
 import { labelsResi, type DetailResi } from "@/lib/labelResi";
 import { getMe, staffRpc } from "@/lib/supabase/server";
-import Icon from "@/components/Icon";
 import BackLink from "@/components/BackLink";
 
 export const metadata: Metadata = { title: "Cetak Label Resi" };
@@ -37,7 +36,7 @@ export default async function Cetak({ params, searchParams }: { params: Promise<
         </nav>
       )}
       <p style={{ margin: 0 }}><Link className="btn ghost" href={`/app/resi/${id}/label-detail`}>Label rinci 150×100 mm (tanpa merek)</Link></p>
-      <LabelStudio labels={labels} resiId={s.id} jenisAwal={besar ? "induk" : undefined} />
+      <LabelStudio labels={labels} jenisAwal={besar ? "induk" : undefined} />
     </main>
   );
 }

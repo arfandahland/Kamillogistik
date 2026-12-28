@@ -2,7 +2,7 @@ import PengirimLangganan from "@/components/PengirimLangganan";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { CAN_CREATE_ORDER } from "@kamil/core";
-import { staffRpc, getMe, type Staff } from "@/lib/supabase/server";
+import { staffRpc, getMe } from "@/lib/supabase/server";
 import SubmitButton from "@/components/SubmitButton";
 import ModaField from "@/components/ModaField";
 import SkemaMuatanField from "@/components/SkemaMuatanField";

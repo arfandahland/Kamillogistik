@@ -17,7 +17,6 @@ const LACI: Record<string, { mode: "laci" | "kartu"; aksi?: Aksi[] }> = {
 const G = (slug: string, tab: string, judul: string, ket: string, icon: string, items: PusatItem[]): PusatGrup => ({ slug, tab, judul, ket, icon, items: items.map((i) => ({ ...i, ...(LACI[i.href] ?? {}) })) });
 const AKUN = G("akun", "", "Akun saya", "Data diri, kata sandi, dan bantuan.", "user", [{ href: "/app/akun", icon: "user", t: "Akun dan panduan", d: "Profil, ganti kata sandi, panduan penggunaan, dan keluar." }]);
 const CARI: PusatItem = { href: "/app/cari", icon: "search", t: "Cari resi", d: "Ketik nomor resi atau nama pengirim dan penerima." };
-const SERAH: PusatItem = { href: "/app/serah", icon: "swap", t: "Serah terima", d: "Terima atau serahkan barang ke petugas lain dengan tombol konfirmasi." };
 const HAPUS: PusatItem = { href: "/app/hapus-resi", icon: "trash", t: "Hapus resi", d: "Khusus Super Admin: bersihkan data contoh. Kasir cukup membatalkan resi." };
 const DIHUBUNGI: PusatItem = { href: "/app/tindak-lanjut", icon: "chat", t: "Perlu dihubungi", d: "Pelanggan yang menunggu kabar: belum dijemput, belum diantar, atau tagihan jatuh tempo." };
 const DARIDEPO: PusatItem = { href: "/app/dari-depo", icon: "down", t: "Barang dari depo", d: "Catatan barang yang datang langsung ke depo. Ambil, buat resi, dan hubungkan." };

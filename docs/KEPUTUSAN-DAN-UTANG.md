@@ -629,3 +629,7 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - Belum jelas (pemilik ragu): halaman Penjualan dan Udara pada akun MV.
 - Keputusan 28 Des 2026 (migrasi 250): Driver hanya melihat resi baru yang perlu dijemput (belum ditugaskan atau ditugaskan kepadanya), bukan resi antar-sendiri.
 - Skrip `e2e/flow.cjs` dan `e2e/skenario.cjs` tertinggal dari tampilan baru dan penutupan COD; perlu diperbarui. `e2e/pentest.cjs` sudah diperbarui.
+
+## Performa (28 Des 2026)
+- Gaya aplikasi petugas memakai `body.di-app`, bukan `body:has(.appshell)` (816 aturan). Sebelumnya tiap perubahan kecil di layar memicu hitung ulang gaya seluruh halaman. Jangan menambah aturan `body:has(...)` baru untuk aplikasi.
+- Utang: `globals.css` masih besar (sekitar 360 KB jadi, 72 KB terkompresi) karena lapisan tema lama yang tertimpa tema baru; hanya sekitar 2% yang benar-benar tidak terpakai.

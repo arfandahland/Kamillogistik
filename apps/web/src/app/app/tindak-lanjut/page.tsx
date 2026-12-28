@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { FOLLOWUP_LABEL, OWNER_VIEW, type FollowupItem, type FollowupKind } from "@kamil/core";
 import Icon from "@/components/Icon";
 import FollowupCard from "@/components/FollowupCard";

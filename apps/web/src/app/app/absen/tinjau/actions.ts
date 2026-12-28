@@ -19,8 +19,3 @@ export async function putuskanTinjau(_p: HasilTinjau | null, fd: FormData): Prom
   revalidatePath("/app/absen/tinjau"); revalidatePath("/app/karyawan");
   return { ok: true, pesan: hasil === "SETUJU" ? "Absen disetujui." : "Absen ditolak. Gunakan Koreksi absen bila jam perlu diperbaiki." };
 }
-
-export async function resetWajah(fd: FormData) {
-  await staffRpc("hr_wajah_reset", { p_emp: String(fd.get("id") ?? "") });
-  revalidatePath("/app/absen/tinjau"); revalidatePath("/app/karyawan");
-}

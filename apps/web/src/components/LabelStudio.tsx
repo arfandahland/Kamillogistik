@@ -195,7 +195,7 @@ function Label({ d }: { d: LabelData }) {
 }
 
 /** `induks` dipakai cetak gabungan: label induk tiap resi yang digabung (labels[0] tetap induk pertama, sisanya koli semua resi berurutan). */
-export default function LabelStudio({ labels, resiId, jenisAwal, induks }: { labels: LabelData[]; resiId: string; jenisAwal?: "induk"; induks?: LabelData[] }) {
+export default function LabelStudio({ labels, jenisAwal, induks }: { labels: LabelData[]; jenisAwal?: "induk"; induks?: LabelData[] }) {
   const induk = labels[0]!, barang = labels.slice(1);
   const [ukuran, setUkuran] = useState<Ukuran>("10x15");
   const [jenis, setJenis] = useState<"barang" | "marking" | "master" | "induk" | "semua" | "banyak">(jenisAwal ? jenisAwal : barang.length > 1 ? "marking" : barang.length > 0 ? "barang" : "induk");

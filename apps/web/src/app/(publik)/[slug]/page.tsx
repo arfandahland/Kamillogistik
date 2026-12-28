@@ -7,7 +7,7 @@ import { getRoutePairs } from "@/lib/routes";
 import { breadcrumbLd, faqLd, organizationLd, serviceLd } from "@/lib/seo";
 import { waLink } from "@/lib/brand";
 import WilayahPage from "@/components/WilayahPage";
-import { buildFaq, cityInfo, kelompokWilayah, KETERANGAN_TARIF, optionName, posisiHarga, priceLabel, relatedPairs, routeIntro, unitLabel, wilayahDariPath, wilayahPath, WILAYAH } from "@kamil/core";
+import { buildFaq, cityInfo, kelompokWilayah, KETERANGAN_TARIF, optionName, posisiHarga, priceLabel, relatedPairs, routeIntro, unitLabel, wilayahDariPath, wilayahPath } from "@kamil/core";
 
 /** Halaman rute otomatis: /ekspedisi-jakarta-makassar dibuat dari data rute. Rute baru dari Pemilik langsung punya halaman. */
 export const revalidate = 300;

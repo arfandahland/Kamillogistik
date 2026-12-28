@@ -6,7 +6,6 @@ import RaporCabang, { type Rapor } from "@/components/RaporCabang";
 import { KacabDash, type KacabData, type KacabOrang, type KacabTim, OwnerInsights, PenjualanOwnerKartu, type PenjualanOwner, KasirDash, SopirDash, DepoDash, type DepoData, type DepoDariOps, type OwnerInsight, type KasirData, type SopirData } from "@/components/PeranDashboard";
 import HubDashboard, { type HubData } from "@/components/HubDashboard";
 import Link from "next/link";
-import Icon from "@/components/Icon";
 import Pager from "@/components/Pager";
 import { halamanDari } from "@/lib/halaman";
 import DriverTugas, { type DriverTugasData, type ManifestSaya } from "@/components/DriverTugas";
@@ -52,14 +51,13 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   const q = (sp.q ?? "").trim();
   const hasQueue = peran !== undefined && ["MITRA_POS", "CS_SALES"].includes(peran);
   // Semua panggilan database dijalankan bersamaan (satu putaran), bukan berurutan.
-  const [me, list, pend, fq, hub, kas, kur, sop, kn, dep, dpi, srt, dop, thn] = await Promise.all([
+  const [me, list, pend, fq, hub, kas, sop, kn, dep, dpi, srt, dop, thn] = await Promise.all([
     getMe(),
     staffRpc<Row[]>("staff_list_shipments", { p_q: q || null, p_limit: 300 }),
     getPending() as Promise<{ data: Pending[] | null; error: string | null }>,
     hasQueue ? staffRpc<{ count: number }>("followup_queue", { p_only_count: true }) : Promise.resolve(null),
     peran === "HUB_MANAGER" ? staffRpc<HubData>("hub_dashboard", {}) : Promise.resolve(null),
     peran === "MITRA_POS" ? staffRpc<KasirData>("kasir_dashboard") : Promise.resolve(null),
-    Promise.resolve(null),
     peran === "CONTAINER_DRIVER" ? staffRpc<SopirData>("sopir_dashboard") : Promise.resolve(null),
     peran === "HUB_MANAGER" ? staffRpc<number>("issue_count") : Promise.resolve(null),
     peran === "DEPO" ? staffRpc<DepoData>("depo_dashboard") : Promise.resolve(null),

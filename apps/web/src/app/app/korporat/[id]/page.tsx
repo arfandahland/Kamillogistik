@@ -6,7 +6,7 @@ import PrintButton from "@/components/PrintButton";
 import KopDok from "@/components/KopDok";
 import SubmitButton from "@/components/SubmitButton";
 import { requireOwner } from "@/lib/auth";
-import { rupiah, tanggal } from "@/lib/brand";
+import { rupiah } from "@/lib/brand";
 import { staffRpc } from "@/lib/supabase/server";
 import TombolKonfirmasi from "@/components/ui/Konfirmasi";
 import { hapusTarifKhusus, portalAksi, simpanTarifKhusus, ubahBasisTagih, ubahKorporat } from "../actions";

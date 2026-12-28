@@ -40,10 +40,9 @@ export default async function Pusat({ searchParams }: { searchParams: Promise<{ 
   const adaKontak = items.some((i) => i.href.startsWith("/app/tindak-lanjut"));
   const adaSerah = items.some((i) => i.href.startsWith("/app/serah"));
   const adaKendala = items.some((i) => i.href.startsWith("/app/kendala"));
-  const [fu, pend, kas, kn] = await Promise.all([
+  const [fu, pend, kn] = await Promise.all([
     adaKontak ? staffRpc<{ count: number }>("followup_queue", { p_only_count: true }) : null,
     adaSerah ? getPending() : null,
-    adaKontak && me.role === "MITRA_POS" ? staffRpc<{ jemputBaru: number }>("kasir_dashboard") : null,
     adaKendala ? staffRpc<number>("issue_count") : null,
   ]);
   if (fu?.data) angka.push({ ikon: "chat", n: Number(fu.data.count ?? 0), l: "Perlu dihubungi", href: "/app/tindak-lanjut", warm: Number(fu.data.count ?? 0) > 0 });

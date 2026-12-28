@@ -19,10 +19,10 @@ export const TABS = [
 ] as const;
 
 
-export default function StaffHome({ rows, stats, pending, tab, q, canCreate, error, hideStats, basePath = "/app", title = "Tugas hari ini", more, followup, hubMode, hideList, arah, pager }: {
+export default function StaffHome({ rows, stats, pending, tab, q, canCreate, error, hideStats, basePath = "/app", title = "Tugas hari ini", followup, hubMode, hideList, arah, pager }: {
   pager?: ReactNode;
   arah?: { semua: Row[]; sel: string; href: (k: string) => string };
-  rows: Row[]; stats: Stats; pending: Pending[]; tab: string; q: string; canCreate: boolean; error?: string | null; hideStats?: boolean; basePath?: string; title?: string; more?: string | null; followup?: number | null; hubMode?: boolean; hideList?: boolean;
+  rows: Row[]; stats: Stats; pending: Pending[]; tab: string; q: string; canCreate: boolean; error?: string | null; hideStats?: boolean; basePath?: string; title?: string; followup?: number | null; hubMode?: boolean; hideList?: boolean;
 }) {
   const buatDiSini = canCreate && !hubMode; // di dashboard cabang, tombol ini sudah ada di menu
   const hasSide = buatDiSini || pending.length > 0;

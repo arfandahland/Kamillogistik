@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import Pager from "@/components/Pager";
 import { halamanDari } from "@/lib/halaman";
 import StaffHome, { TABS, type Row } from "@/components/StaffHome";
-import { staffRpc, getMe, type Staff } from "@/lib/supabase/server";
+import { staffRpc, getMe } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Semua Resi" };
 

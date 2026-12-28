@@ -5,7 +5,6 @@ import LoginForm from "@/components/LoginForm";
 import LoginHelp from "@/components/LoginHelp";
 import Scene3D from "@/components/Scene3D";
 import Waves from "@/components/Waves";
-import { BRAND, waLink } from "@/lib/brand";
 import { loginKeys } from "@/lib/loginGuard";
 import { SITE_URL } from "@/lib/site";
 import { supabaseConfigured, supabaseServer } from "@/lib/supabase/server";

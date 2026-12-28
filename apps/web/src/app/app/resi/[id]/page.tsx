@@ -1,7 +1,7 @@
 import { teksJatuhTempo } from "@/lib/tagih";
 import Link from "next/link";
-import { CAN_PRINT_LABEL, chatLink, displayPhone, isProblem, KEMASAN_LABEL, KONDISI_LABEL, STAGE_LABEL, type Inspection, MASUK_LABEL, MODA_LABEL, nextAction, normalizePhone, telLink, OWNER_ROLE, ROLE_LABEL, SEES_MONEY, statusLabel, type Actor, type AnyStatus } from "@kamil/core";
-import { staffRpc, getMe, type Staff } from "@/lib/supabase/server";
+import { CAN_PRINT_LABEL, chatLink, isProblem, KEMASAN_LABEL, KONDISI_LABEL, STAGE_LABEL, type Inspection, MASUK_LABEL, MODA_LABEL, nextAction, normalizePhone, telLink, OWNER_ROLE, ROLE_LABEL, SEES_MONEY, statusLabel, type Actor, type AnyStatus } from "@kamil/core";
+import { staffRpc, getMe } from "@/lib/supabase/server";
 import { penerimaDisarankan } from "@/lib/penerimaSerah";
 import { rupiah, tanggalWaktu } from "@/lib/brand";
 import { SITE_URL } from "@/lib/site";
@@ -24,7 +24,7 @@ import LipatHP from "@/components/LipatHP";
 import TutupResiPanel from "@/components/TutupResiPanel";
 import TeruskanPanel from "@/components/TeruskanPanel";
 import { LABEL_PACKING } from "@/lib/ketentuan";
-import { catatTerima, lanjut, periksa, serahkan, terima, timbang } from "../../actions";
+import { catatTerima, lanjut, periksa, serahkan, terima } from "../../actions";
 import { simpanKetentuan, simpanTagihanKasir, simpanTagihanUnit } from "../../actions";
 import FotoBarangKartu from "@/components/FotoBarangKartu";
 import TombolKonfirmasi from "@/components/ui/Konfirmasi";
@@ -332,7 +332,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
         <RevisiPanel s={s} role={isOrigin ? role : "VIEW"} />
         </div>
         <div className="dkol">
-        {role === "MITRA_POS" && isOrigin && <UbahCepat id={s.id} status={s.status} caraBayar={s.details?.extra?.caraBayar ?? null} tujuanSulsel />}
+        {role === "MITRA_POS" && isOrigin && <UbahCepat id={s.id} status={s.status} caraBayar={s.details?.extra?.caraBayar ?? null} />}
         {role === "MITRA_POS" && isOrigin && !["DELIVERED", "CANCELLED"].includes(s.status) && (
           <details className="card ringkas-ket" open={!s.details?.extra?.ketentuanSetuju}>
             <summary><b>{s.details?.extra?.ketentuanSetuju ? "Ubah pilihan packing kayu dan asuransi" : "Pilihan packing kayu dan asuransi belum dicatat"}</b></summary>

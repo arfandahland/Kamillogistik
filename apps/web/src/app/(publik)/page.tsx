@@ -9,7 +9,6 @@ import { IlKapal, IlKorporat, IlPesawat, IlScan, IlTruk, IlPeta, IlMitra, IlKont
 import Waves from "@/components/Waves";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
-import { ARTIKEL } from "@/lib/panduan";
 import { getRoutePairs } from "@/lib/routes";
 import { HOME_FAQ, faqLd, localBusinessLd, organizationLd, websiteLd } from "@/lib/seo";
 import { kelompokWilayah, priceLabel } from "@kamil/core";

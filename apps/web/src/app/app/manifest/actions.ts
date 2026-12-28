@@ -183,14 +183,6 @@ export async function isiCurah(fd: FormData) {
   await hasil(id, "manifest_curah_set", { p_id: id, p_kapal: str(fd, "kapal"), p_tonase: Number.isFinite(tonase) ? tonase : null }, "Tonase dan nama kapal tersimpan.");
 }
 
-export async function terimaSemuaManifest(fd: FormData) {
-  const id = str(fd, "id");
-  const r = await staffRpc<{ scanned: number }>("manifest_accept_all", { p_id: id, p_alasan: str(fd, "alasan") || null });
-  revalidatePath(`/app/manifest/${id}`);
-  if (r.error) back(id, "e", r.error);
-  back(id, "ok", `Semua ${r.data?.scanned ?? ""} barang diterima sesuai manifest. Periksa lagi bila ada yang rusak, lalu tekan Selesai membongkar.`);
-}
-
 /** Satu tombol: semua barang lengkap dan baik sesuai daftar manifest. Menandai semua diterima lalu menyelesaikan pembongkaran. */
 export async function bongkarSemuaLengkap(fd: FormData) {
   const id = str(fd, "id");
@@ -222,11 +214,6 @@ export async function statusJadwal(fd: FormData) {
   revalidatePath("/app/manifest/jadwal"); revalidatePath("/jadwal");
   if (r.error) backJ("e", r.error);
   backJ("ok", "Status jadwal diperbarui.");
-}
-
-export async function setSjTujuan(fd: FormData) {
-  const id = str(fd, "id");
-  await hasil(id, "manifest_set_sj_tujuan", { p_id: id, p_tujuan: str(fd, "tujuan") }, "Tujuan surat jalan disimpan.");
 }
 
 export async function buatManifestOtomatis(fd: FormData) {

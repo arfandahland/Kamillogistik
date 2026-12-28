@@ -1,5 +1,5 @@
 import TombolKonfirmasi from "./ui/Konfirmasi";
-import { CAN_CREATE_ORDER, OWNER_VIEW, ROLE_LABEL } from "@kamil/core";
+import { OWNER_VIEW, ROLE_LABEL } from "@kamil/core";
 import Sidebar from "./Sidebar";
 import StaffHeader from "./StaffHeader";
 import FotoWajah from "./FotoWajah";
@@ -19,6 +19,7 @@ import TabTopik from "./TabTopik";
 import PolesUI from "./PolesUI";
 import PaletPerintah from "./PaletPerintah";
 import TombolPalet from "./TombolPalet";
+import KelasApp from "./KelasApp";
 
 type Tab = { href: string; label: string; icon: string; badge?: number; featured?: boolean; also?: string[]; grup?: string; sec?: string };
 
@@ -27,7 +28,6 @@ export type Me = { userId?: string; name: string; role: string; branchName: stri
 export default function StaffShell({ me, pending, children, forceFull, tertunda = [] }: { me: Me; pending: number; children: React.ReactNode; forceFull?: boolean; tertunda?: { href: string; n: number }[] }) {
   const owner = OWNER_VIEW.includes(me.role);
   const pantau = me.role === "OWNER"; // hanya memantau: menu pengelolaan disembunyikan
-  const finance = owner || me.role === "MITRA_POS" || me.role === "FINANCE_CABANG";
   // Menu bawah di HP: tombol kerja utama + satu tombol per kelompok fitur. Menu samping di komputer: bagian bertajuk per kelompok.
   const lurus: Tab[] = me.role === "HRD"
     ? [{ href: "/app/lamaran", label: "Rekrutmen", icon: "users", also: ["/app/rekrutmen"] }, { href: "/app/karyawan", label: "Absensi", icon: "clock", also: ["/app/absen/qr", "/app/absen/tinjau", "/app/karyawan/cabang"] }, { href: "/app/pegawai", label: "Pegawai", icon: "user" }]
@@ -107,6 +107,9 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
   return (
     <NavIndukProvider tabs={tabHrefs} induk={induk}>
     <div className="appshell has-tabbar">
+      {/* Saat dimuat dari server: kelas terpasang sebelum layar digambar, jadi tema tidak berkedip. */}
+      <script dangerouslySetInnerHTML={{ __html: "document.body.classList.add('di-app')" }} />
+      <KelasApp />
       <Sidebar tabs={samingTanda} footer={<>
         <LoncengTugas varian="sisi" />
         <div className="who">

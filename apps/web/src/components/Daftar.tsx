@@ -4,7 +4,6 @@ import { useSearchParams } from "next/navigation";
 import Icon from "./Icon";
 import Pager from "./Pager";
 import BottomSheet from "./ui/BottomSheet";
-import Kosong from "./ui/Kosong";
 import { halamanDari, UKURAN_HALAMAN } from "@/lib/halaman";
 
 /**

@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { OWNER_ROLE, OWNER_VIEW } from "@kamil/core";
-import { staffRpc, getMe, type Staff } from "./supabase/server";
+import { getMe, type Staff } from "./supabase/server";
 
 /** Halaman khusus Pemilik: selain Pemilik dialihkan ke beranda. (Hak akses sebenarnya dijaga lagi di database.) */
 export async function requireOwner(): Promise<Staff> {

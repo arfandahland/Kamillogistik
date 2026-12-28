@@ -25,9 +25,8 @@ export default async function KaryawanHalaman({ searchParams }: { searchParams: 
   const cab = await staffRpc<Cabang[]>("hr_cabang_absen_list");
   const cabang = cab.data ?? [];
   const c = cabang.find((x) => x.id === sp.c)?.id ?? "";
-  const hi = await staffRpc<HariIni>("hr_hari_ini", { p_branch: c || null });
+  const [hi, r] = await Promise.all([staffRpc<HariIni>("hr_hari_ini", { p_branch: c || null }), staffRpc<Karyawan[]>("hr_pegawai_list", { p_branch: c || null, p_q: q || null })]);
   const h = hi.data;
-  const r = await staffRpc<Karyawan[]>("hr_pegawai_list", { p_branch: c || null, p_q: q || null });
   const semua = r.data ?? [];
   const rows = semua.filter((e) => (st === "semua" ? true : st === "aktif" ? e.aktif : st === "nonaktif" ? !e.aktif : e.aktif && !e.pinAda));
   const aktif = semua.filter((e) => e.aktif);

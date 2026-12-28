@@ -7,12 +7,9 @@ import TargetForm from "./TargetForm";
 import StatRow from "./StatRow";
 import Ringkas from "./Ringkas";
 import Potong from "./Potong";
-import { hpTampil, rupiah, waLink } from "@/lib/brand";
-import { waNumber } from "@/lib/publicRpc";
+import { rupiah, waLink } from "@/lib/brand";
 
-const jam = (n: number) => (n >= 48 ? `${Math.floor(n / 24)} hari` : `${n} jam`);
 const wkt = (iso: string | null) => (iso ? new Date(iso).toLocaleString("id-ID", { timeZone: "Asia/Makassar", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).replace(/\./g, ":") : "belum diisi");
-const peta = (alamat: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(alamat)}`;
 
 function Kartu({ ikon, judul, warm, flag, span, children, aksi, lipat, ringkas }: { ikon: string; judul: string; warm?: boolean; flag?: boolean; span?: boolean; children: React.ReactNode; aksi?: React.ReactNode; /** Bagian sekunder: terlipat, judul tetap terlihat. */ lipat?: boolean; ringkas?: string }) {
   if (lipat) return <Ringkas statis className={`hubcard ${span ? "span2" : ""} ${flag ? "flag" : ""}`} judul={judul} lencana={aksi} ringkas={ringkas}>{children}</Ringkas>;
@@ -139,63 +136,8 @@ export function KasirDash({ d }: { d: KasirData }) {
 }
 
 /* ================= KURIR ================= */
-export type KurirData = {
-  dibawa: { id: string; resiNo: string; status: AnyStatus; penerima: string; hpPenerima: string | null; alamat: string | null; alamatJemput: string | null }[];
-  menunggu: number; hariIni: { dijemput: number; diantar: number; langkah: number }; minggu: { diantar: number; dijemput: number };
-  tren: { d: string; n: number }[]; terakhir: { resiNo: string; status: AnyStatus; waktu: string }[];
-};
-export function KurirDash({ d }: { d: KurirData }) {
-  return (
-    <section className="hub stack wrap" aria-label="Dashboard driver">
-      <h1 className="sr-only">Dashboard driver</h1>
-      <StatRow items={[
-        { ikon: "truck", n: d.dibawa.length, label: "Di tangan saya" },
-        { ikon: "swap", n: d.menunggu, label: "Menunggu diterima", sub: d.menunggu > 0 ? "Ketuk untuk terima" : undefined, href: "/app/serah", warm: d.menunggu > 0 },
-        { ikon: "box", n: d.hariIni.diantar, label: "Diantar hari ini" },
-        { ikon: "pin", n: d.hariIni.dijemput, label: "Dijemput hari ini" },
-      ]} />
-      <div className="hubgrid">
-        <Kartu ikon="truck" judul="Barang yang saya bawa" flag={d.dibawa.length > 0} aksi={<span className="pill">{d.dibawa.length}</span>}>
-          {d.dibawa.length === 0 ? <Kosong t="Belum ada barang di tangan Anda." /> : (
-            <Potong tag="ul" kelas="rows" batas={5} items={d.dibawa.map((r) => { const tujuan = r.alamat ?? r.alamatJemput; const w = waNumber(r.hpPenerima); return (
-              <li key={r.id}><Link href={`/app/resi/${r.id}`}><b>{r.resiNo}</b><small>{STATUS_LABEL[r.status] ?? r.status} · {r.penerima}{tujuan ? ` · ${tujuan}` : ""}</small></Link>
-                {tujuan && <a className="mini" href={peta(tujuan)} target="_blank" rel="noopener noreferrer" aria-label={`Buka peta ${r.resiNo}`}><Icon name="pin" size={16} /></a>}
-                {w && <a className="mini" href={`https://wa.me/${w}?text=${encodeURIComponent(`Halo ${r.penerima.split(" ")[0]}, driver Kamil Logistik membawa kiriman resi ${r.resiNo}. Boleh dipastikan alamat dan waktu Anda ada di lokasi?`)}`} target="_blank" rel="noopener noreferrer" aria-label={`Chat penerima ${r.resiNo}`}><Icon name="chat" size={16} /></a>}</li>); })} />)}
-        </Kartu>
-        <Kartu ikon="chart" judul="7 hari terakhir" lipat>
-          <dl className="infogrid tiga"><div><dt>Diantar</dt><dd>{d.minggu.diantar}</dd></div><div><dt>Dijemput</dt><dd>{d.minggu.dijemput}</dd></div><div><dt>Langkah</dt><dd>{d.hariIni.langkah}<small>hari ini</small></dd></div></dl>
-          <div className="sparkbox"><Spark values={d.tren.map((t) => t.n)} color="var(--teal)" /></div>
-        </Kartu>
-        <Kartu ikon="clock" judul="Aktivitas terakhir" lipat>{d.terakhir.length === 0 ? <Kosong t="Belum ada aktivitas." /> : <Potong tag="ul" kelas="rows" batas={5} items={d.terakhir.map((t, i) => <li key={i}><span><b>{t.resiNo}</b><small>{STATUS_LABEL[t.status] ?? t.status}</small></span><span className="age" style={{ color: "var(--muted)", background: "var(--card)" }}>{wkt(t.waktu)}</span></li>)} />}</Kartu>
-      </div>
-    </section>
-  );
-}
 
 /* ================= STAF GUDANG ================= */
-export type GudangData = {
-  cabang: string; antreanTimbang: { id: string; resiNo: string; pengirim: string; jam: number }[]; antreanMuat: number; menungguBongkar: number; diGudang: number; menunggu: number;
-  manifestHariIni: { id: string; code: string; status: string; kota: string }[]; selisih: number; hariIni: { langkah: number; ditimbang: number; dimuat: number }; tren: { d: string; n: number }[];
-};
-export function GudangDash({ d }: { d: GudangData }) {
-  return (
-    <section className="hub stack wrap" aria-label="Dashboard staf gudang">
-      <h1 className="sr-only">Dashboard staf gudang {d.cabang}</h1>
-      <StatRow items={[
-        { ikon: "layers", n: d.diGudang, label: "Di gudang" },
-        { ikon: "scale", n: d.antreanTimbang.length, label: "Menunggu timbang", href: "/app/timbang", warm: d.antreanTimbang.length > 0 },
-        { ikon: "box", n: d.antreanMuat, label: "Siap dimuat" },
-        { ikon: "down", n: d.menungguBongkar, label: "Menunggu bongkar" },
-      ]} />
-      <div className="hubgrid">
-        <Kartu ikon="box" judul="Antrean timbang" flag={d.antreanTimbang.length > 0} aksi={<span className="pill">{d.antreanTimbang.length}</span>}>
-          {d.antreanTimbang.length === 0 ? <Kosong t="Tidak ada barang yang menunggu ditimbang." /> : <Potong tag="ul" kelas="rows" batas={5} items={d.antreanTimbang.map((r) => <li key={r.id}><Link href={`/app/resi/${r.id}`}><b>{r.resiNo}</b><small>dari {r.pengirim}</small></Link><span className="age">{jam(r.jam)}</span></li>)} />}
-        </Kartu>
-        <Kartu ikon="ship" judul="Manifest sedang disiapkan" lipat>{d.manifestHariIni.length === 0 ? <Kosong t="Belum ada manifest yang disiapkan." /> : <Potong tag="ul" kelas="rows" batas={5} items={d.manifestHariIni.map((m) => <li key={m.id}><Link href={`/app/manifest/${m.id}`}><b>{m.code}</b><small>ke {m.kota} · {m.status === "SEALED" ? "Siap berangkat" : "Sedang diisi"}</small></Link></li>)} />}</Kartu>
-        <Kartu ikon="shield" judul="Selisih manifest" lipat flag={d.selisih > 0}><p style={{ margin: 0 }}><b className="big">{d.selisih}</b><small className="muted"> terbuka</small></p>{d.selisih > 0 && <p className="hint" style={{ margin: 0 }}>Beri tahu kepala gudang untuk menyelesaikannya.</p>}</Kartu>      </div>
-    </section>
-  );
-}
 
 
 /* ================= KEPALA CABANG (hanya melihat) ================= */

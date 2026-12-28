@@ -8,7 +8,7 @@ const NAMA_SUMBER: Record<string, string> = { OWNER: "Dari Owner", MARKETING: "M
 const NAMA_BAYAR: Record<string, string> = { TRANSFER: "Transfer", COD: "COD (lama)", TUNAI: "Tunai (cash)", TAGIH: "Ditagih" };
 
 /** Tombol ubah cepat untuk Kasir: sumber pelanggan dan cara bayar pada resi yang sudah dibuat. */
-export default async function UbahCepat({ id, status, caraBayar, tujuanSulsel }: { id: string; status: string; caraBayar?: string | null; tujuanSulsel: boolean }) {
+export default async function UbahCepat({ id, status, caraBayar }: { id: string; status: string; caraBayar?: string | null }) {
   if (["DELIVERED", "CANCELLED"].includes(status)) return null;
   const [info, mkt] = await Promise.all([
     staffRpc<{ sumber: string | null; marketingId: string | null; marketingNama: string | null } | null>("resi_sumber_info", { p_id: id }),

@@ -43,7 +43,7 @@ export default async function CetakGabungan({ searchParams }: { searchParams: Pr
     <main className="wrap section stack cetakpage">
       <BackLink href="/app/cetak-gabungan" ke="pilihan resi" />
       {ada.length < ids.length && <div className="err" role="alert">{ids.length - ada.length} resi tidak bisa dibuka dan dilewati.</div>}
-      <LabelStudio labels={labels} induks={induks} resiId={ada[0]!.id} />
+      <LabelStudio labels={labels} induks={induks} />
     </main>
   );
 }
