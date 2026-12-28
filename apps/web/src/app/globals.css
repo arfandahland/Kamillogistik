@@ -3948,3 +3948,8 @@ body:has(.lp-wrap) { background: #062c26; }
 .petaket span { display: inline-flex; align-items: center; gap: 6px; }
 .petaket .pkota, .petaket .pdriver { width: 14px; height: 14px; border-width: 2px; box-shadow: none; }
 .petaket .pgaris { display: inline-block; width: 18px; height: 0; border-top: 3px dashed #0e7490; }
+
+/* Foto profil di dalam avatar. */
+.avatar { position: relative; overflow: hidden; }
+.avatar .fotowajah { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.akunid { flex-wrap: wrap; }

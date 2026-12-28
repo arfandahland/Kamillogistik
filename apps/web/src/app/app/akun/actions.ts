@@ -14,3 +14,9 @@ export async function ubahProfil(fd: FormData) {
   revalidatePath("/app", "layout");
   ke("ok", "Profil sudah disimpan.");
 }
+
+/** Mengembalikan teks galat, atau kosong bila tersimpan. */
+export async function simpanFoto(data: string): Promise<string> {
+  const { error } = await staffRpc("foto_profil_simpan", { p_data: data });
+  return error ?? "";
+}

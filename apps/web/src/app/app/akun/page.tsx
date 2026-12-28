@@ -1,3 +1,5 @@
+import FotoWajah from "@/components/FotoWajah";
+import UbahFoto from "@/components/UbahFoto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PERAN_KETERANGAN, ROLE_LABEL } from "@kamil/core";
@@ -34,7 +36,7 @@ export default async function Akun({ searchParams }: { searchParams: Promise<{ e
       {me && (
         <>
           <section className="card akunid" aria-label="Identitas">
-            <span className="avatar akunav" aria-hidden="true">{inisial(me.name) || "?"}</span>
+            <span className="avatar akunav" aria-hidden="true">{inisial(me.name) || "?"}<FotoWajah id={me.userId} /></span>
             <div className="akunnama">
               <h2>{me.name}</h2>
               <div className="chips wrapc">
@@ -43,6 +45,7 @@ export default async function Akun({ searchParams }: { searchParams: Promise<{ e
                 <span className={`pill ${me.status === "ACTIVE" ? "" : "late"}`}>{me.status === "ACTIVE" ? "Aktif" : "Nonaktif"}</span>
               </div>
             </div>
+            <UbahFoto />
           </section>
 
           <div className="akungrid">

@@ -2,6 +2,7 @@ import TombolKonfirmasi from "./ui/Konfirmasi";
 import { CAN_CREATE_ORDER, OWNER_VIEW, ROLE_LABEL } from "@kamil/core";
 import Sidebar from "./Sidebar";
 import StaffHeader from "./StaffHeader";
+import FotoWajah from "./FotoWajah";
 import { PERAN_CARI } from "@/lib/peranCari";
 import LoncengTugas from "./LoncengTugas";
 import PakaiHalaman from "./PakaiHalaman";
@@ -100,12 +101,12 @@ export default function StaffShell({ me, pending, children, forceFull, tertunda 
       <Sidebar tabs={samingTanda} footer={<>
         <LoncengTugas varian="sisi" />
         <div className="who">
-          <div className="whorow"><span className="avatar">{initials(me.name)}</span><div><b>{rapikanNama(me.name)}</b><small>{role}{me.branchName ? ` · ${me.branchName}` : ""}</small></div></div>
+          <div className="whorow"><span className="avatar">{initials(me.name)}<FotoWajah id={me.userId} /></span><div><b>{rapikanNama(me.name)}</b><small>{role}{me.branchName ? ` · ${me.branchName}` : ""}</small></div></div>
           <form action={keluar}><TombolKonfirmasi bahaya className="sout" judul="Keluar dari aplikasi?" pesan="Anda perlu masuk lagi dengan email dan kata sandi." labelYa="Ya, keluar" steps={["Keluar…"]}><Icon name="out" size={18} /> Keluar</TombolKonfirmasi></form>
         </div></>
       } />
       <div className="appmain">
-        <StaffHeader name={rapikanNama(me.name)} role={role} branch={me.branchName} greet={sapaan()} initials={initials(me.name)} forceFull={forceFull} bisaCari={PERAN_CARI.includes(me.role)} />
+        <StaffHeader name={rapikanNama(me.name)} role={role} branch={me.branchName} greet={sapaan()} initials={initials(me.name)} userId={me.userId} forceFull={forceFull} bisaCari={PERAN_CARI.includes(me.role)} />
         <div className="dtop">
           <div><b>{sapaan()}, {rapikanNama(me.name)}</b><small>{tanggal}</small></div>
           <div className="dtop-r"><TombolPalet /><span className="rolechip dk"><Icon name="shield" size={14} /> {role}{me.branchName ? ` · ${me.branchName}` : " · Semua cabang"}</span></div>

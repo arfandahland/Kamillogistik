@@ -1,3 +1,4 @@
+import FotoWajah from "@/components/FotoWajah";
 import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
@@ -5,7 +6,7 @@ import BackLink from "@/components/BackLink";
 import SegarkanBerkala from "@/components/SegarkanBerkala";
 
 export const metadata: Metadata = { title: "Posisi driver" };
-type P = { nama: string; role: string; lat: number; lng: number; akurasi: number | null; menit: number };
+type P = { id: string; nama: string; role: string; lat: number; lng: number; akurasi: number | null; menit: number };
 
 /** Lokasi terakhir driver dari aplikasi Android atau tombol Bagikan di web; posisi lama (lebih dari 12 jam) tidak ditampilkan. */
 export default async function LokasiDriver() {
@@ -21,7 +22,8 @@ export default async function LokasiDriver() {
       {r.error && <div className="err" role="alert">{r.error}</div>}
       <div className="stack">
         {list.map((p) => (
-          <div key={p.nama + p.menit} className="card">
+          <div key={p.id} className="card">
+            <span className="avatar" aria-hidden="true" style={{ float: "right" }}>{p.nama.slice(0, 2).toUpperCase()}<FotoWajah id={p.id} /></span>
             <b>{p.nama}</b> <small className="muted">{p.role === "CONTAINER_DRIVER" ? "Sopir kontainer" : "Driver"}</small>
             <p style={{ margin: "4px 0" }}>{p.menit < 1 ? "Baru saja" : p.menit < 60 ? `${p.menit} menit lalu` : `${Math.round(p.menit / 60)} jam lalu`}{p.akurasi ? ` · ketelitian sekitar ${p.akurasi} m` : ""}</p>
             <a className="btn ghost" href={`https://www.google.com/maps?q=${p.lat},${p.lng}`} target="_blank" rel="noopener noreferrer">Lihat di peta</a>
