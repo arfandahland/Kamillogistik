@@ -1,3 +1,4 @@
+import StatRow from "./StatRow";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { STATUS_LABEL, type AnyStatus } from "@kamil/core";
@@ -17,13 +18,6 @@ export const TABS = [
   { k: "selesai", t: "Selesai" },
 ] as const;
 
-function Stat({ icon, n, label, warm, dx }: { icon: string; n: number; label: string; warm?: boolean; dx?: boolean }) {
-  return (
-    <div className={`stat ${warm ? "warm" : ""} ${dx ? "dx" : ""}`}>
-      <div className="si"><Icon name={icon} size={22} /></div><b>{n}</b><span>{label}</span>
-    </div>
-  );
-}
 
 export default function StaffHome({ rows, stats, pending, tab, q, canCreate, error, hideStats, basePath = "/app", title = "Tugas hari ini", more, followup, hubMode, hideList, arah, pager }: {
   pager?: ReactNode;
@@ -42,12 +36,12 @@ export default function StaffHome({ rows, stats, pending, tab, q, canCreate, err
           <Icon name="arrow" size={22} />
         </Link>
       )}
-      {!hideStats && <div className="stats stagger">
-        <Stat icon="box" n={stats.aktif} label="Barang sedang berjalan" />
-        <Stat icon="clock" n={stats.menunggu} label="Menunggu Anda terima" warm />
-        <Stat icon="check" n={stats.selesai} label="Sudah diterima" dx />
-        <Stat icon="user" n={stats.dipegang} label="Di tangan Anda" dx warm />
-      </div>}
+      {!hideStats && <StatRow items={[
+        { ikon: "box", n: stats.aktif, label: "Barang sedang berjalan" },
+        { ikon: "clock", n: stats.menunggu, label: "Menunggu Anda terima", warm: stats.menunggu > 0 },
+        { ikon: "check", n: stats.selesai, label: "Sudah diterima" },
+        { ikon: "user", n: stats.dipegang, label: "Di tangan Anda" },
+      ]} />}
 
       <div className={`homegrid ${hasSide ? "" : "solo"}`}>
         {hasSide && <aside className="sidecol stack">

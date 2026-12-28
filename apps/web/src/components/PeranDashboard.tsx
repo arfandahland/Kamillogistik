@@ -1,3 +1,4 @@
+import { namaJabatan } from "@/lib/jabatan";
 import Link from "next/link";
 import { STATUS_LABEL, type AnyStatus, ROLE_LABEL } from "@kamil/core";
 import Icon from "./Icon";
@@ -212,18 +213,18 @@ export function KacabDash({ d, hadir, tim = [] }: { d: KacabData; hadir: KacabOr
     <section className="hub stack wrap" aria-label="Dashboard kepala cabang">
       <h1 className="sr-only">Dashboard kepala cabang {d.cabang}</h1>
       <p className="muted" style={{ margin: 0 }}>{d.cabang} · {d.hari} hari terakhir · hanya untuk dilihat</p>
-      <Kartu ikon="user" judul="Kesiapan tim hari ini" flag={n((x) => x.status === "BELUM") > 0}>
-        {!hadir ? <Kosong t="Data kehadiran belum tersedia." /> : hadir.length === 0 ? <Kosong t="Belum ada karyawan terdaftar di cabang ini." /> : (<>
-          <dl className="infogrid tiga"><div><dt>Hadir</dt><dd>{n((x) => x.status === "HADIR")}</dd></div><div><dt>Izin, cuti, sakit</dt><dd>{n((x) => x.status !== "HADIR" && x.status !== "BELUM")}</dd></div><div><dt>Belum absen</dt><dd>{n((x) => x.status === "BELUM")}</dd></div></dl>
-          <Potong tag="ul" kelas="rows" batas={8} satuan="orang" items={hadir.map((x, i) => <li key={i}><b>{x.nama}</b> <span className={`pill ${x.status === "HADIR" ? "ok" : x.status === "BELUM" ? "bad" : "wait"}`}>{x.status === "HADIR" ? `Hadir ${x.jam ?? ""}` : x.status === "BELUM" ? "Belum absen" : x.status.toLowerCase()}</span>{x.jabatan && <small className="muted"> {x.jabatan}</small>}</li>)} />
-        </>)}
-      </Kartu>
       <StatRow items={[
         { ikon: "box", n: d.dibuat, label: "Resi dibuat" },
         { ikon: "down", n: d.akanTiba, label: "Akan tiba" },
         { ikon: "check", n: d.selesaiTujuan, label: "Selesai diantar" },
         { ikon: "alert", n: d.kendalaTerbuka, label: "Kendala terbuka", href: "/app/kendala", warm: d.kendalaTerbuka > 0 },
       ]} />
+      <Kartu ikon="user" judul="Kesiapan tim hari ini" flag={n((x) => x.status === "BELUM") > 0}>
+        {!hadir ? <Kosong t="Data kehadiran belum tersedia." /> : hadir.length === 0 ? <Kosong t="Belum ada karyawan terdaftar di cabang ini." /> : (<>
+          <dl className="infogrid tiga"><div><dt>Hadir</dt><dd>{n((x) => x.status === "HADIR")}</dd></div><div><dt>Izin, cuti, sakit</dt><dd>{n((x) => x.status !== "HADIR" && x.status !== "BELUM")}</dd></div><div><dt>Belum absen</dt><dd>{n((x) => x.status === "BELUM")}</dd></div></dl>
+          <Potong tag="ul" kelas="rows" batas={8} satuan="orang" items={hadir.map((x, i) => <li key={i}><b>{x.nama}</b> <span className={`pill ${x.status === "HADIR" ? "ok" : x.status === "BELUM" ? "bad" : "wait"}`}>{x.status === "HADIR" ? `Hadir ${x.jam ?? ""}` : x.status === "BELUM" ? "Belum absen" : x.status.toLowerCase()}</span>{x.jabatan && <small className="muted"> {namaJabatan(x.jabatan)}</small>}</li>)} />
+        </>)}
+      </Kartu>
       <div className="hubgrid">
         <Kartu ikon="chart" judul="Resi dibuat, 14 hari terakhir"><div className="sparkbox"><Spark values={d.tren.map((t) => t.resi)} color="var(--teal)" /></div>
           <p className="hint" style={{ margin: 0 }}>Masih berjalan di cabang asal: {d.aktifAsal} resi · dibatalkan: {d.batal}</p></Kartu>

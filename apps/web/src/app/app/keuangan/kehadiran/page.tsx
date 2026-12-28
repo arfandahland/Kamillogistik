@@ -1,3 +1,4 @@
+import { namaJabatan } from "@/lib/jabatan";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireRole } from "@/lib/auth";
@@ -51,7 +52,7 @@ export default async function Kehadiran({ searchParams }: { searchParams: Promis
   );
   const baris = (r: Hari) => (
     <article key={r.id} className={`card kh-baris ${!r.masuk ? "absen" : ""}`}>
-      <header><Link href={`/app/keuangan/kehadiran/${r.id}?dari=${d1}&sampai=${d2}`}><b>{r.nama}</b></Link><small>{r.kode}{r.jabatan ? ` · ${r.jabatan}` : ""}</small></header>
+      <header><Link href={`/app/keuangan/kehadiran/${r.id}?dari=${d1}&sampai=${d2}`}><b>{r.nama}</b></Link><small>{r.kode}{r.jabatan ? ` · ${namaJabatan(r.jabatan)}` : ""}</small></header>
       <p className="kh-jam">{r.masuk ? <>{r.masuk}<span>→</span>{r.pulang ?? "belum pulang"}</> : r.cuti ? "Cuti atau izin" : "Belum absen"}</p>
       <div className="kary-tag">
         {r.telat && <em className="warn">Terlambat</em>}{r.luar && <em className="warn">Di luar lokasi{r.jarakM != null ? ` (${r.jarakM >= 1000 ? `${(r.jarakM / 1000).toFixed(1)} km` : `${r.jarakM} m`})` : ""}</em>}
@@ -107,7 +108,7 @@ export default async function Kehadiran({ searchParams }: { searchParams: Promis
           <Daftar p={sp.hal} path="/app/keuangan/kehadiran" params={{ dari: d1, sampai: d2, c, tgl: sp.tgl }} kelas="stagger fstack" satuan="karyawan"
             items={peg.map((p) => (
               <Link key={p.id} href={`/app/keuangan/kehadiran/${p.id}?dari=${d1}&sampai=${d2}`} className="card kh-peg lift">
-                <header><b>{p.nama}</b>{!p.aktif && <em className="mati">Nonaktif</em>}<small>{p.kode} · {p.cabang}{p.jabatan ? ` · ${p.jabatan}` : ""}</small></header>
+                <header><b>{p.nama}</b>{!p.aktif && <em className="mati">Nonaktif</em>}<small>{p.kode} · {p.cabang}{p.jabatan ? ` · ${namaJabatan(p.jabatan)}` : ""}</small></header>
                 <ul className="kh-angka"><li><b>{p.hadir}</b><span>hadir</span></li><li className={p.telat ? "w" : ""}><b>{p.telat}</b><span>terlambat</span></li><li className={p.tanpaPulang ? "w" : ""}><b>{p.tanpaPulang}</b><span>tanpa pulang</span></li><li className={p.luar ? "w" : ""}><b>{p.luar}</b><span>luar lokasi</span></li><li><b>{fmtMenit(p.menit)}</b><span>jam kerja</span></li></ul>
               </Link>))} />
         )}

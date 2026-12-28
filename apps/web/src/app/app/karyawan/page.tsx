@@ -1,3 +1,4 @@
+import { namaJabatan } from "@/lib/jabatan";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireRole } from "@/lib/auth";
@@ -54,7 +55,7 @@ export default async function KaryawanHalaman({ searchParams }: { searchParams: 
       </div>
       {h && h.belum > 0 && (
         <details className="card belumabsen" open={h.belumLewatJam > 0}><summary>Belum absen hari ini: {h.belum} karyawan{h.belumLewatJam > 0 ? ` (${h.belumLewatJam} sudah lewat jam masuk)` : ""}</summary>
-          <ul className="rows">{h.daftarBelum.slice(0, 60).map((x) => <li key={x.id}><span><b>{x.nama}</b><small>{x.kode} · {x.cabang}{x.jabatan ? ` · ${x.jabatan}` : ""}</small></span>{x.lewatJam && <em className="warn">Lewat jam masuk</em>}{!x.pinAda && <em className="warn">Belum punya PIN</em>}</li>)}</ul>
+          <ul className="rows">{h.daftarBelum.slice(0, 60).map((x) => <li key={x.id}><span><b>{x.nama}</b><small>{x.kode} · {x.cabang}{x.jabatan ? ` · ${namaJabatan(x.jabatan)}` : ""}</small></span>{x.lewatJam && <em className="warn">Lewat jam masuk</em>}{!x.pinAda && <em className="warn">Belum punya PIN</em>}</li>)}</ul>
         </details>
       )}
       {bisaUbah && <KaryawanBaru cabang={cabang.map((x) => ({ id: x.id, nama: x.nama }))} awal={c} />}

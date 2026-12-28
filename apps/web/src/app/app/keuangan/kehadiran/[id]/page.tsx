@@ -1,3 +1,4 @@
+import { namaJabatan } from "@/lib/jabatan";
 import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
@@ -25,7 +26,7 @@ export default async function KehadiranPegawai({ params, searchParams }: { param
     <main className="wrap narrow stack" style={{ paddingTop: 8 }}>
       <BackLink href={`/app/keuangan/kehadiran?dari=${dari}&sampai=${sampai}`} />
       <h1>{d.nama}</h1>
-      <p className="muted" style={{ marginTop: -6 }}>{d.kode} · {d.cabang}{d.jabatan ? ` · ${d.jabatan}` : ""}{d.aktif ? "" : " · nonaktif"}<br />{tgl(dari)} sampai {tgl(sampai)} · jam masuk standar {d.jamMasuk}, toleransi {d.toleransi} menit</p>
+      <p className="muted" style={{ marginTop: -6 }}>{d.kode} · {d.cabang}{d.jabatan ? ` · ${namaJabatan(d.jabatan)}` : ""}{d.aktif ? "" : " · nonaktif"}<br />{tgl(dari)} sampai {tgl(sampai)} · jam masuk standar {d.jamMasuk}, toleransi {d.toleransi} menit</p>
       <ul className="kh-angka card"><li><b>{h.length}</b><span>hadir</span></li><li className={h.some((x) => x.telat) ? "w" : ""}><b>{h.filter((x) => x.telat).length}</b><span>terlambat</span></li><li className={h.some((x) => !x.pulang) ? "w" : ""}><b>{h.filter((x) => !x.pulang).length}</b><span>tanpa pulang</span></li><li><b>{h.filter((x) => x.luar).length}</b><span>luar lokasi</span></li><li><b>{fmt(menit)}</b><span>jam kerja</span></li></ul>
       {h.length === 0 ? <div className="card"><p className="muted" style={{ margin: 0 }}>Belum ada absen pada periode ini.</p></div> : (
         <Daftar p={sp.hal} path={`/app/keuangan/kehadiran/${id}`} params={{ dari, sampai }} kelas="stagger fstack" satuan="hari"

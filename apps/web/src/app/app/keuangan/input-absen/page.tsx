@@ -1,3 +1,4 @@
+import { namaJabatan } from "@/lib/jabatan";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "@/components/Icon";
@@ -44,7 +45,7 @@ export default async function InputAbsen({ searchParams }: { searchParams: Promi
         return (
           <div key={k.id} className="card stack">
             <div className="mvsj-a"><b>{k.nama}</b><span className={`pill ${k.masuk ? "done" : k.cuti ? "new" : "warn"}`}>{k.masuk ? `${k.masuk} → ${k.pulang ?? "belum pulang"}` : k.cuti ? (k.cuti === "CUTI" ? "Cuti" : k.cuti === "IZIN" ? "Izin" : "Sakit") : "Belum ada absen"}</span></div>
-            <small className="muted">{k.kode}{k.jabatan ? ` · ${k.jabatan}` : ""}{k.sumber ? ` · ${SUMBER[k.sumber] ?? k.sumber}` : ""}{k.catatan ? ` · ${k.catatan}` : ""}</small>
+            <small className="muted">{k.kode}{k.jabatan ? ` · ${namaJabatan(k.jabatan)}` : ""}{k.sumber ? ` · ${SUMBER[k.sumber] ?? k.sumber}` : ""}{k.catatan ? ` · ${k.catatan}` : ""}</small>
             {bisa && !terkunci && (
               <form action={inputAbsen} className="mvform">
                 <input type="hidden" name="emp" value={k.id} /><input type="hidden" name="cabang" value={c} /><input type="hidden" name="tanggal" value={tgl} />

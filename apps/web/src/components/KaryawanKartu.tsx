@@ -1,4 +1,5 @@
 "use client";
+import { namaJabatan } from "@/lib/jabatan";
 import { useActionState } from "react";
 import Icon from "./Icon";
 import PinHasil from "./PinHasil";
@@ -14,7 +15,7 @@ export default function KaryawanKartu({ e, cabang, bisaUbah, hariIni, zona, back
     <article className={`card kary ${e.aktif ? "" : "nonaktif"}`}>
       <header className="kary-kep">
         <span className="ic"><Icon name="user" size={22} /></span>
-        <div><b>{e.nama}</b><small>{e.kode} · {e.cabang}{e.jabatan ? ` · ${e.jabatan}` : ""}</small></div>
+        <div><b>{e.nama}</b><small>{e.kode} · {e.cabang}{e.jabatan ? ` · ${namaJabatan(e.jabatan)}` : ""}</small></div>
       </header>
       <div className="kary-tag">
         {!e.aktif ? <em className="mati">Nonaktif</em> : e.masuk ? <em className="ok">Masuk {e.masuk}{e.pulang ? ` · pulang ${e.pulang}` : ""}</em> : <em>Belum absen hari ini</em>}

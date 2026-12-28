@@ -1,4 +1,5 @@
 "use client";
+import { namaJabatan } from "@/lib/jabatan";
 import { useEffect, useState, useTransition } from "react";
 import Icon from "./Icon";
 import KameraSelfie from "./KameraSelfie";
@@ -47,7 +48,7 @@ export default function AbsenForm({ token, lapangan = false }: { token?: string;
     const r = portal.riwayat ?? [];
     return (
       <section className="card stack" aria-label="Riwayat absen">
-        <div><b>{portal.nama}</b><p className="muted" style={{ margin: 0 }}>{portal.kode} · {portal.cabang}{portal.jabatan ? ` · ${portal.jabatan}` : ""}</p></div>
+        <div><b>{portal.nama}</b><p className="muted" style={{ margin: 0 }}>{portal.kode} · {portal.cabang}{portal.jabatan ? ` · ${namaJabatan(portal.jabatan)}` : ""}</p></div>
         <div className="abs-ring"><div><b>{r.length}</b><span>hari hadir (31 hari)</span></div><div><b>{r.filter((x) => x.telat).length}</b><span>kali terlambat</span></div><div><b>{r.filter((x) => x.masuk && !x.pulang).length}</b><span>tanpa absen pulang</span></div></div>
         {r.length === 0 ? <p className="muted" style={{ margin: 0 }}>Belum ada absen dalam 31 hari terakhir.</p> : (
           <ul className="abs-riwayat">{r.map((x) => (

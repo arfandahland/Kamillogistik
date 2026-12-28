@@ -1,4 +1,5 @@
 "use client";
+import { namaJabatan } from "@/lib/jabatan";
 import { useActionState, useState, useTransition } from "react";
 import Icon from "./Icon";
 import { fotoBanding, putuskanTinjau, type FotoBanding, type HasilTinjau } from "@/app/app/absen/tinjau/actions";
@@ -17,7 +18,7 @@ export default function TinjauKartu({ t, bisaPutuskan }: { t: Tinjau; bisaPutusk
     <article className="card kary stack">
       <header className="kary-kep">
         <span className="ic"><Icon name={t.mode === "LAPANGAN" ? "pin" : "user"} size={22} /></span>
-        <div><b>{t.nama}</b><small>{t.kode} · {t.cabang}{t.jabatan ? ` · ${t.jabatan}` : ""}</small></div>
+        <div><b>{t.nama}</b><small>{t.kode} · {t.cabang}{t.jabatan ? ` · ${namaJabatan(t.jabatan)}` : ""}</small></div>
       </header>
       <div className="kary-tag">
         <em>{tgl(t.tanggal)} · masuk {t.masuk ?? "–"}{t.pulang ? ` · pulang ${t.pulang}` : ""}</em>
