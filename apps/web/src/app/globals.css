@@ -4172,4 +4172,4 @@ body.di-app main table :is(th, td) + :is(th, td) { padding-left: 12px; }
 .alurstep li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .alurstep small { color: var(--muted); }
 /* Tombol di atas kartu angka tidak tertimpa kartu */
-body.di-app .btn + .stats.dash { margin-top: 12px; }
+html body.di-app .hub > a.kasir-buat + .stats.dash { margin-top: 12px !important; }
