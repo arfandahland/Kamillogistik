@@ -14,7 +14,7 @@ type Fin = {
   days: number; kpi: { invoiced: number; collected: number; outstanding: number; overdue: number; openCount: number };
   aging: { label: string; n: number; amount: number }[]; methods: { method: string; amount: number; n: number }[];
   daily: { d: string; collected: number; invoiced: number }[];
-  recent: { invoiceId: string; invoiceNo: string; method: string; amount: number; reference: string | null; at: string; by: string | null }[];
+  recent: { invoiceId: string | null; shipmentId: string; invoiceNo: string; method: string; amount: number; reference: string | null; at: string; by: string | null }[];
 };
 
 export default async function Keuangan({ searchParams }: { searchParams: Promise<{ hari?: string }> }) {
@@ -28,7 +28,7 @@ export default async function Keuangan({ searchParams }: { searchParams: Promise
     <main className="wrap stack dash">
       <BackLink />
       <div className="dashhead">
-        <div><h1 style={{ marginBottom: 2 }}>Keuangan</h1><span className="muted">Pembayaran lewat transfer rekening dan tunai</span></div>
+        <div><h1 style={{ marginBottom: 2 }}>Keuangan</h1><span className="muted">Faktur dan tagihan Kasir. Pembayaran lewat transfer rekening dan tunai</span></div>
         <div className="chips">{[7, 30, 90].map((d) => <Link key={d} href={`/app/keuangan?hari=${d}`} className={`chip ${hari === d ? "on" : ""}`}>{d} hari</Link>)}</div>
       </div>
       <div className="kcards stagger">
@@ -48,7 +48,7 @@ export default async function Keuangan({ searchParams }: { searchParams: Promise
         <section className="card panel p-recent"><h2>Pembayaran terbaru</h2>
           {f.recent.length === 0 ? <p className="muted" style={{ margin: 0 }}>Belum ada pembayaran.</p> : (
             <ul className="feed">{f.recent.map((p, i) => (
-              <li key={i}><span className="fd" /><Link href={`/app/tagihan/${p.invoiceId}`} className="backlink"><b>{p.invoiceNo}</b> · {rupiah(p.amount)}</Link>
+              <li key={i}><span className="fd" /><Link href={p.invoiceId ? `/app/tagihan/${p.invoiceId}` : `/app/resi/${p.shipmentId}`} className="backlink"><b>{p.invoiceNo}</b> · {rupiah(p.amount)}</Link>
                 <small>{p.method === "TRANSFER" ? "Transfer" : "Tunai"}{p.reference ? ` · ${p.reference}` : ""} · {tanggalWaktu(p.at)}{p.by ? ` · dicatat ${p.by}` : ""}</small></li>
             ))}</ul>
           )}

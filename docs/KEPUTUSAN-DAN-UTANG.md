@@ -656,3 +656,8 @@ Utang terbuka:
 - Pendapatan per manifest dan laporan laba membagi menurut berat koli, dan kini ikut tagihan Kasir.
 - Teknis: hanya resi bertanda `extra.pecah` yang diperlakukan berbeda. Daftar resi per manifest memakai `_resi_di()`, bukan `shipments.manifest_id` saja. Fungsi manifest baru harus mengikuti ini.
 - Terbatas: daftar stok gudang dan manifest otomatis belum menampilkan sisa koli resi pecahan (terlihat di daftar "Resi siap dimuat" Kasir).
+
+## Ringkasan keuangan dan tagihan Kasir (migrasi 256, 29 Des 2026)
+- Ringkasan Keuangan, umur piutang, dashboard Pemilik, Kepala Cabang, Kepala Gudang, dan ringkasan harian membaca faktur dan tagihan Kasir (`_tagihan_semua`); uang masuk dihitung sekali (`_uang_masuk`).
+- Tagihan Kasir tidak punya jatuh tempo: dihitung "belum jatuh tempo", tidak pernah "telat". Ubah bila pemilik menetapkan batas waktu.
+- Belum: daftar di halaman Tagihan masih faktur saja; batas kredit pelanggan PKS tetap dihitung dari faktur.
