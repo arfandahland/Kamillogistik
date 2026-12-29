@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-export const tgl = (iso: string) => { const [, m, d] = iso.split("-"); return `${Number(d)} ${BULAN[Number(m) - 1]}`; };
+export const tgl = (iso: string) => { const [, m, d] = iso.split("-"); return `${parseInt(d!, 10)} ${BULAN[Number(m) - 1]}`; };
 
 /** Batas atas sumbu yang enak dibaca (1, 2, 5 × 10^k), minimal 4 supaya garis tidak "menempel". */
 function niceMax(v: number) {

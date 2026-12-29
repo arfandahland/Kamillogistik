@@ -5,7 +5,8 @@ import KopDok from "@/components/KopDok";
 import Daftar from "@/components/Daftar";
 import SubmitButton from "@/components/SubmitButton";
 import type { BarisJual } from "./jenis";
-import { simpanFaktur } from "./actions";
+import { simpanFaktur, simpanNpwpPerusahaan } from "./actions";
+import { kurang } from "@/lib/coretax";
 import PrintButton from "@/components/PrintButton";
 import { requireRole } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
@@ -36,7 +37,7 @@ export default async function LaporanPajak({ searchParams }: { searchParams: Pro
   const penuh = tahunan ? `${y}-12-31` : new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
   const hariIni = tanggalWita(), sampai = penuh > hariIni ? hariIni : penuh;
   const judul = tahunan ? `Tahun ${y}` : `${BULAN[m - 1]} ${y}`;
-  const [r, pj] = await Promise.all([staffRpc<Rekap>("finance_pajak_rekap", { p_dari: dari, p_sampai: sampai }), staffRpc<BarisJual[]>("pajak_penjualan", { p_dari: dari, p_sampai: sampai })]);
+  const [r, pj, npwp] = await Promise.all([staffRpc<Rekap>("finance_pajak_rekap", { p_dari: dari, p_sampai: sampai }), staffRpc<BarisJual[]>("pajak_penjualan", { p_dari: dari, p_sampai: sampai }), staffRpc<{ npwp: string | null }>("pajak_penjual")]);
   const jual = pj.data ?? [];
   const jum = (f: "dpp" | "ppn" | "pph23" | "total") => jual.reduce((a, x) => a + Number(x[f]), 0);
   const periode = { j: tahunan ? "tahun" : "bulan", p: tahunan ? String(y) : `${y}-${pad(m)}` };
@@ -52,17 +53,17 @@ export default async function LaporanPajak({ searchParams }: { searchParams: Pro
   return (
     <main className="wrap narrow stack" style={{ paddingTop: 8 }}>
       <BackLink href="/app/keuangan" ke="keuangan" />
-      <div className="pghead"><div><h1>Laporan pajak</h1><p className="muted">Bahan pelaporan pajak per bulan atau tahun: PPN keluaran dari tagihan resi, PPN masukan dari nota pengeluaran, dan laba rugi ringkas. Ini estimasi dari data aplikasi, bukan pengganti faktur pajak resmi.</p></div></div>
-      <nav className="chips kapsul" aria-label="Jenis laporan">
+      <div className="pghead noprint"><div><h1>Laporan pajak</h1><p className="muted">Bahan pelaporan pajak per bulan atau tahun: PPN keluaran dari tagihan resi, PPN masukan dari nota pengeluaran, dan laba rugi ringkas. Ini estimasi dari data aplikasi, bukan pengganti faktur pajak resmi.</p></div></div>
+      <nav className="chips kapsul noprint" aria-label="Jenis laporan">
         <Link className={`chip ${!tahunan ? "on" : ""}`} href="/app/keuangan/pajak?j=bulan">Bulanan</Link>
         <Link className={`chip ${tahunan ? "on" : ""}`} href="/app/keuangan/pajak?j=tahun">Tahunan</Link>
       </nav>
-      <nav className="chips kapsul" aria-label="Pilih periode">{pilih.map((c) => <Link key={c.href} className={`chip ${c.on ? "on" : ""}`} href={c.href}>{c.t}</Link>)}</nav>
+      <nav className="chips kapsul noprint" aria-label="Pilih periode">{pilih.map((c) => <Link key={c.href} className={`chip ${c.on ? "on" : ""}`} href={c.href}>{c.t}</Link>)}</nav>
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {(sp.e || r.error || pj.error) && <div className="err" role="alert">{sp.e ?? r.error ?? pj.error}</div>}
       {d && lr && (
         <>
-          <section className="card stack" style={{ gap: 8 }} aria-label="Unduh untuk akuntan">
+          <section className="card stack noprint" style={{ gap: 8 }} aria-label="Unduh untuk akuntan">
             <b>Rekap penjualan untuk akuntan ({jual.length} resi)</b>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><a className="btn green" href={tautUnduh("xlsx")}>Unduh Excel</a><a className="btn ghost" href={tautUnduh("csv")}>Unduh CSV</a></div>
             {jual.length > 0 && me.role !== "OWNER" && (
@@ -79,6 +80,21 @@ export default async function LaporanPajak({ searchParams }: { searchParams: Pro
                     <SubmitButton className="btn ghost sm" steps={["Menyimpan…"]}>Simpan</SubmitButton>
                   </form>))} />
               </details>)}
+          </section>
+          <section className="card stack noprint" style={{ gap: 8 }} aria-label="Faktur pajak Coretax">
+            <b>Faktur pajak untuk Coretax (XML)</b>
+            <small className="muted">{jual.filter((x) => !kurang(x)).length} dari {jual.filter((x) => x.ppn > 0).length} tagihan ber-PPN siap. Kode transaksi 05, tarif 1,1%. Cocokkan dengan konsultan pajak sebelum unggahan pertama.</small>
+            {jual.some((x) => x.ppn > 0 && kurang(x)) && (
+              <details><summary style={{ cursor: "pointer" }}>▾ Yang belum bisa masuk berkas</summary>
+                <ul className="muted small">{jual.filter((x) => x.ppn > 0 && kurang(x)).slice(0, 50).map((x) => <li key={x.shipmentId}>{x.invoiceNo ?? x.resiNo} · {x.pelanggan}: {kurang(x)}</li>)}</ul>
+                <Link href="/app/keuangan/pelanggan">Lengkapi data pelanggan</Link>
+              </details>)}
+            {me.role !== "OWNER" && (
+              <form action={simpanNpwpPerusahaan} className="rbrow">
+                <div className="rbf"><label className="f" htmlFor="npwp-pt">NPWP perusahaan (15 atau 16 angka)</label><input id="npwp-pt" name="npwp" inputMode="numeric" maxLength={25} autoComplete="off" required defaultValue={npwp.data?.npwp ?? ""} /></div>
+                <SubmitButton className="btn ghost sm" steps={["Menyimpan…"]}>Simpan NPWP</SubmitButton>
+              </form>)}
+            {npwp.data?.npwp && jual.some((x) => !kurang(x)) && <a className="btn green" href={tautUnduh("xml")}>Unduh XML Coretax</a>}
           </section>
           <div className="noprint"><PrintButton label="Cetak laporan" /></div>
           <article className="docprint rinci-root" data-noresp>

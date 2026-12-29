@@ -3,13 +3,13 @@ import Icon from "@/components/Icon";
 import SubmitButton from "@/components/SubmitButton";
 import { requireOwner } from "@/lib/auth";
 import { staffRpc } from "@/lib/supabase/server";
-import { simpanMitra, aturHubTransit } from "../admin-actions";
+import { simpanMitra, aturHubTransit, aturArmadaSendiri } from "../admin-actions";
 import BackLink from "@/components/BackLink";
 import Pager from "@/components/Pager";
 import { halamanDari } from "@/lib/halaman";
 
 export const metadata: Metadata = { title: "Mitra dan Cabang" };
-type P = { id: string; type: string; code: string; name: string; city: string; phone: string | null; address: string | null; contactName: string | null; commissionPct: number; status: string; notes: string | null; staffCount: number; shipmentCount: number; transitHubId?: string | null };
+type P = { id: string; type: string; code: string; name: string; city: string; phone: string | null; address: string | null; contactName: string | null; commissionPct: number; status: string; notes: string | null; staffCount: number; shipmentCount: number; transitHubId?: string | null; armadaSendiri?: boolean };
 const JENIS: Record<string, string> = { HUB: "Gudang / cabang", MITRA: "Gerai mitra", REKANAN: "Rekanan ekspedisi", PELABUHAN: "Pelabuhan" };
 
 function Form({ p, ok }: { p?: P; ok?: boolean }) {
@@ -59,6 +59,13 @@ export default async function Mitra({ searchParams }: { searchParams: Promise<{ 
               <span className={`pill ${p.status === "ACTIVE" ? "done" : ""}`}>{p.status === "ACTIVE" ? "Aktif" : "Nonaktif"}</span>
             </summary>
             <div className="admbody"><Form p={p} ok />
+              {p.type !== "PELABUHAN" && (
+                <form action={aturArmadaSendiri} className="card rbsek" style={{ marginTop: 12 }}>
+                  <h2 className="cardh">Armada pengantar</h2><input type="hidden" name="id" value={p.id} /><input type="hidden" name="ya" value={p.armadaSendiri ? "0" : "1"} />
+                  <p className="hint" style={{ margin: 0 }}>{p.armadaSendiri ? <>Diantar <b>armada Kamil sendiri</b>: resi ke tujuan ini boleh COD.</> : <>Belum ditandai armada Kamil sendiri (mitra atau vendor). COD tidak berlaku, kecuali tujuan di Sulawesi Selatan.</>}</p>
+                  <button className="btn ghost">{p.armadaSendiri ? "Lepas tanda armada sendiri" : "Tandai armada Kamil sendiri"}</button>
+                </form>
+              )}
               {p.type !== "HUB" && p.type !== "PELABUHAN" && (
                 <form action={aturHubTransit} className="card rbsek" style={{ marginTop: 12 }}>
                   <h2 className="cardh">Hub transit</h2><input type="hidden" name="id" value={p.id} />

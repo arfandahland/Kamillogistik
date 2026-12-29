@@ -83,7 +83,7 @@ export default async function Baru({ searchParams }: { searchParams: Promise<{ e
         </div>)}
       {e && <div className="err" role="alert">{e}</div>}
       {tujuan.length === 0 ? <section className="card"><p className="muted" style={{ margin: 0 }}>Belum ada gudang tujuan yang aktif. Hubungi pemilik.</p></section> : (
-        <FormTahan className="rbform" action={buatResi}>
+        <FormTahan className="rbform" action={buatResi} luring={{ url: "/api/resi", pembuat: me?.userId ?? "" }}>
           <input type="hidden" name="ref" value={randomUUID()} />
           <input type="hidden" name="masuk" value="DROPOFF" />
           {dep && <input type="hidden" name="depo" value={dep.id} />}

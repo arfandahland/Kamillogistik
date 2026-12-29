@@ -3,16 +3,17 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import Icon from "@/components/Icon";
 import BackLink from "@/components/BackLink";
-import { getMe } from "@/lib/supabase/server";
+import { getMe, staffRpc } from "@/lib/supabase/server";
 import { ambilTugas } from "@/lib/tugasSaya";
 import BagikanLokasi from "@/components/BagikanLokasi";
+import KabarMasuk, { type Kabar } from "@/components/KabarMasuk";
 
 export const metadata: Metadata = { title: "Tugas Saya" };
 
 export default async function TugasSaya() {
   const me = (await getMe()).data;
   if (!me) redirect("/masuk");
-  const t = await ambilTugas(me.role);
+  const [t, kabar] = await Promise.all([ambilTugas(me.role), staffRpc<{ belum: number; daftar: Kabar[] }>("notif_saya")]);
   return (
     <main className="wrap narrow stack" style={{ paddingTop: 8 }}>
       <BackLink />
@@ -31,6 +32,7 @@ export default async function TugasSaya() {
           ))}
         </div>
       )}
+      <KabarMasuk belum={kabar.data?.belum ?? 0} daftar={kabar.data?.daftar ?? []} />
     </main>
   );
 }

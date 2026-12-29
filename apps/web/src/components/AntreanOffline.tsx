@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { daftarAntrean, hapusAntrean, mulaiSinkronOtomatis, sinkronkan, type ItemAntrean } from "@/lib/offline/queue";
 import BottomSheet from "./ui/BottomSheet";
 
-const NAMA: Record<ItemAntrean["jenis"], string> = { scan_bongkar: "Pindaian bongkar", bypass: "Catatan barang depo", foto_pod: "Bukti terima", tanda_tangan: "Tanda tangan" };
+const NAMA: Record<ItemAntrean["jenis"], string> = { resi: "Resi baru", scan_bongkar: "Pindaian bongkar", bypass: "Catatan barang depo", foto_pod: "Bukti terima", tanda_tangan: "Tanda tangan" };
 const jam = (t: number) => new Date(t).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
 /** Penanda antrean offline. Data yang ditolak server tetap tersimpan dan bisa dilihat, dikirim ulang, atau dihapus di sini. */

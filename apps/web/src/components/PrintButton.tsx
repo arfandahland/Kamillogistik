@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Icon from "./Icon";
-import { unduhGambar, unduhExcel, unduhPdf } from "@/lib/unduhDok";
+import { unduhGambar, unduhExcel, unduhPdf, DokumenPanjang } from "@/lib/unduhDok";
 import BtPrint from "./BtPrint";
 
 /** Cetak, serta unduh dokumen sebagai PDF (A4), gambar (PNG) dan Excel (.xlsx) lengkap dengan logo dan kop Kamil Logistik. */
@@ -10,7 +10,7 @@ export default function PrintButton({ label = "Cetak", unduh = true }: { label?:
   const [err, setErr] = useState("");
   const jalan = async (j: "pdf" | "png" | "xlsx") => {
     setSibuk(j); setErr("");
-    try { await (j === "pdf" ? unduhPdf() : j === "png" ? unduhGambar() : unduhExcel()); } catch { setErr("Gagal membuat berkas. Coba lagi."); }
+    try { await (j === "pdf" ? unduhPdf() : j === "png" ? unduhGambar() : unduhExcel()); } catch (e) { setErr(e instanceof DokumenPanjang ? e.message : "Gagal membuat berkas. Coba lagi."); }
     setSibuk("");
   };
   return (

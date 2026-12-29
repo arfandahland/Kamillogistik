@@ -603,7 +603,7 @@ details.admitem .admbody { padding: 4px 18px 18px; border-top: 1px dashed var(--
 .linfo { display: grid; line-height: 1.2; } .linfo b { font-size: 4.2mm; } .linfo small { font-size: 2.8mm; color: #333; }
 .llacak { text-align: center; font-size: 2.5mm; color: #333; }
 @media print {
-  body * { visibility: hidden !important; }
+  body:where(:has(.sheet.printonly)) * { visibility: hidden !important; }
   .sheet.printonly, .sheet.printonly * { visibility: visible !important; }
   .sheet.printonly { display: grid !important; position: absolute; left: 0; top: 0; gap: 0; transform: none !important; }
   .sheet.printonly .lbl { border-radius: 0; break-after: page; }
@@ -660,7 +660,7 @@ details.admitem .admbody { padding: 4px 18px 18px; border-top: 1px dashed var(--
 .cand { display: grid; gap: 8px; margin-top: 8px; } .cand form { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px dashed var(--line); border-radius: 14px; padding: 10px 12px; } .cand small { color: var(--muted); }
 .btn.sm { min-height: 42px; padding: 8px 16px; font-size: 15px; width: auto; }
 .docprint { background: #fff; color: #000; padding: 8mm; border: 1px solid #ccc; border-radius: 6px; } .docprint h1 { font-size: 20px; } .docprint table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; } .docprint th, .docprint td { border: 1px solid #333; padding: 5px 7px; text-align: left; vertical-align: top; } .docprint .sign { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; } .docprint .sign div { border: 1px solid #333; height: 28mm; padding: 6px; font-size: 12px; }
-@media print { .docprint { border: 0; padding: 0; } body * { visibility: hidden !important; } .docprint, .docprint * { visibility: visible !important; } .docprint { position: absolute; left: 0; top: 0; width: 100%; } }
+@media print { .docprint { border: 0; padding: 0; } body:where(:has(.docprint)) * { visibility: hidden !important; } .docprint, .docprint * { visibility: visible !important; } .docprint { position: absolute; left: 0; top: 0; width: 100%; } }
 .manifestlink { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; text-decoration: none; color: inherit; } .manifestlink .ic { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: var(--teal-soft); color: var(--teal-700, #0f6b5a); }
 
 /* ----- asisten tanya-jawab ----- */
@@ -4147,3 +4147,6 @@ body.di-app main :is(.ownkpi, .statrow) > :nth-child(2) { animation-delay: .06s;
 
 /* Owner: tanpa animasi berulang di HP. */
 @media (max-width: 900px) { .prioritas-baris { animation: none; } }
+
+/* Berkas unduhan selebar A4: angka rupiah besar di kartu tidak boleh terpotong. */
+.dok-tangkap .stat b { font-size: 19px !important; }

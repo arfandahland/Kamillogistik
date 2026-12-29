@@ -18,7 +18,7 @@ export default function TabTopik({ topik, pusat = true }: { topik: Topik[]; pusa
   const t = cocok.t;
   if (t.tabs.length < 2) return null;
   return (
-    <nav className={`wrap tab-topik ${path === cocok.href ? "induk" : ""}`} aria-label={`Halaman ${t.judul}`}>
+    <nav className={`wrap tab-topik noprint ${path === cocok.href ? "induk" : ""}`} aria-label={`Halaman ${t.judul}`}>
       <button type="button" className="tt-tombol" aria-expanded={buka} onClick={() => setBuka(!buka)}>
         <span className="tt-judul">{t.judul}</span>
         <b>{cocok.label}</b>

@@ -633,3 +633,18 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 ## Performa (28 Des 2026)
 - Gaya aplikasi petugas memakai `body.di-app`, bukan `body:has(.appshell)` (816 aturan). Sebelumnya tiap perubahan kecil di layar memicu hitung ulang gaya seluruh halaman. Jangan menambah aturan `body:has(...)` baru untuk aplikasi.
 - Utang: `globals.css` masih besar (sekitar 360 KB jadi, 72 KB terkompresi) karena lapisan tema lama yang tertimpa tema baru; hanya sekitar 2% yang benar-benar tidak terpakai.
+
+## Lima permintaan pemilik dan uji 1.000 resi (29 Des 2026)
+
+- **Armada sendiri:** tombol per mitra di halaman Mitra (migrasi 251).
+- **Kotak notifikasi:** tabel `notif_app` (terpisah dari antrean WhatsApp `notifications`), tampil di "Tugas saya"; dibaca hanya oleh pemiliknya, dibersihkan setelah 90 hari (migrasi 252).
+- **Coretax XML:** kode transaksi 05, tarif 1,1%, satu faktur per resi ber-PPN yang NPWP dan alamat pajaknya lengkap (migrasi 253). **Belum diverifikasi** dengan templat resmi DJP; wajib dicocokkan konsultan pajak sebelum dipakai.
+- **Tanpa sinyal:** resi baru disimpan di HP lalu dikirim sendiri (`/api/resi`, anti-ganda lewat `ref`); kode pindai disimpan untuk diperiksa lagi. Hanya berlaku bila halaman sudah terbuka, karena `/app` sengaja tidak disimpan service worker.
+- **Omzet:** sumber tagihan = faktur tidak batal ditambah resi berharga Kasir yang belum berfaktur (`_tagihan_semua`, migrasi 254). Berlaku untuk Laporan Pemilik, kartu penjualan, serta omzet dan komisi marketing.
+- **Cetak:** aturan sembunyikan-semua hanya berlaku pada halaman label dan dokumen. Dokumen sangat panjang diarahkan ke "Simpan sebagai PDF" peramban.
+- **Uji 1.000 resi:** `e2e/uji-1000.sql` (hanya database lokal baru).
+
+Utang terbuka:
+- Satu resi belum bisa dipecah per koli ke beberapa kontainer (perlu rancangan: pindai, bongkar, status, dan tagihan).
+- Daftar "Resi belum ditagih" dibatasi 200 baris, sehingga angkanya bisa lebih kecil dari kenyataan.
+- `e2e/skenario.cjs` berhenti saat memilih wilayah (skrip uji perlu disesuaikan).

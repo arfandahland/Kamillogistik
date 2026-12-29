@@ -1,7 +1,7 @@
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
 
 /** Antrean offline: scan bongkar, bypass, foto POD, tanda tangan. Disimpan di IndexedDB, dikirim ulang saat online. */
-export type JenisAntrean = "scan_bongkar" | "bypass" | "foto_pod" | "tanda_tangan";
+export type JenisAntrean = "resi" | "scan_bongkar" | "bypass" | "foto_pod" | "tanda_tangan";
 export type ItemAntrean = {
   id?: number;
   jenis: JenisAntrean;
@@ -44,7 +44,9 @@ async function kirimSemua(): Promise<{ terkirim: number; sisa: number }> {
   for (const it of await d.getAll("antrean")) {
     try {
       const fd = new FormData();
-      for (const [k, v] of Object.entries(it.fields)) fd.append(k, v);
+      // Formulir panjang disimpan utuh (termasuk isian berulang) di kolom `__form`.
+      for (const [k, v] of new URLSearchParams(it.fields.__form ?? "")) fd.append(k, v);
+      for (const [k, v] of Object.entries(it.fields)) if (k !== "__form" && !fd.has(k)) fd.append(k, v);
       for (const [k, v] of Object.entries(it.files ?? {})) fd.append(k, v, `${k}.jpg`);
       const r = await fetch(it.url, { method: "POST", body: fd, credentials: "same-origin" });
       const isi = (await r.json().catch(() => null)) as { ok?: boolean; error?: string } | null;

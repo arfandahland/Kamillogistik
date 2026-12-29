@@ -55,6 +55,14 @@ export async function aturHubTransit(fd: FormData) {
   go(back, "ok", "Hub transit disimpan. Kiriman baru dari cabang ini akan singgah di hub tersebut.");
 }
 
+export async function aturArmadaSendiri(fd: FormData) {
+  const ya = str(fd, "ya") === "1";
+  const { error } = await staffRpc("owner_set_armada_sendiri", { p_branch: str(fd, "id"), p_ya: ya });
+  if (error) go("/app/mitra", "e", error);
+  revalidatePath("/app/mitra");
+  go("/app/mitra", "ok", ya ? "Ditandai diantar armada Kamil sendiri. Tujuan ini sekarang boleh COD." : "Tanda armada Kamil sendiri dilepas.");
+}
+
 export async function simpanMitra(fd: FormData) {
   const id = str(fd, "id") || null, base = "/app/mitra";
   const type = str(fd, "jenis");

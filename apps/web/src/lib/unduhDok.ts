@@ -38,7 +38,13 @@ async function tangkap<T>(buat: (el: HTMLElement, opsi: { pixelRatio: number; ba
   }
 }
 
+/** Di atas batas ini kanvas peramban mengecilkan paksa gambarnya sampai tidak terbaca. */
+const TERLALU_PANJANG = 14000;
+const panjang = () => (target()?.scrollHeight ?? 0) > TERLALU_PANJANG;
+export class DokumenPanjang extends Error {}
+
 export async function unduhGambar() {
+  if (panjang()) throw new DokumenPanjang("Dokumen terlalu panjang untuk gambar. Pakai Unduh PDF atau Unduh Excel.");
   const { toBlob } = await import("html-to-image");
   const { hasil: blob, el } = await tangkap((e, o) => toBlob(e, o));
   if (!blob) throw new Error("Gagal membuat gambar");
@@ -71,6 +77,7 @@ export function buatPdf(hal: Halaman[]): Blob {
 }
 
 export async function unduhPdf() {
+  if (panjang()) { window.print(); throw new DokumenPanjang("Dokumen panjang: di jendela cetak pilih tujuan \"Simpan sebagai PDF\"."); }
   const { toCanvas } = await import("html-to-image");
   const { hasil: kanvas, el } = await tangkap((e, o) => toCanvas(e, o));
   // Satu halaman A4 memuat tinggi tertentu pada lebar kanvas; sisanya masuk halaman berikutnya.

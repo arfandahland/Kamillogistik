@@ -12,3 +12,9 @@ export async function simpanFaktur(fd: FormData) {
   const balik = new URLSearchParams({ j: str(fd, "j"), p: str(fd, "p"), [r.error ? "e" : "ok"]: r.error ?? "Data faktur disimpan." });
   redirect(`/app/keuangan/pajak?${balik}`);
 }
+
+export async function simpanNpwpPerusahaan(fd: FormData) {
+  const r = await staffRpc("pajak_penjual_simpan", { p_npwp: String(fd.get("npwp") ?? "") });
+  revalidatePath("/app/keuangan/pajak");
+  redirect(`/app/keuangan/pajak?${r.error ? `e=${encodeURIComponent(r.error)}` : `ok=${encodeURIComponent("NPWP perusahaan disimpan.")}`}`);
+}

@@ -31,6 +31,9 @@ function bunyi() {
   try { navigator.vibrate?.(60); } catch { /* getar tidak wajib */ }
 }
 
+const KUNCI_TERTUNDA = "kamil-pindai-tertunda";
+const bacaTertunda = (): string[] => { try { const x = JSON.parse(localStorage.getItem(KUNCI_TERTUNDA) ?? "[]"); return Array.isArray(x) ? x.filter((v) => typeof v === "string") : []; } catch { return []; } };
+
 /** Pemindai barcode dan QR memakai kamera HP. Ada senter, ganti kamera, foto dari galeri, dan ketik manual. */
 export default function Pemindai({ onKode, langsung, terus, petunjuk }: Props) {
   const video = useRef<HTMLVideoElement>(null);
@@ -48,6 +51,9 @@ export default function Pemindai({ onKode, langsung, terus, petunjuk }: Props) {
   const [riwayat, setRiwayat] = useState<{ kode: string; ok: boolean; judul: string }[]>([]);
   const [kilat, setKilat] = useState(false);
   const [mencari, setMencari] = useState(false);
+  const [tertunda, setTertunda] = useState<string[]>([]);
+  useEffect(() => { setTertunda(bacaTertunda()); }, []);
+  const simpanTertunda = useCallback((daftar: string[]) => { setTertunda(daftar); try { localStorage.setItem(KUNCI_TERTUNDA, JSON.stringify(daftar)); } catch { /* tampil saja */ } }, []);
 
   const tangani = useCallback(async (kode: string) => {
     const now = Date.now();
@@ -56,13 +62,21 @@ export default function Pemindai({ onKode, langsung, terus, petunjuk }: Props) {
     bunyi(); setKilat(true); setTimeout(() => setKilat(false), 450);
     setKodeAkhir(kode); setMencari(true);
     try {
-      const h = await onKode(kode);
+      let h: HasilCari;
+      try {
+        if (!navigator.onLine) throw new Error("luring");
+        h = await onKode(kode);
+        if (h.ok) simpanTertunda(bacaTertunda().filter((x) => x !== kode));
+      } catch {
+        simpanTertunda([kode, ...bacaTertunda().filter((x) => x !== kode)].slice(0, 100));
+        h = { ok: false, error: "Tidak ada sinyal. Kode disimpan di HP; buka lagi dari daftar di bawah setelah sinyal kembali." };
+      }
       setHasil(h);
       setRiwayat((r) => [{ kode, ok: h.ok, judul: h.ok ? h.judul : h.error }, ...r.filter((x) => x.kode !== kode)].slice(0, 5));
       if (h.ok && langsung) window.location.assign(h.href);
       else if (h.ok && !terus) setStatus("jeda");
     } finally { setMencari(false); sibuk.current = false; }
-  }, [onKode, langsung, terus]);
+  }, [onKode, langsung, terus, simpanTertunda]);
 
   const mulai = useCallback(async (deviceId?: string) => {
     kontrol.current?.stop(); kontrol.current = null;
@@ -162,6 +176,13 @@ export default function Pemindai({ onKode, langsung, terus, petunjuk }: Props) {
           </div>
         </form>
       </div>
+
+      {tertunda.length > 0 && (
+        <div className="card">
+          <h2 style={{ fontSize: 16, margin: "0 0 8px" }}>Dipindai tanpa sinyal ({tertunda.length})</h2>
+          <ul className="riwayatscan">{tertunda.map((k) => <li key={k}><code>{k}</code><button type="button" className="btn ghost sm" onClick={() => { terakhir.current = { kode: "", t: 0 }; void tangani(k); }}>Periksa</button></li>)}</ul>
+        </div>
+      )}
 
       {riwayat.length > 0 && (
         <div className="card">
