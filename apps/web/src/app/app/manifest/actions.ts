@@ -44,7 +44,8 @@ export async function hapusManifest(fd: FormData) {
 }
 export async function tambahResiForm(fd: FormData) {
   const id = str(fd, "id");
-  await hasil(id, "manifest_add", { p_id: id, p_code: str(fd, "kode") }, "Resi ditambahkan ke manifest.");
+  const jumlah = Number(str(fd, "jumlah")) || null;
+  await hasil(id, "manifest_add", { p_id: id, p_code: str(fd, "kode"), p_qty: jumlah }, jumlah ? `${jumlah} koli ditambahkan ke manifest.` : "Resi ditambahkan ke manifest.");
 }
 export async function keluarkanResi(fd: FormData) {
   const id = str(fd, "id");
@@ -95,7 +96,7 @@ export async function kunciKontainer(fd: FormData) {
 }
 export async function pindahCurah(fd: FormData) {
   const id = str(fd, "id");
-  await hasil(id, "pic_pindah_curah", { p_id: id, p_resi: str(fd, "resi"), p_alasan: str(fd, "alasan") || null }, "Resi dipindah ke kapal curah dan kembali ke stok siap muat Kasir.");
+  await hasil(id, "pic_pindah_curah", { p_id: id, p_resi: str(fd, "resi"), p_alasan: str(fd, "alasan") || null, p_qty: Number(str(fd, "jumlah")) || null }, "Barang dipindah ke kapal curah dan kembali ke stok siap muat Kasir.");
 }
 export async function bukaKunciKontainer(fd: FormData) {
   const id = str(fd, "id");
@@ -135,13 +136,13 @@ export async function selesaikanSelisih(fd: FormData) {
 }
 
 /** Dipakai pemindai kamera di halaman manifest: tambah resi (saat mengisi) atau cocokkan barang (saat membongkar). */
-export async function pindaiManifest(id: string, mode: "tambah" | "bongkar", kode: string): Promise<{ ok: boolean; pesan: string; arah?: "LOKAL" | "TRANSIT"; kota?: string | null; tujuan?: string; resi?: string }> {
+export async function pindaiManifest(id: string, mode: "tambah" | "bongkar", kode: string, perKoli = false): Promise<{ ok: boolean; pesan: string; arah?: "LOKAL" | "TRANSIT"; kota?: string | null; tujuan?: string; resi?: string }> {
   const r = mode === "tambah"
-    ? await staffRpc<{ resiNo: string; items: number; kg: number }>("manifest_add", { p_id: id, p_code: kode })
+    ? await staffRpc<{ resiNo: string; items: number; kg: number; sisa?: number; total?: number }>("manifest_add", { p_id: id, p_code: kode, p_per_koli: perKoli })
     : await staffRpc<{ scanned: number; expected: number; arah?: "LOKAL" | "TRANSIT"; kota?: string | null; tujuan?: string; resi?: string }>("manifest_scan_unload", { p_id: id, p_code: kode });
   if (r.error || !r.data) return { ok: false, pesan: r.error ?? "Gagal." };
   revalidatePath(`/app/manifest/${id}`);
-  if (mode === "tambah") { const d = r.data as { resiNo: string; items: number; kg: number }; return { ok: true, pesan: `${d.resiNo} masuk (${d.items} barang, ${Number(d.kg).toLocaleString("id-ID")} kg)` }; }
+  if (mode === "tambah") { const d = r.data as { resiNo: string; items: number; kg: number; sisa?: number; total?: number }; return { ok: true, pesan: `${d.resiNo} masuk (${d.items} barang, ${Number(d.kg).toLocaleString("id-ID")} kg)${d.sisa ? `, sisa ${d.sisa} dari ${d.total} koli belum dimuat` : ""}` }; }
   const d = r.data as { scanned: number; expected: number; arah?: "LOKAL" | "TRANSIT"; kota?: string | null; tujuan?: string; resi?: string };
   return { ok: true, pesan: `Cocok. ${d.scanned} dari ${d.expected} barang sudah dipindai.`, arah: d.arah, kota: d.kota, tujuan: d.tujuan, resi: d.resi };
 }

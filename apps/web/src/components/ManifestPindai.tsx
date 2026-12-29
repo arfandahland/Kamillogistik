@@ -1,5 +1,5 @@
 "use client";
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Pemindai from "./PemindaiLoader";
 import Icon from "./Icon";
@@ -25,6 +25,7 @@ export default function ManifestPindai({ id, mode, resi = [] }: { id: string; mo
   const resiBanyak = (k: string) => { const c = k.trim().toUpperCase().replace(/[\s_./\\]+/g, "-"); return resi.find((r) => r.no === c && r.koli > 1); };
   const [qty, setQty] = useState(0);
   const [simpan, setSimpan] = useState(false);
+  const perKoli = useRef(false); // ref: kamera memegang fungsi kirim yang lama
   const kirim = async (k: string) => {
     let h: Hasil;
     try {
@@ -42,7 +43,7 @@ export default function ManifestPindai({ id, mode, resi = [] }: { id: string; mo
         if (!info.ok) { h = { ok: false, pesan: info.pesan }; setLog((l) => [h, ...l].slice(0, 4)); return h; }
         if (info.d.koli > 1 && info.d.resi === k.trim().toUpperCase().replace(/[\s_./\\]+/g, "-")) { setBalon({ kode: k, d: info.d }); setQty(info.d.koli === 1 ? 1 : info.d.turun); h = { ok: true, pesan: `Resi ${info.d.resi}: isi jumlah koli yang turun.` }; setLog((l) => [h, ...l].slice(0, 4)); return h; }
       }
-      h = await pindaiManifest(id, mode as "tambah" | "bongkar", k);
+      h = await pindaiManifest(id, mode as "tambah" | "bongkar", k, perKoli.current);
     } catch {
       if (mode !== "bongkar") { h = { ok: false, pesan: "Tidak ada sinyal. Coba lagi saat online." }; }
       else {
@@ -106,6 +107,7 @@ export default function ManifestPindai({ id, mode, resi = [] }: { id: string; mo
         <input value={kode} onChange={(e) => setKode(e.target.value)} placeholder={mode === "tambah" ? "Kode resi atau kode barang" : "Kode barang (…-01)"} autoCapitalize="characters" autoComplete="off" spellCheck={false} aria-label="Kode" />
         <button className="btn" disabled={pending || !kode.trim()}>{mode === "tambah" ? "Tambah" : "Cocokkan"}</button>
       </form>
+      {mode === "tambah" && <label style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 8 }}><input type="checkbox" onChange={(e) => { perKoli.current = e.target.checked; }} style={{ width: 20, height: 20, flex: "none" }} /> <span>Muat per koli (pindai barcode tiap koli yang masuk)</span></label>}
       <button type="button" className="btn ghost" onClick={() => setKamera((v) => !v)} style={{ marginTop: 10 }}><Icon name={kamera ? "close" : "scan"} size={20} /> {kamera ? "Tutup kamera" : "Pindai dengan kamera"}</button>
       {kamera && <div style={{ marginTop: 12 }}><Pemindai terus petunjuk={mode === "tambah" ? "Pindai label tiap resi. Kamera tetap menyala untuk resi berikutnya." : "Pindai label tiap barang yang diturunkan."}
         onKode={async (k) => { const h = await kirim(k); return h.ok ? { ok: true, judul: h.pesan, href: "#" } : { ok: false, error: h.pesan }; }} /></div>}

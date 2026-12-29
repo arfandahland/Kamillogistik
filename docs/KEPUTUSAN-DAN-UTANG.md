@@ -645,6 +645,14 @@ Verifikasi vendor cukup lewat akun MV cabang pemilik vendor; MV Jakarta, Makassa
 - **Uji 1.000 resi:** `e2e/uji-1000.sql` (hanya database lokal baru).
 
 Utang terbuka:
-- Satu resi belum bisa dipecah per koli ke beberapa kontainer (perlu rancangan: pindai, bongkar, status, dan tagihan).
+- (Selesai, migrasi 255) Satu resi kini bisa dipecah per koli ke beberapa manifest.
 - Daftar "Resi belum ditagih" dibatasi 200 baris, sehingga angkanya bisa lebih kecil dari kenyataan.
 - `e2e/skenario.cjs` berhenti saat memilih wilayah (skrip uji perlu disesuaikan).
+
+## Pecah resi per koli (migrasi 255, 29 Des 2026; disetujui pemilik)
+- Tetap satu resi, satu tagihan, label koli tidak berubah. Yang memecah: Kasir saat menyusun manifest (jumlah koli atau pindai per koli), PIC Depo saat kontainer penuh.
+- Status resi = koli yang paling tertinggal. Barang diserahkan ke penerima hanya setelah semua koli tiba. Aturan kunci belum lunas tetap per resi.
+- Semua bagian satu tujuan dan satu jalur. Kontainer dan curah boleh berbeda.
+- Pendapatan per manifest dan laporan laba membagi menurut berat koli, dan kini ikut tagihan Kasir.
+- Teknis: hanya resi bertanda `extra.pecah` yang diperlakukan berbeda. Daftar resi per manifest memakai `_resi_di()`, bukan `shipments.manifest_id` saja. Fungsi manifest baru harus mengikuti ini.
+- Terbatas: daftar stok gudang dan manifest otomatis belum menampilkan sisa koli resi pecahan (terlihat di daftar "Resi siap dimuat" Kasir).

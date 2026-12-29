@@ -11,6 +11,8 @@ import KodeResi from "@/components/KodeResi";
 import Icon from "@/components/Icon";
 import JalurKiriman from "@/components/JalurKiriman";
 
+const BAGIAN: Record<string, string> = { SORTED_INVOICED: "menunggu dimuat", LOADED: "sudah dimuat", IN_TRANSIT_SEA: "dalam perjalanan", ARRIVED_DEST_PORT: "tiba di pelabuhan tujuan", AT_DEST_HUB: "tiba di gudang tujuan" };
+
 export const dynamic = "force-dynamic";
 type P = { params: Promise<{ resi: string }> };
 
@@ -39,7 +41,7 @@ export default async function Track({ params }: P) {
 
   const t = r.body as PublicTrack;
   const nilai = t.status === "DELIVERED" ? await publicRpc<{ canRate: boolean; rated: boolean; stars: number | null }>("public_rating_state", { p_resi: t.resi }) : null;
-  const extra = await publicRpc<{ via: { hub: string; tujuanAkhir: string } | null; vendorEvents: { label: string; at: string }[]; foto?: string[]; jadwal?: { kapal: string | null; voyage: string | null; berangkat: string | null; tiba: string | null; pelabuhanMuat: string | null; pelabuhanBongkar: string | null; terjadwal: boolean } | null }>("public_track_extra", { p_resi: t.resi });
+  const extra = await publicRpc<{ via: { hub: string; tujuanAkhir: string } | null; vendorEvents: { label: string; at: string }[]; foto?: string[]; jadwal?: { kapal: string | null; voyage: string | null; berangkat: string | null; tiba: string | null; pelabuhanMuat: string | null; pelabuhanBongkar: string | null; terjadwal: boolean } | null; bagian?: { koli: number; status: string; kapal: string | null; tiba: string | null }[] | null }>("public_track_extra", { p_resi: t.resi });
   const items = [
     ...t.history.map((h, i) => ({ ...h, kind: i === t.history.length - 1 ? "now" : "done" })),
     ...t.upcoming.map((u) => ({ ...u, detail: "", at: "", location: null as string | null, kind: "todo" })),
@@ -80,6 +82,14 @@ export default async function Track({ params }: P) {
               {extra.jadwal.tiba && (<><dt>Perkiraan tiba</dt><dd>{tanggalWaktu(extra.jadwal.tiba)}{extra.jadwal.pelabuhanBongkar ? ` · ${extra.jadwal.pelabuhanBongkar}` : ""}</dd></>)}
             </dl>
             <p className="hint" style={{ marginBottom: 0 }}>Jadwal berupa perkiraan dan bisa berubah karena cuaca atau kondisi pelabuhan.</p>
+          </div>
+        )}
+        {extra?.bagian && extra.bagian.length > 1 && (
+          <div className="card" style={{ marginTop: 12 }}>
+            <p style={{ margin: 0 }}><Icon name="box" size={18} /> <b>Kiriman Anda diangkut bertahap</b></p>
+            <ul style={{ margin: "8px 0 0", paddingLeft: 18 }}>
+              {extra.bagian.map((b, i) => <li key={i}><b>{b.koli} koli</b>: {BAGIAN[b.status] ?? b.status}{b.kapal ? ` · ${b.kapal}` : ""}{b.tiba ? ` · perkiraan tiba ${tanggal(b.tiba)}` : ""}</li>)}
+            </ul>
           </div>
         )}
         {extra?.via && <p style={{ marginTop: 12 }}><Icon name="ship" size={18} /> Barang singgah di hub <b>{extra.via.hub}</b>, lalu diteruskan ke <b>{extra.via.tujuanAkhir}</b>.</p>}

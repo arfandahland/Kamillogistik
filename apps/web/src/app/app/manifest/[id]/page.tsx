@@ -25,12 +25,12 @@ type JadwalRow = { id: string; kapal: string; voyage: string | null; asalKode: s
 type M = {
   id: string; code: string; status: "OPEN" | "SEALED" | "IN_TRANSIT" | "ARRIVED" | "UNLOADED"; mode: "LAUT" | "DARAT" | "UDARA"; seal: string | null; container: string | null; carrier: string | null; voyage?: string | null; scheduleId?: string | null; modaDetail?: Record<string, string>; portLoad?: string | null; portUnload?: string | null;
   departureAt: string | null; eta: string | null; etaAuto?: boolean; etaMin?: string | null; sjTujuan?: "KONTAINER" | "CURAH" | null; note: string | null; createdAt: string; origin: Place; dest: Place; holder: string | null; picNama?: string | null; perluGudang?: boolean; driverTujuanNama?: string | null; driverTujuanAt?: string | null; gudangTerimaAt?: string | null; gudangTerimaOleh?: string | null; picTerimaCatatan?: string | null; picTerimaFoto?: boolean; picAda?: boolean; iAmHolder: boolean; pendingTo: string | null; pendingToMe: boolean;
-  shipments: { id: string; resiNo: string; status: string; receiver: string; tipe?: string; lunas?: boolean | null; sjKembali?: boolean | null; basis?: string | null; items: { barcode: string; kg: number | null; cbm?: number; scanned: boolean }[] }[];
+  shipments: { id: string; resiNo: string; status: string; receiver: string; tipe?: string; lunas?: boolean | null; sjKembali?: boolean | null; basis?: string | null; items: { barcode: string; kg: number | null; cbm?: number; scanned: boolean }[]; koliTotal?: number }[];
   totals: { resi: number; items: number; scanned: number; kg: number; cbm?: number };
   cases: { id: string; expected: number; found: number; status: string; note: string | null }[];
   recon?: Recon[];
 };
-type Cand = { id: string; resiNo: string; receiver: string; items: number; kg: number };
+type Cand = { id: string; resiNo: string; receiver: string; items: number; kg: number; koliTotal?: number };
 type Dir = { id: string; name: string; role: string; branchName: string | null }[];
 const STEPS = ["OPEN", "SEALED", "IN_TRANSIT", "ARRIVED", "UNLOADED"] as const;
 const SHORT: Record<string, string> = { OPEN: "Diisi", SEALED: "Disegel", IN_TRANSIT: "Jalan", ARRIVED: "Tiba", UNLOADED: "Dibongkar" };
@@ -266,15 +266,17 @@ export default async function ManifestDetail({ params, searchParams }: { params:
                 </form></details>
             </section>
           ) : (<>
-            {m.shipments.length > 1 && (
-              <details className="card rbopsi"><summary style={{ cursor: "pointer", fontWeight: 700 }}>Kontainer penuh? Pindahkan resi ke kapal curah</summary>
+            {(m.shipments.length > 1 || (m.shipments[0]?.items.length ?? 0) > 1) && (
+              <details className="card rbopsi"><summary style={{ cursor: "pointer", fontWeight: 700 }}>Kontainer penuh? Pindahkan barang ke kapal curah</summary>
                 <form action={pindahCurah} className="stack" style={{ gap: 8, marginTop: 8 }}><input type="hidden" name="id" value={m.id} />
-                  <p className="hint" style={{ margin: 0 }}>Resi yang dipilih keluar dari manifest ini (semua kolinya) dan kembali ke stok siap muat Kasir dengan jenis kapal curah, tinggal dimasukkan ke manifest curah. Lakukan sebelum kunci kontainer.</p>
+                  <p className="hint" style={{ margin: 0 }}>Barang yang dipilih keluar dari manifest ini (semua koli, atau sebagian) dan kembali ke stok siap muat Kasir dengan jenis kapal curah, tinggal dimasukkan ke manifest curah. Lakukan sebelum kunci kontainer.</p>
                   <label className="f" htmlFor="pc-resi">Resi yang dipindah</label>
-                  <select id="pc-resi" name="resi" required defaultValue=""><option value="" disabled>Pilih resi</option>{m.shipments.map((x) => <option key={x.id} value={x.resiNo}>{x.resiNo}</option>)}</select>
+                  <select id="pc-resi" name="resi" required defaultValue=""><option value="" disabled>Pilih resi</option>{m.shipments.map((x) => <option key={x.id} value={x.resiNo}>{x.resiNo} ({x.items.length} koli)</option>)}</select>
+                  <label className="f" htmlFor="pc-jumlah">Jumlah koli yang dipindah (kosongkan bila semua)</label>
+                  <input id="pc-jumlah" name="jumlah" type="number" inputMode="numeric" min={1} />
                   <label className="f" htmlFor="pc-alasan">Alasan (wajib, minimal 10 huruf)</label>
                   <input id="pc-alasan" name="alasan" required minLength={10} maxLength={120} placeholder="Contoh: kontainer sudah penuh" autoComplete="off" />
-                  <TombolKonfirmasi judul="Pindahkan resi ke kapal curah?" pesan="Resi keluar dari manifest kontainer ini dan kembali ke stok Kasir sebagai kapal curah." labelYa="Ya, pindahkan" steps={["Memindahkan…"]}>Pindahkan ke kapal curah</TombolKonfirmasi>
+                  <TombolKonfirmasi judul="Pindahkan barang ke kapal curah?" pesan="Barang yang dipilih keluar dari manifest kontainer ini dan kembali ke stok Kasir untuk kapal curah." labelYa="Ya, pindahkan" steps={["Memindahkan…"]}>Pindahkan ke kapal curah</TombolKonfirmasi>
                 </form></details>)}
             <form action={kunciKontainer} className="card rbsek"><input type="hidden" name="id" value={m.id} />
               <h2 className="cardh">Kunci kontainer</h2>
@@ -423,7 +425,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
                 <SubmitButton className="btn ghost" steps={["Menyimpan ukuran…"]}>Simpan ukuran</SubmitButton>
               </form>
             )}
-            <p className="hint">Resi belum bisa dipecah per koli: satu resi masuk utuh ke satu kontainer. Resi yang tidak muat dipindah utuh ke kapal curah.</p>
+            <p className="hint">Resi yang tidak muat bisa dipecah per koli: pindahkan sebagian kolinya ke kapal curah. Tagihan dan nomor resi tetap satu.</p>
           </section>
         )}
 
@@ -495,7 +497,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
           {m.shipments.length === 0 ? <p className="muted" style={{ margin: 0 }}>Belum ada resi.</p> : (
             <Potong tag="ul" kelas="shiplist" batas={6} satuan="resi" items={m.shipments.map((s) => (
               <li key={s.id}>
-                <div className="sh1"><span><Link href={`/app/resi/${s.id}`}><code>{s.resiNo}</code></Link><br /><small className="muted">{s.receiver}</small>
+                <div className="sh1"><span><Link href={`/app/resi/${s.id}`}><code>{s.resiNo}</code></Link><br /><small className="muted">{s.receiver}</small>{(s.koliTotal ?? 0) > s.items.length && <><br /><span className="pill wait">{s.items.length} dari {s.koliTotal} koli di manifest ini</span></>}
                   {s.tipe != null && <span style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 4 }}>
                     <span className={`pill ${s.tipe === "BELUM" ? "bad" : ""}`}>{s.tipe === "KORPORAT" ? "Korporat" : s.tipe === "MITRA" ? "Mitra" : s.tipe === "BIASA" ? "Retail" : "Tipe belum diisi"}</span>
                     <span className={`pill ${s.lunas ? "done" : "bad"}`}>{s.lunas ? "Lunas" : "Belum lunas"}</span>
