@@ -27,7 +27,7 @@ export default async function Jadwal() {
         <section aria-labelledby="jk">
           <h2 id="jk" className="sech">Jadwal kapal terdekat</h2>
           <div className="card" style={{ overflowX: "auto" }}>
-            <table className="dtable"><thead><tr><th>Rute</th><th>Kapal</th><th>Perkiraan berangkat</th><th>Perkiraan tiba</th></tr></thead>
+            <table className="dtable selalu"><thead><tr><th>Rute</th><th>Kapal</th><th>Perkiraan berangkat</th><th>Perkiraan tiba</th></tr></thead>
               <tbody>{kapal.map((k, i) => (
                 <tr key={i}><td><b>{k.asal} → {k.tujuan}</b></td><td>{k.kapal}{k.voyage ? ` · ${k.voyage}` : ""}</td><td>{tanggalWaktu(k.etd)}{k.status === "DEPARTED" ? " (sudah berangkat)" : ""}</td><td>{k.eta ? tanggalWaktu(k.eta) : "-"}</td></tr>
               ))}</tbody></table>
@@ -38,7 +38,7 @@ export default async function Jadwal() {
         <section key={a} aria-labelledby={`a-${a}`}>
           <h2 id={`a-${a}`} className="sech">Dari {a}</h2>
           <div className="card" style={{ overflowX: "auto" }}>
-            <table className="dtable"><thead><tr><th>Tujuan</th><th>Keberangkatan</th><th>Estimasi</th><th>Tarif mulai</th></tr></thead>
+            <table className="dtable selalu"><thead><tr><th>Tujuan</th><th>Keberangkatan</th><th>Estimasi</th><th>Tarif mulai</th></tr></thead>
               <tbody>{pairs.filter((p) => p.originCity === a).map((p) => (
                 <tr key={p.slug}><td><Link href={`/${p.slug}`}><b>{p.destCity}</b></Link></td><td>{p.departureNote ?? "Hubungi kami"}</td><td>{p.etaDays ? `sekitar ${p.etaDays} hari` : "-"}</td><td>{priceLabel(p.minPrice)}</td></tr>))}</tbody></table>
           </div>

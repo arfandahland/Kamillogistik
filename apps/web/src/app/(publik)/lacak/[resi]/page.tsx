@@ -48,7 +48,7 @@ export default async function Track({ params }: P) {
   ];
   const doneCount = t.history.length;
   // Penomoran sama dengan aplikasi petugas: "Order diterima" dihitung sebagai tahap pertama.
-  const stage = doneCount + 1, stageTotal = t.progress.total + 1;
+  const stageTotal = t.progress.total + 1, stage = t.status === "DELIVERED" ? stageTotal : Math.min(doneCount + 1, stageTotal);
   const pct = Math.max(4, Math.round((stage / stageTotal) * 100));
   // tinggi garis hijau = sampai titik terakhir yang sudah tercapai
   const fillPct = items.length > 1 ? Math.max(0, ((doneCount - 1) / (items.length - 1)) * 100) : 0;

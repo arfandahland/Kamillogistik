@@ -4173,3 +4173,14 @@ body.di-app main table :is(th, td) + :is(th, td) { padding-left: 12px; }
 .alurstep small { color: var(--muted); }
 /* Tombol di atas kartu angka tidak tertimpa kartu */
 html body.di-app .hub > a.kasir-buat + .stats.dash { margin-top: 12px !important; }
+/* Tabel jadwal publik: .dtable bawaan tersembunyi di HP, halaman jadwal tidak punya daftar kartu pengganti */
+table.dtable.selalu { display: table; width: 100%; border-collapse: collapse; padding: 0; }
+table.dtable.selalu th, table.dtable.selalu td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); white-space: normal; }
+@media (max-width: 767px) {
+  table.dtable.selalu, table.dtable.selalu tbody { display: block; }
+  table.dtable.selalu thead { display: none; }
+  table.dtable.selalu tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  table.dtable.selalu tr:last-child { border-bottom: 0; }
+  table.dtable.selalu td { padding: 0; border: 0; }
+  table.dtable.selalu td:nth-child(even) { text-align: right; }
+}
