@@ -24,7 +24,7 @@ export default async function Wa({ searchParams }: { searchParams: Promise<{ ok?
       {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
       {(sp.e || r.error) && <div className="err" role="alert">{sp.e ?? r.error}</div>}
       <form action={siapkanWa}><button className="btn"><Icon name="send" size={18} /> Siapkan pesan baru</button></form>
-      <nav className="tabs" aria-label="Status pesan">
+      <nav className="seg dua" aria-label="Status pesan">
         <a className={tab === "ANTRE" ? "on" : ""} href="/app/wa">Menunggu dikirim</a>
         <a className={tab === "TERKIRIM" ? "on" : ""} href="/app/wa?s=TERKIRIM">Sudah terkirim</a>
       </nav>

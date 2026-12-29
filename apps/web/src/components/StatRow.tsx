@@ -13,7 +13,7 @@ export default function StatRow({ items }: { items: StatItem[] }) {
       {isiAngka.length > 0 && (
         <div className={`stats dash${isiAngka.length === 6 ? " enam" : isiAngka.length === 3 ? " tiga" : isiAngka.length === 2 ? " dua" : ""}`} role="list">
           {isiAngka.map((s) => {
-            const isi = (<><span className="si"><Icon name={s.ikon} size={22} /></span><b>{s.n}</b><span className="sl">{s.label}</span>{s.sub && <small className="ssub">{s.sub}</small>}</>);
+            const isi = (<><span className="si"><Icon name={s.ikon} size={22} /></span><b className={String(s.n).length > 8 ? "panjang" : undefined}>{s.n}</b><span className="sl">{s.label}</span>{s.sub && <small className="ssub">{s.sub}</small>}</>);
             const cls = `stat ${s.warm ? "warm" : ""}`;
             return s.href ? <Link key={s.label} href={s.href} className={`${cls} link`} role="listitem">{isi}</Link> : <div key={s.label} className={cls} role="listitem">{isi}</div>;
           })}

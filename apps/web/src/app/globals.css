@@ -4150,3 +4150,26 @@ body.di-app main :is(.ownkpi, .statrow) > :nth-child(2) { animation-delay: .06s;
 
 /* Berkas unduhan selebar A4: angka rupiah besar di kartu tidak boleh terpotong. */
 .dok-tangkap .stat b { font-size: 19px !important; }
+
+/* ===== Rapikan hasil audit tampilan 29 Des 2026 ===== */
+/* Angka rupiah panjang mengecil mengikuti lebar kartunya, tidak keluar kartu */
+.stats > .stat { container-type: inline-size; }
+body.di-app .stats .stat b.panjang, body.di-app .stats.dash .stat b.panjang { font-size: clamp(14px, 9cqi, 26px); }
+/* Pilihan segmen: turun baris bila sempit, kata tidak dipecah per huruf */
+.cp-chips { flex-wrap: wrap; }
+.cp-chips .cp-chip { flex: 1 1 5.5em; }
+body.di-app .cp-chips .cp-chip, body.di-app .cp-chips .cp-chip * { overflow-wrap: normal; }
+/* Daftar manifest di komputer: label status turun baris bila kartunya sempit, tidak terpotong */
+@media (min-width: 900px) {
+  body.di-app .mlist a.mrow { flex-wrap: wrap; }
+  body.di-app .mlist a.mrow .mk, body.di-app .mlist a.mrow .mr { flex: 1 1 180px; }
+  body.di-app .mlist a.mrow .ms { flex: 0 0 auto; margin-left: auto; }
+}
+/* Kolom angka pada tabel tidak menempel */
+body.di-app main table :is(th, td) + :is(th, td) { padding-left: 12px; }
+/* Langkah pada halaman Pindai gudang */
+.alurstep { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.alurstep li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.alurstep small { color: var(--muted); }
+/* Tombol di atas kartu angka tidak tertimpa kartu */
+body.di-app .btn + .stats.dash { margin-top: 12px; }

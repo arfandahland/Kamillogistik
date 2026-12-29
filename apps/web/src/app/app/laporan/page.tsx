@@ -77,14 +77,14 @@ export default async function LaporanPemilik({ searchParams }: { searchParams: P
         <div className="stats" style={{ marginTop: 12 }}>
           <div className="stat"><b>{k.resiBaru}</b><span>Resi dibuat{kp && <> · {delta(k.resiBaru, kp.resiBaru)} dari periode lalu</>}</span></div>
           <div className="stat dx"><b>{k.terkirim}</b><span>Barang sampai{kp && <> · {delta(k.terkirim, kp.terkirim)}</>}</span></div>
-          <div className="stat warm"><b>{rupiah(k.omzet)}</b><span>Omzet ({k.tagihan} tagihan){kp && <> · {delta(k.omzet, kp.omzet)}</>}</span></div>
-          <div className="stat"><b>{rupiah(k.kasMasuk)}</b><span>Uang masuk periode ini{kp && <> · {delta(k.kasMasuk, kp.kasMasuk)}</>}</span></div>
+          <div className="stat warm"><b className="panjang">{rupiah(k.omzet)}</b><span>Omzet ({k.tagihan} tagihan){kp && <> · {delta(k.omzet, kp.omzet)}</>}</span></div>
+          <div className="stat"><b className="panjang">{rupiah(k.kasMasuk)}</b><span>Uang masuk periode ini{kp && <> · {delta(k.kasMasuk, kp.kasMasuk)}</>}</span></div>
         </div>
         {kp && <p className="muted" style={{ margin: "6px 0 0" }}>Pembanding: {hari} hari sebelumnya ({tanggal(sblmDari)} sampai {tanggal(sblmSampai)}).</p>}
         <section className="card">
           <h2 style={{ marginTop: 0 }}>Ringkasan keuangan</h2>
           <ul className="chg">
-            <li><span>Omzet (tagihan dibuat)</span><b>{rupiah(k.omzet)}</b></li>
+            <li><span>Omzet (tagihan dibuat)</span><b className="panjang">{rupiah(k.omzet)}</b></li>
             <li><span>Sudah dibayar dari omzet ini ({persen}%)</span><b>{rupiah(k.terbayar)}</b></li>
             <li><span>Piutang seluruhnya (belum lunas)</span><b>{rupiah(k.belumLunas)}</b></li>
             <li><span>Piutang lewat jatuh tempo</span><b>{rupiah(k.jatuhTempo)}</b></li>

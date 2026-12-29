@@ -82,8 +82,8 @@ export default async function LaporanPajak({ searchParams }: { searchParams: Pro
               </details>)}
           </section>
           <section className="card stack noprint" style={{ gap: 8 }} aria-label="Faktur pajak Coretax">
-            <b>Faktur pajak untuk Coretax (XML)</b>
-            <small className="muted">{jual.filter((x) => !kurang(x)).length} dari {jual.filter((x) => x.ppn > 0).length} tagihan ber-PPN siap. Kode transaksi 05, tarif 1,1%. Cocokkan dengan konsultan pajak sebelum unggahan pertama.</small>
+            <b style={{ display: "block" }}>Faktur pajak untuk Coretax (XML)</b>
+            <small className="muted" style={{ display: "block" }}>{jual.filter((x) => !kurang(x)).length} dari {jual.filter((x) => x.ppn > 0).length} tagihan ber-PPN siap. Kode transaksi 05, tarif 1,1%. Cocokkan dengan konsultan pajak sebelum unggahan pertama.</small>
             {jual.some((x) => x.ppn > 0 && kurang(x)) && (
               <details><summary style={{ cursor: "pointer" }}>▾ Yang belum bisa masuk berkas</summary>
                 <ul className="muted small">{jual.filter((x) => x.ppn > 0 && kurang(x)).slice(0, 50).map((x) => <li key={x.shipmentId}>{x.invoiceNo ?? x.resiNo} · {x.pelanggan}: {kurang(x)}</li>)}</ul>

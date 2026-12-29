@@ -20,7 +20,7 @@ export default async function Riwayat({ searchParams }: { searchParams: Promise<
   const d = r.data;
   return (
     <section className="hub stack wrap" aria-label="Riwayat driver">
-      <h1 style={{ margin: 0 }}>Riwayat dan rekap</h1>
+      <div className="pghead"><div><h1>Riwayat dan rekap</h1></div></div>
       <StatRow items={[
         { ikon: "check", n: d.antarHariIni, label: "Terkirim hari ini" },
         { ikon: "truck", n: d.antarMinggu, label: "Terkirim 7 hari" },
