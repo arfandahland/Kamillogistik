@@ -1,3 +1,4 @@
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Icon from "@/components/Icon";
@@ -23,6 +24,8 @@ async function masuk(formData: FormData) {
   const [a, b] = await Promise.all([sb.rpc("login_guard_check", { p_key: k.byEmail }), sb.rpc("login_guard_check", { p_key: k.byIp })]);
   if (Number(a.data) > 0 || Number(b.data) > 0) redirect("/masuk?e=terkunci");
   const { error } = await sb.auth.signInWithPassword({ email, password });
+  // Gangguan jaringan bukan sandi salah: jangan dihitung, supaya akun tidak terkunci.
+  if (error && isAuthRetryableFetchError(error)) redirect("/masuk?e=lambat");
   if (error) {
     const [x, y] = await Promise.all([sb.rpc("login_guard_fail", { p_key: k.byEmail, p_max: 5 }), sb.rpc("login_guard_fail", { p_key: k.byIp, p_max: 30 })]);
     redirect(Number(x.data) > 0 || Number(y.data) > 0 ? "/masuk?e=terkunci" : "/masuk?e=salah");
@@ -43,6 +46,7 @@ const PESAN: Record<string, string> = {
   google: "Masuk dengan Google belum berhasil. Coba lagi, atau masuk dengan email dan kata sandi.",
   "google-belum": "Akun Google ini belum terdaftar sebagai petugas. Minta pemilik mendaftarkan alamat Gmail Anda, atau masuk dengan email dan kata sandi.",
   salah: "Email atau kata sandi tidak cocok. Periksa lagi.",
+  lambat: "Koneksi ke server sedang lambat. Sandi Anda tidak dihitung salah. Coba lagi sebentar.",
   kosong: "Isi email dan kata sandi dulu ya.",
   terkunci: "Terlalu banyak percobaan yang salah. Demi keamanan, tunggu sekitar 15 menit lalu coba lagi. Lupa sandi? Hubungi pemilik.",
 };

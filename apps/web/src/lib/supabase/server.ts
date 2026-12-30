@@ -1,6 +1,7 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { cache } from "react";
+import { fetchBerbatas } from "./tenggat";
 
 /** Semua urusan login terjadi di server, jadi cookie sesi tidak perlu bisa dibaca skrip di peramban (HttpOnly). */
 export const COOKIE_SAFE = { httpOnly: true, sameSite: "lax" as const, secure: process.env.VERCEL === "1" };
@@ -11,6 +12,7 @@ export const supabaseConfigured = Boolean(process.env.SUPABASE_URL && process.en
 export async function supabaseServer() {
   const store = await cookies();
   return createServerClient(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY!, {
+    global: { fetch: fetchBerbatas },
     cookies: {
       getAll: () => store.getAll(),
       setAll: (list: { name: string; value: string; options: CookieOptions }[]) => {

@@ -666,3 +666,8 @@ Utang terbuka:
 - Tagihan Kasir tidak punya jatuh tempo: dihitung "belum jatuh tempo", tidak pernah "telat". Ubah bila pemilik menetapkan batas waktu.
 - Belum: daftar di halaman Tagihan masih faktur saja; batas kredit pelanggan PKS tetap dihitung dari faktur.
 | Halaman rute prioritas SEO | Tiga halaman (Jakarta–Makassar, Surabaya–Ternate, Bandung–Makassar). Tanpa angka karangan; rincian di docs/SEO-KAMILLOGISTIK.md. |
+
+## Login saat koneksi ke server lambat
+- Panggilan login dibatasi 8 detik, pemeriksaan sesi 10 detik (`lib/supabase/tenggat.ts`, `middleware.ts`). Pengguna melihat "Koneksi sedang lambat" dengan tombol coba lagi, tetap dalam keadaan masuk.
+- Gangguan jaringan tidak dihitung sebagai sandi salah, dan aplikasi Driver tidak menganggapnya "belum masuk".
+- Panggilan data biasa sengaja tidak dibatasi, supaya penyimpanan yang sudah masuk tidak terlihat gagal lalu diulang.

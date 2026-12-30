@@ -1,3 +1,4 @@
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { supabaseServer } from "@/lib/supabase/server";
 
 /**
@@ -11,7 +12,9 @@ export async function POST(req: Request) {
   const lat = Number(b?.lat), lng = Number(b?.lng), akurasi = Number(b?.akurasi);
   if (!b || !Number.isFinite(lat) || !Number.isFinite(lng)) return Response.json({ error: "Lokasi tidak valid" }, { status: 400 });
   const sb = await supabaseServer();
-  const { data: auth } = await sb.auth.getClaims();
+  const { data: auth, error: gagal } = await sb.auth.getClaims();
+  // Gangguan jaringan bukan "belum masuk": aplikasi Android menghentikan pelacakan bila menerima 401.
+  if (gagal && isAuthRetryableFetchError(gagal)) return Response.json({ error: "Coba lagi" }, { status: 503 });
   if (!auth?.claims) return Response.json({ error: "Belum masuk" }, { status: 401 });
   const { data, error } = await sb.rpc("driver_lapor_lokasi", { p_lat: lat, p_lng: lng, p_akurasi: Number.isFinite(akurasi) ? Math.round(akurasi) : null });
   if (error) return Response.json({ error: "Ditolak" }, { status: error.code === "42501" ? 403 : 500 });

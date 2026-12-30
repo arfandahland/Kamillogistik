@@ -13,7 +13,7 @@ function Submit() {
 
 const JUDUL: Record<string, [string, string]> = {
   salah: ["Belum bisa masuk", "lock"], terkunci: ["Akun dikunci sementara", "clock"], kosong: ["Ada kolom yang kosong", "mail"],
-  google: ["Google belum berhasil", "alert"], "google-belum": ["Akun belum terdaftar", "user"],
+  google: ["Google belum berhasil", "alert"], lambat: ["Koneksi lambat", "clock"], "google-belum": ["Akun belum terdaftar", "user"],
 };
 
 export default function LoginForm({ action, error, jenis, kali }: { action: (fd: FormData) => void | Promise<void>; error?: string; jenis?: string; kali?: number }) {

@@ -24,6 +24,16 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     const n = Number(dr.data?.counts?.BARU ?? 0);
     if (n > 0) tertunda.push({ href: "/app/dari-driver", n } as Tertunda);
   }
+  // Gagal mengambil data petugas (gangguan) berbeda dengan akun yang belum didaftarkan.
+  if (me.error) {
+    return (
+      <main className="wrap section"><div className="card">
+        <h2>Data belum bisa dimuat</h2>
+        <p className="muted">{me.error}</p>
+        <a className="btn" href="">Muat ulang</a>
+      </div></main>
+    );
+  }
   if (!me.data) {
     return (
       <main className="wrap section"><div className="card">
