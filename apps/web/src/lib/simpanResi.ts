@@ -1,6 +1,6 @@
 import "server-only";
 import { revalidatePath } from "next/cache";
-import { normalizePhone } from "@kamil/core";
+import { normalizePhone, rapikanRincian } from "@kamil/core";
 import { staffRpc } from "@/lib/supabase/server";
 import { hitungTagihan, TIPE_SAH } from "@/lib/tagihan";
 import { skemaSah, muatanSah, kontainerSah } from "@/lib/logistik";
@@ -35,6 +35,8 @@ export async function simpanResi(fd: FormData): Promise<HasilResi> {
   const packingBiaya = pkBiaya > 0 ? [{ ket: `Packing kayu${pkJenis ? ` (${pkJenis})` : ""}`.slice(0, 80), jumlah: pkBiaya }] : [];
   const catatanPacking = [pkJenis && `Jenis: ${pkJenis}`, pkKet].filter(Boolean).join(". ");
   const isiBarang = kategori === "UMUM" ? String(fd.get("isi") ?? "").trim() : [kd("jenis"), kd("merek")].filter(Boolean).join(" ");
+  const rin = rapikanRincian(kategori !== "UMUM" ? [] : fd.getAll("rin_nama").map((n, i) => ({ nama: String(n ?? ""), qty: Number(fd.getAll("rin_qty")[i] ?? 0) || 0 })), Number(fd.get("jumlah") ?? 1) || 1);
+  if (rin.error !== undefined) return { error: rin.error };
   const { data, error } = await staffRpc<{ id: string }>("create_shipment_full", {
     p_dest_id: /^[0-9a-f-]{36}$/i.test(String(fd.get("tujuan") ?? "")) ? String(fd.get("tujuan")) : null,
     p_mode: ["LAUT", "UDARA", "DARAT"].includes(String(fd.get("moda"))) ? String(fd.get("moda")) : "LAUT",
@@ -66,7 +68,7 @@ export async function simpanResi(fd: FormData): Promise<HasilResi> {
         caraBayar: String(fd.get("bayar") ?? ""), refPelanggan: String(fd.get("refpel") ?? "").trim(),
         ...(fd.get("sj") === "ya" ? { suratJalanKembali: true } : fd.get("sj") === "tidak" ? { suratJalanKembali: false } : {}),
         biayaLain: [...packingBiaya, ...fd.getAll("bl_ket").map((k, i) => ({ ket: String(k ?? "").trim().slice(0, 80), jumlah: Math.round(Number(String(fd.getAll("bl_jml")[i] ?? "").replace(/\D/g, "")) || 0) }))].map((b) => b).filter((b) => b.ket && b.jumlah > 0 && b.jumlah <= 1e9).slice(0, 8),
-        rincian: kategori !== "UMUM" ? [] : fd.getAll("rin_nama").map((n, i) => ({ nama: String(n ?? "").trim(), qty: Number(fd.getAll("rin_qty")[i] ?? 0) || 0 })).filter((r) => r.nama || r.qty),
+        rincian: rin.rincian,
       },
     },
   });

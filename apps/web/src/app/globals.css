@@ -2934,6 +2934,7 @@ body.di-app .seg :is(a, button).on { background: #059669; color: #fff; box-shado
 .rbopsi { margin-top: 10px; border: 1px dashed var(--line); border-radius: 14px; padding: 10px 12px; }
 .rbopsi > summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; align-items: center; }
 .rbopsi[open] > summary { margin-bottom: 10px; }
+.rbopsi.rincian .rincian-baris { margin-bottom: 8px; }
 .pilihjenis { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .pilihjenis select { flex: 1 1 220px; min-height: 46px; }
 .followpage .fact { grid-template-columns: 1fr auto; }

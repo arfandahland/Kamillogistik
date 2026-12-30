@@ -1,42 +1,43 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { MAKS_BARIS_RINCIAN, rapikanRincian } from "@kamil/core";
 
-/** Rincian barang per baris (nama singkat + jumlah). Jumlah seluruh baris harus sama dengan jumlah koli. Boleh dikosongkan. */
+/** Rincian barang per baris (nama singkat + jumlah). Tidak wajib: baris tanpa jumlah mengambil sisa koli, sisanya dicatat "Belum dirinci". */
 export default function RincianBarang() {
   const [baris, setBaris] = useState(1);
-  const [total, setTotal] = useState(0);
-  const [koli, setKoli] = useState(1);
+  const [pesan, setPesan] = useState<{ teks: string; salah?: boolean }>({ teks: "" });
+  const kotak = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const hitung = () => {
-      const f = document.getElementById("rincian-barang");
-      const q = Array.from(f?.querySelectorAll<HTMLInputElement>("input[name=rin_qty]") ?? []);
-      setTotal(q.reduce((a, i) => a + (Number(i.value) || 0), 0));
-      const jml = Number((document.getElementById("jumlah") as HTMLInputElement | null)?.value) || 1;
-      setKoli(jml);
-      // Kasir tidak bisa lanjut selama rincian belum cocok dengan jumlah koli.
-      const t = q.reduce((a, i) => a + (Number(i.value) || 0), 0);
-      q[0]?.setCustomValidity(t > 0 && t !== jml ? `Jumlah rincian ${t}, jumlah barang ${jml}. Harus sama.` : "");
+      const f = kotak.current; if (!f) return;
+      const nama = Array.from(f.querySelectorAll<HTMLInputElement>("input[name=rin_nama]"));
+      const qty = Array.from(f.querySelectorAll<HTMLInputElement>("input[name=rin_qty]"));
+      const koli = Number((document.getElementById("jumlah") as HTMLInputElement | null)?.value) || 1;
+      const data = nama.map((n, i) => ({ nama: n.value, qty: Number(qty[i]?.value) || 0 }));
+      const h = rapikanRincian(data, koli);
+      // Kasir hanya ditahan bila rinciannya pasti salah.
+      qty[0]?.setCustomValidity(h.error ?? "");
+      if (h.error) return setPesan({ teks: h.error, salah: true });
+      setPesan({ teks: h.rincian!.length ? `Akan tercatat: ${h.rincian!.map((r) => `${r.nama} ${r.qty}`).join(", ")}.` : "Boleh dilewati. Cukup isi barang dan jumlah koli di atas." });
     };
     hitung();
     document.addEventListener("input", hitung);
     return () => document.removeEventListener("input", hitung);
   }, []);
-  const selisih = total - koli;
   return (
-    <fieldset id="rincian-barang" className="rbf rincian" aria-label="Rincian barang">
-      <legend className="f">Rincian barang (boleh dikosongkan)</legend>
+    // Isian yang salah di dalam bagian terlipat harus dibuka dulu agar peramban bisa menunjuknya.
+    <details id="rincian-barang" className="rbopsi rincian" ref={kotak} onInvalidCapture={() => { if (kotak.current) kotak.current.open = true; }}>
+      <summary>Rinci jenis barang (tidak wajib)</summary>
       {Array.from({ length: baris }, (_, i) => (
         <div className="rbrow rincian-baris" key={i}>
           <input name="rin_nama" maxLength={60} placeholder={i === 0 ? "Contoh: TV 32 inch" : "Nama barang"} aria-label={`Nama barang ${i + 1}`} autoComplete="off" />
-          <input name="rin_qty" type="number" inputMode="numeric" min={1} max={100} placeholder="Jml" aria-label={`Jumlah barang ${i + 1}`} style={{ maxWidth: 90 }} />
+          <input name="rin_qty" type="number" inputMode="numeric" min={1} max={1000} placeholder="Jml" aria-label={`Jumlah barang ${i + 1}`} style={{ maxWidth: 90 }} />
         </div>
       ))}
       <div className="row" style={{ gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-        {baris < 30 && <button type="button" className="btn ghost sm" onClick={() => setBaris((b) => b + 1)}>Tambah baris</button>}
-        <small className={total > 0 && selisih !== 0 ? "down" : "muted"} role="status">
-          {total === 0 ? "Ketik nama dan jumlah tiap jenis barang agar gudang mudah mencocokkan." : selisih === 0 ? `Sudah cocok: ${total} dari ${koli} barang.` : `Jumlah rincian ${total}, jumlah barang ${koli}. Harus sama.`}
-        </small>
+        {baris < MAKS_BARIS_RINCIAN && <button type="button" className="btn ghost sm" onClick={() => setBaris((b) => b + 1)}>Tambah baris</button>}
+        <small className={pesan.salah ? "down" : "muted"} role="status">{pesan.teks}</small>
       </div>
-    </fieldset>
+    </details>
   );
 }
