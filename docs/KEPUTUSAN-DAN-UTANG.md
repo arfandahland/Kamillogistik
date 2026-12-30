@@ -664,3 +664,4 @@ Utang terbuka:
 - Ringkasan Keuangan, umur piutang, dashboard Pemilik, Kepala Cabang, Kepala Gudang, dan ringkasan harian membaca faktur dan tagihan Kasir (`_tagihan_semua`); uang masuk dihitung sekali (`_uang_masuk`).
 - Tagihan Kasir tidak punya jatuh tempo: dihitung "belum jatuh tempo", tidak pernah "telat". Ubah bila pemilik menetapkan batas waktu.
 - Belum: daftar di halaman Tagihan masih faktur saja; batas kredit pelanggan PKS tetap dihitung dari faktur.
+| Halaman rute prioritas SEO | Tiga halaman (Jakarta–Makassar, Surabaya–Ternate, Bandung–Makassar). Tanpa angka karangan; rincian di docs/SEO-KAMILLOGISTIK.md. |

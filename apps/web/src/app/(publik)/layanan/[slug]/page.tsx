@@ -1,3 +1,4 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,7 +14,7 @@ export const generateStaticParams = () => LAYANAN.map((l) => ({ slug: l.slug }))
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const l = layananDari((await params).slug);
   if (!l) return { title: "Layanan tidak ditemukan", robots: { index: false } };
-  return { title: l.judulSeo, description: l.deskSeo, keywords: l.kata, alternates: { canonical: `/layanan/${l.slug}` }, openGraph: { type: "website", locale: "id_ID", title: l.judulSeo, description: l.deskSeo, images: ["/og.png"] }, twitter: { card: "summary_large_image", images: ["/og.png"] } };
+  return metaSeo(l.judulSeo, l.deskSeo, `/layanan/${l.slug}`, { kata: Array.isArray(l.kata) ? l.kata.join(", ") : l.kata });
 }
 
 export default async function LayananHalaman({ params }: { params: Promise<{ slug: string }> }) {

@@ -1,3 +1,4 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
@@ -6,11 +7,11 @@ import Icon from "@/components/Icon";
 import { breadcrumbLd } from "@/lib/seo";
 import { PERUSAHAAN } from "@/lib/perusahaan";
 
-export const metadata: Metadata = {
-  title: "Klaim dan Keluhan Pengiriman",
-  description: "Barang rusak, hilang, terlambat, atau ada keluhan layanan? Laporkan lewat formulir ini. Tim after sales Kamil Logistik menindaklanjuti lewat WhatsApp.",
-  alternates: { canonical: "/klaim" },
-};
+export const metadata: Metadata = metaSeo(
+  "Klaim dan Keluhan Pengiriman Barang",
+  "Barang rusak, hilang, terlambat, atau ada keluhan layanan? Laporkan lewat formulir ini. Tim purna jual Kamil Logistik menindaklanjuti lewat WhatsApp.",
+  "/klaim",
+);
 
 export default async function Klaim({ searchParams }: { searchParams: Promise<{ resi?: string }> }) {
   const sp = await searchParams;

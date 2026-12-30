@@ -1,3 +1,4 @@
+import { metaSeo } from "@/lib/meta";
 import Sosmed from "@/components/Sosmed";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -7,11 +8,11 @@ import { breadcrumbLd, kantorCabangLd, localBusinessLd, organizationLd } from "@
 import { BRAND, waLink } from "@/lib/brand";
 import { PERUSAHAAN, alamatLengkap, petaUrl } from "@/lib/perusahaan";
 
-export const metadata: Metadata = {
-  title: "Kontak dan Alamat Kantor: Jakarta, Makassar, Surabaya",
-  description: "Hubungi Kamil Logistik lewat WhatsApp atau email. Alamat gudang dan kantor di Jakarta (Pancoran), Makassar (Tamalanrea), dan Surabaya (Perak Utara).",
-  alternates: { canonical: "/kontak" },
-};
+export const metadata: Metadata = metaSeo(
+  "Kontak & Alamat: Jakarta, Makassar, Surabaya",
+  "Hubungi Kamil Logistik lewat WhatsApp atau email. Alamat gudang dan kantor di Jakarta (Pancoran), Makassar (Tamalanrea), dan Surabaya (Perak Utara).",
+  "/kontak",
+);
 
 export default function Kontak() {
   const p = PERUSAHAAN;

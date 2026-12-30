@@ -1,3 +1,4 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,10 +14,7 @@ export const revalidate = 120;
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const b = await satuBerita((await params).slug);
   if (!b) return { title: "Berita tidak ditemukan", robots: { index: false } };
-  return {
-    title: b.judulSeo || b.judul, description: b.ringkasan, keywords: b.kataKunci || undefined, alternates: { canonical: `/berita/${b.slug}` },
-    openGraph: { type: "article", locale: "id_ID", title: b.judul, description: b.ringkasan, publishedTime: b.tanggal, modifiedTime: b.diubah, images: [b.adaFoto ? abs(fotoBerita(b)) : abs("/og.png")] },
-  };
+  return metaSeo(b.judulSeo || b.judul, b.ringkasan, `/berita/${b.slug}`, { artikel: { terbit: b.tanggal, diubah: b.diubah }, gambar: b.adaFoto ? abs(fotoBerita(b)) : undefined, kata: b.kataKunci || undefined });
 }
 
 export default async function SatuBerita({ params }: { params: Promise<{ slug: string }> }) {

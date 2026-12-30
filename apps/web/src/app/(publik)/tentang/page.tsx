@@ -1,3 +1,4 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
@@ -11,12 +12,11 @@ import { LAYANAN } from "@/lib/layanan";
 import { PERUSAHAAN, alamatLengkap, petaUrl } from "@/lib/perusahaan";
 import { SITE_URL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Tentang Kamil Logistik: Perusahaan Ekspedisi Resmi sejak 2020",
-  description: "CV Kamil Logistik Express Sulawesi: perusahaan logistik resmi berdiri 2020 dengan gudang di Jakarta, Makassar, dan Surabaya. Cargo darat, laut, udara, kirim kendaraan dan alat berat, pindahan, pergudangan.",
-  alternates: { canonical: "/tentang" },
-  openGraph: { type: "website", locale: "id_ID", title: "Tentang Kamil Logistik: Perusahaan Ekspedisi Resmi sejak 2020", description: "Profil, legalitas, layanan, kantor, dan jangkauan Kamil Logistik.", images: ["/og.png"] },
-};
+export const metadata: Metadata = metaSeo(
+  "Tentang Kamil Logistik, Ekspedisi Resmi sejak 2020",
+  "CV Kamil Logistik Express Sulawesi, ekspedisi resmi sejak 2020 dengan gudang di Jakarta, Makassar, dan Surabaya. Profil, legalitas, layanan, dan jangkauan.",
+  "/tentang",
+);
 
 const KOMITMEN = [
   { icon: "scan", t: "Resi yang bisa dibaca", d: "Kode resi memuat kota asal, tujuan, jalur, tanggal, dan jam, lengkap dengan huruf pemeriksa." },

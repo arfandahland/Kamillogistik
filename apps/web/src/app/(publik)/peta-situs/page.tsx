@@ -1,3 +1,4 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
@@ -8,7 +9,11 @@ import { LAYANAN } from "@/lib/layanan";
 import { kelompokWilayah } from "@kamil/core";
 
 export const revalidate = 3600;
-export const metadata: Metadata = { title: "Peta Situs Kamil Logistik", description: "Daftar lengkap halaman Kamil Logistik: layanan, rute dan tarif per wilayah, panduan, alat bantu, perusahaan, karir, dan kemitraan.", alternates: { canonical: "/peta-situs" } };
+export const metadata: Metadata = metaSeo(
+  "Peta Situs: Layanan, Rute, dan Panduan",
+  "Daftar lengkap halaman Kamil Logistik: layanan, rute dan tarif per wilayah, panduan kirim barang, alat bantu, profil perusahaan, karir, dan kemitraan.",
+  "/peta-situs",
+);
 
 export default async function PetaSitus() {
   const pairs = await getRoutePairs(); const wil = kelompokWilayah(pairs);

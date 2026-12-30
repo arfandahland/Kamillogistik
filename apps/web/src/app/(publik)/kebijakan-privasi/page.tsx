@@ -1,13 +1,14 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, organizationLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Kebijakan Privasi",
-  description: "Data apa yang dikumpulkan Kamil Logistik saat Anda mengirim barang atau melacak resi, untuk apa dipakai, dan bagaimana dijaga.",
-  alternates: { canonical: "/kebijakan-privasi" },
-};
+export const metadata: Metadata = metaSeo(
+  "Kebijakan Privasi Pelanggan",
+  "Data apa yang dikumpulkan Kamil Logistik saat Anda mengirim barang atau melacak resi, untuk apa dipakai, berapa lama disimpan, dan bagaimana dijaga.",
+  "/kebijakan-privasi",
+);
 
 export default function Privasi() {
   return (

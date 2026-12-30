@@ -1,3 +1,4 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
@@ -5,11 +6,11 @@ import { breadcrumbLd, itemListLd } from "@/lib/seo";
 import { abs } from "@/lib/site";
 import { ARTIKEL } from "@/lib/panduan";
 
-export const metadata: Metadata = {
-  title: "Panduan Kirim Barang Cargo: Ongkir, Packing, Pelacakan",
-  description: "Panduan praktis kirim barang lewat cargo darat dan laut: cara hitung ongkir, packing aman, lama pengiriman, barang terlarang, dan cara melacak resi.",
-  alternates: { canonical: "/panduan" },
-};
+export const metadata: Metadata = metaSeo(
+  "Panduan Kirim Barang Cargo dan Packing",
+  "Panduan praktis kirim barang lewat cargo darat dan laut: cara hitung ongkir, packing aman, lama pengiriman, barang terlarang, dan cara melacak resi.",
+  "/panduan",
+);
 
 export default function Panduan() {
   return (

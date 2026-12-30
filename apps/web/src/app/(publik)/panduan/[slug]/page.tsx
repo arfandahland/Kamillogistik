@@ -1,3 +1,4 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,11 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const a = ARTIKEL.find((x) => x.slug === slug);
   if (!a) return { title: "Panduan tidak ditemukan", robots: { index: false } };
-  return {
-    title: a.title, description: a.description, alternates: { canonical: `/panduan/${a.slug}` },
-    openGraph: { type: "article", locale: "id_ID", title: a.title, description: a.description, modifiedTime: a.updated, publishedTime: a.updated, authors: ["Kamil Logistik Express"], section: "Panduan ekspedisi dan cargo" },
-    twitter: { card: "summary_large_image", title: a.title, description: a.description },
-  };
+  return { ...metaSeo(a.title, a.description, `/panduan/${a.slug}`, { artikel: { terbit: a.updated, diubah: a.updated } }), authors: [{ name: "Kamil Logistik Express" }] };
 }
 
 export default async function Artikel({ params }: { params: Promise<{ slug: string }> }) {

@@ -1,9 +1,14 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { daftarBerita, fotoBerita, tglBerita } from "@/lib/berita";
 
 export const revalidate = 120;
-export const metadata: Metadata = { title: "Berita Kamil Logistik", description: "Kabar terbaru Kamil Logistik Express: jadwal pengiriman, layanan, dan informasi untuk pelanggan.", alternates: { canonical: "/berita", types: { "application/rss+xml": "/berita/rss.xml" } } };
+export const metadata: Metadata = metaSeo(
+  "Berita dan Kabar Pengiriman Terbaru",
+  "Kabar terbaru Kamil Logistik Express tentang jadwal pengiriman, rute, layanan baru, dan informasi penting untuk pelanggan di seluruh Indonesia.",
+  "/berita", { rss: "/berita/rss.xml" },
+);
 
 export default async function Berita() {
   const list = await daftarBerita();

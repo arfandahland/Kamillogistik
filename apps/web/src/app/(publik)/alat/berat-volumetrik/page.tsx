@@ -1,3 +1,4 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
@@ -12,11 +13,11 @@ const FAQ = [
   { q: "Mana yang dipakai: berat aktual atau berat volume?", a: "Yang lebih besar di antara keduanya. Besi atau mesin kecil biasanya memakai berat aktual, sedangkan barang besar yang ringan seperti bantal memakai berat volume." },
   { q: "Bagaimana agar ongkir lebih hemat?", a: "Pilih kardus yang pas dengan isinya, padatkan barang, dan gabungkan beberapa barang kecil dalam satu kemasan bila aman." },
 ];
-export const metadata: Metadata = {
-  title: "Kalkulator Berat Volumetrik Cargo: Hitung Berat Volume Barang",
-  description: "Hitung berat volumetrik dan berat yang dikenakan biaya untuk cargo laut, darat, dan udara. Gratis, tanpa daftar. Rumus panjang × lebar × tinggi ÷ 4.000 (laut/darat) dan 6.000 (udara).",
-  alternates: { canonical: "/alat/berat-volumetrik" },
-};
+export const metadata: Metadata = metaSeo(
+  "Kalkulator Berat Volumetrik Cargo Gratis",
+  "Hitung berat volumetrik dan berat yang dikenakan biaya untuk cargo laut, darat, dan udara. Gratis tanpa daftar, rumus panjang × lebar × tinggi.",
+  "/alat/berat-volumetrik",
+);
 
 export default function BeratVolumetrik() {
   return (

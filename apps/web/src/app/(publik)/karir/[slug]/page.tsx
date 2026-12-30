@@ -1,3 +1,4 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,10 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = posisiDari(slug);
   if (!p) return { title: "Lowongan tidak ditemukan", robots: { index: false } };
-  return {
-    title: `Lowongan ${p.judul} di Kamil Logistik`, description: `Lowongan kerja ${p.judul} di Kamil Logistik Express. ${p.ringkas} Lamar dan unggah CV langsung dari HP.`,
-    alternates: { canonical: `/karir/${p.slug}` },
-  };
+  return metaSeo(`Lowongan ${p.judul} di Kamil Logistik`, `Lowongan kerja ${p.judul} di Kamil Logistik Express. ${p.ringkas} Lamar dan unggah CV langsung dari HP.`, `/karir/${p.slug}`);
 }
 
 export default async function Lowongan({ params }: { params: Promise<{ slug: string }> }) {

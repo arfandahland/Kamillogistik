@@ -3,6 +3,7 @@ import { getRoutePairs } from "@/lib/routes";
 import { abs } from "@/lib/site";
 import { ARTIKEL } from "@/lib/panduan";
 import { daftarBerita } from "@/lib/berita";
+import { RUTE_UNGGULAN } from "@/lib/ruteUnggulan";
 import { LAYANAN } from "@/lib/layanan";
 import { kelompokWilayah, POSISI } from "@kamil/core";
 
@@ -24,7 +25,7 @@ export default async function sitemap(props: { id: number | string | Promise<num
   if (id === 1) return [u("/layanan", 0.9, "monthly", now), ...LAYANAN.map((l) => u(`/layanan/${l.slug}`, 0.85, "monthly", now)), u("/alat/berat-volumetrik", 0.7, "yearly", now)];
   if (id === 2) {
     const pairs = await getRoutePairs();
-    return [u("/ekspedisi", 0.9, "weekly", now), ...kelompokWilayah(pairs).map((k) => u(`/ekspedisi-ke-${k.wilayah.slug}`, 0.85, "weekly", now)), ...pairs.map((p) => u(`/${p.slug}`, 0.8, "weekly", now))];
+    return [u("/ekspedisi", 0.9, "weekly", now), ...kelompokWilayah(pairs).map((k) => u(`/ekspedisi-ke-${k.wilayah.slug}`, 0.85, "weekly", now)), ...pairs.map((p) => u(`/${p.slug}`, 0.8, "weekly", now)), ...RUTE_UNGGULAN.filter((r) => !pairs.some((p) => p.slug === r.slug)).map((r) => u(`/${r.slug}`, 0.8, "weekly", now))];
   }
   if (id === 3) return [u("/panduan", 0.7, "weekly", now), ...ARTIKEL.map((a) => u(`/panduan/${a.slug}`, 0.6, "monthly", new Date(a.updated))),
     u("/berita", 0.6, "weekly", now), ...(await daftarBerita()).map((b) => u(`/berita/${b.slug}`, 0.5, "monthly", new Date(b.tanggal)))];

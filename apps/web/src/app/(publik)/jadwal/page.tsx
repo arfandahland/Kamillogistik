@@ -1,3 +1,4 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
@@ -8,11 +9,11 @@ import { tanggalWaktu, waLink } from "@/lib/brand";
 import { publicRpc } from "@/lib/publicRpc";
 
 export const revalidate = 600;
-export const metadata: Metadata = {
-  title: "Jadwal Keberangkatan Ekspedisi dan Estimasi Lama Kirim per Rute",
-  description: "Jadwal keberangkatan dan estimasi lama pengiriman ekspedisi Kamil Logistik per rute: Jakarta, Makassar, Surabaya, dan kota tujuan di seluruh Indonesia, lengkap dengan tarif mulai dari.",
-  alternates: { canonical: "/jadwal" },
-};
+export const metadata: Metadata = metaSeo(
+  "Jadwal Keberangkatan & Lama Kirim per Rute",
+  "Jadwal keberangkatan dan perkiraan lama kirim Kamil Logistik per rute dari Jakarta, Makassar, dan Surabaya, lengkap dengan tarif mulai dari tiap rute.",
+  "/jadwal",
+);
 
 export default async function Jadwal() {
   const pairs = await getRoutePairs();

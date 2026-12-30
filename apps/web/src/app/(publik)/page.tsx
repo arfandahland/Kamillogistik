@@ -1,3 +1,4 @@
+import { metaSeo } from "@/lib/meta";
 import BuktiShowcase from "@/components/BuktiShowcase";
 import { getTestimoni } from "@/lib/testimoni";
 import { PERUSAHAAN } from "@/lib/perusahaan";
@@ -10,19 +11,18 @@ import Waves from "@/components/Waves";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import { getRoutePairs } from "@/lib/routes";
-import { HOME_FAQ, faqLd, localBusinessLd, organizationLd, websiteLd } from "@/lib/seo";
+import { HOME_FAQ, faqLd, kantorCabangLd, localBusinessLd, organizationLd, websiteLd } from "@/lib/seo";
 import { kelompokWilayah, priceLabel } from "@kamil/core";
 import { waLink } from "@/lib/brand";
+import { RutePrioritas } from "@/components/RuteUnggulanBagian";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: { absolute: "Kamil Logistik: Jasa Ekspedisi & Cargo Murah ke Seluruh Indonesia" },
-  description: "Jasa ekspedisi dan cargo darat, laut, udara ke seluruh Indonesia: Jawa, Sumatera, Kalimantan, Sulawesi, Maluku, Maluku Utara, Papua. Kirim mobil, motor, alat berat, pindahan, alat kesehatan, bahan bangunan. Resi bisa dilacak.",
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", locale: "id_ID", siteName: "Kamil Logistik", title: "Kamil Logistik: Kirim Barang ke Seluruh Indonesia, Murah dan Bisa Dipantau", description: "Cargo darat, laut, dan udara. Tarif transparan, hitung ongkir sendiri, lacak resi tanpa login.", images: ["/og.png"] },
-  twitter: { card: "summary_large_image", title: "Kamil Logistik: Kirim Barang ke Seluruh Indonesia", description: "Cargo darat, laut, dan udara. Tarif transparan, lacak resi tanpa login.", images: ["/og.png"] },
-};
+export const metadata: Metadata = metaSeo(
+  "Kamil Logistik: Ekspedisi & Cargo ke Seluruh Indonesia",
+  "Ekspedisi dan cargo darat, laut, udara dari Jakarta, Makassar, dan Surabaya ke seluruh Indonesia. Kirim barang, kendaraan, alat berat. Lacak resi online.",
+  "/",
+);
 
 const LAYANAN = [
   { icon: "ship", t: "Laut", d: "Hemat untuk barang banyak", href: "/layanan/cargo-laut" },
@@ -83,7 +83,7 @@ export default async function Home() {
   ];
   return (
     <main>
-      <JsonLd data={[organizationLd(), localBusinessLd(), websiteLd(), faqLd(HOME_FAQ)]} />
+      <JsonLd data={[organizationLd(), localBusinessLd(), ...kantorCabangLd(), websiteLd(), faqLd(HOME_FAQ)]} />
       <section className="hero hero2">
         <div className="wrap herogrid">
           <div className="herotext">
@@ -172,6 +172,8 @@ export default async function Home() {
             </div>
           </section>
         )}
+
+        <RutePrioritas judul="Rute prioritas" />
 
         <section aria-labelledby="usp">
           <h2 id="usp" className="sech">Kenapa memilih Kamil Logistik</h2>

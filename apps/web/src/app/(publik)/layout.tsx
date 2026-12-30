@@ -11,6 +11,7 @@ import { PERUSAHAAN } from "@/lib/perusahaan";
 import { BRAND } from "@/lib/brand";
 import { getRoutePairs } from "@/lib/routes";
 import { kelompokWilayah } from "@kamil/core";
+import { RUTE_UNGGULAN } from "@/lib/ruteUnggulan";
 import GoogleTag from "@/components/GoogleTag";
 
 /** ID kontainer Google Tag Manager dari variabel GTM_ID (server). Kosong atau salah format = tidak ada skrip luar. */
@@ -42,6 +43,7 @@ export default async function PublikLayout({ children }: { children: React.React
           <p>{BRAND.tagline}</p>
           <nav aria-label="Tautan cepat"><Link href="/ongkir">Hitung ongkir</Link><Link href="/lacak">Cek resi</Link><Link href="/berita">Berita</Link><Link href="/ekspedisi">Rute dan tarif</Link><Link href="/panduan">Panduan</Link><Link href="/layanan">Layanan</Link><Link href="/tentang">Tentang</Link><Link href="/klaim">Klaim</Link><Link href="/kontak">Kontak</Link><Link href="/mitra">Jadi mitra</Link><Link href="/karir">Karir</Link><Link href="/jadwal">Jadwal</Link><Link href="/peta-situs">Peta situs</Link><Link href="/syarat">Syarat</Link><Link href="/kebijakan-privasi">Privasi</Link><Link href="/masuk">Masuk petugas</Link></nav>
           {wil.length > 0 && <nav aria-label="Tujuan pengiriman" className="footwil"><b>Ekspedisi ke:</b> {wil.map((k) => <Link key={k.wilayah.slug} href={`/ekspedisi-ke-${k.wilayah.slug}`}>{k.wilayah.nama}</Link>)}{["Sumatera", "Jawa", "Kalimantan", "Bali dan Nusa Tenggara"].map((n) => <Link key={n} href="/ongkir">{n}</Link>)}</nav>}
+          <nav aria-label="Rute prioritas" className="footwil"><b>Rute prioritas:</b> {RUTE_UNGGULAN.map((r) => <Link key={r.slug} href={`/${r.slug}`}>{r.asal} – {r.tujuan}</Link>)}</nav>
           <nav aria-label="Panduan populer" className="footwil"><b>Panduan populer:</b> {POPULER.map(([slug, t]) => <Link key={slug} href={`/panduan/${slug}`}>{t}</Link>)}</nav>
           <div className="footco">
             <b>{PERUSAHAAN.namaHukum}</b>

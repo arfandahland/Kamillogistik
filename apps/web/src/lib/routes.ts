@@ -1,6 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { groupPairs, handleRoutes, type PublicRoute, type RoutePair } from "@kamil/core";
 import { publicRepo } from "./repo";
+import { ALIAS_RUTE } from "./ruteUnggulan";
 
 /** Daftar rute publik, disimpan 5 menit. Pemilik mengubah tarif -> revalidateTag("routes") membuatnya langsung segar. */
 const cached = unstable_cache(
@@ -17,5 +18,5 @@ export async function getPublicRoutes(): Promise<PublicRoute[]> {
   try { return await cached(); } catch { return []; }
 }
 export async function getRoutePairs(): Promise<RoutePair[]> {
-  return groupPairs(await getPublicRoutes());
+  return groupPairs(await getPublicRoutes()).map((p) => (ALIAS_RUTE[p.slug] ? { ...p, slug: ALIAS_RUTE[p.slug]! } : p));
 }

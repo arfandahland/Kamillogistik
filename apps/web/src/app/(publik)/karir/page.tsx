@@ -1,3 +1,4 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { KELOMPOK_POSISI, POSISI, HRD_WA_TAMPIL, waHrdLink } from "@kamil/core";
@@ -6,11 +7,11 @@ import { LamarProvider, LamarTombol } from "@/components/FormModal";
 import { breadcrumbLd, itemListLd, organizationLd } from "@/lib/seo";
 import { publicRpcCached } from "@/lib/publicRpc";
 
-export const metadata: Metadata = {
-  title: "Lowongan Kerja Kamil Logistik",
-  description: "Lowongan di Kamil Logistik Express: admin, sales, purchasing, vendor, staf gudang, dan driver. Kirim lamaran dan CV langsung dari HP.",
-  alternates: { canonical: "/karir" },
-};
+export const metadata: Metadata = metaSeo(
+  "Lowongan Kerja Kamil Logistik Express",
+  "Lowongan kerja di Kamil Logistik Express: admin, sales, purchasing, manajemen vendor, staf gudang, dan driver. Kirim lamaran dan CV langsung dari HP.",
+  "/karir",
+);
 
 export default async function Karir({ searchParams }: { searchParams: Promise<{ posisi?: string; lamar?: string }> }) {
   const sp = await searchParams;

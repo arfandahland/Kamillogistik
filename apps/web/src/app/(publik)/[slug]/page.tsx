@@ -1,3 +1,4 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,6 +8,9 @@ import { getRoutePairs } from "@/lib/routes";
 import { breadcrumbLd, faqLd, organizationLd, serviceLd } from "@/lib/seo";
 import { waLink } from "@/lib/brand";
 import WilayahPage from "@/components/WilayahPage";
+import RuteTanpaTarif from "@/components/RuteTanpaTarif";
+import { JenisMuatan, RutePrioritas } from "@/components/RuteUnggulanBagian";
+import { RUTE_UNGGULAN, ruteUnggulan } from "@/lib/ruteUnggulan";
 import { buildFaq, cityInfo, kelompokWilayah, KETERANGAN_TARIF, optionName, posisiHarga, priceLabel, relatedPairs, routeIntro, unitLabel, wilayahDariPath, wilayahPath } from "@kamil/core";
 
 /** Halaman rute otomatis: /ekspedisi-jakarta-makassar dibuat dari data rute. Rute baru dari Pemilik langsung punya halaman. */
@@ -15,44 +19,43 @@ export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const all = await getRoutePairs();
-  return [...all.map((p) => ({ slug: p.slug })), ...kelompokWilayah(all).map((k) => ({ slug: wilayahPath(k.wilayah) }))];
+  return [...new Set([...RUTE_UNGGULAN.map((r) => r.slug), ...all.map((p) => p.slug)])].map((slug) => ({ slug })).concat(kelompokWilayah(all).map((k) => ({ slug: wilayahPath(k.wilayah) })));
 }
 
 async function find(slug: string) {
-  if (!slug.startsWith("ekspedisi-")) return null;
+  const unggulan = ruteUnggulan(slug);
+  if (!slug.startsWith("ekspedisi-") && !unggulan) return null;
   const all = await getRoutePairs();
   const w = wilayahDariPath(slug);
   if (w) { const s = kelompokWilayah(all).find((k) => k.wilayah.slug === w.slug); return s ? ({ kind: "wilayah", wilayah: s, all } as const) : null; }
   const pair = all.find((p) => p.slug === slug);
-  return pair ? ({ kind: "rute", pair, all } as const) : null;
+  if (pair) return { kind: "rute", pair, all, unggulan } as const;
+  return unggulan ? ({ kind: "tanpaTarif", unggulan } as const) : null;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const f = await find((await params).slug);
   if (!f) return { title: "Rute tidak ditemukan", robots: { index: false } };
+  if (f.kind !== "wilayah" && f.unggulan) return metaSeo(f.unggulan.judul, f.unggulan.desk, `/${f.unggulan.slug}`);
   if (f.kind === "wilayah") {
-    const w = f.wilayah.wilayah; const d = `Tarif ekspedisi ke ${w.nama} mulai ${priceLabel(f.wilayah.termurah.minPrice)}: ${f.wilayah.pairs.length} kota tujuan, estimasi hari, dan cara hitung ongkir. Pantau resi tanpa login.`;
-    return { title: `Ekspedisi ke ${w.nama}: ${f.wilayah.pairs.length} Kota, Mulai ${priceLabel(f.wilayah.termurah.minPrice)}`, description: d.slice(0, 160), alternates: { canonical: `/${wilayahPath(w)}` },
-      openGraph: { type: "website", locale: "id_ID", title: `Ekspedisi ke ${w.nama} | Kamil Logistik`, description: d.slice(0, 160) }, twitter: { card: "summary_large_image" } };
+    const w = f.wilayah.wilayah, harga = priceLabel(f.wilayah.termurah.minPrice);
+    return metaSeo(`Ekspedisi ke ${w.nama}: Mulai ${harga}`, `Tarif ekspedisi ke ${w.nama} mulai ${harga}: ${f.wilayah.pairs.length} kota tujuan, perkiraan hari, dan cara hitung ongkir. Pantau resi online tanpa login.`, `/${wilayahPath(w)}`);
   }
+  if (f.kind !== "rute") return {};
   const { pair: p } = f;
-  const desc = routeIntro(p).slice(0, 158);
-  return {
-    title: `Ekspedisi ${p.originCity} ke ${p.destCity}: Tarif Mulai ${priceLabel(p.minPrice)}`,
-    description: desc,
-    alternates: { canonical: `/${p.slug}` },
-    openGraph: { type: "website", locale: "id_ID", title: `Ekspedisi ${p.originCity} ke ${p.destCity} | Kamil Logistik`, description: desc },
-    twitter: { card: "summary_large_image" },
-  };
+  return metaSeo(`Ekspedisi ${p.originCity} ke ${p.destCity}: Tarif ${priceLabel(p.minPrice)}`, routeIntro(p), `/${p.slug}`);
 }
 
 export default async function RoutePage({ params }: { params: Promise<{ slug: string }> }) {
   const f = await find((await params).slug);
   if (!f) notFound();
   if (f.kind === "wilayah") { const sem = kelompokWilayah(f.all); return <WilayahPage s={f.wilayah} lain={sem.filter((k) => k.wilayah.slug !== f.wilayah.wilayah.slug)} />; }
-  const { pair: p, all } = f;
+  if (f.kind === "tanpaTarif") return <RuteTanpaTarif r={f.unggulan} />;
+  const { pair: p, all, unggulan: u } = f;
   const pos = posisiHarga(p, all);
-  const faq = buildFaq(p);
+  const dasar = buildFaq(p);
+  // Rute prioritas: tanya-jawab khasnya dipakai; dari tanya-jawab otomatis hanya tarif, minimal berat, dan pembayaran.
+  const faq = u ? [dasar[0]!, ...u.faq, dasar[2]!, dasar[5]!] : dasar;
   const related = relatedPairs(all, p);
   const kgOpt = p.minPrice.basis === "PER_KG" ? p.minPrice : p.options.find((o) => o.basis === "PER_KG");
   const contoh = kgOpt ? [10, 25, 50, 100].map((kg) => ({ kg, total: Math.max(kg, kgOpt.minChargeable || 0) * kgOpt.unitPrice })) : [];
@@ -62,8 +65,9 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       <nav aria-label="Jejak halaman" className="crumbs"><Link href="/">Beranda</Link> › <Link href="/ekspedisi">Ekspedisi</Link> › <span>{p.originCity} ke {p.destCity}</span></nav>
 
       <header className="card routehead">
-        <h1>Ekspedisi {p.originCity} ke {p.destCity}</h1>
+        <h1>{u ? u.h1 : `Ekspedisi ${p.originCity} ke ${p.destCity}`}</h1>
         <p>{routeIntro(p)}</p>
+        {u && <p>{u.intro}</p>}
         <div className="herocta">
           <Link href={`/ongkir?dari=${p.originCode}&ke=${p.destCode}`} className="btn shine"><Icon name="calc" size={22} /> Hitung ongkir rute ini</Link>
           <a className="btn ghost" href={waLink(`Halo Kamil Logistik, saya mau kirim barang ${p.originCity} ke ${p.destCity}. Mohon info tarif dan jadwal.`)}><Icon name="chat" size={20} /> Tanya lewat WhatsApp</a>
@@ -81,6 +85,8 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         {p.departureNote && <p className="hint">{p.departureNote}.</p>}
         <p className="hint">Harga perkiraan per {unitLabel(p.options[0]!)}; biaya pasti dihitung setelah barang ditimbang di gudang.</p>
       </section>
+
+      {u && <JenisMuatan r={u} />}
 
       {kgOpt && (
         <section className="card" aria-labelledby="contoh">
@@ -126,6 +132,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           </div>
         </section>
       )}
+      <RutePrioritas kecuali={p.slug} />
     </main>
   );
 }

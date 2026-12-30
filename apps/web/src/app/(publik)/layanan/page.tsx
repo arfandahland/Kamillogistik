@@ -1,3 +1,4 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
@@ -6,11 +7,11 @@ import { breadcrumbLd, itemListLd, organizationLd } from "@/lib/seo";
 import { KATEGORI_LAYANAN, LAYANAN } from "@/lib/layanan";
 import { waLink } from "@/lib/brand";
 
-export const metadata: Metadata = {
-  title: "Layanan Ekspedisi dan Cargo: Laut, Udara, Darat, Kendaraan, Alat Berat",
-  description: "Semua layanan Kamil Logistik: cargo laut, udara, darat (FTL/LTL), kirim kendaraan, alat berat, sewa kontainer, pindahan, pergudangan, dan konsultasi logistik.",
-  alternates: { canonical: "/layanan" },
-};
+export const metadata: Metadata = metaSeo(
+  "Layanan Cargo Laut, Udara, Darat & Kendaraan",
+  "Semua layanan Kamil Logistik: cargo laut, udara, darat, kirim kendaraan dan alat berat, sewa kontainer, pindahan, pergudangan, dan konsultasi logistik.",
+  "/layanan",
+);
 
 export default function LayananIndex() {
   return (

@@ -1,3 +1,4 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { getRoutePairs } from "@/lib/routes";
@@ -6,11 +7,11 @@ import { priceLabel } from "@kamil/core";
 import RuteFilter from "@/components/RuteFilter";
 
 export const revalidate = 300;
-export const metadata: Metadata = {
-  title: "Daftar Rute dan Tarif Ekspedisi",
-  description: "Semua rute pengiriman Kamil Logistik beserta tarif, estimasi hari, dan jadwal keberangkatan: dari Jakarta, Makassar, dan Surabaya ke seluruh Indonesia: Jawa, Sumatera, Kalimantan, Sulawesi, Maluku, dan Papua.",
-  alternates: { canonical: "/ekspedisi" },
-};
+export const metadata: Metadata = metaSeo(
+  "Daftar Rute dan Tarif Ekspedisi",
+  "Semua rute pengiriman Kamil Logistik dengan tarif, perkiraan hari, dan jadwal keberangkatan dari Jakarta, Makassar, dan Surabaya ke seluruh Indonesia.",
+  "/ekspedisi",
+);
 
 export default async function Hub() {
   const pairs = await getRoutePairs();

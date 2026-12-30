@@ -1,10 +1,15 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Calculator from "@/components/Calculator";
 import { muatDaftarHarga } from "@/lib/daftarHargaDb";
 import { getPublicRoutes } from "@/lib/routes";
 import { ASAL_HARGA, DAFTAR_HARGA, etaTengah, infoLayanan, kodeHarga } from "@kamil/core";
 
-export const metadata: Metadata = { title: "Hitung Ongkir Kirim Barang", description: "Hitung perkiraan ongkos kirim dari Jakarta, Makassar, Bandung, dan Surabaya ke seluruh Indonesia. Isi berat dan ukuran barang, harga langsung muncul.", alternates: { canonical: "/ongkir" } };
+export const metadata: Metadata = metaSeo(
+  "Cek Ongkir Cargo: Hitung Biaya Kirim Barang",
+  "Hitung perkiraan ongkos kirim dari Jakarta, Makassar, Bandung, dan Surabaya ke seluruh Indonesia. Isi berat dan ukuran barang, harga langsung muncul.",
+  "/ongkir",
+);
 
 export default async function Ongkir({ searchParams }: { searchParams: Promise<{ dari?: string; ke?: string }> }) {
   const sp = await searchParams;

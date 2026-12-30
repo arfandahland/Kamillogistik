@@ -1,14 +1,15 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, organizationLd } from "@/lib/seo";
 import { KETERANGAN_TARIF } from "@kamil/core";
 
-export const metadata: Metadata = {
-  title: "Syarat dan Ketentuan Pengiriman",
-  description: "Ketentuan pengiriman Kamil Logistik: cara menghitung biaya, yang belum termasuk dalam tarif, pembayaran, pelacakan, dan pelaporan masalah.",
-  alternates: { canonical: "/syarat" },
-};
+export const metadata: Metadata = metaSeo(
+  "Syarat dan Ketentuan Pengiriman",
+  "Ketentuan pengiriman Kamil Logistik: cara menghitung biaya, yang belum termasuk dalam tarif, pembayaran, pelacakan, klaim, dan pelaporan masalah.",
+  "/syarat",
+);
 
 export default function Syarat() {
   return (

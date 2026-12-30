@@ -1,3 +1,4 @@
+import { metaSeo } from "@/lib/meta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
@@ -6,11 +7,11 @@ import { MitraProvider, MitraTombol } from "@/components/FormModal";
 import { breadcrumbLd, organizationLd } from "@/lib/seo";
 import { waLink } from "@/lib/brand";
 
-export const metadata: Metadata = {
-  title: "Daftar Jadi Mitra Ekspedisi Kamil Logistik",
-  description: "Punya gerai atau gudang? Jadi mitra Kamil Logistik: buat resi dan invoice dari HP, pantau semua kiriman, dan dapat komisi per resi. Daftar online tanpa biaya.",
-  alternates: { canonical: "/mitra" },
-};
+export const metadata: Metadata = metaSeo(
+  "Daftar Jadi Mitra Ekspedisi Kamil Logistik",
+  "Punya gerai atau gudang? Jadi mitra Kamil Logistik: buat resi dan invoice dari HP, pantau semua kiriman, dan dapat komisi per resi. Daftar gratis.",
+  "/mitra",
+);
 const MANFAAT = [
   { icon: "phone", t: "Resi dan invoice dari HP", d: "Terima barang pelanggan, timbang, dan cetak resi serta invoice langsung dari aplikasi." },
   { icon: "cash", t: "Komisi per resi", d: "Setiap resi yang Anda buat tercatat dan dihitung komisinya. Laporannya bisa dilihat kapan saja." },
