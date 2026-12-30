@@ -22,6 +22,7 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Serah terima satu aksi | halaman Serah memakai satu tombol utama "Terima barang" atau "Terima semua"; dokumen (Serah ke Kasir) tetap dicatat di bagian bawah. | Des 2026 |
 | Harga resi | Kasir bebas menentukan harga tiap resi karena kondisi lapangan tiap cabang berbeda. Master tarif hanya usulan awal. | Des 2026 (ditegaskan) |
 | Daftar harga publik | Hanya estimasi di kalkulator ongkir pelanggan, bukan janji harga. Disimpan di database, diatur Super Admin. Daftar harga per kota tidak lagi ditampilkan di halaman Hitung ongkir (agar fokus pada kalkulator). | Des 2026 |
+| Tarif di halaman rute prioritas | Halaman Surabaya–Ternate dan Bandung–Makassar menampilkan angka tarif per kg dari daftar harga publik, berlabel perkiraan (pengecualian dari baris di atas, atas pilihan pemilik). | Des 2026 |
 | Dua sumber harga | Master Kasir (`routes_services`) dan harga publik (`price_list`) sengaja terpisah dan boleh berbeda. Disamakan sekali pada 1 Des 2026; setelah itu tidak otomatis. | Des 2026 |
 | Hapus vs batal resi | Kasir tidak bisa menghapus resi, hanya membatalkan (invoice di-void, resi berhenti diproses, riwayat tetap). Hapus permanen hanya Super Admin untuk data contoh. Dijaga di database (migrasi 095). | Des 2026 |
 | Menu Pemilik dan Super Admin | Satu halaman induk per topik dengan tab di dalamnya: Operasi, Uang, Orang, Mitra, Harga, Sistem. | Des 2026 |

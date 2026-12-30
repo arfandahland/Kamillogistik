@@ -2,7 +2,7 @@ import type { Faq } from "@kamil/core";
 
 /**
  * Halaman rute prioritas (target kampanye SEO). Teksnya unik per rute.
- * Tidak ada angka tarif atau lama kirim di sini: angka hanya datang dari data rute di aplikasi.
+ * Tidak ada angka tarif atau lama kirim di sini: angka hanya datang dari data rute atau daftar harga di aplikasi.
  * Begitu Pemilik menambah tarif rute, harga otomatis tampil di halamannya.
  */
 export type RuteUnggulan = {
@@ -27,7 +27,7 @@ export const RUTE_UNGGULAN: RuteUnggulan[] = [
     slug: "ekspedisi-surabaya-ternate", asal: "Surabaya", tujuan: "Ternate",
     h1: "Ekspedisi Surabaya Ternate: Kargo Laut ke Maluku Utara",
     judul: "Ekspedisi Surabaya Ternate: Kargo Laut | Kamil Logistik",
-    desk: "Pengiriman barang Surabaya ke Ternate lewat kargo laut: eceran, kontainer, curah, barang proyek, dan kendaraan. Tanyakan tarif dan jadwal via WhatsApp.",
+    desk: "Pengiriman barang Surabaya ke Ternate lewat kargo laut: eceran, kontainer, curah, barang proyek, dan kendaraan. Lihat tarif per kg dan hitung ongkirnya.",
     intro: "Kiriman dari Surabaya ke Ternate diterima di kantor cabang kami di kawasan Perak, dekat pelabuhan Tanjung Perak, lalu diteruskan lewat laut ke Maluku Utara. Jalur dan jadwal dikonfirmasi tim kami sebelum barang diterima.",
     jemput: "Barang bisa diantar ke kantor Surabaya di Perak Utara. Penjemputan dikonfirmasi lewat WhatsApp.",
     faq: [
@@ -40,7 +40,7 @@ export const RUTE_UNGGULAN: RuteUnggulan[] = [
     slug: "kargo-bandung-makassar", asal: "Bandung", tujuan: "Makassar",
     h1: "Kargo Bandung Makassar: Kirim Barang Partai & Kontainer",
     judul: "Kargo Bandung Makassar: Kirim Barang | Kamil Logistik",
-    desk: "Kargo Bandung ke Makassar untuk barang dagangan, pindahan, proyek, dan kendaraan. Eceran atau satu kontainer. Tanyakan tarif dan jemput via WhatsApp.",
+    desk: "Kargo Bandung ke Makassar untuk barang dagangan, pindahan, proyek, dan kendaraan. Eceran atau satu kontainer. Lihat tarif per kg dan hitung ongkirnya.",
     intro: "Kiriman dari Bandung ke Makassar diangkut lewat darat menuju pelabuhan, lalu lewat laut ke Makassar dan diterima gudang kami di Tamalanrea. Cara penjemputan di Bandung disepakati per kiriman.",
     jemput: "Titik dan biaya jemput di Bandung dikonfirmasi lewat WhatsApp sebelum barang diambil.",
     faq: [

@@ -31,5 +31,5 @@ Sumber: `apps/web/src/lib/perusahaan.ts`. Tidak ada kantor Bandung di data ini.
 
 ## Kecepatan halaman publik
 - Halaman publik tidak memakai animasi pembuka, dan di HP tidak ada gerak hiasan tanpa henti (`.page.publik` dan blok terakhir `globals.css`).
-- Halaman rute yang tarifnya belum ada di data rute memasang kalkulator publik yang sudah terisi (`lib/ruteKalkulator.ts`); angka tarif tidak ditulis sebagai teks halaman.
+- Halaman rute yang tarifnya belum ada di data rute memasang kalkulator publik yang sudah terisi (`lib/ruteKalkulator.ts`); angka tarif per kg dari daftar harga juga ditulis di halaman (pilihan pemilik).
 - Berikutnya bila perlu dipercepat lagi: pisahkan gaya aplikasi petugas dari `globals.css` (berkas gaya masih menahan tampilan pertama di HP).
