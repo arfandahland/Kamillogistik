@@ -28,3 +28,8 @@ Sumber: `apps/web/src/lib/perusahaan.ts`. Tidak ada kantor Bandung di data ini.
 3. Pastikan alamat Jakarta: "Gudang Sarinah" atau "Gudang Sarinah 2" (di kode ada keduanya).
 4. Google Business Profile untuk tiap kantor, dengan data yang sama persis.
 5. Foto armada dan gudang asli.
+
+## Kecepatan halaman publik
+- Halaman publik tidak memakai animasi pembuka, dan di HP tidak ada gerak hiasan tanpa henti (`.page.publik` dan blok terakhir `globals.css`).
+- Halaman rute yang tarifnya belum ada di data rute memasang kalkulator publik yang sudah terisi (`lib/ruteKalkulator.ts`); angka tarif tidak ditulis sebagai teks halaman.
+- Berikutnya bila perlu dipercepat lagi: pisahkan gaya aplikasi petugas dari `globals.css` (berkas gaya masih menahan tampilan pertama di HP).

@@ -1,4 +1,7 @@
-/** Template dipasang ulang tiap pindah halaman, sehingga setiap halaman muncul dengan gerak halus. */
+"use client";
+import { usePathname } from "next/navigation";
+
+/** Dipasang ulang tiap pindah halaman. Aplikasi petugas muncul dengan gerak halus; halaman publik tampil langsung agar isi cepat terlihat. */
 export default function Template({ children }: { children: React.ReactNode }) {
-  return <div className="page">{children}</div>;
+  return <div className={usePathname().startsWith("/app") ? "page" : "page publik"}>{children}</div>;
 }

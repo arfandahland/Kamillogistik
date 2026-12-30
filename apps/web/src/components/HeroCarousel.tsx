@@ -38,7 +38,7 @@ export default function HeroCarousel({ slides }: { slides: Slide[] }) {
         {slides.map((s, n) => (
           <article key={s.id} className={`cslide ${n === i ? "on" : ""}`} aria-roledescription="slide" aria-label={`${n + 1} dari ${slides.length}`}>
             <div className="cart">{s.art}</div>
-            <div className="ctext"><h3>{s.judul}</h3><p>{s.teks}</p>{s.poin && <ul className="cpoin">{s.poin.map((x, k) => <li key={x} style={{ "--i": k } as React.CSSProperties}><Icon name="check" size={15} />{x}</li>)}</ul>}<Link href={s.href} className="clink">{s.label} <Icon name="arrow" size={16} /></Link></div>
+            <div className="ctext"><h2>{s.judul}</h2><p>{s.teks}</p>{s.poin && <ul className="cpoin">{s.poin.map((x, k) => <li key={x} style={{ "--i": k } as React.CSSProperties}><Icon name="check" size={15} />{x}</li>)}</ul>}<Link href={s.href} className="clink">{s.label} <Icon name="arrow" size={16} /></Link></div>
           </article>
         ))}
       </div>

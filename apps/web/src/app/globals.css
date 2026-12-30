@@ -697,7 +697,7 @@ details.admitem .admbody { padding: 4px 18px 18px; border-top: 1px dashed var(--
 .carousel { position: relative; border-radius: 26px; overflow: hidden; background: rgba(255, 255, 255, .07); border: 1px solid rgba(190, 255, 235, .22); box-shadow: 0 26px 60px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .18); backdrop-filter: blur(8px); }
 .cstrip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; outline: none; } .cstrip::-webkit-scrollbar { display: none; }
 .cslide { flex: 0 0 100%; scroll-snap-align: start; display: grid; } .cart { aspect-ratio: 360 / 170; overflow: hidden; } .ilart { width: 100%; height: 100%; display: block; }
-.ctext { padding: 12px 16px 40px; } .ctext h3 { margin: 0 0 4px; color: #fff; font-size: 19px; line-height: 1.2; } .ctext p { margin: 0 0 8px; color: #cdeee6; font-size: 14.5px; line-height: 1.4; }
+.ctext { padding: 12px 16px 40px; } .ctext :is(h2, h3) { margin: 0 0 4px; color: #fff; font-size: 19px; line-height: 1.2; } .ctext p { margin: 0 0 8px; color: #cdeee6; font-size: 14.5px; line-height: 1.4; }
 .clink { display: inline-flex; align-items: center; gap: 6px; color: #ffcf6b; font-weight: 800; font-size: 14.5px; text-decoration: none; } .clink:hover { color: #fff; }
 .cslide .ctext > * { opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease), transform .5s var(--ease); } .cslide.on .ctext > * { opacity: 1; transform: none; } .cslide.on .ctext > :nth-child(2) { transition-delay: .08s; } .cslide.on .ctext > :nth-child(3) { transition-delay: .16s; }
 .cdots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 7px; } .cdots button { width: 8px; height: 8px; border-radius: 99px; border: 0; padding: 0; background: rgba(255, 255, 255, .35); cursor: pointer; transition: width .3s var(--ease), background .3s; } .cdots button.on { width: 26px; background: linear-gradient(90deg, #3df5b4, #ffcf6b); }
@@ -705,7 +705,7 @@ details.admitem .admbody { padding: 4px 18px 18px; border-top: 1px dashed var(--
 @media (hover: hover) and (min-width: 720px) { .cnav { display: grid; } }
 @media (min-width: 1024px) {
   .herogrid { grid-template-columns: 1.05fr 1fr; gap: 40px; } .hero2 { padding: 34px 0 96px; } main > .wrap.herogrid, .hero2 .wrap.herogrid { max-width: 1120px; }
-  .cart { aspect-ratio: 360 / 200; } .ctext { padding: 14px 22px 44px; } .ctext h3 { font-size: 22px; } .herotext h1 { font-size: 46px; }
+  .cart { aspect-ratio: 360 / 200; } .ctext { padding: 14px 22px 44px; } .ctext :is(h2, h3) { font-size: 22px; } .herotext h1 { font-size: 46px; }
 }
 /* animasi ilustrasi */
 .ilfloat { animation: ilfloat 4.2s ease-in-out infinite; } @keyframes ilfloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
@@ -2557,7 +2557,7 @@ body.di-app .hubcard > .row > .btn { justify-content: center; white-space: nowra
    Hanya menggelapkan latar kaca dan menebalkan warna teks, tanpa warna baru di luar token. */
 body:not(.di-app) .carousel { background: linear-gradient(180deg, rgba(6, 44, 38, .50), rgba(6, 44, 38, .82)); backdrop-filter: blur(6px); }
 body:not(.di-app) .ctext p { color: #effcf8; }
-body:not(.di-app) .ctext h3 { text-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
+body:not(.di-app) .ctext :is(h2, h3) { text-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
 body:not(.di-app) .btn[disabled], body:not(.di-app) .btn:disabled { opacity: 1; color: #0b4a40; background: linear-gradient(135deg, #bff0e4, #9fdfcf); box-shadow: none; }
 body:not(.di-app) .btn[disabled] svg, body:not(.di-app) .btn:disabled svg { color: #0b4a40; }
 
@@ -4184,4 +4184,11 @@ table.dtable.selalu th, table.dtable.selalu td { text-align: left; padding: 10px
   table.dtable.selalu tr:last-child { border-bottom: 0; }
   table.dtable.selalu td { padding: 0; border: 0; }
   table.dtable.selalu td:nth-child(even) { text-align: right; }
+}
+
+/* Halaman publik: isi tampil langsung (tanpa animasi pembuka yang menunda LCP), dan di HP tidak ada gerak hiasan tanpa henti. */
+.page.publik, .page.publik .stagger > * { animation: none; }
+@media (max-width: 899px) {
+  body:not(.di-app) :is(.s3d .world, .s3d .plate ~ *, .waves svg, .ilfloat, .ilwave, .ildash, .ilslide, .illaser, .rline u, .chatfab-ic, .bs-blob, .bs-float, .bs-arrow .ico, .bs-live i, .live i) { animation: none; }
+  body:not(.di-app) .ticker { overflow-x: auto; } body:not(.di-app) .ticker .track { animation: none; }
 }
