@@ -478,7 +478,8 @@ export default async function ManifestDetail({ params, searchParams }: { params:
                     <div className="itemchips">{m.shipments.flatMap((s) => s.items.filter((it) => !it.scanned).map((it) => <label key={it.barcode} className="itemchip miss"><input type="checkbox" name="koli" value={it.barcode} /> {s.resiNo} · koli {it.barcode.split("-").pop()}</label>))}</div>
                     <div className="rbf"><label className="f" htmlFor={`catk-${c.id}`}>Di mana koli ditemukan</label><input id={`catk-${c.id}`} name="catatan" required autoComplete="off" placeholder="Contoh: terselip di kontainer sebelah" /></div>
                     <button className="btn ghost">Tandai koli ditemukan</button></form>
-                  <form action={selesaikanSelisih}><input type="hidden" name="id" value={m.id} /><input type="hidden" name="kasus" value={c.id} />
+                  {/* Jangan beri nama "id": form dengan kolom bernama id membuat React tidak mengirim pilihan tombol (ditemukan/hilang). */}
+                  <form action={selesaikanSelisih}><input type="hidden" name="mid" value={m.id} /><input type="hidden" name="kasus" value={c.id} />
                     <div className="rbf"><label className="f" htmlFor="catatan2">Catatan penyelesaian</label><input id="catatan2" name="catatan" required autoComplete="off" placeholder="Contoh: barang ditemukan di kontainer sebelah" /></div>
                     <div className="resiact"><button name="hasil" value="ditemukan" className="btn">Barang ditemukan</button><button name="hasil" value="hilang" className="btn ghost">Tidak ditemukan</button></div></form></>
                 ) : <small className="muted">Menunggu kepala gudang {m.dest.city} menyelesaikan.</small>}

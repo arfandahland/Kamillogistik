@@ -131,7 +131,7 @@ export async function koliDitemukan(fd: FormData) {
   await hasil(id, "manifest_koli_ditemukan", { p_case: str(fd, "kasus"), p_barcodes: kode, p_note: str(fd, "catatan") }, `${kode.length} koli ditandai sudah ditemukan.`);
 }
 export async function selesaikanSelisih(fd: FormData) {
-  const id = str(fd, "id");
+  const id = str(fd, "mid");
   await hasil(id, "manifest_resolve_discrepancy", { p_case: str(fd, "kasus"), p_found: str(fd, "hasil") === "ditemukan", p_note: str(fd, "catatan") }, "Kasus selisih diselesaikan.");
 }
 

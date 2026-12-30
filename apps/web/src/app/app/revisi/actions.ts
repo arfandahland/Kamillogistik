@@ -68,3 +68,25 @@ export async function ubahTimbangKoli(fd: FormData) {
   if (r.error) back(id, "e", r.error);
   back(id, "ok", "Berat dan ukuran koli diperbarui dan tercatat di riwayat. Cek ulang tagihan bila perlu.");
 }
+
+/** Kasir mengajukan koreksi jumlah koli setelah barang masuk manifest atau berlayar. */
+export async function ajukanKoreksiKoli(fd: FormData) {
+  const id = str(fd, "id"), jumlah = Number(str(fd, "jumlah"));
+  // Foto dari galeri (bukan kamera) ditandai di alasan supaya pemeriksa tahu asalnya.
+  const galeri = str(fd, "sumber") === "UNGGAH" ? ` · foto dari galeri: ${str(fd, "alasan").slice(0, 80)}` : "";
+  const alasan = str(fd, "alasan_koreksi");
+  const r = await staffRpc("koli_koreksi_ajukan", { p_id: id, p_jumlah: Number.isFinite(jumlah) ? Math.trunc(jumlah) : 0, p_alasan: alasan.length < 10 ? alasan : (alasan + galeri).slice(0, 300), p_foto: str(fd, "foto") });
+  revalidatePath(`/app/resi/${id}`); revalidatePath("/app");
+  if (r.error) back(id, "e", r.error);
+  back(id, "ok", "Pengajuan terkirim. Jumlah koli baru berubah setelah Kepala Gudang tujuan menyetujui.");
+}
+/** Kepala Gudang tujuan (atau Finance bila sudah dibayar) menyetujui atau menolak pengajuan. */
+export async function putuskanKoreksiKoli(fd: FormData) {
+  const id = str(fd, "rid");
+  const r = await staffRpc<{ status: string }>("koli_koreksi_putuskan", { p_kid: str(fd, "kid"), p_setuju: str(fd, "putusan") === "setuju", p_catatan: str(fd, "catatan") });
+  revalidatePath(`/app/resi/${id}`); revalidatePath("/app");
+  if (r.error) back(id, "e", r.error);
+  const s = r.data?.status;
+  back(id, "ok", s === "DISETUJUI" ? "Jumlah koli sudah dikoreksi dan tercatat di riwayat. Cetak ulang label bila ada koli baru."
+    : s === "MENUNGGU_FINANCE" ? "Hitungan fisik tercatat. Karena resi sudah dibayar, pengajuan diteruskan ke Finance." : "Pengajuan ditolak. Jumlah koli tidak berubah.");
+}

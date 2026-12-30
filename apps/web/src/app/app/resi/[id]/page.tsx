@@ -19,6 +19,7 @@ import { perluTopeng, topengHp } from "@/lib/topeng";
 import { labelSkema, labelMuatan, labelKontainer, komponenHarga } from "@/lib/logistik";
 import Ringkas from "@/components/Ringkas";
 import RevisiPanel from "@/components/RevisiPanel";
+import KoreksiKoliPanel from "@/components/KoreksiKoliPanel";
 import UbahCepat from "@/components/UbahCepat";
 import LipatHP from "@/components/LipatHP";
 import TutupResiPanel from "@/components/TutupResiPanel";
@@ -329,6 +330,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
         <TeruskanPanel id={s.id} status={s.status} role={role} branchName={me.data.branchName ?? null} destName={s.dest.name} finalDest={s.finalDest ?? null} legs={s.legs ?? []}
           hubs={["MITRA_POS", "HUB_MANAGER"].includes(role) && s.status === "AT_DEST_HUB" ? (await staffRpc<{ id: string; name: string; city: string }[]>("staff_dest_hubs")).data ?? [] : []} />
         <TutupResiPanel s={s} role={role} branchName={me.data.branchName ?? null} />
+        <KoreksiKoliPanel id={s.id} />
         <RevisiPanel s={s} role={isOrigin ? role : "VIEW"} />
         </div>
         <div className="dkol">
