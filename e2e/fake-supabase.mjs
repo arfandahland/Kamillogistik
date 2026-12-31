@@ -47,7 +47,7 @@ http.createServer(async (req, res) => {
     if (m && req.method === "POST") {
       const args = await read(req); const sub = subOf(req.headers.authorization);
       const keys = Object.keys(args);
-      const vals = keys.map((k) => (Array.isArray(args[k]) && (k === "p_ids" || k === "p_manifest") ? `{${args[k].join(",")}}` : args[k] !== null && typeof args[k] === "object" ? JSON.stringify(args[k]) : args[k]));
+      const vals = keys.map((k) => (Array.isArray(args[k]) && (k === "p_ids" || k === "p_manifest" || k === "p_shipments") ? `{${args[k].join(",")}}` : args[k] !== null && typeof args[k] === "object" ? JSON.stringify(args[k]) : args[k]));
       const client = await pool.connect();
       try {
         await client.query("BEGIN");

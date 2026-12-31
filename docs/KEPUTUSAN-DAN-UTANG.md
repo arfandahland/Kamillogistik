@@ -676,3 +676,8 @@ Utang terbuka:
 - Dibuka tanpa akun. Tiga tautan: pengelola (ubah isi, saksi), pemilik, penyewa. Isi dan data pribadi hanya di basis data (tabel `kontrak`), bukan di repositori.
 - Mengubah isi membatalkan semua tanda tangan. Tanda tangan lama disimpan dengan tanda batal.
 - Tanda tangan di layar bukan tanda tangan elektronik tersertifikasi dan tidak memakai e-meterai.
+
+## Kota tujuan tanpa cabang atau mitra (31 Des 2026)
+- Alur: barang masuk gudang asal, ditimbang, manifest disegel, Kepala Operasional menugaskan Driver, Driver hanya memuat ke kapal (tombol "Sudah dimuat ke kapal", tugasnya selesai). Vendor mengambil di pelabuhan tujuan tanpa akun aplikasi; Divisi MV cabang asal mencatat pengambilan, kabar perjalanan, HPP, lalu selesai dengan foto penerima. Halaman: `/app/mv/pelabuhan`.
+- Data: `branches_partners.tanpa_gerai` (migrasi 259), 20 kota di Kalimantan, Sumatera, Bali, NTB, NTT. Belum ada tarif; harga ditentukan Kasir dan tidak tampil di kalkulator publik.
+- Resi yang singgah di hub (dari gerai) diteruskan lewat Sortir lalu "Serahkan ke divisi MV" seperti biasa.

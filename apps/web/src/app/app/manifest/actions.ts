@@ -254,3 +254,10 @@ export async function pindaiGudang(id: string, kode: string): Promise<{ ok: bool
   revalidatePath(`/app/manifest/${id}`);
   return { ok: true, pesan: `Cocok. ${r.data.scanned} dari ${r.data.expected} barang sudah terpindai di gudang.` };
 }
+
+/** Driver: barang untuk kota tanpa cabang sudah dimuat ke kapal; tugas Driver selesai. */
+export async function muatKapal(fd: FormData) {
+  const r = await staffRpc("driver_muat_kapal", { p_manifest: str(fd, "manifest") });
+  revalidatePath("/app", "layout");
+  redirect(r.error ? `/app?e=${encodeURIComponent(r.error)}` : `/app?ok=${encodeURIComponent("Dicatat: barang sudah dimuat ke kapal. Tugas Anda selesai, selanjutnya diurus Divisi MV.")}`);
+}

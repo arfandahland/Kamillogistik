@@ -222,3 +222,19 @@ export async function serahSjVendor(fd: FormData) {
   if (error) go(back, "e", error);
   go(back, "ok", "Surat jalan tercatat sudah diserahkan ke vendor. Pantau sampai surat jalan kembali.");
 }
+
+/* ---------- Kota tanpa cabang: vendor mengambil di pelabuhan ---------- */
+const PELABUHAN = "/app/mv/pelabuhan";
+export async function vendorAmbil(fd: FormData) {
+  const ids = fd.getAll("resi").map((x) => uuid(String(x))).filter(Boolean);
+  const { error } = await staffRpc("mv_pelabuhan_ambil", { p_shipments: ids, p_vendor_name: str(fd, "vendor") || null });
+  segar(); revalidatePath("/app", "layout");
+  if (error) go(PELABUHAN, "e", error);
+  go(PELABUHAN, "ok", "Dicatat: vendor sudah mengambil barang di pelabuhan.");
+}
+export async function kabarVendor(fd: FormData) {
+  const { error } = await staffRpc("mv_pelabuhan_kabar", { p_shipment: uuid(str(fd, "shipment")), p_lokasi: str(fd, "lokasi"), p_catatan: str(fd, "catatan") || null });
+  segar();
+  if (error) go(PELABUHAN, "e", error);
+  go(PELABUHAN, "ok", "Kabar perjalanan tersimpan dan tampil di lacak pelanggan.");
+}

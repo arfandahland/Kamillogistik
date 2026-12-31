@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { muatKapal } from "@/app/app/manifest/actions";
+import SubmitButton from "./SubmitButton";
 import Daftar from "@/components/Daftar";
 import Icon from "@/components/Icon";
 import StatRow from "@/components/StatRow";
@@ -17,7 +19,7 @@ const WAKTU: Record<string, string> = { PAGI: "pagi", SIANG: "siang", SORE: "sor
 const tgl = (s: string | null) => (s ? new Date(s + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long" }) : "Tanpa jadwal");
 
 /** Beranda Driver: hanya tugas. Jemputan muncul setelah ditugaskan Kepala Operasional. */
-export type ManifestSaya = { id: string; kode: string; moda: string; status: string; tujuan: string | null; at: string | null; resi: { id: string; resiNo: string }[] };
+export type ManifestSaya = { id: string; kode: string; moda: string; status: string; tujuan: string | null; at: string | null; tanpaGerai?: boolean; resi: { id: string; resiNo: string }[] };
 export default function DriverTugas({ d, pesanan, manifest = [], galat, ok, tab = "jemput", hal }: { d: DriverTugasData; pesanan: Tugas[]; manifest?: ManifestSaya[]; galat?: string | null; ok?: string; tab?: string; hal?: string }) {
   return (
     <section className="hub stack wrap" aria-label="Tugas driver">
@@ -40,7 +42,16 @@ export default function DriverTugas({ d, pesanan, manifest = [], galat, ok, tab 
       {manifest.length > 0 && (
         <section className="card hubcard stack" style={{ gap: 6 }} aria-label="Manifest ditugaskan">
           <h2 style={{ margin: 0 }}>Manifest ditugaskan kepada Anda</h2>
-          <ul className="rows">{manifest.map((m) => <li key={m.id} className="mfrow"><Link href={`/app/manifest/${m.id}`}><b>{m.kode}</b><small>{m.tujuan ?? "-"} · {m.resi.length} resi</small></Link><span className="mfaksi"><span className="pill go">{m.status === "IN_TRANSIT" ? "Berjalan" : "Siap berangkat"}</span><Link className="btn ghost" href={`/app/manifest/${m.id}/surat-jalan`}>Surat jalan QR</Link></span></li>)}</ul>
+          <ul className="rows">{manifest.map((m) => <li key={m.id} className="mfrow"><Link href={`/app/manifest/${m.id}`}><b>{m.kode}</b><small>{m.tujuan ?? "-"} · {m.resi.length} resi</small></Link><span className="mfaksi"><span className="pill go">{m.status === "IN_TRANSIT" ? "Berjalan" : "Siap berangkat"}</span><Link className="btn ghost" href={`/app/manifest/${m.id}/surat-jalan`}>Surat jalan QR</Link></span>
+            {m.tanpaGerai && (m.status === "SEALED" ? (
+              <form action={muatKapal} className="stack" style={{ gap: 6, flexBasis: "100%" }}>
+                <input type="hidden" name="manifest" value={m.id} />
+                <p className="hint" style={{ margin: 0 }}>Kota ini tidak punya cabang: antar ke kapal saja. Di tujuan, vendor yang mengambil.</p>
+                <label className="check"><input type="checkbox" required /> Semua barang sudah saya muat ke kapal</label>
+                <SubmitButton className="btn green block" steps={["Mencatat muatan…"]}>Sudah dimuat ke kapal</SubmitButton>
+              </form>
+            ) : <p className="hint" style={{ margin: 0, flexBasis: "100%" }}>Menunggu Kasir menyegel manifest sebelum dimuat ke kapal.</p>)}
+          </li>)}</ul>
           <Link className="btn green block" href="/app/pindai">Pindai manifest</Link>
           <p className="muted small" style={{ margin: 0 }}>Kepala Operasional yang menugaskan. Resi di dalamnya: {manifest.flatMap((m) => m.resi).slice(0, 6).map((r) => r.resiNo).join(", ")}{manifest.reduce((a, m) => a + m.resi.length, 0) > 6 ? ", …" : ""}</p>
         </section>)}

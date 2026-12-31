@@ -30,6 +30,7 @@ export default async function BerandaMV({ searchParams }: { searchParams: Promis
   // MV kota: kerja harian untuk kiriman keluar dari cabangnya sendiri
   const menuMV = [
     { href: "/app/mv/sortir", icon: "flip", t: "Kiriman dari sortir", d: "Resi dari gudang hub: pilih vendor, serahkan surat jalan, dan selesaikan dengan foto penerima." },
+    { href: "/app/mv/pelabuhan", icon: "ship", t: "Kota tanpa cabang", d: "Vendor mengambil di pelabuhan: catat pengambilan, kabar perjalanan, dan foto penerima." },
     { href: "/app/mv/mitra", icon: "users", t: "Pantau mitra", d: "Barang yang diserahkan ke vendor mitra: serah surat jalan, perjalanan, tiba, sampai surat jalan kembali." },
     kir("DARAT", "Kiriman darat", `Per wilayah: ${WIL} Lengkap dengan penjualan, modal (HPP), dan margin.`),
     kir("LAUT", "Kiriman laut", `Per wilayah: ${WIL}`),
