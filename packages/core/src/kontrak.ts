@@ -2,7 +2,18 @@
 
 export type Pihak = { nama: string; nik: string; ttl: string; pekerjaan: string; alamat: string; telepon: string };
 export type Pasal = { judul: string; isi: string };
-export type Denah = { depan: string; belakang: string; kiri: string; kanan: string; lebar: number; panjang: number; bilik: number; ukuranBilik: string };
+/** x dari sisi kiri, y dari sisi belakang, l = lebar, p = panjang. Semua dalam meter. */
+export type Ruang = { nama: string; x: number; y: number; l: number; p: number; kondisi: string };
+export type Denah = { depan: string; belakang: string; kiri: string; kanan: string; lebar: number; panjang: number; ruang: Ruang[]; foto?: string };
+
+export const angka = (n: number) => n.toLocaleString("id-ID", { maximumFractionDigits: 2 });
+
+/** Jaga ruang tetap di dalam bangunan, dibulatkan per 25 cm. */
+export function rapikanRuang(r: Ruang, lebar: number, panjang: number): Ruang {
+  const bulat = (n: number) => Math.round((Number(n) || 0) * 4) / 4;
+  const l = Math.min(Math.max(0.25, bulat(r.l)), lebar), p = Math.min(Math.max(0.25, bulat(r.p)), panjang);
+  return { ...r, l, p, x: Math.min(Math.max(0, bulat(r.x)), lebar - l), y: Math.min(Math.max(0, bulat(r.y)), panjang - p) };
+}
 export type IsiKontrak = {
   nomor: string; judul: string; alamatObjek: string; kota: string;
   tanggal: string; // YYYY-MM-DD, tanggal tanda tangan sekaligus awal renovasi
@@ -64,6 +75,7 @@ export function isiPenanda(teks: string, k: IsiKontrak): string {
     mulai_renovasi: tanggalIndo(h.awal), akhir_renovasi: tanggalIndo(h.akhirRenovasi), mulai_sewa: tanggalIndo(h.mulaiSewa), akhir_sewa: tanggalIndo(h.akhirSewa),
     renovasi_bulan: String(k.renovasiBulan), sewa_bulan: String(k.sewaBulan), total_bulan: String(k.renovasiBulan + k.sewaBulan),
     rekening: k.rekening.trim() || titik, meter: k.meter.trim() || titik,
+    ukuran_bangunan: k.denah ? `${angka(k.denah.lebar)} × ${angka(k.denah.panjang)} m (${angka(k.denah.lebar * k.denah.panjang)} m²)` : titik,
   };
   return teks.replace(/\{([a-z_]+)\}/g, (utuh, nama) => nilai[nama] ?? utuh);
 }
@@ -71,13 +83,13 @@ export function isiPenanda(teks: string, k: IsiKontrak): string {
 export type Blok =
   | { jenis: "p"; teks: string } | { jenis: "ul" | "ol"; butir: string[] } | { jenis: "tabel"; baris: string[][] } | { jenis: "khusus"; nama: string };
 
-/** Teks pasal yang mudah diketik: "- " butir, "1. " nomor, "| a | b |" tabel, {denah} {jadwal} {bayar} {simulasi} di baris sendiri. */
+/** Teks pasal yang mudah diketik: "- " butir, "1. " nomor, "| a | b |" tabel, {denah} {tabel_ruang} {jadwal} {bayar} {simulasi} di baris sendiri. */
 export function uraiIsi(teks: string): Blok[] {
   const out: Blok[] = [];
   for (const mentah of teks.split("\n")) {
     const b = mentah.trim(), akhir = out[out.length - 1];
     if (!b) continue;
-    const khusus = /^\{(denah|jadwal|bayar|simulasi)\}$/.exec(b)?.[1];
+    const khusus = /^\{(denah|tabel_ruang|jadwal|bayar|simulasi)\}$/.exec(b)?.[1];
     if (khusus) out.push({ jenis: "khusus", nama: khusus });
     else if (b.startsWith("|")) {
       const sel: string[] = b.replace(/^\||\|$/g, "").split("|").map((s) => s.trim());

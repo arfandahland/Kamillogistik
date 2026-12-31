@@ -51,7 +51,7 @@ BEGIN
   IF NOT FOUND THEN RAISE EXCEPTION 'Tautan ini tidak boleh mengubah kontrak.'; END IF;
   IF k.versi <> p_versi THEN RAISE EXCEPTION 'Kontrak sudah diubah dari perangkat lain. Muat ulang lalu ulangi.'; END IF;
   IF jsonb_typeof(p_konten) <> 'object' OR jsonb_typeof(p_konten->'pasal') <> 'array' OR jsonb_typeof(p_konten->'pihak1') <> 'object'
-     OR jsonb_typeof(p_konten->'pihak2') <> 'object' OR jsonb_typeof(p_konten->'denah') <> 'object' OR length(p_konten::text) > 100000 THEN
+     OR jsonb_typeof(p_konten->'pihak2') <> 'object' OR jsonb_typeof(p_konten->'denah') <> 'object' OR jsonb_typeof(p_konten->'denah'->'ruang') <> 'array' OR length(p_konten::text) > 500000 THEN
     RAISE EXCEPTION 'Isi kontrak tidak lengkap atau terlalu panjang.';
   END IF;
   -- Isi berubah berarti tanda tangan atas isi lama tidak berlaku lagi.

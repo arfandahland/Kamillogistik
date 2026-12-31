@@ -1,10 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { hitungKontrak, isiPenanda, rupiah, tanggalIndo, uraiIsi, type Blok, type IsiKontrak, type Pihak } from "@kamil/core";
+import { angka, hitungKontrak, isiPenanda, rupiah, tanggalIndo, uraiIsi, type Blok, type IsiKontrak, type Pihak } from "@kamil/core";
 import { batalTtd, simpan, tandaTangan } from "@/app/kontrak/[token]/aksi";
 import TandaTangan from "./TandaTangan";
 import Ubah, { type Bagian } from "./Ubah";
+import DenahEditor from "./DenahEditor";
+import DenahGambar from "./DenahGambar";
+import { unduhKontrak } from "./unduh";
 
 type Peran = "p1" | "p2" | "s1" | "s2";
 type Ttd = { nama: string; nik: string | null; gambar: string; waktu: string };
@@ -27,6 +30,7 @@ export default function Kontrak({ token, data }: { token: string; data: DataKont
   const admin = peran === "kelola";
   const [lembar, setLembar] = useState<Lembar>(null);
   const [pesan, setPesan] = useState<string | null>(null);
+  const [membuat, setMembuat] = useState(false);
   const [mundur, setMundur] = useState(Math.min(4, k.sewaBulan));
   const garis = useRef<HTMLDivElement>(null);
   const jumlahTtd = Object.keys(ttd).length;
@@ -45,6 +49,13 @@ export default function Kontrak({ token, data }: { token: string; data: DataKont
     addEventListener("scroll", gulir, { passive: true }); return () => removeEventListener("scroll", gulir);
   }, []);
   useEffect(() => { if (!pesan) return; const t = setTimeout(() => setPesan(null), 4000); return () => clearTimeout(t); }, [pesan]);
+
+  async function unduh() {
+    setMembuat(true);
+    try { await unduhKontrak(`Kontrak-Sewa-Ruko-${k.kota.replace(/^Kota\s+/i, "")}`); setPesan("PDF diunduh. Cek folder Unduhan."); }
+    catch { setPesan("PDF gagal dibuat. Coba lagi, atau pakai Cetak di Daftar isi."); }
+    setMembuat(false);
+  }
 
   const beres = (teks: string) => { setLembar(null); setPesan(teks); router.refresh(); };
   const tombolUbah = (bagian: Bagian, label = "Ubah") => admin && <button className="kk-ubah" onClick={() => setLembar({ jenis: "ubah", bagian })}>{label}</button>;
@@ -82,17 +93,17 @@ export default function Kontrak({ token, data }: { token: string; data: DataKont
         <small>Alat bantu, bukan bagian dari perjanjian.</small>
       </div>
     );
-    const d = k.denah, n = Math.min(8, Math.max(0, d.bilik)), t = 236 / Math.max(1, n);
+    const d = k.denah;
+    if (b.nama === "tabel_ruang") return (
+      <table key={i}><thead><tr><th>Ruang</th><th>Ukuran (m)</th><th>Kondisi</th></tr></thead>
+        <tbody>{d.ruang.filter((r) => !/^pintu/i.test(r.nama)).map((r, j) => <tr key={j}><td data-l="Ruang">{r.nama}</td><td data-l="Ukuran (m)">{angka(r.l)} × {angka(r.p)}</td><td data-l="Kondisi">{r.kondisi || "-"}</td></tr>)}</tbody></table>
+    );
     return (
       <figure key={i} className="kk-denah">
-        <svg viewBox="0 0 320 360" role="img" aria-label={`Denah batas ruko ${d.lebar} kali ${d.panjang} meter`}>
-          <rect x="62" y="44" width="196" height="264" className="batas" />
-          {Array.from({ length: n }, (_, j) => <g key={j}><rect x="72" y={56 + j * t} width="96" height={t - 8} rx="6" className="bilik" /><text x="120" y={56 + j * t + (t - 8) / 2 + 4}>Bilik {j + 1}</text></g>)}
-          <text x="213" y="170">{d.lebar} × {d.panjang} m</text><text x="213" y="188">{d.lebar * d.panjang} m²</text>
-          <text x="160" y="30">BELAKANG · {d.lebar} m</text><text x="160" y="332">DEPAN · {d.lebar} m</text>
-          <text transform="translate(40 176) rotate(-90)">KIRI · {d.panjang} m</text><text transform="translate(282 176) rotate(90)">KANAN · {d.panjang} m</text>
-        </svg>
-        <figcaption>Skema tidak berskala. Ukuran tiap bilik {d.ukuranBilik}.</figcaption>
+        <DenahGambar denah={d} />
+        <figcaption>Skema tapal batas. Luas bangunan {angka(d.lebar)} × {angka(d.panjang)} m.</figcaption>
+        {tombolUbah("denah", "Atur denah")}
+        {d.foto && <img src={d.foto} alt="Foto atau sketsa denah asli" />}
         <dl>{([["Depan", d.depan], ["Belakang", d.belakang], ["Kiri", d.kiri], ["Kanan", d.kanan]] as const).map(([a, b2]) => <div key={a}><dt>{a}</dt><dd>{b2}</dd></div>)}</dl>
       </figure>
     );
@@ -100,7 +111,7 @@ export default function Kontrak({ token, data }: { token: string; data: DataKont
 
   const pihak = (p: Pihak, kode: "p1" | "p2", sebutan: string, bagian: "pihak1" | "pihak2") => (
     <article className={`kk-pihak ${saya === kode ? "saya" : ""}`}>
-      <header><span>{LABEL[kode]} ({sebutan}){saya === kode ? " · Anda" : ""}</span>{tombolUbah(bagian)}</header>
+      <header><span>{LABEL[kode]} ({sebutan}){saya === kode ? <i className="kk-anda"> · Anda</i> : null}</span>{tombolUbah(bagian)}</header>
       <h3>{p.nama}</h3>
       <dl>{([["NIK", ttd[kode]?.nik || p.nik], ["Tempat, tanggal lahir", p.ttl], ["Pekerjaan", p.pekerjaan], ["Alamat", p.alamat], ["Telepon", p.telepon]] as const).map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b || "……………"}</dd></div>)}</dl>
     </article>
@@ -173,14 +184,14 @@ export default function Kontrak({ token, data }: { token: string; data: DataKont
           ? <button className="utama" onClick={() => setLembar({ jenis: "ttd", peran: saya })}>Tanda tangan</button>
           : admin ? <button className="utama" onClick={() => setLembar({ jenis: "bagikan" })}>Bagikan tautan</button>
           : <button className="utama" onClick={() => document.getElementById("tanda-tangan")?.scrollIntoView({ behavior: "smooth" })}>Lihat tanda tangan</button>}
-        <button onClick={() => window.print()}>Cetak / PDF</button>
+        <button onClick={unduh} disabled={membuat}>{membuat ? "Membuat…" : "Unduh PDF"}</button>
       </nav>
 
       {lembar && (
         <div className="kk-tirai" onClick={(e) => e.target === e.currentTarget && setLembar(null)}>
           <div className="kk-lembar" role="dialog" aria-modal="true">
             <header>
-              <h2>{lembar.jenis === "isi" ? "Daftar isi" : lembar.jenis === "bagikan" ? "Bagikan tautan" : lembar.jenis === "ttd" ? `Tanda tangan ${LABEL[lembar.peran]}` : "Ubah isi"}</h2>
+              <h2>{lembar.jenis === "isi" ? "Daftar isi" : lembar.jenis === "bagikan" ? "Bagikan tautan" : lembar.jenis === "ttd" ? `Tanda tangan ${LABEL[lembar.peran]}` : lembar.bagian === "denah" ? "Atur denah" : "Ubah isi"}</h2>
               <button onClick={() => setLembar(null)}>Tutup</button>
             </header>
             {lembar.jenis === "isi" && (
@@ -188,6 +199,7 @@ export default function Kontrak({ token, data }: { token: string; data: DataKont
                 {[["atas", "Data para pihak"], ...k.pasal.map((p, i) => [`pasal-${i + 1}`, `Pasal ${i + 1}. ${p.judul}`]), ["tanda-tangan", "Tanda tangan"], ["lampiran", "Lampiran"]].map(([id, t]) => (
                   <li key={id}><a href={`#${id}`} onClick={() => setLembar(null)}>{t}</a></li>
                 ))}
+                <li><button className="kk-btn" onClick={() => { setLembar(null); setTimeout(() => window.print(), 100); }}>Cetak ke printer</button></li>
               </ul>
             )}
             {lembar.jenis === "bagikan" && kelola && ([["Pemilik ruko", kelola.p1, kelola.dilihatP1, k.pihak1], ["Penyewa", kelola.p2, kelola.dilihatP2, k.pihak2]] as const).map(([nama, tok, dilihat, p]) => (
@@ -206,7 +218,10 @@ export default function Kontrak({ token, data }: { token: string; data: DataKont
                 namaAwal={lembar.peran === "p1" ? k.pihak1.nama : lembar.peran === "p2" ? k.pihak2.nama : lembar.peran === "s1" ? k.saksi1 : k.saksi2}
                 kirim={async (nama, nik, gambar) => { const g = await tandaTangan(token, versi, (lembar as { peran: Peran }).peran, nama, nik, gambar); if (!g) beres("Tanda tangan tersimpan."); return g; }} />
             )}
-            {lembar.jenis === "ubah" && (
+            {lembar.jenis === "ubah" && lembar.bagian === "denah" && (
+              <DenahEditor awal={k.denah} jumlahTtd={jumlahTtd} simpan={async (denah) => { const g = await simpan(token, versi, { ...k, denah }); if (!g) beres("Denah tersimpan."); return g; }} />
+            )}
+            {lembar.jenis === "ubah" && lembar.bagian !== "denah" && (
               <Ubah konten={k} bagian={lembar.bagian} jumlahTtd={jumlahTtd}
                 simpan={async (baru) => { const g = await simpan(token, versi, baru); if (!g) beres("Perubahan tersimpan."); return g; }} />
             )}

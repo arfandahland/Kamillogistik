@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hitungKontrak, isiPenanda, tanggalIndo, terbilang, uraiIsi, type IsiKontrak } from "../src/kontrak";
+import { hitungKontrak, isiPenanda, rapikanRuang, tanggalIndo, terbilang, uraiIsi, type IsiKontrak } from "../src/kontrak";
 
 const k = { tanggal: "2027-01-05", harga: 55_000_000, dpPersen: 25, renovasiBulan: 1, sewaBulan: 12, rekening: "", meter: "" } as IsiKontrak;
 
@@ -19,6 +19,9 @@ describe("kontrak sewa", () => {
   });
   it("mengisi penanda dan membiarkan yang tidak dikenal", () => {
     expect(isiPenanda("{harga} {rekening} {lain}", k)).toBe("Rp55.000.000 …………… {lain}");
+  });
+  it("ruang tidak keluar dari bangunan", () => {
+    expect(rapikanRuang({ nama: "a", kondisi: "", x: 9, y: -2, l: 3.1, p: 99 }, 7, 15)).toMatchObject({ x: 4, y: 0, l: 3, p: 15 });
   });
   it("mengurai isi pasal", () => {
     expect(uraiIsi("Halo\n- a\n- b\n1. c\n|x|y|\n|1|2|\n{denah}").map((b) => b.jenis)).toEqual(["p", "ul", "ol", "tabel", "khusus"]);
