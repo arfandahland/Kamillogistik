@@ -8,7 +8,7 @@ export const PUBLIC_STEPS: Record<Exclude<ShipmentStatus, "CREATED">, { title: s
   AT_ORIGIN_HUB: { title: "Tiba di gudang", detail: () => "Barang diserahkan ke gudang kami" },
   SORTED_INVOICED: { title: "Ditimbang dan tagihan dibuat", detail: () => "Barang ditimbang, ongkir pasti sudah dihitung" },
   LOADED: { title: "Menuju pelabuhan", detail: () => "Barang sudah dimuat ke kontainer dan disegel" },
-  IN_TRANSIT_SEA: { title: "Dalam pelayaran", detail: (s) => (s.vesselName ? `Kapal ${s.vesselName} sudah berangkat` : "Kapal sudah berangkat") },
+  IN_TRANSIT_SEA: { title: "Dalam pelayaran", detail: (s) => (s.vesselName && s.vesselName.trim() !== "-" ? `Kapal ${s.vesselName} sudah berangkat` : "Kapal sudah berangkat") },
   ARRIVED_DEST_PORT: { title: "Tiba di pelabuhan tujuan", detail: () => "Kapal sudah sandar" },
   AT_DEST_HUB: { title: "Dibongkar dan dicek", detail: () => "Jumlah barang sudah dicocokkan" },
   OUT_FOR_DELIVERY: { title: "Sedang diantar", detail: () => "Kurir kami menuju alamat penerima" },

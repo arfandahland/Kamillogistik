@@ -41,14 +41,18 @@ export default async function Track({ params }: P) {
 
   const t = r.body as PublicTrack;
   const nilai = t.status === "DELIVERED" ? await publicRpc<{ canRate: boolean; rated: boolean; stars: number | null }>("public_rating_state", { p_resi: t.resi }) : null;
-  const extra = await publicRpc<{ via: { hub: string; tujuanAkhir: string } | null; vendorEvents: { label: string; at: string }[]; foto?: string[]; jadwal?: { kapal: string | null; voyage: string | null; berangkat: string | null; tiba: string | null; pelabuhanMuat: string | null; pelabuhanBongkar: string | null; terjadwal: boolean } | null; bagian?: { koli: number; status: string; kapal: string | null; tiba: string | null }[] | null }>("public_track_extra", { p_resi: t.resi });
+  const extra = await publicRpc<{ via: { hub: string; tujuanAkhir: string } | null; vendorEvents: { label: string; at: string }[]; vendor?: boolean; tanpaCabang?: boolean; foto?: string[]; jadwal?: { kapal: string | null; voyage: string | null; berangkat: string | null; tiba: string | null; pelabuhanMuat: string | null; pelabuhanBongkar: string | null; terjadwal: boolean } | null; bagian?: { koli: number; status: string; kapal: string | null; tiba: string | null }[] | null }>("public_track_extra", { p_resi: t.resi });
+  // Kota tanpa cabang: tidak ada gudang kami di tujuan, barang diambil dan diantar mitra vendor.
+  const lewatVendor = Boolean(extra?.vendor || extra?.tanpaCabang);
+  const kalimatVendor: Record<string, string> = { OUT_FOR_DELIVERY: "Mitra pengiriman kami sedang membawa barang ke alamat penerima", DELIVERED: "Ada foto penerima sebagai bukti" };
+  const akanDatang = extra?.tanpaCabang ? t.upcoming.filter((u) => u.status !== "AT_DEST_HUB") : t.upcoming;
   const items = [
-    ...t.history.map((h, i) => ({ ...h, kind: i === t.history.length - 1 ? "now" : "done" })),
-    ...t.upcoming.map((u) => ({ ...u, detail: "", at: "", location: null as string | null, kind: "todo" })),
+    ...t.history.map((h, i) => ({ ...h, detail: (lewatVendor && kalimatVendor[h.status]) || h.detail, kind: i === t.history.length - 1 ? "now" : "done" })),
+    ...akanDatang.map((u) => ({ ...u, detail: "", at: "", location: null as string | null, kind: "todo" })),
   ];
   const doneCount = t.history.length;
   // Penomoran sama dengan aplikasi petugas: "Order diterima" dihitung sebagai tahap pertama.
-  const stageTotal = t.progress.total + 1, stage = t.status === "DELIVERED" ? stageTotal : Math.min(doneCount + 1, stageTotal);
+  const stageTotal = t.progress.total + 1 - (t.upcoming.length - akanDatang.length), stage = t.status === "DELIVERED" ? stageTotal : Math.min(doneCount + 1, stageTotal);
   const pct = Math.max(4, Math.round((stage / stageTotal) * 100));
   // tinggi garis hijau = sampai titik terakhir yang sudah tercapai
   const fillPct = items.length > 1 ? Math.max(0, ((doneCount - 1) / (items.length - 1)) * 100) : 0;
@@ -70,7 +74,7 @@ export default async function Track({ params }: P) {
         {t.eta && <p style={{ marginTop: 12 }}><Icon name="clock" size={18} /> Perkiraan tiba: <b>{tanggal(t.eta)}</b></p>}
         {t.pod && (
           <p style={{ marginTop: 12 }}><Icon name="check" size={18} /> Diterima oleh <b>{t.pod.receiverName}</b> pada {tanggalWaktu(t.pod.signedAt)}.
-            {" "}Foto dan tanda tangan penerima tersimpan sebagai bukti.</p>
+            {" "}{lewatVendor ? "Foto penerima tersimpan sebagai bukti." : "Foto dan tanda tangan penerima tersimpan sebagai bukti."}</p>
         )}
         {t.pod && <BuktiTerima resi={t.resi} nama={t.pod.receiverName} />}
         {extra?.jadwal && (extra.jadwal.kapal || extra.jadwal.tiba) && (

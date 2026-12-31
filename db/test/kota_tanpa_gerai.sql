@@ -53,5 +53,7 @@ END $$;
 RESET ROLE;
 DO $$ BEGIN
   IF (SELECT status FROM public.shipments WHERE id = current_setting('t.blpid')::uuid) <> 'DELIVERED' THEN RAISE EXCEPTION 'belum DELIVERED'; END IF;
+  IF NOT (SELECT (x->>'vendor')::boolean AND (x->>'tanpaCabang')::boolean FROM (SELECT public.public_track_extra(resi_no) AS x FROM public.shipments WHERE id = current_setting('t.blpid')::uuid) q) THEN
+    RAISE EXCEPTION 'lacak publik tidak menandai vendor'; END IF;
 END $$;
 SELECT 'kota_tanpa_gerai lulus' AS hasil;
