@@ -671,3 +671,8 @@ Utang terbuka:
 - Panggilan login dibatasi 8 detik, pemeriksaan sesi 10 detik (`lib/supabase/tenggat.ts`, `middleware.ts`). Pengguna melihat "Koneksi sedang lambat" dengan tombol coba lagi, tetap dalam keadaan masuk.
 - Gangguan jaringan tidak dihitung sebagai sandi salah, dan aplikasi Driver tidak menganggapnya "belum masuk".
 - Panggilan data biasa sengaja tidak dibatasi, supaya penyimpanan yang sudah masuk tidak terlihat gagal lalu diulang.
+
+## Kontrak sewa daring (`/kontrak/<tautan rahasia>`)
+- Dibuka tanpa akun. Tiga tautan: pengelola (ubah isi, saksi), pemilik, penyewa. Isi dan data pribadi hanya di basis data (tabel `kontrak`), bukan di repositori.
+- Mengubah isi membatalkan semua tanda tangan. Tanda tangan lama disimpan dengan tanda batal.
+- Tanda tangan di layar bukan tanda tangan elektronik tersertifikasi dan tidak memakai e-meterai.

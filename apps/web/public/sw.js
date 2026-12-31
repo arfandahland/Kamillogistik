@@ -12,7 +12,7 @@ a,button{display:block;width:100%;min-height:52px;line-height:52px;border:0;bord
 <body><main class="k"><h1>Tidak ada sambungan internet</h1><p>Aplikasi belum bisa memuat halaman ini. Periksa sinyal atau paket data, lalu coba lagi. Data yang sudah terkirim tidak hilang.</p>
 <button class="u" onclick="location.reload()">Coba lagi</button><a class="s" href="/">Ke beranda</a></main></body></html>`;
 const halamanOffline = () => new Response(OFFLINE_HTML, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
-const TERLARANG = [/^\/app(\/|$)/, /^\/api\//, /^\/auth\//, /^\/masuk/, /^\/portal/, /^\/invoice/, /^\/vendor\//, /^\/absen/, /^\/dev/];
+const TERLARANG = [/^\/app(\/|$)/, /^\/api\//, /^\/auth\//, /^\/masuk/, /^\/portal/, /^\/invoice/, /^\/vendor\//, /^\/absen/, /^\/dev/, /^\/kontrak/];
 
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(STATIS).then((c) => c.addAll(PRACACHE))); });
 self.addEventListener("activate", (e) => {

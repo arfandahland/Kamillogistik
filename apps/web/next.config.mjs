@@ -36,7 +36,9 @@ const config = {
         { key: "Permissions-Policy", value: "camera=(self), geolocation=(self), microphone=()" },
         { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
       ],
-    }];
+    },
+    // Tautan kontrak bersifat rahasia: jangan diindeks, disimpan, atau diteruskan sebagai rujukan.
+    { source: "/kontrak/:path*", headers: [{ key: "Referrer-Policy", value: "no-referrer" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "private, no-store" }] }];
   },
 };
 
