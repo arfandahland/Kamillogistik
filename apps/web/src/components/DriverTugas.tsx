@@ -47,7 +47,7 @@ export default function DriverTugas({ d, pesanan, manifest = [], galat, ok, tab 
               <form action={muatKapal} className="stack" style={{ gap: 6, flexBasis: "100%" }}>
                 <input type="hidden" name="manifest" value={m.id} />
                 <p className="hint" style={{ margin: 0 }}>Kota ini tidak punya cabang: antar ke kapal saja. Di tujuan, vendor yang mengambil.</p>
-                <label className="check"><input type="checkbox" required /> Semua barang sudah saya muat ke kapal</label>
+                <label className="chk"><input type="checkbox" required /> Semua barang sudah saya muat ke kapal</label>
                 <SubmitButton className="btn green block" steps={["Mencatat muatan…"]}>Sudah dimuat ke kapal</SubmitButton>
               </form>
             ) : <p className="hint" style={{ margin: 0, flexBasis: "100%" }}>Menunggu Kasir menyegel manifest sebelum dimuat ke kapal.</p>)}
