@@ -6,6 +6,7 @@ import { batalTtd, simpan, tandaTangan } from "@/app/kontrak/[token]/aksi";
 import TandaTangan from "./TandaTangan";
 import Ubah, { type Bagian } from "./Ubah";
 import DenahEditor from "./DenahEditor";
+import Denah3D, { BilikSatuan } from "./Denah3D";
 import DenahGambar from "./DenahGambar";
 import { unduhKontrak } from "./unduh";
 
@@ -102,6 +103,8 @@ export default function Kontrak({ token, data }: { token: string; data: DataKont
       <figure key={i} className="kk-denah">
         <DenahGambar denah={d} />
         <figcaption>Skema tapal batas. Luas bangunan {angka(d.lebar)} × {angka(d.panjang)} m.</figcaption>
+        <Denah3D denah={d} />
+        <BilikSatuan denah={d} />
         {tombolUbah("denah", "Atur denah")}
         {d.foto && <img src={d.foto} alt="Foto atau sketsa denah asli" />}
         <dl>{([["Depan", d.depan], ["Belakang", d.belakang], ["Kiri", d.kiri], ["Kanan", d.kanan]] as const).map(([a, b2]) => <div key={a}><dt>{a}</dt><dd>{b2}</dd></div>)}</dl>

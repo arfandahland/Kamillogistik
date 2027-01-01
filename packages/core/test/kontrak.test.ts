@@ -21,7 +21,8 @@ describe("kontrak sewa", () => {
     expect(isiPenanda("{harga} {rekening} {lain}", k)).toBe("Rp55.000.000 …………… {lain}");
   });
   it("ruang tidak keluar dari bangunan", () => {
-    expect(rapikanRuang({ nama: "a", kondisi: "", x: 9, y: -2, l: 3.1, p: 99 }, 7, 15)).toMatchObject({ x: 4, y: 0, l: 3, p: 15 });
+    expect(rapikanRuang({ nama: "a", kondisi: "", x: 9, y: -2, l: 3.1, p: 99 }, 7, 15)).toMatchObject({ x: 3.9, y: 0, l: 3.1, p: 15 });
+    expect(rapikanRuang({ nama: "b", kondisi: "", x: 0.333, y: 1, l: 1.93, p: 2.351 }, 7, 15)).toMatchObject({ x: 0.33, l: 1.93, p: 2.35 });
   });
   it("mengurai isi pasal", () => {
     expect(uraiIsi("Halo\n- a\n- b\n1. c\n|x|y|\n|1|2|\n{denah}").map((b) => b.jenis)).toEqual(["p", "ul", "ol", "tabel", "khusus"]);

@@ -8,11 +8,11 @@ export type Denah = { depan: string; belakang: string; kiri: string; kanan: stri
 
 export const angka = (n: number) => n.toLocaleString("id-ID", { maximumFractionDigits: 2 });
 
-/** Jaga ruang tetap di dalam bangunan, dibulatkan per 25 cm. */
+export const bulatCm = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
+/** Jaga ruang tetap di dalam bangunan. Ukuran bebas, teliti sampai sentimeter. */
 export function rapikanRuang(r: Ruang, lebar: number, panjang: number): Ruang {
-  const bulat = (n: number) => Math.round((Number(n) || 0) * 4) / 4;
-  const l = Math.min(Math.max(0.25, bulat(r.l)), lebar), p = Math.min(Math.max(0.25, bulat(r.p)), panjang);
-  return { ...r, l, p, x: Math.min(Math.max(0, bulat(r.x)), lebar - l), y: Math.min(Math.max(0, bulat(r.y)), panjang - p) };
+  const l = Math.min(Math.max(0.1, bulatCm(r.l)), lebar), p = Math.min(Math.max(0.1, bulatCm(r.p)), panjang);
+  return { ...r, l, p, x: Math.min(Math.max(0, bulatCm(r.x)), bulatCm(lebar - l)), y: Math.min(Math.max(0, bulatCm(r.y)), bulatCm(panjang - p)) };
 }
 export type IsiKontrak = {
   nomor: string; judul: string; alamatObjek: string; kota: string;
