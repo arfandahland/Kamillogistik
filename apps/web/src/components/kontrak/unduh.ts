@@ -19,14 +19,16 @@ export async function unduhKontrak(nama: string) {
   if (!el) throw new Error("Dokumen tidak ditemukan");
   const { toCanvas } = await import("html-to-image");
   el.classList.add("kk-tangkap");
+  window.dispatchEvent(new CustomEvent("kk-cetak", { detail: true }));
   let kanvas: HTMLCanvasElement;
   try {
-    await new Promise((r) => requestAnimationFrame(() => r(null)));
+    // Beri waktu maket 3D menggambar ulang dalam warna cetak.
+    await new Promise((r) => setTimeout(r, 120));
     const tinggi = el.scrollHeight;
     // Kanvas HP dibatasi sekitar 16 juta titik.
     const rasio = Math.min(2, Math.sqrt(14_000_000 / (794 * tinggi)));
     kanvas = await toCanvas(el, { pixelRatio: rasio, backgroundColor: "#ffffff", width: 794, height: tinggi, skipFonts: true });
-  } finally { el.classList.remove("kk-tangkap"); }
+  } finally { el.classList.remove("kk-tangkap"); window.dispatchEvent(new CustomEvent("kk-cetak", { detail: false })); }
 
   const skala = kanvas.width / 794;
   const tinggiHal = Math.floor(kanvas.width * ((841.89 - 56) / (595.28 - 56)));

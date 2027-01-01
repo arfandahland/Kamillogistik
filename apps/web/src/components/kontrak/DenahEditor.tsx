@@ -91,7 +91,7 @@ export default function DenahEditor({ awal, jumlahTtd, simpan }: { awal: Denah; 
           <button type="button" className="kk-btn bahaya" onClick={() => { setD({ ...d, ruang: d.ruang.filter((_, j) => j !== pilih) }); setPilih(null); }}>Hapus ruang ini</button>
         </fieldset>
       )}
-      <Denah3D denah={d} pilih={pilih} onPilih={setPilih} />
+      <Denah3D denah={d} pilih={pilih} onPilih={setPilih} otomatis={false} />
       {(["depan", "belakang", "kiri", "kanan"] as const).map((k) => (
         <label key={k}>Batas {k} berbatasan dengan<input value={d[k]} onChange={(e) => setD({ ...d, [k]: e.target.value })} /></label>
       ))}
