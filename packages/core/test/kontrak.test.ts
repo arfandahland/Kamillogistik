@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hitungKontrak, isiPenanda, rapikanRuang, beriBentuk, luasRuang, sisiRuang, putarRuang, ubahUkuran, tengahRuang, pakaiSudut, tanggalIndo, terbilang, uraiIsi, type IsiKontrak } from "../src/kontrak";
+import { hitungKontrak, isiPenanda, rapikanRuang, beriBentuk, luasRuang, sisiRuang, putarRuang, ubahUkuran, tengahRuang, pakaiSudut, melewati, potongRuang, tanggalIndo, terbilang, uraiIsi, type IsiKontrak } from "../src/kontrak";
 
 const k = { tanggal: "2027-01-05", harga: 55_000_000, dpPersen: 25, renovasiBulan: 1, sewaBulan: 12, rekening: "", meter: "" } as IsiKontrak;
 
@@ -38,6 +38,14 @@ describe("kontrak sewa", () => {
     expect(geser).toMatchObject({ x: 0.5, y: 1, l: 4.5, p: 6 });
     expect(beriBentuk(L, "Kotak").titik).toBeUndefined();
     expect(rapikanRuang(L, 2, 15).titik![3]).toEqual([2, 3]);
+  });
+  it("bangunan diperkecil: bilik penghalang disebut lalu dipotong", () => {
+    const parkir = { nama: "Parkir", kondisi: "", x: 0, y: 14.4, l: 9.7, p: 7.6 };
+    expect(melewati([parkir], "panjang", 20.4)).toHaveLength(1);
+    expect(potongRuang(parkir, "panjang", 20.4)).toMatchObject({ y: 14.4, p: 6 });
+    expect(potongRuang(beriBentuk(parkir, "L"), "panjang", 20.4)).toMatchObject({ y: 14.4, p: 6 });
+    expect(potongRuang({ ...parkir, y: 21, p: 1 }, "panjang", 20.4)).toMatchObject({ y: 19.4, p: 1 });
+    expect(potongRuang(parkir, "lebar", 12)).toBe(parkir);
   });
   it("mengurai isi pasal", () => {
     expect(uraiIsi("Halo\n- a\n- b\n1. c\n|x|y|\n|1|2|\n{denah}").map((b) => b.jenis)).toEqual(["p", "ul", "ol", "tabel", "khusus"]);

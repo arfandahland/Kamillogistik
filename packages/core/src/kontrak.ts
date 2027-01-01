@@ -51,6 +51,20 @@ export function pakaiSudut(r: Ruang, sudut: Titik[]): Ruang {
   return { ...r, x, y, l: bulatCm(Math.max(...xs) - x), p: bulatCm(Math.max(...ys) - y), titik: sudut.map(([a, b]) => [bulatCm(a - x), bulatCm(b - y)]) };
 }
 
+/** Bilik yang ujungnya melewati batas bangunan pada arah itu. */
+export const melewati = (ruang: Ruang[], kunci: "lebar" | "panjang", batas: number) => ruang.filter((r) => bulatCm(kunci === "lebar" ? r.x + r.l : r.y + r.p) > batas);
+/** Potong bagian bilik yang melewati batas; bilik yang seluruhnya di luar digeser masuk. */
+export function potongRuang(r: Ruang, kunci: "lebar" | "panjang", batas: number): Ruang {
+  const [pos, uk, sumbu] = kunci === "lebar" ? (["x", "l", 0] as const) : (["y", "p", 1] as const);
+  if (bulatCm(r[pos] + r[uk]) <= batas) return r;
+  if (r[pos] > batas - 0.5) {
+    const muat = Math.min(r[uk], batas);
+    return { ...ubahUkuran(r, uk, muat), [pos]: bulatCm(batas - muat) };
+  }
+  if (!bebas(r)) return { ...r, [uk]: bulatCm(batas - r[pos]) };
+  return pakaiSudut(r, titikRuang(r).map((q): Titik => (sumbu === 0 ? [Math.min(q[0], batas), q[1]] : [q[0], Math.min(q[1], batas)])));
+}
+
 /** Bentuk siap pakai, digambar dalam kotak 1 × 1. */
 export const BENTUK: Record<string, Titik[]> = {
   "L": [[0, 0], [0.5, 0], [0.5, 0.5], [1, 0.5], [1, 1], [0, 1]],

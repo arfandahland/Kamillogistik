@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { BENTUK, angka, beriBentuk, bulatCm, cerminRuang, luasRuang, pakaiSudut, putarRuang, rapikanRuang, sisiRuang, sudutBilik, titikRuang, ubahUkuran, type Denah, type Ruang, type Titik } from "@kamil/core";
+import { BENTUK, angka, beriBentuk, bulatCm, cerminRuang, luasRuang, melewati, potongRuang, pakaiSudut, putarRuang, rapikanRuang, sisiRuang, sudutBilik, titikRuang, ubahUkuran, type Denah, type Ruang, type Titik } from "@kamil/core";
 import { HURUF, IsiRuang, TEPI, skala } from "./DenahGambar";
 import Denah3D from "./Denah3D";
 import InputMeter from "./InputMeter";
@@ -56,11 +56,19 @@ export default function DenahEditor({ awal, jumlahTtd, simpan }: { awal: Denah; 
     const baru = rapikanRuang({ nama: nama + no, kondisi: "", x: (d.lebar - (pintu ? 1 : 3)) / 2, y: pintu ? d.panjang : (d.panjang - 3) / 2, l: pintu ? 1 : 3, p: pintu ? 0.25 : 3 }, d.lebar, d.panjang);
     setD({ ...d, ruang: [...d.ruang, baru] }); setPilih(d.ruang.length);
   };
-  // Bangunan tidak pernah mengecilkan bilik: bila lebih kecil dari isinya, ukurannya mengikuti bilik terluar.
-  const ubahBangunan = (kunci: "lebar" | "panjang", n: number) => setD((v) => {
-    const isi = Math.max(0, ...v.ruang.map((r) => (kunci === "lebar" ? r.x + r.l : r.y + r.p)));
-    return { ...v, [kunci]: bulatCm(Math.max(n, isi)) };
-  });
+  // Bilik tidak dipotong diam-diam: bila ukuran yang diketik terlalu kecil, sebutkan bilik penghalangnya dan tawarkan memuatkannya.
+  const [tolak, setTolak] = useState<{ kunci: "lebar" | "panjang"; n: number } | null>(null);
+  const ubahBangunan = (kunci: "lebar" | "panjang", n: number) => {
+    const batas = bulatCm(n);
+    if (melewati(d.ruang, kunci, batas).length) return setTolak({ kunci, n: batas });
+    setTolak(null); setD({ ...d, [kunci]: batas });
+  };
+  const muatkan = () => {
+    if (!tolak) return;
+    setD((v) => ({ ...v, [tolak.kunci]: tolak.n, ruang: v.ruang.map((r) => potongRuang(r, tolak.kunci, tolak.n)) }));
+    setTolak(null);
+  };
+  const penghalang = tolak ? melewati(d.ruang, tolak.kunci, tolak.n) : [];
   /** Ukuran yang diketik dipakai apa adanya; bangunan melebar bila bilik tidak muat. */
   const ketik = (i: number, kunci: "l" | "p" | "x" | "y", n: number) => setD((v) => {
     const ruang = v.ruang.map((r, j) => (j !== i ? r : kunci === "l" || kunci === "p" ? ubahUkuran(r, kunci, n) : { ...r, [kunci]: bulatCm(n) })), a = ruang[i]!;
@@ -89,6 +97,15 @@ export default function DenahEditor({ awal, jumlahTtd, simpan }: { awal: Denah; 
         <InputMeter label="Lebar bangunan (m)" nilai={d.lebar} min={1} onUbah={(n) => ubahBangunan("lebar", n)} />
         <InputMeter label="Panjang ke belakang (m)" nilai={d.panjang} min={1} onUbah={(n) => ubahBangunan("panjang", n)} />
       </div>
+      {tolak && penghalang.length > 0 && (
+        <div className="kk-peringatan" role="alert">
+          <p>{tolak.kunci === "lebar" ? "Lebar" : "Panjang"} belum diubah menjadi {angka(tolak.n)} m, karena ada bilik yang melewatinya: {penghalang.map((r) => `${r.nama} (sampai ${angka(bulatCm(tolak.kunci === "lebar" ? r.x + r.l : r.y + r.p))} m)`).join(", ")}.</p>
+          <div className="kk-cepat">
+            <button type="button" onClick={muatkan}>Potong bilik, jadikan {angka(tolak.n)} m</button>
+            <button type="button" onClick={() => setTolak(null)}>Batal</button>
+          </div>
+        </div>
+      )}
       <p className="kk-kecil">Ketuk ruang untuk memilih, geser untuk memindah, tarik titik jingga untuk mengubah ukuran, atau ketik angka persisnya (mis. 1,93). Untuk bentuk selain kotak, pilih Bentuk, lalu tarik titik sudutnya; titik + menambah sudut baru. Atas = belakang, bawah = depan.</p>
       <div className="kk-papan kk-denah">
         <svg ref={svg} viewBox={`0 0 ${W} ${H}`} onPointerMove={gerak} onPointerUp={() => { seret.current = null; }} onPointerCancel={() => { seret.current = null; }} onPointerDown={() => setPilih(null)}>
