@@ -1,12 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { angka, type Denah, type Ruang } from "@kamil/core";
+import { angka, arahPutar, luasRuang, sisiRuang, sudutBilik, tengahRuang, titikRuang, type Denah, type Ruang, type Titik } from "@kamil/core";
 import { HURUF } from "./DenahGambar";
 
 const DINDING = 1.2; // tinggi dinding maket (meter), hanya untuk gambar
 const MIRING = 0.55, TEGAK = 0.8;
 
-type Titik = [number, number];
 /** Putar titik denah terhadap pusat lalu jatuhkan ke layar (pandangan miring). z = tinggi. */
 const proyeksi = (derajat: number, cx: number, cy: number) => {
   const a = (derajat * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
@@ -15,16 +14,15 @@ const proyeksi = (derajat: number, cx: number, cy: number) => {
     return { x: X, y: Y * MIRING - z * TEGAK, dalam: Y };
   };
 };
-const sudut = (r: Pick<Ruang, "x" | "y" | "l" | "p">): Titik[] => [[r.x, r.y], [r.x + r.l, r.y], [r.x + r.l, r.y + r.p], [r.x, r.y + r.p]];
 const pintu = (r: Ruang) => /^pintu/i.test(r.nama);
 
-function gambar(ruang: Ruang[], putar: number, alas: Pick<Ruang, "x" | "y" | "l" | "p">, skala: number) {
+function gambar(ruang: Ruang[], putar: number, alas: Ruang, skala: number) {
   const P = proyeksi(putar, alas.x + alas.l / 2, alas.y + alas.p / 2);
   const str = (t: { x: number; y: number }[]) => t.map((q) => `${(q.x * skala).toFixed(1)},${(q.y * skala).toFixed(1)}`).join(" ");
   const dinding = ruang.flatMap((r, i) => {
-    const s = sudut(r), h = pintu(r) ? DINDING * 0.8 : DINDING;
+    const s = titikRuang(r), h = pintu(r) ? DINDING * 0.8 : DINDING;
     return s.map((a, j) => {
-      const b = s[(j + 1) % 4]!;
+      const b = s[(j + 1) % s.length]!;
       const t = [P(a[0], a[1]), P(b[0], b[1]), P(b[0], b[1], h), P(a[0], a[1], h)];
       return { i, sisi: j, dalam: (t[0]!.dalam + t[1]!.dalam) / 2, titik: str(t) };
     });
@@ -86,23 +84,23 @@ export default function Denah3D({ denah: d, pilih, onPilih, otomatis = true }: {
   const tinggi = (urut: number) => halus((t - GARIS - (urut * (BANGUN * 0.65)) / Math.max(1, bilik.length)) / (BANGUN * 0.35));
   const w = cetak ? CETAK : LAYAR;
 
-  const alas = { x: 0, y: 0, l: d.lebar, p: d.panjang };
+  const alas: Ruang = { nama: "", kondisi: "", x: 0, y: 0, l: d.lebar, p: d.panjang };
   const r0 = Math.hypot(d.lebar, d.panjang) / 2, skala = 140 / (r0 || 1);
   const W = 360, H = Math.ceil(2 * r0 * skala + 64);
   const a = (sudutPandang * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a), cx = d.lebar / 2, cy = d.panjang / 2;
   const ky = campur(1, MIRING, miring), kz = TEGAK * miring;
   const P = (x: number, y: number, z = 0) => { const dx = x - cx, dy = y - cy, Y = dx * sn + dy * c; return { x: (dx * c - dy * sn) * skala, y: (Y * ky - z * kz) * skala, dalam: Y }; };
   const str = (q: { x: number; y: number }[]) => q.map((k) => `${k.x.toFixed(1)},${k.y.toFixed(1)}`).join(" ");
-  const datar = (b: Pick<Ruang, "x" | "y" | "l" | "p">, z = 0) => str(sudut(b).map((k) => P(k[0], k[1], z)));
+  const datar = (b: Ruang, z = 0) => str(titikRuang(b).map((k) => P(k[0], k[1], z)));
 
   const dinding = d.ruang.flatMap((r, i) => {
     const urut = bilik.findIndex((x) => x.i === i), h = DINDING * (urut < 0 ? 0.8 * miring : tinggi(urut));
     if (h <= 0.01) return [];
-    const s = sudut(r);
+    const s = titikRuang(r), arah = arahPutar(r);
     return s.map((u, j) => {
-      const v = s[(j + 1) % 4]!, q = [P(u[0], u[1]), P(v[0], v[1]), P(v[0], v[1], h), P(u[0], u[1], h)];
+      const v = s[(j + 1) % s.length]!, jarak = Math.hypot(v[0] - u[0], v[1] - u[1]) || 1, q = [P(u[0], u[1]), P(v[0], v[1]), P(v[0], v[1], h), P(u[0], u[1], h)];
       // Cahaya dari kiri depan: sisi yang menghadap cahaya lebih terang.
-      const n = [[0, -1], [1, 0], [0, 1], [-1, 0]][j]!, nx = n[0]! * c - n[1]! * sn, ny = n[0]! * sn + n[1]! * c;
+      const n: Titik = [(arah * (v[1] - u[1])) / jarak, (-arah * (v[0] - u[0])) / jarak], nx = n[0] * c - n[1] * sn, ny = n[0] * sn + n[1] * c;
       const m = jepit(0.5 - nx * 0.4 + ny * 0.3);
       const warna = `rgb(${w.gelap.map((g, k) => Math.round(campur(g, w.terang[k]!, m))).join(",")})`;
       return { i, j, dalam: (q[0]!.dalam + q[1]!.dalam) / 2, titik: str(q), atas: [q[3]!, q[2]!] as const, warna };
@@ -149,10 +147,10 @@ export default function Denah3D({ denah: d, pilih, onPilih, otomatis = true }: {
         {bilik.map((x, urut) => {
           const h = tinggi(urut);
           if (h < 0.4 || x.i === sorot) return null; // bilik tersorot sudah punya garis ukur
-          const q = P(x.r.x + x.r.l / 2, x.r.y + x.r.p / 2, DINDING * h * 0.5);
+          const [tx, ty] = tengahRuang(x.r), q = P(tx, ty, DINDING * h * 0.5);
           return <g key={x.i} opacity={h} onClick={() => klik(x.i)}><circle cx={q.x} cy={q.y} r={8} fill="#ffffff" stroke="#0d5246" /><text x={q.x} y={q.y + 3.5} {...HURUF} fontSize={9.5} fill="#152033">{x.i + 1}</text></g>;
         })}
-        {r && !pintu(r) ? <>
+        {r && !pintu(r) ? r.titik && r.titik.length <= 8 ? titikRuang(r).map((u, j, s) => { const v = s[(j + 1) % s.length]!; return ukur(u[0], u[1], v[0], v[1], `${angka(sisiRuang(r)[j]!)} m`, DINDING, w.sorot, `s${j}`); }) : <>
           {ukur(r.x, r.y + r.p, r.x + r.l, r.y + r.p, `${angka(r.l)} m`, DINDING, w.sorot, "l")}
           {ukur(r.x, r.y, r.x, r.y + r.p, `${angka(r.p)} m`, DINDING, w.sorot, "p")}
         </> : miring > 0.9 && <>
@@ -165,7 +163,7 @@ export default function Denah3D({ denah: d, pilih, onPilih, otomatis = true }: {
         <button type="button" onClick={() => { setAktif(null); setWaktu(main ? null : 0); }}>{main ? "■ Berhenti" : "▶ Putar animasi"}</button>
         <label className="kk-putar">Putar maket<input type="range" min={-180} max={180} step={5} value={putar} onChange={(e) => { setWaktu(null); setPutar(+e.target.value); }} /></label>
       </div>
-      <p className="kk-kecil">{r ? <><b>{sorot! + 1}. {r.nama}</b>: lebar {angka(r.l)} m × panjang {angka(r.p)} m = {angka(r.l * r.p)} m²</> : "Ketuk bilik untuk melihat ukurannya, geser maket untuk memutar. Tinggi dinding hanya ilustrasi."}</p>
+      <p className="kk-kecil">{r ? <><b>{sorot! + 1}. {r.nama}</b>: {r.titik ? "bentuk bebas, muat dalam " : ""}lebar {angka(r.l)} m × panjang {angka(r.p)} m{r.titik ? ", luas" : " ="} {angka(luasRuang(r))} m²</> : "Ketuk bilik untuk melihat ukurannya, geser maket untuk memutar. Tinggi dinding hanya ilustrasi."}</p>
     </div>
   );
 }
@@ -176,21 +174,29 @@ export function BilikSatuan({ denah: d }: { denah: Denah }) {
     <ul className="kk-bilik">
       {d.ruang.map((r, i) => {
         if (pintu(r)) return null;
-        const satu = { ...r, x: 0, y: 0 }, skala = 74 / (Math.hypot(r.l, r.p) || 1);
+        const satu = { ...r, x: 0, y: 0 }, skala = 74 / (Math.hypot(r.l, r.p) || 1), titik = sudutBilik(r), sisi = sisiRuang(r);
         const { P, str, dinding } = gambar([satu], -30, satu, skala);
-        const bawah = sudut(satu).map((t) => P(t[0], t[1]));
+        const bawah = titik.map((t) => P(t[0], t[1]));
         // Angka ditaruh di luar sisi depan (lebar) dan sisi kiri (panjang).
         const depan = P(r.l / 2, r.p), kiri = P(0, r.p / 2);
+        // Angka sisi yang akan menimpa angka lain dilewati; semua sisi tetap tercantum di tabel ruang.
+        const label: { x: number; y: number; teks: string }[] = [];
+        if (r.titik && titik.length <= 8) titik.forEach((u, j) => {
+          const v = titik[(j + 1) % titik.length]!, m = P((u[0] + v[0]) / 2, (u[1] + v[1]) / 2), q = { x: m.x * skala, y: m.y * skala + 3, teks: angka(sisi[j]!) };
+          if (!label.some((k) => Math.abs(k.x - q.x) < 17 && Math.abs(k.y - q.y) < 9)) label.push(q);
+        });
         return (
           <li key={i}>
             <svg viewBox="-80 -55 160 110" role="img" aria-label={`${r.nama}: ${angka(r.l)} kali ${angka(r.p)} meter`}>
               <polygon points={str(bawah)} fill="#dcebe8" stroke="#0d5246" strokeWidth={0.8} />
               {dinding.map((f) => <polygon key={f.sisi} points={f.titik} fill={f.sisi % 2 ? "#0d5246" : "#17705f"} fillOpacity={0.25} stroke="#0d5246" strokeWidth={0.7} />)}
-              <text {...HURUF} x={depan.x * skala + 6} y={depan.y * skala + 13} fontSize={10}>{angka(r.l)} m</text>
-              <text {...HURUF} x={kiri.x * skala - 18} y={kiri.y * skala + 8} fontSize={10}>{angka(r.p)} m</text>
+              {label.length ? label.map((q, j) => <text key={j} {...HURUF} x={q.x} y={q.y} fontSize={8} stroke="#ffffff" strokeWidth={2.5} paintOrder="stroke">{q.teks}</text>) : <>
+                <text {...HURUF} x={depan.x * skala + 6} y={depan.y * skala + 13} fontSize={10}>{angka(r.l)} m</text>
+                <text {...HURUF} x={kiri.x * skala - 18} y={kiri.y * skala + 8} fontSize={10}>{angka(r.p)} m</text>
+              </>}
             </svg>
             <b>{i + 1}. {r.nama}</b>
-            <small>{angka(r.l * r.p)} m²</small>
+            <small>{angka(luasRuang(r))} m²</small>
           </li>
         );
       })}

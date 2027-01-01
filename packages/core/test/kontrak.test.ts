@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hitungKontrak, isiPenanda, rapikanRuang, tanggalIndo, terbilang, uraiIsi, type IsiKontrak } from "../src/kontrak";
+import { hitungKontrak, isiPenanda, rapikanRuang, beriBentuk, luasRuang, sisiRuang, putarRuang, ubahUkuran, tengahRuang, pakaiSudut, tanggalIndo, terbilang, uraiIsi, type IsiKontrak } from "../src/kontrak";
 
 const k = { tanggal: "2027-01-05", harga: 55_000_000, dpPersen: 25, renovasiBulan: 1, sewaBulan: 12, rekening: "", meter: "" } as IsiKontrak;
 
@@ -23,6 +23,21 @@ describe("kontrak sewa", () => {
   it("ruang tidak keluar dari bangunan", () => {
     expect(rapikanRuang({ nama: "a", kondisi: "", x: 9, y: -2, l: 3.1, p: 99 }, 7, 15)).toMatchObject({ x: 3.9, y: 0, l: 3.1, p: 15 });
     expect(rapikanRuang({ nama: "b", kondisi: "", x: 0.333, y: 1, l: 1.93, p: 2.351 }, 7, 15)).toMatchObject({ x: 0.33, l: 1.93, p: 2.35 });
+  });
+  it("bentuk bebas: luas, putar, regang, dan sudut yang digeser", () => {
+    const kotak = { nama: "a", kondisi: "", x: 1, y: 1, l: 4, p: 6 };
+    const L = beriBentuk(kotak, "L");
+    expect(luasRuang(L)).toBe(18);
+    expect(sisiRuang(L)).toEqual([2, 3, 2, 3, 4, 6]);
+    expect(putarRuang(L)).toMatchObject({ l: 6, p: 4 });
+    expect(luasRuang(putarRuang(L))).toBe(18);
+    expect(luasRuang(ubahUkuran(L, "l", 8))).toBe(36);
+    const [tx, ty] = tengahRuang(L);
+    expect(tx > 3 && ty < 4).toBe(false); // bagian yang terpotong dari L
+    const geser = pakaiSudut(kotak, [[0.5, 1], [5, 1], [5, 7], [1, 7]]);
+    expect(geser).toMatchObject({ x: 0.5, y: 1, l: 4.5, p: 6 });
+    expect(beriBentuk(L, "Kotak").titik).toBeUndefined();
+    expect(rapikanRuang(L, 2, 15).titik![3]).toEqual([2, 3]);
   });
   it("mengurai isi pasal", () => {
     expect(uraiIsi("Halo\n- a\n- b\n1. c\n|x|y|\n|1|2|\n{denah}").map((b) => b.jenis)).toEqual(["p", "ul", "ol", "tabel", "khusus"]);

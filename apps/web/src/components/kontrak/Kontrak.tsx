@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { angka, hitungKontrak, isiPenanda, rupiah, tanggalIndo, uraiIsi, type Blok, type IsiKontrak, type Pihak } from "@kamil/core";
+import { angka, ukuranRuang, hitungKontrak, isiPenanda, rupiah, tanggalIndo, uraiIsi, type Blok, type IsiKontrak, type Pihak } from "@kamil/core";
 import { batalTtd, simpan, tandaTangan } from "@/app/kontrak/[token]/aksi";
 import TandaTangan from "./TandaTangan";
 import Ubah, { type Bagian } from "./Ubah";
@@ -97,7 +97,7 @@ export default function Kontrak({ token, data }: { token: string; data: DataKont
     const d = k.denah;
     if (b.nama === "tabel_ruang") return (
       <table key={i}><thead><tr><th>Ruang</th><th>Ukuran (m)</th><th>Kondisi</th></tr></thead>
-        <tbody>{d.ruang.filter((r) => !/^pintu/i.test(r.nama)).map((r, j) => <tr key={j}><td data-l="Ruang">{r.nama}</td><td data-l="Ukuran (m)">{angka(r.l)} × {angka(r.p)}</td><td data-l="Kondisi">{r.kondisi || "-"}</td></tr>)}</tbody></table>
+        <tbody>{d.ruang.filter((r) => !/^pintu/i.test(r.nama)).map((r, j) => <tr key={j}><td data-l="Ruang">{r.nama}</td><td data-l="Ukuran (m)">{ukuranRuang(r)}</td><td data-l="Kondisi">{r.kondisi || "-"}</td></tr>)}</tbody></table>
     );
     return (
       <figure key={i} className="kk-denah">

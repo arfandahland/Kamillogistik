@@ -3,16 +3,83 @@
 export type Pihak = { nama: string; nik: string; ttl: string; pekerjaan: string; alamat: string; telepon: string };
 export type Pasal = { judul: string; isi: string };
 /** x dari sisi kiri, y dari sisi belakang, l = lebar, p = panjang. Semua dalam meter. */
-export type Ruang = { nama: string; x: number; y: number; l: number; p: number; kondisi: string };
+export type Titik = [number, number];
+/** x,y = pojok kiri belakang kotak pembatas; l,p = lebar dan panjangnya. titik = sudut bentuk bebas, dihitung dari x,y. */
+export type Ruang = { nama: string; x: number; y: number; l: number; p: number; kondisi: string; titik?: Titik[] };
 export type Denah = { depan: string; belakang: string; kiri: string; kanan: string; lebar: number; panjang: number; ruang: Ruang[]; foto?: string };
 
 export const angka = (n: number) => n.toLocaleString("id-ID", { maximumFractionDigits: 2 });
 
 export const bulatCm = (n: number) => Math.round((Number(n) || 0) * 100) / 100;
+const skalaTitik = (t: Titik[], fx: number, fy: number) => t.map(([x, y]): Titik => [bulatCm(x * fx), bulatCm(y * fy)]);
+const bebas = (r: Pick<Ruang, "titik">) => (r.titik && r.titik.length >= 3 ? r.titik : null);
+
+/** Titik sudut bilik dari pojoknya sendiri (bilik kotak = empat sudut). */
+export const sudutBilik = (r: Pick<Ruang, "l" | "p" | "titik">): Titik[] => bebas(r) ?? [[0, 0], [r.l, 0], [r.l, r.p], [0, r.p]];
+/** Titik sudut bilik pada denah bangunan. */
+export const titikRuang = (r: Ruang): Titik[] => sudutBilik(r).map(([x, y]) => [r.x + x, r.y + y]);
+
+const luasBertanda = (t: Titik[]) => t.reduce((a, [x, y], i) => { const [u, v] = t[(i + 1) % t.length]!; return a + x * v - u * y; }, 0) / 2;
+export const luasRuang = (r: Pick<Ruang, "l" | "p" | "titik">) => bulatCm(Math.abs(luasBertanda(sudutBilik(r))));
+export const arahPutar = (r: Pick<Ruang, "l" | "p" | "titik">) => (luasBertanda(sudutBilik(r)) < 0 ? -1 : 1);
+/** Panjang tiap sisi, berurutan. */
+export const sisiRuang = (r: Pick<Ruang, "l" | "p" | "titik">) => sudutBilik(r).map(([x, y], i, t) => { const [u, v] = t[(i + 1) % t.length]!; return bulatCm(Math.hypot(u - x, v - y)); });
+export const ukuranRuang = (r: Ruang) => (bebas(r) ? `sisi ${sisiRuang(r).map(angka).join(" · ")}` : `${angka(r.l)} × ${angka(r.p)}`);
+
+/** Titik di dalam bentuk yang paling jauh dari tepi, untuk menaruh nama atau nomor (pada bentuk L, tengah kotak bisa di luar). */
+export function tengahRuang(r: Ruang): Titik {
+  const t = titikRuang(r);
+  if (!bebas(r)) return [r.x + r.l / 2, r.y + r.p / 2];
+  let hasil: Titik = t[0]!, jauh = -1;
+  for (let i = 1; i < 20; i++) for (let j = 1; j < 20; j++) {
+    const x = r.x + (r.l * i) / 20, y = r.y + (r.p * j) / 20;
+    let dalam = false, d = Infinity;
+    t.forEach(([ax, ay], k) => {
+      const [bx, by] = t[(k + 1) % t.length]!, dx = bx - ax, dy = by - ay;
+      if (ay > y !== by > y && x < ax + (dx * (y - ay)) / dy) dalam = !dalam;
+      const u = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+      d = Math.min(d, Math.hypot(x - ax - u * dx, y - ay - u * dy));
+    });
+    if (dalam && d > jauh) { jauh = d; hasil = [x, y]; }
+  }
+  return hasil;
+}
+
+/** Pakai sudut baru (koordinat bangunan): pojok dan ukuran bilik dihitung ulang dari sudut-sudutnya. */
+export function pakaiSudut(r: Ruang, sudut: Titik[]): Ruang {
+  const xs = sudut.map((q) => q[0]), ys = sudut.map((q) => q[1]), x = bulatCm(Math.min(...xs)), y = bulatCm(Math.min(...ys));
+  return { ...r, x, y, l: bulatCm(Math.max(...xs) - x), p: bulatCm(Math.max(...ys) - y), titik: sudut.map(([a, b]) => [bulatCm(a - x), bulatCm(b - y)]) };
+}
+
+/** Bentuk siap pakai, digambar dalam kotak 1 × 1. */
+export const BENTUK: Record<string, Titik[]> = {
+  "L": [[0, 0], [0.5, 0], [0.5, 0.5], [1, 0.5], [1, 1], [0, 1]],
+  "T": [[0, 0], [1, 0], [1, 0.4], [0.7, 0.4], [0.7, 1], [0.3, 1], [0.3, 0.4], [0, 0.4]],
+  "U": [[0, 0], [0.3, 0], [0.3, 0.6], [0.7, 0.6], [0.7, 0], [1, 0], [1, 1], [0, 1]],
+  "Miring": [[0.25, 0], [1, 0], [0.75, 1], [0, 1]],
+  "Sudut potong": [[0, 0], [0.65, 0], [1, 0.35], [1, 1], [0, 1]],
+  "Segitiga": [[0, 0], [1, 1], [0, 1]],
+  "Lengkung": [[0, 1], [0, 0.5], [0.04, 0.31], [0.15, 0.15], [0.31, 0.04], [0.5, 0], [0.69, 0.04], [0.85, 0.15], [0.96, 0.31], [1, 0.5], [1, 1]],
+};
+export function beriBentuk(r: Ruang, nama: string): Ruang {
+  const b = BENTUK[nama];
+  if (!b) { const { titik: _, ...kotak } = r; return kotak; }
+  return { ...r, titik: skalaTitik(b, r.l, r.p) };
+}
+/** Putar 90° (lebar dan panjang bertukar) atau cerminkan kiri-kanan. */
+export const putarRuang = (r: Ruang): Ruang => ({ ...r, l: r.p, p: r.l, ...(bebas(r) ? { titik: r.titik!.map(([x, y]): Titik => [bulatCm(r.p - y), x]) } : {}) });
+export const cerminRuang = (r: Ruang): Ruang => (bebas(r) ? { ...r, titik: r.titik!.map(([x, y]): Titik => [bulatCm(r.l - x), y]) } : r);
+/** Ubah lebar atau panjang; bentuk bebas ikut diregangkan. */
+export function ubahUkuran(r: Ruang, kunci: "l" | "p", n: number): Ruang {
+  const baru = bulatCm(n), f = baru / (r[kunci] || 1);
+  return { ...r, [kunci]: baru, ...(bebas(r) ? { titik: skalaTitik(r.titik!, kunci === "l" ? f : 1, kunci === "p" ? f : 1) } : {}) };
+}
+
 /** Jaga ruang tetap di dalam bangunan. Ukuran bebas, teliti sampai sentimeter. */
 export function rapikanRuang(r: Ruang, lebar: number, panjang: number): Ruang {
   const l = Math.min(Math.max(0.1, bulatCm(r.l)), lebar), p = Math.min(Math.max(0.1, bulatCm(r.p)), panjang);
-  return { ...r, l, p, x: Math.min(Math.max(0, bulatCm(r.x)), bulatCm(lebar - l)), y: Math.min(Math.max(0, bulatCm(r.y)), bulatCm(panjang - p)) };
+  const titik = r.titik && (l !== r.l || p !== r.p) ? skalaTitik(r.titik, l / (r.l || 1), p / (r.p || 1)) : r.titik;
+  return { ...r, ...(titik ? { titik } : {}), l, p, x: Math.min(Math.max(0, bulatCm(r.x)), bulatCm(lebar - l)), y: Math.min(Math.max(0, bulatCm(r.y)), bulatCm(panjang - p)) };
 }
 export type IsiKontrak = {
   nomor: string; judul: string; alamatObjek: string; kota: string;
