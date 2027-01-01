@@ -218,7 +218,8 @@ export async function statusJadwal(fd: FormData) {
 }
 
 export async function buatManifestOtomatis(fd: FormData) {
-  const r = await staffRpc<{ id: string; code: string; ditambah: number; dilewati: number; jumlahManifest?: number }>("manifest_otomatis", { p_dest: str(fd, "tujuan"), p_mode: str(fd, "jalur") });
+  const r = await staffRpc<{ id: string; code: string; ditambah: number; dilewati: number; jumlahManifest?: number }>("manifest_otomatis", { p_dest: str(fd, "tujuan"), p_mode: str(fd, "jalur"),
+    ...(fd.get("lewatHub") === "1" ? { p_lewat_hub: true } : {}) });
   revalidatePath("/app/manifest");
   if (r.error || !r.data) redirect(`/app/manifest?e=${encodeURIComponent(r.error ?? "Gagal membuat manifest")}`);
   const lewat = r.data.dilewati > 0 ? `, ${r.data.dilewati} resi dilewati (periksa kendalanya)` : "";
@@ -260,4 +261,10 @@ export async function muatKapal(fd: FormData) {
   const r = await staffRpc("driver_muat_kapal", { p_manifest: str(fd, "manifest") });
   revalidatePath("/app", "layout");
   redirect(r.error ? `/app?e=${encodeURIComponent(r.error)}` : `/app?ok=${encodeURIComponent("Dicatat: barang sudah dimuat ke kapal. Tugas Anda selesai, selanjutnya diurus Divisi MV.")}`);
+}
+
+/** Divisi MV menutup manifest ke kota yang tidak punya petugas gudang. */
+export async function tutupManifestMv(fd: FormData) {
+  const id = str(fd, "id");
+  await hasil(id, "mv_manifest_tutup", { p_id: id, p_note: str(fd, "catatan") || null }, "Manifest ditutup. Resi tercatat tiba; lanjutkan di menu Alokasi MV.");
 }

@@ -16,6 +16,7 @@ import TombolKonfirmasi from "@/components/ui/Konfirmasi";
 export const metadata: Metadata = { title: "Manifest" };
 type Row = { id: string; code: string; status: string; mode: string; origin: string; dest: string; carrier: string | null; container: string | null; eta: string | null; resi: number; items: number; pendingToMe: boolean; iAmHolder: boolean; openCase: boolean };
 type Siap = { dest: string; kota: string; mode: string; resi: number; kg: number };
+type Lewat = Siap & { isi: string };
 const MODA: Record<string, string> = { LAUT: "Laut", DARAT: "Darat", UDARA: "Udara" };
 const TABS = [{ k: "", t: "Semua" }, { k: "OPEN", t: "Sedang diisi" }, { k: "SEALED", t: "Siap berangkat" }, { k: "IN_TRANSIT", t: "Di perjalanan" }, { k: "ARRIVED", t: "Sudah tiba" }, { k: "UNLOADED", t: "Selesai" }];
 
@@ -28,6 +29,7 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
   const role = me.data?.role;
   const bisaBuat = role === "MITRA_POS";
   const siap = bisaBuat ? (await staffRpc<Siap[]>("manifest_siap_muat", {})).data ?? [] : []; // hanya Kasir yang menentukan isi manifest; gudang dan sopir menerima serta membongkar muatan
+  const lewat = bisaBuat && siap.length ? (await staffRpc<Lewat[]>("manifest_siap_lewat_hub", {})).data ?? [] : [];
   const kandidat = bisaBuat && siap.length ? (await staffRpc<{ id: string; resiNo: string; dest: string; receiverName: string }[]>("staff_list_shipments", { p_status: "SORTED_INVOICED", p_q: null, p_limit: 100 })).data ?? [] : [];
   const menunggu = rows.filter((x) => x.pendingToMe);
   return (
@@ -66,6 +68,14 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
                 </details>
               )}
               <TombolKonfirmasi judul="Proses manifest?" pesan={`${g.resi} resi (${Number(g.kg).toLocaleString("id-ID")} kg) ke ${g.kota} akan dimasukkan ke satu manifest baru.`} labelYa="Ya, proses manifest" steps={["Membuat kode manifest…", "Memasukkan resi…"]}>Buat manifest dan masukkan semua</TombolKonfirmasi>
+            </form>
+          ))}
+          {lewat.map((g) => (
+            <form key={"lewat" + g.dest + g.mode} action={buatManifestOtomatis} className="card">
+              <input type="hidden" name="tujuan" value={g.dest} /><input type="hidden" name="jalur" value={g.mode} /><input type="hidden" name="lewatHub" value="1" />
+              <b>Lewat {g.kota} · {MODA[g.mode] ?? g.mode}</b>
+              <p className="muted" style={{ margin: "2px 0 8px" }}>{g.resi} resi · {Number(g.kg).toLocaleString("id-ID")} kg · tujuan akhir {g.isi}. Pilih ini bila barang singgah dulu di {g.kota}; bila diangkut langsung, pakai kelompok per kota di atas. Resi FCL tidak ikut.</p>
+              <TombolKonfirmasi judul={`Buat manifest lewat ${g.kota}?`} pesan={`${g.resi} resi (tujuan akhir ${g.isi}) akan dimasukkan ke manifest menuju ${g.kota}. Tujuan akhir tiap resi tetap tercatat.`} labelYa="Ya, buat manifest" steps={["Membuat kode manifest…", "Memasukkan resi…"]}>Buat manifest lewat {g.kota}</TombolKonfirmasi>
             </form>
           ))}
         </section>

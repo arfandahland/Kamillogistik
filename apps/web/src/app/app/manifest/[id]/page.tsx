@@ -13,7 +13,7 @@ import ResiTambahBaris from "@/components/ResiTambahBaris";
 import { BRAND, tanggalWaktu, waLink } from "@/lib/brand";
 import { getMe, staffRpc } from "@/lib/supabase/server";
 import JagaAntreanBongkar from "@/components/JagaAntreanBongkar";
-import { tundaBelumTersortir, gudangTerimaManifest, setDriverTujuan, koliDitemukan, setUkuranKontainer, kunciKontainer, bukaKunciKontainer, pindahCurah, isiCurah, terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest } from "../actions";
+import { tundaBelumTersortir, gudangTerimaManifest, setDriverTujuan, koliDitemukan, setUkuranKontainer, kunciKontainer, bukaKunciKontainer, pindahCurah, isiCurah, terimaPic, sortirPic, sortirPicSemua, ikatJadwal, isiModa, serahkanKurirSemua, bukaSegel, hapusManifest, bongkarSemuaLengkap, berangkatManifest, isiVoyage, keluarkanResi, segelManifest, selesaiBongkar, selesaikanSelisih, revisiEta, serahkanManifest, tambahResiForm, terimaManifest, tibaManifest, ubahManifest, tutupManifestMv } from "../actions";
 import Potong from "@/components/Potong";
 import BackLink from "@/components/BackLink";
 import ReconPanel, { type Recon } from "@/components/ReconPanel";
@@ -60,6 +60,7 @@ export default async function ManifestDetail({ params, searchParams }: { params:
   const modaIcon = m.mode === "UDARA" ? "plane" : m.mode === "DARAT" ? "truck" : "ship";
   type Risk = { berisiko: boolean; belumLunas: number; tanpaInvoice: number; tanpaBiaya: boolean };
   const risk = m.status === "SEALED" && !m.pendingTo && ((ops && atOrigin) || mvRole || picSiap) ? (await staffRpc<Risk>("manifest_depart_check", { p_id: id })).data : null;
+  const bisaTutupMv = (mvRole || role === "SUPER_ADMIN") && ["IN_TRANSIT", "ARRIVED"].includes(m.status) && (await staffRpc<boolean>("mv_manifest_bisa_tutup", { p_id: id })).data === true;
   const [cands, dir] = await Promise.all([
     m.status === "OPEN" && kasirAsal ? staffRpc<Cand[]>("manifest_candidates", { p_id: id }).then((x) => x.data ?? []) : Promise.resolve([] as Cand[]),
     (m.status === "SEALED" && atOrigin && (m.iAmHolder || !m.holder) && !m.pendingTo) || (m.status === "ARRIVED" && sopir && m.iAmHolder && !m.pendingTo) || (m.status === "UNLOADED" && atDest) ? staffRpc<Dir>("staff_directory").then((x) => x.data ?? []) : Promise.resolve([] as Dir),
@@ -328,6 +329,14 @@ export default async function ManifestDetail({ params, searchParams }: { params:
 
         {(["DEPO", "MITRA_POS", "SUPER_ADMIN"].includes(role) || (m.recon ?? []).length > 0) && ["DEPO", "MITRA_POS", "HUB_MANAGER", "SUPER_ADMIN", "OWNER"].includes(role) && (
           <ReconPanel manifestId={m.id} recon={m.recon ?? []} resi={m.shipments.map((x) => ({ id: x.id, resiNo: x.resiNo }))} bisaCatat={["DEPO", "MITRA_POS", "SUPER_ADMIN"].includes(role)} bisaTutup={["MITRA_POS", "HUB_MANAGER", "SUPER_ADMIN"].includes(role)} terkunci={m.status === "UNLOADED"} />)}
+        {bisaTutupMv && (
+          <form action={tutupManifestMv} className="card rbsek"><input type="hidden" name="id" value={m.id} />
+            <h2 className="cardh">Sudah tiba di {m.dest.city}?</h2>
+            <p className="hint" style={{ marginTop: 0 }}>Tidak ada petugas gudang di {m.dest.city}. Setelah vendor mengambil barang, tutup manifest ini. Resi tercatat tiba, lalu vendor dan bukti terima diisi di menu Alokasi MV.</p>
+            <div className="rbf"><label className="f" htmlFor="tutup-catatan">Catatan (boleh kosong)</label><input id="tutup-catatan" name="catatan" maxLength={300} autoComplete="off" /></div>
+            <TombolKonfirmasi judul="Tutup manifest ini?" pesan={`${m.totals.resi} resi dicatat tiba di ${m.dest.city} dan manifest selesai. Tidak bisa dibatalkan.`} labelYa="Ya, sudah tiba" steps={["Mencatat kedatangan…"]}>Sudah tiba, tutup manifest</TombolKonfirmasi>
+          </form>
+        )}
         {(kasirAsal || mvRole) && <BiayaManifest manifestId={m.id} kembali={`/app/manifest/${m.id}`} peran={role as string} />}
 
         {((kasirAsal && (m.status === "OPEN" || m.status === "SEALED")) || ((role === "CONTAINER_DRIVER" || role === "DRIVER") && m.iAmHolder && (m.status === "SEALED" || m.status === "IN_TRANSIT"))) && (
