@@ -74,6 +74,8 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Manifest ke kota tanpa petugas | Kota tujuan tanpa akun petugas gudang (mis. Manado, jalur langsung): Divisi MV menutup manifest lewat "Sudah tiba, tutup manifest"; manifest juga tertutup otomatis bila semua resinya selesai atau batal. Migrasi 261. | Jan 2027 |
 | Manifest otomatis lewat hub | Kartu "Lewat <kota hub>" di halaman Manifest Kasir menggabungkan barang kota hub dan kota yang singgah di sana. Resi FCL tidak ikut. Kelompok per kota tetap ada untuk jalur langsung. Satu resi tidak dipecah ke dua jalur: buat dua resi. Migrasi 261. | Jan 2027 |
 | Data harga v2 | 86 baris tanpa provinsi di berkas diisi "Jawa Tengah". Baris Kerinci yang kembar diberi label "Kerinci (Riau)". Kota yang memang muncul dua kali dengan tarif berbeda dibiarkan seperti di berkas. | Des 2026 |
+| Pindai Pintar (tahap 1, migrasi 262) | Satu pindai memberi satu saran langkah sesuai peran, gudang, dan status; tombolnya membuka layar aksi yang sudah ada, status tidak berubah oleh pindai atau GPS. Akun menentukan gudang, posisi HP hanya bukti dan peringatan (lebih dari 2 km). Tiap pindaian dicatat (termasuk yang ditolak); jejaknya terlihat oleh Super Admin, Pemilik, Kepala Gudang, dan Kepala Operasional di halaman resi. Hak lihat resi tidak diperluas. | Jan 2027 |
+| Koordinat gudang | Peringatan jarak hanya bekerja untuk cabang yang koordinatnya sudah diisi. | Jan 2027 |
 
 ## Utang teknis dan hal yang belum selesai
 

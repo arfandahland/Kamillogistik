@@ -1,11 +1,13 @@
 "use server";
 import { isManifestCode, MANIFEST_STATUS_LABEL, normalizeResi, statusLabel, type AnyStatus } from "@kamil/core";
 import { getMe, staffRpc } from "@/lib/supabase/server";
-import type { HasilCari } from "@/components/Pemindai";
+import type { HasilCari, Posisi } from "@/components/Pemindai";
 import { isSjDriver } from "@/lib/sjDriver";
 
+type Pintar = { ok: false; pesan: string } | { ok: true; id: string; resiNo: string; status: AnyStatus; item: string | null; tombol: string | null; href: string; ket: string | null; awas: string[] };
+
 /** Mencari resi dari kode hasil pindai (kode resi atau kode barang). Hanya resi yang boleh dilihat petugas ini. */
-export async function cariKode(kode: string): Promise<HasilCari> {
+export async function cariKode(kode: string, pos?: Posisi): Promise<HasilCari> {
   const k = normalizeResi(String(kode ?? "").slice(0, 80));
   if (isSjDriver(k)) {
     const s = await staffRpc<{ id: string; nomor: string; status: string }>("sj_cari", { p_nomor: k });
@@ -22,12 +24,11 @@ export async function cariKode(kode: string): Promise<HasilCari> {
     }
     return { ok: true, judul: m.data.code, sub: `Surat jalan · ${MANIFEST_STATUS_LABEL[m.data.status] ?? m.data.status}${langkah}`, href: `/app/manifest/${m.data.id}` };
   }
-  const r = await staffRpc<{ id: string; resiNo: string; status: AnyStatus; item: string | null; perluProses?: boolean }>("staff_find_shipment", { p_code: k });
+  // Resi atau barang: database memberi satu saran langkah sesuai peran, gudang, dan status, lalu mencatat pindaian.
+  const r = await staffRpc<Pintar>("pindai_pintar", { p_code: k, p_lat: pos?.lat ?? null, p_lng: pos?.lng ?? null, p_akurasi: pos?.akurasi ?? null });
   if (r.error || !r.data) return { ok: false, error: r.error ?? "Kode tidak dikenali." };
-  const item = r.data.item ? ` · barang ${Number(r.data.item.split("-").pop())}` : "";
-  // Kepala gudang yang memindai resi atau barang yang perlu diproses langsung dibawa ke layar satu alur (terima, ukur, QC, tempatkan).
-  if (r.data.perluProses && (await getMe()).data?.role === "HUB_MANAGER") {
-    return { ok: true, judul: r.data.resiNo, sub: `${statusLabel(r.data.status)}${item} · terima, ukur, QC, tempatkan`, href: `/app/terima/${r.data.id}` };
-  }
-  return { ok: true, judul: r.data.resiNo, sub: `${statusLabel(r.data.status)}${item}`, href: `/app/resi/${r.data.id}` };
+  const d = r.data;
+  if (!d.ok) return { ok: false, error: d.pesan };
+  const item = d.item ? ` · barang ${Number(d.item.split("-").pop())}` : "";
+  return { ok: true, judul: d.resiNo, sub: `${statusLabel(d.status)}${item}`, href: d.href, ket: d.ket ?? undefined, tombol: d.tombol ?? undefined, awas: d.awas };
 }

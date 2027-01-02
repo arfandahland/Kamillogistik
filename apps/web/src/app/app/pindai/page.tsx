@@ -28,7 +28,7 @@ export default async function Pindai({ searchParams }: { searchParams: Promise<{
           <li><span><Icon name="layers" size={18} /></span><b>3. QC dan tempatkan</b><small>Pilih gudang</small></li>
         </ol>
         {sp.ok && <div className="ok" role="status">{sp.ok}</div>}
-        <section className="card stack"><h2 className="cardh">Pindai barang</h2><Pemindai onKode={cariKode} /></section>
+        <section className="card stack"><h2 className="cardh">Pindai barang</h2><Pemindai onKode={cariKode} lokasi /></section>
         <section className="stack" aria-label="Stok belum siap">
           <h2 style={{ margin: 0 }}>Menunggu diproses <span className="pill wait">{rows.length}</span></h2>
           <Link href="/app/gudang" className="btn ghost block"><Icon name="layers" size={18} /> Barang tiba (tujuan)</Link>
@@ -50,7 +50,7 @@ export default async function Pindai({ searchParams }: { searchParams: Promise<{
     <main className="wrap narrow section stack">
       <BackLink />
       <div><h1 style={{ marginBottom: 2 }}>Pindai barang</h1><p className="muted" style={{ margin: 0 }}>Pindai barcode atau QR di label untuk membuka resi, lalu lanjutkan langkahnya.</p></div>
-      <Pemindai onKode={cariKode} />
+      <Pemindai onKode={cariKode} lokasi />
     </main>
   );
 }

@@ -4,11 +4,14 @@ import { BrowserMultiFormatReader } from "@zxing/browser";
 import { BarcodeFormat, DecodeHintType, NotFoundException } from "@zxing/library";
 import Icon from "./Icon";
 
-export type HasilCari = { ok: true; judul: string; sub?: string; href: string } | { ok: false; error: string };
+export type HasilCari = { ok: true; judul: string; sub?: string; href: string; ket?: string; tombol?: string; awas?: string[] } | { ok: false; error: string };
+export type Posisi = { lat: number; lng: number; akurasi: number };
 
 type Props = {
   /** Dipanggil setiap kali kode terbaca. Kembalikan hasil untuk ditampilkan (mis. resi ditemukan), atau galat ramah. */
-  onKode: (kode: string) => Promise<HasilCari>;
+  onKode: (kode: string, pos?: Posisi) => Promise<HasilCari>;
+  /** Sertakan posisi HP pada tiap pindaian (bila petugas mengizinkan). Pindaian tetap jalan tanpa izin. */
+  lokasi?: boolean;
   /** Pelanggan publik: langsung berpindah halaman tanpa kartu hasil. */
   langsung?: boolean;
   /** Pindai beruntun: kamera tetap menyala setelah kode terbaca (mis. memuat banyak resi ke manifest). */
@@ -35,8 +38,16 @@ const KUNCI_TERTUNDA = "kamil-pindai-tertunda";
 const bacaTertunda = (): string[] => { try { const x = JSON.parse(localStorage.getItem(KUNCI_TERTUNDA) ?? "[]"); return Array.isArray(x) ? x.filter((v) => typeof v === "string") : []; } catch { return []; } };
 
 /** Pemindai barcode dan QR memakai kamera HP. Ada senter, ganti kamera, foto dari galeri, dan ketik manual. */
-export default function Pemindai({ onKode, langsung, terus, petunjuk }: Props) {
+export default function Pemindai({ onKode, lokasi, langsung, terus, petunjuk }: Props) {
+  const pos = useRef<Posisi | undefined>(undefined);
+  useEffect(() => {
+    if (!lokasi || !navigator.geolocation) return;
+    // Dipantau selama layar pindai terbuka, sehingga pindaian tidak menunggu GPS.
+    const id = navigator.geolocation.watchPosition((p) => { pos.current = { lat: p.coords.latitude, lng: p.coords.longitude, akurasi: Math.round(p.coords.accuracy) }; }, () => { pos.current = undefined; }, { enableHighAccuracy: false, maximumAge: 60000, timeout: 20000 });
+    return () => navigator.geolocation.clearWatch(id);
+  }, [lokasi]);
   const video = useRef<HTMLVideoElement>(null);
+  const kartu = useRef<HTMLDivElement>(null);
   const reader = useRef<BrowserMultiFormatReader | null>(null);
   const kontrol = useRef<{ stop: () => void } | null>(null);
   const terakhir = useRef<{ kode: string; t: number }>({ kode: "", t: 0 });
@@ -55,6 +66,9 @@ export default function Pemindai({ onKode, langsung, terus, petunjuk }: Props) {
   useEffect(() => { setTertunda(bacaTertunda()); }, []);
   const simpanTertunda = useCallback((daftar: string[]) => { setTertunda(daftar); try { localStorage.setItem(KUNCI_TERTUNDA, JSON.stringify(daftar)); } catch { /* tampil saja */ } }, []);
 
+  // Hasil dan tombol saran dibawa ke tengah layar supaya tidak tertutup menu bawah.
+  useEffect(() => { if (hasil && !terus) kartu.current?.scrollIntoView({ block: "center", behavior: "smooth" }); }, [hasil, terus]);
+
   const tangani = useCallback(async (kode: string) => {
     const now = Date.now();
     if (sibuk.current || (terakhir.current.kode === kode && now - terakhir.current.t < 2500)) return;
@@ -65,7 +79,7 @@ export default function Pemindai({ onKode, langsung, terus, petunjuk }: Props) {
       let h: HasilCari;
       try {
         if (!navigator.onLine) throw new Error("luring");
-        h = await onKode(kode);
+        h = await onKode(kode, pos.current);
         if (h.ok) simpanTertunda(bacaTertunda().filter((x) => x !== kode));
       } catch {
         simpanTertunda([kode, ...bacaTertunda().filter((x) => x !== kode)].slice(0, 100));
@@ -147,12 +161,13 @@ export default function Pemindai({ onKode, langsung, terus, petunjuk }: Props) {
       <p className="hint center">{petunjuk ?? "Arahkan kamera ke barcode atau QR di label. Terbaca otomatis."}</p>
 
       {hasil && (
-        <div className={`card hasil ${hasil.ok ? "ok" : "bad"}`} role="status" aria-live="polite">
+        <div ref={kartu} className={`card hasil ${hasil.ok ? "ok" : "bad"}`} role="status" aria-live="polite">
           {hasil.ok ? (
             <>
               <span className="hi"><Icon name="check" size={24} /></span>
-              <div><b>{hasil.judul}</b>{hasil.sub && <small>{hasil.sub}</small>}</div>
-              {!terus && <div className="hbtn"><a className="btn shine" href={hasil.href}><Icon name="arrow" size={20} /> {hasil.href?.startsWith("/app/resi") ? "Buka resi" : "Buka"}</a><button type="button" className="btn ghost" onClick={lagi}>Pindai lagi</button></div>}
+              <div><b>{hasil.judul}</b>{hasil.sub && <small>{hasil.sub}</small>}{hasil.ket && <p className="hket">{hasil.ket}</p>}</div>
+              {hasil.awas?.map((a) => <p key={a} className="hawas" role="alert"><Icon name="alert" size={18} /> {a}</p>)}
+              {!terus && <div className={`hbtn ${hasil.tombol ? "satu" : ""}`}><a className="btn shine" href={hasil.href}><Icon name="arrow" size={20} /> {hasil.tombol ?? (hasil.href?.startsWith("/app/resi") ? "Buka resi" : "Buka")}</a><button type="button" className="btn ghost" onClick={lagi}>Pindai lagi</button></div>}
             </>
           ) : (
             <>

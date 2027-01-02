@@ -69,6 +69,8 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
   const bayar = uangRole ? (await staffRpc<PayInfo>("shipment_pay_info", { p_id: id })).data : null;
   const klaimResi = ["MITRA_POS", "FINANCE", "SUPER_ADMIN", "OWNER", "CS_SALES"].includes(role as string) ? (await staffRpc<{ kode: string; jenis: string; status: string; at: string }[]>("shipment_claims", { p_id: id })).data ?? [] : [];
   const mktNama = (await staffRpc<Record<string, string>>("marketing_nama_resi", { p_ids: [id] })).data?.[id] ?? null;
+  // Jejak pindai (siapa, gudang mana, seberapa jauh HP dari gudang) untuk menelusuri barang.
+  const pindai = ["SUPER_ADMIN", "OWNER", "HUB_MANAGER", "KEPALA_OPS"].includes(role as string) ? (await staffRpc<{ at: string; nama: string; kota: string | null; jarakM: number | null; lat: number | null; lng: number | null }[]>("pindai_riwayat", { p_id: id })).data ?? [] : [];
   const pod = s.status === "DELIVERED" ? (await staffRpc<Pod>("get_pod", { p_id: id })).data : null;
   const viewOnly = (role as string) === "OWNER" || role === OWNER_ROLE || (role as string) === "MV" || (role as string) === "MV_MASTER"; // Pemilik hanya memantau (Super Admin mengoreksi lewat konsol)
   const here = me.data.branchName ?? null;
@@ -483,6 +485,15 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
             </LipatHP>
           );
         })()}
+        {pindai.length > 0 && (
+          <LipatHP judul="Jejak pindai" catatan={`${pindai.length} pindaian`}>
+            <ol className="tl pendek">{pindai.map((p, i) => (
+              <li key={i} className="done"><span className="dot" /><b>{p.nama}{p.kota ? ` · gudang ${p.kota}` : ""}</b>
+                <small>{tanggalWaktu(p.at)}{p.jarakM !== null ? ` · HP ${p.jarakM < 1000 ? `${p.jarakM} m` : `${(p.jarakM / 1000).toFixed(1)} km`} dari gudang` : p.lat === null ? " · tanpa lokasi" : ""}
+                  {p.lat !== null && p.lng !== null && <> · <a href={`https://www.google.com/maps?q=${p.lat},${p.lng}`} target="_blank" rel="noopener noreferrer">peta</a></>}</small></li>
+            ))}</ol>
+          </LipatHP>
+        )}
         </div>
       </div>
     </main>
