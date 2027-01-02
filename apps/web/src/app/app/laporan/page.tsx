@@ -61,7 +61,7 @@ export default async function LaporanPemilik({ searchParams }: { searchParams: P
       <Link href="/app/pusat?g=uang" className="muted backlink">← Uang dan laporan</Link>
       <p><Link className="btn ghost" href="/app/laporan/kpi">Laporan KPI bulanan dan tahunan (PDF)</Link></p>
       <h1>Laporan lengkap</h1>
-      <p className="muted" style={{ marginTop: -6 }}>Periode {tanggal(dari)} sampai {tanggal(sampai)}. Hanya Pemilik yang bisa melihat laporan ini.</p>
+      <p className="muted" style={{ marginTop: -6 }}>Periode {tanggal(dari)} sampai {tanggal(sampai)}. Hanya Pemilik, Super Admin, dan Finance Pusat yang bisa melihat laporan ini.</p>
       <div className="fchips" aria-label="Periode cepat">
         {CEPAT.map((c) => <Link key={c.t} href={`/app/laporan?dari=${c.d}&sampai=${c.s}`} className={`fchip ${dari === c.d && sampai === c.s ? "on" : ""}`}>{c.t}</Link>)}
       </div>

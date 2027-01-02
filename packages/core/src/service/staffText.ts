@@ -106,7 +106,7 @@ export const PERAN_KETERANGAN: Record<string, string> = {
   KEPALA_OPS: "Memimpin operasional gudang: menyerahkan manifest siap kirim ke PIC Kontainer atau PIC Curah (PIC dipilih otomatis sesuai jalur surat jalan), mengatur armada, dan menugaskan kurir untuk jemputan. Tidak membuat resi dan tidak melihat keuangan.",
   KEPALA_CABANG: "Memantau kinerja dan proses cabangnya sendiri (Makassar atau Surabaya): resi, kendala, kehadiran, kas, dan tagihan cabang. Hanya melihat, tidak mengubah data. Kepala cabang Jakarta adalah Pemilik.",
   HRD: "Kepegawaian (dokumen, shift, absensi, cuti, rekap) dan Lamaran kerja. Tidak melihat resi maupun keuangan.",
-  FINANCE_CABANG: "Memastikan pembayaran barang di cabang tujuan: tandai Sudah Bayar sebelum barang diserahkan ke penerima, dan tutup kas cabang. Tidak menerbitkan invoice dan tidak menjalankan langkah resi.",
+  FINANCE_CABANG: "Mencatat pengeluaran dan aset cabang. Tidak memegang kas, tidak menerbitkan invoice, dan tidak menjalankan langkah resi.",
   FINANCE: "Satu-satunya yang menerbitkan invoice (dari data resi Kasir cabang dan Surat Jalan Kembali), menagih mitra PKS, mencocokkan tutup kas cabang, kas, setoran, pengeluaran, klaim ganti rugi, dan laporan keuangan seluruh cabang. Tidak menjalankan langkah resi. Kas, tagihan, setoran, pengeluaran, klaim ganti rugi (verifikasi, setujui, bayar), dan laporan keuangan seluruh cabang. Tidak menjalankan langkah resi.",
   CS_SALES: "Memantau resi cabang, tindak lanjut, pesanan jemput, dan mengusulkan ganti rugi klaim. Tidak membuat resi dan tidak melihat uang.",
   KONTEN: "Hanya mengelola foto dan testimoni di website.",

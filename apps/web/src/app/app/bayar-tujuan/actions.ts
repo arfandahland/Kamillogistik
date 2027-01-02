@@ -7,7 +7,7 @@ const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 const num = (fd: FormData, k: string): number | null => { const s = str(fd, k).replace(/\./g, "").replace(",", "."); return s === "" ? null : Number(s); };
 const go = (path: string, kind: "ok" | "e", msg: string): never => redirect(`${path}${path.includes("?") ? "&" : "?"}${kind}=${encodeURIComponent(msg)}`);
 
-/** Admin Keuangan Cabang menandai resi Sudah Bayar (hanya status bayar, bukan invoice). */
+/** Kasir cabang tujuan menandai resi Sudah Bayar (hanya status bayar, bukan invoice). */
 export async function tandaiSudahBayar(fd: FormData) {
   const { error } = await staffRpc("bayar_tujuan_set", { p_shipment: str(fd, "id"), p_method: str(fd, "metode"), p_amount: num(fd, "jumlah"), p_reference: str(fd, "referensi") || null, p_note: str(fd, "catatan") || null });
   revalidatePath("/app", "layout");

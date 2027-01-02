@@ -226,7 +226,7 @@ export default async function ResiDetail({ params, searchParams }: { params: Pro
             {bayar.gerbang && (
               <div className="row" style={{ gap: 8, alignItems: "flex-start", flexDirection: "column" }}>
                 <span className={`pill ${bayar.sudahBayar ? "ok" : "bad"}`}>{bayar.sudahBayar ? "Sudah lunas" : "BELUM LUNAS"}</span>
-                <span className="muted small">{bayar.sudahBayar ? "Pembayaran sudah tercatat." : "Barang terkunci: tidak boleh keluar dari gudang tujuan sebelum lunas (Admin Keuangan cabang tujuan menandai Sudah Bayar, atau Kasir cabang asal mencatat pembayarannya)."}</span>
+                <span className="muted small">{bayar.sudahBayar ? "Pembayaran sudah tercatat." : "Barang terkunci: tidak boleh keluar dari gudang tujuan sebelum lunas (Kasir cabang tujuan menandai Sudah Bayar, atau Kasir cabang asal mencatat pembayarannya)."}</span>
                 {bayar.darurat && <span className="err">Dilepas darurat oleh {bayar.darurat.oleh ?? "Pemilik"} · {tanggalWaktu(bayar.darurat.at)} · {bayar.darurat.alasan}. Tagihan belum dibayar.</span>}
                 {!bayar.sudahBayar && !bayar.darurat && ["OWNER", "SUPER_ADMIN"].includes(role as string) && s.status !== "DELIVERED" && (
                   <details><summary className="btn ghost sm" style={{ cursor: "pointer" }}>Lepas barang (darurat)</summary>

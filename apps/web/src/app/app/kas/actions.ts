@@ -9,7 +9,7 @@ const go = (kind: "ok" | "e", msg: string): never => redirect(`/app/kas?${kind}=
 
 const kembali = (fd: FormData, error: string | null, ok: string): never => redirect(`/app/kas/${encodeURIComponent(str(fd, "id"))}?${error ? `e=${encodeURIComponent(error)}` : `ok=${encodeURIComponent(ok)}`}`);
 
-/** Kasir atau Admin Keuangan Cabang menutup kas: pembayaran yang tercatat dikunci dan menunggu dicocokkan Finance Pusat. */
+/** Kasir menutup kas: pembayaran yang tercatat dikunci dan menunggu dicocokkan Finance Pusat. */
 export async function tutupKas(fd: FormData) {
   const { data, error } = await staffRpc<{ selisih: number }>("kas_tutup", { p_tunai_hitung: num(fd, "dihitung"), p_note: str(fd, "catatan") || null });
   revalidatePath("/app", "layout");

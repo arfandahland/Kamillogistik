@@ -34,6 +34,19 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
   const lewat = bisaBuat && siap.length ? (await staffRpc<Lewat[]>("manifest_siap_lewat_hub", {})).data ?? [] : [];
   const kandidat = bisaBuat && siap.length ? (await staffRpc<{ id: string; resiNo: string; dest: string; receiverName: string }[]>("staff_list_shipments", { p_status: "SORTED_INVOICED", p_q: null, p_limit: 100 })).data ?? [] : [];
   const menunggu = rows.filter((x) => x.pendingToMe);
+  // Petunjuk sesuai tugas tiap peran; tombol Tugas operasional hanya untuk yang boleh membukanya.
+  const aturTugas = ["SUPER_ADMIN", "OWNER", "KEPALA_OPS"].includes(role ?? "");
+  const terima: [string, string] = ["Terima muatan", "Manifest yang menunggu Anda diberi tanda \u201cMenunggu Anda\u201d. Buka, lalu terima."];
+  const periksa: [string, string] = ["Periksa isi", "Cocokkan jumlah resi dan barang. Bila kurang atau rusak, catat sebagai selisih, jangan diterima begitu saja."];
+  const langkah: [string, string][] = aturTugas
+    ? [["Serahkan ke PIC", "Manifest yang sudah disegel Kasir diserahkan ke PIC dari menu Tugas."], ["Tugaskan driver", "Pilih driver untuk jemputan dan muatan dari menu yang sama."], ["Pantau keberangkatan", "Manifest yang disegel tetapi belum berangkat tampil di bagian atas halaman ini."]]
+    : role === "MV" || role === "MV_MASTER"
+    ? [["Lihat muatan", "Buka manifest untuk melihat isi dan statusnya."], ["Tutup bila perlu", "Jika kota tujuan belum punya petugas gudang, Divisi MV yang menutup manifestnya setelah barang tiba."]]
+    : role === "DEPO"
+    ? [terima, periksa, ["Lanjutkan muatan", "PIC asal menekan Berlayar saat muatan berangkat. PIC tujuan menandai tiba, lalu membongkar."]]
+    : role === "HUB_MANAGER"
+    ? [terima, periksa, ["Bongkar saat tiba", "Bongkar manifest yang tiba di gudang Anda supaya resinya masuk stok gudang."]]
+    : [terima, periksa];
   // Pengingat: sudah disegel tetapi belum berangkat (dilihat dari kota asal).
   const tahan = ["SUPER_ADMIN", "OWNER", "KEPALA_OPS", "MV", "DEPO", "HUB_MANAGER", "MITRA_POS"].includes(role ?? "") ? (await staffRpc<Tahan[]>("manifest_belum_berangkat")).data ?? [] : [];
   return (
@@ -60,11 +73,9 @@ export default async function Manifest({ searchParams }: { searchParams: Promise
         <section className="card stack" aria-label="Fungsi manifest" style={{ gap: 8 }}>
           <b>Fungsi manifest untuk Anda</b>
           <ol className="langkahmini">
-            <li><b>Terima muatan.</b> Manifest yang sudah disegel Kasir dan menunggu Anda diberi tanda &ldquo;Menunggu Anda&rdquo;. Buka, lalu terima.</li>
-            <li><b>Periksa isi.</b> Cocokkan jumlah resi dan barang. Bila kurang atau rusak, catat sebagai selisih, jangan diterima begitu saja.</li>
-            <li><b>Lanjutkan muatan.</b> Serahkan ke PIC dan tugaskan driver dari menu Tugas.</li>
+            {langkah.map(([judul, isi]) => <li key={judul}><b>{judul}.</b> {isi}</li>)}
           </ol>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><Link href="/app/operasi" className="btn sm">Buka Tugas operasional</Link>{menunggu.length > 0 && <span className="pill wait">{menunggu.length} menunggu Anda</span>}</div>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{aturTugas && <Link href="/app/operasi" className="btn sm">Buka Tugas operasional</Link>}{menunggu.length > 0 && <span className="pill wait">{menunggu.length} menunggu Anda</span>}</div>
         </section>)}
       {siap.length > 0 && (
         <section className="stack" aria-label="Siap dimuat">
