@@ -76,6 +76,7 @@ Daftar ini supaya keputusan tidak diperdebatkan ulang tanpa alasan dan masalah y
 | Data harga v2 | 86 baris tanpa provinsi di berkas diisi "Jawa Tengah". Baris Kerinci yang kembar diberi label "Kerinci (Riau)". Kota yang memang muncul dua kali dengan tarif berbeda dibiarkan seperti di berkas. | Des 2026 |
 | Pindai Pintar (tahap 1, migrasi 262) | Satu pindai memberi satu saran langkah sesuai peran, gudang, dan status; tombolnya membuka layar aksi yang sudah ada, status tidak berubah oleh pindai atau GPS. Akun menentukan gudang, posisi HP hanya bukti dan peringatan (lebih dari 2 km). Tiap pindaian dicatat (termasuk yang ditolak); jejaknya terlihat oleh Super Admin, Pemilik, Kepala Gudang, dan Kepala Operasional di halaman resi. Hak lihat resi tidak diperluas. | Jan 2027 |
 | Koordinat gudang | Peringatan jarak hanya bekerja untuk cabang yang koordinatnya sudah diisi. | Jan 2027 |
+| Pengingat belum berangkat (migrasi 263) | Manifest tersegel yang belum berangkat muncul di Tugas Saya dan di atas halaman Manifest (sisi kota asal; PIC hanya miliknya; Super Admin dan Pemilik semua). Ditandai terlambat setelah 24 jam sejak disegel atau lewat jadwal berangkat. Hanya di dalam aplikasi, belum ada WhatsApp. | Jan 2027 |
 
 ## Utang teknis dan hal yang belum selesai
 

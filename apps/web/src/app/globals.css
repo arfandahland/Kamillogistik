@@ -4192,3 +4192,6 @@ table.dtable.selalu th, table.dtable.selalu td { text-align: left; padding: 10px
   body:not(.di-app) :is(.s3d .world, .s3d .plate ~ *, .waves svg, .ilfloat, .ilwave, .ildash, .ilslide, .illaser, .rline u, .chatfab-ic, .bs-blob, .bs-float, .bs-arrow .ico, .bs-live i, .live i) { animation: none; }
   body:not(.di-app) .ticker { overflow-x: auto; } body:not(.di-app) .ticker .track { animation: none; }
 }
+
+/* Pengingat manifest belum berangkat: yang terlambat diberi garis peringatan. */
+body.di-app .belumjalan .card.mrow.telat { border: 2px solid #e0603a !important; } body.di-app .belumjalan .card.mrow.telat > svg { color: #e0603a !important; }

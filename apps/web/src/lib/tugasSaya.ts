@@ -15,7 +15,7 @@ export async function ambilTugas(role: string): Promise<Tugas[]> {
   const aman = async <T,>(p: Promise<{ data: T | null; error?: string | null }>): Promise<T | null> => { try { const r = await p; return r.error ? null : r.data; } catch { return null; } };
   const kasir = role === "MITRA_POS", hub = role === "HUB_MANAGER", fin = role === "FINANCE";
   const lihatInv = fin || role === "OWNER" || role === "SUPER_ADMIN";
-  const [serah, tindak, kendala, kd, hd, intake, unbilled, pks, inv, ajuan, kasR, armada] = await Promise.all([
+  const [serah, tindak, kendala, kd, hd, intake, unbilled, pks, inv, ajuan, kasR, armada, tahan] = await Promise.all([
     aman(staffRpc<unknown[]>("my_pending_handovers")),
     ["MITRA_POS", "HUB_MANAGER", "CS_SALES"].includes(role) ? aman(staffRpc<{ count: number }>("followup_queue", { p_only_count: true })) : null,
     ["MITRA_POS", "HUB_MANAGER", "SUPER_ADMIN", "CS_SALES", "KEPALA_CABANG"].includes(role) ? aman(staffRpc<number>("issue_count")) : null,
@@ -28,10 +28,15 @@ export async function ambilTugas(role: string): Promise<Tugas[]> {
     fin || role === "SUPER_ADMIN" ? aman(staffRpc<unknown[]>("pengeluaran_menunggu")) : null,
     ["MITRA_POS", "FINANCE", "SUPER_ADMIN", "OWNER"].includes(role) ? aman(staffRpc<{ selisih: number; ba: number; baDaftar: { closingId: string }[] }>("kas_ringkas")) : null,
     ["KEPALA_OPS", "SUPER_ADMIN", "OWNER"].includes(role) ? aman(staffRpc<DaftarArmada>("armada_daftar")) : null,
+    ["KEPALA_OPS", "MV", "DEPO", "HUB_MANAGER", "MITRA_POS", "SUPER_ADMIN", "OWNER"].includes(role) ? aman(staffRpc<{ telat: boolean }[]>("manifest_belum_berangkat")) : null,
   ]);
   const t: Tugas[] = [];
   const tambah = (n: number, teks: string, href: string, ikon: string, mendesak = false) => { if (n > 0) t.push({ n, teks, href, ikon, mendesak }); };
   tambah(Array.isArray(serah) ? serah.length : 0, "serah terima menunggu Anda terima", "/app/serah", "swap", true);
+  if (Array.isArray(tahan)) {
+    const telat = tahan.filter((x) => x.telat).length;
+    tambah(tahan.length, telat ? `manifest disegel belum berangkat (${telat} sudah terlambat)` : "manifest disegel belum berangkat", "/app/manifest", "ship", telat > 0);
+  }
   if (kd) {
     // Kasir tidak menimbang (itu tugas gudang): satu resi langsung dibuka, beberapa resi lewat Cari. Jemput online sudah ditiadakan.
     const pt = kd.perluTimbang ?? [];
